@@ -5,7 +5,7 @@ Case reference — MYRECON-REPORT-01
 Prepared by — MyRecon
 Report date — 23 November 2026 (IST)
 Handling — Public teaching example
-Version — 1.0
+Version — 1.1
 
 Template: [MyRecon OSINT investigation report](https://www.myrecon.xyz/templates/osint-investigation-report-template.html#copy-the-template)
 
@@ -58,5 +58,13 @@ Keep the GitLab result unresolved. For GitHub and Hacker News, record the API re
 | E03 | Hacker News | F01 | 2026-11-01T10:38:27Z | 419 | unknown | found |
 
 Source: [November benchmark observations](https://www.myrecon.xyz/assets/downloads/username-http-status-controls-november-2026.csv).
+
+### File verification on 29 November 2026 (IST)
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| username-http-status-controls-november-2026.csv | 32,464 | `f25457bed1a3cd50de612019982d706e90d3d6ebc7a702653a15f6684d1adbee` |
+
+Compare the checksum of the downloaded CSV before editing it. The checksum verifies the bytes of the published artifact. The run timestamps and methods above document how the observations were recorded. [Instructions for recording an evidence file fingerprint](https://www.myrecon.xyz/templates/osint-investigation-report-template.html#evidence-file-fingerprint)
 
 Confidence scale: Confirmed requires independent corroboration. Probable uses direct evidence from one source. Possible describes a lead that needs verification. Unresolved covers conflicting or insufficient evidence.

@@ -1,6 +1,6 @@
 # OSINT Investigation Report
 
-Template: MyRecon OSINT investigation report, version 2026-11-15
+Template: MyRecon OSINT investigation report, version 2026-11-29
 Source: https://www.myrecon.xyz/templates/osint-investigation-report-template.html
 Licence: free to use, copy and adapt.
 
@@ -76,7 +76,9 @@ Delete the guidance in [square brackets] before you share the report.
 
 ## Appendix A: Evidence log
 
-[Attach or paste the evidence log. Use osint-evidence-log-template.csv.]
+[Attach or paste the evidence log. Use osint-evidence-log-template.csv.
+For each saved file, record its filename, source URL, time captured in UTC
+and SHA-256 digest. Record an edited or redacted copy as a separate file.]
 
 ## Appendix B: Confidence scale
 
