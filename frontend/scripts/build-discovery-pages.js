@@ -163,7 +163,7 @@ buildDiscoveryPage({
   crumbLabel: 'Username checker',
   questions: usernameQuestions,
   bodyHtml: usernameBody,
-  modifiedAt: '2026-11-28',
+  modifiedAt: '2026-11-29',
 });
 
 // 2. Free OSINT tool discovery page
@@ -322,27 +322,30 @@ function octocatSampleSection() {
   const when = new Date(run.started_at_utc).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const label = (v) => ({ found: 'Found', not_found: 'Not found', unknown: 'Unknown' }[v] || v);
   const rows = checks.map((c) => `<tr><th scope="row">${c.platform}</th><td>${label(c.myrecon.verdict)}</td><td>${label(c.reference.verdict)}</td><td><code>${c.reference.source_url.replace(/^https:\/\//, '')}</code></td></tr>`).join('');
-  const agree = checks.filter((c) => c.myrecon.verdict === c.reference.verdict).length;
-  const absent = checks.filter((c) => c.reference.verdict === 'not_found').map((c) => `${c.platform}'s API`);
+  const found = checks.filter((c) => c.reference.verdict === 'found').map((c) => c.platform);
+  const absent = checks.filter((c) => c.reference.verdict === 'not_found').map((c) => c.platform);
+  const verdicts = [];
+  if (found.length) verdicts.push(`The official APIs confirmed public profiles on ${new Intl.ListFormat('en').format(found)}.`);
+  if (absent.length) verdicts.push(`The reference check found no matching profile on ${new Intl.ListFormat('en').format(absent)}.`);
   return `  <section id="sample-result"><h2>What does a reverse username result look like?</h2>
-    <p>Here is a real one. On ${when} MyRecon looked up the public handle <code>octocat</code> on ${checks.length} platforms and agreed with each platform's own API on ${agree} of ${checks.length}.${absent.length ? ` A "Not found" is a result too: ${absent.join(' and ')} had no user by that name.` : ''}</p>
-    <div class="discovery-table-wrap"><table><caption>Reverse lookup for octocat, ${when}, compared with each platform's official API</caption><thead><tr><th scope="col">Platform</th><th scope="col">MyRecon said</th><th scope="col">Official API said</th><th scope="col">Reference source</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p>This sample is rebuilt from MyRecon's scheduled benchmark each time the site is published; a full search covers 100 platforms as a guest or 560+ signed in. Daily error counts are on the <a href="/username-checker.html#daily-benchmark">username checker page</a>.</p>
+    <p>On ${when}, MyRecon checked the public handle <code>octocat</code> on ${checks.length} platforms. ${verdicts.join(' ')}</p>
+    <div class="discovery-table-wrap" tabindex="0" role="region" aria-label="Recorded reverse lookup and API results"><table><caption>Reverse lookup for octocat, ${when}, compared with each platform's official API</caption><thead><tr><th scope="col">Platform</th><th scope="col">MyRecon verdict</th><th scope="col">Official API verdict</th><th scope="col">Reference source</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>The checks measured whether a profile existed at each source. The test did not check who controlled any profile, so the results leave account ownership and links between profiles unresolved. <a href="/data/benchmarks.json">Download the dated checks</a> or see the <a href="/username-checker.html#daily-benchmark">full daily benchmark</a>.</p>
   </section>`;
 }
 
 const lookupBody = `<main id="main" class="container prose discovery-page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">Reverse username lookup</span></nav>
   <h1>Free reverse username search and lookup for public profiles</h1>
-  <p class="sub">Use MyRecon to run a reverse username search from a handle or a full Instagram, TikTok or GitHub profile link, then review candidates by opening the original profile URLs.</p>
+  <p class="sub">Start with a handle you know or paste an Instagram, TikTok or GitHub profile link. MyRecon reads the handle and looks for public profiles using it. Open the original pages to check each match.</p>
   <username-search-input sample="octocat"></username-search-input>
   <p class="discovery-note">Guest Quick covers 100 supported platforms and shows up to five result cards. A free account includes five Standard searches a day across 560+ supported platforms. <a href="/pricing">See current plans.</a></p>
-  <p><a href="/videos/reverse-username-search.html">Watch the 32-second walkthrough</a> or <a href="/username-checker.html#observed-demo">see a recorded guest result</a>.</p>
+  <p><a href="#can-you-paste-a-profile-link-instead-of">See accepted profile link formats</a> or <a href="/videos/reverse-username-search.html">watch the 32-second walkthrough</a>.</p>
 ${octocatSampleSection()}
   <section>
     <h2>What is reverse username lookup and how does it work?</h2>
-    <p>A reverse username search checks where the same handle may appear across supported social networks, developer hubs, and forums. Whether you call it a username reverse lookup, username reverse search, or reverse search username check, it helps you find username reuse on your own forgotten accounts before confirming ownership directly at the source.</p>
-    <p>Run a reverse username search free with no sign-up for a 100-site preview, or sign in for 560+ platforms. Unlike raw-status username lookup tools that flag login walls as hits, MyRecon labels blocked responses as unknown; a public handle sweep is also distinct from a numeric user id search such as a <a href="/discord-id-lookup.html">Discord ID lookup</a>.</p>
+    <p>A reverse username lookup starts with a handle and returns public profile candidates from supported social networks, developer sites and forums. It can help you find old accounts that still use a name you remember. Check ownership through each platform before you change an account or include it in a report.</p>
+    <p>MyRecon marks a blocked source as unknown. If all you have is a numeric Discord user ID, use the <a href="/discord-id-lookup.html">Discord ID lookup</a> to check that identifier.</p>
   </section>
   <section>
     <h2>How to perform an effective reverse username search</h2>
@@ -354,7 +357,7 @@ ${octocatSampleSection()}
     </ol>
   </section>
   <section>
-    <h2>Can you paste a profile link instead of a username?</h2>
+    <h2 id="can-you-paste-a-profile-link-instead-of">Can you paste a profile link instead of a username?</h2>
     <p>The tool reads the handle from full profile URLs on Instagram, TikTok and GitHub. It removes share parameters from the source preview. For example, <code>instagram.com/example.name/?utm_source=share</code> becomes <code>example.name</code>. Formats like <code>tiktok.com/@example.name</code> and <code>github.com/example-name</code> also work.</p>
     <p>Use the address of the profile itself. Posts, videos, repositories and short links don’t identify a profile for this input. For other sites, type the handle shown on the profile. The preview shows the address you supplied and the handle the tool read from it. Review the result cards and verify candidates at their sources.</p>
   </section>
@@ -373,9 +376,13 @@ ${octocatSampleSection()}
     <p>See <a href="/guides/verify-osint-account-matches.html">how to verify OSINT account matches</a> for the full review checklist.</p>
   </section>
   <section>
-    <h2>Worked example: a reused hobby handle</h2>
-    <p>Say you used <code>example_handle_27</code> on a forum and a photo service years ago. A lookup now returns those two pages and a third profile on another service. Your saved logins confirm the forum and your signed-in session confirms the photo account. You have no ownership evidence for the third result, so it stays unconfirmed. You can clean up the first two without assigning a stranger's information to yourself.</p>
-    <p>The example is illustrative. A useful audit counts completed corrections, not matching URLs. Keep your notes private, store only the evidence you need, and revisit unresolved entries only when new information would change what you do.</p>
+    <h2 id="old-profile-link-after-rename">What happens to my old profile link after I change my username?</h2>
+    <p>An old address can stop working or later show a different account. Open your current profile from account settings and copy its address for the lookup. Check the old address separately to find links you still need to update.</p>
+    <ul>
+      <li><strong>GitHub.</strong> GitHub says the old profile address can return 404 after a rename, while links to repositories usually redirect. Update links to your profile and check any saved repository redirects. <a href="https://docs.github.com/en/account-and-profile/concepts/username-changes">GitHub's username change rules</a></li>
+      <li><strong>X.</strong> Under its standard rename flow, X says someone else can claim the previous handle immediately. Verify the current address from your own account and replace the old link in your bios and listings. <a href="https://help.x.com/en/managing-your-account/change-x-handle">X's username change rules</a></li>
+    </ul>
+    <p>If the old address now shows another account, leave that profile out of your cleanup list. If it still appears in search under your name, <a href="/blog/account-deletion-vs-deactivation.html#deleted-account-still-in-search">check where the search result gets its information</a>.</p>
   </section>
   <section>
     <h2>Related OSINT investigation tools</h2>
@@ -402,7 +409,7 @@ ${octocatSampleSection()}
   <section>
     <h2>Ethical investigation guidelines</h2>
     <p>Reverse username lookups must be conducted responsibly. MyRecon queries publicly accessible endpoints and does not bypass private account settings or access restricted data. Use this tool for personal privacy audits, self-reconnaissance, and authorized security assessments. See our <a href="/terms.html">terms of use</a> and <a href="/privacy.html">privacy policy</a>.</p>
-    <p>Access and evidence reviewed <time datetime="2026-11-27">27 November 2026</time>.</p>
+    <p>Access and source notes reviewed <time datetime="2026-11-29">29 November 2026</time>.</p>
   </section>
 </main>`;
 
@@ -411,7 +418,7 @@ buildDiscoveryPage({
   description: 'Run a free reverse username search and lookup across 100 sites as a guest or 560+ signed in. Paste a handle or profile URL and verify each lead.',
   url: `${site}/reverse-username-lookup.html`,
   outFileName: 'reverse-username-lookup.html',
-  modifiedAt: '2026-11-28',
+  modifiedAt: '2026-11-29',
   crumbLabel: 'Reverse username lookup',
   questions: lookupQuestions,
   bodyHtml: lookupBody,
