@@ -33,3 +33,31 @@ test('canonical sitemap URLs never redirect; alternate routes have one final des
   for (const route of routes) assert.ok(!redirects.has(route), route);
   for (const [source, dest] of redirects) assert.ok(!redirects.has(dest), `chain: ${source} -> ${dest}`);
 });
+
+test('public directory and lookup aliases lead to their published paths', () => {
+  const sitemap = fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8');
+  const directories = [...sitemap.matchAll(/<loc>https:\/\/www\.myrecon\.xyz(\/[^<]+\/)\s*<\/loc>/g)]
+    .map(match => match[1]);
+  assert.ok(directories.includes('/breaches/case-files/'));
+  const apexDirectory = config.redirects.find(rule => rule.source.startsWith('/:hub('));
+  assert.deepEqual(apexDirectory.has, [{ type: 'host', value: 'myrecon.xyz' }]);
+  assert.equal(apexDirectory.destination, 'https://www.myrecon.xyz/:hub/');
+  assert.equal(apexDirectory.permanent, true);
+  const pattern = new RegExp('^/' + apexDirectory.source.slice('/:hub'.length) + '$');
+  const localRules = new Map(config.redirects.filter(rule => !rule.has).map(rule => [rule.source, rule]));
+  for (const directory of [...directories, '/videos/']) {
+    assert.equal(pattern.exec(directory)?.[1], directory.slice(1, -1), directory);
+    const source = directory.slice(0, -1);
+    assert.equal(localRules.get(source)?.destination, directory === '/privacy/' ? '/privacy.html' : directory, source);
+    assert.equal(localRules.get(source)?.permanent, true, source);
+    assert.equal(localRules.get(directory + 'index.html')?.destination, directory);
+  }
+  for (const servicePath of ['/api/', '/assets/', '/.well-known/', '/worker-console/']) {
+    assert.equal(pattern.test(servicePath), false, servicePath);
+  }
+  for (const lookup of ['/digital-footprint-checker', '/reverse-username-lookup', '/free-osint-tool']) {
+    assert.equal(localRules.get(lookup)?.destination, lookup + '.html');
+    assert.equal(localRules.get(lookup)?.permanent, true);
+    assert.ok(!config.rewrites.some(rule => rule.source === lookup));
+  }
+});
