@@ -4,6 +4,37 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/blog/reverse-username-lookup-guide.html",
+      "has": [{ "type": "host", "value": "myrecon-jet.vercel.app" }],
+      "destination": "https://www.myrecon.xyz/reverse-username-lookup.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/reverse-username-lookup-guide.html/",
+      "destination": "https://www.myrecon.xyz/reverse-username-lookup.html",
+      "permanent": true
+    },
+    {
+      "source": "/index.html/",
+      "destination": "https://www.myrecon.xyz/",
+      "permanent": true
+    },
+    {
+      "source": "/:hub(blog|breaches(?:/case-files)?|find|guides|privacy|research|templates|videos|vs)/index.html/",
+      "destination": "https://www.myrecon.xyz/:hub/",
+      "permanent": true
+    },
+    {
+      "source": "/:page((?:(?:blog|breaches(?:/case-files)?|guides|templates|vs)/)?[a-zA-Z0-9-]+\\.html)/",
+      "destination": "https://www.myrecon.xyz/:page",
+      "permanent": true
+    },
+    {
+      "source": "/:page(features|footprint|pricing|find/(?:discord-user|github-profile|instagram-account)|guides/(?:account-enumeration-false-positives|bluesky-at-protocol-osint|brand-impersonation-monitoring|digital-footprint-audit-checklist|document-metadata-forensics-osint|mcp-osint-agentic-recon|myrecon-black-friday-sale-2026|protect-researcher-notes|public-profile-evidence-logging|search-usernames-across-social-platforms|verify-osint-account-matches)|vs/(?:epieos|maigret|namechk|sherlock|spiderfoot))/",
+      "destination": "https://www.myrecon.xyz/:page",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [{ "type": "host", "value": "myrecon-jet.vercel.app" }],
       "destination": "https://www.myrecon.xyz/",
@@ -27,11 +58,6 @@
       "permanent": true
     },
     {
-      "source": "/footprint/",
-      "destination": "/footprint",
-      "permanent": true
-    },
-    {
       "source": "/footprint.html",
       "destination": "/footprint",
       "permanent": true
@@ -44,11 +70,6 @@
     {
       "source": "/assets/footprint/index.html",
       "destination": "/footprint",
-      "permanent": true
-    },
-    {
-      "source": "/find/github-profile/",
-      "destination": "/find/github-profile",
       "permanent": true
     },
     {

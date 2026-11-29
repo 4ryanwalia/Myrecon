@@ -39,7 +39,8 @@ test('public directory and lookup aliases lead to their published paths', () => 
   const directories = [...sitemap.matchAll(/<loc>https:\/\/www\.myrecon\.xyz(\/[^<]+\/)\s*<\/loc>/g)]
     .map(match => match[1]);
   assert.ok(directories.includes('/breaches/case-files/'));
-  const apexDirectory = config.redirects.find(rule => rule.source.startsWith('/:hub('));
+  const apexDirectory = config.redirects.find(rule => rule.source.startsWith('/:hub(') &&
+    rule.has?.some(condition => condition.type === 'host' && condition.value === 'myrecon.xyz'));
   assert.deepEqual(apexDirectory.has, [{ type: 'host', value: 'myrecon.xyz' }]);
   assert.equal(apexDirectory.destination, 'https://www.myrecon.xyz/:hub/');
   assert.equal(apexDirectory.permanent, true);
@@ -60,4 +61,36 @@ test('public directory and lookup aliases lead to their published paths', () => 
     assert.equal(localRules.get(lookup)?.permanent, true);
     assert.ok(!config.rewrites.some(rule => rule.source === lookup));
   }
+});
+
+test('public pages accept only their published trailing-slash form', () => {
+  const sitemap = fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8');
+  const pages = [...sitemap.matchAll(/<loc>https:\/\/www\.myrecon\.xyz([^<]*)<\/loc>/g)].map(match => match[1]);
+  const slashRules = config.redirects.filter(rule => /^\/:page\(.+\)\/$/.test(rule.source));
+  assert.equal(slashRules.length, 2);
+  const patterns = slashRules.map(rule => {
+    assert.equal(rule.permanent, true);
+    assert.equal(rule.destination, 'https://www.myrecon.xyz/:page');
+    return new RegExp('^/' + rule.source.slice('/:page'.length) + '$');
+  });
+  for (const page of pages) {
+    assert.ok(patterns.every(pattern => !pattern.test(page)), page);
+    if (!page.endsWith('/')) {
+      const matches = patterns.map(pattern => pattern.exec(page + '/')).filter(Boolean);
+      assert.equal(matches.length, 1, page);
+      assert.equal('/' + matches[0][1], page);
+    }
+  }
+  for (const route of ['/api/geo/', '/assets/footprint/source.html/', '/data/benchmark-evidence/index.html/', '/worker-console/index.html/', '/research/index.md/']) {
+    assert.ok(patterns.every(pattern => !pattern.test(route)), route);
+  }
+  const rootIndex = config.redirects.find(rule => rule.source === '/index.html/');
+  assert.equal(rootIndex.destination, 'https://www.myrecon.xyz/');
+  const directoryIndex = config.redirects.find(rule => rule.source.endsWith(')/index.html/'));
+  assert.equal(directoryIndex.destination, 'https://www.myrecon.xyz/:hub/');
+  const hubs = new RegExp('^/' + directoryIndex.source.slice('/:hub'.length) + '$');
+  for (const page of pages.filter(page => page !== '/' && page.endsWith('/'))) {
+    assert.equal(hubs.exec(page + 'index.html/')?.[1], page.slice(1, -1), page);
+  }
+  assert.ok(config.redirects.indexOf(directoryIndex) < config.redirects.indexOf(slashRules[0]));
 });
