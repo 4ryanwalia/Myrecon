@@ -6,7 +6,7 @@ const path = require('node:path');
 const { toUrlPath, validDate, lastmod, collectEntries, renderSitemap, buildSitemap } = require('../scripts/build-sitemap.js');
 const { buildLlms } = require('../scripts/build-llms.js');
 const { getPageMetadata } = require('../scripts/build-html-sitemap.js');
-const { datasetSchema } = require('../scripts/dataset-schema.js');
+const { datasetSchemas } = require('../scripts/dataset-schema.js');
 
 test('Dataset dates reflect the release of the data on an older article', () => {
   const article = {
@@ -18,13 +18,34 @@ test('Dataset dates reflect the release of the data on an older article', () => 
       distribution: [{ url: '/assets/sample.csv', format: 'text/csv' }],
     },
   };
-  assert.equal(datasetSchema(article).datePublished, '2026-01-01');
+  assert.equal(datasetSchemas(article)[0].datePublished, '2026-01-01');
   article.dataset.datePublished = '2026-01-17';
   article.dataset.dateModified = '2026-01-17';
-  assert.equal(datasetSchema(article).datePublished, '2026-01-17');
-  assert.equal(datasetSchema(article).dateModified, '2026-01-17');
+  assert.equal(datasetSchemas(article)[0].datePublished, '2026-01-17');
+  assert.equal(datasetSchemas(article)[0].dateModified, '2026-01-17');
   article.dataset.dateModified = '2026-01-16';
-  assert.throws(() => datasetSchema(article), /invalid Dataset publication or modification date/);
+  assert.throws(() => datasetSchemas(article), /invalid Dataset publication or modification date/);
+});
+
+test('the research catalog links each dataset to its source and CSV', () => {
+  const root = path.resolve(__dirname, '..');
+  const hub = fs.readFileSync(path.join(root, 'research/index.html'), 'utf8');
+  const graph = JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const catalog = graph.find(node => node['@type'] === 'DataCatalog');
+  const datasets = ['username-search-benchmark-research', 'username-search-controlled-study-2026'].flatMap(slug => {
+    const html = fs.readFileSync(path.join(root, `content/blog/${slug}.html`), 'utf8');
+    const [frontMatter, meta] = html.match(/^\s*<!--([\s\S]*?)-->/);
+    return datasetSchemas({ ...JSON.parse(meta), slug, url: `https://www.myrecon.xyz/blog/${slug}.html`, body: html.slice(frontMatter.length) });
+  });
+  assert.equal(datasets.length, 3);
+  assert.equal(new Set(datasets.map(dataset => dataset.url)).size, datasets.length);
+  assert.deepEqual(catalog.dataset.map(item => item['@id']), datasets.map(dataset => dataset['@id']));
+  for (const dataset of datasets) {
+    assert.equal(dataset.includedInDataCatalog['@id'], catalog['@id']);
+    const csv = dataset.distribution.find(file => file.encodingFormat === 'text/csv');
+    const file = path.join(root, new URL(csv.contentUrl).pathname);
+    assert.ok(fs.statSync(file).isFile());
+  }
 });
 
 test('directory metadata preserves punctuation and decodes one layer of HTML entities', t => {
