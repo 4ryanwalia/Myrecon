@@ -1,14 +1,15 @@
 <!--
 {
-  "title": "Best Data Breach Checkers for Email & Passwords | MyRecon",
-  "headline": "Best Data Breach Checkers for Email and Password Alerts",
-  "description": "Compare free email breach checks, personal-account alerts and apps that monitor saved passwords. See exactly what each alert means before you act.",
+  "title": "Best Free Data Breach Checkers & Alerts | MyRecon",
+  "headline": "Best free data breach checkers for email and passwords",
+  "description": "Compare free email breach checks with no sign-up, ongoing breach alerts, and password manager warnings. Find what to use and what each result means.",
   "category": "Breach checks",
   "datePublished": "2026-11-15",
-  "dateModified": "2026-11-28",
+  "dateModified": "2026-11-30",
   "editorial_review": "2026-11-22",
   "keywords": ["best data breach checker", "email breach alerts", "data leak monitoring app", "password breach monitoring", "personal account breach alerts"],
   "faq": [
+    {"question": "Can I check my email for a data breach without signing up?", "answer": "Yes. Have I Been Pwned and MyRecon offer free one-time checks for an email you control. Ongoing alerts require separate setup, and Have I Been Pwned requires verification to show sensitive breaches."},
     {"question": "Which consumer apps monitor for stolen passwords?", "answer": "Google Password Manager and Apple Passwords check saved passwords for known compromises. 1Password Watchtower checks items already in your vault. For a single password, use a trusted checker such as Have I Been Pwned's Pwned Passwords."},
     {"question": "Which services send email alerts about new data breaches?", "answer": "Have I Been Pwned, Mozilla Monitor and XposedOrNot offer free email breach alerts. Mozilla Monitor supports up to 20 addresses per account. MyRecon's Android app has separate catalogue alerts and opt-in monitoring for watched email addresses."},
     {"question": "Can a breach alert tell me if a social account was taken over?", "answer": "A breach alert reports known exposure. For signs of account takeover, open the social platform directly, review recent sessions and sign-in alerts, and use its recovery controls if activity looks unfamiliar."},
@@ -16,7 +17,8 @@
   ]
 }
 -->
-<p class="lead">Use Have I Been Pwned or Mozilla Monitor for breach alerts tied to your email. For stolen-password warnings, start with the password manager you already use. To get new breach announcements on Android without providing an email address, use MyRecon's public catalogue alerts. Check a specific email separately to see whether it appears in breach records.</p>
+<p class="lead">For a one-time email breach check, use <a href="https://haveibeenpwned.com/">Have I Been Pwned</a> or MyRecon without creating an account. For future email alerts, set up verified notifications with Have I Been Pwned or sign in to <a href="https://support.mozilla.org/en-US/kb/mozilla-monitor-faq">Mozilla Monitor</a>. For warnings tied to your saved logins, start with your password manager.</p>
+<p><a class="btn" href="/reverse-email-lookup.html">Check for email breaches</a> <a href="#breach-checkers-compared">Compare the breach checkers</a></p>
 
 <div class="callout"><p>MyRecon publishes this guide and makes one of the products below. We compared the purpose of each check, the data it uses and the action each alert supports. We reviewed provider documentation on 22 November 2026 and checked MyRecon's web password flow with a synthetic browser fixture. <a href="https://github.com/4ryanwalia/Myrecon/blob/c18232c12de50fee1c49e3e3415defd8e52725f8/frontend/tests/password-exposure-browser.test.cjs">Browser check and test input</a></p></div>
 
@@ -34,13 +36,13 @@
   <caption>What each tool checks and how you receive a warning</caption>
   <thead><tr><th scope="col">Tool</th><th scope="col">What it checks</th><th scope="col">Alerts and requirements</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><a href="https://haveibeenpwned.com/NotifyMe">Have I Been Pwned</a></th><td>Email exposure. Pwned Passwords provides a separate password check.</td><td>Free email notifications after you verify the address.</td></tr>
-    <tr><th scope="row"><a href="https://support.mozilla.org/en-US/kb/monitor-plus-shutting-down">Mozilla Monitor</a></th><td>Email exposure for up to 20 addresses.</td><td>Free monitoring with a Mozilla account. Monitor Plus data broker removal has ended.</td></tr>
+    <tr><th scope="row"><a href="https://haveibeenpwned.com/">Have I Been Pwned</a></th><td>One-time email exposure lookup. Pwned Passwords provides a separate password check.</td><td>Free lookup without creating an account. <a href="https://haveibeenpwned.com/NotifyMe">Email notifications</a> require verification. <a href="https://haveibeenpwned.com/FAQs">Sensitive breaches</a> are visible after verification.</td></tr>
+    <tr><th scope="row"><a href="https://support.mozilla.org/en-US/kb/mozilla-monitor-faq">Mozilla Monitor</a></th><td>Email exposure for up to 20 addresses.</td><td>Free monitoring with a Mozilla account. <a href="https://support.mozilla.org/en-US/kb/monitor-plus-shutting-down">Monitor Plus data broker removal has ended</a>.</td></tr>
     <tr><th scope="row"><a href="https://xposedornot.com/faq">XposedOrNot</a></th><td>Email exposure, breach details and data types.</td><td>Free email alerts through its Alert Me service.</td></tr>
     <tr><th scope="row"><a href="https://support.google.com/accounts/answer/9457609">Google Password Manager</a></th><td>Saved passwords that are exposed, reused or weak.</td><td>Password Checkup and optional compromised-password alerts for saved logins.</td></tr>
     <tr><th scope="row"><a href="https://support.apple.com/guide/security/sec7f0432063/web">Apple Passwords</a></th><td>Saved passwords that are compromised, reused or weak.</td><td>Security recommendations in Apple Passwords with compromised-password detection enabled.</td></tr>
     <tr><th scope="row"><a href="https://support.1password.com/watchtower/">1Password Watchtower</a></th><td>Vault items associated with breaches and other login risks.</td><td>Watchtower in your existing 1Password subscription.</td></tr>
-    <tr><th scope="row"><a href="/app.html">MyRecon</a></th><td>Public breach announcements or specific email exposure, depending on which Android alert mode you enable.</td><td>Catalogue alerts need no address. Personal email alerts require separate opt-in. The web lookup checks one address at a time.</td></tr>
+    <tr><th scope="row"><a href="/reverse-email-lookup.html">MyRecon</a></th><td>One-time email exposure lookup. The Android app also has public breach announcements and an address monitoring option.</td><td>Free web lookup for one address without an account. On Android, address monitoring requires opt-in and public catalogue alerts need no address.</td></tr>
   </tbody>
 </table>
 </div>
@@ -80,7 +82,7 @@
   <li><strong>Android email monitoring or a one-off web email check.</strong> The selected email is sent to breach data providers to look for matching records. Android email monitoring is a separate choice from catalogue alerts.</li>
   <li><strong>Web password exposure check.</strong> The browser hashes the input locally and requests a padded response from Pwned Passwords using just the first five characters of the hash. The browser compares the rest of the hash locally. In our browser test, malformed or partial responses returned an unavailable result. <a href="/privacy.html#password">MyRecon password privacy policy</a> · <a href="https://haveibeenpwned.com/API/V3#PwnedPasswords">Pwned Passwords documentation</a></li>
 </ul>
-<p><a class="btn" href="/reverse-email-lookup.html">Check your email for known breaches</a> <a href="/app.html">See the Android app</a></p>
+<p><a href="/app.html">See MyRecon's Android app and alert options</a>.</p>
 
 <h2 id="what-to-do-after-a-breach-hit">What to do after a breach hit</h2>
 <p>If you've already reset a password, <a href="/blog/password-still-breached-after-change.html">find out why a breach warning can remain after you change it</a> and check the saved login or security event it refers to.</p>
@@ -92,6 +94,8 @@
 <p>If one provider finds nothing, look at its coverage and whether the check completed. An error or rate limit leaves the question open. A completed search covers the records that provider indexed. <a href="/blog/breach-check-no-results-meaning.html">How to read a no-match result</a> · <a href="/guides/check-email-data-breach.html">Step-by-step email breach check</a></p>
 
 <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Can I check my email for a data breach without signing up?</h3>
+<p>Yes. Have I Been Pwned and MyRecon offer free one-time checks for an email you control. Ongoing alerts require separate setup, and Have I Been Pwned requires verification to show sensitive breaches.</p>
 <h3>Which consumer apps monitor for stolen passwords?</h3>
 <p>Google Password Manager and Apple Passwords check saved passwords for known compromises. 1Password Watchtower checks items already in your vault. For a single password, use a trusted checker such as Have I Been Pwned's Pwned Passwords.</p>
 <h3>Which services send email alerts about new data breaches?</h3>
