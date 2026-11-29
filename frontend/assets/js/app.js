@@ -2965,10 +2965,12 @@
       // so a crafted link can never pre-fill, or auto-submit, a password.
       const params = new URLSearchParams(location.hash.replace(/^#/, ""));
       const linked = params.get("tool");
-      const linkedQuery = params.get("q");
+      const initialLookup = typeof takeInitialLookup === "function" ? takeInitialLookup() : null;
+      const lookup = !params.has("q") && initialLookup?.tool === linked ? initialLookup : null;
+      const linkedQuery = params.get("q") ?? lookup?.query;
       // Landing-page email forms ask for the optional account checks with
       // linked=1. Only ever switches the toggle on, and only for Email.
-      const linkedAccounts = linked === "email" && params.get("linked") === "1";
+      const linkedAccounts = linked === "email" && (params.get("linked") === "1" || lookup?.linkedAccounts === true);
       params.delete("linked");
       if (params.has("q")) {
         params.delete("q");

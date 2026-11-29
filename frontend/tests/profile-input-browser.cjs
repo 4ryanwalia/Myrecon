@@ -75,7 +75,7 @@ const server = http.createServer((req, res) => {
   if (pathname === '/api/plans') return json({ payments_enabled: false, international_payments: { enabled: false }, paypal_payments: { enabled: false } });
   if (pathname === '/api/health') return json({ status: 'ok' });
   if (pathname.startsWith('/api/')) { res.statusCode = 404; return json({ status: 'error' }); }
-  const file = path.resolve(root, '.' + pathname);
+  const file = path.resolve(root, pathname === '/' ? 'index.html' : '.' + pathname);
   if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.statusCode = 404; return res.end(); }
   res.setHeader('Content-Type', ({ '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' })[path.extname(file)] || 'application/octet-stream');
   fs.createReadStream(file).pipe(res);
@@ -90,11 +90,24 @@ const server = http.createServer((req, res) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+    await page.route('https://www.googletagmanager.com/gtag/js?*', route => route.fulfill({
+      contentType: 'application/javascript',
+      body: 'window.fixtureTagAddress = location.href;',
+    }));
+    // Give the fixture tag the earliest possible execution before deferred app.js.
+    await page.route(base + '/index.html', async route => {
+      const response = await route.fetch();
+      const original = await response.text();
+      const html = original.replace('<script async src="https://www.googletagmanager.com/gtag/js?', '<script src="https://www.googletagmanager.com/gtag/js?');
+      assert.notEqual(html, original, 'the test must run the tag during HTML parsing');
+      await route.fulfill({ response, body: html });
+    }, { times: 1 });
     signedIn = false;
     await page.goto(base + '/index.html#tool=username&q=linked_example');
     await page.waitForFunction(() => document.querySelector('#results').textContent.includes('Results for “linked_example”'));
     assert.equal(scans.length, 1);
     assert.equal(scans[0].body.username, 'linked_example');
+    assert.equal(new URL(await page.evaluate(() => window.fixtureTagAddress)).hash, '#tool=username');
     assert.equal(new URL(page.url()).hash, '#tool=username');
     await page.reload();
     await page.locator('#queryInput').waitFor();
@@ -169,6 +182,16 @@ const server = http.createServer((req, res) => {
     await page.waitForURL(base + '/index.html?ref=fixture#tool=password');
     assert.equal(await page.locator('#queryInput').inputValue(), '');
     assert.equal(scans.length, scansBeforeSecretLink);
+    await page.goto(base + '/reverse-email-lookup.html');
+    const emailForm = page.locator('username-search-input');
+    await emailForm.getByRole('textbox', { name: 'Email address' }).fill('fixture@example.com');
+    const linkedCheckbox = emailForm.getByRole('checkbox');
+    assert.equal(await linkedCheckbox.isChecked(), false);
+    await linkedCheckbox.check();
+    const emailRequest = page.waitForRequest(request => new URL(request.url()).pathname.replace(/\/$/, '') === '/api/email');
+    await emailForm.getByRole('button', { name: 'Look up this email' }).click();
+    assert.deepEqual((await emailRequest).postDataJSON(), { email: 'fixture@example.com', check_linked_accounts: true });
+    assert.equal(new URL(page.url()).hash, '#tool=email');
     assert.deepEqual(errors, []);
     console.log('Profile browser checks passed: auto paste, canonical handle, source label, duplicate suppression, ambiguity, cancel, manual submit.');
   } finally { server.closeAllConnections(); server.close(); await browser.close(); }

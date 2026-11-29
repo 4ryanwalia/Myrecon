@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+  <script>
+    // Remove lookup input from the address before loading third-party scripts.
+    const takeInitialLookup = (() => {
+      const fragment = new URLSearchParams(location.hash.slice(1));
+      if (!fragment.has("q")) return () => null;
+      const tool = fragment.get("tool");
+      let lookup = {
+        tool,
+        query: tool && tool !== "password" ? fragment.get("q") : null,
+        linkedAccounts: tool === "email" && fragment.get("linked") === "1",
+      };
+      fragment.delete("q");
+      fragment.delete("linked");
+      const hash = fragment.toString();
+      history.replaceState(history.state, "", location.pathname + location.search + (hash ? `#${hash}` : ""));
+      return () => {
+        const value = lookup;
+        lookup = null;
+        return value;
+      };
+    })();
+  </script>
   <script src="/assets/js/recommendation-analytics.js" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
