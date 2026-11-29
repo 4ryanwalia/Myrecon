@@ -1,18 +1,18 @@
 <!--
 {
-  "title": "10 Best Sherlock Alternatives (No Install) | MyRecon",
-  "headline": "The 10 Best Sherlock Alternatives, Including No-Install Options",
-  "description": "Looking for a Sherlock alternative? Ten username search tools ranked, from Android and browser apps that need no Python to deeper open-source CLIs.",
+  "title": "10 Sherlock Username Search Alternatives | MyRecon",
+  "headline": "10 Alternatives to Sherlock Project for Username Search",
+  "description": "Compare 10 alternatives to the Sherlock Project username checker. Find a browser tool for a quick check, a local CLI for reports, or an Android app.",
   "category": "Username search",
   "datePublished": "2026-11-15",
-  "dateModified": "2026-11-27",
+  "dateModified": "2026-11-29",
   "editorial_review": "2026-11-15",
   "keywords": ["sherlock alternative", "sherlock alternatives", "sherlock username search alternative", "sherlock online", "sherlock without python", "sherlock for android"],
   "faq": [
-    {"question": "What is the best Sherlock alternative?", "answer": "If you want to skip Python and the terminal, we rank MyRecon first, and we publish it: it runs on Android and in the browser and labels results by confidence. If you want more depth from the command line, Maigret is the strongest open-source successor."},
+    {"question": "What is the best Sherlock alternative?", "answer": "MyRecon publishes this guide and ranks its browser preview first for a quick check of your own handle. Maigret is a fit when you need to keep a local report or filter a search by platform category."},
     {"question": "Can I use Sherlock online without installing it?", "answer": "Sherlock itself is a command-line program. Browser tools such as MyRecon give you a similar search without installing anything, and on Android you can also run Sherlock inside Termux. Readers searching on mobile keyboards occasionally spell it sherlok or sherlocq while looking for browser alternatives. WhatsMyName's web check also needs no install, but its site list has been frozen since the project was archived in November 2026."},
     {"question": "Why does Sherlock show false positives?", "answer": "Some sites return the same success page for any handle, and some change their pages after the detection rule was written. A tool only stays accurate if its site rules are maintained and it can say unknown when a response is ambiguous."},
-    {"question": "Is Maigret better than Sherlock?", "answer": "Maigret checks many more sites, can extract extra identifiers from profiles and writes reports, so it is more thorough. Sherlock is simpler and faster to learn. Many people start with Sherlock and move to Maigret."}
+    {"question": "Is Maigret better than Sherlock?", "answer": "Maigret offers a larger documented site catalogue and HTML or PDF reports. Sherlock suits a straightforward local list or spreadsheet export. Compare them on the same platforms before drawing conclusions about coverage."}
   ],
   "tools": [
     {"name": "MyRecon", "url": "https://play.google.com/store/apps/details?id=com.Myrecon.osint", "description": "Android and browser username sweep with confidence labels, no Python required."},
@@ -28,14 +28,21 @@
   ]
 }
 -->
-<p class="lead"><strong>Quick answer:</strong> the best Sherlock alternative depends on why you are leaving. If it is the Python setup, use <strong>MyRecon</strong> on Android or in the browser. If it is depth, use <strong>Maigret</strong>, which checks far more sites and writes reports.</p>
+<p class="lead">If you use <a href="https://sherlockproject.xyz/">Sherlock Project</a> to check your own username, MyRecon gives you a browser preview with no installation. Maigret suits local searches that need a report. If you want to claim a new name, start with an availability checker and confirm it on the platform.</p>
 
 <div class="callout"><p><strong>Publisher disclosure:</strong> MyRecon publishes this list and ranks itself first, for readers who want Sherlock's result without installing Python or opening a terminal. For readers who are happy in a shell, Maigret is the stronger tool on raw coverage and we say so. Our detailed head-to-head is <a href="/vs/sherlock">MyRecon vs Sherlock</a>. No tool paid to appear and there are no affiliate links.</p></div>
+
+<h2 id="choose-a-username-search-workflow">Which Sherlock alternative fits your username search?</h2>
+<ul>
+  <li><strong>I want to check my own handle in a browser.</strong> <a href="/#tool=username">Open the free MyRecon username preview</a> and enter a handle you control. Open any reported match at its source. A matching handle can belong to someone else.</li>
+  <li><strong>I need to keep a local report.</strong> <a href="https://github.com/soxoj/maigret">Maigret</a> documents HTML reports, a local web interface and standalone Windows builds. <a href="https://github.com/sherlock-project/sherlock">Sherlock Project</a> documents CSV and XLSX exports. Compare the <a href="/blog/username-search-controlled-study-2026.html#results">same 35 controls run across three tools</a> to see where their recorded results differed.</li>
+  <li><strong>I want to register a handle.</strong> <a href="https://instantusername.com/">Instant Username Search</a> checks availability across platforms. The platform's own sign-up or rename screen determines whether you can claim the name. A <a href="/blog/username-looks-free-but-says-taken.html">name may be reserved even when its public profile is missing</a>.</li>
+</ul>
 
 <h2>Why people look for a Sherlock alternative</h2>
 <p>Sherlock deserves its reputation. It is open source, fast, and it made "search one username across hundreds of sites" a one-line command. But four complaints come up again and again:</p>
 <ul>
-  <li><strong>Setup.</strong> You need Python, pip or pipx, and a terminal. That stops many people before they start, and it rules out most phones.</li>
+  <li><strong>Setup.</strong> Sherlock runs from a terminal. The project documents Python package and container installation, both of which require setup.</li>
   <li><strong>False positives.</strong> Some sites answer every request with a success page, so a simple check reports accounts that do not exist. We measured six of 24 platforms doing this in our <a href="/guides/why-username-checkers-report-fake-accounts.html">fake-match study</a>.</li>
   <li><strong>Blocking.</strong> Running from a cloud server or VPN gets you rate-limited or challenged on major platforms.</li>
   <li><strong>Plain output.</strong> A list of URLs, with no confidence, no grouping and no next step.</li>
@@ -48,12 +55,12 @@
   <div class="rank-top-copy">
     <span class="rank-badge">#1 Sherlock alternative</span>
     <h3>1. MyRecon: Sherlock's job, without Python</h3>
-    <p>MyRecon does what you came to Sherlock for, from an Android app or a browser tab. Type a handle and confirmed profiles appear as the sweep runs, each with a confidence label, and sites that could not be confirmed are listed as unknown with the reason instead of being counted as hits.</p>
-    <p>The Android app runs the sweep from your phone's own connection, which platforms block far less than the cloud and VPN addresses that trip up Sherlock. Results group accounts that look related and let you pivot to an email breach check in one tap.</p>
+    <p>MyRecon checks a username from an Android app or browser tab. The browser preview returns public profile leads and labels unresolved checks. Open each relevant profile before drawing a conclusion about ownership.</p>
+    <p>The Android app provides a native interface without a terminal setup. Both workflows depend on what the source platform shows at the time. The <a href="/pricing">current scan allowances</a> describe what the browser preview includes.</p>
     <ol class="rank-steps">
       <li>Install MyRecon from Google Play, or open myrecon.xyz.</li>
-      <li>Enter the same handle you would pass to Sherlock.</li>
-      <li>Open found profiles to confirm them; note the unknowns to check by hand.</li>
+      <li>Enter a handle you own or have permission to check.</li>
+      <li>Open the relevant profile links and note unresolved platforms for manual review.</li>
     </ol>
     <p class="rank-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_listicle_sherlock">Get MyRecon on Google Play</a> <a href="/#tool">or run it in your browser</a></p>
     <small>Free download · Android 11+ · Contains ads</small>
@@ -80,8 +87,8 @@
 <div class="rank-list">
   <article class="rank-card"><div class="rank-num">2</div><div>
     <h3><a href="https://github.com/soxoj/maigret">Maigret</a></h3>
-    <p>Maigret started as a Sherlock fork and is now its most capable successor: a much longer site list, parsing of profile pages for extra usernames and links, recursive search on what it finds, tag filters and HTML or PDF reports. Same setup cost as Sherlock, considerably more output.</p>
-    <dl class="rank-meta"><div><dt>Fixes</dt><dd>Coverage, plain output</dd></div><div><dt>Setup</dt><dd>Python CLI</dd></div><div><dt>Cost</dt><dd>Free, open source</dd></div></dl>
+    <p>Maigret began as a Sherlock fork. It has a larger documented site catalogue, tag filters and report formats including HTML and PDF. Its default check covers a subset of its catalogue. The project documents standalone Windows builds as well as Python installation.</p>
+    <dl class="rank-meta"><div><dt>Suited to</dt><dd>Local reports and filtering</dd></div><div><dt>Setup</dt><dd>Local CLI or web interface</dd></div><div><dt>Cost</dt><dd>Free, open source</dd></div></dl>
   </div></article>
   <article class="rank-card"><div class="rank-num">3</div><div>
     <h3><a href="https://whatsmyname.app/">WhatsMyName</a></h3>
@@ -127,12 +134,12 @@
 
 <h2>Sherlock vs the alternatives</h2>
 <table>
-  <caption>Sherlock alternatives compared on the four common complaints, as of 15 November 2026</caption>
-  <thead><tr><th>Tool</th><th>No Python?</th><th>Works on a phone?</th><th>Handles ambiguous results</th><th>Readable output</th></tr></thead>
+  <caption>Setup and output for Sherlock and seven username search alternatives</caption>
+  <thead><tr><th>Tool</th><th>Runs without installing Python?</th><th>Phone option</th><th>Result handling</th><th>Output</th></tr></thead>
   <tbody>
-    <tr><td>Sherlock (baseline)</td><td>No</td><td>Termux only</td><td>Limited</td><td>URL list</td></tr>
+    <tr><td>Sherlock Project</td><td>Container available</td><td>Terminal setup</td><td>Site rules and exclusions</td><td>Text, CSV and XLSX</td></tr>
     <tr><td>MyRecon</td><td>Yes</td><td>Yes, native app</td><td>Labels unknowns</td><td>Grouped cards</td></tr>
-    <tr><td>Maigret</td><td>No</td><td>Termux only</td><td>Better rules</td><td>HTML and PDF reports</td></tr>
+    <tr><td>Maigret</td><td>Standalone Windows build</td><td>Local web interface with setup</td><td>Site rules and filters</td><td>HTML and PDF reports</td></tr>
     <tr><td>WhatsMyName</td><td>Yes</td><td>Mobile browser</td><td>Per-site rules</td><td>Web table</td></tr>
     <tr><td>Blackbird</td><td>No</td><td>Termux only</td><td>Per-site rules</td><td>Export</td></tr>
     <tr><td>Social Analyzer</td><td>No</td><td>No</td><td>Scored</td><td>Local web UI</td></tr>
@@ -143,15 +150,15 @@
 
 <h2>Running Sherlock itself on Android</h2>
 <p>To run Sherlock itself on Android, install Termux, add Python, and install Sherlock with pipx or pip. Expect slower runs, Android pausing background sessions when you switch apps, and different rate-limit behavior between Wi-Fi and mobile data.</p>
-<p>That IP sensitivity is why MyRecon's Android app runs sweeps on the handset without Termux. Whichever tool you choose, treat every hit as a lead and confirm it with a second independent signal; our <a href="/blog/sherlock-vs-maigret-vs-myrecon.html">Sherlock vs Maigret vs MyRecon</a> article compares all three on the same handles.</p>
+<p>MyRecon's Android app offers a native interface without Termux. Whichever tool you choose, open the source profile and check a second independent signal where ownership matters. The <a href="/blog/sherlock-vs-maigret-vs-myrecon.html">Sherlock vs Maigret vs MyRecon comparison</a> covers all three workflows.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>What is the best Sherlock alternative?</h3>
-<p>If you want to skip Python and the terminal, we rank MyRecon first, and we publish it: it runs on Android and in the browser and labels results by confidence. If you want more depth from the command line, Maigret is the strongest open-source successor.</p>
+<p>MyRecon publishes this guide and ranks its browser preview first for a quick check of your own handle. Maigret is a fit when you need to keep a local report or filter a search by platform category.</p>
 <h3>Can I use Sherlock online without installing it?</h3>
 <p>Sherlock itself is a command-line program. Browser tools such as MyRecon give you a similar search without installing anything, and on Android you can also run Sherlock inside Termux. Readers searching on mobile keyboards occasionally spell it sherlok or sherlocq while looking for browser alternatives. WhatsMyName's web check also needs no install, but its site list has been frozen since the project was archived in November 2026.</p>
 <h3>Why does Sherlock show false positives?</h3>
 <p>Some sites return the same success page for any handle, and some change their pages after the detection rule was written. A tool only stays accurate if its site rules are maintained and it can say unknown when a response is ambiguous.</p>
 <h3>Is Maigret better than Sherlock?</h3>
-<p>Maigret checks many more sites, can extract extra identifiers from profiles and writes reports, so it is more thorough. Sherlock is simpler and faster to learn. Many people start with Sherlock and move to Maigret.</p>
+<p>Maigret offers a larger documented site catalogue and HTML or PDF reports. Sherlock suits a straightforward local list or spreadsheet export. Compare them on the same platforms before drawing conclusions about coverage.</p>
 <p>More rankings: <a href="/blog/best-username-search-apps.html">best username search apps</a>, <a href="/blog/best-osint-apps-for-android.html">best OSINT apps for Android</a>, <a href="/blog/best-email-osint-tools.html">best email OSINT tools</a> and <a href="/blog/best-deep-search-tools.html">best deep search tools</a>.</p>
