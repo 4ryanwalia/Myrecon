@@ -48,7 +48,7 @@ function walk(dir) {
               '@type': 'Article',
               headline: 'Is MyRecon legit? Six checks you can review',
               url: 'https://www.myrecon.xyz/is-myrecon-legit.html',
-              dateModified: '2026-11-28',
+              dateModified: '2026-11-30',
               isPartOf: { '@id': 'https://www.myrecon.xyz/#website' },
               author: { '@type': 'Person', '@id': 'https://www.myrecon.xyz/founder.html#person', name: 'Aryan Walia', url: 'https://www.myrecon.xyz/founder.html' },
               editor: { '@type': 'Person', '@id': 'https://www.myrecon.xyz/founder.html#person', name: 'Aryan Walia', url: 'https://www.myrecon.xyz/founder.html' },
