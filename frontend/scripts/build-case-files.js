@@ -36,6 +36,7 @@ const fs = require("fs");
 const path = require("path");
 const breachPageFooter = require('./breach-page-footer');
 const { caseStory, caseTargets, unknownMotive } = require('./breach-story');
+const { validDate } = require('./build-sitemap');
 
 const ROOT = path.join(__dirname, "..");
 const SRC_DIR = path.join(ROOT, "content", "case-files");
@@ -429,6 +430,8 @@ function index(all) {
   // distrust exactly that kind of headline figure.
   const sourceCount = all.reduce((s, c) => s + (c.sources || []).length, 0);
   const earliest = Math.min(...all.map((c) => Number(String(c.sortDate).slice(0, 4))));
+  // The question index was added on November 29. New case-file listings can move this date forward.
+  const dateModified = ['2026-11-29', ...all.map(c => validDate(c.published))].sort().at(-1);
 
   const card = (c) => `          <a class="guide-card cf-card" href="${BASE}/${c.slug}.html">
             <span class="cf-card-kicker">${esc(c.kicker || "Case file")}</span>
@@ -471,6 +474,7 @@ ${c.records ? `            <span class="cf-card-count">${esc(c.records)}</span>\
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         name: "Case Files",
+        dateModified,
         description,
         url,
         isPartOf: { "@id": `${SITE}/#website` },

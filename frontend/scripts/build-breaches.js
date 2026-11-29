@@ -791,6 +791,8 @@ function index(items, earlier = earlierArchiveEntries(items)) {
   const peak = Math.max(1, ...years.map(([, v]) => v.accounts));
 
   const url = `${SITE}/breaches/`;
+  // The November 22 editorial update added the incident and recovery entry points.
+  const dateModified = ['2026-11-22', ...items.map(breach => validDate(breach.AddedDate))].sort().at(-1);
   const description =
     `Browse ${items.length} data breach records with sourced dates, reported exposure and next steps. Check what each address count measures.`;
 
@@ -803,6 +805,7 @@ function index(items, earlier = earlierArchiveEntries(items)) {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         name: "The Breach Files",
+        dateModified,
         description,
         url,
         isPartOf: { "@id": `${SITE}/#website` },

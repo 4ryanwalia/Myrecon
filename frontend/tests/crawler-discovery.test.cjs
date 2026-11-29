@@ -194,6 +194,21 @@ test('all named and future crawlers share public access and protected-path rules
   assert.deepEqual(robots.match(/^Sitemap:.*$/gm), ['Sitemap: https://www.myrecon.xyz/sitemap-index.xml']);
 });
 
+test('recently revised public collections retain their content dates without Git', () => {
+  const root = path.resolve(__dirname, '..');
+  for (const [filename, minimum] of [
+    ['about.html', '2026-11-29'],
+    ['blog/index.html', '2026-11-28'],
+    ['breaches/index.html', '2026-11-22'],
+    ['breaches/case-files/index.html', '2026-11-29'],
+  ]) {
+    const file = path.join(root, filename);
+    const html = fs.readFileSync(file, 'utf8');
+    const date = lastmod(file, html, new Map(), { root, gitDateFor: () => '' });
+    assert.ok(date >= minimum, filename + ' lost its published revision date');
+  }
+});
+
 test('case-file question links resolve to sections in the incident reports', () => {
   const cases = path.resolve(__dirname, '../breaches/case-files');
   const index = fs.readFileSync(path.join(cases, 'index.html'), 'utf8');

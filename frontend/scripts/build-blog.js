@@ -286,6 +286,7 @@ function indexPage(articles) {
   const description = "Read sourced OSINT tool benchmarks, social media verification guides, breach analyses and step-by-step digital footprint cleanup checklists.";
   const collection = JSON.stringify({
     "@context": "https://schema.org", "@type": "CollectionPage", name: "MyRecon OSINT Research, Privacy & Tool Guides",
+    dateModified: articles[0].datePublished,
     description, url, isPartOf: { "@id": `${SITE}/#website` }, publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "MyRecon", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/img/og-image.png`, width: 1200, height: 630 } },
   }).replace(/</g, "\\u003c");
   const list = JSON.stringify({
