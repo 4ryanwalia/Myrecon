@@ -170,10 +170,13 @@ test('all named and future crawlers share public access and protected-path rules
   const robots = fs.readFileSync(path.resolve(__dirname, '../robots.txt'), 'utf8');
   const groups = [];
   let current = null;
-  for (const line of robots.split(/\r?\n/)) {
-    const match = line.replace(/#.*/, '').trim().match(/^(User-agent|Allow|Disallow):\s*(.*)$/i);
-    if (!match) continue;
+  for (const rawLine of robots.split(/\r?\n/)) {
+    const line = rawLine.replace(/#.*/, '').trim();
+    if (!line) continue;
+    const match = line.match(/^(User-agent|Allow|Disallow|Sitemap):\s*(.*)$/i);
+    assert.ok(match, 'Unexpected robots.txt directive: ' + line);
     const [, directive, value] = match;
+    if (directive.toLowerCase() === 'sitemap') continue;
     if (directive.toLowerCase() === 'user-agent') {
       if (!current || current.rules.length) { current = { agents: [], rules: [] }; groups.push(current); }
       current.agents.push(value.toLowerCase());
@@ -201,7 +204,9 @@ test('the agent discovery manifest advertises the read-only public breach catalo
   assert.equal(entry.url, site + '/data/v1/openapi.json');
   assert.equal(entry.type, 'application/json');
   assert.ok(entry.representativeQueries.length >= 2 && entry.representativeQueries.length <= 5);
-  assert.ok(fs.readFileSync(path.join(frontend, 'robots.txt'), 'utf8').includes('Agentmap: ' + site + manifestPath));
+  const config = JSON.parse(fs.readFileSync(path.join(frontend, 'vercel.json'), 'utf8'));
+  const homepageHeaders = config.headers.filter(rule => rule.source === '/').flatMap(rule => rule.headers);
+  assert.ok(homepageHeaders.some(header => header.key.toLowerCase() === 'link' && header.value === '<' + manifestPath + '>; rel="ard"'));
   assert.ok(fs.readFileSync(path.join(frontend, 'index.html'), 'utf8').includes('<link rel="ard" href="' + manifestPath + '">'));
   assert.ok(fs.readFileSync(path.join(frontend, 'llms.txt'), 'utf8').includes('](' + site + manifestPath + ')'));
   const { buildOpenApi } = require('../scripts/breach-api-openapi');
