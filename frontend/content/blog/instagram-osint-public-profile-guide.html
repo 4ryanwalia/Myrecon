@@ -5,7 +5,7 @@
   "description": "See why two Instagram URLs both returned HTTP 200 in our recorded check. Compare the profile evidence, then use the checklist to review your own account.",
   "category": "Social media OSINT",
   "datePublished": "2026-10-08",
-  "dateModified": "2026-11-28",
+  "dateModified": "2026-11-29",
   "keywords": [
     "instagram osint",
     "instagram osint tools",
@@ -48,7 +48,7 @@
 <h2 id="signed-out-check-november-2026">What does Instagram show a signed-out check now?</h2>
 <p>A generic page, whether or not the account exists. On 27 November 2026 at 23:33 UTC, MyRecon requested three profile addresses without signing in: Instagram's own @instagram account, the publisher's handle from the September check above, and a made-up control. All three returned HTTP 200, a page of about 537.6 KB titled only "Instagram", and no profile title or account record.</p>
 <table class="data-table"><caption>Signed-out requests, 27 November 2026, same connection and desktop browser user agent</caption><thead><tr><th scope="col">Requested handle</th><th scope="col">HTTP status</th><th scope="col">Page size</th><th scope="col">Profile evidence in the page</th></tr></thead><tbody><tr><th scope="row">instagram (real)</th><td>200</td><td>537,626 bytes</td><td>None: generic "Instagram" title</td></tr><tr><th scope="row">4ryanwalia (real)</th><td>200</td><td>537,632 bytes</td><td>None: generic "Instagram" title</td></tr><tr><th scope="row">zq5c1e9a0b7d33f (made up)</th><td>200</td><td>537,631 bytes</td><td>None: generic "Instagram" title</td></tr></tbody></table>
-<p>The same run of the frozen WhatsMyName rules found the same thing: its Instagram rule read a known, real account as missing (<a href="/whatsmyname-alternatives.html#how-many-whatsmyname-checks-still-work">replay results</a>). In September the publisher's page still named the handle. So in November 2026 any tool that reports Instagram as "found" or "not found" from a signed-out request is guessing. MyRecon reports Instagram as not confirmed for this reason.</p>
+<p>The same run of the frozen WhatsMyName rules found the same thing: its Instagram rule read a known, real account as missing (<a href="/whatsmyname-alternatives.html#how-many-whatsmyname-checks-still-work">replay results</a>). In September the publisher's page still named the handle. In the November run, an HTTP 200 alone could not distinguish any of the three handles. MyRecon leaves an Instagram result unconfirmed when the response lacks profile-specific evidence.</p>
 
 <h2 id="search-instagram-osint">How do you search Instagram for OSINT?</h2>
 <p>Start from a handle you are authorised to review, open its profile in a signed-out browser and in your normal session, and record what each view shows. Automated signed-out checks no longer separate real Instagram accounts from made-up ones, so a tool's Instagram result needs a manual look.</p>
@@ -61,10 +61,10 @@
 <p>A self-audit might ask whether a profile publishes a personal contact address, whether an old post discloses a routine, or whether your business links to the correct official account. These questions have actions you can complete. “Find everything about this person” has no sensible stopping point and encourages collecting information that does not serve the review.</p>
 <p>Write down the account and purpose you are authorised to review. Choose a small set of visible fields and a follow-up date. You do not need a follower database or a copy of every post to decide whether your own biography needs editing.</p>
 
-<h2>Can OSINT see a private Instagram account?</h2>
-<p>No. On a private account, posts and the follower and following lists are shown only to followers the owner approves, and public-source research cannot get around that. A stranger sees only the profile basics Instagram shows everyone, such as the username and profile photo. Any site or app claiming to run an OSINT Instagram private account bypass is not doing open-source research, so treat that claim as a warning sign.</p>
-<p>Open your account in a signed-out browser if Instagram permits it, then compare that view with your normal app session. A login prompt is an access limitation, not evidence that the account is private. Content visible to you as an approved follower is not automatically public to a stranger.</p>
-<p>Meta's <a href="https://about.fb.com/news/2021/07/instagram-safe-and-private-for-young-people/" rel="noopener noreferrer">explanation of private accounts</a> describes controlling who can see or respond to account content. Treat the current app and <a href="https://help.instagram.com/" rel="noopener noreferrer">Instagram Help Center</a> as the source for available settings. A privacy change does not remove copies someone already saved or material published on another site.</p>
+<h2 id="can-osint-see-a-private-instagram-account">Can OSINT see a private Instagram account?</h2>
+<p>Public-source tools cannot access private posts, Stories or Reels. <a href="https://about.fb.com/news/2021/07/instagram-safe-and-private-for-young-people/">Meta explains that those are visible to approved followers</a>. A private profile can still be discoverable by its username or profile link. Instagram distinguishes <a href="https://help.instagram.com/347751748650214">public profile fields and follower counts</a> from access to posts and individual connections.</p>
+<p>When checking your own account, record the visible field and the viewing context. A login prompt leaves the signed-out view unresolved. Your own signed-in view establishes what you can see as the owner. Saved copies, older search results and content on other pages need their own checks.</p>
+<p>Use the <a href="/blog/instagram-privacy-self-audit.html#find-private-instagram-profile">private-profile visibility checklist</a> to compare these views after a setting change.</p>
 
 <h2>Review exposure in three passes</h2>
 <ol>
