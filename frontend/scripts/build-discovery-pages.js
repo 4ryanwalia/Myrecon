@@ -297,14 +297,14 @@ const footprintBody = fs.readFileSync(path.join(root, 'content/discovery/digital
 
 buildDiscoveryPage({
   title: 'Digital Footprint Checker & Exposure Audit | MyRecon',
-  description: 'Audit your digital footprint by email and public handle. Review breach exposure, verify old accounts and follow practical cleanup steps.',
+    description: 'Check your digital footprint by email or username. Review public contact details, breach records and old accounts, then choose the right cleanup step.',
   keywords: 'digital footprint checker, free digital footprint checker, digital footprint audit, online presence checker, check digital footprint free, personal privacy audit, footprint cleanup checklist',
   url: `${site}/digital-footprint-checker.html`,
   outFileName: 'digital-footprint-checker.html',
   crumbLabel: 'Digital footprint checker',
   questions: footprintQuestions,
   bodyHtml: footprintBody,
-  modifiedAt: '2026-11-27',
+    modifiedAt: '2026-11-29',
 });
 
 // 4. Reverse username lookup discovery page
