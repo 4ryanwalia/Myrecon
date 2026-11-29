@@ -5,7 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { toUrlPath, validDate, lastmod, collectEntries, renderSitemap, buildSitemap } = require('../scripts/build-sitemap.js');
 const { buildLlms } = require('../scripts/build-llms.js');
-const { buildResearchMarkdown } = require('../scripts/build-research-markdown.js');
+const { buildPublicMarkdown } = require('../scripts/build-public-markdown.js');
 const { getPageMetadata } = require('../scripts/build-html-sitemap.js');
 const { datasetSchemas } = require('../scripts/dataset-schema.js');
 
@@ -63,7 +63,10 @@ test('research Markdown is discoverable and preserves the published study eviden
     const htmlPath = `${file}.html`;
     write(root, htmlPath, fs.readFileSync(path.join(source, htmlPath), 'utf8'));
   }
-  buildResearchMarkdown(root);
+  for (const { file } of pages.filter(page => page.file.startsWith('blog/'))) {
+    write(root, `content/${file}.html`, fs.readFileSync(path.join(source, `content/${file}.html`), 'utf8'));
+  }
+  buildPublicMarkdown(root);
   for (const { file, canonical, evidence, download } of pages) {
     const route = `/${file}.md`;
     const htmlHeaders = config.headers.find(rule => rule.source === canonical)?.headers;
@@ -80,6 +83,33 @@ test('research Markdown is discoverable and preserves the published study eviden
     assert.match(text, /^\| --- /m);
     assert.doesNotMatch(text, /googletagmanager|<script\b|<form\b|\]\(\/|\]\(#/i);
   }
+});
+
+test('public articles advertise Markdown and retired or noindex copies are removed', t => {
+  const root = fixture(t);
+  const canonical = '/blog/example.html';
+  const article = `<head><link rel="canonical" href="${site}${canonical}"></head><main id="main"><article class="article"><h1>Example article</h1><p><a href="/test.html">Source link</a></p><form>Private input</form></article></main>`;
+  const html = write(root, 'blog/example.html', article);
+  const retired = write(root, 'blog/retired.md', 'Previously published');
+  write(root, 'research/index.html', `<head><link rel="canonical" href="${site}/research/"></head><main id="main"><h1>Research</h1></main>`);
+  write(root, 'llms.txt', '# MyRecon\n\n<!-- BEGIN GENERATED BLOG LINKS -->\n<!-- END GENERATED BLOG LINKS -->\n');
+  write(root, 'content/blog/example.html', '<!-- {"headline":"Example article","description":"Example description","dateModified":"2026-10-08"} -->');
+
+  buildPublicMarkdown(root);
+  const markdown = path.join(root, 'blog/example.md');
+  assert.ok(!fs.existsSync(retired));
+  assert.match(fs.readFileSync(html, 'utf8'), /<link rel="alternate" type="text\/markdown" href="\/blog\/example\.md">/);
+  assert.match(fs.readFileSync(html, 'utf8'), /<link rel="describedby" href="\/llms\.txt">/);
+  const text = fs.readFileSync(markdown, 'utf8');
+  assert.ok(text.includes(`[Original page](${site}${canonical})`));
+  assert.ok(text.includes(`[Source link](${site}/test.html)`));
+  assert.ok(!text.includes('Private input'));
+  assert.ok(buildLlms(root).includes(`[Markdown](${site}/blog/example.md)`));
+
+  fs.writeFileSync(html, article.replace('</head>', '<meta name="robots" content="noindex"></head>'));
+  buildPublicMarkdown(root);
+  assert.ok(!fs.existsSync(markdown));
+  assert.ok(!buildLlms(root).includes('/blog/example'));
 });
 
 test('directory metadata preserves punctuation and decodes one layer of HTML entities', t => {

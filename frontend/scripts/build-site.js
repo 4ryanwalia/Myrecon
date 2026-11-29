@@ -88,7 +88,7 @@ require('./enrich-story-experience');
 require('./canonicalize-links').canonicalizeLinks(ROOT);
 // Last, so headings added by the enhancers above get an id too.
 require('./anchor-headings').run();
-require('./build-research-markdown').buildResearchMarkdown(ROOT);
+require('./build-public-markdown').buildPublicMarkdown(ROOT);
 require('./build-llms').buildLlms(ROOT);
 
 const changed = changedHtmlPaths(before, publicHtmlHashes());

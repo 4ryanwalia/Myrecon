@@ -1,6 +1,6 @@
 /* Keep the optional llms.txt navigation aligned with published canonical pages.
  * This convention is not a search ranking or AI recommendation requirement.
- * Run after generating the blog and research Markdown downloads.
+ * Run after generating the blog and public Markdown downloads.
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -37,7 +37,7 @@ function normalizeInternalLinks(markdown, root = ROOT) {
   });
 }
 
-function blogLinks(root = ROOT) {
+function publicBlogArticles(root = ROOT) {
   const source = path.join(root, 'content', 'blog');
   if (!fs.existsSync(source)) return [];
   const records = [];
@@ -55,10 +55,9 @@ function blogLinks(root = ROOT) {
     const route = toUrlPath(file, html, root);
     if (!route || fileForUrl(route, root) !== file) throw new Error(`${filename}: article must have its own local canonical`);
     if (!meta.headline || !meta.description) throw new Error(`${filename}: article headline and description are required`);
-    records.push({ route, title: meta.headline, description: String(meta.description).replace(/\s+/g, ' ').trim(), date: validDate(meta.dateModified) });
+    records.push({ file, route, title: meta.headline, description: String(meta.description).replace(/\s+/g, ' ').trim(), date: validDate(meta.dateModified) });
   }
-  return records.sort((a, b) => b.date.localeCompare(a.date) || a.route.localeCompare(b.route))
-    .map(article => `- [${markdownLabel(article.title)}](${SITE}${article.route}): ${article.description}`);
+  return records.sort((a, b) => b.date.localeCompare(a.date) || a.route.localeCompare(b.route));
 }
 
 function buildLlms(root = ROOT) {
@@ -69,7 +68,11 @@ function buildLlms(root = ROOT) {
   if (begin < 0 || finish < begin || original.indexOf(START, begin + START.length) >= 0 || original.indexOf(END, finish + END.length) >= 0) {
     throw new Error('llms.txt needs exactly one ordered generated blog-links block');
   }
-  const links = blogLinks(root);
+  const links = publicBlogArticles(root).map(article => {
+    const markdownRoute = article.route.replace(/\.html$/, '.md');
+    const alternate = fs.existsSync(article.file.replace(/\.html$/, '.md')) ? ` [Markdown](${SITE}${markdownRoute})` : '';
+    return `- [${markdownLabel(article.title)}](${SITE}${article.route}): ${article.description}${alternate}`;
+  });
   const next = normalizeInternalLinks(original.slice(0, begin + START.length) + '\n' + links.join('\n') + '\n' + original.slice(finish), root);
   if (original !== next) fs.writeFileSync(target, next, 'utf8');
   console.log(`[llms] ${links.length} article links; public canonical navigation refreshed`);
@@ -77,4 +80,4 @@ function buildLlms(root = ROOT) {
 }
 
 if (require.main === module) buildLlms();
-module.exports = { normalizeInternalLinks, blogLinks, buildLlms };
+module.exports = { normalizeInternalLinks, publicBlogArticles, buildLlms };

@@ -42,6 +42,10 @@ test('submits only URLs whose public HTML or redirect changed', () => {
     fs.writeFileSync(path.join(after, 'parameter.html'), '<title>Parameter changed</title><script src="/assets/js/app.js?mode=new"></script>');
     fs.writeFileSync(path.join(before, 'metadata.html'), '<title>Old title</title><script src="/assets/js/app.js?v=33aabbccdd"></script>');
     fs.writeFileSync(path.join(after, 'metadata.html'), '<title>New title</title><script src="/assets/js/app.js?v=4a5a5a5a5a"></script>');
+    const article = '<head><title>Article</title></head><main>Original report</main>';
+    const discovery = '  <link rel="alternate" type="text/markdown" href="/blog/guide.md">\n  <link rel="describedby" href="/llms.txt">\n';
+    fs.writeFileSync(path.join(before, 'article.html'), article);
+    fs.writeFileSync(path.join(after, 'article.html'), article.replace('</head>', discovery + '</head>'));
     fs.writeFileSync(path.join(after, 'guides', 'new.html'), '<title>New</title><link rel="canonical" href="https://www.myrecon.xyz/guides/new">');
     fs.writeFileSync(path.join(after, 'content', 'fragment.html'), '<title>Fragment</title>');
     const stableRedirect = { source: '/same', destination: '/guides/' };
