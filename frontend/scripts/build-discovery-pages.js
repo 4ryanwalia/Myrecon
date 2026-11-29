@@ -522,6 +522,7 @@ const emailBody = `<main id="main" class="container prose discovery-page">
     <h2 id="reading-registration-signals">How to read a registration signal</h2>
     <p>A registration check looks at how a service answers when asked about an address, usually on its sign-up or password-reset screen. If the answer differs for a registered address, that difference is the signal. It is good evidence that an account exists. It is not proof of who controls the account today.</p>
     <p>Services change these screens without notice, and many rate-limit or block automated requests. MyRecon reports those as unresolved and counts them, so a partial run never reads as "no accounts". A service that is missing from the results means the lookup found no evidence there, not that no account exists.</p>
+    <p>If this started with a verification email you didn't request, follow the <a href="/blog/someone-used-my-email-to-create-an-account.html">guide to unexpected sign-up emails</a> to check the message and contact the service safely.</p>
   </section>
   <section>
     <h2 id="email-lookup-compared">How this compares with other email lookup tools</h2>
