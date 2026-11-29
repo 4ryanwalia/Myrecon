@@ -1,0 +1,50 @@
+<!--
+{
+  "title": "Does GitHub Hide Your Email in Old Commits? | MyRecon",
+  "headline": "Does making my GitHub email private remove it from old commits?",
+  "description": "GitHub email privacy affects new activity. Check your own Git history for old author and committer addresses and set up a no-reply address for future commits.",
+  "category": "Privacy",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30"
+}
+-->
+<p class="lead">Turning on <em>Keep my email addresses private</em> on GitHub won't remove an email stored in an old commit. GitHub uses a no-reply address for new commits you make through its website with that setting enabled. For new commits from your terminal, set the address in Git too.</p>
+
+<h2 id="what-changes">Which GitHub email setting affects which commits?</h2>
+<div class="editorial-table-wrap" tabindex="0" role="region" aria-label="GitHub and Git email settings compared">
+  <table>
+    <caption>Where to change the address you use going forward</caption>
+    <thead><tr><th scope="col">Where you commit</th><th scope="col">What controls the email address</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">GitHub website</th><td>Enable email address privacy in <strong>Settings → Emails</strong>. GitHub uses its no-reply address for new commits you author in the web interface.</td></tr>
+      <tr><th scope="row">Terminal or a local Git client</th><td>Set your commit address in Git. A repository-specific <code>user.email</code> overrides your global setting for that project.</td></tr>
+      <tr><th scope="row">A commit already exists</th><td>The author and committer addresses already recorded in the commit remain in that commit. Check the repository history separately.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>GitHub documents both settings in <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address">Setting your commit email address</a>.</p>
+
+<h2 id="check-your-own-commits">How can I check my own repository for an old email address?</h2>
+<p>In your local checkout, review the ten most recent commits reachable from the current branch. Each line shows the shortened commit ID, author email, then committer email. Check both fields on commits you made or committed yourself. The output stays in your terminal. Keep it private if it includes an address you want to protect.</p>
+<pre><code>git log -n 10 --format='%h | %ae | %ce'</code></pre>
+<p>Ten commits are a starting point. To review older history or other branches you have locally, remove <code>-n 10</code> and add <code>--all</code>. This covers local references, including remote branches already fetched into your checkout. It cannot tell you what copies another person has retained. See <a href="https://git-scm.com/docs/pretty-formats">Git's format reference</a> for <code>%ae</code> and <code>%ce</code>.</p>
+
+<h2 id="use-a-github-noreply-address">How do I use a GitHub no-reply address from my terminal?</h2>
+<ol>
+  <li>In <strong>Settings → Emails</strong>, copy the no-reply address GitHub shows for your account. GitHub explains the formats in its <a href="https://docs.github.com/en/account-and-profile/reference/email-addresses-reference">email address reference</a>.</li>
+  <li>In the project directory, replace <code>YOUR_GITHUB_NOREPLY_ADDRESS</code> with the value you copied. This sets the address for that clone.</li>
+</ol>
+<pre><code>git config --local user.email "YOUR_GITHUB_NOREPLY_ADDRESS"
+git config --get user.email</code></pre>
+<p>After making your next commit, check its author and committer email with <code>git show -s --format='%ae | %ce' HEAD</code> before pushing. If you work in multiple clones, check each one that matters.</p>
+<p>GitHub's optional <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address">private email push block</a> checks the author email on the most recent commit during a command-line push. Keep the history review separate if your push contains older commits.</p>
+
+<h2 id="local-example">A two-commit example you can check</h2>
+<p>On 30 November 2026, we made two empty commits in a local repository with no remote. We changed <code>user.email</code> between commits, then read back both fields. The test addresses are placeholders.</p>
+<pre><code>Second example | new-address@example.invalid | new-address@example.invalid
+Original example | old-address@example.invalid | old-address@example.invalid</code></pre>
+<p>The new setting appeared on the second commit. The first still held the old address in both fields. GitHub's privacy setting governs its own web commits. This local exercise illustrates why changing Git configuration alone leaves old commits intact.</p>
+
+<h2 id="if-your-email-is-already-public">What if my email is already in public Git history?</h2>
+<p>Set the address you want to use for future commits first. If old public commits still matter, discuss the specific repository and commit IDs with its maintainers before any history rewrite. Rewriting history changes commit IDs and can affect pull requests, branches, forks, and collaborators' clones. A rewrite also leaves copies that other people already downloaded. GitHub explains these effects in <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">its guidance on sensitive data in repositories</a>.</p>
+<p>Check your profile bio, README, and public contact fields separately. Use the <a href="/find/github-profile">GitHub public profile guide</a> to review what is visible today and the <a href="/digital-footprint-checker.html">digital footprint checker</a> for a broader personal audit.</p>
