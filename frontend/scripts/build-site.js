@@ -2,7 +2,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
-const { normalizeAnalyticsBootstrap } = require('./install-google-tag');
+const { normalizeDiscoveryHtml } = require('./normalize-discovery-html');
 
 const ROOT = path.resolve(__dirname, '..');
 const SKIP_DIRS = new Set(['.git', '.vercel', 'content', 'data', 'node_modules', 'scripts']);
@@ -12,13 +12,6 @@ const SKIP_DIRS = new Set(['.git', '.vercel', 'content', 'data', 'node_modules',
  * publish an honest lastmod when a generator changes a rendered page without
  * changing that generated HTML file in Git.
  */
-function normalizeAssetUrls(html) {
-  return html.replace(
-    /\b(src|href)=(['"])\/assets\/(?:optimized\/)?(css|js)\/([\w-]+)(?:\.[a-f0-9]{12})?\.(css|js)(?:\?[^'"]*)?\2/g,
-    '$1=$2/assets/$3/$4.$5$2'
-  );
-}
-
 function publicHtmlHashes(dir = ROOT, hashes = new Map()) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name.startsWith('.') || SKIP_DIRS.has(entry.name)) continue;
@@ -26,7 +19,7 @@ function publicHtmlHashes(dir = ROOT, hashes = new Map()) {
     if (entry.isDirectory()) publicHtmlHashes(full, hashes);
     else if (entry.name.endsWith('.html')) {
       const rel = path.relative(ROOT, full).split(path.sep).join('/');
-      const normalized = normalizeAssetUrls(normalizeAnalyticsBootstrap(fs.readFileSync(full, 'utf8')));
+      const normalized = normalizeDiscoveryHtml(fs.readFileSync(full, 'utf8'));
       hashes.set(rel, crypto.createHash('sha256').update(normalized).digest('hex'));
     }
   }

@@ -34,6 +34,14 @@ test('submits only URLs whose public HTML or redirect changed', () => {
     fs.writeFileSync(path.join(after, 'guides', 'index.html'), unchanged + attribution.replace('.js">', '.js" defer>'));
     fs.writeFileSync(path.join(before, 'guides', 'privacy.html'), '<title>Privacy</title><link rel="canonical" href="https://www.myrecon.xyz/guides/privacy">old');
     fs.writeFileSync(path.join(after, 'guides', 'privacy.html'), '<title>Privacy</title><link rel="canonical" href="https://www.myrecon.xyz/guides/privacy">new');
+    fs.writeFileSync(path.join(before, 'shared-shell.html'), '<title>Shared shell</title><script src="/assets/js/app.js?v=33aabbccdd" defer></script><link rel="stylesheet" href="/assets/css/styles.css?v=1">');
+    fs.writeFileSync(path.join(after, 'shared-shell.html'), '<title>Shared shell</title><script src="/assets/js/app.js?v=4a5a5a5a5a" defer></script><link rel="stylesheet" href="/assets/optimized/css/styles.aabbccddee00.css">');
+    fs.writeFileSync(path.join(before, 'another-script.html'), '<title>Script changed</title><script src="/assets/js/first.js?v=33aabbccdd"></script>');
+    fs.writeFileSync(path.join(after, 'another-script.html'), '<title>Script changed</title><script src="/assets/js/second.js?v=4a5a5a5a5a"></script>');
+    fs.writeFileSync(path.join(before, 'parameter.html'), '<title>Parameter changed</title><script src="/assets/js/app.js?mode=old"></script>');
+    fs.writeFileSync(path.join(after, 'parameter.html'), '<title>Parameter changed</title><script src="/assets/js/app.js?mode=new"></script>');
+    fs.writeFileSync(path.join(before, 'metadata.html'), '<title>Old title</title><script src="/assets/js/app.js?v=33aabbccdd"></script>');
+    fs.writeFileSync(path.join(after, 'metadata.html'), '<title>New title</title><script src="/assets/js/app.js?v=4a5a5a5a5a"></script>');
     fs.writeFileSync(path.join(after, 'guides', 'new.html'), '<title>New</title><link rel="canonical" href="https://www.myrecon.xyz/guides/new">');
     fs.writeFileSync(path.join(after, 'content', 'fragment.html'), '<title>Fragment</title>');
     const stableRedirect = { source: '/same', destination: '/guides/' };
@@ -56,10 +64,13 @@ test('submits only URLs whose public HTML or redirect changed', () => {
       { source: '/old/:slug*', destination: '/guides/:slug*' },
     ]);
     assert.deepEqual(renderedChangedUrls(before, after), [
+      'https://www.myrecon.xyz/another-script.html',
       'https://www.myrecon.xyz/guides/new',
       'https://www.myrecon.xyz/guides/privacy',
+      'https://www.myrecon.xyz/metadata.html',
       'https://www.myrecon.xyz/new-rule',
       'https://www.myrecon.xyz/old-guide',
+      'https://www.myrecon.xyz/parameter.html',
       'https://www.myrecon.xyz/removed-rule',
       'https://www.myrecon.xyz/status-change',
     ]);

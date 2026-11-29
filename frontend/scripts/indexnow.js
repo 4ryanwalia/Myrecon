@@ -27,7 +27,7 @@
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("node:child_process");
-const { normalizeAnalyticsBootstrap } = require("./install-google-tag");
+const { normalizeDiscoveryHtml } = require("./normalize-discovery-html");
 
 const HOST = "www.myrecon.xyz";
 const ENDPOINT = "https://api.indexnow.org/indexnow";
@@ -131,7 +131,7 @@ function renderedChangedUrls(beforeRoot, afterRoot) {
   });
   const urls = new Set(changedRedirectUrls(...configs));
   for (const file of new Set([...before.keys(), ...after.keys()])) {
-    if (normalizeAnalyticsBootstrap(before.get(file)) === normalizeAnalyticsBootstrap(after.get(file))) continue;
+    if (normalizeDiscoveryHtml(before.get(file)) === normalizeDiscoveryHtml(after.get(file))) continue;
     for (const html of [before.get(file), after.get(file)]) {
       if (!html) continue;
       const url = publicUrl(`frontend/${file}`, html);
