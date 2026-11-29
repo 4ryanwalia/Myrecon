@@ -1,6 +1,8 @@
 /* The shared pen traces the rendered font. Reserved heading slots never reflow. */
 (() => {
   'use strict';
+  // Keep the HTML heading visible without starting the pen or showing its pause button.
+  if (matchMedia('(hover: none) and (pointer: coarse)').matches) return;
   const title=document.querySelector('.hero-rotating-title');
   if(!title)return;
   const slots=[...title.querySelectorAll('[data-hero-slot]')],toggle=document.querySelector('.hero-rotate-toggle');

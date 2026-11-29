@@ -1,6 +1,8 @@
 /* Red ink is decorative: never captures clicks, focuses fields, or starts a search. */
 (() => {
   'use strict';
+  // The touch homepage uses the static heading and lookup controls.
+  if (matchMedia('(hover: none) and (pointer: coarse)').matches) return;
   if(document.querySelector('#red-ink')) return;
   const media=matchMedia('(prefers-reduced-motion: reduce)'),host=document.createElement('div');
   host.id='red-ink';host.setAttribute('aria-hidden','true');
