@@ -62,9 +62,11 @@ jobs:
           before_dir="$RUNNER_TEMP/myrecon-before-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git worktree add --detach "$before_dir" "$BEFORE"
           pushd "$before_dir/frontend"
+          npm ci --no-audit --no-fund
           node scripts/build-site.js
           popd
           pushd frontend
+          npm ci --no-audit --no-fund
           node scripts/build-site.js
           popd
           node frontend/scripts/indexnow.js --rendered-changes "$before_dir/frontend" "$GITHUB_WORKSPACE/frontend"

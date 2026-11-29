@@ -5,6 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { toUrlPath, validDate, lastmod, collectEntries, renderSitemap, buildSitemap } = require('../scripts/build-sitemap.js');
 const { buildLlms } = require('../scripts/build-llms.js');
+const { buildResearchMarkdown } = require('../scripts/build-research-markdown.js');
 const { getPageMetadata } = require('../scripts/build-html-sitemap.js');
 const { datasetSchemas } = require('../scripts/dataset-schema.js');
 
@@ -45,6 +46,39 @@ test('the research catalog links each dataset to its source and CSV', () => {
     const csv = dataset.distribution.find(file => file.encodingFormat === 'text/csv');
     const file = path.join(root, new URL(csv.contentUrl).pathname);
     assert.ok(fs.statSync(file).isFile());
+  }
+});
+
+test('research Markdown is discoverable and preserves the published study evidence', t => {
+  const source = path.resolve(__dirname, '..');
+  const root = fixture(t);
+  const pages = [
+    { file: 'research/index', canonical: '/research/', evidence: '660 paired observations', download: 'username-tool-repeatability-november-2026.csv' },
+    { file: 'blog/username-search-benchmark-research', canonical: '/blog/username-search-benchmark-research.html', evidence: 'HTTP-status baseline compared with the official API reference', download: 'username-http-status-controls-november-2026.csv' },
+    { file: 'blog/username-search-controlled-study-2026', canonical: '/blog/username-search-controlled-study-2026.html', evidence: 'All 35 controls per tool', download: 'username-controls-2026-11-01/' },
+  ];
+  const config = JSON.parse(fs.readFileSync(path.join(source, 'vercel.json'), 'utf8'));
+  const llms = fs.readFileSync(path.join(source, 'llms.txt'), 'utf8');
+  for (const { file } of pages) {
+    const htmlPath = `${file}.html`;
+    write(root, htmlPath, fs.readFileSync(path.join(source, htmlPath), 'utf8'));
+  }
+  buildResearchMarkdown(root);
+  for (const { file, canonical, evidence, download } of pages) {
+    const route = `/${file}.md`;
+    const htmlHeaders = config.headers.find(rule => rule.source === canonical)?.headers;
+    assert.ok(htmlHeaders?.some(header => header.key === 'Link' && header.value.includes(`<${route}>; rel="alternate"; type="text/markdown"`)));
+    const textHeaders = config.headers.find(rule => new RegExp(`^${rule.source}$`).test(route) && rule.headers.some(header => header.value.startsWith('text/markdown')))?.headers;
+    assert.ok(textHeaders?.some(header => header.key === 'X-Robots-Tag' && header.value === 'noindex'));
+    assert.ok(llms.includes(`](${site}${route})`));
+
+    const text = fs.readFileSync(path.join(root, `${file}.md`), 'utf8');
+    assert.match(text, /^# /);
+    assert.ok(text.includes(`](${site}${canonical})`));
+    assert.ok(text.includes(evidence));
+    assert.ok(text.includes(download));
+    assert.match(text, /^\| --- /m);
+    assert.doesNotMatch(text, /googletagmanager|<script\b|<form\b|\]\(\/|\]\(#/i);
   }
 });
 

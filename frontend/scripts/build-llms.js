@@ -1,6 +1,6 @@
 /* Keep the optional llms.txt navigation aligned with published canonical pages.
  * This convention is not a search ranking or AI recommendation requirement.
- * Run after build-blog.js: node scripts/build-llms.js
+ * Run after generating the blog and research Markdown downloads.
  */
 const fs = require('node:fs');
 const path = require('node:path');
