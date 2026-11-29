@@ -1,9 +1,10 @@
 const { normalizeAnalyticsBootstrap } = require('./install-google-tag');
+const { normalizePublisherLogo } = require('./publisher-logo');
 
 // IndexNow and sitemap dates compare the document's content. Asset cache
-// versions and generated links to identical Markdown do not change it.
+// versions, publisher artwork, and links to identical Markdown do not change it.
 function normalizeDiscoveryHtml(html) {
-  return normalizeAnalyticsBootstrap(html)?.replace(
+  return normalizeAnalyticsBootstrap(normalizePublisherLogo(html))?.replace(
     /(\s(?:src|href)\s*=\s*)(['"])\/assets\/(?:optimized\/)?(css|js)\/([\w-]+)(?:\.[a-f0-9]{12})?\.\3(?:\?v=(?:[a-f0-9]{10}|\d+))?\2/g,
     '$1$2/assets/$3/$4.$3$2'
   ).replace(

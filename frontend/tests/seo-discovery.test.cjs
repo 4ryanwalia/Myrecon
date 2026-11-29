@@ -649,8 +649,32 @@ test('5-pillar SEO regression: zero duplicate assets, 40-60 char titles, 110-160
 
   const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const indexSchemas = [...indexHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
-  const orgNode = indexSchemas.flatMap(s => s['@graph'] || [s]).find(n => n['@type'] === 'Organization');
-  assert.ok(Array.isArray(orgNode.sameAs) && orgNode.sameAs.length >= 2, 'index.html Organization JSON-LD must include sameAs links');
+  const homeNodes = indexSchemas.flatMap(s => s['@graph'] || [s]);
+  const orgNode = homeNodes.find(n => n['@type'] === 'Organization');
+  const website = homeNodes.find(n => n['@type'] === 'WebSite');
+  const browserApp = homeNodes.find(n => n['@type'] === 'WebApplication');
+  assert.equal(orgNode.name, website.name);
+  assert.equal(orgNode.alternateName, website.alternateName);
+  assert.equal(website.publisher['@id'], orgNode['@id']);
+  assert.equal(aboutPageNode.mainEntity['@id'], orgNode['@id']);
+  assert.equal(homeNodes.find(n => n['@type'] === 'WebPage').mainEntity['@id'], browserApp['@id']);
+  assert.equal(browserApp.publisher['@id'], orgNode['@id']);
+  const mark = fs.readFileSync(path.join(root, new URL(orgNode.logo.url).pathname));
+  assert.equal(mark.readUInt32BE(16), orgNode.logo.width);
+  assert.equal(mark.readUInt32BE(20), orgNode.logo.height);
+  assert.ok(orgNode.logo.width >= 112 && orgNode.logo.height >= 112);
+
+  const source = aboutSchemas.flatMap(s => s['@graph'] || [s]).find(n => n['@type'] === 'SoftwareSourceCode');
+  assert.equal(source.codeRepository, 'https://github.com/4ryanwalia/Myrecon');
+  assert.equal(browserApp.isBasedOn['@id'], source['@id']);
+  assert.equal(source.author['@id'], orgNode['@id']);
+  const appPageHtml = fs.readFileSync(path.join(root, 'app.html'), 'utf8');
+  const appNodes = [...appPageHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  const androidApp = appNodes.find(n => n['@type'] === 'MobileApplication');
+  assert.equal(appNodes.find(n => n['@type'] === 'WebPage').mainEntity['@id'], androidApp['@id']);
+  assert.equal(androidApp.publisher['@id'], orgNode['@id']);
+  assert.equal(androidApp.sameAs, `https://play.google.com/store/apps/details?id=${androidApp.identifier}`);
+  assert.equal(androidApp.installUrl, androidApp.sameAs);
 
   const dirHtml = fs.readFileSync(path.join(root, 'directory.html'), 'utf8');
   assert.ok(dirHtml.includes('id="videos"'), 'directory.html must include dedicated #videos cluster');

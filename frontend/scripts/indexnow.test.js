@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { publicUrl, renderedChangedUrls } = require('./indexnow');
+const { normalizePublisherLogo } = require('./publisher-logo');
 
 test('uses clean canonical URLs and directory roots', () => {
   assert.equal(publicUrl('frontend/find/github-profile.html', '<title>GitHub</title><link href="https://www.myrecon.xyz/find/github-profile" rel="canonical">'), 'https://www.myrecon.xyz/find/github-profile');
@@ -18,6 +19,19 @@ test('does not submit private, excluded, or external pages', () => {
   assert.equal(publicUrl('frontend/account.html', '<title>Account</title><meta content="noindex, follow" name="robots">'), null);
   assert.equal(publicUrl('frontend/other.html', '<title>Other</title><link rel="canonical" href="https://example.com/">'), null);
   assert.equal(publicUrl('frontend/fragment.html', '<p>Fragment</p>'), null);
+});
+
+test('publisher logo normalization retains the article image', () => {
+  const legacy = 'https://www.myrecon.xyz/assets/img/og-image.png';
+  const schema = {
+    '@type': 'Article', image: legacy,
+    publisher: { '@type': 'Organization', '@id': 'https://www.myrecon.xyz/#organization', logo: { '@type': 'ImageObject', url: legacy } },
+  };
+  const source = `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
+  const result = JSON.parse(normalizePublisherLogo(source).match(/>(.*)<\/script>/)[1]);
+  assert.equal(result.image, legacy);
+  assert.equal(result.publisher.logo.url, 'https://www.myrecon.xyz/assets/img/brand-logo-192.png');
+  assert.equal(result.publisher.logo.width, 192);
 });
 
 test('submits only URLs whose public HTML or redirect changed', () => {

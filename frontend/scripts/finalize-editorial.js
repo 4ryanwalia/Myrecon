@@ -1,6 +1,7 @@
 /* Resolve consolidated links after every article generator, before sitemap output. */
 const fs = require('node:fs');
 const path = require('node:path');
+const { normalizePublisherLogo } = require('./publisher-logo');
 const root = path.resolve(__dirname, '..');
 const redirects = JSON.parse(fs.readFileSync(path.join(root, 'content/editorial-redirects.json'), 'utf8'));
 function destination(href) {
@@ -62,7 +63,7 @@ function walk(dir) {
         };
         text = text.replace('</head>', `<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);
       }
-      const next = text.replace(/[ \t]+$/gm, '');
+      const next = normalizePublisherLogo(text).replace(/[ \t]+$/gm, '');
       if (next !== original) writeWithRetry(file, next);
     }
   }
