@@ -492,6 +492,16 @@ ${c.records ? `            <span class="cf-card-count">${esc(c.records)}</span>\
 ${sourceCount ? `        <div class="bx-stat"><b>${num(sourceCount)}</b><span>Sources cited</span></div>\n` : ""}
       </div>
 
+      <section class="cf-era" aria-labelledby="find-cases-by-question">
+        <h2 class="bx-h2" id="find-cases-by-question">Find a data breach case by question</h2>
+        <ul class="bx-related">
+          <li><strong>Were my identity details involved?</strong> Check the <a href="${BASE}/equifax-2017.html#how-to-check-whether-the-equifax-breach-affected">Equifax breach guidance</a> or see how to <a href="${BASE}/aadhaar-exposures-2018.html#how-to-read-contested-breach-claims">verify claims about Aadhaar data exposure</a>.</li>
+          <li><strong>What do I check if passwords were exposed?</strong> Review what to do after the <a href="${BASE}/lastpass-2022.html#if-you-were-a-lastpass-user">LastPass vault theft</a> or the <a href="${BASE}/ebay-2014.html#if-you-had-an-ebay-account-then">eBay account breach</a>.</li>
+          <li><strong>Which details were exposed when I shopped or travelled?</strong> Compare <a href="${BASE}/home-depot-2014.html#if-your-card-was-in-it">Home Depot's payment-card exposure</a> with <a href="${BASE}/mgm-resorts-2023.html#if-you-stayed-at-an-mgm-property">MGM Resorts' customer-data exposure</a>.</li>
+          <li><strong>How should I read an incident notice?</strong> The <a href="${BASE}/irhythm-2026.html#how-to-read-an-individual-notice">iRhythm case</a> explains how to read a patient notice. The <a href="${BASE}/morrisons-2014.html#what-to-take-from-it">Morrisons payroll case</a> explains how an incident affected staff records.</li>
+        </ul>
+      </section>
+
 ${buckets
   .map(
     (b) => `      <section class="cf-era">

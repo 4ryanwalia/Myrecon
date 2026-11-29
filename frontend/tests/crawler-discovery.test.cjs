@@ -194,6 +194,19 @@ test('all named and future crawlers share public access and protected-path rules
   assert.deepEqual(robots.match(/^Sitemap:.*$/gm), ['Sitemap: https://www.myrecon.xyz/sitemap-index.xml']);
 });
 
+test('case-file question links resolve to sections in the incident reports', () => {
+  const cases = path.resolve(__dirname, '../breaches/case-files');
+  const index = fs.readFileSync(path.join(cases, 'index.html'), 'utf8');
+  const chooser = index.match(/<section\b[^>]*aria-labelledby="find-cases-by-question"[^>]*>([\s\S]*?)<\/section>/);
+  assert.ok(chooser, 'The public case-file index needs its question links');
+  const links = [...chooser[1].matchAll(/href="\/breaches\/case-files\/([-\w]+\.html)#([-\w]+)"/g)];
+  assert.equal(links.length, 8);
+  for (const [, file, section] of links) {
+    const article = fs.readFileSync(path.join(cases, file), 'utf8');
+    assert.ok(article.includes('id="' + section + '"'), file + '#' + section);
+  }
+});
+
 test('the agent discovery manifest advertises the read-only public breach catalogue', () => {
   const frontend = path.resolve(__dirname, '..');
   const manifestPath = '/.well-known/ard.json';
