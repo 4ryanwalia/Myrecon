@@ -5,7 +5,7 @@
   "description": "Compare free Android tools for username searches, breach checks, image research and app traffic. See what works without root and where paid features begin.",
   "category": "OSINT tools",
   "datePublished": "2026-11-15",
-  "dateModified": "2026-11-28",
+  "dateModified": "2026-11-29",
   "editorial_review": "2026-11-23",
   "keywords": ["free osint tools for android", "best osint apps for android", "osint apps android", "osint app for android", "android osint tools", "username search app android"],
   "faq": [
@@ -68,6 +68,18 @@
   </tbody>
 </table>
 <p>ExifTool has no Play listing; it runs inside Termux. Each row comes from <code>play.google.com/store/apps/datasafety?id=</code> plus the app's package name, for example <a href="https://play.google.com/store/apps/datasafety?id=com.Myrecon.osint" rel="noopener">MyRecon's Data safety page</a>.</p>
+
+<h2 id="android-osint-app-permissions">How do I check which permissions an Android OSINT app uses?</h2>
+<p>Use the app's Play Store <strong>Data safety</strong> section for its declared data practices, then check Android's <strong>Permissions</strong> and <strong>Privacy dashboard</strong> to see what your phone granted and what the app recently accessed. Those screens answer different questions.</p>
+<ol>
+  <li><strong>Before installing:</strong> open Data safety and tap <strong>See details</strong>. Check collection and sharing separately, including whether search history or location appears and whether you can request deletion. Google Play allows certain temporary processing to be omitted from the collection disclosure. <a href="https://support.google.com/googleplay/answer/11416267">Google Play's guide to Data safety</a></li>
+  <li><strong>After installing:</strong> open <strong>Settings → Apps → the app → Permissions</strong>. Review camera, microphone, contacts and location. If you're only typing a username to check your own public footprint, leave unrelated permissions off. For an occasional camera scan, choose <strong>Ask every time</strong> if your phone offers it. <a href="https://support.google.com/android/answer/9431959">Android's app permissions guide</a></li>
+  <li><strong>After trying a feature:</strong> open <strong>Settings → Security &amp; privacy → Privacy dashboard</strong> and select a permission. On supported phones, this shows which apps accessed it and when. Look for <strong>Privacy</strong> in Settings if your phone uses a different menu. <a href="https://support.google.com/android/answer/13530434">Android's Privacy dashboard guide</a></li>
+</ol>
+<p>For example, MyRecon's Android listing gives you two ways to inspect a suspicious link. Use the camera to read a printed QR code, or paste an existing URL into the link checker if you want to keep camera access off. Review the destination inside the checker before deciding whether to visit it. For a username self-check without installing the app, <a href="/#tool=username">open the browser preview</a>. <a href="https://play.google.com/store/apps/details?hl=en&amp;id=com.Myrecon.osint">MyRecon's feature and data disclosures</a></p>
+
+<h3>What do other Android apps disclose?</h3>
+<p>On their US Play listings, Blackbird OSINT declares no collection or sharing and describes CSV or PDF exports. Lucent declares no collection and lists location under data it may share. Its developer says radio scanning tools request location when opened. These are examples from the listings available on November 29, 2026. Check each app's current details before relying on a declaration. <a href="https://play.google.com/store/apps/details?hl=en-US&amp;id=run.blackbird.android">Blackbird OSINT on Google Play</a> and <a href="https://play.google.com/store/apps/details?hl=en-US&amp;id=com.bhaskarmehra.lucent">Lucent on Google Play</a></p>
 
 <h2 id="where-other-apps-beat-myrecon">Where do other apps beat MyRecon?</h2>
 <p>MyRecon ranks first for one reader: someone who wants username and breach answers on a phone without a terminal. For other jobs another app on this list is the better pick, and on privacy the table above favours several of them.</p>
