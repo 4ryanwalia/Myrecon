@@ -179,27 +179,30 @@ const osintBody = `<main id="main" class="container prose discovery-page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">Free OSINT tool</span></nav>
   <h1>Free OSINT tools online for public self-audits</h1>
   <p class="sub">Use MyRecon's free browser OSINT tools to search a username, check an email address for reported breaches, or review public records for a domain you control.</p>
-  <username-search-input sample="octocat"></username-search-input>
-  <p>Starting from an email instead? Use the <a href="/reverse-email-lookup.html">reverse email lookup</a>.</p>
-  <p class="discovery-note">Guest Quick checks cover 100 supported platforms and show up to five result cards. A free account includes five Standard username searches a day across 560+ supported platforms. <a href="/pricing">See current plans and limits.</a></p>
+  <nav class="chips" aria-label="Choose what to check">
+    <a class="btn btn-sm btn-ghost" href="#username-check">Username</a>
+    <a class="btn btn-sm btn-ghost" href="/#tool=email">Email breach check</a>
+    <a class="btn btn-sm btn-ghost" href="#password-check">Password exposure</a>
+    <a class="btn btn-sm btn-ghost" href="/#tool=domain">Domain records</a>
+    <a class="btn btn-sm btn-ghost" href="/#tool=dns">DNS</a>
+    <a class="btn btn-sm btn-ghost" href="/#tool=ip">IP address</a>
+  </nav>
+  <username-search-input id="username-check" sample="octocat"></username-search-input>
+  <p class="discovery-note">Guest username checks cover 100 supported platforms and show up to five result cards. A free account includes five Standard username searches a day across 560+ supported platforms. <a href="/pricing">See current plans and limits.</a></p>
   <section>
     <h2 id="core-osint-investigation-modules">Choose a free OSINT tool</h2>
-    <dl>
-      <dt><strong><a href="/reverse-email-lookup.html">Check an email for breaches and linked accounts</a></strong></dt>
-      <dd>See reported breaches and the types of data listed by supported sources. Returned breach results are available without signing in.</dd>
-      <dt><strong><a href="/#tool">Find public profiles for a username</a></strong></dt>
-      <dd>Use Quick for a guest preview or sign in for Standard results. Open each reported source to confirm the exact handle.</dd>
-      <dt><strong>Check whether a password appeared in a breach</strong></dt>
-      <dd><a href="/#tool">Open the toolbox</a> and choose Password. The browser hashes the password and sends only a short prefix of the hash.</dd>
-      <dt><strong><a href="/#tool=domain">Review domain registration</a> or <a href="/#tool=dns">check DNS records</a></strong></dt>
-      <dd>Review public information published for a domain you control, including mail settings such as SPF and DMARC.</dd>
-      <dt><strong><a href="/#tool=ip">Review public IP address information</a></strong></dt>
-      <dd>See the reported network owner, approximate location and reverse DNS for an IP you manage.</dd>
-    </dl>
+    <h3 id="email-only">I have only my email address. What can I check for free?</h3>
+    <p>Run the <a href="/#tool=email">free email breach check</a> without signing in. Results can list the breach, when it occurred, and the types of data reported by the source. If your goal is to find your old accounts, look through your saved logins and signup messages alongside the results. The <a href="/blog/find-your-own-old-accounts.html">old-account recovery guide</a> explains how to confirm ownership before you remove an account.</p>
+    <h3 id="username-only">I remember the username. How can I check where I used it?</h3>
+    <p>Enter the exact handle in the <a href="#username-check">username check above</a>. Open each matching public profile at its source and compare it with records you control. A matching handle can belong to someone else. If you saved a profile link, use the <a href="/reverse-username-lookup.html">reverse username lookup</a> to start from that address.</p>
+    <h3 id="password-check">How can I check a password without sharing the full password?</h3>
+    <p><a href="/#tool">Open the toolbox</a> and select Password. Your browser hashes your entry and sends a short prefix of the hash to request possible matches. A match can describe older exposure. If you've already changed the password, read <a href="/blog/password-still-breached-after-change.html">why a breach warning can remain after a reset</a>.</p>
+    <h3 id="domain-records">I manage a domain. Where should I start?</h3>
+    <p>Use the <a href="/#tool=domain">domain lookup</a> for public registration records. If you need to check mail settings such as MX, SPF or DMARC, start with the <a href="/#tool=dns">DNS lookup</a>. For an IP you manage, the <a href="/#tool=ip">IP lookup</a> shows the reported network owner, approximate location and reverse DNS.</p>
   </section>
   <section>
     <h2>What is an OSINT tool and how does it work?</h2>
-    <p>Open-Source Intelligence (OSINT) refers to intelligence derived from publicly accessible data. A free OSINT tool automates the collection and correlation of public data across social networks, developer hubs, public registries, and breached credential archives.</p>
+    <p>Open-source intelligence (OSINT) uses publicly available information. A browser OSINT tool can help you check profile links, search reported breaches or read public domain records. Check what each source actually reported before relying on the result.</p>
     <p>Username checks can return evidence for a profile, report that a checked source did not find it, or stay unresolved. The verdict describes the response observed at that source.</p>
     <dl>
       <dt><strong>Found</strong></dt>
@@ -225,12 +228,12 @@ const osintBody = `<main id="main" class="container prose discovery-page">
   </section>
   <section>
     <h2>A beginner-friendly list of free OSINT websites</h2>
-    <p>For a beginner-friendly list of free OSINT websites with zero terminal setup, pair one handle scanner, one breach checker, one domain lookup, and one web archive. Each OSINT online tool or reconnaissance website answers a different public-source question and lets you verify leads directly at the source.</p>
+    <p>Start with a tool that answers your question, then open the original source when a result needs verification. These websites run in a browser.</p>
     <ul>
       <li><strong>Username and OSINT platform search:</strong> <a href="/username-checker.html">MyRecon</a> (browser sweeps across 100 guest or 560+ signed-in platforms with explicit unknown verdicts) and <a href="/whatsmyname-alternatives.html">WhatsMyName migration alternatives</a>.</li>
       <li><strong>Email breach and password checks:</strong> <a href="/reverse-email-lookup.html">MyRecon reverse email lookup</a> and <a href="/vs/have-i-been-pwned.html">Have I Been Pwned</a> for historical breach datasets and <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer">Pwned Passwords k-anonymity checks</a>.</li>
       <li><strong>Domain, DNS and IP context:</strong> MyRecon's <a href="/#tool=domain">RDAP domain lookup</a> (see <a href="https://www.rfc-editor.org/info/rfc7480/" target="_blank" rel="noopener noreferrer">RFC 7480</a>), <a href="/#tool=dns">DNS records</a>, and <a href="/#tool=ip">IP lookup</a>, alongside <a href="https://lookup.icann.org/" target="_blank" rel="noopener noreferrer">ICANN Lookup</a> and <a href="https://crt.sh/" target="_blank" rel="noopener noreferrer">crt.sh</a> for certificate transparency logs.</li>
-      <li><strong>Directory and beginner workflows:</strong> Read our <a href="/blog/free-osint-tools-for-beginners.html">beginner OSINT workflow</a> or compare top OSINT sites in our <a href="/blog/best-free-osint-tools-for-investigators.html">best OSINT tools guide</a> across open source intelligence tools and online investigation tools.</li>
+      <li><strong>Directory and beginner workflows:</strong> Read our <a href="/blog/free-osint-tools-for-beginners.html">beginner OSINT workflow</a> or <a href="/blog/best-free-osint-tools-for-investigators.html">compare free tools by task</a>.</li>
     </ul>
     <p>Primary standards and tools above checked <time datetime="2026-11-28">28 November 2026</time>. Read our <a href="/about.html#editorial-method">editorial method</a>.</p>
   </section>
@@ -272,7 +275,7 @@ buildDiscoveryPage({
   description: 'Use free OSINT tools in your browser with no install: search usernames across 560+ sites, check email breaches, and inspect DNS, WHOIS and IPs.',
   url: `${site}/free-osint-tool.html`,
   outFileName: 'free-osint-tool.html',
-  modifiedAt: '2026-11-27',
+  modifiedAt: '2026-11-29',
   crumbLabel: 'Free OSINT tool',
   questions: osintQuestions,
   bodyHtml: osintBody,
