@@ -1,0 +1,89 @@
+{
+  "api_version": 1,
+  "generated": "2026-11-30",
+  "documentation": "https://www.myrecon.xyz/developers.html",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": {
+    "required": true,
+    "source": "Have I Been Pwned",
+    "source_url": "https://haveibeenpwned.com/",
+    "distributor": "MyRecon",
+    "distributor_url": "https://www.myrecon.xyz",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+  },
+  "breach": {
+    "name": "Decathlon",
+    "title": "Decathlon",
+    "slug": "decathlon",
+    "url": "https://www.myrecon.xyz/breaches/decathlon.html",
+    "domain": "decathlon.fr",
+    "breach_date": "2026-11-22",
+    "added_date": "2026-11-29T23:50:14Z",
+    "accounts": 137535,
+    "data_classes": [
+      "Email addresses",
+      "Names",
+      "Phone numbers",
+      "Physical addresses",
+      "Purchases"
+    ],
+    "verified": true,
+    "sensitive": false,
+    "stealer_log": false,
+    "logo": "https://logos.haveibeenpwned.com/Decathlon.png",
+    "severity": 51,
+    "band": "Serious",
+    "data_provider": null,
+    "summary": "In November 2026, French sporting goods retailer Decathlon suffered a data breach at one of its external service providers. The data was subsequently published to a popular hacking forum and contained 138k unique email addresses alongside names, phone numbers, physical addresses, order information and delivery details dating back to 2021. Decathlon confirmed the incident and stated that no…",
+    "story": {
+      "background": [
+        "In November 2026, French sporting goods retailer Decathlon suffered a data breach at one of its external service providers . The data was subsequently published to a popular hacking forum and contained 138k unique email addresses alongside names, phone numbers, physical addresses, order information and delivery details dating back to 2021.",
+        "Decathlon confirmed the incident and stated that no passwords or banking information had been compromised."
+      ],
+      "how": [
+        "The published account does not explain the exact way the data was obtained."
+      ],
+      "motive": [],
+      "outcome": [
+        "Have I Been Pwned lists 137,535 email addresses in this breach record. An address total measures the source record's coverage.",
+        "The reported exposed data includes Email addresses, Names, Phone numbers, Physical addresses, Purchases."
+      ],
+      "editorial": []
+    },
+    "check_targets": [
+      {
+        "name": "Decathlon",
+        "breach_date": "2026-11-22"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Physical addresses",
+        "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
+      },
+      {
+        "name": "Phone numbers",
+        "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+      },
+      {
+        "name": "Names",
+        "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+      },
+      {
+        "name": "Purchases",
+        "why": "What was bought and when, detail that makes an impersonation convincing."
+      },
+      {
+        "name": "Email addresses",
+        "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+      }
+    ],
+    "actions": [
+      "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+      "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
+      "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+    ],
+    "scale_line": null
+  }
+}

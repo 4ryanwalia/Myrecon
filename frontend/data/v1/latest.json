@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -14,6 +14,80 @@
   },
   "count": 10,
   "breaches": [
+    {
+      "name": "Decathlon",
+      "title": "Decathlon",
+      "slug": "decathlon",
+      "url": "https://www.myrecon.xyz/breaches/decathlon.html",
+      "domain": "decathlon.fr",
+      "breach_date": "2026-11-22",
+      "added_date": "2026-11-29T23:50:14Z",
+      "accounts": 137535,
+      "data_classes": [
+        "Email addresses",
+        "Names",
+        "Phone numbers",
+        "Physical addresses",
+        "Purchases"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/Decathlon.png",
+      "severity": 51,
+      "band": "Serious",
+      "data_provider": null,
+      "summary": "In November 2026, French sporting goods retailer Decathlon suffered a data breach at one of its external service providers. The data was subsequently published to a popular hacking forum and contained 138k unique email addresses alongside names, phone numbers, physical addresses, order information and delivery details dating back to 2021. Decathlon confirmed the incident and stated that no…",
+      "story": {
+        "background": [
+          "In November 2026, French sporting goods retailer Decathlon suffered a data breach at one of its external service providers . The data was subsequently published to a popular hacking forum and contained 138k unique email addresses alongside names, phone numbers, physical addresses, order information and delivery details dating back to 2021.",
+          "Decathlon confirmed the incident and stated that no passwords or banking information had been compromised."
+        ],
+        "how": [
+          "The published account does not explain the exact way the data was obtained."
+        ],
+        "motive": [],
+        "outcome": [
+          "Have I Been Pwned lists 137,535 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Email addresses, Names, Phone numbers, Physical addresses, Purchases."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "Decathlon",
+          "breach_date": "2026-11-22"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Physical addresses",
+          "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
+        },
+        {
+          "name": "Phone numbers",
+          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+        },
+        {
+          "name": "Names",
+          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Purchases",
+          "why": "What was bought and when, detail that makes an impersonation convincing."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        }
+      ],
+      "actions": [
+        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+        "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": null
+    },
     {
       "name": "Bromcom",
       "title": "Bromcom",
@@ -801,88 +875,6 @@
       "actions": [
         "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
         "Consider a credit freeze. A government identifier cannot be changed, so limiting what can be opened in your name is the only real control.",
-        "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
-        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
-      ],
-      "scale_line": null
-    },
-    {
-      "name": "GitesDeFrance",
-      "title": "Gîtes de France",
-      "slug": "gitesdefrance",
-      "url": "https://www.myrecon.xyz/breaches/gitesdefrance.html",
-      "domain": "gites-de-france.com",
-      "breach_date": "2026-05-16",
-      "added_date": "2026-10-18T04:50:13Z",
-      "accounts": 117574,
-      "data_classes": [
-        "Booking details",
-        "Email addresses",
-        "Names",
-        "Phone numbers",
-        "Physical addresses"
-      ],
-      "verified": true,
-      "sensitive": false,
-      "stealer_log": false,
-      "logo": "https://logos.haveibeenpwned.com/GitesDeFrance.png",
-      "severity": 49,
-      "band": "Serious",
-      "data_provider": null,
-      "summary": "In May 2026, the French holiday rental network Gîtes de France suffered a data breach affecting some of its departmental branches. The incident exposed hundreds of thousands of customer records, including 118k unique email addresses alongside names, phone numbers, postal addresses and booking details.",
-      "story": {
-        "background": [
-          "In May 2026, the French holiday rental network Gîtes de France suffered a data breach affecting some of its departmental branches. The incident exposed hundreds of thousands of customer records, including 118k unique email addresses alongside names, phone numbers, postal addresses and booking details."
-        ],
-        "how": [
-          "The published account does not explain the exact way the data was obtained."
-        ],
-        "motive": [],
-        "outcome": [
-          "Have I Been Pwned lists 117,574 email addresses in this breach record. An address total measures the source record's coverage.",
-          "The reported exposed data includes Booking details, Email addresses, Names, Phone numbers, Physical addresses."
-        ],
-        "editorial": [
-          "Gîtes de France operates through departmental branches, and the breach affected some of them rather than the whole network. A branch structure is common for federations, franchises and cooperatives, and it tends to mean many separate systems with uneven security, any one of which can expose customers who only ever dealt with the national brand. The data class that sets this apart is booking details.",
-          "A holiday booking says where someone will be and, by implication, when their home will be empty.",
-          "Combined with a postal address, that is information a burglar would value, though for most people the more likely misuse is fraud: a message about \"your upcoming stay\" that knows the property, the dates and the guest's name, asking for a deposit to be paid again or a card to be re-confirmed. Holiday rental scams already rely on urgency and plausibility.",
-          "A leak that supplies the real booking removes the main thing that used to give them away. If you booked through a Gîtes de France branch, confirm any payment request directly with the owner or branch using contact details from your original confirmation, never from the message asking for money. The record dates the breach to May 2026, with the data reaching HIBP in October.",
-          "For a holiday rental network, that timing matters: a summer of real bookings fell between the two dates, so the booking details in the file may describe stays that have now happened as well as stays still to come.",
-          "Past stays still have value to a fraudster as proof of a relationship, such as a refund for a disputed cleaning fee or a satisfaction survey with a prize. Property owners who rent through the network are worth a thought as well.",
-          "Booking records connect owners' properties with guests' names and dates, and a fraudster can work either side: telling a guest the owner needs payment to a new account, or telling an owner that a guest's payment failed and needs to be resent.",
-          "Owners who notice guests receiving odd payment requests should tell their branch, because a pattern of complaints is often how a branch discovers its booking data is being used."
-        ]
-      },
-      "check_targets": [
-        {
-          "name": "GitesDeFrance",
-          "breach_date": "2026-05-16"
-        }
-      ],
-      "fields": [
-        {
-          "name": "Physical addresses",
-          "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
-        },
-        {
-          "name": "Phone numbers",
-          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
-        },
-        {
-          "name": "Names",
-          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
-        },
-        {
-          "name": "Email addresses",
-          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
-        },
-        {
-          "name": "Booking details",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        }
-      ],
-      "actions": [
-        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
         "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
         "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
       ],

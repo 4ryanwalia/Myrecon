@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname,
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Someone Used My Email to Create an Account | MyRecon</title>
+  <meta name="description" content="Got a sign-up or verification email you didn't request? Check whether it's a typo, phishing, or a sign of account misuse, and see what to do next.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/blog/someone-used-my-email-to-create-an-account.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Someone Used My Email to Create an Account | MyRecon">
+  <meta property="og:description" content="Got a sign-up or verification email you didn't request? Check whether it's a typo, phishing, or a sign of account misuse, and see what to do next.">
+  <meta property="og:url" content="https://www.myrecon.xyz/blog/someone-used-my-email-to-create-an-account.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyRecon: public-source research and online privacy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Someone Used My Email to Create an Account | MyRecon">
+  <meta name="twitter:description" content="Got a sign-up or verification email you didn't request? Check whether it's a typo, phishing, or a sign of account misuse, and see what to do next.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/blog.css">
+  <meta name="google-adsense-account" content="ca-pub-6109270472398539">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+  <meta property="article:published_time" content="2026-11-29T00:00:00Z">
+  <meta property="article:modified_time" content="2026-11-29T00:00:00Z">
+  <meta property="article:section" content="Account security">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Someone used my email to create an account. What should I do?","description":"Got a sign-up or verification email you didn't request? Check whether it's a typo, phishing, or a sign of account misuse, and see what to do next.","datePublished":"2026-11-29","dateModified":"2026-11-29","articleSection":"Account security","inLanguage":"en","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/blog/someone-used-my-email-to-create-an-account.html","image":"https://www.myrecon.xyz/assets/img/og-image.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.myrecon.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Someone used my email to create an account. What should I do?","item":"https://www.myrecon.xyz/blog/someone-used-my-email-to-create-an-account.html"}]}</script>
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+  <link rel="alternate" type="text/markdown" href="/blog/someone-used-my-email-to-create-an-account.md">
+  <link rel="describedby" href="/llms.txt">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="font-size:.88rem;margin:16px 0 20px;color:var(--text-dim)">
+      <a href="/" style="color:var(--text-dim);text-decoration:none">Home</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <a href="/blog/" style="color:var(--text-dim);text-decoration:none">Blog</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <span style="color:var(--text);font-weight:500" aria-current="page">Someone used my email to create an account. What should I do?</span>
+    </nav>
+    <article class="article">
+      <span class="kicker">Account security</span>
+      <h1>Someone used my email to create an account. What should I do?</h1>
+      <p class="meta">Updated <time datetime="2026-11-29">29 November 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">How we check facts</a></p>
+      <p class="lead">If you receive a verification email for an account you didn't create, leave the link and code alone. A genuine message can come from a mistyped address, while a fake can imitate a real service. Open the official app or help centre separately if you need to check. The message alone can't tell you whether someone accessed your inbox.</p>
+
+<figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#choose-the-situation-that-matches-what-you-received">Choose the situation that matches what you received</a></li><li><a href="#unexpected-verification-code">Can I ignore a verification email I didn't request?</a></li><li><a href="#report-an-unfamiliar-account">How do I remove my email from an account I didn't create?</a></li><li><a href="#check-for-actual-account-access">Does a reset or sign-in email mean someone broke in?</a></li><li><a href="#secure-your-email-account">What if someone accessed my inbox?</a></li><li><a href="#can-a-breach-lookup-explain-why-i-got-the-email">Can a breach lookup explain why I got the email?</a></li></ul></nav>
+<h2 id="choose-the-situation-that-matches-what-you-received">Choose the situation that matches what you received</h2>
+<div class="editorial-table-wrap" tabindex="0" role="region" aria-label="Unexpected email and suggested action">
+  <div class="blog-table-wrap" tabindex="0" role="region" aria-label="Scrollable comparison table"><table>
+    <caption>What to do with an unexpected sign-up or security message</caption>
+    <thead><tr><th scope="col">What you received</th><th scope="col">What to do</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A verification link or code from an unfamiliar service</th><td><a href="#unexpected-verification-code">Leave it unused</a>. Report a suspicious message through your email app.</td></tr>
+      <tr><th scope="row">Repeated account mail from a service you verified independently</th><td><a href="#report-an-unfamiliar-account">Contact the service through its official support page</a> about removing your address.</td></tr>
+      <tr><th scope="row">A reset or sign-in alert for an account you recognise</th><td><a href="#check-for-actual-account-access">Check recent activity directly in that account</a>.</td></tr>
+      <tr><th scope="row">A sign-in, recovery change, or sent message you don't recognise in your own mailbox</th><td><a href="#secure-your-email-account">Secure your email account through its provider</a>.</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<h2 id="unexpected-verification-code">Can I ignore a verification email I didn't request?</h2>
+<p>Leave the code unused and the request unapproved. Never pass the code to someone who calls or messages you about the sign-up. Google says you can disregard its own verification email if you've received it in error. Microsoft lists a mistyped email address and an attempted sign-in among the possible reasons for an unexpected code. Read the official guidance from <a href="https://support.google.com/accounts/answer/32044?hl=en">Google Account Help</a> and <a href="https://support.microsoft.com/en-gb/accounts-billing/manage/troubleshoot-microsoft-verification-code-issues">Microsoft Support</a>.</p>
+<p>A brand logo and familiar sender name can appear in a phishing message. If the email tells you to click urgently, enter a password, or share a code, leave the message and open the provider's official site independently. Use your mail app's phishing report option when the message looks suspicious. See the <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">FTC's phishing guidance</a>.</p>
+<p>If you already opened the link, close the page. If you shared a password or code, open the official site directly, change the affected password and review active sessions. Change that password anywhere else you reused it. If the link downloaded a file, leave the file unopened and follow the FTC's guidance for responding to phishing.</p>
+
+<h2 id="report-an-unfamiliar-account">How do I remove my email from an account I didn't create?</h2>
+<p>If a verified service keeps sending account mail, use the support form on its official site. Tell support that you control the receiving email address and didn't create the account. Ask how they can remove the address or stop the messages. Keep the date and support request number so you can follow up if mail continues.</p>
+<p>Share only what the official support team needs, such as the date and subject of the message. Omit passwords, verification codes and reset links. Leave any unfamiliar account alone and let the provider verify it. If it turns out to be an old account you recognise and control, follow the <a href="/blog/after-finding-an-old-account.html">steps for securing or closing your own account</a>.</p>
+
+<h2 id="check-for-actual-account-access">Does a reset or sign-in email mean someone broke in?</h2>
+<p>A reset request can be triggered by someone entering your address. A confirmed sign-in or changed recovery setting in your account history calls for a different response. If you recognise the account, open its settings from the official app or site and check the event, active sessions and recovery details there.</p>
+
+<h2 id="secure-your-email-account">What if someone accessed my inbox?</h2>
+<p>Use your email provider's security page from a device you trust. If activity is unfamiliar, follow the provider's recovery steps, change the password, remove unrecognised sessions, and review recovery details and forwarding rules. Turn on two-step verification. If you can no longer sign in, use the official account recovery page. For Gmail, see <a href="https://support.google.com/accounts/answer/6294825?hl=en">Google's compromised-account checklist</a>.</p>
+
+<h2 id="can-a-breach-lookup-explain-why-i-got-the-email">Can a breach lookup explain why I got the email?</h2>
+<p>A breach lookup can show that your address appeared in a reported incident, which can help you decide where to change reused passwords. It can't verify who sent the email, who entered your address, or whether your mailbox is open on another device. If you want to check for historical exposure after handling the message, use the <a href="/reverse-email-lookup.html">free MyRecon breach lookup for your own email</a>. For an old registration you recognise, start with <a href="/blog/find-your-own-old-accounts.html">your own account records</a>.</p>
+      <div class="callout">
+        <p><strong>Use these checks for your own accounts or work you are authorised to do.</strong> MyRecon reports public-source results; a matching handle is not proof that two accounts belong to the same person. See our <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
+      </div>
+      <aside class="blog-related" aria-label="Related articles"><h2 id="continue-your-research">Continue your research</h2><ul><li><a href="/blog/username-looks-free-but-says-taken.html">Why Does a Username Look Free but Say Taken?</a></li><li><a href="/blog/password-still-breached-after-change.html">Why does my password still say breached after I changed it?</a></li><li><a href="/blog/best-sherlock-alternatives.html">10 Alternatives to Sherlock Project for Username Search</a></li></ul></aside>
+      <p><a href="/#tool">Try the MyRecon OSINT tool</a> · <a href="/username-checker.html">Username checker</a> · <a href="/blog/">More from the MyRecon blog</a> · <a href="/guides/">Browse all guides</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="mailto:aryan@bugsnaps.in">aryan@bugsnaps.in</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/upcoming-osint-tools-2027.html">Upcoming OSINT tools 2026-2027</a></li><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:aryan@bugsnaps.in" aria-label="Email MyRecon">Email</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/consent.js?v=10"></script>
+  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
+</body>
+</html>
