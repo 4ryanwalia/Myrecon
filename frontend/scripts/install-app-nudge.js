@@ -16,12 +16,10 @@ const SKIP_DIRS = new Set(['assets', 'content', 'data', 'scripts', 'node_modules
 // Pages where a promo would be noise or would sit inside someone else's page:
 // the app page itself, checkout, and the embeddable badge.
 const EXCLUDED = new Set(['app.html', 'pricing.html', 'badge.html']);
-// The editorial pages AdSense reviews (the same folders install-adsense-tag.js
-// tags). Kept popup-free while the review is pending (resubmit ~2026-11-25),
-// so reviewers see the writing without a promo on top. On wide screens these
-// pages already carry the sticky Android sidebar. Empty this list once
-// AdSense approves the site.
-const EXCLUDED_PREFIXES = ['blog/', 'guides/', 'breaches/case-files/'];
+// Articles stay popup-free: blog, guides, the breach archive and case files.
+// Since the Nov 2026 core update the app promotion lives on tool and landing
+// pages only, so readers of an answer are not interrupted by an install ask.
+const EXCLUDED_PREFIXES = ['blog/', 'guides/', 'breaches/'];
 
 function excluded(rel) {
   return EXCLUDED.has(rel) || EXCLUDED_PREFIXES.some((prefix) => rel.startsWith(prefix));

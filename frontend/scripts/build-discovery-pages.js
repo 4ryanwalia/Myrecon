@@ -248,7 +248,7 @@ const osintBody = `<main id="main" class="container prose discovery-page">
       <li><a href="/deep-search.html">Deep Search: public activity &amp; mentions</a></li>
       <li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools for investigators</a></li>
       <li><a href="/upcoming-osint-tools-2027.html">Upcoming OSINT tools (2026-2027)</a></li>
-      <li><a href="/osint-glossary.html">OSINT glossary &amp; spelling clarifications</a></li>
+      <li><a href="/osint-glossary.html">OSINT glossary</a></li>
       <li><a href="/blog/best-username-search-tools.html">Best OSINT username search tools compared</a></li>
       <li><a href="/find/github-profile">GitHub user search and profile lookup guide</a></li>
       <li><a href="/blog/instagram-username-search.html">Instagram username search guide</a></li>

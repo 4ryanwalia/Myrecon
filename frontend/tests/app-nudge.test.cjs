@@ -32,13 +32,13 @@ test('installer is idempotent, versioned, and skips app, checkout, embed and AdS
     run();
     const second = run();
     assert.match(second, /0 page\(s\) updated, 0 removed/);
-    for (const rel of ['index.html', 'username-checker.html', 'breaches/x.html']) {
+    for (const rel of ['index.html', 'username-checker.html']) {
       const html = fs.readFileSync(path.join(tmp, rel), 'utf8');
       assert.equal((html.match(/app-nudge\.js\?v=[0-9a-f]{10}"/g) || []).length, 1, rel);
       assert.ok(html.indexOf('app-nudge.js') < html.indexOf('</body>'), rel);
     }
-    // guides, blog and case files stay popup-free during the AdSense review.
-    for (const rel of ['app.html', 'pricing.html', 'badge.html', 'worker-console/index.html', 'guides/a.html', 'blog/b.html', 'breaches/case-files/c.html']) {
+    // Articles (guides, blog, breach archive, case files) stay popup-free.
+    for (const rel of ['app.html', 'pricing.html', 'badge.html', 'worker-console/index.html', 'guides/a.html', 'blog/b.html', 'breaches/x.html', 'breaches/case-files/c.html']) {
       assert.doesNotMatch(fs.readFileSync(path.join(tmp, rel), 'utf8'), /app-nudge/, rel);
     }
   } finally {

@@ -25,6 +25,7 @@ function promotionFor(route) {
   const play = `https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=${referrer}`;
   return `<aside class="android-promo" aria-label="MyRecon for Android"><div class="promo-art" aria-hidden="true"><span class="promo-art-orbit"></span><svg viewBox="0 0 180 140" fill="none"><rect x="57" y="7" width="70" height="126" rx="15" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M81 17h22M84 122h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="91" cy="65" r="22" stroke="currentColor" stroke-width="2"/><circle cx="91" cy="65" r="10" stroke="currentColor" stroke-width="2"/><path d="m107 81 13 13M91 36v8M62 65h8M112 65h8M91 86v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="promo-art-tag">${copy.tag}</span></div><div class="promo-copy"><span class="android-promo-label">MYRECON FOR ANDROID</span><span class="promo-offer">Available on Google Play</span><h2>${copy.title}</h2><p>${copy.text}</p><ul class="promo-features">${copy.features.map(feature => `<li>${feature}</li>`).join('')}</ul><a class="android-promo-link" href="${play}">Get it on Google Play <span aria-hidden="true">↗</span></a><small>Android 11+ · Contains ads<br>Deep Search unlock requirements are shown in the app.${copy.note ? `<br>${copy.note}` : ''}</small></div></aside>`;
 }
+const ARTICLE_PREFIXES = ['blog/', 'guides/', 'breaches/'];
 let pages = 0;
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -41,8 +42,11 @@ function walk(dir) {
     html = html.replace(/<aside class="android-promo"[\s\S]*?<\/aside>\r?\n?/g, '');
     // Remove our previous layout before rebuilding: exactly one promotion per page.
     html = html.replace(/<!-- app-promo-layout:start --><div class="promo-layout">/g, '').replace(/<div class="promo-rail">\s*<\/div><\/div><!-- app-promo-layout:end -->/g, '');
-    // The pricing page keeps checkout in focus: no Android promotion there.
-    if (rel === 'pricing.html') {
+    // The pricing page keeps checkout in focus, and articles (blog, guides,
+    // breach archive and case files) stay free of the sticky app panel since
+    // the Nov 2026 core update: their job is the answer, not the install.
+    if (rel === 'pricing.html' || ARTICLE_PREFIXES.some(prefix => rel.startsWith(prefix))) {
+      if (article && rel !== 'pricing.html') html = require('./article-story-design').designArticle(html, rel);
       html = html.replace(/<link rel="stylesheet" href="\/assets\/(?:optimized\/)?css\/android-promo[^"]*\.css">\r?\n?/g, '');
       fs.writeFileSync(file, html.replace(/[ \t]+$/gm, ''));
       continue;

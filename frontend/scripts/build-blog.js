@@ -184,7 +184,7 @@ function shellHead({ title, description, url, article, crumbs }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="${article && article.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">
   <meta name="theme-color" content="#f7f7f4">
   <link rel="canonical" href="${esc(url)}">
   <meta property="og:type" content="${ogType}">

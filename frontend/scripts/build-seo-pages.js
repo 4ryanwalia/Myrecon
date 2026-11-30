@@ -332,7 +332,7 @@ function renderPage(record, siblings = []) {
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(record.title)}</title><meta name="description" content="${esc(record.description)}">
-  <meta name="robots" content="index, follow"><meta name="theme-color" content="#f7f7f4">
+  <meta name="robots" content="${record.noindex ? "noindex, follow" : "index, follow"}"><meta name="theme-color" content="#f7f7f4">
   <link rel="canonical" href="${SITE}${route}">
   <meta property="og:type" content="article"><meta property="og:site_name" content="MyRecon">
   <meta property="og:title" content="${esc(record.title)}"><meta property="og:description" content="${esc(record.description)}">

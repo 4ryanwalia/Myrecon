@@ -548,6 +548,8 @@ const NOINDEX_NO_IMPRESSIONS = new Set([
   "genesismarket", "mckesson", "neogen", "nitro", "notsocradar", "pdl",
   "prosper", "soundcloud", "suno", "synthientcredentialstuffingthreatdata",
   "synthientstealerlogthreatdata", "tokopedia", "underarmour", "wattpad",
+  // 30 Nov 2026: live since 8-13 Nov, zero impressions even in the site's peak week.
+  "castlerat", "harvard", "sberspasibo", "youhack",
 ]);
 function takeWords(editorial) {
   return editorial ? String(editorial).replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length : 0;
