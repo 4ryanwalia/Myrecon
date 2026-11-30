@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-6109270472398539">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+<script src="/assets/js/recommendation-analytics.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname,
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy &amp; OSINT Questions Answered | MyRecon</title>
+  <meta name="description" content="Straight answers to 62 questions people ask about Instagram privacy, username searches, data breaches, passwords and cleaning up a digital footprint.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/guides/questions-answered.html">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Privacy and OSINT Questions, Answered Plainly">
+  <meta property="og:description" content="Straight answers to 62 questions people ask about Instagram privacy, username searches, data breaches, passwords and cleaning up a digital footprint.">
+  <meta property="og:url" content="https://www.myrecon.xyz/guides/questions-answered.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy and OSINT Questions, Answered Plainly">
+  <meta name="twitter:description" content="Straight answers to 62 questions people ask about Instagram privacy, username searches, data breaches, passwords and cleaning up a digital footprint.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Privacy and OSINT Questions, Answered Plainly","description":"Straight answers to 62 questions people ask about Instagram privacy, username searches, data breaches, passwords and cleaning up a digital footprint.","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://www.myrecon.xyz/guides/questions-answered.html","editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"}}</script>
+  <script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.myrecon.xyz/guides/"},{"@type":"ListItem","position":3,"name":"Privacy and OSINT Questions, Answered Plainly","item":"https://www.myrecon.xyz/guides/questions-answered.html"}],"@context":"https://schema.org"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can you see who viewed your Instagram profile?","acceptedAnswer":{"@type":"Answer","text":"No. Instagram does not record profile visitors for anyone to see, and Meta says outside apps cannot provide it either. The only viewer list you get is for your own stories."}},{"@type":"Question","name":"Can someone see that I looked at their Instagram profile?","acceptedAnswer":{"@type":"Answer","text":"Not from a profile visit. Watching their story is different, because your username appears in their story viewer list."}},{"@type":"Question","name":"How can I tell if an Instagram account is fake?","acceptedAnswer":{"@type":"Answer","text":"Open the profile's About this account panel and compare the join date, username change count and country with what the account claims. Several mismatches together are the real warning sign."}},{"@type":"Question","name":"How do I see when an account was created?","acceptedAnswer":{"@type":"Answer","text":"Instagram and Threads show a join date under About this account, Reddit shows it on the profile card, and Discord and GitHub IDs carry it in their data. Where nothing is shown, an archive capture only proves the account existed by that date."}},{"@type":"Question","name":"Can someone find my Instagram with my phone number?","acceptedAnswer":{"@type":"Answer","text":"Indirectly. If your number is confirmed on the account and someone has it saved in synced contacts, Instagram may suggest your profile to them."}},{"@type":"Question","name":"Can people still find my Instagram after I make it private?","acceptedAnswer":{"@type":"Answer","text":"Yes. A private account still appears in search with its name, photo and bio. Making it private limits who sees your posts and stories, not whether the account can be found."}},{"@type":"Question","name":"Does an unavailable Instagram profile mean the username is free?","acceptedAnswer":{"@type":"Answer","text":"No. A profile can be unavailable because of a login wall, a rename, a restriction or a temporary error. Whether you can register the name is a separate check inside Instagram."}},{"@type":"Question","name":"What should I do about repeated unwanted contact on Instagram?","acceptedAnswer":{"@type":"Answer","text":"Keep the URLs, handles and dates somewhere safe, then use Instagram's block, restrict and report tools. If the behaviour threatens your safety, involve people you trust and local support services."}},{"@type":"Question","name":"How do I report an account that is impersonating me?","acceptedAnswer":{"@type":"Answer","text":"Save the profile URL, handle and screenshots first, then use the platform's own impersonation report option. Avoid sharing the fake profile publicly, which can spread it further."}},{"@type":"Question","name":"Can I see when a Discord account was created?","acceptedAnswer":{"@type":"Answer","text":"Yes. Copy the user ID with Developer Mode on and decode it, because the first 42 bits of every Discord ID are a timestamp."}},{"@type":"Question","name":"Can I change my Reddit username?","acceptedAnswer":{"@type":"Answer","text":"No. Reddit usernames are permanent once set, and a deleted account's name is never given to anyone else."}},{"@type":"Question","name":"Can someone get my phone number from my Telegram username?","acceptedAnswer":{"@type":"Answer","text":"Not by default. Telegram hides your number from people who find you by username unless your privacy settings allow it or they already have you saved as a contact."}},{"@type":"Question","name":"Does a username search notify the person?","acceptedAnswer":{"@type":"Answer","text":"No. A username search loads public profile pages the way a signed-out visitor does, and platforms do not tell owners about signed-out visits."}},{"@type":"Question","name":"Is username search accurate?","acceptedAnswer":{"@type":"Answer","text":"It depends on the tool. Accurate tools verify that a page is really a profile and say \"unknown\" when a site gives the same answer for any name; careless ones count every page that loads."}},{"@type":"Question","name":"Why do username checkers show accounts that do not exist?","acceptedAnswer":{"@type":"Answer","text":"Some sites return a normal-looking page for any name, so a checker that only looks at the status code reports a hit. In our test, six of 24 platforms answered a made-up handle the same way as a real one."}},{"@type":"Question","name":"Does the same username on two sites mean the same person?","acceptedAnswer":{"@type":"Answer","text":"No. Handles get reused, copied and reassigned. Treat a match as a lead and look for evidence that links the two accounts before connecting them."}},{"@type":"Question","name":"Why does a username look free but say taken?","acceptedAnswer":{"@type":"Answer","text":"A profile page and a sign-up form check different things. A suspended, deactivated or reserved name can be unavailable even though no profile shows."}},{"@type":"Question","name":"How do I check if a username is used on other sites?","acceptedAnswer":{"@type":"Answer","text":"Run it through a username checker that searches hundreds of sites at once, then open each result to confirm it. MyRecon's checker is free and needs no install."}},{"@type":"Question","name":"What is a reverse username lookup?","acceptedAnswer":{"@type":"Answer","text":"It starts from a handle and lists where that handle is registered across platforms. You can also paste a profile link instead of the bare username."}},{"@type":"Question","name":"Is WhatsMyName shut down?","acceptedAnswer":{"@type":"Answer","text":"The project was archived on 9 November 2026. Its data is still downloadable, but nobody updates the site checks, so results get less reliable over time."}},{"@type":"Question","name":"Can I use Sherlock online without installing it?","acceptedAnswer":{"@type":"Answer","text":"Sherlock itself runs from the command line. Browser tools give a similar search without installing anything."}},{"@type":"Question","name":"Can I find out everything about a person online for free?","acceptedAnswer":{"@type":"Answer","text":"No, and be wary of sites that promise it. Free tools find what is public; paid people-search sites mostly resell records that can be stale or about someone else with the same name."}},{"@type":"Question","name":"How do I check if my email was in a data breach?","acceptedAnswer":{"@type":"Answer","text":"Enter it in a breach checker and read both the named breaches and which sources completed the check. MyRecon's check is free and needs no sign-in."}},{"@type":"Question","name":"Does a clean breach check mean my email is safe?","acceptedAnswer":{"@type":"Answer","text":"No. It means the sources that answered had no record for that address at that moment. Check whether every source completed, and remember new breaches are added later."}},{"@type":"Question","name":"Why is my email in a breach for a site I never used?","acceptedAnswer":{"@type":"Answer","text":"Usually it is a combined list of older leaks, scraped data, a renamed company or a supplier. Sometimes someone signed up with your address, or you forgot an old account."}},{"@type":"Question","name":"What can someone find out from my email address?","acceptedAnswer":{"@type":"Answer","text":"Which breaches it appears in, any public profile you linked to it, and which services it is registered with. Not your mailbox, your location or a password you never reused."}},{"@type":"Question","name":"Can someone hack me with just my email address?","acceptedAnswer":{"@type":"Answer","text":"Not with the address alone. Takeovers need a reused password, a phishing page, a hijacked recovery route or malware on your device."}},{"@type":"Question","name":"Why did I get a password reset email I didn't request?","acceptedAnswer":{"@type":"Answer","text":"Most often someone typed your address or username by mistake. The link only helps whoever can open your inbox, so leave it and check your account from the app."}},{"@type":"Question","name":"What happens to my data after a breach?","acceptedAnswer":{"@type":"Answer","text":"It is typically sold or traded, merged into combo lists, tried against other websites and used to make phishing more convincing. What matters for you is which types of data leaked."}},{"@type":"Question","name":"Which apps alert me when my data shows up in a new breach?","acceptedAnswer":{"@type":"Answer","text":"Breach monitoring services and password managers can notify you by email or on your phone. They differ in what triggers an alert, so pick based on whether you care about addresses, saved passwords or new incidents."}},{"@type":"Question","name":"Why do two breach checkers show different results?","acceptedAnswer":{"@type":"Answer","text":"They index different records, add them at different times and may hide some results. A source that timed out is missing evidence, not a clean result."}},{"@type":"Question","name":"Why did I get a breach notice from a company I never used?","acceptedAnswer":{"@type":"Answer","text":"A company you do use may rely on another firm for payments, billing or support, and that firm can be the one breached. Verify through the company you recognise, not the links in the notice."}},{"@type":"Question","name":"What is a stealer log?","acceptedAnswer":{"@type":"Answer","text":"A file of passwords, cookies and form data copied from an infected device by malware. Unlike a company breach, the fix starts with cleaning the device."}},{"@type":"Question","name":"Do I have to pay to claim from a data breach settlement?","acceptedAnswer":{"@type":"Answer","text":"No. Legitimate claim processes do not charge a fee to file or to release a payment, so a fee request is a scam sign."}},{"@type":"Question","name":"How do I check if my data was leaked in India?","acceptedAnswer":{"@type":"Answer","text":"Check your email address with a breach checker, then compare the services you use with the list of Indian incidents. There is no free reliable public check for phone numbers, Aadhaar or PAN."}},{"@type":"Question","name":"Is there a free data breach API with no key?","acceptedAnswer":{"@type":"Answer","text":"Yes for catalogue data: MyRecon publishes free static breach endpoints, and Pwned Passwords needs no key. Checking a specific email address usually needs a provider with its own limits."}},{"@type":"Question","name":"Is it safe to check if my password was leaked?","acceptedAnswer":{"@type":"Answer","text":"Yes, if the checker hashes the password on your device and sends only the first five characters of the hash. Never use one that asks for your email and password together."}},{"@type":"Question","name":"Why does my password still say breached after I changed it?","acceptedAnswer":{"@type":"Answer","text":"Breach lists record past exposure, so your address stays listed. A browser warning may also refer to an old saved copy of the password on another site."}},{"@type":"Question","name":"How do I see which devices are signed in to my account?","acceptedAnswer":{"@type":"Answer","text":"Google lists them at google.com/devices, Microsoft on its Recent activity page, and Instagram and Facebook under Where you're logged in. Sign out anything you do not recognise."}},{"@type":"Question","name":"What should I do first if my account is hacked?","acceptedAnswer":{"@type":"Answer","text":"Secure your email account first, from a device you trust, then sign out all sessions and check recovery details. A password change alone does not remove an attacker who still holds a session."}},{"@type":"Question","name":"Are passkeys safer than an authenticator app?","acceptedAnswer":{"@type":"Answer","text":"Yes, against phishing. A code can be typed into a fake site and relayed, while a passkey only works on the real site's domain."}},{"@type":"Question","name":"What is the first sign of a SIM swap?","acceptedAnswer":{"@type":"Answer","text":"Your phone suddenly loses mobile service while wifi still works, often followed by password reset messages. Call your carrier from another phone straight away."}},{"@type":"Question","name":"Is SMS two-factor authentication good enough?","acceptedAnswer":{"@type":"Answer","text":"It is much better than nothing, but it is the weakest kind because a phone number can be hijacked. An authenticator app or a passkey is stronger."}},{"@type":"Question","name":"How can I spot a phishing email?","acceptedAnswer":{"@type":"Answer","text":"Check the sender's real address, hover over links before clicking, and be suspicious of urgency. When in doubt, open the service's app or type its address yourself."}},{"@type":"Question","name":"What makes a password strong?","acceptedAnswer":{"@type":"Answer","text":"Length and uniqueness matter more than symbols. A long passphrase stored in a password manager, used on one site only, beats a short complex password reused everywhere."}},{"@type":"Question","name":"What can someone do with my IP address?","acceptedAnswer":{"@type":"Answer","text":"See your internet provider and a rough area, and in gaming sometimes flood your connection for a while. They cannot get your name or home address from it."}},{"@type":"Question","name":"Does posting a photo online reveal my location?","acceptedAnswer":{"@type":"Answer","text":"Rarely through hidden metadata, because big platforms strip it from uploads. The visible content of the photo, such as street signs or the view from a window, is the bigger giveaway."}},{"@type":"Question","name":"Can I completely erase my digital footprint?","acceptedAnswer":{"@type":"Answer","text":"Not completely. You can remove a lot at the source and from search results, but archives, other people's copies and company backups can persist."}},{"@type":"Question","name":"Does removing a result from Google delete the page?","acceptedAnswer":{"@type":"Answer","text":"No. Delisting hides the page from Google's results, but the page stays online until its owner removes it."}},{"@type":"Question","name":"How do I find all my old online accounts?","acceptedAnswer":{"@type":"Answer","text":"Combine your password manager, an inbox search for welcome emails, your Sign in with Google or Apple lists, a breach check and a search of your old usernames. No single source finds everything."}},{"@type":"Question","name":"Is deactivating an account the same as deleting it?","acceptedAnswer":{"@type":"Answer","text":"No. Deactivation usually pauses an account and hides it, while deletion starts permanent closure. Some platforms make a deactivation period part of deleting."}},{"@type":"Question","name":"Can a deleted account be recovered?","acceptedAnswer":{"@type":"Answer","text":"Only during a grace period on platforms that offer one. After that the account is gone, though copies other people saved can remain."}},{"@type":"Question","name":"Can I delete my GitHub account myself?","acceptedAnswer":{"@type":"Answer","text":"Yes, from Settings, Account, Delete your account. GitHub cannot restore a deleted personal account, so back up repositories first."}},{"@type":"Question","name":"How can I protect myself from doxxing?","acceptedAnswer":{"@type":"Answer","text":"Reduce what connects your accounts to your real name and address: reused usernames, old profiles, data broker listings and location clues in photos. Keep a private record if it happens."}},{"@type":"Question","name":"How do data brokers get my information?","acceptedAnswer":{"@type":"Answer","text":"From public records, marketing data, loyalty schemes, apps and other brokers, combined into one profile. People-search sites are the visible, consumer-facing part of that industry."}},{"@type":"Question","name":"Does deleting an app cancel its subscription?","acceptedAnswer":{"@type":"Answer","text":"No. The subscription belongs to Google Play or the App Store, so cancel it there."}},{"@type":"Question","name":"What is OSINT?","acceptedAnswer":{"@type":"Answer","text":"Open-source intelligence: answering questions from publicly available information such as websites, social profiles, technical records and public registers."}},{"@type":"Question","name":"Is it legal to search for public information about someone?","acceptedAnswer":{"@type":"Answer","text":"Looking at public information is generally legal. Using it to harass, stalk, threaten or discriminate is not, and many countries have laws on online monitoring. This is general information, not legal advice."}},{"@type":"Question","name":"How do I find out who owns a website?","acceptedAnswer":{"@type":"Answer","text":"Look up the domain's registration record with RDAP or WHOIS. Many owners use privacy services, so the record may show only the registrar and dates."}},{"@type":"Question","name":"Is MyRecon free and legit?","acceptedAnswer":{"@type":"Answer","text":"MyRecon is a public-source privacy toolkit whose web, CLI and API source code is published on GitHub. Core checks are free; some larger searches need a plan."}},{"@type":"Question","name":"Does MyRecon save my searches?","acceptedAnswer":{"@type":"Answer","text":"No. Its privacy policy says searches are not saved on its servers; the identifier is used only while your result is processed and delivered."}},{"@type":"Question","name":"What does MyRecon not do?","acceptedAnswer":{"@type":"Answer","text":"It does not offer reverse image or face search, phone-number-to-name lookup, or access to private, non-public data. Those limits are deliberate."}}]}</script>
+  <link rel="stylesheet" href="/assets/css/content-app-promo.css?v=804d909ebd">
+  <link rel="stylesheet" href="/assets/css/content-app-context.css">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/search-discovery.css">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+<link rel="stylesheet" href="/assets/css/android-promo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <!-- app-promo-layout:start --><div class="promo-layout"><main id="main" class="container"><nav class="search-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="https://www.myrecon.xyz/">MyRecon</a></li><li><a href="https://www.myrecon.xyz/guides/">Guides</a></li><li><span aria-current="page">Privacy and OSINT Questions, Answered Plainly</span></li></ol></nav>
+    <article class="article">
+      <span class="kicker">Questions answered</span>
+      <h1>Privacy and OSINT Questions, Answered Plainly</h1>
+
+      <p class="meta">Published 30 November 2026 · 13 min read</p>
+
+<p class="lead">These are the questions people actually type into search engines and AI assistants about their accounts, their email address and what others can find about them. Each one gets a short, direct answer here and a link to the page that explains it in full, with sources. Where the honest answer is "no" or "it depends", that is what it says.</p>
+
+      <nav class="qa-jump" aria-label="Question topics">
+        <p><strong>Jump to:</strong> <a href="#instagram-and-social">Instagram and social accounts</a> · <a href="#usernames-and-searches">Usernames and searches</a> · <a href="#email-and-breaches">Email and data breaches</a> · <a href="#passwords-and-security">Passwords and account security</a> · <a href="#footprint-and-removal">Digital footprint and removal</a> · <a href="#osint-and-myrecon">OSINT and MyRecon</a></p>
+      </nav>
+
+      <figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="instagram-and-social">Instagram and social accounts</h2>
+      <h3>Can you see who viewed your Instagram profile?</h3>
+      <p>No. Instagram does not record profile visitors for anyone to see, and Meta says outside apps cannot provide it either. The only viewer list you get is for your own stories.</p>
+      <p class="qa-more">Full answer: <a href="/guides/can-you-see-who-viewed-your-instagram.html">Can you see who viewed your Instagram profile?</a></p>
+      <h3>Can someone see that I looked at their Instagram profile?</h3>
+      <p>Not from a profile visit. Watching their story is different, because your username appears in their story viewer list.</p>
+      <p class="qa-more">Full answer: <a href="/guides/can-you-see-who-viewed-your-instagram.html#can-they-see-you">what leaves a trace on Instagram</a></p>
+      <h3>How can I tell if an Instagram account is fake?</h3>
+      <p>Open the profile's About this account panel and compare the join date, username change count and country with what the account claims. Several mismatches together are the real warning sign.</p>
+      <p class="qa-more">Full answer: <a href="/guides/how-to-tell-if-an-account-is-fake.html">How to tell if an Instagram account is fake</a></p>
+      <h3>How do I see when an account was created?</h3>
+      <p>Instagram and Threads show a join date under About this account, Reddit shows it on the profile card, and Discord and GitHub IDs carry it in their data. Where nothing is shown, an archive capture only proves the account existed by that date.</p>
+      <p class="qa-more">Full answer: <a href="/guides/when-was-an-account-created.html">How to see when an account was created</a></p>
+      <h3>Can someone find my Instagram with my phone number?</h3>
+      <p>Indirectly. If your number is confirmed on the account and someone has it saved in synced contacts, Instagram may suggest your profile to them.</p>
+      <p class="qa-more">Full answer: <a href="/guides/can-someone-find-your-instagram-by-phone-number.html">Can someone find your Instagram with your phone number?</a></p>
+      <h3>Can people still find my Instagram after I make it private?</h3>
+      <p>Yes. A private account still appears in search with its name, photo and bio. Making it private limits who sees your posts and stories, not whether the account can be found.</p>
+      <p class="qa-more">Full answer: <a href="/blog/instagram-privacy-self-audit.html#find-private-instagram-profile">Instagram privacy and security checklist</a></p>
+      <h3>Does an unavailable Instagram profile mean the username is free?</h3>
+      <p>No. A profile can be unavailable because of a login wall, a rename, a restriction or a temporary error. Whether you can register the name is a separate check inside Instagram.</p>
+      <p class="qa-more">Full answer: <a href="/blog/instagram-username-search.html">Instagram username search</a></p>
+      <h3>What should I do about repeated unwanted contact on Instagram?</h3>
+      <p>Keep the URLs, handles and dates somewhere safe, then use Instagram's block, restrict and report tools. If the behaviour threatens your safety, involve people you trust and local support services.</p>
+      <p class="qa-more">Full answer: <a href="/blog/instagram-stalking-and-privacy.html">Unwanted Instagram contact: privacy and reporting</a></p>
+      <h3>How do I report an account that is impersonating me?</h3>
+      <p>Save the profile URL, handle and screenshots first, then use the platform's own impersonation report option. Avoid sharing the fake profile publicly, which can spread it further.</p>
+      <p class="qa-more">Full answer: <a href="/blog/report-social-media-impersonation.html">How to report social media impersonation</a></p>
+      <h3>Can I see when a Discord account was created?</h3>
+      <p>Yes. Copy the user ID with Developer Mode on and decode it, because the first 42 bits of every Discord ID are a timestamp.</p>
+      <p class="qa-more">Full answer: <a href="/guides/discord-id-creation-date.html">Discord account creation date from an ID</a></p>
+      <h3>Can I change my Reddit username?</h3>
+      <p>No. Reddit usernames are permanent once set, and a deleted account's name is never given to anyone else.</p>
+      <p class="qa-more">Full answer: <a href="/guides/reddit-username-lookup.html">Reddit username lookup</a></p>
+      <h3>Can someone get my phone number from my Telegram username?</h3>
+      <p>Not by default. Telegram hides your number from people who find you by username unless your privacy settings allow it or they already have you saved as a contact.</p>
+      <p class="qa-more">Full answer: <a href="/guides/telegram-username-search.html">Telegram username search</a></p>
+
+      <h2 id="usernames-and-searches">Usernames and searches</h2>
+      <h3>Does a username search notify the person?</h3>
+      <p>No. A username search loads public profile pages the way a signed-out visitor does, and platforms do not tell owners about signed-out visits.</p>
+      <p class="qa-more">Full answer: <a href="/guides/does-a-username-search-notify-them.html">Does a username or email search notify the person?</a></p>
+      <h3>Is username search accurate?</h3>
+      <p>It depends on the tool. Accurate tools verify that a page is really a profile and say "unknown" when a site gives the same answer for any name; careless ones count every page that loads.</p>
+      <p class="qa-more">Full answer: <a href="/blog/username-search-controlled-study-2026.html#is-username-search-accurate">our controlled username search study</a></p>
+      <h3>Why do username checkers show accounts that do not exist?</h3>
+      <p>Some sites return a normal-looking page for any name, so a checker that only looks at the status code reports a hit. In our test, six of 24 platforms answered a made-up handle the same way as a real one.</p>
+      <p class="qa-more">Full answer: <a href="/guides/why-username-checkers-report-fake-accounts.html">Why username checkers report fake accounts</a></p>
+      <h3>Does the same username on two sites mean the same person?</h3>
+      <p>No. Handles get reused, copied and reassigned. Treat a match as a lead and look for evidence that links the two accounts before connecting them.</p>
+      <p class="qa-more">Full answer: <a href="/guides/verify-osint-account-matches">How to verify account matches</a></p>
+      <h3>Why does a username look free but say taken?</h3>
+      <p>A profile page and a sign-up form check different things. A suspended, deactivated or reserved name can be unavailable even though no profile shows.</p>
+      <p class="qa-more">Full answer: <a href="/blog/username-looks-free-but-says-taken.html#why-can-a-username-be-taken-when-no-profile-appears">Why a username looks free but says taken</a></p>
+      <h3>How do I check if a username is used on other sites?</h3>
+      <p>Run it through a username checker that searches hundreds of sites at once, then open each result to confirm it. MyRecon's checker is free and needs no install.</p>
+      <p class="qa-more">Full answer: <a href="/username-checker.html">Free username checker</a></p>
+      <h3>What is a reverse username lookup?</h3>
+      <p>It starts from a handle and lists where that handle is registered across platforms. You can also paste a profile link instead of the bare username.</p>
+      <p class="qa-more">Full answer: <a href="/reverse-username-lookup.html">Reverse username lookup</a></p>
+      <h3>Is WhatsMyName shut down?</h3>
+      <p>The project was archived on 9 November 2026. Its data is still downloadable, but nobody updates the site checks, so results get less reliable over time.</p>
+      <p class="qa-more">Full answer: <a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></p>
+      <h3>Can I use Sherlock online without installing it?</h3>
+      <p>Sherlock itself runs from the command line. Browser tools give a similar search without installing anything.</p>
+      <p class="qa-more">Full answer: <a href="/blog/best-sherlock-alternatives.html">Sherlock alternatives</a></p>
+      <h3>Can I find out everything about a person online for free?</h3>
+      <p>No, and be wary of sites that promise it. Free tools find what is public; paid people-search sites mostly resell records that can be stale or about someone else with the same name.</p>
+      <p class="qa-more">Full answer: <a href="/guides/people-search-apps-what-they-find.html">What people-search apps actually find</a></p>
+
+      <h2 id="email-and-breaches">Email and data breaches</h2>
+      <h3>How do I check if my email was in a data breach?</h3>
+      <p>Enter it in a breach checker and read both the named breaches and which sources completed the check. MyRecon's check is free and needs no sign-in.</p>
+      <p class="qa-more">Full answer: <a href="/guides/check-email-data-breach.html">How to check your email for data breaches</a></p>
+      <h3>Does a clean breach check mean my email is safe?</h3>
+      <p>No. It means the sources that answered had no record for that address at that moment. Check whether every source completed, and remember new breaches are added later.</p>
+      <p class="qa-more">Full answer: <a href="/blog/breach-check-no-results-meaning.html">What a clean breach check means</a></p>
+      <h3>Why is my email in a breach for a site I never used?</h3>
+      <p>Usually it is a combined list of older leaks, scraped data, a renamed company or a supplier. Sometimes someone signed up with your address, or you forgot an old account.</p>
+      <p class="qa-more">Full answer: <a href="/guides/email-in-breach-never-signed-up.html">Why your email is in a breach you never joined</a></p>
+      <h3>What can someone find out from my email address?</h3>
+      <p>Which breaches it appears in, any public profile you linked to it, and which services it is registered with. Not your mailbox, your location or a password you never reused.</p>
+      <p class="qa-more">Full answer: <a href="/guides/what-can-someone-find-from-your-email.html">What someone can find from your email address</a></p>
+      <h3>Can someone hack me with just my email address?</h3>
+      <p>Not with the address alone. Takeovers need a reused password, a phishing page, a hijacked recovery route or malware on your device.</p>
+      <p class="qa-more">Full answer: <a href="/guides/can-someone-hack-you-with-your-email.html">Can someone hack you with just your email?</a></p>
+      <h3>Why did I get a password reset email I didn't request?</h3>
+      <p>Most often someone typed your address or username by mistake. The link only helps whoever can open your inbox, so leave it and check your account from the app.</p>
+      <p class="qa-more">Full answer: <a href="/guides/password-reset-email-you-didnt-request.html">Password reset emails you did not request</a></p>
+      <h3>What happens to my data after a breach?</h3>
+      <p>It is typically sold or traded, merged into combo lists, tried against other websites and used to make phishing more convincing. What matters for you is which types of data leaked.</p>
+      <p class="qa-more">Full answer: <a href="/guides/what-happens-to-stolen-data.html">What happens to your data after a breach</a></p>
+      <h3>Which apps alert me when my data shows up in a new breach?</h3>
+      <p>Breach monitoring services and password managers can notify you by email or on your phone. They differ in what triggers an alert, so pick based on whether you care about addresses, saved passwords or new incidents.</p>
+      <p class="qa-more">Full answer: <a href="/blog/best-data-breach-checkers.html#mobile-breach-alerts">Which breach alerts work on a phone</a></p>
+      <h3>Why do two breach checkers show different results?</h3>
+      <p>They index different records, add them at different times and may hide some results. A source that timed out is missing evidence, not a clean result.</p>
+      <p class="qa-more">Full answer: <a href="/blog/best-data-breach-checkers.html">Data breach checkers compared</a></p>
+      <h3>Why did I get a breach notice from a company I never used?</h3>
+      <p>A company you do use may rely on another firm for payments, billing or support, and that firm can be the one breached. Verify through the company you recognise, not the links in the notice.</p>
+      <p class="qa-more">Full answer: <a href="/guides/read-a-breach-notification.html">How to read a breach notification</a></p>
+      <h3>What is a stealer log?</h3>
+      <p>A file of passwords, cookies and form data copied from an infected device by malware. Unlike a company breach, the fix starts with cleaning the device.</p>
+      <p class="qa-more">Full answer: <a href="/guides/stealer-logs-explained.html#what-a-stealer-log-actually-is">Stealer logs explained</a></p>
+      <h3>Do I have to pay to claim from a data breach settlement?</h3>
+      <p>No. Legitimate claim processes do not charge a fee to file or to release a payment, so a fee request is a scam sign.</p>
+      <p class="qa-more">Full answer: <a href="/guides/data-breach-settlement-claims.html">Data breach settlement claims</a></p>
+      <h3>How do I check if my data was leaked in India?</h3>
+      <p>Check your email address with a breach checker, then compare the services you use with the list of Indian incidents. There is no free reliable public check for phone numbers, Aadhaar or PAN.</p>
+      <p class="qa-more">Full answer: <a href="/guides/india-data-breaches.html">India data breaches</a></p>
+      <h3>Is there a free data breach API with no key?</h3>
+      <p>Yes for catalogue data: MyRecon publishes free static breach endpoints, and Pwned Passwords needs no key. Checking a specific email address usually needs a provider with its own limits.</p>
+      <p class="qa-more">Full answer: <a href="/developers.html#free-breach-apis-compared">Free breach APIs compared</a></p>
+
+      <h2 id="passwords-and-security">Passwords and account security</h2>
+      <h3>Is it safe to check if my password was leaked?</h3>
+      <p>Yes, if the checker hashes the password on your device and sends only the first five characters of the hash. Never use one that asks for your email and password together.</p>
+      <p class="qa-more">Full answer: <a href="/guides/is-it-safe-to-check-if-password-leaked.html">Is it safe to check if your password leaked?</a></p>
+      <h3>Why does my password still say breached after I changed it?</h3>
+      <p>Breach lists record past exposure, so your address stays listed. A browser warning may also refer to an old saved copy of the password on another site.</p>
+      <p class="qa-more">Full answer: <a href="/blog/password-still-breached-after-change.html#why-is-my-email-still-listed-after-a-password-reset">Why a password still says breached</a></p>
+      <h3>How do I see which devices are signed in to my account?</h3>
+      <p>Google lists them at google.com/devices, Microsoft on its Recent activity page, and Instagram and Facebook under Where you're logged in. Sign out anything you do not recognise.</p>
+      <p class="qa-more">Full answer: <a href="/guides/see-devices-signed-in-to-your-account.html">How to see signed-in devices</a></p>
+      <h3>What should I do first if my account is hacked?</h3>
+      <p>Secure your email account first, from a device you trust, then sign out all sessions and check recovery details. A password change alone does not remove an attacker who still holds a session.</p>
+      <p class="qa-more">Full answer: <a href="/guides/account-hacked-what-to-do.html">Account hacked: the first hour</a></p>
+      <h3>Are passkeys safer than an authenticator app?</h3>
+      <p>Yes, against phishing. A code can be typed into a fake site and relayed, while a passkey only works on the real site's domain.</p>
+      <p class="qa-more">Full answer: <a href="/guides/passkeys-explained.html">Passkeys explained</a></p>
+      <h3>What is the first sign of a SIM swap?</h3>
+      <p>Your phone suddenly loses mobile service while wifi still works, often followed by password reset messages. Call your carrier from another phone straight away.</p>
+      <p class="qa-more">Full answer: <a href="/guides/sim-swap-attacks.html">SIM swap attacks</a></p>
+      <h3>Is SMS two-factor authentication good enough?</h3>
+      <p>It is much better than nothing, but it is the weakest kind because a phone number can be hijacked. An authenticator app or a passkey is stronger.</p>
+      <p class="qa-more">Full answer: <a href="/guides/two-factor-authentication.html">Two-factor authentication guide</a></p>
+      <h3>How can I spot a phishing email?</h3>
+      <p>Check the sender's real address, hover over links before clicking, and be suspicious of urgency. When in doubt, open the service's app or type its address yourself.</p>
+      <p class="qa-more">Full answer: <a href="/guides/how-to-spot-phishing.html">How to spot phishing</a></p>
+      <h3>What makes a password strong?</h3>
+      <p>Length and uniqueness matter more than symbols. A long passphrase stored in a password manager, used on one site only, beats a short complex password reused everywhere.</p>
+      <p class="qa-more">Full answer: <a href="/guides/strong-passwords-guide.html">Strong passwords guide</a></p>
+
+      <h2 id="footprint-and-removal">Digital footprint and removal</h2>
+      <h3>What can someone do with my IP address?</h3>
+      <p>See your internet provider and a rough area, and in gaming sometimes flood your connection for a while. They cannot get your name or home address from it.</p>
+      <p class="qa-more">Full answer: <a href="/guides/what-can-someone-do-with-your-ip-address.html">What someone can do with your IP address</a></p>
+      <h3>Does posting a photo online reveal my location?</h3>
+      <p>Rarely through hidden metadata, because big platforms strip it from uploads. The visible content of the photo, such as street signs or the view from a window, is the bigger giveaway.</p>
+      <p class="qa-more">Full answer: <a href="/guides/photo-metadata-exif.html">Photo metadata and EXIF</a></p>
+      <h3>Can I completely erase my digital footprint?</h3>
+      <p>Not completely. You can remove a lot at the source and from search results, but archives, other people's copies and company backups can persist.</p>
+      <p class="qa-more">Full answer: <a href="/guides/reduce-your-digital-footprint.html#can-you-completely-clear-your-digital-footprint">How to reduce your digital footprint</a></p>
+      <h3>Does removing a result from Google delete the page?</h3>
+      <p>No. Delisting hides the page from Google's results, but the page stays online until its owner removes it.</p>
+      <p class="qa-more">Full answer: <a href="/guides/remove-personal-info-from-search.html">Remove personal information from search</a></p>
+      <h3>How do I find all my old online accounts?</h3>
+      <p>Combine your password manager, an inbox search for welcome emails, your Sign in with Google or Apple lists, a breach check and a search of your old usernames. No single source finds everything.</p>
+      <p class="qa-more">Full answer: <a href="/blog/delete-old-online-accounts.html">How to find and delete old online accounts</a></p>
+      <h3>Is deactivating an account the same as deleting it?</h3>
+      <p>No. Deactivation usually pauses an account and hides it, while deletion starts permanent closure. Some platforms make a deactivation period part of deleting.</p>
+      <p class="qa-more">Full answer: <a href="/blog/account-deletion-vs-deactivation.html#is-deactivating-an-account-the-same-as-deleting-it">Deactivate vs delete</a></p>
+      <h3>Can a deleted account be recovered?</h3>
+      <p>Only during a grace period on platforms that offer one. After that the account is gone, though copies other people saved can remain.</p>
+      <p class="qa-more">Full answer: <a href="/blog/account-deletion-vs-deactivation.html#can-a-deleted-account-be-recovered">Can a deleted account be recovered?</a></p>
+      <h3>Can I delete my GitHub account myself?</h3>
+      <p>Yes, from Settings, Account, Delete your account. GitHub cannot restore a deleted personal account, so back up repositories first.</p>
+      <p class="qa-more">Full answer: <a href="/guides/delete-github-account.html">How to delete a GitHub account</a></p>
+      <h3>How can I protect myself from doxxing?</h3>
+      <p>Reduce what connects your accounts to your real name and address: reused usernames, old profiles, data broker listings and location clues in photos. Keep a private record if it happens.</p>
+      <p class="qa-more">Full answer: <a href="/blog/doxxing-prevention-personal-cybersecurity-guide.html#prevent-doxxing">Doxxing prevention guide</a></p>
+      <h3>How do data brokers get my information?</h3>
+      <p>From public records, marketing data, loyalty schemes, apps and other brokers, combined into one profile. People-search sites are the visible, consumer-facing part of that industry.</p>
+      <p class="qa-more">Full answer: <a href="/guides/how-data-brokers-work.html">How data brokers work</a></p>
+      <h3>Does deleting an app cancel its subscription?</h3>
+      <p>No. The subscription belongs to Google Play or the App Store, so cancel it there.</p>
+      <p class="qa-more">Full answer: <a href="/guides/subscription-trap-apps.html">Subscription trap apps</a></p>
+
+      <h2 id="osint-and-myrecon">OSINT and MyRecon</h2>
+      <h3>What is OSINT?</h3>
+      <p>Open-source intelligence: answering questions from publicly available information such as websites, social profiles, technical records and public registers.</p>
+      <p class="qa-more">Full answer: <a href="/guides/what-is-osint.html">What is OSINT?</a></p>
+      <h3>Is it legal to search for public information about someone?</h3>
+      <p>Looking at public information is generally legal. Using it to harass, stalk, threaten or discriminate is not, and many countries have laws on online monitoring. This is general information, not legal advice.</p>
+      <p class="qa-more">Full answer: <a href="/blog/best-deep-search-tools.html">Deep search tools and their limits</a></p>
+      <h3>How do I find out who owns a website?</h3>
+      <p>Look up the domain's registration record with RDAP or WHOIS. Many owners use privacy services, so the record may show only the registrar and dates.</p>
+      <p class="qa-more">Full answer: <a href="/guides/whois-rdap-explained.html">WHOIS and RDAP explained</a></p>
+      <h3>Is MyRecon free and legit?</h3>
+      <p>MyRecon is a public-source privacy toolkit whose web, CLI and API source code is published on GitHub. Core checks are free; some larger searches need a plan.</p>
+      <p class="qa-more">Full answer: <a href="/is-myrecon-legit.html">Is MyRecon legit?</a></p>
+      <h3>Does MyRecon save my searches?</h3>
+      <p>No. Its privacy policy says searches are not saved on its servers; the identifier is used only while your result is processed and delivered.</p>
+      <p class="qa-more">Full answer: <a href="/privacy.html">MyRecon privacy policy</a></p>
+      <h3>What does MyRecon not do?</h3>
+      <p>It does not offer reverse image or face search, phone-number-to-name lookup, or access to private, non-public data. Those limits are deliberate.</p>
+      <p class="qa-more">Full answer: <a href="/reverse-email-lookup.html">What the email lookup checks and does not check</a></p>
+
+      <h2 id="ask-your-own">Did not find your question?</h2>
+      <p>Most questions about your own footprint can be answered by running the check yourself. Search your username with MyRecon's <a href="/#tool">free username search</a>, check your email address with the <a href="/reverse-email-lookup.html">free breach check</a>, or browse all <a href="/guides/">privacy and OSINT guides</a>.</p>
+
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/guides/">← All guides</a> <a class="btn btn-ghost" href="/#tool">Check your own footprint →</a></p>
+
+      <p class="guide-sources" style="font-size:0.9rem;color:var(--text-dim);margin-top:20px"><strong>How this page is kept:</strong> each answer summarises a MyRecon page that cites its primary sources. Questions were chosen from searches that lead people to this site and from common questions in search suggestions, checked <time datetime="2026-11-30">30 November 2026</time>. Reviewed by <a href="/founder.html">Aryan Walia</a> (<a href="/about.html#editorial-method">editorial method</a>).</p>
+</article>
+<p class="content-app-context" data-content-app-context>Try MyRecon username search on Android. <a href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_guides">Get it on Google Play</a>.</p>
+</main><div class="promo-rail"><aside class="android-promo" aria-label="MyRecon for Android"><div class="promo-art" aria-hidden="true"><span class="promo-art-orbit"></span><svg viewBox="0 0 180 140" fill="none"><rect x="57" y="7" width="70" height="126" rx="15" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M81 17h22M84 122h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="91" cy="65" r="22" stroke="currentColor" stroke-width="2"/><circle cx="91" cy="65" r="10" stroke="currentColor" stroke-width="2"/><path d="m107 81 13 13M91 36v8M62 65h8M112 65h8M91 86v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="promo-art-tag">USERNAME SEARCH ON ANDROID</span></div><div class="promo-copy"><span class="android-promo-label">MYRECON FOR ANDROID</span><span class="promo-offer">Available on Google Play</span><h2>From reading.<br>To discovering.</h2><p>Try username search on your Android phone. Review public profile leads and open their sources to verify them.</p><ul class="promo-features"><li>Username search</li><li>Public profile leads</li><li>Breach checks</li></ul><a class="android-promo-link" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_research">Get it on Google Play <span aria-hidden="true">↗</span></a><small>Android 11+ · Contains ads<br>Deep Search unlock requirements are shown in the app.<br>Use for your own accounts or authorized research.</small></div></aside></div></div><!-- app-promo-layout:end -->
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="mailto:aryan@bugsnaps.in">aryan@bugsnaps.in</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/upcoming-osint-tools-2027.html">Upcoming OSINT tools 2026-2027</a></li><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:aryan@bugsnaps.in" aria-label="Email MyRecon">Email</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/env.js?v=10"></script>
+  <script src="/assets/js/config.js?v=78156bad7a"></script>
+  <script src="/assets/js/app.js?v=d12ff27b5a"></script>
+  <script src="/assets/js/consent.js"></script>
+  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-6109270472398539">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+<script src="/assets/js/recommendation-analytics.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname,
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Can Someone Do With Your IP Address? | MyRecon</title>
+  <meta name="description" content="Your IP address shows your internet provider and a rough area, not your home or name. What someone can and cannot do with it, and when to worry.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/guides/what-can-someone-do-with-your-ip-address.html">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="What Can Someone Do With Your IP Address?">
+  <meta property="og:description" content="Your IP address shows your internet provider and a rough area, not your home or name. What someone can and cannot do with it, and when to worry.">
+  <meta property="og:url" content="https://www.myrecon.xyz/guides/what-can-someone-do-with-your-ip-address.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Can Someone Do With Your IP Address?">
+  <meta name="twitter:description" content="Your IP address shows your internet provider and a rough area, not your home or name. What someone can and cannot do with it, and when to worry.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Can Someone Do With Your IP Address?","description":"Your IP address shows your internet provider and a rough area, not your home or name. What someone can and cannot do with it, and when to worry.","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://www.myrecon.xyz/guides/what-can-someone-do-with-your-ip-address.html","editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"}}</script>
+  <script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.myrecon.xyz/guides/"},{"@type":"ListItem","position":3,"name":"What Can Someone Do With Your IP Address?","item":"https://www.myrecon.xyz/guides/what-can-someone-do-with-your-ip-address.html"}],"@context":"https://schema.org"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can someone find my address from my IP address?","acceptedAnswer":{"@type":"Answer","text":"No. An IP address gives an estimated city or region and the name of your internet provider. Only the provider can link it to a subscriber, and it does so for legal requests, not for the public."}},{"@type":"Question","name":"Can someone hack my phone or computer with my IP address?","acceptedAnswer":{"@type":"Answer","text":"Not on its own. Home routers block unsolicited connections by default. The risk comes from exposed services such as a router admin page with a default password or an outdated device with ports forwarded to it."}},{"@type":"Question","name":"What should I do if someone threatens me with my IP address?","acceptedAnswer":{"@type":"Answer","text":"Do not panic or pay. Restart your router or ask your provider for a new address, keep screenshots of the threat, and report it to the platform where it happened. Check what else about you is public, since that is what makes a location threat real."}},{"@type":"Question","name":"Does my IP address change?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. Many home and mobile connections get a new address from time to time or after reconnecting. Some providers keep the same address for months, and businesses often pay for a fixed one."}}]}</script>
+  <link rel="stylesheet" href="/assets/css/content-app-promo.css?v=804d909ebd">
+  <link rel="stylesheet" href="/assets/css/content-app-context.css">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/search-discovery.css">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+<link rel="stylesheet" href="/assets/css/android-promo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <!-- app-promo-layout:start --><div class="promo-layout"><main id="main" class="container"><nav class="search-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="https://www.myrecon.xyz/">MyRecon</a></li><li><a href="https://www.myrecon.xyz/guides/">Guides</a></li><li><span aria-current="page">What Can Someone Do With Your IP Address?</span></li></ol></nav>
+    <article class="article">
+      <span class="kicker">Questions answered · Network privacy</span>
+      <h1>What Can Someone Do With Your IP Address?</h1>
+
+      <p class="meta">Published 30 November 2026 · 5 min read</p>
+
+<p class="lead">Less than the threats suggest. Your IP address shows which <strong>internet provider</strong> you use and a <strong>rough area</strong>, often just the city or region where your provider routes traffic. It does not show your name, your street or your device's contents. Only your provider can match an IP address to a subscriber, and providers do that for courts and police, not for whoever asks. The realistic risks are narrower: being flooded with traffic in online games, and a rough location being combined with other details.</p>
+
+      <section class="key-finding">
+        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="can-and-cannot">What someone can and cannot do</h2>
+        <table>
+          <thead><tr><th>They can</th><th>They cannot</th></tr></thead>
+          <tbody>
+            <tr><td>See your internet provider and its network (the ASN)</td><td>See your name or account details</td></tr>
+            <tr><td>Get an estimated city or region, often wrong by tens of kilometres</td><td>Find your house from the IP address alone</td></tr>
+            <tr><td>Tell whether you use a VPN, mobile data or a home line, sometimes</td><td>Read your messages or browse your files</td></tr>
+            <tr><td>Send unwanted traffic at it (a denial-of-service attack)</td><td>Take control of a device that is updated and not exposing services</td></tr>
+            <tr><td>Report abuse from it to your provider</td><td>Get your subscriber details from your provider without legal process</td></tr>
+          </tbody>
+        </table>
+        <p class="method">Location estimates come from commercial and open databases built on registry records, routing data and measurement. There is no location field inside an IP address. Our <a href="/guides/ip-geolocation-reverse-dns.html">IP geolocation guide</a> explains how those estimates are made and why they drift.</p>
+      </section>
+
+      <h2 id="how-people-get-it">How someone gets your IP address</h2>
+      <p>Every website, game server and app you connect to sees the IP address your connection comes from. That is how the internet delivers replies. In practice, other people get it in a few ways:</p>
+      <ul>
+        <li><strong>Links they send you.</strong> A tracking link or an image link they control records the address of whoever opens it. This is the most common route in harassment cases.</li>
+        <li><strong>Peer-to-peer connections.</strong> Some games, older voice chat and file sharing connect players directly, so each side sees the other's address.</li>
+        <li><strong>Websites they run.</strong> Any site owner sees the addresses of visitors in their logs.</li>
+        <li><strong>Email, sometimes.</strong> Some mail setups add the sender's address to message headers. Large webmail services generally do not. Our <a href="/guides/read-an-email-header.html">email header guide</a> shows how to check.</li>
+      </ul>
+
+      <h2 id="location">"I have your IP, I know where you live"</h2>
+      <p>This is the most common threat and the least true. An IP lookup returns a point that represents an area, and when a database only knows the country or region, it still has to place a pin somewhere. People have been wrongly suspected because a pin happened to land on their property. Mobile data is even vaguer: many phones share addresses through the carrier, and the location shown may be a data centre in another city.</p>
+      <p>You can see exactly what others see. Run your own address through MyRecon's <a href="/#tool=ip">IP lookup</a>: it shows the network owner, the reverse DNS name and the estimated location, which is usually not your street.</p>
+      <p>What does make a location threat real is <em>combination</em>: a rough city from an IP address plus a school named in a profile, a photo of a street, or a breach record with a postal address. That is the pattern our <a href="/blog/doxxing-prevention-personal-cybersecurity-guide.html">doxxing prevention guide</a> addresses.</p>
+
+      <h2 id="ddos">The real risk for gamers and streamers: traffic floods</h2>
+      <p>The most practical harm someone can do with your IP address is send so much traffic that your connection becomes unusable for a while. It is usually short and aimed at gamers or streamers mid-match. It does not break into anything. If it happens:</p>
+      <ol>
+        <li><strong>Restart your router.</strong> Many home connections get a new address when the router reconnects, though some providers keep the same one for a long time.</li>
+        <li><strong>Ask your provider for a new address</strong> if restarting does not change it.</li>
+        <li><strong>Stop sharing a direct connection.</strong> Use platforms and voice chat that route traffic through their servers, or a VPN while playing.</li>
+        <li><strong>Report it.</strong> Keep times and screenshots. Repeated attacks may be a matter for the police where you live.</li>
+      </ol>
+
+      <h2 id="hacking">Can someone hack you with just your IP address?</h2>
+      <p>Not a typical home setup. Your router stands between the internet and your devices and, by default, does not let unsolicited connections in. Risk comes from things you or your devices expose on purpose: a router admin page reachable from the internet with the default password, port forwarding to an old camera or game server, or a device that has not had updates in years. Change the router's default password, switch off remote administration and UPnP if you do not need them, and keep firmware updated. That closes most of the realistic routes.</p>
+
+      <h2 id="hide-it">Should you hide your IP address?</h2>
+      <p>For most people, day to day, no. Hiding it is worth it when you are being targeted, when you play or stream competitively, or when you click links from people you do not trust. A reputable VPN replaces your address with the provider's. Free VPN apps that sell data or show aggressive ads can be worse than no VPN at all, so read the store listing's data safety section before installing one.</p>
+
+      <h2 id="faq">Common questions</h2>
+      <h3>Can someone find my address from my IP address?</h3>
+      <p>No. An IP address gives an estimated city or region and the name of your internet provider. Only the provider can link it to a subscriber, and it does so for legal requests, not for the public.</p>
+      <h3>Can someone hack my phone or computer with my IP address?</h3>
+      <p>Not on its own. Home routers block unsolicited connections by default. The risk comes from exposed services such as a router admin page with a default password or an outdated device with ports forwarded to it.</p>
+      <h3>What should I do if someone threatens me with my IP address?</h3>
+      <p>Do not panic or pay. Restart your router or ask your provider for a new address, keep screenshots of the threat, and report it to the platform where it happened. Check what else about you is public, since that is what makes a location threat real.</p>
+      <h3>Does my IP address change?</h3>
+      <p>Often, yes. Many home and mobile connections get a new address from time to time or after reconnecting. Some providers keep the same address for months, and businesses often pay for a fixed one.</p>
+
+      <h2 id="related-guides">Related guides</h2>
+      <ul class="related-guides">
+        <li><a href="/guides/ip-geolocation-reverse-dns.html">IP geolocation and reverse DNS explained</a></li>
+        <li><a href="/blog/doxxing-prevention-personal-cybersecurity-guide.html">doxxing prevention guide</a></li>
+        <li><a href="/guides/see-devices-signed-in-to-your-account.html">see which devices are signed in to your accounts</a></li>
+        <li><a href="/guides/questions-answered.html">more privacy questions answered</a></li>
+      </ul>
+
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/guides/">← All guides</a> <a class="btn btn-ghost" href="/#tool=ip">Look up an IP address →</a></p>
+
+      <p class="guide-sources" style="font-size:0.9rem;color:var(--text-dim);margin-top:20px"><strong>Primary references (checked <time datetime="2026-11-30">30 November 2026</time>):</strong> <a href="https://www.ripe.net/manage-ips-and-asns/db/" target="_blank" rel="noopener noreferrer">RIPE Database</a>, <a href="https://www.arin.net/resources/registry/whois/" target="_blank" rel="noopener noreferrer">ARIN Whois</a>, <a href="https://www.rfc-editor.org/rfc/rfc9082" target="_blank" rel="noopener noreferrer">RFC 9082: RDAP query format</a>. Reviewed by <a href="/founder.html">Aryan Walia</a> (<a href="/about.html#editorial-method">editorial method</a>).</p>
+</article>
+<p class="content-app-context" data-content-app-context>Try MyRecon username search on Android. <a href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_guides">Get it on Google Play</a>.</p>
+</main><div class="promo-rail"><aside class="android-promo" aria-label="MyRecon for Android"><div class="promo-art" aria-hidden="true"><span class="promo-art-orbit"></span><svg viewBox="0 0 180 140" fill="none"><rect x="57" y="7" width="70" height="126" rx="15" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M81 17h22M84 122h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="91" cy="65" r="22" stroke="currentColor" stroke-width="2"/><circle cx="91" cy="65" r="10" stroke="currentColor" stroke-width="2"/><path d="m107 81 13 13M91 36v8M62 65h8M112 65h8M91 86v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="promo-art-tag">TOOLS THAT TRAVEL WITH YOU</span></div><div class="promo-copy"><span class="android-promo-label">MYRECON FOR ANDROID</span><span class="promo-offer">Available on Google Play</span><h2>A closer look.<br>Wherever you are.</h2><p>Explore domain and DNS information, review device privacy and follow public profile leads from your phone.</p><ul class="promo-features"><li>Domain + DNS</li><li>Device privacy</li><li>Deep Search</li></ul><a class="android-promo-link" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_technical">Get it on Google Play <span aria-hidden="true">↗</span></a><small>Android 11+ · Contains ads<br>Deep Search unlock requirements are shown in the app.<br>Research infrastructure you own or have permission to check.</small></div></aside></div></div><!-- app-promo-layout:end -->
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="mailto:aryan@bugsnaps.in">aryan@bugsnaps.in</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/upcoming-osint-tools-2027.html">Upcoming OSINT tools 2026-2027</a></li><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:aryan@bugsnaps.in" aria-label="Email MyRecon">Email</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/env.js?v=10"></script>
+  <script src="/assets/js/config.js?v=78156bad7a"></script>
+  <script src="/assets/js/app.js?v=d12ff27b5a"></script>
+  <script src="/assets/js/consent.js"></script>
+  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
+
+</body>
+</html>

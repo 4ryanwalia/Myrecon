@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-6109270472398539">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+<script src="/assets/js/recommendation-analytics.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname,
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to See Devices Signed In to Your Account | MyRecon</title>
+  <meta name="description" content="Check signed-in devices and recent activity for Google, Microsoft and Instagram, sign out the ones you do not recognise, and know what is normal.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/guides/see-devices-signed-in-to-your-account.html">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="How to See Which Devices Are Signed In to Your Account">
+  <meta property="og:description" content="Check signed-in devices and recent activity for Google, Microsoft and Instagram, sign out the ones you do not recognise, and know what is normal.">
+  <meta property="og:url" content="https://www.myrecon.xyz/guides/see-devices-signed-in-to-your-account.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to See Which Devices Are Signed In to Your Account">
+  <meta name="twitter:description" content="Check signed-in devices and recent activity for Google, Microsoft and Instagram, sign out the ones you do not recognise, and know what is normal.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to See Which Devices Are Signed In to Your Account","description":"Check signed-in devices and recent activity for Google, Microsoft and Instagram, sign out the ones you do not recognise, and know what is normal.","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://www.myrecon.xyz/guides/see-devices-signed-in-to-your-account.html","editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"}}</script>
+  <script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.myrecon.xyz/guides/"},{"@type":"ListItem","position":3,"name":"How to See Which Devices Are Signed In to Your Account","item":"https://www.myrecon.xyz/guides/see-devices-signed-in-to-your-account.html"}],"@context":"https://schema.org"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I see what devices are logged into my Google account?","acceptedAnswer":{"@type":"Answer","text":"Go to google.com/devices, or open your Google Account, choose Security and sign-in, then Manage all devices under Your devices. It lists devices signed in now or in the last few weeks."}},{"@type":"Question","name":"How do I check if someone else is logged into my Instagram?","acceptedAnswer":{"@type":"Answer","text":"Open Settings, then Password and security in Accounts Center, then Where you're logged in. Select your account, choose any devices you do not recognise and log them out."}},{"@type":"Question","name":"Why does my account show a sign-in from a city I have never been to?","acceptedAnswer":{"@type":"Answer","text":"Locations are estimated from IP addresses, and mobile networks often route traffic through other cities. Check the device and time too. If the device is not yours, sign it out and change your password."}},{"@type":"Question","name":"Does signing out a device lock the person out?","acceptedAnswer":{"@type":"Answer","text":"It ends that session. If they know your password they can sign in again, so change the password and turn on two-factor authentication straight after."}}]}</script>
+  <link rel="stylesheet" href="/assets/css/content-app-promo.css?v=804d909ebd">
+  <link rel="stylesheet" href="/assets/css/content-app-context.css">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/search-discovery.css">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+<link rel="stylesheet" href="/assets/css/android-promo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <!-- app-promo-layout:start --><div class="promo-layout"><main id="main" class="container"><nav class="search-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="https://www.myrecon.xyz/">MyRecon</a></li><li><a href="https://www.myrecon.xyz/guides/">Guides</a></li><li><span aria-current="page">How to See Which Devices Are Signed In to Your Account</span></li></ol></nav>
+    <article class="article">
+      <span class="kicker">Questions answered · Account security</span>
+      <h1>How to See Which Devices Are Signed In to Your Account</h1>
+
+      <p class="meta">Published 30 November 2026 · 5 min read</p>
+
+<p class="lead">Every major account has a page that lists where it is signed in. For <strong>Google</strong>, go to google.com/devices. For a <strong>Microsoft</strong> account, open the Recent activity page in your account settings. For <strong>Instagram and Facebook</strong>, open Accounts Center, then Password and security, then "Where you're logged in". Sign out anything you do not recognise, then change the password and turn on two-factor authentication.</p>
+
+      <section class="key-finding">
+        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="where-to-look">Where to look, by account</h2>
+        <table>
+          <thead><tr><th>Account</th><th>Where the list is</th><th>What it covers</th></tr></thead>
+          <tbody>
+            <tr><td>Google</td><td>google.com/devices, or Google Account, Security &amp; sign-in, Your devices, Manage all devices</td><td>Devices and sessions signed in now or "in the last few weeks"</td></tr>
+            <tr><td>Microsoft</td><td>Microsoft account, Security, Recent activity</td><td>Sign-ins and activity "within the last 30 days", with an Unusual activity section</td></tr>
+            <tr><td>Instagram and Facebook</td><td>Accounts Center, Password and security, Where you're logged in</td><td>Recent logins for the accounts in that Accounts Center</td></tr>
+          </tbody>
+        </table>
+        <p class="method">Paths and quotes are from Google Account Help "See devices with account access", Microsoft Support "What is the Recent activity page?" and Instagram Help "View your recent login activity", all read 30 November 2026. Menus move; if a path differs, search the account's help center for the page name.</p>
+      </section>
+
+      <h2 id="google">Google: devices and sessions</h2>
+      <p>Google's help page says you can check google.com/devices "to make sure no one else has signed in to your account". The list shows each device, and sometimes each <em>session</em>: a separate one is created when you sign in on a new device, re-enter your password, sign in on a new browser or app, grant an app access, or use an incognito window. Several sessions on one phone are normal.</p>
+      <p>Two things confuse people:</p>
+      <ul>
+        <li><strong>The time shown</strong> is the last contact between the device and Google, which includes background syncing. A phone in your drawer can show "a few minutes ago".</li>
+        <li><strong>The location</strong> can be a nearby place rather than where you were, and travel through an airport can add a city you only passed through.</li>
+      </ul>
+      <p>To remove a device, open it and choose Sign out. If several sessions share a device name and you are not sure they are all yours, Google's advice is to sign out of all of them.</p>
+
+      <h2 id="microsoft">Microsoft: the Recent activity page</h2>
+      <p>Microsoft's Recent activity page shows "when and where you've used your Microsoft account within the last 30 days". If you only see a Recent activity section, nothing needs confirming. If there is an <strong>Unusual activity</strong> section, expand each entry: it shows the date, time, location, IP address, device type and browser or app, and asks you to choose "This was me" or "This wasn't me". Choosing "This wasn't me" starts a password change and a review of your security info.</p>
+      <p>Microsoft adds a warning worth repeating: mobile networks route traffic through other places, so a sign-in can appear to come from somewhere you have never been. It also says you can "safely sign in to your Microsoft account any time without clicking links in the email", which is the right habit whenever a security alert arrives.</p>
+
+      <h2 id="instagram-facebook">Instagram and Facebook: Where you're logged in</h2>
+      <p>Meta keeps login lists in Accounts Center. Instagram's help center gives the path: Settings, Password and security, then "Where you're logged in to view your recent login activity for accounts in this Accounts Center". To end a session, select the account, choose the devices to log out and confirm. On accounts not yet moved to Accounts Center, the older Login Activity page offers "This Was Me" and "This Wasn't Me", and the second option walks you through resetting your password.</p>
+      <p>Instagram also lets you review official emails it sent in the last 14 days, under Recent emails in the same settings area. If a "security" email is not in that list, it did not come from Instagram.</p>
+
+      <h2 id="what-is-normal">What is normal and what is not</h2>
+      <table>
+        <thead><tr><th>Usually normal</th><th>Worth acting on</th></tr></thead>
+        <tbody>
+          <tr><td>Several sessions on your own phone</td><td>A device model you have never owned</td></tr>
+          <tr><td>A nearby city instead of your own</td><td>A country you have not been to, on a home connection</td></tr>
+          <tr><td>A recent time on an idle device</td><td>A sign-in at a time you were asleep, followed by changed settings</td></tr>
+          <tr><td>An old phone you sold, still listed</td><td>New forwarding rules, recovery details or connected apps you did not add</td></tr>
+        </tbody>
+      </table>
+      <p>An old phone or a library computer is not an attack, but sign it out anyway. Anything in the right-hand column is a reason to secure the account now.</p>
+
+      <h2 id="if-you-find-a-stranger">If you find a device that is not yours</h2>
+      <ol>
+        <li><strong>Sign it out</strong> from the list.</li>
+        <li><strong>Change the password</strong> to one you have never used, starting with your email account, since it resets everything else.</li>
+        <li><strong>Turn on two-factor authentication</strong>, preferably with an authenticator app or a passkey. See the <a href="/guides/two-factor-authentication.html">two-factor guide</a>.</li>
+        <li><strong>Check what was changed:</strong> recovery phone and email, mail forwarding and filters, connected apps.</li>
+        <li><strong>Check for leaks.</strong> Run your address through MyRecon's <a href="/#tool=email">free breach check</a>. If the password was unique and still leaked, read about <a href="/guides/stealer-logs-explained.html">stealer malware</a> before changing it again from the same device.</li>
+      </ol>
+      <p>If you are already locked out, our <a href="/guides/account-hacked-what-to-do.html">first hour after an account is hacked</a> guide gives the order of steps.</p>
+
+      <h2 id="faq">Common questions</h2>
+      <h3>How do I see what devices are logged into my Google account?</h3>
+      <p>Go to google.com/devices, or open your Google Account, choose Security and sign-in, then Manage all devices under Your devices. It lists devices signed in now or in the last few weeks.</p>
+      <h3>How do I check if someone else is logged into my Instagram?</h3>
+      <p>Open Settings, then Password and security in Accounts Center, then Where you're logged in. Select your account, choose any devices you do not recognise and log them out.</p>
+      <h3>Why does my account show a sign-in from a city I have never been to?</h3>
+      <p>Locations are estimated from IP addresses, and mobile networks often route traffic through other cities. Check the device and time too. If the device is not yours, sign it out and change your password.</p>
+      <h3>Does signing out a device lock the person out?</h3>
+      <p>It ends that session. If they know your password they can sign in again, so change the password and turn on two-factor authentication straight after.</p>
+
+      <h2 id="related-guides">Related guides</h2>
+      <ul class="related-guides">
+        <li><a href="/guides/password-reset-email-you-didnt-request.html">password reset emails you did not request</a></li>
+        <li><a href="/guides/account-hacked-what-to-do.html">account hacked: the first hour</a></li>
+        <li><a href="/guides/what-can-someone-do-with-your-ip-address.html">what someone can do with your IP address</a></li>
+        <li><a href="/guides/questions-answered.html">more privacy questions answered</a></li>
+      </ul>
+
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/guides/">← All guides</a> <a class="btn btn-ghost" href="/#tool=email">Check your email for breaches →</a></p>
+
+      <p class="guide-sources" style="font-size:0.9rem;color:var(--text-dim);margin-top:20px"><strong>Primary references (checked <time datetime="2026-11-30">30 November 2026</time>):</strong> <a href="https://support.google.com/accounts/answer/3067630" target="_blank" rel="noopener noreferrer">Google Account Help: See devices with account access</a>, <a href="https://support.microsoft.com/en-us/accounts-billing/security/what-is-the-recent-activity-page" target="_blank" rel="noopener noreferrer">Microsoft Support: What is the Recent activity page?</a>, <a href="https://help.instagram.com/2761108904184084/" target="_blank" rel="noopener noreferrer">Instagram Help: View your recent login activity</a>, <a href="https://help.instagram.com/760602221058803/" target="_blank" rel="noopener noreferrer">Instagram Help: Review recent emails sent from Instagram</a>. Reviewed by <a href="/founder.html">Aryan Walia</a> (<a href="/about.html#editorial-method">editorial method</a>).</p>
+</article>
+<p class="content-app-context" data-content-app-context>Try MyRecon username search on Android. <a href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_guides">Get it on Google Play</a>.</p>
+</main><div class="promo-rail"><aside class="android-promo" aria-label="MyRecon for Android"><div class="promo-art" aria-hidden="true"><span class="promo-art-orbit"></span><svg viewBox="0 0 180 140" fill="none"><rect x="57" y="7" width="70" height="126" rx="15" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M81 17h22M84 122h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="91" cy="65" r="22" stroke="currentColor" stroke-width="2"/><circle cx="91" cy="65" r="10" stroke="currentColor" stroke-width="2"/><path d="m107 81 13 13M91 36v8M62 65h8M112 65h8M91 86v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="promo-art-tag">USERNAME SEARCH ON ANDROID</span></div><div class="promo-copy"><span class="android-promo-label">MYRECON FOR ANDROID</span><span class="promo-offer">Available on Google Play</span><h2>From reading.<br>To discovering.</h2><p>Try username search on your Android phone. Review public profile leads and open their sources to verify them.</p><ul class="promo-features"><li>Username search</li><li>Public profile leads</li><li>Breach checks</li></ul><a class="android-promo-link" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_research">Get it on Google Play <span aria-hidden="true">↗</span></a><small>Android 11+ · Contains ads<br>Deep Search unlock requirements are shown in the app.<br>Use for your own accounts or authorized research.</small></div></aside></div></div><!-- app-promo-layout:end -->
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="mailto:aryan@bugsnaps.in">aryan@bugsnaps.in</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/upcoming-osint-tools-2027.html">Upcoming OSINT tools 2026-2027</a></li><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:aryan@bugsnaps.in" aria-label="Email MyRecon">Email</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/env.js?v=10"></script>
+  <script src="/assets/js/config.js?v=78156bad7a"></script>
+  <script src="/assets/js/app.js?v=d12ff27b5a"></script>
+  <script src="/assets/js/consent.js"></script>
+  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
+
+</body>
+</html>
