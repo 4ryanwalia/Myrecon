@@ -543,20 +543,7 @@ test('every indexable page is in sitemap.xml with valid hints and zero orphan or
   }
 });
 
-test('intent rewrites and the cheat sheet FAQ stay configured', () => {
-  const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
-
-  const intentRewrites = [
-    { source: '/plan', destination: '/pricing.html' },
-    { source: '/learn', destination: '/guides/index.html' },
-    { source: '/teamwork', destination: '/contact.html' },
-  ];
-  for (const expected of intentRewrites) {
-    const rewrite = vercel.rewrites.find(r => r.source === expected.source);
-    assert.ok(rewrite && rewrite.destination === expected.destination, `vercel.json missing rewrite ${expected.source} -> ${expected.destination}`);
-  }
-
-  // Verify osint-cheat-sheet.html FAQPage schema matches visible FAQ items
+test('the cheat sheet FAQ schema matches the visible questions', () => {
   const csHtml = fs.readFileSync(path.join(root, 'osint-cheat-sheet.html'), 'utf8');
   const csSchemas = [...csHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   const csFaq = csSchemas.flatMap(s => s['@graph'] || [s]).find(s => s['@type'] === 'FAQPage');

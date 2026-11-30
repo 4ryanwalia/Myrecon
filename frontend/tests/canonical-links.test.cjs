@@ -94,3 +94,26 @@ test('public pages accept only their published trailing-slash form', () => {
   }
   assert.ok(config.redirects.indexOf(directoryIndex) < config.redirects.indexOf(slashRules[0]));
 });
+
+test('legacy short links take both slash forms directly to the canonical host', () => {
+  const site = 'https://www.myrecon.xyz';
+  const aliases = {
+    '/osint-cheat-sheet': '/osint-cheat-sheet.html',
+    '/watch': '/watch.html',
+    '/plan': '/pricing',
+    '/learn': '/guides/',
+    '/teamwork': '/contact.html',
+  };
+  const sitemap = fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8');
+  const hostRedirect = config.redirects.findIndex(rule => rule.has?.some(condition => condition.type === 'host'));
+  assert.ok(hostRedirect >= 0);
+  for (const [alias, canonical] of Object.entries(aliases)) {
+    assert.ok(sitemap.includes(`<loc>${site}${canonical}</loc>`), canonical);
+    for (const source of [alias, `${alias}/`]) {
+      const index = config.redirects.findIndex(rule => rule.source === source);
+      assert.ok(index >= 0 && index < hostRedirect, source);
+      assert.deepEqual(config.redirects[index], { source, destination: `${site}${canonical}`, permanent: true });
+      assert.ok(!config.rewrites.some(rule => rule.source === source), source);
+    }
+  }
+});
