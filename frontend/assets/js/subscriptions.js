@@ -17,12 +17,12 @@
     intl: {
       monthly: {
         price: "$3.99", period: "/ month", anchor: "$4.99", discount: "20% OFF", credits: "10 Extended scans per paid month",
-        caption: "Black Friday deal (was $4.99/mo)", charge: "Pro continues at $3.99/mo (Black Friday rate).",
+        caption: "Cyber Monday deal (was $4.99/mo)", charge: "Pro continues at $3.99/mo (Cyber Monday rate).",
         summary: "US$3.99/month", zero: "$0",
       },
       yearly: {
         price: "$19.99", period: "/ year", anchor: "$39.99", discount: "50% OFF", credits: "120 Extended scans per paid year",
-        caption: "$1.67/month equivalent · $19.99/yr (was $39.99)", charge: "Pro continues at $19.99/yr (Black Friday rate).",
+        caption: "$1.67/month equivalent · $19.99/yr (was $39.99)", charge: "Pro continues at $19.99/yr (Cyber Monday rate).",
         summary: "US$19.99/year", zero: "$0",
       },
     },

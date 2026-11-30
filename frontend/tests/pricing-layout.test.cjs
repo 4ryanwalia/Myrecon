@@ -51,7 +51,7 @@ test('pricing switches periods and providers, requires fresh consent, and fits r
     await page.screenshot({path:process.env.PRICING_SCREENSHOT || path.join(require('node:os').tmpdir(),'myrecon-pricing-desktop.png'),fullPage:true});
     await page.setViewportSize({width:1366,height:768});
     assert.equal(await page.locator('#blackFridayBanner').isVisible(), true);
-    assert.match(await page.locator('#blackFridayBanner').innerText(), /Black Friday/i);
+    assert.match(await page.locator('#blackFridayBanner').innerText(), /Cyber Monday/i);
     assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /US\$19\.99\/year/);
     assert.equal(await page.locator('#proAnchor').innerText(), '$4.99');
     assert.equal(await page.locator('#proDiscount').innerText(), '20% OFF');
