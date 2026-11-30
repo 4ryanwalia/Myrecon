@@ -3,7 +3,7 @@
   "slug": "github-profile",
   "status": "published",
   "title": "GitHub User Search: Find Profiles by Name [Free] | MyRecon",
-  "description": "Search GitHub users and organizations by exact username, partial handle or display name. Copy tested search queries and audit public profile exposure.",
+  "description": "Find GitHub users by name or username. Try example GitHub Users queries and check what profile visitors can see of your contributions and email.",
   "h1": "Find GitHub profiles by name or username",
   "focus_keyword": "github user search",
   "intro": "If you know the exact GitHub username, open github.com/USERNAME. For part of a username, search GitHub Users with in:login. If you only know the display name, use in:name. Add type:user for personal accounts or type:org for organizations.",
@@ -77,13 +77,17 @@
         ]
       },
       "link": {
-        "href": "https://docs.github.com/en/account-and-profile/concepts/personal-profile#private-profiles",
-        "label": "GitHub documentation on private profiles"
+        "href": "#can-people-see-my-private-github-contributions",
+        "label": "Check what strangers can see of your contribution graph"
       }
     },
     {
       "heading": "Audit your email exposure",
-      "body": "Review your GitHub public profile email and commit email separately, because hiding your profile address never strips addresses embedded in older public commits.\n\nGitHub documents a no-reply commit address and push-blocking controls for future commits. Apply those settings first, then inspect public commit logs in repositories you control; rewriting shared history requires coordination and cannot erase existing clones."
+      "body": "Review your GitHub public profile email and commit email separately. Addresses recorded in older public commits stay in those commits when you hide your profile address.\n\nGitHub documents a no-reply commit address and push-blocking controls for future commits. You can check the author and committer addresses in a local checkout of a repository you control.",
+      "link": {
+        "href": "/blog/github-private-email-old-commits.html#check-your-own-commits",
+        "label": "Check the email recorded in your own Git commits"
+      }
     },
     {
       "heading": "Worked example and verification limits",
@@ -100,6 +104,14 @@
         "href": "/blog/username-search-benchmark-research.html#november-controls",
         "label": "Inspect the dated evidence and reproduce the counts"
       }
+    },
+    {
+      "heading": "Can people see my private GitHub contributions?",
+      "body": "If you show private contributions on a public GitHub profile, a visitor without repository access can see daily contribution totals. GitHub hides the underlying details, including the private repository and the individual commits or pull requests. Repository access still depends on its own permissions.\n\nTo hide those counts, open Your profile on GitHub. Above the activity calendar, open Contribution settings and turn off Private contributions. To hide the contribution graph on your profile, go to Settings → Public profile → Contributions & Activity, enable Make profile private and hide activity, and save with Update preferences.\n\nOpen your own profile URL in a signed-out window and compare the graph or activity with what you see when signed in. If you also want to review a public contribution such as a pull request, open that exact URL separately. Public repository activity can stay visible there after you make your profile private.",
+      "link": {
+        "href": "https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/manage-visibility-settings-for-private-contributions-and-achievements",
+        "label": "See GitHub’s private contribution settings"
+      }
     }
   ],
   "sources": [
@@ -107,11 +119,13 @@
     "https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address",
     "https://github.com/octocat",
     "https://docs.github.com/en/account-and-profile/concepts/personal-profile",
+    "https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference#who-can-see-your-contributions-and-achievements",
+    "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/setting-your-profile-to-private",
     "https://docs.github.com/en/rest/users/users#get-a-user",
     "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
   ],
   "reviewed_at": "2026-11-23",
-  "modified_at": "2026-11-28",
+  "modified_at": "2026-11-30",
   "reviewer": "MyRecon editorial",
   "cta": {
     "label": "Search a public username with MyRecon",
@@ -150,7 +164,7 @@
   ],
   "scan_trigger": "username",
   "editorial_review": true,
-  "method": "The signed-out octocat screenshot records the 3 October 2026 example. On 21 November we checked the user-search and profile-visibility instructions against GitHub documentation and counted the GitHub observations in our published November control runs. On 28 November 2026 we added the in-browser lookup after reading GitHub's Get a user and REST rate-limit documentation.",
+  "method": "The signed-out octocat screenshot records the 3 October 2026 example. On 21 November we checked the user-search and profile-visibility instructions against GitHub documentation and counted the GitHub observations in our November control runs. On 28 November we added the in-browser lookup using GitHub's Get a user and REST rate-limit documentation. We checked the private contribution and profile instructions against GitHub's documentation on 30 November 2026.",
   "evidence": {
     "image": "/assets/img/github-octocat-observed.png",
     "alt": "Signed-out GitHub octocat profile showing the exact username and public example repositories.",
