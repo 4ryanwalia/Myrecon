@@ -1,0 +1,34 @@
+/* Styles for the in-browser tool pages: email header analyzer and EXIF viewer (2026-12-01).
+   Kept out of discovery.css so editing them does not re-version every discovery page. */
+.tool-form { display: grid; gap: 10px; margin: 22px 0 8px; max-width: 760px; }
+.tool-form label { font-weight: 600; }
+.tool-form textarea { width: 100%; min-width: 0; min-height: 180px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: inherit; font: inherit; font-size: .88rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }
+.tool-form textarea:focus-visible, .tool-drop:focus-within { outline: 2px solid var(--text); outline-offset: 2px; }
+.tool-form__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-drop { display: grid; gap: 10px; place-items: start; padding: 22px; border: 2px dashed var(--border); border-radius: 12px; cursor: pointer; }
+.tool-drop.is-over { border-color: var(--text); }
+.tool-drop input { max-width: 100%; font: inherit; }
+#header-analyzer-result, #exif-result { max-width: 900px; }
+.hdr-report { margin: 18px 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; }
+.hdr-report h3 { margin: 18px 0 8px; font-size: 1.05rem; overflow-wrap: anywhere; }
+.hdr-report h3:first-child { margin-top: 0; }
+.hdr-summary { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 4px 16px; margin: 0; }
+.hdr-summary dt { font-weight: 600; }
+.hdr-summary dd { margin: 0 0 4px; overflow-wrap: anywhere; color: inherit; }
+.hdr-flags { list-style: none; padding-left: 0 !important; }
+.hdr-flag { padding: 10px 14px; border-left: 3px solid var(--border); margin: 8px 0; overflow-wrap: anywhere; }
+.hdr-flag.hdr-bad { border-left-color: #c0392b; }
+.hdr-flag.hdr-warn { border-left-color: #d68910; }
+.hdr-flag.hdr-ok { border-left-color: #1e8449; }
+.hdr-badge { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); font-size: .85rem; font-weight: 600; }
+.hdr-badge.hdr-pass { border-color: #1e8449; }
+.hdr-badge.hdr-fail { border-color: #c0392b; }
+.hdr-badge.hdr-none { color: var(--text-dim); font-weight: 400; }
+.hdr-report td, .hdr-report th { overflow-wrap: anywhere; }
+.hdr-all summary { cursor: pointer; margin: 12px 0; }
+.hdr-error { font-weight: 600; }
+.exif-thumb { margin: 12px 0; }
+.exif-thumb img { max-width: 240px; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+.exif-thumb figcaption { font-size: .88rem; color: var(--text-dim); }
+.exif-xmp { max-height: 320px; overflow: auto; white-space: pre-wrap; font-size: .8rem; }
+@media (max-width: 520px) { .hdr-summary { grid-template-columns: 1fr; } .hdr-report { padding: 14px; } }

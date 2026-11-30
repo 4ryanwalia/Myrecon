@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname,
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Header Analyzer: Check SPF, DKIM &amp; DMARC | MyRecon</title>
+  <meta name="description" content="Free email header analyzer. Paste headers to see SPF, DKIM and DMARC results, the delivery path and spoofing signs. It all runs in your browser.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/email-header-analyzer.html">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Email Header Analyzer: Check SPF, DKIM &amp; DMARC | MyRecon">
+  <meta property="og:description" content="Free email header analyzer. Paste headers to see SPF, DKIM and DMARC results, the delivery path and spoofing signs. It all runs in your browser.">
+  <meta property="og:url" content="https://www.myrecon.xyz/email-header-analyzer.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Email Header Analyzer: Check SPF, DKIM &amp; DMARC | MyRecon">
+  <meta name="twitter:description" content="Free email header analyzer. Paste headers to see SPF, DKIM and DMARC results, the delivery path and spoofing signs. It all runs in your browser.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/android-promo.css">
+<link rel="stylesheet" href="/assets/css/discovery.css?v=8797d159bb">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.myrecon.xyz/email-header-analyzer.html#page","url":"https://www.myrecon.xyz/email-header-analyzer.html","name":"Email Header Analyzer: Check SPF, DKIM & DMARC | MyRecon","description":"Free email header analyzer. Paste headers to see SPF, DKIM and DMARC results, the delivery path and spoofing signs. It all runs in your browser.","dateModified":"2026-12-01","inLanguage":"en","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"reviewedBy":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Email header analyzer","item":"https://www.myrecon.xyz/email-header-analyzer.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I check if an email is spoofed?","acceptedAnswer":{"@type":"Answer","text":"Paste the full headers into the analyzer and read the DMARC result your own provider wrote in the Authentication-Results header. A DMARC pass means the From domain was authenticated by SPF or DKIM for that same domain. A DMARC fail means the message claims a domain it could not prove."}},{"@type":"Question","name":"Is it safe to paste email headers into this tool?","acceptedAnswer":{"@type":"Answer","text":"The headers are read by JavaScript in your browser tab and are not sent to MyRecon or anyone else. Headers do contain your own address and your provider's server names, so be careful pasting them into tools that upload what you paste."}},{"@type":"Question","name":"Can email headers show the sender's IP address?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. The Received line written when the sending server connected usually records that server's IP address. Large webmail services often record only their own servers, so the IP you see may belong to the provider, not to the person."}},{"@type":"Question","name":"Why does SPF pass but DMARC fail?","acceptedAnswer":{"@type":"Answer","text":"SPF checks the bounce address (Return-Path), not the From address you see. A scammer can pass SPF for their own sending domain while the From line shows someone else. DMARC fails because the passing domain does not match the From domain."}},{"@type":"Question","name":"Which Received line can I trust?","acceptedAnswer":{"@type":"Answer","text":"Read from the top down. The top lines were added by your own provider and cannot be forged by the sender. Once you reach a server you do not recognise, treat that line and everything below it as unverified, because a sender can write fake Received lines before sending."}}]},{"@type":"WebApplication","name":"MyRecon email header analyzer","url":"https://www.myrecon.xyz/email-header-analyzer.html","applicationCategory":"SecurityApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+<link rel="stylesheet" href="/assets/css/tools.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/blog/">Blog</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <!-- app-promo-layout:start --><div class="promo-layout"><main id="main" class="container prose discovery-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">Email header analyzer</span></nav>
+  <h1>Email header analyzer: check SPF, DKIM, DMARC and the delivery path</h1>
+  <p class="sub">Paste the full headers of a suspicious email. You get the authentication results your provider recorded, whether the domains line up, the path the message took with the delay at each hop, and the signs of spoofing worth acting on. Everything is read in your browser; nothing you paste is sent anywhere.</p>
+  <form id="header-analyzer-form" class="tool-form" autocomplete="off">
+    <label for="header-analyzer-input">Email headers or full message source</label>
+    <textarea id="header-analyzer-input" rows="10" spellcheck="false" placeholder="Delivered-To: you@example.org&#10;Received: from ...&#10;Authentication-Results: ..."></textarea>
+    <div class="tool-form__actions">
+      <button type="submit" class="btn btn-primary">Analyze headers</button>
+      <button type="button" class="btn btn-ghost" id="header-analyzer-sample">Load a spoofed example</button>
+      <button type="button" class="btn btn-ghost" id="header-analyzer-clear">Clear</button>
+    </div>
+  </form>
+  <div id="header-analyzer-result" aria-live="polite"></div>
+  <p class="discovery-note">The example is made up, with reserved example domains and documentation IP addresses. It shows a common pattern: SPF and DKIM pass for a bulk-mail domain while DMARC fails for the bank named in From.</p>
+
+  <section>
+    <h2 id="how-to-copy-the-full-headers">How to copy the full headers</h2>
+    <p>Your mail app shows a short summary. The analyzer needs the full header block, which every provider keeps.</p>
+    <ul>
+      <li><strong>Gmail on a computer.</strong> Open the message, then next to Reply click More and Show original. Use Copy to clipboard on the page that opens.</li>
+      <li><strong>Outlook on the web, Outlook.com and new Outlook.</strong> Open the message, select More actions at the top, then View and View message details.</li>
+      <li><strong>Classic Outlook for Windows.</strong> Double-click the message so it opens in its own window, then File and Properties. The headers are in the Internet headers box.</li>
+    </ul>
+    <p>Copy from the original message in your own inbox. A forwarded copy carries the forwarder's headers, not the original sender's.</p>
+  </section>
+
+  <section>
+    <h2 id="what-the-analyzer-checks">What the analyzer checks</h2>
+    <ul>
+      <li><strong>SPF, DKIM and DMARC results.</strong> Read from the top Authentication-Results header, the one your own provider added when it accepted the message. Lower copies can come from relays or from the sender, so they are listed but not trusted.</li>
+      <li><strong>Domain alignment.</strong> The From domain compared with the Return-Path domain (what SPF checked) and with each DKIM signature's d= domain. DMARC passes only when one of them matches the From domain.</li>
+      <li><strong>Display-name tricks.</strong> A display name that contains a different email address, such as "support@yourbank.example" shown in front of an unrelated real address.</li>
+      <li><strong>Reply-To redirection.</strong> Replies that go to a different domain from the one in From. Normal for mailing lists and help desks, and also how invoice and payroll scams catch your answer.</li>
+      <li><strong>Delivery path.</strong> Every Received line put in order, oldest first, with the connecting host, its IP addresses marked as public, private or reserved, and the time spent at each hop.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="reading-the-result">Reading the result</h2>
+    <h3>DMARC is the line that answers "is this really from them?"</h3>
+    <p>SPF checks the bounce address and DKIM checks whoever signed the message. Either can pass for a domain that has nothing to do with the name in From. DMARC ties them back to the From domain: a pass means that domain authorised the message. A fail on mail claiming to be from a bank, a delivery company or your employer is the strongest single warning a header can give.</p>
+    <h3>A pass does not mean the message is honest</h3>
+    <p>Authentication proves which domain sent the mail, not that the sender is trustworthy. Scammers register lookalike domains and set up SPF, DKIM and DMARC for them properly. Check the From domain letter by letter, and never use a link in the message to sign in. Open the site yourself.</p>
+    <h3>Delays and odd timestamps</h3>
+    <p>Gaps of several minutes between hops are usually queues or greylisting, not tampering. Timestamps that go backwards point to server clocks that disagree, or to lower Received lines that the sender wrote and that cannot be trusted.</p>
+  </section>
+
+  <section>
+    <h2 id="what-headers-cannot-tell-you">What headers cannot tell you</h2>
+    <p>Headers do not reveal who is behind an address, the person's location, or whether an attachment is safe. An IP address in a Received line is often a mail provider's server, not the sender's home connection, and even a real sender IP gives a network, not a person. If an email asks for money, a password or a code, verify through a channel you already trust before doing anything.</p>
+    <p>For a step-by-step walk through the fields, read <a href="/guides/read-an-email-header.html">how to read an email header</a>. If the message was a password reset you did not ask for, see <a href="/guides/password-reset-email-you-didnt-request.html">what an unrequested reset email means</a>, and for wider warning signs, <a href="/guides/how-to-spot-phishing.html">how to spot phishing</a>.</p>
+  </section>
+
+  <section>
+    <h2 id="email-header-questions">Email header questions</h2>
+    <div class="faq"><details><summary>How do I check if an email is spoofed?</summary><p>Paste the full headers into the analyzer and read the DMARC result your own provider wrote in the Authentication-Results header. A DMARC pass means the From domain was authenticated by SPF or DKIM for that same domain. A DMARC fail means the message claims a domain it could not prove.</p></details><details><summary>Is it safe to paste email headers into this tool?</summary><p>The headers are read by JavaScript in your browser tab and are not sent to MyRecon or anyone else. Headers do contain your own address and your provider's server names, so be careful pasting them into tools that upload what you paste.</p></details><details><summary>Can email headers show the sender's IP address?</summary><p>Sometimes. The Received line written when the sending server connected usually records that server's IP address. Large webmail services often record only their own servers, so the IP you see may belong to the provider, not to the person.</p></details><details><summary>Why does SPF pass but DMARC fail?</summary><p>SPF checks the bounce address (Return-Path), not the From address you see. A scammer can pass SPF for their own sending domain while the From line shows someone else. DMARC fails because the passing domain does not match the From domain.</p></details><details><summary>Which Received line can I trust?</summary><p>Read from the top down. The top lines were added by your own provider and cannot be forged by the sender. Once you reach a server you do not recognise, treat that line and everything below it as unverified, because a sender can write fake Received lines before sending.</p></details></div>
+  </section>
+
+  <section>
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc5322" target="_blank" rel="noopener noreferrer">RFC 5322, Internet Message Format</a> (header fields and line folding).</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc5321#section-4.4" target="_blank" rel="noopener noreferrer">RFC 5321 section 4.4, Trace Information</a> (each server adds its Received line at the top).</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc8601" target="_blank" rel="noopener noreferrer">RFC 8601, Authentication-Results header</a>.</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc7489#section-3.1" target="_blank" rel="noopener noreferrer">RFC 7489 section 3.1, DMARC identifier alignment</a>. The analyzer compares domains as written (exact match or subdomain) and does not consult the Public Suffix List, so treat its alignment line as a guide and the provider's dmarc= result as the verdict.</li>
+      <li><a href="https://support.google.com/mail/answer/29436" target="_blank" rel="noopener noreferrer">Gmail Help: Trace an email with its full header</a> and <a href="https://support.microsoft.com/en-us/office/view-internet-message-headers-in-outlook-cd039382-dc6e-4264-ac74-c048563d212c" target="_blank" rel="noopener noreferrer">Microsoft Support: View internet message headers in Outlook</a> (both read <time datetime="2026-12-01">1 December 2026</time>).</li>
+    </ul>
+    <p>Updated <time datetime="2026-12-01">1 December 2026</time>. Read our <a href="/about.html#editorial-method">editorial method</a>.</p>
+  </section>
+</main><div class="promo-rail"><aside class="android-promo" aria-label="MyRecon for Android"><div class="promo-art" aria-hidden="true"><span class="promo-art-orbit"></span><svg viewBox="0 0 180 140" fill="none"><rect x="57" y="7" width="70" height="126" rx="15" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M81 17h22M84 122h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="91" cy="65" r="22" stroke="currentColor" stroke-width="2"/><circle cx="91" cy="65" r="10" stroke="currentColor" stroke-width="2"/><path d="m107 81 13 13M91 36v8M62 65h8M112 65h8M91 86v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="promo-art-tag">EXPLORE YOUR FOOTPRINT</span></div><div class="promo-copy"><span class="android-promo-label">MYRECON FOR ANDROID</span><span class="promo-offer">Available on Google Play</span><h2>Your next discovery.<br>On your phone.</h2><p>Take MyRecon with you. Search public usernames, explore breach stories and check your digital footprint on Android.</p><ul class="promo-features"><li>Deep Search</li><li>Username search</li><li>Breach stories</li></ul><a class="android-promo-link" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_general">Get it on Google Play <span aria-hidden="true">↗</span></a><small>Android 11+ · Contains ads<br>Deep Search unlock requirements are shown in the app.</small></div></aside></div></div><!-- app-promo-layout:end -->
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="mailto:aryan@bugsnaps.in">aryan@bugsnaps.in</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/upcoming-osint-tools-2027.html">Upcoming OSINT tools 2026-2027</a></li><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:aryan@bugsnaps.in" aria-label="Email MyRecon">Email</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/consent.js"></script>
+  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
+  <script src="/assets/js/email-header-analyzer.js" defer></script>
+<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
+</body>
+</html>

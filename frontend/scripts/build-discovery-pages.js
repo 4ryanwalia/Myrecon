@@ -102,6 +102,18 @@ function buildDiscoveryPage({ title, description, keywords, url, outFileName, cr
     html = html.replace(/<\/body>/i, '  <script src="/assets/js/env.js"></script>\n  <script src="/assets/js/discord-id-lookup.js" defer></script>\n</body>');
   }
 
+  if (/id="header-analyzer-form"/.test(bodyHtml) && !/email-header-analyzer\.js/i.test(html)) {
+    html = html.replace(/<\/body>/i, '  <script src="/assets/js/email-header-analyzer.js" defer></script>\n</body>');
+  }
+
+  if (/id="exif-form"/.test(bodyHtml) && !/exif-viewer\.js/i.test(html)) {
+    html = html.replace(/<\/body>/i, '  <script src="/assets/js/exif-viewer.js" defer></script>\n</body>');
+  }
+
+  if (/id="(?:header-analyzer-form|exif-form)"/.test(bodyHtml) && !/\/assets\/css\/tools\.css/.test(html)) {
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/tools.css">\n</head>');
+  }
+
   const outPath = path.join(root, outFileName);
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
@@ -199,6 +211,10 @@ const osintBody = `<main id="main" class="container prose discovery-page">
     <p><a href="/#tool">Open the toolbox</a> and select Password. Your browser hashes your entry and sends a short prefix of the hash to request possible matches. A match can describe older exposure. If you've already changed the password, read <a href="/blog/password-still-breached-after-change.html">why a breach warning can remain after a reset</a>.</p>
     <h3 id="domain-records">I manage a domain. Where should I start?</h3>
     <p>Use the <a href="/#tool=domain">domain lookup</a> for public registration records. If you need to check mail settings such as MX, SPF or DMARC, start with the <a href="/#tool=dns">DNS lookup</a>. For an IP you manage, the <a href="/#tool=ip">IP lookup</a> shows the reported network owner, approximate location and reverse DNS.</p>
+    <h3 id="suspicious-email">I got a suspicious email. How can I tell who really sent it?</h3>
+    <p>Copy the full headers from your mail app and paste them into the <a href="/email-header-analyzer.html">email header analyzer</a>. It reads the SPF, DKIM and DMARC results your provider recorded and lays out the delivery path, all in your browser.</p>
+    <h3 id="photo-metadata">Does a photo I shared reveal where I live?</h3>
+    <p>Open the original file in the <a href="/exif-viewer.html">EXIF viewer</a>. It shows any GPS position, date, device and serial numbers stored in the photo, and can save a copy with all of it removed. The file is never uploaded.</p>
   </section>
   <section>
     <h2>What is an OSINT tool and how does it work?</h2>
@@ -693,6 +709,204 @@ buildDiscoveryPage({
     '@type': 'WebApplication',
     name: 'MyRecon Discord ID lookup',
     url: `${site}/discord-id-lookup.html`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+});
+
+// 10. Email header analyzer (added 2026-12-01). Keyword Planner, all
+// locations, 1 Dec 2026: "email header analyzer" 10K-100K a month, "email
+// header analysis" and "check email headers" 1K-10K, low competition.
+// Parsing happens in the browser (assets/js/email-header-analyzer.js); the
+// script has no network calls. Gmail and Outlook steps were read from their
+// help pages on 1 Dec 2026. Do not add steps for other clients unverified.
+const headerQuestions = [
+  ['How do I check if an email is spoofed?', 'Paste the full headers into the analyzer and read the DMARC result your own provider wrote in the Authentication-Results header. A DMARC pass means the From domain was authenticated by SPF or DKIM for that same domain. A DMARC fail means the message claims a domain it could not prove.'],
+  ['Is it safe to paste email headers into this tool?', 'The headers are read by JavaScript in your browser tab and are not sent to MyRecon or anyone else. Headers do contain your own address and your provider\'s server names, so be careful pasting them into tools that upload what you paste.'],
+  ['Can email headers show the sender\'s IP address?', 'Sometimes. The Received line written when the sending server connected usually records that server\'s IP address. Large webmail services often record only their own servers, so the IP you see may belong to the provider, not to the person.'],
+  ['Why does SPF pass but DMARC fail?', 'SPF checks the bounce address (Return-Path), not the From address you see. A scammer can pass SPF for their own sending domain while the From line shows someone else. DMARC fails because the passing domain does not match the From domain.'],
+  ['Which Received line can I trust?', 'Read from the top down. The top lines were added by your own provider and cannot be forged by the sender. Once you reach a server you do not recognise, treat that line and everything below it as unverified, because a sender can write fake Received lines before sending.'],
+];
+
+const headerBody = `<main id="main" class="container prose discovery-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">Email header analyzer</span></nav>
+  <h1>Email header analyzer: check SPF, DKIM, DMARC and the delivery path</h1>
+  <p class="sub">Paste the full headers of a suspicious email. You get the authentication results your provider recorded, whether the domains line up, the path the message took with the delay at each hop, and the signs of spoofing worth acting on. Everything is read in your browser; nothing you paste is sent anywhere.</p>
+  <form id="header-analyzer-form" class="tool-form" autocomplete="off">
+    <label for="header-analyzer-input">Email headers or full message source</label>
+    <textarea id="header-analyzer-input" rows="10" spellcheck="false" placeholder="Delivered-To: you@example.org&#10;Received: from ...&#10;Authentication-Results: ..."></textarea>
+    <div class="tool-form__actions">
+      <button type="submit" class="btn btn-primary">Analyze headers</button>
+      <button type="button" class="btn btn-ghost" id="header-analyzer-sample">Load a spoofed example</button>
+      <button type="button" class="btn btn-ghost" id="header-analyzer-clear">Clear</button>
+    </div>
+  </form>
+  <div id="header-analyzer-result" aria-live="polite"></div>
+  <p class="discovery-note">The example is made up, with reserved example domains and documentation IP addresses. It shows a common pattern: SPF and DKIM pass for a bulk-mail domain while DMARC fails for the bank named in From.</p>
+
+  <section>
+    <h2>How to copy the full headers</h2>
+    <p>Your mail app shows a short summary. The analyzer needs the full header block, which every provider keeps.</p>
+    <ul>
+      <li><strong>Gmail on a computer.</strong> Open the message, then next to Reply click More and Show original. Use Copy to clipboard on the page that opens.</li>
+      <li><strong>Outlook on the web, Outlook.com and new Outlook.</strong> Open the message, select More actions at the top, then View and View message details.</li>
+      <li><strong>Classic Outlook for Windows.</strong> Double-click the message so it opens in its own window, then File and Properties. The headers are in the Internet headers box.</li>
+    </ul>
+    <p>Copy from the original message in your own inbox. A forwarded copy carries the forwarder's headers, not the original sender's.</p>
+  </section>
+
+  <section>
+    <h2>What the analyzer checks</h2>
+    <ul>
+      <li><strong>SPF, DKIM and DMARC results.</strong> Read from the top Authentication-Results header, the one your own provider added when it accepted the message. Lower copies can come from relays or from the sender, so they are listed but not trusted.</li>
+      <li><strong>Domain alignment.</strong> The From domain compared with the Return-Path domain (what SPF checked) and with each DKIM signature's d= domain. DMARC passes only when one of them matches the From domain.</li>
+      <li><strong>Display-name tricks.</strong> A display name that contains a different email address, such as "support@yourbank.example" shown in front of an unrelated real address.</li>
+      <li><strong>Reply-To redirection.</strong> Replies that go to a different domain from the one in From. Normal for mailing lists and help desks, and also how invoice and payroll scams catch your answer.</li>
+      <li><strong>Delivery path.</strong> Every Received line put in order, oldest first, with the connecting host, its IP addresses marked as public, private or reserved, and the time spent at each hop.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Reading the result</h2>
+    <h3>DMARC is the line that answers "is this really from them?"</h3>
+    <p>SPF checks the bounce address and DKIM checks whoever signed the message. Either can pass for a domain that has nothing to do with the name in From. DMARC ties them back to the From domain: a pass means that domain authorised the message. A fail on mail claiming to be from a bank, a delivery company or your employer is the strongest single warning a header can give.</p>
+    <h3>A pass does not mean the message is honest</h3>
+    <p>Authentication proves which domain sent the mail, not that the sender is trustworthy. Scammers register lookalike domains and set up SPF, DKIM and DMARC for them properly. Check the From domain letter by letter, and never use a link in the message to sign in. Open the site yourself.</p>
+    <h3>Delays and odd timestamps</h3>
+    <p>Gaps of several minutes between hops are usually queues or greylisting, not tampering. Timestamps that go backwards point to server clocks that disagree, or to lower Received lines that the sender wrote and that cannot be trusted.</p>
+  </section>
+
+  <section>
+    <h2>What headers cannot tell you</h2>
+    <p>Headers do not reveal who is behind an address, the person's location, or whether an attachment is safe. An IP address in a Received line is often a mail provider's server, not the sender's home connection, and even a real sender IP gives a network, not a person. If an email asks for money, a password or a code, verify through a channel you already trust before doing anything.</p>
+    <p>For a step-by-step walk through the fields, read <a href="/guides/read-an-email-header.html">how to read an email header</a>. If the message was a password reset you did not ask for, see <a href="/guides/password-reset-email-you-didnt-request.html">what an unrequested reset email means</a>, and for wider warning signs, <a href="/guides/how-to-spot-phishing.html">how to spot phishing</a>.</p>
+  </section>
+
+  <section>
+    <h2>Email header questions</h2>
+    <div class="faq">${headerQuestions.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc5322" target="_blank" rel="noopener noreferrer">RFC 5322, Internet Message Format</a> (header fields and line folding).</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc5321#section-4.4" target="_blank" rel="noopener noreferrer">RFC 5321 section 4.4, Trace Information</a> (each server adds its Received line at the top).</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc8601" target="_blank" rel="noopener noreferrer">RFC 8601, Authentication-Results header</a>.</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc7489#section-3.1" target="_blank" rel="noopener noreferrer">RFC 7489 section 3.1, DMARC identifier alignment</a>. The analyzer compares domains as written (exact match or subdomain) and does not consult the Public Suffix List, so treat its alignment line as a guide and the provider's dmarc= result as the verdict.</li>
+      <li><a href="https://support.google.com/mail/answer/29436" target="_blank" rel="noopener noreferrer">Gmail Help: Trace an email with its full header</a> and <a href="https://support.microsoft.com/en-us/office/view-internet-message-headers-in-outlook-cd039382-dc6e-4264-ac74-c048563d212c" target="_blank" rel="noopener noreferrer">Microsoft Support: View internet message headers in Outlook</a> (both read <time datetime="2026-12-01">1 December 2026</time>).</li>
+    </ul>
+    <p>Updated <time datetime="2026-12-01">1 December 2026</time>. Read our <a href="/about.html#editorial-method">editorial method</a>.</p>
+  </section>
+</main>`;
+
+buildDiscoveryPage({
+  title: 'Email Header Analyzer: Check SPF, DKIM & DMARC | MyRecon',
+  description: 'Free email header analyzer. Paste headers to see SPF, DKIM and DMARC results, the delivery path and spoofing signs. It all runs in your browser.',
+  url: `${site}/email-header-analyzer.html`,
+  outFileName: 'email-header-analyzer.html',
+  modifiedAt: '2026-12-01',
+  crumbLabel: 'Email header analyzer',
+  questions: headerQuestions,
+  bodyHtml: headerBody,
+  webApplication: {
+    '@type': 'WebApplication',
+    name: 'MyRecon email header analyzer',
+    url: `${site}/email-header-analyzer.html`,
+    applicationCategory: 'SecurityApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+});
+
+// 11. EXIF viewer and remover (added 2026-12-01). Keyword Planner, all
+// locations, 1 Dec 2026: "exif viewer" and "exif data viewer" 10K-100K a month,
+// "remove exif data" and "photo metadata viewer" 1K-10K, low competition.
+// The file is read by assets/js/exif-viewer.js with FileReader and never
+// uploaded. Tag numbers follow CIPA DC-008 (Exif 2.32). The Google Photos
+// sentence is quoted from support.google.com/photos/answer/6153599, read
+// 1 Dec 2026. Apple and Windows steps could not be confirmed that day, so
+// the page gives none.
+const exifQuestions = [
+  ['How do I see the EXIF data of a photo?', 'Choose the photo above. The viewer reads the file in your browser and lists every EXIF, GPS, XMP, IPTC and PNG text field it finds, starting with the ones that identify a place, a person or a device.'],
+  ['Does a photo show where it was taken?', 'It can. Phones and many cameras write GPS latitude and longitude into the photo when location access is on for the camera. If the GPS fields are present, the viewer shows the coordinates and a map link you can choose to open.'],
+  ['How do I remove metadata from a photo?', 'Choose the photo, then select Remove all metadata. Your browser redraws the picture on a canvas and saves a new file, which carries no EXIF, GPS, XMP, IPTC or colour profile data. The tool then reads the new file again to confirm nothing is left.'],
+  ['Is my photo uploaded?', 'No. The file is read with your browser\'s FileReader and processed in the tab. The only time anything leaves your device is if you click a map link, which sends the coordinates to that map site.'],
+  ['Does removing EXIF data reduce quality?', 'A JPEG is saved again at quality 0.92, which can change the file size and soften fine detail slightly. PNG output is lossless. Very large photos may be scaled down if the browser cannot draw them at full size, and the page tells you when that happens.'],
+];
+
+const exifBody = `<main id="main" class="container prose discovery-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">EXIF viewer</span></nav>
+  <h1>EXIF viewer and remover: see what your photo gives away</h1>
+  <p class="sub">Choose a JPEG, PNG or WebP photo to see its hidden metadata: the GPS location, the date and time, the camera and lens, serial numbers, owner names and editing software. Then download a clean copy with all of it removed. The photo is read in your browser and never uploaded.</p>
+  <form id="exif-form" class="tool-form" autocomplete="off">
+    <label for="exif-file" id="exif-drop" class="tool-drop">
+      <span>Choose a photo or drop it here</span>
+      <input id="exif-file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
+    </label>
+  </form>
+  <div id="exif-result" aria-live="polite"></div>
+  <p class="discovery-note">Reads JPEG, PNG and WebP up to 40 MB. HEIC files from iPhones are recognised but their metadata is not decoded yet.</p>
+
+  <section>
+    <h2>What photo metadata can reveal</h2>
+    <ul>
+      <li><strong>Where you were.</strong> GPS latitude, longitude and altitude, sometimes the direction the camera faced. A photo taken at home and shared as an original file can point to the house.</li>
+      <li><strong>When.</strong> The date and time the photo was taken, often with the UTC offset, which narrows down the time zone.</li>
+      <li><strong>Which device.</strong> Camera or phone make and model, lens, and software version.</li>
+      <li><strong>Who.</strong> Owner, artist and copyright fields, and on some cameras a body or lens serial number. A serial number ties together every photo from the same camera, wherever each one was posted.</li>
+      <li><strong>What you cropped out.</strong> Many JPEGs carry a small embedded preview. Some editors crop or blur the main picture without updating the preview, so the viewer shows it to you.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How the remover works</h2>
+    <p>The tool draws the decoded picture onto a browser canvas and exports a new file from it. A canvas holds only pixels, so the new file has no EXIF, GPS, XMP, IPTC, comments or colour profile. The picture is rotated the right way up first, so removing the orientation tag does not leave it sideways. The tool then reads the new file again and tells you how many metadata entries are left, which should be zero.</p>
+    <p>Two trade-offs to know about. JPEGs are saved again at quality 0.92, so the file can change size and lose a little fine detail. Photos taken in a wide colour space can look very slightly different once their colour profile is gone.</p>
+  </section>
+
+  <section>
+    <h2>When metadata survives sharing</h2>
+    <p>Whether metadata survives depends on how a photo is shared, not just where. Sending the original file, as an email attachment, a document in a messaging app, a cloud-storage link or a download from a forum, usually keeps everything. Google says of location in Google Photos sharing settings that they do not affect photos you share outside Google Photos, "such as when you download and email them".</p>
+    <p>If you are not sure what a service does, check a copy: save the photo back from where you shared it and open it here.</p>
+  </section>
+
+  <section>
+    <h2>Using metadata in an investigation</h2>
+    <p>Metadata is a lead, not proof. Fields can be edited with free tools, and a missing field proves nothing, because many services rewrite images when they are uploaded. Treat a GPS position or a date as something to confirm with independent evidence. For documents rather than photos, see <a href="/guides/document-metadata-forensics-osint">document metadata forensics</a>, and for a wider review of what is public about you, the <a href="/digital-footprint-checker.html">digital footprint checker</a>.</p>
+  </section>
+
+  <section>
+    <h2>Photo metadata questions</h2>
+    <div class="faq">${exifQuestions.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://www.cipa.jp/std/documents/download_e.html?DC-008-Translation-2019-E" target="_blank" rel="noopener noreferrer">CIPA DC-008, Exif 2.32</a> (tag numbers, GPS fields, serial number and owner tags).</li>
+      <li><a href="https://support.google.com/photos/answer/6153599" target="_blank" rel="noopener noreferrer">Google Photos Help: Understand, find and edit your photos' locations</a> (read <time datetime="2026-12-01">1 December 2026</time>).</li>
+    </ul>
+    <p>Updated <time datetime="2026-12-01">1 December 2026</time>. Read our <a href="/about.html#editorial-method">editorial method</a>.</p>
+  </section>
+</main>`;
+
+buildDiscoveryPage({
+  title: 'EXIF Viewer & Remover: Check Photo Metadata | MyRecon',
+  description: 'Free EXIF viewer. See the GPS location, date, camera and serial numbers hidden in a photo, then download a clean copy. Nothing is uploaded.',
+  url: `${site}/exif-viewer.html`,
+  outFileName: 'exif-viewer.html',
+  modifiedAt: '2026-12-01',
+  crumbLabel: 'EXIF viewer',
+  questions: exifQuestions,
+  bodyHtml: exifBody,
+  webApplication: {
+    '@type': 'WebApplication',
+    name: 'MyRecon EXIF viewer and remover',
+    url: `${site}/exif-viewer.html`,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Any',
     isAccessibleForFree: true,
