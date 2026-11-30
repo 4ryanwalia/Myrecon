@@ -550,6 +550,14 @@ const NOINDEX_NO_IMPRESSIONS = new Set([
   "synthientstealerlogthreatdata", "tokopedia", "underarmour", "wattpad",
   // 30 Nov 2026: live since 8-13 Nov, zero impressions even in the site's peak week.
   "castlerat", "harvard", "sberspasibo", "youhack",
+  // 1 Dec 2026: 5 or fewer impressions in 90 days after 6-12 weeks live. Pages
+  // other articles cite as evidence (telegramcombolists, dominosindia,
+  // railyatri) stay indexed. nationalpublicdata and twitter200m also duplicate
+  // a case file on the same incident.
+  "afd", "cargurus", "demandscience", "eye4fraud", "gitesdefrance", "gravatar",
+  "hjedd", "limeleads", "linkedinscrape", "luxottica", "mangatoon", "mcgrawhill",
+  "medela", "nationalpublicdata", "paidwork", "playcybergames", "thepostmillennial",
+  "twitter200m",
 ]);
 function takeWords(editorial) {
   return editorial ? String(editorial).replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length : 0;
