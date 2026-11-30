@@ -68,7 +68,7 @@
   <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Does a Username or Email Search Notify the Person?","description":"A username search does not alert the account owner. Email registration checks are different. What each kind of lookup sends, logs and reveals.","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://www.myrecon.xyz/guides/does-a-username-search-notify-them.html","editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"}}</script>
   <script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.myrecon.xyz/guides/"},{"@type":"ListItem","position":3,"name":"Does a Username or Email Search Notify the Person?","item":"https://www.myrecon.xyz/guides/does-a-username-search-notify-them.html"}],"@context":"https://schema.org"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does someone know if you search their username?","acceptedAnswer":{"@type":"Answer","text":"No. A username search requests public profile pages as a signed-out visitor would, and platforms do not tell account owners about signed-out visits. With MyRecon the requests come from its servers, not your device."}},{"@type":"Question","name":"Does checking an email for breaches notify the owner?","acceptedAnswer":{"@type":"Answer","text":"No. A breach check only queries breach catalogues. The services the owner uses are not contacted."}},{"@type":"Question","name":"Do email registration checks send emails to the owner?","acceptedAnswer":{"@type":"Answer","text":"Usually not, but the address is sent to every service tested, and each service decides what it logs or sends. That is why MyRecon keeps these checks off unless you switch them on."}},{"@type":"Question","name":"Does MyRecon save my searches?","acceptedAnswer":{"@type":"Answer","text":"No. MyRecon's privacy policy says searches are not saved on its servers. The identifier is used only while the current response is processed and delivered."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does someone know if you search their username?","acceptedAnswer":{"@type":"Answer","text":"No. A username search requests public profile pages as a signed-out visitor would, and platforms do not tell account owners about signed-out visits. On myrecon.xyz the requests come from MyRecon's servers; app and in-browser checks use your own connection, but still do not notify anyone."}},{"@type":"Question","name":"Does checking an email for breaches notify the owner?","acceptedAnswer":{"@type":"Answer","text":"No. A breach check only queries breach catalogues. The services the owner uses are not contacted."}},{"@type":"Question","name":"Do email registration checks send emails to the owner?","acceptedAnswer":{"@type":"Answer","text":"Usually not, but the address is sent to every service tested, and each service decides what it logs or sends. That is why MyRecon keeps these checks off unless you switch them on."}},{"@type":"Question","name":"Does MyRecon save my searches?","acceptedAnswer":{"@type":"Answer","text":"No. MyRecon's privacy policy says searches are not saved on its servers. The identifier is used only while the current response is processed and delivered."}}]}</script>
   <link rel="stylesheet" href="/assets/css/content-app-promo.css?v=804d909ebd">
   <link rel="stylesheet" href="/assets/css/content-app-context.css">
   <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
@@ -92,7 +92,7 @@
       <span class="kicker">Questions answered · How lookups work</span>
       <h1>Does a Username or Email Search Notify the Person?</h1>
 
-      <p class="meta">Published 30 November 2026 · 4 min read</p>
+      <p class="meta">Published 30 November 2026 · 5 min read</p>
 
 <p class="lead"><strong>A username search does not notify anyone.</strong> It loads public profile addresses the way a signed-out visitor would, and platforms do not tell account owners when a signed-out visitor opens their page. <strong>Email checks split in two:</strong> a breach check only asks breach catalogues, so the owner and the services are not contacted, but a <em>registration</em> check sends the address to each service it tests, which can log it.</p>
 
@@ -101,11 +101,12 @@
         <table>
           <thead><tr><th>Lookup</th><th>Who receives a request</th><th>Can the person find out?</th></tr></thead>
           <tbody>
-            <tr><td>Username search</td><td>Each platform's public profile URL, from MyRecon's servers</td><td>No notification. The platform sees a server request, not you</td></tr>
+            <tr><td>Username search on the website</td><td>Each platform's public profile URL, from MyRecon's servers</td><td>No notification. The platform sees a server request, not you</td></tr>
+            <tr><td>Username checks in the Android app, GitHub lookup</td><td>The platform, from your own phone or browser</td><td>No notification. The platform sees your connection, as with any visit</td></tr>
             <tr><td>Email breach check</td><td>Breach catalogues (LeakCheck, XposedOrNot)</td><td>No. The services the person uses are not contacted</td></tr>
             <tr><td>Email linked-account check</td><td>Every service tested, through its sign-up or reset screen</td><td>Usually not, but each service decides what it logs or sends</td></tr>
             <tr><td>Password check</td><td>Pwned Passwords, with a five-character hash prefix only</td><td>Not applicable: nothing identifying is sent</td></tr>
-            <tr><td>Discord ID decode</td><td>Nobody: the date is calculated in your browser</td><td>No</td></tr>
+            <tr><td>Discord ID lookup</td><td>The creation date is decoded in your browser; the public profile is fetched by MyRecon's server from Discord</td><td>No</td></tr>
           </tbody>
         </table>
         <p class="method">Based on how MyRecon's lookups are built and on its <a href="/privacy.html">privacy policy</a>: searches are not saved on MyRecon's servers, and the identifier you enter is kept only while the current response is processed and delivered.</p>
@@ -113,9 +114,9 @@
 
       <h2 id="username-searches">Why a username search is invisible to the account owner</h2>
       <p>A username search tool checks a list of sites by requesting addresses such as <code>example.com/user/name</code> and reading whether a profile comes back. That is the same request a browser makes when anyone opens the page without signing in. Social platforms count views of content in aggregate and show some activity to owners, but they do not identify signed-out visitors to the account holder, and a profile check from a server carries no account of yours at all.</p>
-      <p>Two details make this even more one-sided with MyRecon:</p>
+      <p>Two details matter here:</p>
       <ul>
-        <li><strong>The requests come from MyRecon's servers</strong>, not from your phone or computer, so the platforms see MyRecon's network, not your IP address.</li>
+        <li><strong>Where the request comes from depends on the tool.</strong> The username search on myrecon.xyz runs from MyRecon's servers, so platforms see MyRecon's network, not your IP address. The Android app's on-device checks and the in-browser GitHub lookup use your own connection, so those platforms see your IP address, just as they would if you opened the profile yourself. Either way, the account owner is not told.</li>
         <li><strong>No signed-in session is used</strong>, so there is no "viewer" to attribute. Features that do show viewers, like story viewer lists, only record signed-in accounts.</li>
       </ul>
       <p>The trade-off is accuracy. Many platforms show less to signed-out visitors, and some return the same page whether or not an account exists. That is why MyRecon reports some sites, such as Telegram, as unknown rather than found. Our guide to <a href="/guides/why-username-checkers-report-fake-accounts.html">why username checkers report fake accounts</a> shows the measurements.</p>
@@ -147,7 +148,7 @@
 
       <h2 id="faq">Common questions</h2>
       <h3>Does someone know if you search their username?</h3>
-      <p>No. A username search requests public profile pages as a signed-out visitor would, and platforms do not tell account owners about signed-out visits. With MyRecon the requests come from its servers, not your device.</p>
+      <p>No. A username search requests public profile pages as a signed-out visitor would, and platforms do not tell account owners about signed-out visits. On myrecon.xyz the requests come from MyRecon's servers; app and in-browser checks use your own connection, but still do not notify anyone.</p>
       <h3>Does checking an email for breaches notify the owner?</h3>
       <p>No. A breach check only queries breach catalogues. The services the owner uses are not contacted.</p>
       <h3>Do email registration checks send emails to the owner?</h3>
