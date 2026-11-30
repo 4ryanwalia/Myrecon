@@ -500,7 +500,6 @@
   <script src="/assets/js/email-outcome.js?v=c57106bd24" defer></script>
   <script src="/assets/js/account.js" defer></script>
   <script src="/assets/js/partial-results.js?v=4fbe1f16f7" defer></script>
-  <script src="/assets/js/username-benchmark.js?v=b45b4e47f3" defer></script>
   <script src="/assets/js/trust.js?v=283965dba4" defer></script>
   <script src="/assets/js/email-photos.js?v=713b5d6862" defer></script>
   <script src="/assets/js/account-cleanup.js" defer></script>
@@ -513,8 +512,35 @@
   <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
 <script src="/assets/js/investigation-demo.js" defer></script>
 <script src="/assets/js/scan-comparison.js" defer></script>
-  <script src="/assets/js/red-ink.js?v=0e0c1379e7" defer></script>
-  <script src="/assets/js/hero-handwriting.js?v=b52b0cba63" defer></script>
+  <script data-pointer-effect data-src="/assets/js/red-ink.js?v=0e0c1379e7"></script>
+  <script data-pointer-effect data-src="/assets/js/hero-handwriting.js?v=b52b0cba63"></script>
+  <script id="home-benchmark-script" data-src="/assets/js/username-benchmark.js?v=b45b4e47f3"></script>
+  <script>
+    (() => {
+      function loadHomeScript(source) {
+        const script = document.createElement('script');
+        script.async = false;
+        script.src = source.dataset.src;
+        document.head.appendChild(script);
+      }
+      if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+        document.querySelectorAll('[data-pointer-effect]').forEach(loadHomeScript);
+      }
+      const chart = document.getElementById('usernameCaseContent')?.closest('.username-case');
+      if (!chart) return;
+      const source = document.getElementById('home-benchmark-script');
+      if (!('IntersectionObserver' in window)) {
+        loadHomeScript(source);
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        loadHomeScript(source);
+      }, { rootMargin: '600px 0px' });
+      observer.observe(chart);
+    })();
+  </script>
 <script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
 </body>
 </html>
