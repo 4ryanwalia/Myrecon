@@ -33,5 +33,5 @@ test('cleanup and email guides have query-led visible content and direct discove
  assert.ok(guide.includes('aria-label="Breadcrumb"'));
  const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
  assert.ok(home.includes('href="/videos/"'));
- assert.ok(home.includes('digital footprint checker for email and usernames'));
+ assert.ok(home.includes('href="/digital-footprint-checker.html">digital footprint checker for your email and usernames'));
 });
