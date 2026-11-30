@@ -1,7 +1,7 @@
 /* GitHub user lookup for /find/github-profile.
  * Calls GitHub's public REST API (GET /users/{username}) directly from the
- * visitor's browser. Nothing is sent to MyRecon. GitHub documents an
- * unauthenticated limit of 60 requests per hour per IP address.
+ * visitor's browser. The username and lookup result stay out of analytics.
+ * GitHub limits unauthenticated requests to 60 per hour per IP address.
  */
 (function () {
   "use strict";
@@ -45,6 +45,7 @@
       show([el("p", "Enter a GitHub username: letters, numbers and hyphens, up to 39 characters.")]);
       return;
     }
+    if (event.isTrusted) window.MyReconAnalytics?.toolCtaSubmit?.("github_profile", "landing_form");
     button.disabled = true;
     show([el("p", "Asking GitHub about " + name + "...")]);
     fetch("https://api.github.com/users/" + encodeURIComponent(name), {

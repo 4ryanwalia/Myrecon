@@ -33,6 +33,7 @@
       out.textContent = r.error;
       return;
     }
+    if (event.isTrusted) window.MyReconAnalytics?.toolCtaSubmit?.('discord_id', 'landing_form');
     const lines = [
       ['Created (UTC)', r.utc],
       ['Created (your time zone)', r.local],

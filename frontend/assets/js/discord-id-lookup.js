@@ -212,14 +212,13 @@
     slot.remove();
   };
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
+  function runLookup() {
     out.textContent = '';
     const first = parse(input.value);
     const second = compare && compare.value.trim() ? parse(compare.value) : [];
     if (!first.length) {
       out.append(el('p', { class: 'discord-error' }, 'Paste a Discord ID, mention or link first.'));
-      return;
+      return false;
     }
     const decoded = [];
     for (const item of [...first, ...second]) {
@@ -245,12 +244,20 @@
           `${older.r.id} is older. It was created ${age(older.r.ms, newer.r.ms)} before ${newer.r.id}.`));
       }
     }
+    return decoded.length > 0;
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (runLookup() && event.isTrusted) {
+      window.MyReconAnalytics?.toolCtaSubmit?.('discord_id', 'landing_form');
+    }
   });
 
   // Prefill from a shared link such as /discord-id-lookup.html#175928847299117063.
   const hash = decodeURIComponent(location.hash.slice(1));
   if (/^\d{15,20}$/.test(hash)) {
     input.value = hash;
-    form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
+    runLookup();
   }
 })();

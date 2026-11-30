@@ -19,6 +19,7 @@
   }));
   const SOURCE_NAMES = new Set(SOURCES.values());
   const TOOLS = new Set(['username', 'email', 'deepsearch', 'ip', 'domain', 'dns', 'password']);
+  const LANDING_CTA_TOOLS = new Set(['github_profile', 'discord_id']);
   const page = new URL(location.href);
   let referral = null;
   let testUntil = 0;
@@ -111,7 +112,8 @@
       } catch { return false; }
     },
     toolCtaSubmit(tool, surface) {
-      if (!TOOLS.has(tool) || !['homepage_tool', 'landing_form'].includes(surface)) return;
+      if (!['homepage_tool', 'landing_form'].includes(surface)) return;
+      if (!TOOLS.has(tool) && !(surface === 'landing_form' && LANDING_CTA_TOOLS.has(tool))) return;
       send('tool_cta_submit', { scan_tool: tool, cta_surface: surface });
     },
     scanComplete(tool, scope, partial) {

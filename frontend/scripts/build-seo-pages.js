@@ -261,8 +261,9 @@ function renderSections(record) {
 }
 const githubLookupTool = `
     <section class="seo-section seo-cta gh-lookup" aria-labelledby="github-user-lookup"><h2 id="github-user-lookup">Look up a GitHub user</h2>
-      <p>Enter a username to see the account type, creation date and public counts. Your browser asks GitHub's public API directly; nothing is sent to MyRecon.</p>
-      <form id="gh-lookup-form" autocomplete="off"><label for="gh-lookup-input">GitHub username</label> <input id="gh-lookup-input" name="username" type="text" inputmode="text" spellcheck="false" maxlength="60" placeholder="octocat" required> <button class="btn" type="submit">Look up</button></form>
+      <p>Enter a GitHub username or paste a profile link to see the account type, creation date and public counts. The lookup goes directly from your browser to GitHub’s public API.</p>
+      <form id="gh-lookup-form" autocomplete="off"><label for="gh-lookup-input">GitHub username or profile link</label> <input id="gh-lookup-input" type="text" inputmode="text" spellcheck="false" maxlength="70" placeholder="octocat" required> <button class="btn" type="submit">Look up</button></form>
+      <noscript><p><a href="https://github.com/search?type=users">Search users directly on GitHub</a> when JavaScript is unavailable.</p></noscript>
       <div id="gh-lookup-result" class="seo-table-wrap" aria-live="polite" hidden></div>
     </section>`;
 
