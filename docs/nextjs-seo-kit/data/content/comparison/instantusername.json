@@ -1,103 +1,87 @@
 {
   "kind": "comparison",
   "slug": "instantusername",
-  "status": "redirected",
-  "title": "MyRecon vs InstantUsername: OSINT vs Availability",
-  "description": "Compare MyRecon and InstantUsername. See why OSINT investigations need unknown handling, email checks, and 3,000+ site Extended scans.",
-  "h1": "MyRecon vs InstantUsername: Features, Limits, and Black Friday Pricing",
-  "focus_keyword": "instantusername alternative",
-  "intro": "Looking for a InstantUsername alternative in 2026–2027? This comparison breaks down how MyRecon and InstantUsername differ on setup, platform coverage, false-positive handling, and pricing—including MyRecon's Black Friday sale ($3.99/mo or $19.99/yr, 50% off).",
-  "evidence": {
-    "image": "/assets/img/blog/research-workspace.webp",
-    "alt": "OSINT research desk with laptop, mobile device, camera, and investigation notebook.",
-    "caption": "OSINT research workspace for cross-platform public profile verification.",
-    "source": "https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8"
-  },
+  "status": "published",
+  "title": "Instant Username Search vs MyRecon: Handle Checks",
+  "description": "Compare Instant Username Search for choosing a new handle with MyRecon for checking public profiles. Learn what cached, available, and unknown results mean.",
+  "h1": "MyRecon vs Instant Username Search",
+  "focus_keyword": "MyRecon vs Instant Username Search",
+  "intro": "Use Instant Username Search to shortlist a new handle across sites. Use MyRecon to review where a handle you already use appears on public profiles. Before announcing a new handle, confirm it in the platform's own sign-up or rename screen.",
   "competitor": {
-    "name": "InstantUsername",
+    "name": "Instant Username Search",
     "official_url": "https://instantusername.com/"
   },
   "capabilities": [
     {
-      "name": "Setup & Access",
-      "myrecon": "Instant browser + Android app (zero install)",
-      "competitor": "Check InstantUsername docs for web or local CLI setup"
+      "name": "First question to ask",
+      "myrecon": "Where does a handle I use appear publicly?",
+      "competitor": "Which candidate handle should I verify on each platform?"
     },
     {
-      "name": "Username Coverage",
-      "myrecon": "560+ Standard (free) / 3,000+ Extended (Pro)",
-      "competitor": "Varies by InstantUsername scope"
+      "name": "A missing profile",
+      "myrecon": "Not found describes the public check. Registration remains a separate step.",
+      "competitor": "Available describes the observed public-profile result. Its FAQ documents reserved and invalid handles."
     },
     {
-      "name": "Email Breach Check",
-      "myrecon": "Free for guests and signed-in users",
-      "competitor": "Plan-dependent on InstantUsername"
+      "name": "An inconclusive check",
+      "myrecon": "Unknown leaves the public-profile question open.",
+      "competitor": "Unknown indicates an unreliable check. Error and invalid also have separate meanings."
     },
     {
-      "name": "Black Friday Pricing",
-      "myrecon": "Free tier; Pro $3.99/mo or $19.99/yr (50% off)",
-      "competitor": "Standard InstantUsername pricing"
+      "name": "After creating or renaming an account",
+      "myrecon": "Check the exact current profile on the original service.",
+      "competitor": "Its FAQ says definitive availability results can remain in cache for up to eight hours."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What does available mean in Instant Username Search?",
+      "body": "The service describes Available as a check that found no apparent public profile at the time it ran. That leaves the registration question open. A platform can reserve the name, enforce format rules, or keep an old name unavailable after a change. Unknown means the platform could not be checked confidently. A temporary error is also a reason to check the original service.",
+      "link": {"href": "https://instantusername.com/faq/", "label": "Read the provider's result definitions and refresh guidance"}
+    },
+    {
+      "heading": "Why does my newly claimed username still show as available?",
+      "body": "First open the profile URL in a signed-out browser and compare it with the exact handle in your account settings. Record the tool's result and when you saw it. Instant Username Search says that some results can be cached for up to eight hours. Its documentation also describes a fresh check. Your successful registration and the service's own settings establish the claim even while a cached result catches up.",
+      "link": {"href": "/blog/username-looks-free-but-says-taken.html", "label": "See platform cases where no profile appears but the handle is taken"}
+    },
+    {
+      "heading": "How can I shortlist a new handle without relying on a single badge?",
+      "body": "List the platforms you actually plan to use and start with those that matter most. For each candidate, keep three fields in a private note: the checker result, the date and whether the platform let you claim the name. If an important name is blocked or unresolved, try a backup candidate through that platform's own naming screen. Use MyRecon's Handle Tryout as another public-profile check when evaluating a name you control or intend to use.",
+      "link": {"href": "/footprint#handles", "label": "Open Handle Tryout"}
+    },
+    {
+      "heading": "How should I verify a handle I already use?",
+      "body": "Run a check for your own handle and open relevant profile links one by one. If the original service shows a sign-in screen or generic response, leave the finding unresolved. A MyRecon study across GitHub, GitLab and Hacker News recorded one GitLab fixture whose public URL returned HTTP 200 in 20 runs while the reference API reported no matching account. Those 20 responses came from one fixture. The observation illustrates how public page response and account evidence can diverge.",
+      "link": {"href": "/blog/username-search-benchmark-research.html#november-controls", "label": "Review the recorded controls and data"}
     }
   ],
   "benchmark": {
-    "summary": "Workflow comparison based on published access tiers, browser vs CLI setup, and Black Friday 2026 subscription pricing."
+    "summary": "This comparison uses the provider's public documentation and MyRecon's separate published controls. We did not run a matched speed or accuracy test against Instant Username Search."
   },
   "pros": [
-    "Zero terminal or Python dependencies—runs in any browser and on Android.",
-    "Free daily username scans (5/day across 560+ sites) plus unlimited free email breach checks.",
-    "Separates found, not_found, and unknown results to reduce false positives.",
-    "Black Friday Pro deal: $3.99/mo or $19.99/yr (50% off) with a 7-day free trial."
+    "Review a handle you already use and open public profile leads at their source.",
+    "Keep unresolved checks visible in a personal footprint audit."
   ],
   "cons": [
-    "Free tier is limited to 5 Standard scans per UTC day (Pro unlocks unlimited Standard + Extended scans).",
-    "Public-source only—never bypasses private accounts or login walls.",
-    "Matching handles require manual source verification before confirming identity."
+    "Guest Quick scans attempt 100 platforms and show up to five full result cards. Check current access if you need a wider audit.",
+    "Public-profile results leave platform registration rules and account ownership unresolved."
   ],
-  "migration_note": "You can test MyRecon alongside InstantUsername in seconds: run a free email check or Standard username scan on the homepage, or start the 7-day Pro free trial at Black Friday pricing.",
-  "sections": [
-    {
-      "heading": "Where MyRecon differs from InstantUsername",
-      "body": "While InstantUsername focuses on its own specialized workflow, MyRecon brings cross-platform username sweeps (560+ to 3,000+ sites), free email exposure checks, DNS/IP lookups, and Deep Search into one browser and Android interface with transparent pricing."
-    },
-    {
-      "heading": "Black Friday 2026 pricing comparison",
-      "body": "During the Black Friday sale, MyRecon Pro drops from $4.99/month to $3.99/month (20% off) and from $39.99/year to $19.99/year (50% off, or ₹299/mo and ₹1,999/yr in India). New subscribers get a 7-day free trial with 3 Extended scans and Deep Search."
-    },
-    {
-      "heading": "Handling false positives and unresolved checks",
-      "body": "Any OSINT tool can hit rate limits or login walls. MyRecon marks ambiguous responses as unknown instead of guessing, and encourages opening the original source URL to verify bios, dates, and linked domains."
-    },
-    {
-      "heading": "When to choose InstantUsername vs MyRecon",
-      "body": "Keep InstantUsername if its specific data source or CLI automation is essential to your pipeline. Choose MyRecon when you want fast browser-based username and email OSINT, Android portability, and low-cost Black Friday Pro pricing."
-    }
-  ],
+  "migration_note": "Start with Instant Username Search when choosing a name. If the task shifts to auditing an existing handle, use MyRecon and verify the public results on each relevant site.",
   "faq": [
-    {
-      "question": "Is MyRecon a good InstantUsername alternative?",
-      "answer": "Yes, especially if you want a browser-based OSINT toolkit covering 560+ to 3,000+ username platforms, free email breach checks, and Deep Search without complex setup."
-    },
-    {
-      "question": "How much does MyRecon cost compared to enterprise OSINT tools?",
-      "answer": "MyRecon has a permanent Free tier (5 Standard scans/day + free email lookups). During Black Friday, Pro is $3.99/month or $19.99/year (50% off) with a 7-day free trial."
-    },
-    {
-      "question": "Can I use both tools together?",
-      "answer": "Yes. Many investigators run MyRecon for rapid cross-platform username and email pivoting, then cross-check specialized findings in complementary tools."
-    },
-    {
-      "question": "Does MyRecon require installing Python or CLI packages?",
-      "answer": "No. Everything runs in your web browser or the official Android app on Google Play."
-    }
+    {"question": "Is Instant Username Search free?", "answer": "The provider describes its browser tool as free. MyRecon also offers a no-sign-in Quick username preview, with its own coverage and daily limits."},
+    {"question": "Does available mean I can register the handle?", "answer": "Available is a public-profile signal. Open the platform's official signup or rename screen to see whether you can claim the name."},
+    {"question": "Why do the tools disagree after a rename?", "answer": "An older cached result, a different public source or a failed check can produce a discrepancy. Compare the exact current profile and the handle in your own account settings."}
   ],
   "sources": [
-    "https://instantusername.com/",
-    "/pricing",
-    "/#tool",
-    "/vs/"
+    "https://instantusername.com/faq/",
+    "/blog/username-search-benchmark-research.html#november-controls",
+    "/blog/username-looks-free-but-says-taken.html"
   ],
-  "method": "Compared using public product documentation, access requirements, and MyRecon's current Black Friday pricing ($3.99/mo or $19.99/yr).",
-  "editorial_review": "Reviewed 2026-11-14 against InstantUsername's documented workflow and MyRecon's Black Friday 2026 Pro pricing.",
-  "modified_at": "2026-11-14",
-  "redirect_to": "/blog/best-username-search-apps.html"
+  "published_at": "2026-11-30",
+  "reviewed_at": "2026-11-30",
+  "modified_at": "2026-11-30",
+  "reviewer": "MyRecon editorial",
+  "cta": {"label": "Check a public username with MyRecon", "href": "/#tool"},
+  "editorial_review": true,
+  "method": "MyRecon publishes this page and makes one of the tools. We reviewed Instant Username Search's public FAQ and MyRecon's published control results on 30 November 2026."
 }
