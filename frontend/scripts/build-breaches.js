@@ -42,6 +42,13 @@ const ROOT = path.join(__dirname, "..");
 const OUT_DIR = path.join(ROOT, "breaches");
 const DATA_DIR = path.join(ROOT, "assets", "data");
 const EDITORIAL_DIR = path.join(ROOT, "content", "breaches");
+// Researched, plain-language stories (added 2026-12-01). One optional file per
+// breach: content/breach-stories/<Name>.html. When it exists it replaces the
+// templated how/motive/outcome blocks on the web page only; the Android feed
+// keeps using breachStory(). Every fact in a story must cite a source listed in
+// its own Sources section. See content/breach-stories/README.md.
+const STORY_DIR = path.join(ROOT, "content", "breach-stories");
+const STORY_IDS = new Set(["story", "how", "motive", "outcome", "for-you", "story-sources"]);
 
 const SITE = "https://www.myrecon.xyz";
 const SOURCE = "https://haveibeenpwned.com/api/v3/breaches";
@@ -509,7 +516,8 @@ const HEAD = (opts) => `<!DOCTYPE html>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css?v=16">
   <link rel="stylesheet" href="/assets/css/fx.css?v=10">
-  <link rel="stylesheet" href="/assets/css/breaches.css?v=4">
+  <link rel="stylesheet" href="/assets/css/breaches.css?v=4">${opts.extraCss ? `
+  <link rel="stylesheet" href="${opts.extraCss}">` : ""}
 ${opts.jsonLd ? `  <script type="application/ld+json">${opts.jsonLd}</script>\n` : ""}${opts.extraLd ? `  <script type="application/ld+json">${opts.extraLd}</script>\n` : ""}  <link rel="alternate" type="application/rss+xml" title="MyRecon: The Breach Files" href="${SITE}/breaches/feed.xml">
 </head>
 <body>
@@ -563,7 +571,79 @@ function takeWords(editorial) {
   return editorial ? String(editorial).replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length : 0;
 }
 
-function article(b, editorial, siblings) {
+/** Read content/breach-stories/<Name>.html: a JSON timeline comment, then HTML. */
+function readStory(name, dir = STORY_DIR) {
+  const file = path.join(dir, `${name}.html`);
+  if (!fs.existsSync(file)) return null;
+  const raw = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "").trim();
+  const head = raw.match(/^<!--\s*(\{[\s\S]*?\})\s*-->/);
+  let timeline = [];
+  if (head) {
+    const meta = JSON.parse(head[1]);
+    timeline = (meta.timeline || [])
+      .filter((t) => Array.isArray(t) && validDate(String(t[0])) === String(t[0]) && t[1])
+      .map(([date, label]) => [String(date), String(label).slice(0, 48)])
+      .sort((x, y) => x[0].localeCompare(y[0]));
+  }
+  const html = sanitiseStory(head ? raw.slice(head[0].length) : raw);
+  if (!/<h2 id="story">/.test(html) || !/<h2 id="story-sources">/.test(html)) {
+    throw new Error(`${name}: a breach story needs an h2#story and an h2#story-sources`);
+  }
+  if (/[\u2013\u2014]/.test(html)) throw new Error(`${name}: breach story contains an en or em dash`);
+  return { html, timeline };
+}
+
+/** Like sanitise(), plus h2/h3. Only the known section ids survive on h2. */
+function sanitiseStory(html) {
+  const allowed = /^<\/?(?:a|strong|em|p|ul|ol|li|h2|h3)(?:\s[^<>]*)?>$/i;
+  return String(html).replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, "").replace(/<[^>]*>/g, (tag) => {
+    if (!allowed.test(tag)) return "";
+    if (/^<a\s/i.test(tag)) {
+      const href = /href\s*=\s*["']([^"']*)["']/i.exec(tag);
+      const url = href && /^https?:\/\//i.test(href[1]) ? normaliseUrl(href[1]) : null;
+      return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">` : "<a>";
+    }
+    if (/^<\/a/i.test(tag)) return "</a>";
+    if (/^<h2\s/i.test(tag)) {
+      const id = /id\s*=\s*["']([^"']*)["']/i.exec(tag);
+      return id && STORY_IDS.has(id[1]) ? `<h2 id="${id[1]}">` : "<h2>";
+    }
+    return tag.replace(/^<(\/?)(\w+)[\s\S]*>$/, "<$1$2>");
+  }).trim();
+}
+
+/**
+ * A timeline drawn from the story's own dated, sourced points. Points are
+ * evenly spaced in date order (the gaps are not to scale), and the same dates
+ * are repeated as text in the caption, so nothing lives only in the picture.
+ */
+function storyTimeline(points) {
+  if (!points || points.length < 2) return "";
+  const W = 760, H = 210, pad = 74, y = 104;
+  const step = (W - pad * 2) / (points.length - 1);
+  const wrap = (text) => {
+    const words = text.split(/\s+/); const lines = [""];
+    for (const w of words) {
+      if ((lines[lines.length - 1] + " " + w).trim().length > 16 && lines[lines.length - 1]) lines.push(w);
+      else lines[lines.length - 1] = (lines[lines.length - 1] + " " + w).trim();
+    }
+    return lines.slice(0, 3);
+  };
+  const marks = points.map(([date, label], i) => {
+    const x = Math.round(pad + i * step);
+    const up = i % 2 === 0;
+    const lines = wrap(label);
+    const dateY = up ? y - 20 : y + 32;
+    const labelY = up ? y - 40 - (lines.length - 1) * 17 : y + 52;
+    return `<g><circle cx="${x}" cy="${y}" r="7" class="bx-tl-dot"/>` +
+      `<text x="${x}" y="${dateY}" text-anchor="middle" class="bx-tl-date">${esc(prettyDate(date))}</text>` +
+      lines.map((l, k) => `<text x="${x}" y="${labelY + k * 17}" text-anchor="middle" class="bx-tl-label">${esc(l)}</text>`).join("") + `</g>`;
+  }).join("");
+  const caption = points.map(([date, label]) => `${prettyDate(date)}: ${label}`).join(" · ");
+  return `<figure class="bx-tl"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline: ${esc(caption)}" xmlns="http://www.w3.org/2000/svg"><line x1="${pad}" y1="${y}" x2="${W - pad}" y2="${y}" class="bx-tl-line"/>${marks}</svg><ol class="bx-tl-list">${points.map(([date, label]) => `<li><b>${esc(prettyDate(date))}</b> ${esc(label)}</li>`).join("")}</ol><figcaption>Timeline in date order; the spacing is not to scale. Dates come from the sources listed below.</figcaption></figure>`;
+}
+
+function article(b, editorial, siblings, tale = readStory(b.Name)) {
   const story = breachStory(b, editorial);
   const archiveUpdate = archiveUpdates.get(b.Name);
   const indexable = takeWords(editorial) >= MIN_TAKE_WORDS && !NOINDEX_NO_IMPRESSIONS.has(slug(b.Name));
@@ -659,6 +739,7 @@ function article(b, editorial, siblings) {
       // uses the site image rather than a letterboxed mark.
       ogTitle: phrase,
       robots: indexable ? "index, follow" : "noindex, follow",
+      extraCss: tale ? "/assets/css/breach-story.css" : "",
       jsonLd,
       extraLd: crumbs,
     }) +
@@ -689,7 +770,7 @@ function article(b, editorial, siblings) {
 
       <!-- Above the fold on purpose. Someone arriving from "was my email in
            the X breach" wants the answer, not a link to it further down. -->
-      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">The story</a><a href="#how">How it happened</a><a href="#motive">The motive</a><a href="#outcome">The outcome</a>${b.IsSensitive ? "" : `<a href="#bxEmail">Were you part of it?</a>`}</nav>
+      <nav class="bx-story-nav" aria-label="In this story">${tale ? `<a href="#story">What happened</a><a href="#how">How</a><a href="#motive">Why</a><a href="#outcome">What happened next</a>` : `<a href="#story">The story</a><a href="#how">How it happened</a><a href="#motive">The motive</a><a href="#outcome">The outcome</a>`}${b.IsSensitive ? "" : `<a href="#bxEmail">Were you part of it?</a>`}</nav>
       <!-- Sensitive entries (HIBP IsSensitive: adult sites, political
            correspondence, health-adjacent data) get no lookup. A form that
            answers for any typed address would tell a stranger whether someone
@@ -711,20 +792,24 @@ ${b.IsSensitive ? `      <aside class="bx-check" id="bxSensitive">
         <noscript><p>Enable JavaScript to check your email here.</p></noscript>
       </form>
 `}
-${editorial ? `      <section class="bx-editorial">
+${tale ? `      <section class="bx-tale" data-story-timeline aria-label="The story of the ${esc(b.Title)} breach">
+        <span class="bx-byline">The story, in plain words</span>
+${tale.html.replace(/(<h2 id="how">)/, `${storyTimeline(tale.timeline)}$1`)}
+      </section>
+` : ""}${editorial ? `      <section class="bx-editorial">
         <span class="bx-byline">MyRecon's take</span>
 ${editorial}
       </section>\n` : ""}
-      <h2 id="story">The story behind the ${isProfileScrape ? "scrape" : "breach"}</h2>
+      <h2 id="${tale ? "record" : "story"}">${tale ? "The record in Have I Been Pwned" : `The story behind the ${isProfileScrape ? "scrape" : "breach"}`}</h2>
       <div class="bx-source">
         ${storyParagraphs(story.background)}
         <p class="bx-credit">Breach description from the <a href="${esc(recordUrl)}" target="_blank" rel="noopener">Have I Been Pwned record for ${esc(b.Title)}</a>, used under a <a href="${LICENCE}" target="_blank" rel="noopener">CC BY 4.0 licence</a>.${b.Attribution ? ` Data provided to HIBP by ${esc(b.Attribution)}.` : ""}</p>
       </div>
 ${b.DisclosureUrl ? `      <p><a class="btn btn-ghost btn-sm" href="${esc(b.DisclosureUrl)}" target="_blank" rel="noopener nofollow">Read the original disclosure ↗</a></p>\n` : ""}
-      <section class="bx-story-section"><h2 id="how">How did it happen?</h2>${storyParagraphs(story.how)}</section>
+${tale ? "" : `      <section class="bx-story-section"><h2 id="how">How did it happen?</h2>${storyParagraphs(story.how)}</section>
       <section class="bx-story-section"><h2 id="motive">What was the motive?</h2>${storyParagraphs(story.motive.length ? story.motive : [unknownMotive])}<p class="bx-check-note">Reported demands or attempts to sell data describe what happened, rather than prove every attacker's intention.</p></section>
       <section class="bx-story-section"><h2 id="outcome">What was the outcome?</h2>${storyParagraphs(story.outcome)}</section>
-
+`}
       <h2>What was exposed, and why it matters</h2>
       <ul class="bx-classes">
 ${classes.map((c) => `        <li><b>${esc(c.name)}</b><span>${esc(c.why)}</span></li>`).join("\n")}
@@ -1098,4 +1183,4 @@ if (require.main === module) main().catch((err) => {
   process.exit(process.env.MYRECON_REQUIRE_FRESH_BREACHES === "1" || !fs.existsSync(path.join(OUT_DIR, "index.html")) ? 1 : 0);
 });
 
-module.exports = { article, earlierArchiveEntries, index, select, MIN_TAKE_WORDS, NOINDEX_NO_IMPRESSIONS };
+module.exports = { article, earlierArchiveEntries, index, select, readStory, sanitiseStory, storyTimeline, MIN_TAKE_WORDS, NOINDEX_NO_IMPRESSIONS };

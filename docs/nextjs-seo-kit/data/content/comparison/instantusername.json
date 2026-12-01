@@ -6,7 +6,7 @@
   "description": "Compare Instant Username Search for choosing a new handle with MyRecon for checking public profiles. Learn what cached, available, and unknown results mean.",
   "h1": "MyRecon vs Instant Username Search",
   "focus_keyword": "MyRecon vs Instant Username Search",
-  "intro": "Use Instant Username Search to shortlist a new handle across sites. Use MyRecon to review where a handle you already use appears on public profiles. Before announcing a new handle, confirm it in the platform's own sign-up or rename screen.",
+  "intro": "Instant Username Search is a free website for checking whether a handle looks available across many platforms at once. Its homepage lists about 70 platforms plus 12 domain extensions, and results fill in as you type. It was started in 2019 by a software engineer who wanted one consistent username everywhere, and that is still the job it is built for. If you are choosing a new handle or brand name, start there. MyRecon is built for a different question: where does a handle you already use appear on public profiles? Before announcing a new handle, confirm it on each platform's own sign-up or rename screen.",
   "competitor": {
     "name": "Instant Username Search",
     "official_url": "https://instantusername.com/"
@@ -15,73 +15,110 @@
     {
       "name": "First question to ask",
       "myrecon": "Where does a handle I use appear publicly?",
-      "competitor": "Which candidate handle should I verify on each platform?"
+      "competitor": "Is this candidate handle free on the platforms I plan to use?"
     },
     {
       "name": "A missing profile",
       "myrecon": "Not found describes the public check. Registration remains a separate step.",
-      "competitor": "Available describes the observed public-profile result. Its FAQ documents reserved and invalid handles."
+      "competitor": "Available means no apparent public profile when checked. Its FAQ notes reserved and policy-blocked names."
     },
     {
       "name": "An inconclusive check",
       "myrecon": "Unknown leaves the public-profile question open.",
-      "competitor": "Unknown indicates an unreliable check. Error and invalid also have separate meanings."
+      "competitor": "Unknown means it could not tell; Error and Invalid have separate meanings."
     },
     {
       "name": "After creating or renaming an account",
       "myrecon": "Check the exact current profile on the original service.",
-      "competitor": "Its FAQ says definitive availability results can remain in cache for up to eight hours."
+      "competitor": "Its FAQ says Available, Taken and Invalid results can stay cached for up to 8 hours."
     }
   ],
   "sections": [
     {
-      "heading": "What does available mean in Instant Username Search?",
-      "body": "The service describes Available as a check that found no apparent public profile at the time it ran. That leaves the registration question open. A platform can reserve the name, enforce format rules, or keep an old name unavailable after a change. Unknown means the platform could not be checked confidently. A temporary error is also a reason to check the original service.",
-      "link": {"href": "https://instantusername.com/faq/", "label": "Read the provider's result definitions and refresh guidance"}
+      "heading": "What Instant Username Search does well",
+      "body": "The site does one thing and keeps it simple. You type a handle and see results grouped by category, such as Social, Video, Professional, Gaming, Art, Blogging, Music, Messaging and Software & Development, with a Domain group alongside. It covers mainstream networks like Instagram, TikTok, X, YouTube and Reddit as well as niche ones such as npm, PyPI, Docker Hub, Bandcamp and ArtStation. It also has dedicated Instagram, TikTok and X checker pages.\n\nIts FAQ is unusually clear. It explains each result label, how long results are cached, and the username rules for several platforms: for example, Instagram names must be 3 to 30 characters, and X names 1 to 15 characters using letters, numbers or underscores. The site says it is free, takes no donations and has no mobile app.\n\nChoose it if you are picking a new handle and want a quick view of where a name looks free, including matching domains."
     },
     {
-      "heading": "Why does my newly claimed username still show as available?",
-      "body": "First open the profile URL in a signed-out browser and compare it with the exact handle in your account settings. Record the tool's result and when you saw it. Instant Username Search says that some results can be cached for up to eight hours. Its documentation also describes a fresh check. Your successful registration and the service's own settings establish the claim even while a cached result catches up.",
-      "link": {"href": "/blog/username-looks-free-but-says-taken.html", "label": "See platform cases where no profile appears but the handle is taken"}
+      "heading": "How to use it, step by step",
+      "body": "Go to instantusername.com and type a candidate handle into the search box. Results start appearing per platform while you type; some rows take a few seconds longer than others.\n\nThe handle also appears in the address bar as a search parameter. Scan the categories you actually care about rather than the whole page.\n\nFor any platform that matters, open its own sign-up or rename screen and try the name. The FAQ itself says to confirm directly on the platform before making final decisions. If a name you need is blocked, try a backup candidate the same way.",
+      "link": {
+        "href": "https://instantusername.com/faq/",
+        "label": "Read the provider's result definitions and refresh guidance"
+      }
     },
     {
-      "heading": "How can I shortlist a new handle without relying on a single badge?",
-      "body": "List the platforms you actually plan to use and start with those that matter most. For each candidate, keep three fields in a private note: the checker result, the date and whether the platform let you claim the name. If an important name is blocked or unresolved, try a backup candidate through that platform's own naming screen. Use MyRecon's Handle Tryout as another public-profile check when evaluating a name you control or intend to use.",
-      "link": {"href": "/footprint#handles", "label": "Open Handle Tryout"}
+      "heading": "What a result looks like and what each label means",
+      "body": "When we checked the handle \"openstreetmap\" on 1 December 2026, each platform row showed a label on the right. The X row said Taken and also showed the account's display name and follower count. A domain row showed the year the domain was registered. Other rows read Available or Unknown, and a few were still loading after several seconds.\n\nThe FAQ defines the labels. Available means the platform did not appear to have a public profile for that username when checked. Taken means the name appeared to be registered, reserved or otherwise visible. Unknown means the site could not tell, often because a platform blocked automated checks, rate limited requests or returned an unclear page. Error means the check failed before a normal result, and Invalid means the name breaks that platform's format rules.\n\nThe FAQ also warns that some names look valid and appear available in a basic check but are still unavailable on the platform, because platforms reserve or block names for policy reasons."
     },
     {
-      "heading": "How should I verify a handle I already use?",
-      "body": "Run a check for your own handle and open relevant profile links one by one. If the original service shows a sign-in screen or generic response, leave the finding unresolved. A MyRecon study across GitHub, GitLab and Hacker News recorded one GitLab fixture whose public URL returned HTTP 200 in 20 runs while the reference API reported no matching account. Those 20 responses came from one fixture. The observation illustrates how public page response and account evidence can diverge.",
-      "link": {"href": "/blog/username-search-benchmark-research.html#november-controls", "label": "Review the recorded controls and data"}
+      "heading": "Where results need double-checking",
+      "body": "Caching is the most common surprise. The FAQ says Available, Taken and Invalid results can be cached for up to 8 hours, while Unknown results are not cached as final. A name you claimed two hours ago can still show as available. Open the profile URL in a signed-out browser and compare it with the exact handle in your account settings; your successful registration settles the claim even while a cached result catches up.\n\nPublic pages and account records can also disagree. A MyRecon study across GitHub, GitLab and Hacker News recorded one GitLab fixture whose public URL returned HTTP 200 in 20 runs while the reference API reported no matching account. Those 20 responses came from one fixture. The observation illustrates how public page response and account evidence can diverge.",
+      "link": {
+        "href": "/blog/username-search-benchmark-research.html#november-controls",
+        "label": "Review the recorded controls and data"
+      }
+    },
+    {
+      "heading": "Privacy and how the site is funded",
+      "body": "The FAQ says the site does not permanently store search results and uses temporary cache entries that expire automatically. It also declines to keep username blocklists, because blocking a name would mean storing it. Its advice for privacy is practical: use a different username on each platform, or a less predictable one than your first and last name.\n\nTwo things are worth knowing. The handle you search sits in the page address, so it stays in your browser history and in any link you share. And the domain results carry Namecheap partner links, with a note that the site may earn a commission, and the results page shows advertising."
+    },
+    {
+      "heading": "Using both tools together",
+      "body": "Use Instant Username Search to shortlist a new name and confirm it on the platforms that matter. When the task shifts to a handle you already use, run a public-profile sweep: a MyRecon guest Quick scan checks 100 sites and shows up to five results in full without sign-up, and each site is labelled found, not found or unknown.\n\nFor each found result, open the profile at its source. If the original service shows a sign-in screen or a generic page, leave the finding unresolved rather than counting it.",
+      "link": {
+        "href": "/footprint#handles",
+        "label": "Open Handle Tryout"
+      }
     }
   ],
   "benchmark": {
     "summary": "This comparison uses the provider's public documentation and MyRecon's separate published controls. We did not run a matched speed or accuracy test against Instant Username Search."
   },
   "pros": [
-    "Review a handle you already use and open public profile leads at their source.",
-    "Keep unresolved checks visible in a personal footprint audit."
+    "You want to review where a handle you already use appears and open each public profile at its source.",
+    "You want unclear checks kept visible as unknown in a personal footprint audit.",
+    "You also need email breach, password exposure or domain, DNS and IP checks."
   ],
   "cons": [
-    "Guest Quick scans attempt 100 platforms and show up to five full result cards. Check current access if you need a wider audit.",
-    "Public-profile results leave platform registration rules and account ownership unresolved."
+    "You are choosing a new handle and want results across about 70 platforms as you type.",
+    "You also want to see whether the matching domain looks free across 12 extensions.",
+    "You want the platform-specific format rules its FAQ explains for Instagram, X and GitHub.",
+    "You want a free check with no sign-up."
   ],
-  "migration_note": "Start with Instant Username Search when choosing a name. If the task shifts to auditing an existing handle, use MyRecon and verify the public results on each relevant site.",
+  "migration_note": "Start with Instant Username Search when choosing a name. If the task shifts to auditing an existing handle, run a public-profile sweep and verify the results on each relevant site.",
   "faq": [
-    {"question": "Is Instant Username Search free?", "answer": "The provider describes its browser tool as free. MyRecon also offers a no-sign-in Quick username preview, with its own coverage and daily limits."},
-    {"question": "Does available mean I can register the handle?", "answer": "Available is a public-profile signal. Open the platform's official signup or rename screen to see whether you can claim the name."},
-    {"question": "Why do the tools disagree after a rename?", "answer": "An older cached result, a different public source or a failed check can produce a discrepancy. Compare the exact current profile and the handle in your own account settings."}
+    {
+      "question": "Is Instant Username Search free?",
+      "answer": "Yes. Its FAQ says the site is free to use and takes no donations, and searches work without an account. The results page shows advertising and Namecheap partner links on domain results, with a note that the site may earn a commission."
+    },
+    {
+      "question": "Does available mean I can register the handle?",
+      "answer": "No. Available means no public profile appeared when the site checked. Platforms can still reserve or block the name, so open the platform's official sign-up or rename screen to see whether you can claim it."
+    },
+    {
+      "question": "Why does my newly claimed username still show as available?",
+      "answer": "Its FAQ says results can be cached for up to 8 hours, so an earlier Available result may still be showing. Check the exact profile URL on the platform itself; your registration is what counts."
+    },
+    {
+      "question": "Can Instant Username Search remove or block my username?",
+      "answer": "No. Its FAQ says it does not permanently store results and does not keep blocklists. To reduce visibility, make the profile private, change the username or delete the account on the original platform."
+    }
   ],
   "sources": [
+    "https://instantusername.com/",
     "https://instantusername.com/faq/",
-    "/blog/username-search-benchmark-research.html#november-controls",
-    "/blog/username-looks-free-but-says-taken.html"
+    "https://instantusername.com/about/",
+    "https://instantusername.com/privacy/",
+    "/blog/username-search-benchmark-research.html#november-controls"
   ],
   "published_at": "2026-11-30",
-  "reviewed_at": "2026-11-30",
-  "modified_at": "2026-11-30",
+  "reviewed_at": "2026-12-01",
+  "modified_at": "2026-12-01",
   "reviewer": "MyRecon editorial",
-  "cta": {"label": "Check a public username with MyRecon", "href": "/#tool"},
+  "cta": {
+    "label": "Check a public username with MyRecon",
+    "href": "/#tool"
+  },
   "editorial_review": true,
   "method": "MyRecon publishes this page and makes one of the tools. We reviewed Instant Username Search's public FAQ and MyRecon's published control results on 30 November 2026."
 }

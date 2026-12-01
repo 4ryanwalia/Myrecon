@@ -6,65 +6,64 @@
   "description": "Compare MyRecon fast browser handle and breach checks against SpiderFoot 200+ module automated OSINT scans, local hosting and analyst scope.",
   "h1": "MyRecon vs SpiderFoot: instant handle checks vs 200+ modules",
   "focus_keyword": "myrecon vs spiderfoot",
-  "intro": "SpiderFoot is a self-hosted automated OSINT framework built around more than 200 data-collection modules for infrastructure, threat intelligence, and target correlation. MyRecon focuses on zero-setup browser and mobile checks for public handles, breaches, and domain triage. Comparing them clarifies when a full suite helps versus when it slows you down.",
+  "intro": "SpiderFoot is a free, MIT-licensed OSINT automation tool that runs more than 200 modules against a target and lets their findings feed each other. A target can be a domain, IP address, network block or ASN, but also an email address, phone number, username or person's name. Choose it when you need broad, automated reconnaissance of an organisation's internet footprint and are happy to host it yourself. Be aware that the open-source edition has had no new release since v4.0 in April 2022. This page, published by MyRecon, explains how to run SpiderFoot, what it produces, where to double-check it, and when a lighter tool is enough.",
   "sections": [
     {
-      "heading": "Target scope: single-question triage vs 200+ modules",
-      "body": "SpiderFoot accepts domains, IP blocks, ASNs, emails, phone numbers, and names, chaining 200+ passive and active modules into correlation graphs. MyRecon narrows the surface to rapid handle checks, email breach lookups, k-anonymity password checks, RDAP, DNS, and IP context without provisioning a scan workspace.",
-      "link": {
-        "href": "/features",
-        "label": "Review MyRecon's core browser OSINT modules"
-      }
+      "heading": "What SpiderFoot does well",
+      "body": "SpiderFoot's strength is breadth and automation. Its README lists over 200 modules, and the modules folder held 233 module files on 1 December 2026. They work in a publisher and subscriber model: when one module finds a new hostname or email address, every module that can use it gets it next. Between them they cover host and subdomain enumeration, DNS zone transfers, certificate transparency, threat-intelligence and blacklist lookups, cloud storage bucket discovery, port scanning, file metadata, dark web searches, social media account enumeration and data breach searches.\n\nBesides domains, IPs, emails, phone numbers, usernames and names, it accepts hostnames, subnets, ASNs and Bitcoin addresses as targets. Results go into a SQLite database you can query yourself, and a YAML-configurable correlation engine ships with 37 predefined rules that flag patterns across a scan. It can also call external tools such as DNSTwist, WhatWeb, Nmap and CMSeeK, and it has Tor integration for dark web searching.\n\nAPI keys are less of a barrier than is often assumed. The README says most modules do not require API keys, and many of those that do have a free tier. Keys can be exported and imported between installs."
     },
     {
-      "heading": "Hosting overhead and API key management",
-      "body": "Running open-source SpiderFoot (smicallef/spiderfoot) requires hosting a Python 3 service locally or on a server and supplying third-party API keys for services like Shodan, Censys, or VirusTotal to unlock deeper modules. MyRecon runs immediately in any browser or on Android with no server maintenance.",
+      "heading": "How to install and run SpiderFoot",
+      "body": "SpiderFoot needs Python 3.7 or newer. The README recommends the packaged v4.0 release over the master branch, which can include modules that are not fully tested. The documented steps are: wget https://github.com/smicallef/spiderfoot/archive/v4.0.tar.gz, then tar zxvf v4.0.tar.gz, cd spiderfoot-4.0, pip3 install -r requirements.txt, and finally python3 ./sf.py -l 127.0.0.1:5001.\n\nThen open http://127.0.0.1:5001 in a browser and start scans from the web interface. The repository includes a Dockerfile whose default command starts the same interface on port 5001. Scan data is stored in a spiderfoot.db file under ~/.spiderfoot in your home directory.\n\nThe same sf.py script also works without the web interface. -s sets the target, -u picks modules by use case (all, footprint, investigate or passive), -m names specific modules, -M lists them, and -o sets the output to tab, csv or json. For a username target, the target-type rules in the source code expect the name wrapped in double quotes; a quoted value containing a space is read as a person's name instead.",
       "table": {
-        "caption": "Operational comparison between MyRecon and open-source SpiderFoot, reviewed 26 November 2026.",
+        "caption": "Operational comparison, reviewed 1 December 2026.",
         "headers": [
           "Capability",
           "MyRecon",
-          "SpiderFoot (Open Source)"
+          "SpiderFoot (open source)"
         ],
         "rows": [
           [
-            "Architecture",
-            "Hosted web app & Android handset client",
-            "Self-hosted Python 3 Web UI and CLI"
+            "Setup",
+            "Hosted web app and Android app",
+            "Python 3.7+ install or Docker; web UI on port 5001"
           ],
           [
-            "Module breadth",
-            "Handle sweeps, Deep Search, breach, RDAP, DNS, IP",
-            "200+ modules across threat intel, dark web, DNS, leaks"
+            "Scope",
+            "Usernames, email breach lookup, password exposure, domain, DNS and IP",
+            "200+ modules across DNS, threat intel, leaks, dark web and social accounts"
           ],
           [
-            "API key setup",
-            "Zero user API keys required",
-            "External keys needed for Shodan, HIBP, VirusTotal, etc."
+            "Output",
+            "Each site labelled found, not found or unknown",
+            "Event database, correlations, graph view, CSV, JSON and GEXF export"
           ],
           [
-            "Graph correlation",
-            "Flat evidence-graded cards & source links",
-            "Interactive node-link correlation & event database"
-          ],
-          [
-            "Startup time",
-            "Seconds in browser",
-            "Install repo, configure keys, launch scan daemon"
+            "Latest release",
+            "Hosted service",
+            "v4.0, 7 April 2022"
           ]
         ]
       }
     },
     {
-      "heading": "Attack-surface correlation versus self-audit speed",
-      "body": "Security teams mapping an entire corporate domain benefit from SpiderFoot's automated DNS brute-forcing, certificate transparency mining, and threat-feed enrichment. Individuals auditing a handful of personal aliases or checking whether an email appeared in a breach avoid hours of noisy module tuning by starting in MyRecon."
+      "heading": "What SpiderFoot's output looks like",
+      "body": "Every finding is stored as an event with a type, such as an internet name, an email address or an account on an external site, along with the module that produced it and the data it was found in. The web interface lets you browse events by type, view them as a graph and review correlation results, and the README lists CSV, JSON and GEXF export, GEXF being a graph file format.\n\nOn the command line, results print as tab-separated rows by default, or as CSV or JSON with -o. -t collects only the event types you name and selects modules for them automatically, -F limits what is shown, -r adds the source data field, and -C runs the correlation rules against a finished scan. Choosing a use case such as passive, or a short module list, keeps the event volume manageable."
     },
     {
-      "heading": "Noise control and evidence verification",
-      "body": "Multi-module suites can generate thousands of low-confidence events if broad passive modules trigger together without strict filters. MyRecon keeps handle verdicts segmented into found, not_found, and unknown so blocked platforms never masquerade as clean absences or verified hits.",
+      "heading": "Where SpiderFoot needs double-checking",
+      "body": "Maintenance is the first thing to weigh. The latest open-source release is v4.0, published on 7 April 2022, and the most recent commit on the master branch is dated 5 November 2023. Modules that depend on third-party websites and APIs can stop working when those services change, so run a small test scan and check the scan log for module errors before relying on a result. The paid, cloud-hosted SpiderFoot HX is a separate product with its own feature list.\n\nFor usernames, SpiderFoot's Account Finder module looks for accounts on over 500 sites using the site list from the WhatsMyName project, which it downloads at scan time. The WhatsMyName GitHub repository was archived in November 2026, so that list will not receive further fixes, and checks for sites that have since changed may return false hits or misses.\n\nTreat account and breach events as leads. Open each profile, confirm it belongs to the person or organisation in scope, and scan only targets you are authorised to investigate: active modules such as port scanning touch the target's own infrastructure.",
       "link": {
-        "href": "/upcoming-osint-tools-2027.html",
-        "label": "See where suites and focused tools fit in 2026-2027"
+        "href": "/guides/investigate-a-domain.html",
+        "label": "Read the step-by-step domain investigation guide"
+      }
+    },
+    {
+      "heading": "Using SpiderFoot with a focused tool",
+      "body": "The two kinds of tool answer different questions. For one username, one email address or one domain, a focused browser tool answers without a server. MyRecon's guest Quick scan checks 100 sites with up to 5 results shown in full and no sign-up, a free account runs Standard scans across 560+ sites, and results are labelled found, not found or unknown. It also has an email breach lookup, a password exposure check that uses k-anonymity, and domain, DNS and IP lookups, plus an Android app whose checks run on the phone.\n\nIf the question is what an organisation exposes across its domains, IP ranges and cloud storage, SpiderFoot is the better fit. A sensible split is to triage quickly with a focused tool, then feed confirmed domains, emails or usernames into a scoped SpiderFoot scan and keep its CSV or JSON export as the record.",
+      "link": {
+        "href": "/features",
+        "label": "Review the browser lookups and their limits"
       }
     }
   ],
@@ -72,13 +71,19 @@
     "https://github.com/smicallef/spiderfoot",
     "https://github.com/smicallef/spiderfoot/blob/master/README.md",
     "https://github.com/smicallef/spiderfoot/tree/master/modules",
+    "https://github.com/smicallef/spiderfoot/blob/master/modules/sfp_accounts.py",
+    "https://github.com/smicallef/spiderfoot/blob/master/sf.py",
+    "https://github.com/smicallef/spiderfoot/blob/master/spiderfoot/helpers.py",
+    "https://github.com/smicallef/spiderfoot/blob/master/Dockerfile",
+    "https://github.com/smicallef/spiderfoot/releases/tag/v4.0",
+    "https://github.com/smicallef/spiderfoot/commits/master",
+    "https://github.com/WebBreacher/WhatsMyName",
     "/features",
-    "/upcoming-osint-tools-2027.html",
     "/guides/investigate-a-domain.html"
   ],
   "published_at": "2026-11-26",
-  "reviewed_at": "2026-11-28",
-  "modified_at": "2026-11-28",
+  "reviewed_at": "2026-12-01",
+  "modified_at": "2026-12-01",
   "reviewer": "MyRecon editorial",
   "cta": {
     "label": "Start a fast browser check on MyRecon",
@@ -86,20 +91,20 @@
   },
   "faq": [
     {
-      "question": "Does SpiderFoot replace a dedicated social handle checker?",
-      "answer": "SpiderFoot includes social account modules, yet its primary strength lies in infrastructure, threat feeds, and domain attack-surface correlation across 200+ connectors rather than high-signal consumer self-audits."
+      "question": "Is SpiderFoot still maintained?",
+      "answer": "The repository is not archived, but the latest open-source release is v4.0 from 7 April 2022 and the last commit on the master branch was on 5 November 2023. Expect some third-party modules to need fixes, and test before relying on a scan. SpiderFoot HX is a separate, paid cloud edition."
     },
     {
-      "question": "Why does SpiderFoot require third-party API keys for many checks?",
-      "answer": "Many SpiderFoot modules act as orchestration wrappers around external intelligence providers such as Shodan, Censys, or Have I Been Pwned, requiring your own API credentials to query those services."
+      "question": "Does SpiderFoot need API keys?",
+      "answer": "Not for most modules. The README says most of its 200+ modules work without keys, and many of those that need one have a free tier. Integrations such as SHODAN need your own key, and keys can be exported and imported between installs."
     },
     {
-      "question": "Is SpiderFoot free to run locally?",
-      "answer": "Yes. The open-source SpiderFoot repository on GitHub is free to self-host with Python 3, though optional commercial threat feeds require paid API plans from their respective vendors."
+      "question": "Can SpiderFoot search usernames?",
+      "answer": "Yes. Give it a username wrapped in double quotes as the target, and the Account Finder module checks it against over 500 sites using the WhatsMyName site list. That list's GitHub repository was archived in November 2026, so a username tool with an actively updated site list may cover current sites better."
     },
     {
-      "question": "Which tool is better for checking a domain and handle in under a minute?",
-      "answer": "MyRecon finishes quick RDAP, DNS, IP, and handle checks in seconds without deploying a local web server, while SpiderFoot is better suited to multi-hour infrastructure reconnaissance."
+      "question": "Is SpiderFoot free?",
+      "answer": "Yes. The open-source edition on GitHub is free under the MIT licence and runs on your own machine with Python 3.7 or newer. A few modules call commercial services whose paid plans you would need to buy separately."
     }
   ],
   "competitor": {
@@ -110,42 +115,44 @@
   "capabilities": [
     {
       "name": "Deployment friction",
-      "myrecon": "Immediate browser & Android use; zero hosting",
-      "competitor": "Requires local Python 3 server or container deployment",
+      "myrecon": "Browser and Android app; nothing to host",
+      "competitor": "Python 3.7+ install or Docker; local web UI on port 5001",
       "evidence_url": "https://github.com/smicallef/spiderfoot"
     },
     {
       "name": "Infrastructure & threat feeds",
-      "myrecon": "Targeted RDAP, DNS, IP, and breach metadata triage",
-      "competitor": "200+ automated modules incl. Shodan, ASN, dark-web feeds",
+      "myrecon": "Domain, DNS and IP lookups plus email breach lookup",
+      "competitor": "200+ modules incl. threat intel, DNS, port scans, dark web",
       "evidence_url": "https://github.com/smicallef/spiderfoot/tree/master/modules"
     },
     {
       "name": "Credential & key setup",
-      "myrecon": "Built-in sources with no external API keys needed",
-      "competitor": "Dozens of optional API keys needed for full depth",
+      "myrecon": "Hosted service used in the browser or app",
+      "competitor": "Most modules need no key; some need keys, many with free tiers",
       "evidence_url": "https://github.com/smicallef/spiderfoot/blob/master/README.md"
     },
     {
       "name": "Control-verified handle states",
-      "myrecon": "Explicit found, not_found, and unknown separation",
-      "competitor": "Event stream across modules; requires analyst triage",
-      "evidence_url": "https://www.myrecon.xyz/guides/account-enumeration-false-positives"
+      "myrecon": "Each site labelled found, not found or unknown",
+      "competitor": "Account Finder events from the archived WhatsMyName list; needs triage",
+      "evidence_url": "https://github.com/smicallef/spiderfoot/blob/master/modules/sfp_accounts.py"
     }
   ],
   "benchmark": {
-    "summary": "SpiderFoot and MyRecon target different operational layers: SpiderFoot orchestrates 200+ infrastructure and threat-intelligence modules from a self-hosted workspace, whereas MyRecon delivers lightweight browser and Android triage with zero server setup."
+    "summary": "SpiderFoot and MyRecon work at different layers: SpiderFoot runs 200+ infrastructure and threat-intelligence modules from a workspace you host yourself, while MyRecon is a hosted browser and Android check that needs no server of your own."
   },
   "pros": [
-    "No Python server, database workspace, or third-party API key setup required",
-    "Cleaner workflow for quick personal footprint, breach, and handle verification",
-    "Mobile-ready via Google Play alongside desktop browser access"
+    "You need a quick username, email breach or DNS check and do not want to host and maintain a Python service.",
+    "You are checking your own footprint from a phone: the Android app runs its checks on the device.",
+    "You want username results labelled found, not found or unknown rather than a raw event stream."
   ],
   "cons": [
-    "Does not orchestrate 200+ automated Shodan, ASN, or dark-web threat-intel modules",
-    "No interactive SQLite correlation graph across enterprise CIDR ranges"
+    "You are mapping an organisation's attack surface across domains, subnets, ASNs and cloud storage.",
+    "You want 200+ modules chained automatically, including threat intelligence, port scanning and dark web sources.",
+    "You need a queryable SQLite scan database, correlation rules and CSV, JSON or GEXF export.",
+    "You want to self-host everything and add your own API keys for services you already use."
   ],
-  "migration_note": "Deploy SpiderFoot when conducting authorized enterprise attack-surface mapping with external API keys; choose MyRecon whenever you want instant browser or Android checks without managing a reconnaissance daemon.",
+  "migration_note": "Use a focused browser tool for quick username, breach and DNS triage. Run a scoped, authorised SpiderFoot scan when you need automated, multi-source reconnaissance, and test its modules first, since the last release was in 2022.",
   "editorial_review": true,
-  "method": "SpiderFoot module counts, self-hosted Python requirements, and API key dependencies were verified against smicallef/spiderfoot (README and modules directory) alongside MyRecon's live feature set, checked 28 Nov 2026."
+  "method": "SpiderFoot features, targets, export formats, release history and API key needs were checked against the smicallef/spiderfoot README, source files and releases on 1 December 2026, alongside MyRecon's live feature set."
 }

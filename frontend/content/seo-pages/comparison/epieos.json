@@ -6,21 +6,25 @@
   "description": "Compare MyRecon handle sweeps, breach checks and DNS tools with Epieos reverse email and phone lookups, pricing tiers and source limits.",
   "h1": "MyRecon vs Epieos: handle sweeps vs email OSINT",
   "focus_keyword": "myrecon vs epieos",
-  "intro": "Epieos specializes in reverse email and phone investigations, pivoting from an address into linked Google account metadata and Holehe-style service registrations. MyRecon begins with multi-platform handle sweeps while also offering free email breach lookups, k-anonymity password checks, and domain DNS tools. Both solve distinct starting points.",
+  "intro": "Epieos is an OSINT platform, hosted in France, built for one job: starting from an email address or a phone number and showing which online services and public profiles are linked to it. Its terms limit it to business customers acting in a professional capacity, such as investigators, companies and law enforcement. If your lead is an email address or phone number and you work in that kind of role, Epieos is the more specialised tool. MyRecon starts from a username instead and is open to individuals checking their own footprint.",
   "sections": [
     {
-      "heading": "Email-first pivoting versus handle-first discovery",
-      "body": "When your only clue is an email address or phone number, Epieos checks over 140 connected services and public Google artifacts such as contributor reviews or Gravatar records. When you start with an alias or want to audit handles across 560+ platforms plus email breaches, MyRecon covers the wider handle surface.",
+      "heading": "What Epieos does well and who should choose it",
+      "body": "Epieos specialises in reverse email and phone lookup. Its pricing page lists modules including Google, an Email Checker it says covers more than 200 sites, LinkedIn, GitHub, Strava, Gravatar, Have I Been Pwned and a Phone Checker. Its how-to guide says first results typically appear in about three seconds and can be exported as JSON, CSV or PDF, with images as a ZIP file.\n\nThe homepage says Epieos does not log your queries and only uses techniques that do not notify the person being searched, and its terms say the platform is hosted in France. For professional investigators, those points can matter as much as coverage.\n\nChoose Epieos if your starting point is an email address or a full phone number, you work in a business, research or law-enforcement capacity, and you want registrations and linked-profile data rather than a list of usernames."
+    },
+    {
+      "heading": "How to run an Epieos search, step by step",
+      "body": "Epieos describes the workflow in its own guide. First, decide on the input: an email address from any provider, including business domains, or a phone number entered in full with its country code.\n\nSecond, choose the Email or Phone tab on the homepage. Before searching you confirm that you are of legal age and acting in a professional or business capacity, and accept the Epieos terms.\n\nThird, open Search options and pick a version: the free Member version, the paid Osinter plan, or the Private version reserved for vetted organisations.\n\nFourth, run the search and follow the links inside the results to each source platform. The guide suggests being signed in on relevant platforms with investigation-specific accounts to see more. Finally, use Download the data to export your findings.",
       "link": {
         "href": "/blog/best-email-osint-tools.html",
         "label": "Compare free email OSINT tools for self-audits"
       }
     },
     {
-      "heading": "Access tiers, pricing and free usage limits",
-      "body": "Epieos restricts anonymous visitors to three captcha-gated searches before requiring paid subscriptions (such as its Osinter tier around EUR 29.99 per month for 30 requests). MyRecon gives guests unlimited free email breach lookups, five daily Quick handle previews, and five daily Standard 560+ scans upon free sign-in.",
+      "heading": "Plans, limits and what a result looks like",
+      "body": "On 1 December 2026 the Epieos pricing page listed three plans. Member is free with a sign-in and covers the Google, Email Checker and Skype modules, with an eased captcha and a heavy watermark. Osinter costs EUR 29.99 per month, or EUR 27.08 per month billed yearly, for all modules and 30 full-access requests per month. Custom plans add higher limits and API access. The terms say prices exclude tax, no refunds are given, and unused monthly credits do not carry over.\n\nThe guide adds that the free version queries roughly ten social networks, Osinter up to 200, and the Private version for law enforcement and trusted organisations over 560 sources by Epieos's own count. Results are organised by module, one service at a time, with links to open at the source; the guide's example shows a Strava module.",
       "table": {
-        "caption": "Workflow and pricing comparison between MyRecon and Epieos, checked 26 November 2026.",
+        "caption": "How the two tools differ, checked against epieos.com on 1 December 2026.",
         "headers": [
           "Feature",
           "MyRecon",
@@ -28,56 +32,62 @@
         ],
         "rows": [
           [
-            "Primary entry point",
-            "Handle sweeps, Deep Search, breach & DNS checks",
-            "Reverse email and phone number footprinting"
+            "Starting input",
+            "A username, plus separate email, password and domain tools",
+            "An email address or a full phone number"
           ],
           [
-            "Email capability",
-            "Free LeakCheck + XposedOrNot breach check, opt-in linked checks",
-            "140+ Holehe-derived registrations, Google/Skype pivots"
+            "Free use",
+            "Guest Quick scan of 100 sites with up to 5 results in full; free account for Standard scans of 560+ sites",
+            "Restricted visitor trial; free Member plan with Google, Email Checker and Skype, watermarked"
           ],
           [
-            "Handle catalogue",
-            "100 Quick / 560+ Standard / 3,000+ Extended",
-            "Not a broad cross-platform handle sweep tool"
+            "Paid tier",
+            "Extended scan of 3,000+ sites, limited",
+            "Osinter at EUR 29.99 per month (EUR 27.08 billed yearly), 30 full-access requests"
           ],
           [
-            "Free access",
-            "Free email breach checks; 5 daily Standard scans signed in",
-            "3 free captcha-protected checks; paid plans thereafter"
+            "Who may use it",
+            "Open to individuals, including self-checks",
+            "Business customers only; not consumers or minors"
           ],
           [
-            "Password & DNS tools",
-            "K-anonymity Pwned Passwords, RDAP, DNS, IP",
-            "Focused on account pivots rather than DNS/IP triage"
+            "Phone numbers",
+            "Not supported",
+            "Phone search and a Phone Checker module"
           ]
         ]
       }
     },
     {
-      "heading": "How MyRecon handles email and contributor signals",
-      "body": "MyRecon's email lookup runs free for guests without touching username scan quotas, keeping optional linked-account lookups switched off by default until you opt in. Inside Deep Search, email queries can also retrieve public Google contributor metadata while keeping unavailable providers clearly flagged as incomplete rather than clean.",
+      "heading": "Where Epieos results need double-checking",
+      "body": "The Epieos terms state that the platform displays information from public sources, carries out no verification of it, and gives no warranty on its accuracy or on source availability.\n\nA registration hit means an account was created with that email address at some point. It does not prove that the person you have in mind controls it today. Addresses get shared, mistyped or reused, phone numbers are reassigned by carriers, and linked profile data can be years old.\n\nBefore relying on a hit, open the linked profile, compare names, photos and dates with what you already know, and note when you saw it. Treat an empty module as \"not found by this module at this time\", not as proof that no account exists."
+    },
+    {
+      "heading": "Privacy before you type an email or phone number",
+      "body": "Any lookup service sees what you submit. Epieos says it does not save requests or results, and its terms make the client responsible for recording its own searches. In a professional setting, make sure you have a lawful reason for the search and keep your own notes.\n\nIf you only want to check your own address, Epieos is not designed for you: its terms exclude consumers. A breach lookup made for individuals fits that job better. The MyRecon email lookup reports breach records and public-profile evidence for an address, not every account registered to it, and its password exposure check uses k-anonymity so the full password is not sent.",
       "link": {
         "href": "/#tool=email",
-        "label": "Test MyRecon's free email breach lookup"
+        "label": "Check an email address for breach records"
       }
     },
     {
-      "heading": "Privacy boundaries and source verification",
-      "body": "Neither platform unlocks private mailboxes, passwords, or non-public messages. With Epieos, registration probes infer whether an address signed up on third-party sites; with MyRecon, breach records reflect historical corpus disclosures. Always confirm ownership directly through official login recovery before closing accounts."
+      "heading": "Using Epieos and MyRecon together",
+      "body": "Start with the email address or phone number in Epieos. When it surfaces a username on GitHub or another service, run that handle through a username sweep to see where else it appears, then verify each found result yourself.\n\nThe reverse also works: when a username investigation turns up a contact email, Epieos is the place to pivot from it, if you are eligible under its terms. Record which tool produced each lead and when."
     }
   ],
   "sources": [
     "https://epieos.com/",
+    "https://epieos.com/pricing",
+    "https://epieos.com/terms",
+    "https://epieos.com/aboutus",
+    "https://epieos.com/blog/features/how-to-use-epieos-for-your-osint-investigations",
     "/blog/best-email-osint-tools.html",
-    "/osint-tool-pricing.html",
-    "/deep-search.html",
     "/#tool=email"
   ],
   "published_at": "2026-11-26",
-  "reviewed_at": "2026-11-26",
-  "modified_at": "2026-11-26",
+  "reviewed_at": "2026-12-01",
+  "modified_at": "2026-12-01",
   "reviewer": "MyRecon editorial",
   "cta": {
     "label": "Run a free email or handle check",
@@ -85,20 +95,20 @@
   },
   "faq": [
     {
-      "question": "Can MyRecon replace Epieos for reverse phone lookups?",
-      "answer": "No. MyRecon intentionally does not offer phone-number-to-name lookups. If your investigation starts strictly from a phone number, Epieos or dedicated carrier-validation workflows cover a different input."
+      "question": "Is Epieos free?",
+      "answer": "Partly. The free Member plan needs a sign-in, covers the Google, Email Checker and Skype modules and adds a heavy watermark; visitors get a restricted trial. All modules need the Osinter plan at EUR 29.99 per month, or EUR 27.08 per month billed yearly, for 30 full-access requests."
     },
     {
-      "question": "Why are MyRecon email breach checks free without a captcha quota?",
-      "answer": "MyRecon queries LeakCheck and XposedOrNot for public breach exposure and keeps optional linked-account probes opt-in, leaving email checks free for guests without consuming handle scan allowances."
+      "question": "Can I use Epieos to check my own email address?",
+      "answer": "Its terms say the platform is only for business customers acting in a professional capacity and is not intended for consumers or minors. For a personal check, a breach lookup aimed at individuals is a better fit."
     },
     {
-      "question": "Does Epieos sweep hundreds of sites for a social handle?",
-      "answer": "No. Epieos centers on reverse email and phone footprinting across roughly 140 services, whereas MyRecon sweeps 100 to 3,000+ platforms starting from a handle."
+      "question": "Does Epieos search usernames across social sites?",
+      "answer": "No. Its guide names two entry points, email addresses and phone numbers. To check where a handle appears, use a username search tool and verify each result on the original site."
     },
     {
-      "question": "Which option suits personal security and breach audits?",
-      "answer": "MyRecon combines free email breach history, k-anonymity password exposure checks, domain MX/SPF/DMARC diagnostics, and handle discovery in one toolkit, making it practical for routine self-audits."
+      "question": "Can MyRecon look up phone numbers like Epieos?",
+      "answer": "No. It starts from a username and offers email breach, password exposure and domain, DNS and IP lookups, but no phone lookup. For a phone number, Epieos covers that input."
     }
   ],
   "competitor": {
@@ -109,42 +119,44 @@
   "capabilities": [
     {
       "name": "Handle sweep coverage",
-      "myrecon": "100 Guest / 560+ Standard / 3,000+ Extended",
-      "competitor": "Email and phone focused; not a broad handle sweeper",
-      "evidence_url": "https://www.myrecon.xyz/pricing"
+      "myrecon": "100 sites in a guest Quick scan, 560+ in a free Standard scan, 3,000+ in a limited Extended scan",
+      "competitor": "Not a username tool: inputs are email addresses and phone numbers",
+      "evidence_url": "https://epieos.com/blog/features/how-to-use-epieos-for-your-osint-investigations"
     },
     {
       "name": "Reverse email & phone pivots",
-      "myrecon": "Free breach checks, opt-in linked checks, contributor Deep Search",
-      "competitor": "140+ service probes, Google/Skype metadata, phone lookup",
-      "evidence_url": "https://epieos.com/"
+      "myrecon": "Email breach lookup showing breach records and public-profile evidence; no phone lookup",
+      "competitor": "Email Checker covering 200+ sites, Google and other modules, plus a Phone Checker",
+      "evidence_url": "https://epieos.com/pricing"
     },
     {
       "name": "Domain, DNS & password checks",
-      "myrecon": "Included free (RDAP, MX/SPF/DMARC, k-anonymity passwords)",
-      "competitor": "Not included as standalone infrastructure tools",
-      "evidence_url": "https://www.myrecon.xyz/features"
+      "myrecon": "Domain, DNS and IP lookups; password exposure check using k-anonymity",
+      "competitor": "Not among the modules listed on its pricing page",
+      "evidence_url": "https://epieos.com/pricing"
     },
     {
       "name": "Pricing entry point",
-      "myrecon": "Free email checks; Pro US$3.99/mo or US$19.99/yr (7-day trial)",
-      "competitor": "3 free checks; paid plans from ~EUR 29.99/mo",
-      "evidence_url": "https://www.myrecon.xyz/osint-tool-pricing.html"
+      "myrecon": "Free guest and signed-in scans; Extended is paid and limited",
+      "competitor": "Free Member plan (limited, watermarked); Osinter EUR 29.99 per month or EUR 27.08 billed yearly",
+      "evidence_url": "https://epieos.com/pricing"
     }
   ],
   "benchmark": {
-    "summary": "Epieos and MyRecon differ by primary pivot input: Epieos focuses on paid reverse email and phone registration probes across 140+ services, while MyRecon pairs broad handle sweeps with free email breach, password, and DNS checks."
+    "summary": "Epieos and MyRecon start from different inputs: Epieos runs reverse email and phone lookups for business users, with an Email Checker its pricing page says covers 200+ sites, while MyRecon starts from a username and adds email breach, password and domain, DNS and IP checks."
   },
   "pros": [
-    "Free unlimited email breach checks and k-anonymity password checks for guests",
-    "Covers 560+ to 3,000+ social platforms plus RDAP, DNS, and IP diagnostics",
-    "Lower entry cost for Pro features with an Android app companion"
+    "You want to check a username across many sites, starting with a 100-site guest scan that needs no sign-up.",
+    "You are an individual auditing your own footprint, which the Epieos terms do not cover.",
+    "You want email breach records, a k-anonymity password check and domain, DNS and IP lookups in one place."
   ],
   "cons": [
-    "Does not perform reverse phone-number lookups",
-    "Fewer deep email-registration probes than Epieos's 140+ Holehe-style modules"
+    "Your only lead is a phone number: Epieos accepts full international numbers and has a Phone Checker module.",
+    "You need to see which of 200+ sites an email address is registered on, through its Email Checker.",
+    "You need case exports in JSON, CSV or PDF, or API access.",
+    "You work for law enforcement or a government body and can apply for its Private version."
   ],
-  "migration_note": "Use Epieos when an authorized inquiry hinges on a phone number or deep email-registration probing; pair it with MyRecon to sweep handles across 560+ platforms and inspect breach history and DNS posture for free.",
+  "migration_note": "If your case starts from an email address or phone number and you work in a professional capacity, start in Epieos. When it surfaces a username, sweep that handle across sites and verify each found result at the source.",
   "editorial_review": true,
   "method": "Epieos service scope and pricing tiers were cross-checked against epieos.com and MyRecon's 15 November 2026 OSINT pricing audit, alongside MyRecon's live email and Deep Search modules on 26 November 2026."
 }

@@ -6,21 +6,25 @@
   "description": "See how MyRecon control-verified OSINT profile sweeps differ from Namechk username and domain availability checks across 560+ platforms.",
   "h1": "MyRecon vs Namechk: OSINT verification vs name availability",
   "focus_keyword": "myrecon vs namechk",
-  "intro": "Namechk and MyRecon appear similar on the surface because both accept a handle and test dozens or hundreds of platforms in a browser. Under the hood, they answer opposite questions: Namechk helps creators and brands check whether a name is free to claim, while MyRecon runs control-verified OSINT sweeps to locate existing public profiles.",
+  "intro": "Namechk is a free username and domain name checker. It is built for people choosing a name: you type a candidate once and see whether it looks free as a social handle and as a domain, and if it is not, its generators suggest alternatives. Creators, small businesses and gamers picking a channel name or gamertag are its natural users. MyRecon answers a different question: where does a username that already exists appear on public profiles? Both tools take a handle, but an availability answer and a profile-existence answer are not interchangeable, and this page explains why.",
   "sections": [
     {
-      "heading": "Claiming a new brand handle vs investigating existing profiles",
-      "body": "Namechk (namechk.com) is built around consumer branding workflows, pairing domain-extension checks and 15+ name generator utilities with quick social availability indicators. MyRecon is an OSINT investigation and self-audit toolkit built to surface live profile URLs, audit digital exposure, and inspect email breaches or DNS records.",
+      "heading": "What Namechk is for and who should choose it",
+      "body": "Namechk presents itself as a \"Username & Domain Name Checker\", and its About page calls it free. Alongside the checker it publishes generators for usernames, random usernames, brand names, YouTube and Twitch channel names, Minecraft usernames and gamertags, plus a guide to business name searches. That makes it a planning tool: it helps you settle on a name that is consistent across social sites and domains before you register anything.\n\nChoose Namechk if you are naming a new brand, project, channel or gaming identity and want username and domain options side by side, or if you need ideas because your first choice is gone.\n\nThis page describes Namechk only from its published page titles; check namechk.com for current features and coverage.",
       "link": {
         "href": "/username-checker.html",
         "label": "Understand how profile presence differs from registration availability"
       }
     },
     {
-      "heading": "Why availability indicators mislead OSINT reviews",
-      "body": "When a platform reserves suspended handles, blocks automated checks, or serves a generic HTTP 200 template, a binary available/taken badge collapses uncertainty into wrong answers. MyRecon separates found, not_found, and unknown outcomes so rate limits or login walls never appear as false confirmations.",
+      "heading": "How to use an availability checker well, step by step",
+      "body": "The steps below apply to Namechk and to any similar checker. First, shortlist three to five candidates rather than one. Short, pronounceable names with no numbers are easier to keep consistent.\n\nSecond, run each candidate through the checker and note the platforms that matter to you. A name that is free on twenty sites you will never use but taken on the one you need is not a good choice.\n\nThird, for each platform that matters, open its own sign-up or rename screen and try the name. That is the only place that can tell you for certain whether you can claim it, because platforms apply format rules and reserved-name lists that an outside checker cannot always see.\n\nFourth, if a domain matters, check it at a registrar and register it promptly. Finally, write down which names you claimed and where, so you can keep them consistent later."
+    },
+    {
+      "heading": "What an availability result can and cannot tell you",
+      "body": "An availability checker looks at public signals and turns them into a simple answer. \"Available\" usually means no public profile appeared at that address when the check ran. It does not guarantee you can register the name: platforms reserve names, block some for policy reasons, hold names from deleted or suspended accounts, and enforce length and character rules.\n\n\"Taken\" has its own limits. It can mean an active account, a dormant one, a private profile, or a reserved name. It does not tell you who holds the name or whether that account is genuine.\n\nWhen a platform blocks automated checks or returns an unclear page, an outside tool cannot be sure either way. Tools built for investigation, including MyRecon, keep that case separate with an unknown label so a blocked check is not read as a confirmed answer.",
       "table": {
-        "caption": "Engineering and workflow contrast between MyRecon and Namechk, reviewed 26 November 2026.",
+        "caption": "What each tool is built to answer, reviewed 1 December 2026.",
         "headers": [
           "Criteria",
           "MyRecon",
@@ -28,56 +32,63 @@
         ],
         "rows": [
           [
-            "Core purpose",
-            "OSINT public profile verification & self-audit",
-            "Brand name & domain availability screening"
+            "Main question",
+            "Where does this username already appear publicly?",
+            "Is this name free to use as a username or a domain?"
           ],
           [
-            "Result states",
-            "Three-state: found, not_found, unknown",
-            "Binary taken vs available status badges"
+            "Typical user",
+            "People auditing their own footprint; authorised researchers",
+            "Creators, brands and small businesses choosing a name"
           ],
           [
-            "Platform scope",
-            "100 Quick / 560+ Standard / 3,000+ Extended",
-            "Major social networks + domain TLDs"
+            "Result labels",
+            "Found, not found or unknown for each site",
+            "Availability of the name"
           ],
           [
-            "Additional modules",
-            "Email breaches, k-anonymity passwords, RDAP, DNS, IP",
-            "Business name, slogan, and handle generators"
+            "Extra tools",
+            "Email breach lookup, password exposure check, domain, DNS and IP lookups",
+            "Name generators (username, brand, YouTube, Twitch, Minecraft, gamertag) and a business name search guide"
           ],
           [
-            "Mobile app",
-            "Native Android app (com.Myrecon.osint)",
-            "Web browser workflow"
+            "Free access",
+            "Guest Quick scan of 100 sites with up to 5 results in full; free account for Standard scans of 560+ sites",
+            "Described as free on its About page"
           ]
         ]
       }
     },
     {
-      "heading": "Why a missing profile is not proof of registration availability",
-      "body": "Even when MyRecon reports not_found on a public profile URL, platforms such as Reddit and X keep deleted or deactivated handles reserved indefinitely. Confirming whether you can register a brand name always requires testing inside that platform's official signup or rename settings.",
-      "link": {
-        "href": "/guides/account-enumeration-false-positives",
-        "label": "Read how MyRecon handles soft 404s and ambiguous checks"
-      }
+      "heading": "Privacy when you type a name into a checker",
+      "body": "Any checker sees the names you type. For a personal handle that is already public, this reveals little. For an unannounced brand or product name it can matter more, so check the names you are serious about close to the time you plan to register them, and register the domain promptly once you decide.\n\nIf you are checking a handle you already use, remember that a sweep shows what anyone else could find. Seeing your own handle on old sites is a prompt to delete accounts you no longer need, or to use different usernames for unrelated parts of your life."
     },
     {
-      "heading": "Complementary OSINT tools for brand protection",
-      "body": "If you are securing a brand identity across the web, Namechk gives a fast domain-plus-social brainstorm, while MyRecon helps defenders spot lookalike profiles, verify historical domain RDAP records, and check whether corporate emails surfaced in past data breaches."
+      "heading": "Using Namechk and MyRecon together",
+      "body": "The tools fit at different stages of the same job. Use Namechk to shortlist a name and confirm it at each platform's own sign-up screen. Before you commit, run the candidate through a username sweep: if the name is already used on many sites, a found result shows you what people searching for your new brand might see first, including accounts that could be confused with yours.\n\nAfter launch, a periodic sweep of your name helps you spot lookalike or impersonation profiles. Open each found result yourself before acting, and report impersonation through the platform's own process.",
+      "link": {
+        "href": "/guides/brand-impersonation-monitoring",
+        "label": "Read the brand impersonation monitoring guide"
+      }
     }
   ],
   "sources": [
     "https://namechk.com/",
+    "https://namechk.com/about/",
+    "https://namechk.com/username-generator/",
+    "https://namechk.com/random-username-generator/",
+    "https://namechk.com/brand-name-generator/",
+    "https://namechk.com/youtube-name-generator/",
+    "https://namechk.com/twitch-name-generator/",
+    "https://namechk.com/minecraft-username-generator/",
+    "https://namechk.com/gamertag-generator/",
+    "https://namechk.com/business-name-search/",
     "/username-checker.html",
-    "/guides/account-enumeration-false-positives",
-    "/guides/brand-impersonation-monitoring",
-    "/blog/best-sherlock-alternatives.html"
+    "/guides/brand-impersonation-monitoring"
   ],
   "published_at": "2026-11-26",
-  "reviewed_at": "2026-11-26",
-  "modified_at": "2026-11-26",
+  "reviewed_at": "2026-12-01",
+  "modified_at": "2026-12-01",
   "reviewer": "MyRecon editorial",
   "cta": {
     "label": "Verify public profile leads with MyRecon",
@@ -85,20 +96,20 @@
   },
   "faq": [
     {
-      "question": "Can I use MyRecon to reserve or register a handle?",
-      "answer": "No. Neither MyRecon nor Namechk registers accounts for you, and a missing public profile in MyRecon does not guarantee a service will let you claim that name during signup."
+      "question": "Is Namechk free?",
+      "answer": "Its About page describes Namechk as a free username and domain name checker. Check the site itself for any paid extras before relying on them."
     },
     {
-      "question": "Why does Namechk say a handle is taken when no profile is visible?",
-      "answer": "Platforms frequently reserve inactive, suspended, or prohibited handles, or block automated checks. Namechk treats non-available responses as taken, whereas MyRecon distinguishes not_found from unknown."
+      "question": "Does \"available\" mean I can register the username?",
+      "answer": "Not necessarily. Availability checkers read public signals, while platforms also apply reserved-name lists, format rules and holds on names from deleted accounts. Try the name in the platform's own sign-up or rename screen to be sure."
     },
     {
-      "question": "Does Namechk include breach lookups or DNS diagnostics?",
-      "answer": "Namechk focuses on domain availability and consumer branding generators. MyRecon pairs handle sweeps with email breach checks, k-anonymity password checks, RDAP, DNS, and IP lookups."
+      "question": "Why does a checker say a name is taken when no profile is visible?",
+      "answer": "The account may be private, suspended or deactivated, or the platform may reserve the name. Some sites also block automated checks, which tools handle differently. Open the profile URL in a signed-out browser and, if you need the name, try it at sign-up."
     },
     {
-      "question": "Which tool fits security investigations better?",
-      "answer": "MyRecon is engineered for OSINT self-audits and authorized research because it preserves source links, confidence grades, and unknown states instead of collapsing blocked checks into binary badges."
+      "question": "Can Namechk tell me who owns a username?",
+      "answer": "No. An availability checker tells you whether a name looks free, not who uses it. To review existing public profiles, use a profile search and open each result at the source before drawing conclusions."
     }
   ],
   "competitor": {
@@ -109,42 +120,44 @@
   "capabilities": [
     {
       "name": "Three-state uncertainty handling",
-      "myrecon": "Explicit found, not_found, and unknown outcomes",
-      "competitor": "Binary availability indicators suited to branding",
-      "evidence_url": "https://www.myrecon.xyz/guides/account-enumeration-false-positives"
-    },
-    {
-      "name": "Domain TLDs & name generators",
-      "myrecon": "RDAP, DNS, and IP lookup for existing domains",
-      "competitor": "Bulk TLD availability checks and AI name generators",
+      "myrecon": "Each site labelled found, not found or unknown",
+      "competitor": "Built to answer whether a name is available",
       "evidence_url": "https://namechk.com/"
     },
     {
-      "name": "Evidence links & Deep Search",
-      "myrecon": "Direct source URLs, confidence labels, and indexed mentions",
-      "competitor": "Availability status grid without OSINT breach pivots",
-      "evidence_url": "https://www.myrecon.xyz/deep-search.html"
+      "name": "Domain TLDs & name generators",
+      "myrecon": "Domain, DNS and IP lookups for existing domains; no name generator",
+      "competitor": "Domain name checking plus generators for usernames, brands, YouTube and Twitch names, Minecraft names and gamertags",
+      "evidence_url": "https://namechk.com/username-generator/"
     },
     {
-      "name": "Android on-device sweeps",
-      "myrecon": "Supported via Google Play (com.Myrecon.osint)",
-      "competitor": "Web browser only",
-      "evidence_url": "https://www.myrecon.xyz/app.html"
+      "name": "Business naming help",
+      "myrecon": "Not offered; checks where an existing username appears",
+      "competitor": "A guide to business name searches alongside its brand name generator",
+      "evidence_url": "https://namechk.com/business-name-search/"
+    },
+    {
+      "name": "Android on-device checks",
+      "myrecon": "Android app (com.Myrecon.osint) runs checks on the phone",
+      "competitor": "Website at namechk.com",
+      "evidence_url": "https://namechk.com/"
     }
   ],
   "benchmark": {
-    "summary": "Namechk optimizes for quick consumer domain and brand-handle availability screening, whereas MyRecon applies control-verified OSINT rules to separate confirmed public profiles from blocked or ambiguous responses."
+    "summary": "Namechk is built for choosing a name, with username and domain availability checks and name generators, whereas MyRecon reports where an existing username appears publicly and keeps blocked or unclear checks labelled unknown."
   },
   "pros": [
-    "Preserves explicit unknown verdicts when sites return login walls or blocks",
-    "Links directly to public profiles alongside email breach, password, and DNS checks",
-    "Supports Android handset execution in addition to desktop browsers"
+    "You want to know where a username already appears, with unclear checks labelled unknown rather than guessed.",
+    "You also need email breach, password exposure or domain, DNS and IP checks.",
+    "You want username checks to run on an Android phone."
   ],
   "cons": [
-    "Does not check dozens of new domain TLDs for purchase or generate brand slogans",
-    "A missing profile in MyRecon never guarantees signup availability"
+    "You are choosing a new name and want to check it as a username and a domain together.",
+    "You want name ideas from generators for usernames, brands, YouTube or Twitch channels, Minecraft or gamertags.",
+    "You are naming a business and want guidance on business name searches.",
+    "You only need to know whether a name looks free, not where it is already used."
   ],
-  "migration_note": "Use Namechk when brainstorming new brand domains and creative handles; switch to MyRecon whenever you need OSINT verification, source URLs, breach checks, or domain DNS telemetry.",
+  "migration_note": "Use Namechk when picking a new name and confirm it on each platform's own sign-up screen. Switch to a profile sweep when the question becomes where an existing handle appears, and verify each found result at the source.",
   "editorial_review": true,
-  "method": "Namechk's availability grid and branding generator features were reviewed directly on namechk.com alongside MyRecon's three-state enumeration model and username-checker documentation on 26 November 2026."
+  "method": "namechk.com blocked automated access on 1 December 2026, so Namechk is described here only from its own published page titles and section names; claims that could not be checked were removed. MyRecon's three-state results and username-checker documentation were reviewed the same day."
 }

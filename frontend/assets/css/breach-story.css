@@ -1,0 +1,28 @@
+/* Plain-language breach stories (content/breach-stories/). Linked only on
+   pages that have a story, so editing it never re-dates the other archive pages. */
+.bx-tale { margin: 32px 0; font-size: 1.06rem; }
+.bx-tale > .bx-byline { display: inline-block; margin-bottom: 4px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text, var(--text-dim)); }
+.bx-tale h2 { margin: 34px 0 12px; scroll-margin-top: 90px; }
+.bx-tale h2:first-of-type { margin-top: 8px; }
+.bx-tale h3 { margin: 22px 0 8px; font-size: 1.08rem; }
+.bx-tale p, .bx-tale li { line-height: 1.8; }
+.bx-tale p { margin: 12px 0; max-width: 72ch; }
+.bx-tale ul, .bx-tale ol { padding-left: 22px; max-width: 70ch; }
+.bx-tale li { margin: 6px 0; }
+.bx-tale h2#story-sources { font-size: 1.1rem; }
+.bx-tale h2#story-sources + ul { font-size: .9rem; color: var(--text-dim); }
+.bx-tale h2#story-sources + ul li { line-height: 1.6; overflow-wrap: anywhere; }
+.bx-tl { margin: 26px 0 8px; padding: 14px 10px 10px; border: 1px solid var(--border); border-radius: 14px; background: color-mix(in srgb, var(--accent) 4%, transparent); }
+.bx-tl svg { display: block; width: 100%; height: auto; }
+.bx-tl-line { stroke: var(--border); stroke-width: 3; }
+.bx-tl-dot { fill: var(--accent, currentColor); stroke: var(--surface, #fff); stroke-width: 3; }
+.bx-tl-date { font: 700 15px Inter, system-ui, sans-serif; fill: var(--text, currentColor); }
+.bx-tl-label { font: 500 14px Inter, system-ui, sans-serif; fill: var(--text-dim, currentColor); }
+.bx-tl figcaption { margin-top: 8px; font-size: .82rem; line-height: 1.55; color: var(--text-dim); }
+.bx-tl .bx-tl-list { display: none; margin: 0; padding-left: 0; list-style: none; }
+.bx-tl-list li { position: relative; margin: 0; padding: 0 0 12px 22px; line-height: 1.5; }
+.bx-tl-list li::before { content: ""; position: absolute; left: 4px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent, currentColor); }
+.bx-tl-list li::after { content: ""; position: absolute; left: 8px; top: 18px; bottom: -2px; width: 1px; background: var(--border); }
+.bx-tl-list li:last-child::after { display: none; }
+.bx-tl-list b { display: block; }
+@media (max-width: 620px) { .bx-tale { font-size: 1rem; } .bx-tl svg { display: none; } .bx-tl .bx-tl-list { display: block; } }

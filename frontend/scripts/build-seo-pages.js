@@ -291,8 +291,8 @@ function renderSpecific(record) {
     <section class="seo-section"><h2>Compare the workflows</h2>
       <div class="seo-table-wrap"><table><thead><tr><th>Task</th><th>MyRecon</th><th>${esc(record.competitor.name)}</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p>${record.benchmark ? esc(record.benchmark.summary || "Compare results under the same documented conditions.") : "No directly comparable benchmark is published for this page."}</p>
-      <h3>MyRecon may suit you when</h3><ul>${record.pros.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
-      <h3>Consider the trade-offs</h3><ul>${record.cons.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+      <h3>When ${esc(record.competitor.name)} is the better choice</h3><ul>${record.cons.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+      <h3>When MyRecon may suit you</h3><ul>${record.pros.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
       <p>${esc(record.migration_note)}</p>
       <p>Competitor details: <a href="${esc(record.competitor.official_url)}" target="_blank" rel="noopener noreferrer">${esc(record.competitor.name)} official source</a></p>
     </section>`;

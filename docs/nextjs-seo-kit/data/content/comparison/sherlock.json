@@ -6,11 +6,11 @@
   "description": "Compare the Sherlock Project CLI with MyRecon’s online username search. See setup, exports and results from 35 public controls tested with both tools.",
   "h1": "Sherlock Project vs MyRecon for username search",
   "focus_keyword": "sherlock project username search",
-  "intro": "Sherlock Project is the open-source username checker at sherlockproject.xyz. Choose it for local command-line checks and file exports. Use MyRecon for public profile leads in a browser, or Maigret for enriched reports. MyRecon publishes this comparison and ran the linked study.",
+  "intro": "Sherlock Project is the open-source username checker at sherlockproject.xyz: a small, MIT-licensed command-line tool that checks one or more usernames against 400+ social networks and prints the profile URLs it finds. Choose it if you want a fast, scriptable check that runs on your own computer, with results you can save as text, CSV or Excel files. It is actively maintained, with version 0.16.2 released on 8 September 2026 and the latest commit on the master branch dated 1 November 2026. This page, published by MyRecon, covers how to install and run Sherlock, what its output looks like, why it skips some sites, and when a browser tool or Maigret may fit better.",
   "sections": [
     {
-      "heading": "Choose a browser, terminal or report workflow",
-      "body": "MyRecon suits a one-off browser review or a device where you cannot install tools. Sherlock suits local command automation and output files you manage. Maigret documents enriched research reports, a web interface and library use. Each needs source review; a larger advertised catalogue cannot establish who owns a profile.",
+      "heading": "What Sherlock does well",
+      "body": "Sherlock does one job simply. You give it one or more usernames and it checks each against its site list, which its documentation puts at 400+ social networks; the data.json file in its repository held 481 entries on 1 December 2026. It needs no API keys, no account and no configuration, so it is easy to script and repeat.\n\nIt is flexible for a small tool. --site limits a run to named sites, --nsfw adds adult sites that are skipped by default, --proxy sends requests through a proxy such as socks5://127.0.0.1:1080, and {?} in a username tries variants with _, - and . in that position. --json loads an alternative site list from a file or URL; it is an input option, not an export. It needs Python 3.9 or newer, according to its package metadata.",
       "table": {
         "caption": "What each public username search workflow needs",
         "headers": [
@@ -21,8 +21,8 @@
         "rows": [
           [
             "MyRecon",
-            "Browser access without local dependencies",
-            "Guest preview, account allowances and hosted-service availability"
+            "Browser or Android access without local dependencies",
+            "Guest and free-account scan limits; hosted-service availability"
           ],
           [
             "Sherlock",
@@ -43,20 +43,16 @@
       }
     },
     {
-      "heading": "Current MyRecon website access limits",
-      "body": "Guests get five Quick scans per UTC day across 100 platforms, with up to five result cards visible. Signed-in free accounts get five daily scans and can use Standard Search across 560+ platforms. Pro is a renewing subscription. The one-time Extended Scan Pack has its own terms. The pricing page carries the current allowances, plan terms and payment options.",
-      "link": {
-        "label": "Try the free username search",
-        "href": "/#tool=username"
-      }
+      "heading": "How to install and run Sherlock",
+      "body": "The project's officially supported install methods are pipx install sherlock-project (pip or uv also work), the Docker image with docker run -it --rm sherlock/sherlock, and sudo dnf install sherlock-project on Fedora. Community packages exist for Debian 13 and later, Ubuntu 22.10 and later, Homebrew, Kali and BlackArch, but the project does not maintain them, and its README warns that the third-party packages for ParrotOS and Ubuntu 24.04 appear to be broken. Users of those systems are told to use uv, pipx, pip or Docker.\n\nOnce installed, run sherlock user123 for one username or sherlock user1 user2 user3 for several. Add --csv or --xlsx for a spreadsheet, --txt for a plain list of found URLs, and -o or --folderoutput to choose where files go. When running in Docker, the installation docs recommend mounting a results folder as a volume and passing an output path such as -o /opt/sherlock/results/text.txt when you want the output file to land in that folder."
     },
     {
-      "heading": "Reproduce a small browser and local review",
-      "body": "Choose a handle you control and a short list of platforms you can check directly. Record the tool version, selected platforms, date, source URL and unresolved responses. Sherlock documents CSV and XLSX output. Its JSON option loads site definitions. A browser preview can limit visible results, so record the scope and access you actually used."
+      "heading": "What Sherlock's output looks like",
+      "body": "Sherlock prints a header line, [*] Checking username user123 on:, followed by one line per account it believes exists, in the form [+] SiteName: https://profile-address. Sites where the name was not found, or where the check failed, stay hidden unless you add --print-all, which shows them with a [-] prefix and the reason.\n\nIn the current code and the 0.16.2 release, files are written only when you ask for them, although the README still says a text file is always created. --txt writes user123.txt with each found URL and a closing count line. --csv and --xlsx write one row per checked site with the username, site name, main URL, profile URL, status, HTTP status and response time. --browse opens every result in your default browser."
     },
     {
-      "heading": "Why Sherlock recorded two fewer supported matches",
-      "body": "In our 1 November 2026 study of 35 controls, Sherlock supported four matches. The MyRecon web engine and Maigret each supported those same four plus one on Hacker News and one on Dev.to.\n\nSherlock excluded both platforms in the run, accounting for the full two-match gap in this sample. Its nine excluded controls are counted among its 20 unresolved or unscored results. The downloadable rows C10 and C18 show the difference.",
+      "heading": "Why Sherlock skips some sites, and why it recorded two fewer matches",
+      "body": "At the start of each run, Sherlock downloads a list of sites known to give false positives and skips them unless you pass --ignore-exclusions, which its help text warns may return more false positives. On 1 December 2026 that list held 44 sites, including HackerNews, Reddit, Spotify and Wikipedia. The list changes over time, so the same command can check different sites on different days.\n\nIn our 1 November 2026 study of 35 controls, Sherlock supported four matches. The MyRecon web engine and Maigret each supported those same four plus one on Hacker News and one on Dev.to. Sherlock excluded both platforms in the run, accounting for the full two-match gap in this sample. Its nine excluded controls are counted among its 20 unresolved or unscored results. The downloadable rows C10 and C18 show the difference.\n\nWhen tools disagree, compare the exact profile address, the supported sites and the outcome for each. An exclusion means the tool did not check that site, not that the account is absent. A challenge, login wall or ambiguous response can leave a check unresolved. A [+] line means the site's response matched Sherlock's rule for an existing account; it does not show who owns the profile, so open it and confirm.",
       "table": {
         "caption": "Results on 35 public controls per tool, using the pinned versions in the study",
         "headers": [
@@ -96,16 +92,12 @@
       }
     },
     {
-      "heading": "What to do when tools disagree",
-      "body": "Compare the exact profile address, the supported sites and the outcome for each. A policy exclusion means the tool did not check that site. A challenge, login wall or ambiguous response can leave a check unresolved. Deduplicate profile addresses before counting leads and use the provider's account controls to verify ownership."
-    },
-    {
-      "heading": "When MyRecon is useful, and when another workflow fits",
-      "body": "Use MyRecon when you remember an old handle and want public leads to compare with your inbox or password manager. The same workflow can support an authorized footprint review, while the separate email tool checks supported breach exposure without spending the username allowance. Keep a local tool when scripting or local file control is the requirement. Neither approach reveals all private profiles, authenticates identity or deletes accounts."
-    },
-    {
-      "heading": "Data handling and limits at the source",
-      "body": "Local Sherlock execution still sends requests to third-party sites; MyRecon uses hosted services as described in its privacy policy. Neither is automatically anonymous. Rate limits, login restrictions, changing site rules and provider outages affect what can be observed. Use bounded authorized inputs and keep exports private. A paid scan expands product scope, not your access rights on the source platform."
+      "heading": "Using Sherlock alongside a browser tool",
+      "body": "A browser tool fits the moments when installing Python or Docker is not an option, such as on a phone or a managed work laptop. MyRecon's guest Quick scan checks 100 sites and shows up to 5 results in full without sign-up, a free account runs Standard scans across 560+ sites, and each site is labelled found, not found or unknown. The Android app runs its checks on the phone. The site also offers email breach, password exposure (k-anonymity) and domain, DNS and IP lookups.\n\nA practical routine is a quick browser scan first, then Sherlock, and Maigret if you need extracted profile details, on the handles worth pursuing, saving the CSV output for your notes. Deduplicate profile URLs across tools before counting leads, and treat unknown, unresolved or excluded sites as unchecked.\n\nNeither approach is anonymous: a local run uses your own connection and a hosted tool its servers, so use both only on usernames you are entitled to research and keep exports private.",
+      "link": {
+        "label": "Try the free username search",
+        "href": "/#tool=username"
+      }
     },
     {
       "heading": "Which Sherlock does this page compare?",
@@ -118,7 +110,17 @@
   ],
   "sources": [
     "https://github.com/sherlock-project/sherlock",
+    "https://github.com/sherlock-project/sherlock/blob/master/docs/README.md",
+    "https://github.com/sherlock-project/sherlock/blob/master/sherlock_project/sherlock.py",
+    "https://github.com/sherlock-project/sherlock/blob/master/sherlock_project/notify.py",
+    "https://github.com/sherlock-project/sherlock/blob/master/sherlock_project/resources/data.json",
+    "https://github.com/sherlock-project/sherlock/blob/exclusions/false_positive_exclusions.txt",
+    "https://github.com/sherlock-project/sherlock/blob/master/pyproject.toml",
+    "https://github.com/sherlock-project/sherlock/releases/tag/v0.16.2",
     "https://sherlockproject.xyz/",
+    "https://sherlockproject.xyz/installation",
+    "https://sherlockproject.xyz/usage",
+    "https://sherlockproject.xyz/sites",
     "/blog/username-search-controlled-study-2026.html",
     "https://maigret.readthedocs.io/en/latest/usage-examples.html",
     "/username-checker.html",
@@ -128,8 +130,8 @@
     "/pricing",
     "/privacy.html"
   ],
-  "reviewed_at": "2026-11-23",
-  "modified_at": "2026-11-29",
+  "reviewed_at": "2026-12-01",
+  "modified_at": "2026-12-01",
   "reviewer": "MyRecon editorial",
   "cta": {
     "label": "Search a public username with MyRecon",
@@ -137,16 +139,20 @@
   },
   "faq": [
     {
+      "question": "Is Sherlock still maintained?",
+      "answer": "Yes. Version 0.16.2 was released on 8 September 2026, and the latest commit on the master branch is dated 1 November 2026. Members of the project maintain the pipx, Docker and Fedora packages themselves."
+    },
+    {
+      "question": "Why does Sherlock skip sites like Reddit or Hacker News?",
+      "answer": "Each run downloads a list of sites with known false positives and skips them; --ignore-exclusions checks them anyway, at the risk of wrong results. In our 1 November 2026 study, the exclusion of Hacker News and Dev.to in that run explains Sherlock's two fewer supported matches."
+    },
+    {
+      "question": "Does Sherlock support Tor?",
+      "answer": "The help output for current versions has no Tor option, although the usage page on sherlockproject.xyz still shows --tor from the older 0.14.3 help. Current versions accept --proxy with a proxy address, for example socks5://127.0.0.1:1080."
+    },
+    {
       "question": "Is MyRecon a free Sherlock alternative?",
-      "answer": "It offers free guest Quick previews and a signed-in daily Standard allowance, with optional paid features. Guest results show up to 5 cards in full; see pricing for current limits."
-    },
-    {
-      "question": "Why did the tools return different match counts?",
-      "answer": "In this 35-control study, the two additional supported matches came from Hacker News and Dev.to. Sherlock had excluded those sites in the run. The result describes the tested versions and settings."
-    },
-    {
-      "question": "When is Sherlock a better fit?",
-      "answer": "Consider Sherlock when you need a local command-line workflow or script integration and can maintain the environment and review the sources."
+      "answer": "Partly. The guest Quick scan and free-account Standard scan cost nothing, but the 3,000+ site Extended tier is limited and paid, while Sherlock is free with no tiers if you install and run it yourself."
     }
   ],
   "competitor": {
@@ -157,36 +163,42 @@
   "capabilities": [
     {
       "name": "Access",
-      "myrecon": "Browser: guest Quick preview; sign-in for Standard",
-      "competitor": "Local CLI with installation and updates"
+      "myrecon": "Browser: guest Quick scan; free sign-in for Standard; Android app",
+      "competitor": "Local CLI via pipx, pip, uv, Docker or dnf",
+      "evidence_url": "https://sherlockproject.xyz/installation"
     },
     {
       "name": "Free use",
-      "myrecon": "5 guest Quick scans; signed-in account: 5 shared Quick/Standard scans daily",
-      "competitor": "Free open-source software; source rate limits still apply"
+      "myrecon": "Guest Quick scan of 100 sites, up to 5 results shown in full",
+      "competitor": "Free, MIT-licensed open-source software; site rate limits still apply",
+      "evidence_url": "https://github.com/sherlock-project/sherlock"
     },
     {
       "name": "Scope",
-      "myrecon": "100 Quick; 560+ Standard; separate paid 3,000+ Extended catalogue",
-      "competitor": "Site rules in the installed project and current data source"
+      "myrecon": "100 Quick; 560+ Standard; paid 3,000+ Extended",
+      "competitor": "400+ sites, minus a downloaded false-positive exclusion list",
+      "evidence_url": "https://sherlockproject.xyz/sites"
     },
     {
       "name": "Evidence",
-      "myrecon": "Profile URLs, confidence and unresolved checks",
-      "competitor": "Source links and local output for manual review"
+      "myrecon": "Profile URLs with each site labelled found, not found or unknown",
+      "competitor": "[+] lines with profile URLs; optional TXT, CSV or XLSX files",
+      "evidence_url": "https://github.com/sherlock-project/sherlock/blob/master/sherlock_project/sherlock.py"
     }
   ],
   "benchmark": null,
   "pros": [
-    "Browser access without local dependencies",
-    "Visible result uncertainty and separate scan scopes"
+    "You want a quick look from a browser or Android phone without installing Python or Docker.",
+    "You want each site labelled found, not found or unknown, so a blocked check is not read as an absence.",
+    "You also want an email breach lookup or a password exposure check next to the username search."
   ],
   "cons": [
-    "Guest preview and daily account limits apply",
-    "Test results apply to the recorded controls and versions",
-    "Public leads do not authenticate ownership"
+    "You want free, open-source software with no usage limits of its own that you can run as often as you like.",
+    "You need to script checks, run them on a schedule or feed results into other tools.",
+    "You want results saved locally as TXT, CSV or XLSX files you control.",
+    "You need to pick exact sites with --site, include NSFW sites or route requests through your own proxy."
   ],
-  "migration_note": "Keep a local Sherlock workflow if its script integration matters. Evaluate MyRecon on an authorized handle with source review before changing your process.",
+  "migration_note": "Keep a local Sherlock workflow if scripting or local files matter. If you add a browser tool, test it on a handle you control, compare the profile URLs with Sherlock's output, and confirm every account by opening it.",
   "editorial_review": true,
-  "method": "The publisher reviewed access and official documentation on 23 November 2026 and compared the recorded CSV by control ID. The observations are from 1 November 2026. No false positives or false negatives were observed on the scored controls. The limited sample and unresolved cases leave population-wide accuracy unmeasured."
+  "method": "The publisher checked Sherlock's README, source code, exclusion list and official site on 1 December 2026 and compared the recorded CSV by control ID. The observations are from 1 November 2026. No false positives or false negatives were observed on the scored controls. The limited sample and unresolved cases leave population-wide accuracy unmeasured."
 }

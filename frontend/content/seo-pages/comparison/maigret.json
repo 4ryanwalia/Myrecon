@@ -6,78 +6,85 @@
   "description": "Compare MyRecon browser and Android sweeps with Maigret CLI reports on installation, 35-control false-positive tests, exports and trade-offs.",
   "h1": "MyRecon vs Maigret: browser speed vs CLI dossier depth",
   "focus_keyword": "myrecon vs maigret",
-  "intro": "Maigret is one of the most capable open-source dossier generators in OSINT, expanding far beyond Sherlock with socid-extractor profile parsing and recursive pivots. MyRecon takes a lighter browser and Android approach designed for fast handle verification without Python dependencies. Here is how they differ in November 2026.",
+  "intro": "Maigret is a free, MIT-licensed command-line tool that builds a dossier on a person from a username alone. Its README says it supports more than 10,000 sites, it pulls profile details and links to other accounts out of the pages it finds, and it can search again using the new usernames and IDs it discovers. Choose Maigret if you are comfortable with a terminal, or its local web interface, and want detailed reports you keep on your own machine. This page, written by the MyRecon team, explains how to install and run Maigret, what its output looks like, where its results need checking, and when a browser check may be enough.",
   "sections": [
     {
-      "heading": "Setup model and runtime environment",
-      "body": "Maigret runs inside Python 3 (via pip, pipx, or Docker) and also offers a local Flask web interface, Tor, and I2P routing for analysts managing their own proxy egress. MyRecon launches immediately in any desktop browser or via the Android app (com.Myrecon.osint) with zero terminal setup.",
+      "heading": "What Maigret does well",
+      "body": "Maigret's main strength is depth. A default run checks the 500 highest-ranked sites by traffic. Adding -a checks the whole database, and --tags narrows a run by category or country, for example --tags photo,dating. Its sites.md list, regenerated on 29 November 2026, counts 16,606 sites, of which 15,743 are enabled.\n\nWhen it finds an account, Maigret uses its socid_extractor library to pull whatever the profile exposes, such as names, bios and links to other accounts, and it can then run a recursive search on any new usernames or IDs. It accepts several usernames at once, can generate likely variants with --permute, and can start a search from a profile page with --parse URL.\n\nIt is actively maintained: version 0.6.7 was released on 21 November 2026, the latest commit on the main branch is dated 29 November 2026, and the site database is fetched from GitHub automatically once every 24 hours, with the built-in copy used when you are offline. The core search needs no API keys, and Maigret can also be imported as a Python library.",
       "link": {
         "href": "/blog/sherlock-vs-maigret-vs-myrecon.html",
-        "label": "Read the three-way Sherlock, Maigret and MyRecon benchmark"
+        "label": "Read our three-way username tool comparison"
       }
     },
     {
-      "heading": "Catalogue scope versus recursive dossier parsing",
-      "body": "Maigret ships rules for roughly 5,900 sites (checking the top 500 by default) and uses socid-extractor to pull linked aliases, bios, and metadata into recursive passes. MyRecon checks 100 Guest Quick or 560+ Free Standard sites (plus 3,000+ Extended on paid packs) with explicit found, not_found, and unknown labels.",
+      "heading": "How to install and run Maigret",
+      "body": "The pip install needs Python 3.10 or newer. The quickest route from the README is two commands: pip install maigret, then maigret YOUR_USERNAME.\n\nSeveral routes avoid setting up Python. Windows users can download maigret_standalone.exe from the GitHub Releases page and either double-click it or run it from a terminal. Linux users can install the Snap package, which the README says needs no Python. There is also an official Docker image, a community Telegram bot and cloud shells such as Colab.\n\nFor a point-and-click interface on your own machine, run maigret --web 5000 and open http://127.0.0.1:5000, or start the soxoj/maigret:web Docker image. Proxies, Tor and I2P are supported with --proxy, --tor-proxy and --i2p-proxy, but you have to start the Tor or I2P gateway yourself.",
       "table": {
-        "caption": "Architectural differences between MyRecon and Maigret, reviewed 26 November 2026.",
+        "caption": "Maigret install options from its README, checked 1 December 2026.",
         "headers": [
-          "Dimension",
-          "MyRecon",
-          "Maigret (soxoj/maigret)"
+          "Method",
+          "Command",
+          "Notes"
         ],
         "rows": [
           [
-            "Deployment",
-            "Hosted web app, Android app, local CLI",
-            "Local Python CLI, Docker, local Web UI"
+            "pip (Python 3.10+)",
+            "pip install maigret",
+            "Official quick start"
           ],
           [
-            "Default site scope",
-            "100 Quick / 560+ Standard / 3,000+ Extended",
-            "Top 500 by default out of ~5,900 sites"
+            "Windows",
+            "maigret_standalone.exe USERNAME",
+            "Download from GitHub Releases"
           ],
           [
-            "Profile extraction",
-            "Deep Search extracts bio links & AT Protocol feeds",
-            "socid-extractor recursive parsing & tags"
+            "Linux Snap",
+            "sudo snap install maigret",
+            "amd64 and arm64, no Python needed"
           ],
           [
-            "Report exports",
-            "Web cards, JSON/CSV Deep Search exports",
-            "HTML, PDF, XMind, CSV, JSON, D3 graphs"
+            "Docker (CLI)",
+            "docker run -v /mydir:/app/reports soxoj/maigret:latest username --html",
+            "Reports are saved to the mounted folder"
           ],
           [
-            "Proxy & anonymity",
-            "Device egress on Android; hosted web servers",
-            "Native Tor, I2P, and SOCKS5 support"
+            "Docker (web UI)",
+            "docker run -p 5000:5000 soxoj/maigret:web",
+            "Then open http://localhost:5000"
           ]
         ]
       }
     },
     {
-      "heading": "1 November 2026 controlled test results",
-      "body": "In our pinned 1 November 2026 study across 35 controls on eight platforms, both MyRecon (9491be66) and Maigret (0.6.6) scored 24 of 35 controls cleanly: 6 true positives, 0 false positives, 0 false negatives, 18 true negatives, and 11 unresolved checks. Maigret left two npm native claims unresolved at HTTP 401.",
+      "heading": "What Maigret's output looks like",
+      "body": "In the terminal, Maigret lists the URLs of the accounts it finds along with details extracted from those profiles. With --keywords, sites whose page also mentions the words you give are marked [++].\n\nThe bigger draw is the report files, one flag each: HTML (--html), PDF (--pdf), XMind (--xmind), CSV (--csv), plain text (--txt), JSON (--json ndjson or --json simple), an interactive D3 graph (--graph) and a Neo4j Cypher script (--neo4j). PDF output is an optional extra installed with pip install 'maigret[pdf]', and on Linux and macOS it also needs system graphics libraries. For scripts and AI agents, the README recommends maigret user -J ndjson -fo ./out --no-color --no-progressbar and reading the file rather than the terminal.\n\nAn optional --ai mode sends the findings to an OpenAI-compatible API for a short summary, using your own API key."
+    },
+    {
+      "heading": "Where Maigret's results need double-checking",
+      "body": "A large catalogue does not mean every check is strong. Maigret's own sites.md statistics class 46.59% of enabled checks as weak-signal: existence is inferred from the HTTP status code alone, or from a message check that lacks either a presence or an absence string. Those are the checks most likely to go wrong when a site changes its pages or blocks automated traffic.\n\nThe README gives two practical tests. Add --print-errors to tell a blocked check from a genuine miss, and test a suspicious hit by searching the same site for a name that cannot exist, for example maigret qzxvw93kfpl2 --site SiteName. If the made-up name also comes back as found, the hit is a false positive. Recursive search makes this more important, because one wrong match can seed further searches. Open each profile and confirm it before it goes into a report.\n\nIn our 1 November 2026 study across 35 controls on eight platforms, the MyRecon web engine (9491be66) and Maigret (0.6.6) both scored 24 of 35 controls cleanly: 6 true positives, 0 false positives, 0 false negatives, 18 true negatives, and 11 unresolved checks. Maigret left two npm native claims unresolved at HTTP 401. The study tested 0.6.6; the current release is 0.6.7.",
       "link": {
         "href": "/blog/username-search-controlled-study-2026.html",
         "label": "Inspect the full 35-control November 2026 dataset"
       }
     },
     {
-      "heading": "Exports, team workflows and practical limits",
-      "body": "Investigators assembling offline case binders often prefer Maigret because a single --pdf or --html flag compiles a visual dossier with graph relationships. Conversely, people auditing their own footprint on mobile or checking email breaches and DNS records alongside handles get faster triage inside MyRecon."
+      "heading": "Using Maigret and a browser check together",
+      "body": "The two approaches suit different moments. A browser check helps for a first look on a phone or a managed laptop where you cannot install software. MyRecon's guest Quick scan covers 100 sites and shows up to 5 results in full without sign-up, a free account runs Standard scans across 560+ sites, and each site is labelled found, not found or unknown. Its Android app runs the checks from the phone itself.\n\nWhen a handle looks worth pursuing, Maigret is the better place to go deep: run it with -a or the relevant --tags, let recursive search follow linked accounts, and export an HTML or PDF report for your case file. Compare the two result lists by profile URL, treat anything marked unknown or unresolved as unchecked rather than absent, and confirm each account by opening it."
     }
   ],
   "sources": [
     "https://github.com/soxoj/maigret",
+    "https://github.com/soxoj/maigret/blob/main/sites.md",
+    "https://github.com/soxoj/maigret/releases/tag/v0.6.7",
     "https://maigret.readthedocs.io/en/latest/",
+    "https://maigret.readthedocs.io/en/latest/quick-start.html",
     "/blog/username-search-controlled-study-2026.html",
     "/blog/sherlock-vs-maigret-vs-myrecon.html",
     "/app.html"
   ],
   "published_at": "2026-11-26",
-  "reviewed_at": "2026-11-26",
-  "modified_at": "2026-11-26",
+  "reviewed_at": "2026-12-01",
+  "modified_at": "2026-12-01",
   "reviewer": "MyRecon editorial",
   "cta": {
     "label": "Try a browser sweep on MyRecon",
@@ -85,45 +92,51 @@
   },
   "faq": [
     {
-      "question": "Does Maigret have more sites than MyRecon?",
-      "answer": "Maigret lists roughly 5,900 supported sites and checks the top 500 by default, whereas MyRecon checks 100 Guest Quick, 560+ Free Standard, and 3,000+ Extended sites. Raw list size alone does not guarantee every site responds without blocking."
+      "question": "Does Maigret need Python?",
+      "answer": "The pip install needs Python 3.10 or newer. You can avoid Python with the Windows maigret_standalone.exe from the GitHub Releases page, the Linux Snap package or the official Docker image. The README also links a community Telegram bot and cloud shells for running it without a local install."
     },
     {
-      "question": "When should I run Maigret instead of MyRecon?",
-      "answer": "Choose Maigret when you need local-only execution, Tor or SOCKS proxy routing, recursive socid-extractor pivots, or formatted HTML, PDF, and XMind dossier files for offline case storage."
+      "question": "How many sites does Maigret check?",
+      "answer": "A default run checks the 500 highest-ranked sites by traffic. The README says Maigret supports more than 10,000 sites, and its sites.md list, updated 29 November 2026, shows 15,743 of 16,606 entries enabled. Pass -a to check them all, or --tags to pick categories or countries. A bigger list does not guarantee every site answers without blocking."
     },
     {
-      "question": "Why does MyRecon perform better on mobile connections for some social sites?",
-      "answer": "Running MyRecon on Android uses your handset network rather than a datacenter IP, avoiding many automated cloud-range blocks while keeping Python installation unnecessary."
+      "question": "Is Maigret still maintained?",
+      "answer": "Yes. Version 0.6.7 was released on 21 November 2026, the latest commit on the main branch is dated 29 November 2026, and the site database updates itself from GitHub every 24 hours."
     },
     {
-      "question": "Did Maigret or MyRecon produce false positives in the 35-control test?",
-      "answer": "Neither tool produced false positives across the 35 controls tested on 1 November 2026. Both achieved 6 true positives, 18 true negatives, and 11 unresolved checks."
+      "question": "Did Maigret produce false positives in the 35-control test?",
+      "answer": "No. In our 1 November 2026 test of 35 controls, Maigret 0.6.6 and the MyRecon web engine each recorded 6 true positives, 0 false positives, 18 true negatives and 11 unresolved checks. That is a small sample, so still confirm individual hits."
     }
   ],
   "competitor": {
     "name": "Maigret",
     "official_url": "https://github.com/soxoj/maigret",
-    "interface": "CLI and local Web UI"
+    "interface": "CLI, local web UI and Python library"
   },
   "capabilities": [
     {
-      "name": "Zero-install browser & mobile access",
-      "myrecon": "Runs in desktop browsers and Android (com.Myrecon.osint)",
-      "competitor": "Requires Python, pipx, or Docker locally",
-      "evidence_url": "https://maigret.readthedocs.io/en/latest/"
-    },
-    {
-      "name": "Recursive dossier & graph output",
-      "myrecon": "Deep Search pivots on mentions, AT Protocol, and links",
-      "competitor": "Built-in socid-extractor parsing, PDF, HTML, XMind, D3",
+      "name": "Install and access",
+      "myrecon": "Browser, plus an Android app (com.Myrecon.osint)",
+      "competitor": "pip (Python 3.10+), Windows exe, Snap, Docker or local web UI",
       "evidence_url": "https://github.com/soxoj/maigret"
     },
     {
-      "name": "Email breach, DNS & IP modules",
-      "myrecon": "Included alongside handle checks in one interface",
-      "competitor": "Focused strictly on handle and ID dossier collection",
-      "evidence_url": "https://www.myrecon.xyz/features"
+      "name": "Site coverage",
+      "myrecon": "100 Quick, 560+ Standard, 3,000+ Extended (paid)",
+      "competitor": "Top 500 by default; 10,000+ with -a",
+      "evidence_url": "https://github.com/soxoj/maigret/blob/main/sites.md"
+    },
+    {
+      "name": "Profile extraction and recursion",
+      "myrecon": "Each site labelled found, not found or unknown",
+      "competitor": "socid_extractor details and recursive search on new IDs",
+      "evidence_url": "https://github.com/soxoj/maigret"
+    },
+    {
+      "name": "Report formats",
+      "myrecon": "Results shown on screen in the browser or app",
+      "competitor": "HTML, PDF, XMind, CSV, TXT, JSON, D3 graph, Neo4j",
+      "evidence_url": "https://github.com/soxoj/maigret"
     },
     {
       "name": "Controlled 35-fixture score (Nov 2026)",
@@ -136,15 +149,17 @@
     "summary": "In MyRecon's 1 November 2026 35-control benchmark across 8 platforms, MyRecon (9491be66) and Maigret (0.6.6) both recorded 6 true positives, 0 false positives, 0 false negatives, 18 true negatives, and 11 unresolved checks (24/35 scored = 68.57%)."
   },
   "pros": [
-    "No Python environment, Docker image, or CLI flags needed to run sweeps",
-    "Combines handle discovery with email breach, k-anonymity password, and DNS tools",
-    "Android app runs checks over handset connectivity to bypass datacenter blocks"
+    "You want a quick look from a browser or Android phone without installing Python, Docker or an executable.",
+    "You also want an email breach lookup, a password exposure check or DNS and IP lookups in the same place.",
+    "You prefer each site labelled found, not found or unknown, so a blocked check is not read as an absence."
   ],
   "cons": [
-    "Lacks Maigret's native PDF/XMind dossier exports and recursive socid-extractor engine",
-    "No built-in Tor or I2P proxy routing inside the hosted web interface"
+    "You need to check thousands of sites in one run: Maigret's -a flag covers its full database of 10,000+ sites.",
+    "You want recursive search that follows usernames and IDs extracted from the profiles it finds.",
+    "You need report files for a case binder: HTML, PDF, XMind, CSV, JSON, a D3 graph or a Neo4j script.",
+    "You want everything to run on your own machine, through Tor, I2P or your own proxy, or inside your own Python code."
   ],
-  "migration_note": "Keep Maigret in your terminal toolkit for deep offline reports and Tor-routed scripting; pair it with MyRecon when you want instant browser checks, mobile runs, or quick breach and domain lookups.",
+  "migration_note": "Use a browser scan for a quick first pass, then run Maigret with -a or the relevant tags on any handle worth pursuing and keep its HTML or PDF report as the record. Confirm every account by opening it, whichever tool found it.",
   "editorial_review": true,
-  "method": "Features and export formats were checked against Maigret's GitHub repository and ReadTheDocs documentation, and control scores were taken directly from MyRecon's pinned 1 November 2026 35-control dataset on 26 November 2026."
+  "method": "Features, install routes and export formats were checked against Maigret's GitHub README, sites.md and v0.6.7 release on 1 December 2026. Control scores come unchanged from MyRecon's pinned 1 November 2026 35-control dataset."
 }
