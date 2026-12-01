@@ -134,6 +134,27 @@ def test_normal_body_is_accepted():
     assert status == 200
 
 
+@pytest.mark.parametrize(("options", "expected"), [
+    ({}, "example.com"),
+    ({"exact_host": False}, "example.com"),
+    ({"exact_host": "true"}, "example.com"),
+    ({"exact_host": 1}, "example.com"),
+    ({"exact_host": True}, "www.example.com"),
+])
+def test_dns_preserves_www_only_with_explicit_exact_host(monkeypatch, options, expected):
+    queried_domains = []
+
+    def lookup(domain):
+        queried_domains.append(domain)
+        return {"query": {"domain": domain}}
+
+    monkeypatch.setattr("modules.network.dns_records", lookup)
+    status, _ = call(body={"domain": "https://www.Example.com/path", **options}, remote_addr=CLIENT)
+
+    assert status == 200
+    assert queried_domains == [expected]
+
+
 # ── headers ────────────────────────────────────────────────────────────────
 
 def test_security_headers_present_on_every_response():

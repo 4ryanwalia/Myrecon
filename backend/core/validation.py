@@ -63,14 +63,14 @@ def email(value: str) -> str:
     return value
 
 
-def domain(value: str) -> str:
+def domain(value: str, *, strip_www: bool = True) -> str:
     value = _strip(value, "domain").lower()
     # Accept a full URL and reduce to its hostname.
     value = re.sub(r"^[a-z]+://", "", value)
     value = value.split("/")[0].split("?")[0].split("#")[0]
     value = value.split(":")[0]  # strip port
     value = value.lstrip(".")
-    if value.startswith("www."):
+    if strip_www and value.startswith("www."):
         value = value[4:]
     if not _DOMAIN_RE.match(value):
         raise ValidationError("Please enter a valid domain, e.g. example.com.")

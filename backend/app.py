@@ -937,7 +937,8 @@ def _register_routes(app: Flask) -> None:
         if request.method == "OPTIONS":
             return ("", 204)
         user = _signed_in_user()
-        domain = validation.domain(_json_body().get("domain", ""))
+        body = _json_body()
+        domain = validation.domain(body.get("domain", ""), strip_www=body.get("exact_host") is not True)
         return responses.ok(_standard_response("dns", cached_dns(domain), user))
 
     @app.route("/api/whois", methods=["POST", "OPTIONS"])
