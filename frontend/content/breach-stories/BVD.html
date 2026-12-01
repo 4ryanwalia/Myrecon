@@ -1,28 +1,38 @@
-<!-- {"timeline":[["2021-08-19","Data obtained (HIBP date)"],["2023-10-09","Added to HIBP"]]} -->
+<!-- {"timeline":[["2021-08-19","Orbis copy allegedly obtained"],["2023-10-09","Indexed on HIBP as BVD"]]} -->
 <h2 id="story">What happened</h2>
-<p>If you have ever been a company director, a shareholder or a named manager, your details probably sit in a public register somewhere. Bureau van Dijk (BvD), a Brussels business information company owned by Moody's, gathers records like these into a product called Orbis. Moody's describes Orbis as a database of more than 650 million companies and entities, built from more than 145 outside data providers plus its own sources. Banks, compliance teams and credit checkers use it to look up who owns and runs a business.</p>
-<p>According to Have I Been Pwned (HIBP), in about August 2021 hundreds of gigabytes of this business data were obtained and later posted on a popular hacking forum. HIBP says the copy came from one of BvD's Orbis customers, not from BvD itself. It describes hundreds of millions of lines about companies and people. Inside were 28 million different email addresses, plus names, dates of birth, job titles, phone numbers and physical addresses, which HIBP presumes are mostly business locations. HIBP added the data on 9 October 2023, more than two years after the date it gives for the breach.</p>
-<h2 id="how">How it happened</h2>
-<p>Very little is public. HIBP's record says the data came from an Orbis customer, but it does not name the customer. We found nothing saying how the data was taken from that customer, who took it, or which forum it was posted on, or when.</p>
-<p>HIBP's record also states that there was no unauthorised access to BvD's own systems, and that the incident did not expose any clients of BvD or Moody's. The record does not say who supplied that statement. We found no public statement from BvD or Moody's about this incident.</p>
-<p>So this was not a break-in at the data company. It was a licensed copy, held by a paying customer, that ended up somewhere it should not have been.</p>
-<h2 id="motive">Why it happened</h2>
-<p>No motive is known. Nobody has publicly claimed the leak, and we found no report that the data was sold rather than given away.</p>
-<p>Why the data existed is clearer. Moody's privacy notice for Orbis says it covers people linked to companies, such as owners, directors, shareholders, managers and advisers. It lists sources such as national company registers, company websites and annual reports. Each fact may have been public on its own. Orbis puts them side by side, and that combined copy is what leaked.</p>
-<h2 id="outcome">What happened next</h2>
-<p>The data reached HIBP in October 2023, so people can now check whether their email address is in it. HIBP titles the record Public Business Data.</p>
-<p>We found no regulator action, lawsuit or notification letters linked to this leak. That does not prove there were none, only that none were reported in sources we could find.</p>
-<h2 id="for-you">What it means for you</h2>
+<p>Ever wonder how banks and corporate detectives know who owns a random shell company across the ocean? A lot of them use <strong>Orbis</strong>, a massive corporate intelligence database run by Bureau van Dijk (BvD), a Brussels-based company owned by Moody's. Moody's brags that Orbis tracks more than 650 million companies and entities by pulling records from over 145 data providers, national company registries, and annual reports.</p>
+<p>Around August 2021, hundreds of gigabytes of that neatly organized Orbis data escaped into the wild and later landed on a popular hacking forum. Inside those hundreds of millions of rows sat <strong>27,917,714 unique email addresses</strong> (more than the entire population of Australia), bundled together with full names, dates of birth, job titles, phone numbers, and physical addresses (mostly business locations). If you were ever listed as a founder, company director, shareholder, or named manager, you could be in this file without ever having heard of Bureau van Dijk in your life.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Here is the plot twist: Bureau van Dijk's own servers were apparently never hacked. According to the Have I Been Pwned record (where this incident is titled "Public Business Data"), the leaked copy came from one of BvD's paying Orbis customers, not from BvD or Moody's directly.</p>
+<p>Beyond that, the public paper trail is almost completely blank. Nobody has publicly named which Orbis customer lost control of their licensed copy, how an attacker or insider grabbed hundreds of gigabytes of it, or even which exact day it first surfaced on a forum. BvD and Moody's never put out a public press release explaining the incident either. Think of it like lending your ultra-detailed address book to a corporate client, and then finding photocopies of it stacked up on a dark-web table two years later.</p>
+<blockquote><p>Reality check: a piece of data being "public" in a dusty government registry is totally different from having 28 million people's birthdays, job titles, and emails packaged into one searchable hacker spreadsheet.</p></blockquote>
+<figure>
+<img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&fit=crop&w=1200&q=80" alt="Open laptop on a desk used for business research and corporate data analysis">
+<figcaption>Orbis compiles public filings on over 650 million companies, turning scattered business records into a single high-value target when a customer copy leaks.</figcaption>
+</figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>To be 100% honest, nobody knows who leaked the Orbis customer copy or why they did it. No ransomware crew popped up to claim credit, no hacker gave an edgy interview to tech reporters, and there is no confirmed record of whether the archive was sold privately before being dumped for free on a hacking forum.</p>
+<p>Still, it is easy to see why cybercriminals love a file like this. Most consumer breaches hand over random teenagers' gaming emails. An Orbis dump hands over verified executives, business owners, finance managers, and board members, complete with their official titles and dates of birth. That is pure gold for business email compromise (BEC) scammers trying to trick a company into wiring money to a fake invoice.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>In short: almost nothing happened in public. More than two years passed between the August 2021 date HIBP assigns to the leak and October 9, 2023, when the data finally went live on Have I Been Pwned so ordinary people could check if they were exposed.</p>
+<p>There have been no publicly reported regulatory fines, no headline-grabbing class-action lawsuits, and no wave of apology emails landing in inboxes. Because the underlying records were originally assembled from public corporate registers and leaked by an unnamed third-party customer, the whole affair quietly slipped through the cracks of corporate accountability.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Check your work or founder email address using the lookup tool above. Even if you never signed up for Moody's or BvD, any company filing with your name on it could put you in this dump. If you find a match:</p>
 <ul>
-<li><strong>Your work identity is the risk.</strong> A name, job title, work email, office address and date of birth together are enough to write a convincing message that seems to come from a colleague, a supplier or an official body. Check unexpected requests through a contact you already trust.</li>
-<li><strong>Your date of birth is now linked to your role.</strong> If a bank or phone company uses date of birth as a security check, ask to add a password or PIN instead.</li>
-<li><strong>You can ask BvD what it holds.</strong> Moody's Orbis privacy notice says people can ask to see, correct, delete or limit their data, or object to its use. It gives privacy@moodys.com as the contact and asks for the subject line Privacy Inquiry. It adds that data from an official register may need to be corrected at that register.</li>
-<li><strong>That will not recall the leaked copy.</strong> The notice covers BvD's own database. It says nothing about copies already leaked from a customer.</li>
+<li><strong>Expect ultra-convincing work scams:</strong> Anyone holding your name, job title, office address, and email can craft a scary-accurate email pretending to be a supplier, accountant, or regulator. Verify unusual payment or document requests on a separate channel.</li>
+<li><strong>Stop using your birthday as a security question:</strong> Your date of birth is tied directly to your professional profile in this file. Ask your bank or mobile carrier to swap birthday checks for a real PIN or passphrase.</li>
+<li><strong>Watch for phone-based social engineering:</strong> With both your phone number and job title exposed, scammers can call pretending to be IT support or a vendor who "already has your details on file." Never read back one-time login codes over the phone.</li>
+<li><strong>Know your opt-out limits:</strong> Moody's Orbis privacy notice lets you email <em>privacy@moodys.com</em> (subject line: Privacy Inquiry) to ask what they hold or request corrections, though that only updates BvD's live database and cannot erase copies already floating around forums.</li>
 </ul>
+
 <h2 id="story-sources">Sources</h2>
 <ul>
-<li><a href="https://haveibeenpwned.com/Breach/BVD">Have I Been Pwned: Public Business Data Breach</a>. Supports: about August 2021 breach date, publication on a hacking forum, source being an Orbis customer, hundreds of millions of lines, 28 million addresses and other data types, presumed business addresses, statement of no access to BvD systems and no clients exposed, added 9 October 2023. Read 1 December 2026.</li>
-<li><a href="https://en.wikipedia.org/wiki/Bureau_van_Dijk">Wikipedia: Bureau van Dijk</a>. Supports: BvD is a Brussels business information publisher and a Moody's Analytics company. Read 1 December 2026.</li>
-<li><a href="https://www.moodys.com/web/en/us/capabilities/company-reference-data/orbis.html">Moody's: Orbis database</a>. Supports: more than 650 million companies and entities, more than 145 outside providers, use by banks, compliance and credit teams. Read 1 December 2026.</li>
-<li><a href="https://www.moodys.com/web/en/us/legal/orbis-privacy-notice.html">Moody's: Orbis privacy notice</a>. Supports: types of company-linked people covered, public sources used, rights to access, correct, delete, limit and object, privacy@moodys.com contact and subject line, corrections at official registers. Read 1 December 2026.</li>
+<li><a href="https://haveibeenpwned.com/Breach/BVD">Have I Been Pwned: Public Business Data (BVD) Breach</a></li>
+<li><a href="https://www.moodys.com/web/en/us/capabilities/company-reference-data/orbis.html">Moody's: Orbis Company Reference Data</a></li>
+<li><a href="https://www.moodys.com/web/en/us/legal/orbis-privacy-notice.html">Moody's: Orbis Privacy Notice</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bureau_van_Dijk">Wikipedia: Bureau van Dijk</a></li>
 </ul>

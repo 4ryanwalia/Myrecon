@@ -1,0 +1,36 @@
+<!-- {"timeline":[["2026-10-04","Retired Metabase server exploited"],["2026-10-04","Bot hijacked across 50 servers"],["2026-10-07","275k emails indexed on HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>There is a special kind of internet irony when a security bot whose whole job is unmasking fake accounts gets hacked and unmasks its own users. On 4 October 2026, Double Counter, the Discord verification bot used by hundreds of thousands of gaming and community servers to block alt accounts and bots, suffered a breach that spilled 274,922 unique email addresses and Discord usernames onto the open internet.</p>
+<p>To put 274,922 accounts in perspective, that is roughly the population of Orlando, Florida, except instead of theme-park tourists it is gamers, crypto traders, and Discord moderators who clicked "Verify" to unlock a server's chat channels. Alongside the emails and Discord handles, a smaller subset of paying subscribers also had their real names, countries, and postcodes exposed.</p>
+<p>What makes an anti-alt bot leak uniquely spicy is what the bot exists to do. Double Counter works by matching device, browser, and network signals to figure out who is behind a Discord username. For anyone who used a pseudonymous handle to keep their gaming life separate from their real-world email, seeing those two stitched together in a public file is the exact nightmare scenario.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>The break-in did not hit Double Counter's shiny main website. It came through a forgotten ghost in the closet: an older, retired server still running a self-hosted copy of Metabase, an internal analytics dashboard, left reachable from the public internet.</p>
+<p>Metabase is a tool companies use to make charts out of their databases. Leaving an unpatched, retired Metabase server online with live keys is like moving out of an apartment, forgetting to lock the back window, and leaving the spare key to your new house sitting on the kitchen counter.</p>
+<blockquote><p>Wait, translate that: An attacker exploited a bug in a forgotten internal chart-making dashboard, forged an admin login, grabbed a cloud service-account key sitting on that machine, and walked straight into the live database looking like a normal employee.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80" alt="Gaming setup representing Discord communities using Double Counter"><figcaption>Millions of Discord members verify through third-party bots without thinking about the internal analytics dashboards sitting behind them.</figcaption></figure>
+<p>Once inside, the intruder did not even need to create a suspicious new user account. Using the stolen cloud credentials, they spent several hours quietly copying roughly 12 GB of database tables. Around 12:26 UTC, they also swiped the actual Discord bot token, which is the master password that lets a bot post messages inside every server that trusts it.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>No known cybercrime group claimed the hack, and the attacker's real identity remains unknown. Their behavior during the heist, though, looked equal parts opportunistic troll and smash-and-grab data thief.</p>
+<p>Less than two hours after grabbing the bot token, the intruder used Double Counter itself to blast invite links to their own Discord server across roughly 50 large communities, trying to lure users into a trap while the bot was still trusted. Double Counter's team killed the hijacked token about nine minutes later, but by then the attacker already had the database tables and later dumped the email-and-username corpus publicly.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Double Counter (operated by French company Tellter SAS) locked down the cloud environment later that same evening, published a detailed incident timeline, and reported the breach to France's data protection authority, the CNIL. On 7 October 2026, Have I Been Pwned loaded all 274,922 unique email addresses so Discord users could check their exposure.</p>
+<p>Across Discord, the breach triggered a loud wake-up call among server owners about third-party verification bots: how much tracking history they keep, whether "delete my data" requests actually wipe old logs, and why a bot you invited two years ago might still have a dusty dashboard wired straight into your members' data.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Ever clicked a Double Counter verification link to join a Discord server? Check your email in the lookup tool above to see if your address and username were paired up in the leak.</p>
+<ul>
+<li><strong>Expect sneaky Discord phishing DMs.</strong> Scammers now know your real email and Discord handle, plus the fact that you used Double Counter. Real Discord staff and verification bots will never ask for your password, a QR code scan, or a login code.</li>
+<li><strong>Watch out for identity linking if you paid for a subscription.</strong> If you were a paying Double Counter subscriber, your name, country, and postcode may be linked to your Discord handle. Tighten privacy settings on both Discord and any public accounts sharing that username.</li>
+<li><strong>Server admins: pin a warning.</strong> If your server used Double Counter, drop a quick pinned announcement reminding members not to click "re-verify your account" DMs that reference the bot.</li>
+<li><strong>Review your authorized Discord apps.</strong> Open Discord User Settings, go to Authorized Apps, and remove old bots and integrations you no longer use or recognize.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/DoubleCounter">Have I Been Pwned: Double Counter Data Breach</a></li>
+<li><a href="https://www.metabase.com/">Metabase</a></li>
+<li><a href="https://www.cnil.fr/en">CNIL: Data Protection Guidance</a></li>
+</ul>

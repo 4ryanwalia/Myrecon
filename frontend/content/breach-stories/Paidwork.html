@@ -1,0 +1,32 @@
+<!-- {"timeline":[["2026-03-29","Hackers claim Paidwork dump for sale"],["2026-07-19","11GB dump goes public, hits HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>You know those apps that pay pocket money for playing mobile games, taking surveys, or watching ads while avoiding homework? Paidwork is one of the biggest micro-task platforms in that space. You complete tiny digital chores and cash out to your bank account.</p>
+<p>In March 2026, hackers skipped the surveys and claimed they had walked off with Paidwork's database, listing it for sale on a cybercrime forum. Four months later, in July 2026, nearly 11GB of data dropped online for free. Have I Been Pwned (HIBP) counted <strong>23,272,765 unique email addresses</strong>, roughly the entire population of Taiwan packed into one leaky spreadsheet.</p>
+<p>Because Paidwork handles real payouts, the dump packed 14 categories of data: full names, dates of birth, phone numbers, home addresses, profile photos, genders, education levels, personal interests, IP addresses, device details, passwords, payout histories, and bank account numbers.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Here is the honest truth: nobody outside Paidwork has confirmed the exact entry point. Paidwork never published a technical post-mortem explaining whether attackers abused a misconfigured server, a stolen admin login, or a backend bug. Rather than inventing a Hollywood hacking montage, we will call that an open unknown.</p>
+<p>What the leaked fields clearly show is why gig platforms are such risky data magnets. Stopping bots requires identity checks (names, birth dates, profile photos, device fingerprints). Matching surveys requires hobbies and education levels. Paying workers requires bank account numbers and payout logs. Keep all 14 categories under one roof, and one breach hands criminals a complete identity starter kit.</p>
+<blockquote><p>Imagine grinding mobile games for five dollars, only to have your bank number, face, and home address bundled into an 11GB giveaway.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&fit=crop&w=1200&q=80" alt="Person working on a laptop for online side gigs"><figcaption>Micro-task platforms combine identity, behavioral, and banking records in one place to verify workers and send payouts.</figcaption></figure>
+<p>One bright spot: Paidwork stored passwords as <strong>bcrypt hashes</strong>. Think of a hash like blending fruit into a smoothie you cannot un-blend, and bcrypt runs that blender through thick molasses so guessing millions of passwords takes forever. Still, weak passwords like "password123" can fall fast.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>No celebrity ransomware gang stamped its logo on Paidwork. Unnamed forum actors first tried selling the 11GB dump privately in March 2026 before releasing it publicly in July once private buyers dried up. The motive was plain cash: 23 million people actively looking for online income make an irresistible target list for scammers.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>The worst part was the four-month silence gap. Data was advertised in late March 2026, yet HIBP did not receive and catalog the 23.2 million records until July 19. For four months, private buyers could quietly test bank details and run scams while users had no idea. No major regulatory fine or detailed public breakdown from Paidwork followed.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Even if you only tried Paidwork for one afternoon, check your email in the lookup tool above. If it appears, move in this order:</p>
+<ul>
+<li><strong>Watch your bank account for tiny test charges.</strong> Bank account numbers and payout histories leaked, so enable instant bank alerts and flag any weird 1-cent or 1-dollar transactions immediately.</li>
+<li><strong>Replace reused passwords right away.</strong> Despite bcrypt hashing, change your Paidwork password and kill that same password anywhere else you reused it.</li>
+<li><strong>Ignore "payout failed" and "VIP gig" messages.</strong> Scammers have your interests, phone number, and payout history. Any offer asking for an activation fee or bank details to unlock earnings is a trap.</li>
+<li><strong>Watch for mystery sign-up emails.</strong> With profile photos, birth dates, and addresses leaked together, watch for verification codes from apps or crypto platforms you never joined.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Paidwork">Have I Been Pwned: Paidwork Data Breach</a> (23,272,765 accounts, 14 exposed data classes, bcrypt password details, and July 19, 2026 catalog date).</li>
+</ul>

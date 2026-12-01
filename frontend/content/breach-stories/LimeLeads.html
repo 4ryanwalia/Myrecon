@@ -1,0 +1,37 @@
+<!-- {"timeline":[["2019-07-27","Open server indexed on Shodan"],["2019-09-16","Researcher alerts LimeLeads; locked next day"],["2020-01-15","49M records spotted for sale on forum"],["2026-09-22","17.8M unique emails added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>If your inbox has ever been flooded with overly cheerful "Quick question!" emails from strangers trying to sell you B2B software, you have already met the business model of <strong>LimeLeads</strong>. Before it went defunct, LimeLeads was a B2B marketing leads database that compiled corporate contact info and sold it to salespeople for cold outreach.</p>
+<p>In the summer of 2019, LimeLeads accidentally turned its paid product into a free-for-all. An unprotected cloud server exposed roughly <strong>49 million corporate contact records</strong>, which boiled down to <strong>17,838,396 unique email addresses</strong> when Have I Been Pwned finally indexed the breach in September 2026. That is nearly 18 million working professionals, roughly the entire population of the Netherlands, whose work emails, direct phone numbers, employers, job titles, and office locations (down to city, state, and postcode) were left wide open.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Just like so many infamous cloud leaks of 2019, this was not a zero-day exploit pulled off by elite nation-state spies. It was an <strong>unsecured Elasticsearch server</strong> sitting on the public internet with no password. Security researcher <strong>Bob Diachenko</strong> discovered the exposed database and noticed it had already been indexed by Shodan (essentially Google for internet-connected servers) since at least 27 July 2019.</p>
+<p>For nearly two months, anyone who wandered past the server could query and download tens of millions of B2B profiles: work email addresses, direct phone numbers, job titles, company names, office addresses, website URLs, and even estimated company revenue and headcount. Diachenko alerted LimeLeads on 16 September 2019, and the company finally slammed the door shut the next day. By then, of course, the internet's automated scavengers had already had seven weeks to browse the aisles.</p>
+<blockquote><p>Leaving a 49-million-row sales database on an open Elasticsearch server for seven weeks is like leaving your company's entire Rolodex on a photocopier in Times Square.</p></blockquote>
+<figure>
+<img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&fit=crop&w=1200&q=80" alt="Rows of glowing data center server racks in a dark room">
+<figcaption>An unprotected Elasticsearch server left 49 million LimeLeads B2B contact records open to automated scanners for nearly two months.</figcaption>
+</figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>The initial exposure was pure misconfiguration, not an active break-in. However, in January 2020, security watchers spotted a well-known underground data trader using the handle <strong>Omnichorus</strong> selling the entire 49-million-record LimeLeads database on a hacking forum. That confirmed what everyone feared: someone had scraped the open Elasticsearch server during the two-month window before LimeLeads locked it down.</p>
+<p>Omnichorus's motive was straightforward cash. Fresh corporate lead lists are valuable to two groups: shady marketers who do not want to pay for legitimate leads, and spear-phishing crews who love knowing exactly who works in finance, IT, or HR at a specific office address.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>LimeLeads secured the server within 24 hours of Diachenko's warning in September 2019, and the company itself eventually shut down and went defunct. Yet dead companies do not kill leaked databases. Copies of the LimeLeads dump kept circulating, getting resold, and getting merged into larger broker lists for years.</p>
+<p>In fact, it took <strong>seven full years</strong> for the leaked dataset to surface publicly enough to be added to Have I Been Pwned on 22 September 2026. That massive delay is a harsh reminder that "old" corporate contact data stays useful for a surprisingly long time, especially for people who keep the same phone number or stay at the same company.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Run your work email (including any job email you used around 2019) through the lookup tool above. Because most people in LimeLeads never signed up for it, checking your address is the only way you will ever know you were inside.</p>
+<ul>
+<li><strong>No passwords were leaked:</strong> LimeLeads was a B2B leads directory, so your passwords and bank accounts were not in this server. The real danger is targeted social engineering.</li>
+<li><strong>Watch for work-focused spear phishing:</strong> Because scammers have your exact employer, job title, work email, and office city/postcode, they can send weirdly accurate emails pretending to be IT support, a vendor, or a delivery courier.</li>
+<li><strong>Screen unexpected "business" phone calls:</strong> Direct phone numbers were exposed alongside job titles, making voice phishing (vishing) calls much easier to fake. Verify urgent requests through an official company channel before sharing anything.</li>
+<li><strong>Opt out of active B2B data brokers:</strong> LimeLeads is gone, but dozens of similar sales-lead brokers still recycle the same records. Submitting opt-out requests helps cut down future cold calls and phishing lures.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/LimeLeads">Have I Been Pwned: LimeLeads Data Breach</a></li>
+<li><a href="https://www.zdnet.com/article/49-million-records-from-marketing-firm-limeleads-exposed-online-now-for-sale/">ZDNet: 49 million records from marketing firm LimeLeads exposed online, now for sale</a></li>
+<li><a href="https://securityaffairs.com/96634/data-breach/limeleads-data-breach.html">Security Affairs: 49 million records from LimeLeads exposed online</a></li>
+</ul>

@@ -1,0 +1,36 @@
+<!-- {"timeline":[["2026-04-10","Salesforce misconfiguration breach"],["2026-04-14","ShinyHunters ransom deadline"],["2026-04-16","13.5M accounts added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>If you have ever paid $140 for a digital textbook access code that expires the exact second your semester ends, you already know <strong>McGraw Hill</strong>. It is one of the biggest educational publishing and EdTech companies on Earth, supplying textbooks, homework portals, and courseware to millions of high schoolers, college students, and teachers who never really had a choice in the matter because their school required it.</p>
+<p>In April 2026, McGraw Hill confirmed a data breach after getting hit with an extortion demand from ShinyHunters. In its statement, McGraw Hill calmly described the incident as exposing "a limited set of data from a webpage hosted by Salesforce on its platform." Days later, the hackers dumped <strong>more than 100 GB of files</strong> onto the internet. When Have I Been Pwned (HIBP) processed the pile on April 16, 2026, it found <strong>13,500,136 unique email addresses</strong>.</p>
+<p>Let us put 13.5 million people into perspective: that is more than the entire population of Pennsylvania, or roughly every college student in the United States packed into one leaky spreadsheet. Alongside email addresses and names, the scattered files also included phone numbers and physical street addresses for some (though not all) of the people in the dump.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>For once, we actually know the root cause, and it is painfully relatable to anyone who has ever accidentally set a Google Doc to "Anyone with the link can view." According to McGraw Hill and reporting from The Record, the leak stemmed from a <strong>Salesforce misconfiguration</strong> on a webpage hosted inside McGraw Hill's Salesforce environment.</p>
+<p>Neither Salesforce's core software nor McGraw Hill's main courseware servers were hacked. Instead, a misconfigured cloud setting left a public-facing window cracked open, allowing outsiders to quietly query and pull massive amounts of contact records straight through it. McGraw Hill noted that the same kind of configuration mistake was tripping up multiple companies using Salesforce around the same time.</p>
+<blockquote><p>Calling a 100 GB leak of 13.5 million people "a limited set of data" is corporate PR's version of saying "just a tiny scratch" while your bumper is lying in the street.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80" alt="Students walking across a university campus holding books"><figcaption>Students and professors rarely choose McGraw Hill themselves, yet 13.5 million of their email records spilled out of a misconfigured Salesforce webpage.</figcaption></figure>
+<p>In fairness to McGraw Hill's lawyers, both statements can be technically true at the same time: "limited" described the <em>types</em> of fields exposed (basic contact info rather than grades or bank accounts), while 100 GB described the sheer volume that poured through that unlocked window. McGraw Hill confirmed that Social Security numbers, banking details, passwords, and student grades were not part of the exposed files.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>The extortionists behind the April 2026 shakedown were <strong>ShinyHunters</strong>, kicking off what would become a massive spring-and-summer blitz against misconfigured and phished Salesforce environments. They gave McGraw Hill a ransom deadline of April 14, 2026, demanding payment to keep the 100+ GB stash private.</p>
+<p>The motive was straightforward financial extortion: grab a gigantic, headline-grabbing pile of student and educator contacts, wave it in front of a household-name publisher, and hope the PR nightmare scares them into paying. As usual, the actual individuals operating under the ShinyHunters banner remain anonymous.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>McGraw Hill did not pay by April 14, so ShinyHunters dumped the 100+ GB archive publicly across multiple files. HIBP moved at lightning speed, indexing the 13.5 million unique emails by April 16, 2026, just six days after the breach date.</p>
+<p>Because the data came out in a messy bundle of distributed files rather than one tidy table, HIBP noted that phone numbers and home addresses appeared inconsistently across records. Meanwhile, schools and colleges (like Columbus State Community College) had to send out their own advisories reminding students not to panic about grades or financial aid, while warning them to watch their inboxes for fake textbook scams.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>If you took a class that used McGraw Hill Connect, ALEKS, or any McGraw Hill digital textbook, check <strong>both your school (.edu) email and personal email</strong> in the <strong>MyRecon lookup tool above</strong>. If McGraw Hill shows up, do these four things:</p>
+<ul>
+<li><strong>Watch out for fake "course access" and textbook refund emails.</strong> Students are used to clicking random links before a midnight homework deadline, which makes them prime targets. If an email claims your McGraw Hill license expired or offers a digital textbook refund, close it and log in through your school's official portal instead.</li>
+<li><strong>Assume your phone and address might be in there too.</strong> Because phone numbers and street addresses appeared inconsistently across the 100 GB of files, finding your email means you should be ready for suspicious texts or calls pretending to be your university or publisher.</li>
+<li><strong>Check for password reuse.</strong> Even though passwords were not in this Salesforce leak, scammers love pairing freshly leaked emails with passwords stolen from older breaches to try logging into your school or personal accounts. Make sure your school login has a unique password and two-factor authentication turned on.</li>
+<li><strong>Teachers and professors: give your class a 10-second heads-up.</strong> Remind students that neither you nor McGraw Hill will ever email asking for their password or payment info to keep access to an assignment.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/McGrawHill">Have I Been Pwned: McGraw Hill Data Breach</a></li>
+<li><a href="https://therecord.media/mcgraw-hill-data-leak-tied-to-salesforce-misconfiguration">The Record: McGraw Hill data leak tied to Salesforce misconfiguration</a></li>
+<li><a href="https://databreach.com/breach/mcgraw-hill-inc-mheducation-com-2026">DataBreach.com: McGraw Hill Inc. (mheducation.com) 2026 Breach</a></li>
+</ul>

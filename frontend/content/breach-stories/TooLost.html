@@ -1,0 +1,34 @@
+<!-- {"timeline":[["2026-11-02","Unauthorized access recorded"],["2026-11-20","724k accounts added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>Independent musicians already have to fight streaming algorithms for fractions of a penny per play. In November 2026, artists using Too Lost got hit with a much harsher chord: a data breach exposing 724,323 unique email addresses belonging to musicians, collaborators, and fans.</p>
+<p>Too Lost is a digital music distribution platform that helps independent artists push their tracks onto Spotify, Apple Music, TikTok, and other streaming services while collecting their royalties. Because it pays out real money, it does not just collect stage names and album art. It holds tax details, payout histories, and government IDs used to prove you are who you say you are.</p>
+<p>To put 724,323 accounts in perspective, that is enough people to sell out Madison Square Garden thirty-six nights in a row. Not every account had the exact same fields exposed, which matters here, but the overall list of leaked data classes reads like an identity thief's dream setlist: names, usernames, emails, physical addresses, dates and places of birth, IP addresses, social media profiles, bcrypt password hashes, payment histories, partial credit card details (card type and last four digits), and for a subset of users, passport numbers, driver's licenses, and national ID numbers.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>On 2 November 2026, an unauthorized party claimed they had extracted data from Too Lost's systems. Here is the honest part: Too Lost has not published a play-by-play technical breakdown explaining the exact flaw the attacker exploited to get inside, and independent researchers have not confirmed a single root cause either.</p>
+<p>What is clear is the architectural problem that made the breach sting so badly. To comply with anti-fraud and royalty payout rules, music distributors collect heavy-duty "Know Your Customer" (KYC) documents like passports and driver's licenses. Storing sensitive identity documents anywhere near everyday web-app account data is like keeping your passport taped to the inside of your guitar case: convenient for you, disastrous the day someone walks off with the case.</p>
+<blockquote><p>Wait, translate that: Your password was stored as a "bcrypt hash," which is basically a slow-cooked digital blender that makes guessing strong passwords very hard. Your passport number and date of birth, though? Those cannot be hashed away or changed with a reset link.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80" alt="Studio microphone representing independent musicians on Too Lost"><figcaption>Independent artists upload tracks and identity documents to get paid by streaming platforms, making music distributors surprisingly high-value targets.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>No major ransomware cartel claimed credit under a flashy brand name, and the real identity of the unauthorized party behind the Too Lost dump remains unknown. Whoever pulled the data knew exactly what they were sitting on.</p>
+<p>The motive points straight to financial exploitation and identity fraud. Even if you ignore the bcrypt password hashes, a dataset combining indie artists' real legal names, payout histories, home addresses, and government ID numbers is prime fuel for account takeovers, royalty redirection scams, and fraudulent credit applications.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>After the November incident surfaced, Too Lost said it brought in external forensic investigators, locked down compromised systems and credentials, and worked with advisors to notify and support affected users. The breach also revived awkward questions from artists on forums who pointed out that the platform had already faced security scrutiny earlier in the year over past unauthorized access to web applications.</p>
+<p>On 20 November 2026, Have I Been Pwned added all 724,323 unique email addresses to its catalog, giving artists, beatmakers, and fans a straightforward way to find out whether their details were in the leaked files.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>If you ever distributed a track, split royalties, or signed up as a fan on Too Lost, check your email using the lookup tool above. Depending on whether you verified your identity for payouts, your next steps range from routine to urgent.</p>
+<ul>
+<li><strong>Change your Too Lost password and any reused ones.</strong> Bcrypt hashes are tough to crack, especially for long passwords, but weak or common passwords can still be guessed. Switch to a unique password and enable two-factor authentication.</li>
+<li><strong>Lock down your credit if you uploaded an ID.</strong> If you submitted a passport, driver's license, or national ID to Too Lost for payout verification, consider placing a credit freeze with major credit bureaus and watching your financial statements closely.</li>
+<li><strong>Scrutinize royalty and copyright emails.</strong> Scammers now have real artist names, social handles, and payout histories. Be deeply suspicious of emails claiming "your streaming payout failed" or "copyright strike on your release" that ask you to log in through a link.</li>
+<li><strong>Check your payout bank settings.</strong> Log in directly to toolost.com and confirm that your payout routing details and collaborator splits have not been touched.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/TooLost">Have I Been Pwned: Too Lost Data Breach</a></li>
+<li><a href="https://www.toolost.com/">Too Lost</a></li>
+</ul>

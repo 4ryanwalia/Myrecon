@@ -1,0 +1,36 @@
+<!-- {"timeline":[["2026-08-29","Breach date (HIBP)"],["2026-08-30","ShinyHunters lists Neogen"],["2026-09-01","Extortion deadline expires"],["2026-10-09","Leak added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>You probably do not have a Neogen poster on your wall, unless you are weirdly passionate about livestock genomics and bacterial food testing. Neogen is a major American biotechnology company that builds the diagnostic kits and safety tools keeping milk, meat, grain, and farm animals free of contamination. In late August 2026, it turned out the company that checks everyone else's supply chain for nasty surprises had a nasty surprise of its own.</p>
+<p>On August 30, 2026, the extortion crew ShinyHunters posted Neogen on its dark web leak site with a blunt countdown: pay up by September 1, or watch your files go public. Neogen did not play along, and the data eventually hit the internet. When Have I Been Pwned (HIBP) indexed the dump in October 2026, it counted <strong>435,963 unique email addresses</strong>. That is roughly the entire population of Miami, except instead of beachgoers, this crowd is mostly lab managers, farm suppliers, food safety inspectors, Neogen employees, and people who once downloaded a whitepaper and forgot about it.</p>
+<p>The leaked records held names, salutations (like "Dr." or "Ms."), job titles, employers, direct phone numbers, physical work addresses, and email addresses. No passwords or credit cards showed up in the HIBP catalog, which sounds like good news until you realize how much damage a polished corporate directory can do in the wrong hands.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Here is the honest truth: Neogen never came out and explained how the intruders got inside, so there is no official post-mortem telling us which exact door was left propped open. In the corporate cybersecurity world, silence is practically an Olympic sport.</p>
+<p>Outside researchers, however, spotted some loud breadcrumbs. Threat intelligence firm SOCRadar reported that before ShinyHunters ever went public, infostealer malware logs had already surfaced compromised Neogen corporate logins, including an employee's Okta Single Sign-On (SSO) credential, plus external customer portal records. Think of Okta SSO like a master keycard for an office building: instead of picking ten different locks, an attacker who swipes one working keycard can stroll straight into the cloud apps and mailing lists connected to it.</p>
+<blockquote><p>A corporate contact list looks boring on paper, until a scammer uses your exact title, boss's name, and office phone to wire a fake supplier invoice straight past accounting.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&fit=crop&w=1200&q=80" alt="A person working on a laptop in a quiet workspace"><figcaption>When a company runs on cloud portals and mailing lists, one stolen work login can quietly expose hundreds of thousands of business contacts.</figcaption></figure>
+<p>Whether ShinyHunters used those stolen infostealer credentials directly or talked their way past a help desk, we cannot say for certain. What is clear is that the haul looked less like a secret lab vault and more like CRM, marketing, and employee directories scooped out of corporate tools.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>The culprit claiming credit was <strong>ShinyHunters</strong>, one of the most notorious cloud-extortion brands of the mid-2020s. Rather than scrambling a victim's computers with classic ransomware, ShinyHunters specializes in the "pay or leak" business model: quietly copy huge piles of corporate data, slap a 48-hour timer on a dark web countdown page, and dare executives to open their wallets.</p>
+<p>Why Neogen? Money, plain and simple. ShinyHunters was on an aggressive spree across dozens of mid-sized and giant corporations in August 2026, grabbing whoever had exposed cloud access and hoping a few would pay to avoid embarrassment. Nobody has ever reported how much they asked Neogen for, and the individuals behind the ShinyHunters handle remain unidentified.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>The September 1 deadline came and went with radio silence from Neogen. No public apology, no splashy press release, and no immediate mention in standard quarterly SEC filings. True to form, ShinyHunters dumped the stolen archive online anyway, and HIBP added the 435,963 verified email records on October 9, 2026.</p>
+<p>As usually happens after a quiet corporate leak, class-action law firms quickly spun up investigation pages inviting affected employees and contacts to get in touch. Beyond that legal circling, Neogen kept its head down and let the news cycle move on, leaving the people in those spreadsheets to find out through breach trackers instead.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>If you work in food production, agriculture, veterinary labs, or ever filled out a form on neogen.com, plug your work and personal emails into the <strong>MyRecon lookup tool above</strong> right now. If Neogen pops up, here is what to do:</p>
+<ul>
+<li><strong>Warn your accounts payable team.</strong> With names, employers, job titles, salutations, and direct phone numbers all bundled together, scammers can craft eerily formal fake invoices or "updated bank details" emails that sound like a real vendor. Confirm any payment change on a phone number you already had saved.</li>
+<li><strong>Do not trust caller ID or politeness.</strong> Knowing that you are "Dr. Smith, Lab Director" at a specific facility used to signal an insider. After this leak, it just signals someone who downloaded a free file.</li>
+<li><strong>Watch for fake lab paperwork and recall notices.</strong> Food and animal safety runs on certificates, test-kit orders, and urgent compliance PDFs. Double-check any surprise attachment or portal login link by visiting the vendor site directly.</li>
+<li><strong>Skip the password panic, focus on phishing.</strong> HIBP did not find passwords or payment cards in this dump, so your real threat is social engineering aimed at your inbox and desk phone.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Neogen">Have I Been Pwned: Neogen Data Breach</a></li>
+<li><a href="https://socradar.io/data-breach/neogen-corporation-shinyhunters-2026/">SOCRadar: Neogen Corporation ShinyHunters 2026 Data Breach</a></li>
+<li><a href="https://cybernews.com/security/shinyhunters-neogen-breach-food-safety/">Cybernews: ShinyHunters Neogen Breach</a></li>
+</ul>

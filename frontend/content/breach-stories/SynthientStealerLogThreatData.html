@@ -1,0 +1,36 @@
+<!-- {"timeline":[["2025-04-11","Collection date recorded (HIBP)"],["2025-10-21","183M emails added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>In October 2025, half the internet briefly lost its mind over viral posts claiming "183 million Gmail accounts were just hacked!" Google had to step in and remind everyone that no, nobody broke into Gmail's servers. What actually landed on Have I Been Pwned (HIBP) on 21 October 2025 was <strong>Synthient Stealer Log Threat Data</strong>, a massive collection of logins stolen directly from everyday people's infected computers, not from one breached company.</p>
+<p>Over the course of 2025, threat-intelligence startup Synthient (run by researcher Ben Brundage) spent roughly a year sweeping up billions of raw stealer-log lines from Telegram channels, malware repositories, and underground cybercrime forums. Once the mountain of messy text files was cleaned up and deduplicated, it boiled down to <strong>182,962,095 unique email addresses</strong>. Each entry paired an email address with the exact website where it was typed and the plaintext password used to sign in.</p>
+<p>To put 183 million email addresses in perspective, that is roughly the combined population of Germany, France, and the United Kingdom. Roughly 91% of those email addresses had already popped up in older breaches over the years, but around 16.4 million addresses were brand-new sightings that HIBP had never seen before.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>This collection exists because of <strong>infostealer malware</strong> (families like RedLine, Raccoon, Lumma, and Vidar). Unlike a classic corporate hack where an attacker breaks into a company's cloud database, infostealers skip the company entirely and target <em>you</em>.</p>
+<p>Think of an infostealer like a tiny invisible pickpocket sitting inside your web browser. It usually sneaks onto a Windows PC disguised as a cracked video game, a fake Adobe or Chrome update, a pirated movie tool, or a sketchy YouTube tutorial link offering free software. The moment you run it, the malware quietly scoops up every saved password in Chrome, Edge, or Firefox, grabs your active login cookies, packages everything into a neat zip file called a <strong>stealer log</strong>, and ships it off to the attacker in seconds. Then it often deletes itself so you never notice anything slowed down.</p>
+<p>That is why the Synthient dataset includes the exact website URL next to every email and password. Your browser already knew which password belonged to which site, and the malware simply copied the whole notebook.</p>
+<blockquote><p>When a stealer log grabs your Gmail or Roblox login, Google and Roblox were not hacked. Your own computer was the leak.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&fit=crop&w=1200&q=80" alt="Person working on a laptop representing personal devices targeted by infostealer malware"><figcaption>Infostealers copy saved browser passwords and login sites straight off infected laptops, turning millions of personal devices into a single 183 million email dataset.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>No single hacker group created this 183 million email pile. It is the combined haul of thousands of independent malware operators who rent infostealer tools for a few hundred dollars a month, infect as many computers as possible, and either exploit the stolen logins themselves or dump the logs into Telegram channels to sell to other criminals.</p>
+<p>Buyers use fresh stealer logs for quick cash: draining crypto wallets, hijacking YouTube channels to run crypto scams, stealing gaming accounts, or using a single employee's stolen work login to sneak into a corporate network for ransomware. Synthient's role was the opposite: collecting those scattered criminal logs and feeding them to HIBP so victims and security teams could actually find out their logins were floating around.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Adding Synthient Stealer Log Threat Data to HIBP caused an immediate media storm, mostly because clickbait headlines turned "stealer logs containing Gmail addresses" into "Gmail got hacked." Tech outlets and Google both had to publish clarifications explaining how infostealers work.</p>
+<p>Behind the headlines, the release gave defenders a genuinely useful upgrade. HIBP made the dataset searchable not just by email address, but also by the domain of the website where the login was captured. That meant companies could finally see when their customers' or employees' passwords were being lifted off infected personal laptops, even when the company's own servers were completely untouched.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Check your email in the lookup tool above. If Synthient Stealer Log Threat Data appears on your results, treat it differently from a normal company breach, because the leak may have happened on your own machine:</p>
+<ul>
+<li><strong>Clean your device BEFORE changing passwords:</strong> If infostealer malware is still sitting on your computer, typing a brand-new password just hands the attacker a fresh copy. Run a full malware scan (or reinstall your OS if you recently ran cracked software) from a clean baseline first.</li>
+<li><strong>Revoke active sessions everywhere:</strong> Stealer logs often grab session cookies, which can bypass passwords until they expire. From a clean device, log into your main email, social, and shopping accounts and hit "Sign out of all devices."</li>
+<li><strong>Change every saved browser password:</strong> Assume anything stored in your browser's built-in password manager on an infected PC was copied. Replace those passwords with unique ones and turn on two-factor authentication (2FA).</li>
+<li><strong>Stop downloading "free" cracked software:</strong> Pirated games, cheat engines, and fake software cracks on YouTube or Discord are the number-one delivery truck for infostealers. If a sketchy download asks you to disable Windows Defender, close it immediately.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/SynthientStealerLogThreatData">Have I Been Pwned: Synthient Stealer Log Threat Data</a> (182,962,095 unique email addresses, email and password data classes, stealer log category, added 21 October 2025).</li>
+<li><a href="https://www.troyhunt.com/">Troy Hunt's blog on ingesting Synthient stealer log threat data</a> (Collection scope, deduplication to 183 million unique addresses, domain searchability).</li>
+<li><a href="https://cyberinsider.com/">CyberInsider coverage of the Synthient 183M stealer log dataset</a> (16.4 million previously unseen email addresses and clarification that major email providers were not directly breached).</li>
+</ul>

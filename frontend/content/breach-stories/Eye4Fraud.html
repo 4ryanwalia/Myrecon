@@ -1,0 +1,34 @@
+<!-- {"timeline":[["2023-01-25","Eye4Fraud database breached"],["2023-02-01","65GB dump listed on hacking forum"],["2023-03-06","Added to Have I Been Pwned"]]} -->
+<h2 id="story">What happened</h2>
+<p>If there were a comedy award for the most ironic data breach of 2023, Eye4Fraud would win by a landslide. Eye4Fraud (eye4fraud.com) is an e-commerce fraud-prevention company that online stores hire to screen orders and stop scammers. In February 2023, a massive 65GB database allegedly stolen straight from Eye4Fraud popped up for sale on a popular hacking forum.</p>
+<p>The breach, dated January 25, 2023, spanned 147 database tables with tens of millions of rows and 16,000,591 unique email addresses - roughly the entire population of the Netherlands. Inside sat names, phone numbers, billing and shipping addresses, IP addresses, partial credit card data (card type and last four digits), and bcrypt-hashed passwords for direct platform accounts.</p>
+<p>The wildest part? Most of those 16 million people have never heard of Eye4Fraud in their lives. They simply bought sneakers, tech, or clothes from an online shop that quietly sent their checkout details to Eye4Fraud in the background for fraud screening.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Nobody outside Eye4Fraud and the attackers knows the exact bug that let someone grab 65GB of SQL tables. Eye4Fraud never published an incident report or acknowledged the hack, so we cannot say whether it was an unpatched web app, stolen cloud keys, or an exposed database backup. Honest reporting means saying "we do not know" when the door was never publicly inspected.</p>
+<p>What the 65GB dump does expose is a huge structural flaw in third-party fraud screening. To judge whether an order is legit, a screener pulls names, addresses, emails, phone numbers, IPs, and partial card details from hundreds of online stores into one central vault - turning itself into a way juicier target than any single shop.</p>
+<p>Worse, 147 tables totaling 65GB is not a quick temporary cache. That is a multi-year warehouse of shopper records kept long after the fraud check finished. Direct merchant accounts at least had bcrypt-hashed passwords (slow and tough to crack), but millions of shoppers' personal contact details sat right there in plain sight.</p>
+<blockquote><p>When a fraud-prevention company hoards 65GB of shopper records from hundreds of stores and loses it, it hands scammers a master list of the exact people it was hired to protect.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80" alt="E-commerce checkout screen and payment processing"><figcaption>Third-party fraud screeners sit invisibly behind online checkouts, aggregating shopper addresses, emails, and partial card details from dozens of stores into one high-value target.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>The seller who posted the 65GB archive on BreachForums in February 2023 has never been identified, and there is no sign of hacktivism or nation-state drama. This was pure cybercrime capitalism: grab a clean, multi-merchant e-commerce database and sell copies for cash.</p>
+<p>Scammers love this blend of data because it fuels two cons at once. For everyday shoppers, knowing your name, street address, IP, and last four card digits makes a fake "fraud alert" call feel eerily real. For online merchants and staff who used Eye4Fraud directly, scammers can pose as a "fraud review team" to trick staff into approving bogus orders or changing payout details.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>You might expect a company literally named Eye4Fraud to sprint to the microphone and help customers lock things down. Instead, Eye4Fraud went completely silent. Have I Been Pwned noted that multiple attempts to contact the company and report the breach went unanswered.</p>
+<p>Because Eye4Fraud stayed quiet, many stores using its service may never have realized their customers' order data leaked, leaving shoppers with zero notice. On March 6, 2023, Have I Been Pwned verified and added the 16 million email addresses so people could finally find out.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Search your email address using the lookup tool above. Do not be surprised if Eye4Fraud shows up even though you never visited their site - it almost certainly means an online store you bought from used them behind the scenes.</p>
+<ul>
+<li><strong>Do not trust "fraud department" calls reciting your last four card digits:</strong> Partial card data cannot be spent directly, but it is tailor-made to fool you into reading back a bank verification code.</li>
+<li><strong>Verify "order review" emails directly:</strong> If an email claims an order needs extra verification, log in directly on the store's website instead of clicking the link.</li>
+<li><strong>For merchants and staff:</strong> If you had a direct Eye4Fraud dashboard login, change that password anyway and confirm any fraud-rule or payout changes inside your dashboard.</li>
+<li><strong>Watch for junk mail and smishing:</strong> With your email, phone number, and street address bundled together, treat unexpected delivery or billing texts as scams.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Eye4Fraud">Have I Been Pwned: Eye4Fraud Data Breach</a></li>
+</ul>

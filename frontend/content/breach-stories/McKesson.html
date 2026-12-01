@@ -1,0 +1,37 @@
+<!-- {"timeline":[["2026-08-20","Data exfiltration begins"],["2026-08-25","McKesson detects intrusion"],["2026-09-08","Breach notices sent out"],["2026-09-10","Leak added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>Even if you have never heard the name McKesson, there is a very decent chance McKesson has heard of you. It is one of the largest pharmaceutical and medical supply distributors in the United States, the giant behind-the-scenes middleman moving prescriptions, cancer treatments, and clinic supplies from factories to pharmacies and hospitals. You never sign up for McKesson, you cannot opt out of it, and yet your medical paperwork quietly passes through its pipes.</p>
+<p>In late August 2026, those pipes sprang a massive leak. The extortion gang ShinyHunters targeted McKesson in a "pay or leak" shakedown and later dumped a sprawling cache of stolen files online. When Have I Been Pwned (HIBP) sifted through the published data on September 10, 2026, it counted <strong>6,404,340 unique email addresses</strong>. That is more people than live in the entire state of Indiana, all swept up in a single healthcare supply-chain breach.</p>
+<p>Worse than the headcount was what sat inside the spreadsheets. Alongside names, email addresses, phone numbers, home addresses, dates of birth, genders, and employers, the dump contained <strong>personal health data</strong>. HIBP flagged the breach as sensitive, noting it blended four different groups: patients, marketing recipients, McKesson staff, and healthcare provider contacts.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>No zero-day movie-hacker wizardry was required here. According to ShinyHunters' own bragging and threat intelligence reports from Malwarebytes and Help Net Security, the attackers relied on good old-fashioned <strong>vishing</strong> (voice phishing). That means calling employees on the phone, pretending to be IT support, and smoothly talking them into handing over corporate login credentials or approving a login prompt.</p>
+<p>Once the intruders had a working Single Sign-On (SSO) account, such as Okta, they pivoted straight into McKesson's cloud-hosted third-party apps, reportedly including Salesforce and Snowflake. Think of it like convincing a hotel receptionist to cut you a spare staff keycard, then taking the freight elevator straight to the filing room. Between August 20 and August 25, 2026, the group claimed it quietly siphoned off roughly one terabyte of data before McKesson's security team spotted the unauthorized access on August 25.</p>
+<blockquote><p>You can spend millions on firewalls and still get cleaned out by one convincing phone call to a busy employee on a Tuesday afternoon.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=1200&q=80" alt="A bright hospital corridor with medical equipment"><figcaption>Modern healthcare runs on invisible distributors and cloud apps, meaning a single voice-phishing call can expose millions of patients who never knew the company existed.</figcaption></figure>
+<p>McKesson confirmed in its official disclosure that unauthorized actors accessed certain third-party applications tied largely to its Oncology &amp; Multispecialty and Medical-Surgical business units. It is worth noting that ShinyHunters bragged about stealing "284 million records," which sounds terrifying until you remember hackers love counting every individual database row (including duplicates and logs) to inflate their street cred. HIBP's 6.4 million unique email addresses is a much cleaner measure of actual people caught in the blast radius.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>This was another signature operation by <strong>ShinyHunters</strong>, the financially motivated extortion collective that spent the summer of 2026 hunting companies with big Salesforce and Snowflake footprints. Their motive was pure cash: steal embarrassing or legally sensitive records, threaten to dump them on a dark web site, and bet that a Fortune 10 healthcare giant would rather pay quietly than deal with regulators and headlines.</p>
+<p>Healthcare data is especially tempting for extortionists because of strict privacy laws like HIPAA and the sheer human sensitivity of medical records. Still, the real identities of the crew behind the ShinyHunters name remain unknown.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Unlike companies that pretend nothing happened until the sun burns out, McKesson actually went public fast. After discovering the intrusion on August 25, 2026, it brought in outside forensics firms, notified law enforcement, and began sending formal breach letters on September 8, 2026, offering complimentary credit monitoring and identity theft protection to affected individuals.</p>
+<p>McKesson also stated it saw only minor, brief service hiccups during its containment response and had "reasonable assurance" the intruders were out of its core systems. That did not stop ShinyHunters from publishing a massive corpus of the stolen files anyway, landing McKesson squarely in HIBP two days after the company started mailing letters.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Because McKesson operates behind pharmacies, clinics, and oncology practices, you could be in this breach without ever typing "mckesson.com" into a browser. Enter your email in the <strong>MyRecon lookup tool above</strong> to check, and if you get a hit, take these steps:</p>
+<ul>
+<li><strong>Treat unexpected medical or pharmacy calls as guilty until proven innocent.</strong> A scammer holding your name, date of birth, employer, home address, and health details can sound uncannily like your insurer or pharmacy. Hang up and call the number printed on your actual insurance card or prescription bottle.</li>
+<li><strong>Watch your Explanation of Benefits (EOB) statements.</strong> Medical identity theft is sneaky. Check your insurance portal over the next few months for appointments, prescriptions, or lab bills you never had.</li>
+<li><strong>Grab the free monitoring if you got a letter.</strong> If McKesson mailed you an official notice, use the complimentary credit and identity protection it offered, and consider placing a free credit freeze at the major bureaus since your date of birth and address are out there.</li>
+<li><strong>Clinic and pharmacy staff: lock down ordering changes.</strong> Because healthcare provider contacts were mixed into the dump, set a strict call-back rule before changing supplier bank accounts, shipping addresses, or ordering portal logins.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/McKesson">Have I Been Pwned: McKesson Data Breach</a></li>
+<li><a href="https://www.mckesson.com/utility/cybersecurity/notice-of-data-breach/">McKesson: Notice of Data Breach</a></li>
+<li><a href="https://www.malwarebytes.com/blog/news/2026/08/mckesson-confirms-cyber-incident-after-shinyhunters-claims-patient-data-theft">Malwarebytes: McKesson confirms cyber incident after ShinyHunters claims patient data theft</a></li>
+<li><a href="https://www.helpnetsecurity.com/2026/08/31/healthcare-company-mckesson-data-breach/">Help Net Security: Healthcare company McKesson data breach</a></li>
+</ul>

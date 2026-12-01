@@ -1,0 +1,33 @@
+<!-- {"timeline":[["2023-11-11","Latest records in leaked file"],["2024-04-01","15M records listed on hacking forum"],["2024-09-03","Added to Have I Been Pwned"]]} -->
+<h2 id="story">What happened</h2>
+<p>Nothing says "happy birthday, Mom" quite like accidentally handing your family's home address and phone number to a hacking forum. In April 2024, a database of 15 million records from the online florist Blooms Today (bloomstoday.com) popped up for sale online. Inside sat 3,184,010 unique email addresses - roughly the entire population of Los Angeles - tied to bouquets, gift orders, and personal contact details.</p>
+<p>The newest records in the file were dated November 11, 2023, meaning the thief had a five-month head start before anyone outside noticed. Alongside emails, the dump exposed full names, phone numbers, street addresses, and partial credit card details (card type, expiry date, and four digits of the card number).</p>
+<p>Here is the sneaky twist unique to flower shops: a huge chunk of the people in a florist's database never bought a single daisy. When you send flowers to a friend or relative, you type in their name, home address, and phone number. Plenty of people end up in a florist leak without ever making an account or even knowing the store exists.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>If you are hoping for a slick breakdown of how the attackers broke into Blooms Today, you are going to be waiting a while. Neither Blooms Today nor the forum seller ever explained the entry point. It could have been a SQL injection flaw (tricking a web form into dumping its own database), a stolen admin login, or an unlocked cloud bucket. We genuinely do not know, because the company never said a word.</p>
+<p>What the dump does show is classic retail data hoarding: keeping 15 million historical order records in one accessible pile, complete with delivery details and partial card numbers. Partial card data is not enough to go on a shopping spree by itself because it lacks the full card number and security code. Still, it is pure gold for social engineering.</p>
+<blockquote><p>A thief cannot swipe the last four digits of your card at checkout, but they can read them back to you over the phone to convince you they are your bank.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80" alt="Online checkout and payment terminal representing retail e-commerce data collection"><figcaption>Online checkout forms collect names, delivery addresses, phone numbers, and partial card details that often linger in merchant databases long after the flowers wilt.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>Nobody has unmasked the person or crew behind the Blooms Today dump. In April 2024, the dataset simply appeared for sale on a popular hacking forum, making the motive pretty straightforward: cash. There is no sign of hacktivism or a dramatic ransomware standoff - just someone flipping a database packed with real names, street addresses, phone numbers, and card metadata to the highest bidder.</p>
+<p>Why pay for flower-order data? Because delivery scams work absurdly well. An unexpected bouquet delivery feels completely plausible around Valentine's Day, Mother's Day, or birthdays. A text message that already knows your name, your street address, and the last four digits of your Visa looks way more convincing than generic spam.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Most corporate PR teams roll out the standard "we take your privacy very seriously" apology letter after a breach. Blooms Today chose an even bolder strategy: total radio silence. When researchers and Have I Been Pwned tried to contact the company to disclose the leak, Blooms Today did not respond.</p>
+<p>Because the company never published a breach notice, affected buyers (and unsuspecting gift recipients) were left in the dark. The leak only hit the public radar in September 2024 when Have I Been Pwned verified the 3.2 million unique email addresses and indexed the breach.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Use the lookup tool above to check if your email appears in the Blooms Today breach. Remember that if someone sent you flowers through the site, your name, phone number, and street address could still be in the leaked tables even if your email is not.</p>
+<ul>
+<li><strong>Ignore "failed delivery" texts asking for payment:</strong> A real courier or florist will never text you a link demanding your full card number or a redelivery fee.</li>
+<li><strong>Do not trust callers reciting your last four digits:</strong> Treat your card type, expiry date, and last four digits as public info, not proof that a caller works for your bank.</li>
+<li><strong>Check with the sender directly:</strong> If you get a weird message about a stuck flower delivery around a holiday, text the friend or family member instead of clicking any link.</li>
+<li><strong>Watch for seasonal phishing waves:</strong> Scammers recycle retail leaks right before major holidays, so stay skeptical of fake "order confirmation" emails in February, May, and December.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/BloomsToday">Have I Been Pwned: Blooms Today Data Breach</a></li>
+</ul>

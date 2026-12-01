@@ -1,0 +1,36 @@
+<!-- {"timeline":[["2025-09-01","Unauthorized access detected"],["2025-09-02","Prosper discloses incident"],["2025-10-16","17.6M emails added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>Prosper is one of the biggest peer-to-peer lending platforms in the United States. If you have ever needed a personal loan, tried to consolidate credit card debt, or even just clicked around to check what interest rate you might qualify for, Prosper probably asked for your entire life story on a form.</p>
+<p>In September 2025, Prosper announced that someone had broken into its systems and pulled out customer and applicant information. When the dataset reached Have I Been Pwned (HIBP) on 16 October 2025, the tally stood at <strong>17,605,276 unique email addresses</strong>. That is more than the combined populations of New York City, Los Angeles, and Chicago sitting in one leaked financial dossier.</p>
+<p>And unlike a shopping site leak where you mostly worry about spam, a lending platform holds the crown jewels of identity theft. The exposed fields included full names, physical addresses, dates of birth, US Social Security numbers (government-issued IDs), income levels, employment statuses, credit standing, IP addresses, and browser user-agent details. Even worse, you did not even have to be an actual Prosper customer to get swept up: if you filled out a loan application years ago, got declined, or closed the tab halfway through, your details could still be sitting in that database.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>According to Prosper's disclosure and subsequent reporting, attackers gained unauthorized access to internal databases holding customer and loan applicant records and ran unauthorized queries to pull the data out. Prosper did not publish a blow-by-blow technical breakdown of how the intruders got past the front door, whether through stolen employee credentials, a compromised third-party integration, or a software flaw.</p>
+<p>What caught everyone's eye, though, was Prosper's carefully worded reassurance: the company said it found "no evidence of unauthorized access to customer accounts." That is classic corporate PR gymnastics. Imagine someone breaking into a bank's filing room, photocopying 17.6 million loan folders with everyone's Social Security number inside, and the bank smiling at the press conference to say, "Good news, nobody logged into your mobile app!"</p>
+<p>Even the boring-looking technical fields in this leak matter. Browser user-agent details and IP addresses are digital fingerprints of the device and connection you used when applying. Fraudsters love those because they can mimic your browser setup when trying to open fraudulent credit lines elsewhere, making their fake application look like it came from your own laptop.</p>
+<blockquote><p>You can change a leaked password in ten seconds, but you cannot just click "Reset Social Security Number." Once a lending database walks out the door, the fallout lasts for years.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80" alt="Credit card and financial checkout representing personal loan and credit data"><figcaption>Prosper's breach exposed full financial profiles, including Social Security numbers, incomes, and credit statuses, for 17.6 million unique email addresses.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>No hacker group has been officially named by Prosper or investigators, and no confirmed attribution has gone public. That leaves the exact identity of the attackers an open question.</p>
+<p>The motive, however, is painfully obvious. A complete financial identity package (name, address, birthday, Social Security number, job status, income, and credit tier) is the ultimate starter kit for financial crime. Attackers use these profiles to open fake credit cards, file fraudulent tax returns, take out loans in victims' names, or sell the records in bulk to identity-theft rings. Knowing someone's exact income and credit score even lets criminals sort the list to target the highest-value victims first.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Prosper notified regulators, began sending formal breach letters to affected individuals, and pointed people toward its incident FAQ and complimentary credit monitoring offers. The company emphasized that its lending platform and customer-facing operations stayed up and running without disruption.</p>
+<p>Outside Prosper's offices, the reaction was far less calm. Within weeks of the disclosure and the October 2025 HIBP listing, consumer attorneys began lining up proposed class-action lawsuits alleging that Prosper failed to adequately safeguard sensitive financial records and kept massive stores of applicant data exposed. Meanwhile, free credit monitoring only lasts for a fixed window (usually a year or two), while a leaked Social Security number stays valid for the rest of your life.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Run your email through the lookup tool above, especially any older email address you might have used when shopping around for a loan or checking rates online. If Prosper shows up, skip the panic and take these concrete steps:</p>
+<ul>
+<li><strong>Freeze your credit at all three US bureaus:</strong> Place a free security freeze with Equifax, Experian, and TransUnion. A freeze blocks anyone (including scammers with your SSN and birthday) from opening new credit cards or loans in your name, and you can temporarily thaw it in minutes whenever you actually apply for credit.</li>
+<li><strong>Do not rely solely on temporary monitoring:</strong> If Prosper offers free credit monitoring, go ahead and claim it, but remember it only alerts you <em>after</em> someone tries to open an account. A credit freeze stops the attempt before it happens.</li>
+<li><strong>Watch out for hyper-specific financial scams:</strong> Scammers with this file know your income bracket, employment status, and loan history. Hang up on unsolicited callers offering "Prosper loan forgiveness," "debt relief," or urgent help with a "compromised credit profile."</li>
+<li><strong>Protect your tax filing:</strong> Consider requesting an Identity Protection PIN (IP PIN) from the IRS so nobody can use your leaked Social Security number and date of birth to file a fake tax return and steal your refund.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Prosper">Have I Been Pwned: Prosper Data Breach</a> (17,605,276 unique email addresses, September 2025 breach date, exposed data classes including US Social Security numbers, added 16 October 2025).</li>
+<li><a href="https://www.bleepingcomputer.com/">BleepingComputer reporting on the Prosper Marketplace data breach</a> (Unauthorized database access impacting 17.6 million customers and applicants).</li>
+<li><a href="https://www.prosper.com/">Prosper Marketplace</a> (Official incident disclosure stating no evidence of unauthorized access to customer accounts and outlining monitoring FAQs).</li>
+</ul>

@@ -1,0 +1,36 @@
+<!-- {"timeline":[["2026-05-16","Branch booking data breached"],["2026-05-18","Tourism attack wave reported"],["2026-10-18","Leak added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>If you have ever dreamed of renting a stone cottage in rural France, waking up to fresh croissants, and pretending you live in a postcard, you have probably browsed <strong>Gîtes de France</strong>. It is France's iconic holiday rental network, linking travelers with tens of thousands of countryside cottages, farmhouses, and bed-and-breakfasts run through local regional branches.</p>
+<p>On May 16, 2026, that cozy vacation network got dragged into a weekend cyberattack wave targeting French tourism. A hacker dumped customer reservation files spanning years of bookings, claiming up to 389,000 records dating all the way back to 1995. When Have I Been Pwned (HIBP) cleaned and indexed the dataset in October 2026, it verified <strong>117,574 unique email addresses</strong>. That is roughly the entire population of Cambridge, England, all having their holiday plans spilled online.</p>
+<p>The leaked files did not contain passwords or credit card numbers, which Gîtes de France was quick to emphasize. Instead, they exposed names, email addresses, phone numbers, home postal addresses, and <strong>detailed booking records</strong>: stay dates, trip lengths, rental amounts, and tourist taxes.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Here is why Gîtes de France is a textbook lesson in how franchise and federation networks get burned. Rather than running one single, locked-down national database, Gîtes de France operates through semi-independent departmental branches across France and its overseas territories. You think you are booking with one big brand, but behind the scenes, your reservation lands in a regional office's software.</p>
+<p>According to French tech reporting from Solutions Numériques and The Connexion, the breach did not hit every single branch nationwide. Instead, it hit specific departmental reservation centers (including branches in Guadeloupe, Haute-Garonne, and Cantal) that relied on a shared third-party IT software supplier named <strong>Itea</strong>. Think of it like a neighborhood where twenty different cottages all bought their smart locks from the same vendor: if a burglar figures out how to slip past that vendor's software, they do not need to kick down the main headquarters' door.</p>
+<blockquote><p>A leaked holiday booking tells a scammer your exact check-in date, and tells a burglar the exact week your house will be sitting empty.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1200&q=80" alt="A scenic train traveling through the European countryside"><figcaption>Booking records from regional Gîtes de France branches leaked names, home addresses, phone numbers, and exact vacation dates.</figcaption></figure>
+<p>Neither Gîtes de France nor Itea published a blow-by-blow technical root-cause report detailing the exact bug or stolen login used to pull the booking tables. So while we know the breach flowed through regional branch infrastructure tied to that shared supplier, the exact technical exploit remains undisclosed.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>The leak was linked to cybercriminal handles such as <strong>ChimeraZ</strong> and surfaced through French underground tracking circles like French Breaches. Even more notably, Gîtes de France was not alone: it was part of a coordinated mid-May 2026 triple-strike against the French holiday industry, hitting alongside breaches at <strong>Pierre &amp; Vacances-Center Parcs</strong> (via its Maeva brand) and <strong>Belambra</strong> over the same weekend.</p>
+<p>Why hit three vacation platforms right before the European summer rush? Timing. Fresh travel bookings are pure gold for scammers, because guests are actively expecting emails about deposits, check-in codes, and local tourist taxes. The real-world identities of the attackers behind ChimeraZ remain unknown.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>To its credit, Gîtes de France did not pull a disappearing act. The organization issued formal press statements confirming unauthorized access at affected branches, announced it was filing criminal complaints with public prosecutors, notified France's data protection regulator (the <strong>CNIL</strong>), and moved to alert impacted customers directly.</p>
+<p>Still, the gap between the May 16 breach and the October 18 HIBP listing meant an entire summer of real vacations passed while those booking details circulated online. Both past stays and upcoming trips stayed useful to fraudsters looking for believable hooks.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>If you booked a French cottage or bed-and-breakfast through Gîtes de France, check your email in the <strong>MyRecon lookup tool above</strong>. If your address turns up, keep your guard up with these steps:</p>
+<ul>
+<li><strong>Never pay a "missing tourist tax" or re-deposit from a link.</strong> Because scammers know your real property name, check-in dates, and exact rental amount, they can send eerily convincing emails asking you to re-confirm a card or wire a small local tax. Always verify using the phone number or portal from your original booking confirmation.</li>
+<li><strong>Watch out for post-trip refund and survey scams.</strong> Even if your vacation happened months ago, fraudsters love dangling fake "cleaning fee refunds" or "guest satisfaction prizes" using real past stay details to harvest banking info.</li>
+<li><strong>Property owners: double-check guest payment alerts.</strong> Scammers play both sides of a booking record, telling guests the host changed bank accounts or telling hosts a guest's payment bounced. Report weird guest messages to your departmental branch immediately.</li>
+<li><strong>Skip the password panic.</strong> Gîtes de France confirmed no passwords or payment card details were exposed, so focus your energy on spotting tailored travel phishing.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/GitesDeFrance">Have I Been Pwned: Gîtes de France Data Breach</a></li>
+<li><a href="https://www.connexionfrance.com/news/gtes-de-france-among-three-booking-websites-to-be-hit-by-cyberattack/791098">The Connexion: Gîtes de France among three booking websites hit by cyberattack</a></li>
+<li><a href="https://www.solutions-numeriques.com/cyberattaques-dans-le-tourisme-les-donnees-de-reservation-en-premiere-ligne/">Solutions Numériques: Cyberattaques dans le tourisme, les données de réservation en première ligne</a></li>
+</ul>

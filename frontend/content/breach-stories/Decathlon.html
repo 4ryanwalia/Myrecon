@@ -1,0 +1,35 @@
+<!-- {"timeline":[["2021-01-01","Oldest exposed orders begin"],["2026-11-22","Third-party vendor breached"],["2026-11-23","Forum post by alias 4me1"],["2026-11-29","Indexed on Have I Been Pwned"]]} -->
+<h2 id="story">What happened</h2>
+<p>You go to Decathlon for a 15-euro camping tent, a pair of running shorts, or a yoga mat you swear you will use every morning. You do not expect your front-door intercom code to end up on a cybercrime forum right before Black Friday. Yet on 22 November 2026, French shoppers who ordered from decathlon.fr got exactly that kind of unwelcome cardio.</p>
+<p>Decathlon is France's giant sporting goods retailer, the place where half of Europe buys its hiking boots and bicycles. The breach hit 137,535 unique email addresses, roughly the combined crowds of two packed Stade de France football matches. Across the leaked files, researchers counted over 163,000 delivery contact entries and more than 250,000 order rows stretching all the way back to 2021.</p>
+<p>What spilled out was not payment cards or account passwords. Instead, it was the full real-world delivery dossier: names, email addresses, phone numbers, home postal addresses, purchase histories, and tracking details. Even more awkward, over 4,100 records included customer delivery instructions, the little notes where people casually type building entry codes or "leave behind the blue flowerpot."</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Here is the classic modern supply-chain twist: Decathlon's main customer database was not the door that got kicked in. The break-in happened at an unnamed external service provider handling home-delivery management for decathlon.fr.</p>
+<p>Think of it like locking your house with a titanium deadbolt, then handing a spare key and a clipboard listing all your packages to a neighborhood courier who leaves the clipboard on the hood of their van. You can spend millions securing your own storefront, and still get burned because a third-party logistics tool has weaker locks.</p>
+<blockquote><p>Wait, translate that: "An external service provider suffered an incident" is corporate-speak for "we outsourced part of the job, sent them five years of customer delivery data, and their door was the one left ajar."</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80" alt="Gym equipment representing Decathlon sporting goods customers"><figcaption>Buying workout gear online creates a long paper trail: five years of Decathlon home-delivery records sat with an outside logistics vendor.</figcaption></figure>
+<p>Decathlon did not publicly name the vendor or spell out the exact technical bug the intruder used to slip inside, and neither have independent researchers. What is clear is that the vendor was still holding delivery records dating back to 2021, which meant one bad weekend turned into a five-year shopping history dump.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>In the early hours of 23 November 2026, barely a day after the intrusion, a threat actor using the handle "4me1" listed the Decathlon files for sale on a popular hacking forum. Nobody outside law enforcement knows who 4me1 actually is in real life, or whether they work solo or alongside a crew.</p>
+<p>The motive, though, does not take a detective to figure out: cash. Selling fresh retail delivery data right in the middle of the Black Friday shopping rush is basically peak season for scammers. A buyer does not need your credit card number if they can text you saying your real Decathlon order is stuck at customs and needs a 2-euro redelivery fee on a fake payment page.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Decathlon moved faster than most retailers do when a vendor trips up. Security teams cut off the unauthorized access path, confirmed the breach publicly, and reassured shoppers that passwords and banking details were untouched. Under European GDPR rules, the company also notified France's data protection regulator, the CNIL, and began emailing affected customers directly.</p>
+<p>Still, once a dataset hits a public forum, no press release can vacuum it back up. Regional French outlets and security analysts quickly warned shoppers about a wave of hyper-specific phishing emails and smishing texts timed to holiday deliveries. On 29 November 2026, Have I Been Pwned loaded all 137,535 unique email addresses so anyone could check if their order history went public.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>If you ordered from decathlon.fr between 2021 and November 2026, run your email through the lookup tool above to see if you are in the dump. Even though your Decathlon password was not part of this leak, your real-world contact details and past orders were.</p>
+<ul>
+<li><strong>Ignore "failed delivery" texts and emails.</strong> Scammers now know your real name, address, and what you bought. Never pay a redelivery fee or click a tracking link in an unexpected SMS; open your Decathlon account directly in your browser instead.</li>
+<li><strong>Rotate your building entry code if you typed it in.</strong> If you ever put a gate PIN, digicode, or intercom note in the delivery box on decathlon.fr, ask your landlord or building manager about changing it, or stop including static codes in checkout forms.</li>
+<li><strong>Treat caller ID as fakeable.</strong> With your phone number, home address, and purchase history paired together, a scammer can sound eerily convincing on the phone pretending to be a courier or customer support. Hang up and call the official number yourself.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Decathlon">Have I Been Pwned: Decathlon Data Breach</a></li>
+<li><a href="https://www.cnil.fr/en">CNIL (Commission Nationale de l'Informatique et des Libertés): GDPR Breach Guidance</a></li>
+<li><a href="https://www.decathlon.fr">Decathlon France</a></li>
+</ul>

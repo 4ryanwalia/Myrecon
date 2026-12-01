@@ -1,0 +1,32 @@
+<!-- {"timeline":[["2024-05-02","Site defaced and databases leaked"],["2024-05-10","56.9M emails added to Have I Been Pwned"]]} -->
+<h2 id="story">What happened</h2>
+<p>Late on May 2, 2024, anyone clicking over to the conservative Canadian news site The Post Millennial (or its U.S. sister outlet, Human Events) did not get the usual political headlines. Instead, both homepages had been hijacked and replaced with a satirical fake letter styled as coming from editor-at-large Andy Ngo over a trans pride flag background, complete with direct download links to the outlets' internal databases.</p>
+<p>When Have I Been Pwned (HIBP) indexed the leak eight days later, the headline counter jumped to 56,973,345 unique email addresses. Hold on, though: 56.9 million people did not have paid accounts on The Post Millennial. That giant number combines three wildly different piles of data dumped together. First, internal records for roughly 760 writers and editors, exposing their email addresses, IP addresses, and home physical addresses. Second, tens of thousands of site subscribers (around 39,000+) whose names, usernames, emails, phone numbers, genders, and plaintext passwords were exposed. Third, massive political and marketing mailing lists containing tens of millions of email addresses, names, phone numbers, and physical addresses from various campaigns. Averaging those three groups into one giant number hides the fact that the smallest group took the nastiest personal hit.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Nobody outside the company knows the exact software bug or stolen login the attackers used to get inside, because neither The Post Millennial nor its Virginia-based web hosting provider (Political Media, Inc.) ever published a technical post-mortem. What we can see clearly from the leaked files is a painful security failure: subscriber passwords were stored in plain text.</p>
+<p>In 2024, storing passwords in plain text is like writing every apartment keycode on a sticky note taped to the lobby glass. Modern websites are supposed to "hash" passwords, scrambling them into irreversible gibberish so even if a thief steals the database, they cannot read the actual words. Here, no encryption broke because none was even attempted. Once the attackers grabbed the databases and admin access to the web frontend, they swapped out the homepages, posted the download links, and let the internet mirror the files via BreachForums and peer-to-peer torrents.</p>
+<blockquote><p>Reality check: storing user passwords in plain text in 2024 is not an advanced cyberattack problem. It is forgetting step one of building a website with a login button.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80" alt="Stack of newspapers representing online news and media"><figcaption>The May 2024 hack combined a loud homepage defacement with the leak of staff records, subscriber passwords, and massive mailing lists.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>No hacker group ever stepped forward to claim credit, so the attacker's real identity remains unknown. Still, you do not need a detective badge to read the motive. Nobody held the data for ransom or tried to auction it quietly for cash. Replacing two right-wing media homepages with a mock letter over a trans pride flag and dumping staff home addresses alongside subscriber lists is textbook politically motivated hacktivism aimed at public embarrassment and disruption.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>The defaced pages stayed live for roughly an hour before staff pulled them down and threw up temporary maintenance screens. After that, both publications and their web vendor went mostly radio silent when cybersecurity reporters reached out for comment. Meanwhile, the leaked archives spread across BreachForums (just days before the FBI seized that forum in mid-May 2024) and onto BitTorrent networks. Once a file hits public torrents, there is no "unsend" button: thousands of copies live on indefinitely. Researchers at SpyCloud also noted that some subscriber accounts used work or government email addresses alongside reused passwords, turning a media site leak into a wider credential headache.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Use the lookup tool above to check if your email appears in this collection. Remember that if you never signed up for The Post Millennial, a hit most likely means your address was swept into one of the huge third-party political mailing lists bundled into the dump. Still, take the right steps for your situation:</p>
+<ul>
+<li><strong>If you had a subscriber account, change that password everywhere immediately.</strong> Because subscriber passwords were stored in plain text, assume anyone with the file can read yours right now. Never reuse it on another site.</li>
+<li><strong>Watch for political or media phishing.</strong> With names, emails, phone numbers, and physical addresses in the mailing lists, scammers can send targeted donation pleas, fake subscription renewals, or outrage-bait links.</li>
+<li><strong>If you were a contributor or staff member, lock down physical privacy.</strong> Because home addresses and IPs were exposed in permanent torrent copies, consider scrubbing your address from public data brokers and checking local voter or property privacy protections.</li>
+<li><strong>Turn on two-factor authentication (2FA) on your main inbox.</strong> Even if an attacker has an old reused password from this dump, 2FA stops them from waltzing into your email or social accounts.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/ThePostMillennial">Have I Been Pwned: The Post Millennial Data Breach</a></li>
+<li><a href="https://cyberscoop.com/the-post-millennial-human-events-defaced-hacked/">CyberScoop: The Post Millennial and Human Events websites hacked and defaced</a></li>
+<li><a href="https://spycloud.com/">SpyCloud Research Analysis of The Post Millennial Leak (May 2024)</a></li>
+</ul>

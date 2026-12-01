@@ -1,30 +1,36 @@
-<!-- {"timeline":[["2026-08-12","Breach date (HIBP)"],["2026-08-14","Claim logged by Ransomware.live"],["2026-10-12","Added to HIBP"]]} -->
+<!-- {"timeline":[["2026-08-12","Breach date (HIBP)"],["2026-08-14","ShinyHunters claim logged"],["2026-08-17","Lawyers open inquiry"],["2026-10-12","Leak added to HIBP"]]} -->
 <h2 id="story">What happened</h2>
-<p>Imagine you work in human resources and a health company's sales team once added you to its list of possible customers. Or imagine you belong to a health plan in Brazil. Either way, your details sat in records that a criminal group later posted online.</p>
-<p>Sharecare is a digital health company. The breach checking service Have I Been Pwned, or HIBP, says ShinyHunters targeted Sharecare in August 2026. It calls this a "pay or leak" extortion campaign. The group later published data it said came from Sharecare's systems. HIBP counted about 318,000 unique email addresses in it.</p>
-<p>Most of the data, HIBP says, was B2B sales and marketing records. B2B means business to business: these were records about people at other organisations that Sharecare might sell to. They held names, job titles, employers, phone numbers and physical addresses.</p>
-<p>A small part of the file was different. HIBP says it included a small number of members of Brazilian health plans, with their dates of birth, genders, marital statuses and CPF numbers. A CPF is a Brazilian taxpayer identification number, which is why HIBP lists government issued IDs among the data types. HIBP does not say how many plan members were affected, and we found no other source that describes this part of the data.</p>
-<h2 id="how">How it happened</h2>
-<p>Sharecare has not said publicly how this data was obtained. We found no statement from it about the ShinyHunters claim.</p>
-<p>The only early detail comes from the attackers. According to ClassAction.org, the dark web monitoring site Ransomware.live logged a ShinyHunters post on 14 August 2026. In it, the group claimed to have exposed more than 3.4 million Salesforce records with personal information. Salesforce is a service companies use to keep track of customers and sales contacts. That is the group's claim. No source we found confirms it or explains how anyone reached the data.</p>
-<p>The group's figure of 3.4 million records is much larger than HIBP's count of about 318,000 email addresses. Nothing we read accounts for the difference.</p>
-<h2 id="motive">Why it happened</h2>
-<p>ShinyHunters makes money by threatening to publish what it steals unless the victim pays. HIBP's record says the data was published after that kind of demand. How much the group asked Sharecare for has not been reported. Nothing we read explains why Sharecare was chosen.</p>
-<h2 id="outcome">What happened next</h2>
-<p>Lawyers working with ClassAction.org began looking into the claim, according to a page it posted on 17 August 2026. That page now says their work has ended, and it names no lawsuit.</p>
-<p>HIBP added the data on 12 October 2026.</p>
-<p>Sharecare has also published a notice about an incident at its Health Data Services unit. That unit handles medical records requests for health providers. It says an unauthorized person got into its network on 17 July 2026 and copied a limited number of files. The notice says those files held names, addresses, medical and insurance information, and in a few cases Social Security numbers. It does not name any attacker. No source we read says whether that incident is connected to the ShinyHunters data. The data types in the notice also differ from the ones HIBP lists.</p>
-<h2 id="for-you">What it means for you</h2>
+<p>If you are an HR manager who once sat through a wellness pitch, or a patient enrolled in a health plan in Brazil, your personal details had a rough August in 2026. Sharecare is a digital health company that builds wellness apps, health coaching platforms, and clinical data tools for employers and insurers. In mid-August 2026, the extortion group ShinyHunters claimed it had raided Sharecare's systems and later posted a stash of stolen records online.</p>
+<p>When Have I Been Pwned (HIBP) indexed the dump in October 2026, it counted <strong>318,185 unique email addresses</strong>. That is about the size of Pittsburgh or Orlando. Most of the dataset turned out to be B2B (business-to-business) sales and marketing records: names, job titles, employers, work phone numbers, and physical addresses of people Sharecare's sales team wanted to pitch.</p>
+<p>Tucked inside the same dump, however, was a much more sensitive slice. HIBP reported that a smaller group of records belonged to members of Brazilian health plans, exposing their dates of birth, genders, marital statuses, and <strong>CPF numbers</strong> (Brazil's national taxpayer ID, roughly equivalent to a U.S. Social Security number). HIBP did not publish an exact count of how many Brazilian plan members were caught in that subset, and no passwords or bank cards appeared in the leak.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Sharecare never publicly explained how this data walked out the door, and in fact issued no public statement about the ShinyHunters claim at all. So we are stuck reading the only clue on the table, which came from the attackers themselves.</p>
+<p>According to ClassAction.org, the dark web tracker Ransomware.live logged a ShinyHunters post on August 14, 2026, bragging that the group had stolen more than <strong>3.4 million Salesforce records</strong> containing personal information. Salesforce is the giant cloud Rolodex companies use to manage leads, sales pipelines, and customer profiles. If you imagine a company's entire sales floor dumping its sticky notes, business cards, and client spreadsheets into one cloud folder, that is Salesforce.</p>
+<blockquote><p>ShinyHunters claimed 3.4 million records while HIBP found 318,185 unique emails, proving once again that hackers count database rows the way fishermen measure fish.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Analytics dashboards and data charts glowing on a laptop screen"><figcaption>A single cloud CRM like Salesforce can hold both harmless sales leads and highly sensitive government IDs in the same environment.</figcaption></figure>
+<p>No independent source has confirmed whether the attackers phished a Salesforce login, abused a third-party integration, or slipped through a misconfigured permission. And nobody has explained the giant gap between 3.4 million claimed rows and 318,185 unique emails, though CRM databases are famously packed with duplicate leads, activity logs, and rows without email addresses.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>Once again, the name on the ransom note was <strong>ShinyHunters</strong>. Their playbook in August 2026 was simple: break into corporate cloud platforms, grab whatever customer or sales databases looked valuable, and threaten to dump everything unless the company wired a ransom.</p>
+<p>How much money ShinyHunters demanded from Sharecare was never made public, and there is no evidence Sharecare was targeted for any political or personal reason. It simply had a lucrative cloud database at the wrong time. As with their other campaigns, the actual people typing behind the ShinyHunters mask remain unidentified.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Whatever happened behind closed doors, Sharecare did not make the dump go away. ShinyHunters published the data anyway, and HIBP added the 318,185 verified addresses on October 12, 2026. Attorneys via ClassAction.org opened an investigation page on August 17, 2026, which was later marked completed with no lawsuit announced.</p>
+<p>To make things slightly more confusing for anyone Googling Sharecare, the company <em>did</em> post an official breach notice for a separate unit called Health Data Services (HDS). That incident involved unauthorized network access on July 17, 2026, exposing medical and insurance files and some Social Security numbers. No source links the July HDS intrusion to the August ShinyHunters Salesforce dump, and the data types do not match, meaning Sharecare simply had a spectacularly bad summer.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Check both your work email and personal email using the <strong>MyRecon lookup tool above</strong>. If Sharecare appears in your results, focus on the exact details exposed:</p>
 <ul>
-<li><strong>Check the inbox you use for vendors.</strong> Most records here are B2B sales contacts. Enter your work email at haveibeenpwned.com.</li>
-<li><strong>Brazilian plan members: watch your CPF.</strong> Your CPF, date of birth and name appear together in this data, according to HIBP. Check with your bank and credit services for any account or loan you did not open.</li>
-<li><strong>Your work details travel together.</strong> Name, employer, job title, phone and office address sit side by side in this file. A caller who knows all five is not proof of who they are.</li>
-<li><strong>No login details.</strong> Passwords and card numbers are absent from HIBP's list for this breach.</li>
-<li><strong>Got a letter about medical records?</strong> Sharecare says it mailed letters to people affected by the Health Data Services incident. Its notice lists a helpline: 1-888-941-6999.</li>
+<li><strong>Brazilian health plan members: guard your CPF.</strong> Because CPF numbers appeared alongside full names and dates of birth, monitor your bank accounts, credit bureau records (like Serasa), and tax portals for loans or accounts opened without your consent.</li>
+<li><strong>Treat weirdly specific sales or HR calls with skepticism.</strong> Your name, employer, job title, phone number, and office address sit together in this file. Someone reciting all five on the phone is not proving they work with your company.</li>
+<li><strong>No password panic required.</strong> HIBP found no passwords or payment cards in this dump, so phishing and identity fraud are the real risks rather than direct account hacking.</li>
+<li><strong>Check your mailbox for an HDS letter.</strong> If you received a mailed letter from Sharecare's Health Data Services unit about medical records, that is the separate July 2026 incident; Sharecare's official notice lists a dedicated helpline at 1-888-941-6999.</li>
 </ul>
+
 <h2 id="story-sources">Sources</h2>
 <ul>
-<li><a href="https://haveibeenpwned.com/Breach/Sharecare">Have I Been Pwned: Sharecare Data Breach</a>. Supports: August 2026 ShinyHunters extortion, about 318,000 unique emails, mostly B2B sales and marketing records, Brazilian health plan members with dates of birth, genders, marital statuses and CPF numbers, data types, added 12 October 2026. Read 1 December 2026.</li>
-<li><a href="https://www.classaction.org/data-breach-lawsuits/sharecare-august-2026">ClassAction.org: Sharecare Data Breach?</a>. Supports: Ransomware.live post of 14 August 2026, claim of 3.4 million Salesforce records, attorney investigation posted 17 August and later finished, no lawsuit mentioned. Read 1 December 2026.</li>
-<li><a href="https://www.sharecare.com/hds/cybersecurity">Sharecare: HDS Cybersecurity, Notice of data security incident</a>. Supports: separate Health Data Services incident, 17 July 2026 access, files copied, data types, no attacker named, helpline number. Read 1 December 2026.</li>
+<li><a href="https://haveibeenpwned.com/Breach/Sharecare">Have I Been Pwned: Sharecare Data Breach</a></li>
+<li><a href="https://www.classaction.org/data-breach-lawsuits/sharecare-august-2026">ClassAction.org: Sharecare Data Breach Investigation</a></li>
+<li><a href="https://www.sharecare.com/hds/cybersecurity">Sharecare: HDS Cybersecurity Notice of Data Security Incident</a></li>
 </ul>

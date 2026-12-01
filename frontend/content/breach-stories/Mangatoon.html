@@ -1,0 +1,38 @@
+<!-- {"timeline":[["2022-05-13","MangaToon database breached"],["2022-05-14","Credentials quietly rotated"],["2022-07-06","Added to Have I Been Pwned"]]} -->
+<h2 id="story">What happened</h2>
+<p>If you spent late nights scrolling webcomics, romance manhwa, or serialized fantasy on your phone, there is a solid chance you installed MangaToon. Based in Hong Kong, the app built a massive global audience of mostly teen and young-adult readers who just wanted the next chapter before bed.</p>
+<p>In May 2022, MangaToon's backend turned into an all-you-can-eat buffet for a hacker. Roughly <strong>23,040,238 subscriber accounts</strong> were pulled out of its database. That is more people than live in the entire state of Florida, all exposed because they signed up to read comics. Worse still, this was not just a bare list of email addresses: the leak dumped real names, usernames, genders, avatars, email addresses, passwords stored as salted MD5 hashes, social media profile IDs, and the authentication tokens used for social logins.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Sometimes cyberattacks involve months of spy-movie zero-day exploits. Other times, someone leaves the front door unlocked with a sticky note on the handle. According to security reporting by BleepingComputer and details shared by the attacker, MangaToon's Elasticsearch database was sitting exposed on the open internet, guarded by one of the weakest passwords in human history: literally the word <em>"password"</em>.</p>
+<p>Once inside, the attacker grabbed two things that made this breach sting way more than average. First, MangaToon hashed user passwords with salted MD5. While adding a salt stops one lazy lookup table from cracking everyone at once, MD5 is a relic from the 1990s that modern graphics cards chew through at absurd speeds. Any common password in that dump is basically toast.</p>
+<p>Second, plenty of mobile readers never even created a MangaToon password: they tapped "Continue with Google" or "Continue with Facebook." MangaToon stored those social login auth tokens right in the database. An auth token is like a temporary hotel keycard that lets an app act on behalf of your social account without needing your password.</p>
+<blockquote><p>Reality check: protecting 23 million users with the literal password "password" and 1990s MD5 hashing is like locking a bank vault with a twist-tie from a loaf of bread.</p></blockquote>
+<figure>
+<img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80" alt="Stack of open books and comic pages representing online manga reading">
+<figcaption>Millions of readers signed into MangaToon with social accounts, meaning their login tokens and linked profiles were swept up alongside weak password hashes.</figcaption>
+</figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>The breach was claimed by <strong>pompompurin</strong>, the same high-profile hacker and forum administrator who ran BreachForums and made a habit of hunting down hilariously misconfigured corporate servers. According to pompompurin's account, they did not even set out to ransom MangaToon: they downloaded the database on May 13, 2022, and emailed the company to warn them that their server was wide open.</p>
+<p>Why do hackers grab 23 million comic-reader records if they are not demanding a ransom? Street cred on leak forums, leverage, and sheer curiosity about how badly big apps secure their infrastructure. Even when the original finder does not extort the company, once a 23-million-row database starts circulating online, other scammers are happy to monetize it.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>MangaToon's crisis-communication strategy can be summarized in one word: ghosting. After being warned about the exposed server, the company quietly changed its database credentials, plugged the hole, and then went completely radio silent. Have I Been Pwned noted that MangaToon ignored multiple attempts to make contact, never issued a public breach notice, and never forced a global password reset or token revocation for its users.</p>
+<p>Because MangaToon refused to speak up, HIBP loaded the 23 million records on July 6, 2022, so readers could at least find out for themselves. When a company pretends a breach never happened, the entire cleanup job falls straight onto you.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Run your email address through the lookup tool above right now, especially if you used MangaToon on an old phone years ago. If your email pops up, take these four steps:</p>
+<ul>
+<li><strong>Revoke MangaToon from your social logins:</strong> Go into your Google, Facebook, or Apple "Connected Apps" / "Third-Party Access" settings and kick MangaToon off the list so leaked auth tokens are dead on arrival.</li>
+<li><strong>Change your password everywhere you reused it:</strong> Because MangaToon used salted MD5, treat your MangaToon password as cracked. Switch to a unique password on MangaToon and any other site where you used the same one.</li>
+<li><strong>Check your pseudonym overlap:</strong> The leak tied MangaToon usernames and avatars to real social media identities. If you used a private handle you wanted kept separate from your real name, assume that bridge is burned.</li>
+<li><strong>Ignore sketchy comic-app emails:</strong> With names, emails, and genders in the wild, expect fake "your MangaToon VIP pass is expiring" phishing messages trying to steal your payment card.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Mangatoon">Have I Been Pwned: Mangatoon Data Breach</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/mangatoon-data-breach-exposes-23-million-user-accounts/">BleepingComputer: MangaToon data breach exposes 23 million user accounts</a></li>
+<li><a href="https://heimdalsecurity.com/blog/mangatoon-data-breach-23-million-users-affected/">Heimdal Security: MangaToon Data Breach Analysis</a></li>
+</ul>

@@ -1,0 +1,33 @@
+<!-- {"timeline":[["2023-12-01","Attackers first breach NPD systems"],["2024-04-09","USDoD lists 2.9B rows for $3.5M"],["2024-08-06","Fenice leaks 2.7B records for free"],["2024-08-13","134M emails added to HIBP"],["2024-10-02","Parent firm files Chapter 11 bankruptcy"]]} -->
+<h2 id="story">What happened</h2>
+<p>In August 2024, half the internet panicked over a viral headline claiming hackers had stolen the personal records of "3 billion people." Take a quick breath: there are not 3 billion people living in the United States, Canada, and the UK combined. What actually leaked was roughly 2.7 to 2.9 billion messy database rows belonging to National Public Data (NPD), a Florida-based background-check company run by Jerico Pictures, Inc.</p>
+<p>Because NPD tracked people's address histories over decades, one person could easily show up ten or twenty times across different rows. When Have I Been Pwned (HIBP) filtered the partial datasets that contained email addresses, it found 133,957,569 unique emails alongside names, dates of birth, genders, phone numbers, physical addresses, and U.S. Social Security numbers (SSNs). Security researchers estimated the wider dump contained roughly 272 million unique SSNs. The creepiest part? Almost nobody in those files ever signed up for National Public Data. It was a data broker that scraped and bought your life history behind your back, sold background checks on you, and then dropped the whole filing cabinet on the sidewalk.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>According to NPD's own later disclosure, intruders slipped into its network as early as December 2023 and quietly siphoned out data over the next several months. Imagine a shady warehouse storing millions of folders with everyone's Social Security numbers, old addresses, and relatives' names, apparently guarded with the digital equivalent of a screen door. Researchers who inspected NPD's infrastructure also noticed sloppy web practices, including a sister site that briefly exposed plaintext admin credentials in a public archive.</p>
+<p>HIBP marks this breach as "unverified" in the technical sense because the raw files were chaotic, full of outdated addresses, deceased individuals, and formatting quirks, making it hard to validate every single row. Even so, millions of people checked their own records and confirmed that real, active Social Security numbers and past home addresses were sitting right there in plain sight.</p>
+<blockquote><p>Reality check: you cannot "delete your account" with a company you never knew existed. Data brokers collect your identity without asking, profit from it, and leave you to clean up the mess when they get robbed.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Analytics dashboard displaying dense datasets and charts"><figcaption>National Public Data aggregated billions of historical address and identity rows from public and commercial records before losing control of the database.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>Two cybercrime forum regulars turned this into a summer blockbuster. First, in April 2024, a notorious data broker using the alias "USDoD" posted the 2.9-billion-row database for sale on a hacking forum with an eye-watering $3.5 million price tag. That is pure cash-grab cybercrime: Social Security numbers plus birthdates and address histories are gold for credit fraud and tax scams.</p>
+<p>Then came the hacker-forum drama. When other criminals got their hands on copies of the trove, a rival user going by "Fenice" leaked a massive 2.7-billion-row file completely for free in August 2024, blowing the lid off the story and guaranteeing that every petty scammer with an internet connection could grab a copy.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>National Public Data stayed quiet for months until the free leak forced its hand in August 2024, when it finally posted a brief breach notice admitting a "third-party bad actor" had stolen records. Federal class-action lawsuits flooded in faster than the company's lawyers could read them. Faced with the impossible cost of paying for lawsuits and credit monitoring for hundreds of millions of Americans, NPD's parent company, Jerico Pictures, Inc., threw in the towel and filed for Chapter 11 bankruptcy in Florida on October 2, 2024. The business effectively collapsed under the weight of its own breach.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Check your email in the lookup tool above, though keep in mind that many rows in the main NPD dump did not include email addresses at all, so if you live in the United States, it is smart to assume your SSN and old addresses could be circulating. You cannot change your Social Security number like a password, so focus on locking down what thieves can do with it:</p>
+<ul>
+<li><strong>Freeze your credit at all three U.S. bureaus.</strong> Placing a security freeze with Equifax, Experian, and TransUnion is completely free and stops anyone from opening new credit cards or loans in your name, even if they have your SSN and birthday.</li>
+<li><strong>Get an IRS Identity Protection PIN (IP PIN).</strong> A credit freeze does not stop tax-refund fraud. Setting up a free IP PIN with the IRS blocks scammers from filing a fake tax return using your SSN.</li>
+<li><strong>Check your medical and benefits statements.</strong> Exposed SSNs and dates of birth are also used for medical identity fraud, so glance over insurance claims for visits or prescriptions you do not recognize.</li>
+<li><strong>Ignore scary "urgent" calls quoting your old address.</strong> Because NPD stored years of address history, a scammer reading your childhood street address or birthday proves nothing about who they are.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/NationalPublicData">Have I Been Pwned: National Public Data</a></li>
+<li><a href="https://en.wikipedia.org/wiki/2024_National_Public_Data_breach">Wikipedia: 2024 National Public Data breach</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/national-public-data-files-for-bankruptcy-after-massive-data-breach/">BleepingComputer: National Public Data files for bankruptcy after massive data breach</a></li>
+</ul>

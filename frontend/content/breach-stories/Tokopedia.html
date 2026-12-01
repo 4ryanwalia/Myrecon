@@ -1,0 +1,37 @@
+<!-- {"timeline":[["2020-04-17","Tokopedia user database breached"],["2020-05-02","15M rows posted free; added to HIBP"],["2020-05-03","Full 91M dataset listed for $5,000"],["2020-07-02","Extra 76M rows added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>If you live in Indonesia, you do not just "sometimes use" <strong>Tokopedia</strong>. It is the country's biggest online shopping marketplace, essentially Indonesia's answer to Amazon, where tens of millions of people buy everything from phone chargers to groceries. In April 2020, Tokopedia suffered a massive breach that spilled <strong>91 million user records</strong> onto the dark web, including <strong>71,443,698 unique email addresses</strong>.</p>
+<p>Think about the scale of that number: 71 million unique accounts in a single country means a huge chunk of Indonesia's entire internet-using population got hit at once. Alongside email addresses, the stolen database exposed full names, genders, dates of birth, and hashed passwords. At that size, a breach stops looking like a corporate tech glitch and starts looking like a leaked national census.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Tokopedia never published a detailed technical breakdown of how the intruder broke into its servers in April 2020, confirming only that there had been an unauthorized attempt to steal user data. What security analysts could inspect directly, however, was the leaked database itself, and one choice stood out immediately: Tokopedia stored passwords using <strong>SHA2-384 hashes</strong>.</p>
+<p>Now, "SHA2-384" sounds super futuristic and secure, like the name of a stealth fighter jet. In reality, it is the wrong tool for storing passwords. SHA-2 algorithms are engineered to be <em>fast</em>, which is great for checking whether a file download got corrupted, and terrible for protecting passwords. Proper password-hashing algorithms like bcrypt or Argon2 are deliberately designed to be slow so hackers cannot test billions of guesses per second on high-end graphics cards. Using a fast hash for passwords is like building a bank vault out of titanium and then putting a 4-digit luggage lock on the front door.</p>
+<blockquote><p>A scary-sounding algorithm name like SHA2-384 does not save you if a teenager with a gaming GPU can test millions of common passwords against it before lunch.</p></blockquote>
+<figure>
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80" alt="Online shopping checkout on a smartphone and card terminal">
+<figcaption>The April 2020 Tokopedia breach exposed 71.4 million unique shoppers' names, birth dates, genders, and SHA2-384 password hashes.</figcaption>
+</figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>The hacker behind the Tokopedia leak went by the handle <strong>Whysodank</strong>, who later became closely associated with the notorious <strong>ShinyHunters</strong> data-breach collective. The playbook was pure cybercrime retail: first, drop a free sample of 15 million rows on RaidForums on 2 May 2020 to prove the data was genuine (and even ask forum members for help cracking the SHA2-384 hashes). One day later, list the full 91-million-record database on the Empire Market dark web bazaar for $5,000.</p>
+<p>Five thousand dollars for 91 million people's personal details works out to roughly $0.00005 per person. That is not a high-stakes heist; that is a clearance-bin fire sale designed to move stolen data fast and build underground street cred.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Tokopedia confirmed the incident, assured shoppers that payment details and e-wallet balances (such as OVO and credit cards) remained encrypted and safe, and urged users to change their passwords. In July 2020, an additional 76 million rows reached Have I Been Pwned, bringing the searchable total to 71.4 million unique email addresses. That two-stage release meant plenty of shoppers who checked their email in May 2020 and breathed a sigh of relief were actually sitting in the July dump all along.</p>
+<p>The breach also sparked fierce public backlash and legal pressure in Indonesia. Consumer advocacy groups filed a lawsuit against Tokopedia and Indonesia's Ministry of Communication and Informatics, accelerating national debate around stronger personal data protection laws in the country.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Run your email address through the lookup tool above, especially if you only checked back in May 2020 and never re-checked after the larger July 2020 drop.</p>
+<ul>
+<li><strong>Change your password everywhere it was reused:</strong> Because SHA2-384 is fast to brute-force, assume any short, common, or dictionary-based password from 2020 was cracked years ago.</li>
+<li><strong>Lock down your marketplace account:</strong> Turn on two-factor authentication (2FA) and check any linked e-wallets or saved payment cards inside Tokopedia.</li>
+<li><strong>Ignore fake order and customer-support messages:</strong> Scammers love pairing real names and emails from e-commerce leaks with fake "your package is held" or "verify your Tokopedia refund" links.</li>
+<li><strong>Guard your date of birth:</strong> Unlike a password, your name, gender, and birthday never expire, and banks or call centers still treat a birth date as identity verification. Add extra PINs or verbal passcodes where your bank allows them.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Tokopedia">Have I Been Pwned: Tokopedia Data Breach</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/hacker-leaks-15-million-records-from-tokopedia-indonesian-unicorn/">BleepingComputer: Hacker leaks 15 million records from Tokopedia, Indonesian unicorn</a></li>
+<li><a href="https://www.zdnet.com/article/hacker-leaks-data-of-91-million-tokopedia-users/">ZDNet: Hacker leaks data of 91 million Tokopedia users</a></li>
+</ul>

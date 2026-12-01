@@ -1,0 +1,38 @@
+<!-- {"timeline":[["2021-04-08","500M scraped profiles listed"],["2021-06-22","700M profile archive advertised"],["2021-09-15","Full 187GB dump leaked free"],["2021-10-02","125.6M emails added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>First things first, let us get the biggest myth out of the way: <strong>this was not a hack of LinkedIn's private servers.</strong> Nobody broke into Microsoft's vault or stole your secret LinkedIn password. Instead, during the first half of 2021, data scrapers went on an industrial-scale harvesting spree across LinkedIn's public profiles and packaged the results for hacking forums.</p>
+<p>The numbers were dizzying. In April 2021, a seller advertised 500 million scraped LinkedIn profiles. Two months later, another listing popped up claiming 700 million profiles, which was over 90% of LinkedIn's entire user base at the time. When Have I Been Pwned (HIBP) cleaned up the massive corpus and loaded it on October 2, 2021, it boiled down to roughly 400 million records containing <strong>125,698,496 unique email addresses</strong> (basically the entire population of Japan, sorted by job title and resume).</p>
+<p>Alongside those 125.6 million emails sat full names, job titles, education levels, genders, geographic locations, and links to other social media profiles. No passwords, no private DMs, and no credit cards were in the mix, just the professional bio you posted to impress recruiters, vacuumed up at global scale.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Think of LinkedIn like a giant public bulletin board where people pin their resumes. One recruiter walking by and reading your resume is normal. A swarm of automated bots abusing LinkedIn's API and public profile pages to photograph 700 million resumes and blend them with outside contact lists is scraping.</p>
+<p>The scrapers automated requests to pull publicly viewable profile fields and enriched them with data already circulating from other websites. LinkedIn quickly pointed out that no private member data was breached, which is technically true and also slightly misses the point. You made your profile public so one human hiring manager could look you up, not so a scammer could filter 125.6 million people by "Senior Finance Manager in Chicago" in two seconds flat.</p>
+<blockquote><p>Reality check: "public" and "harmless" are not synonyms. Scale turns a harmless online resume into a precision-guided phishing directory.</p></blockquote>
+<figure>
+<img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&fit=crop&w=1200&q=80" alt="Smartphone displaying social networking icons representing public profile scraping">
+<figcaption>Automated scrapers harvested hundreds of millions of public LinkedIn profiles in 2021, bundling 125.6 million unique email addresses with job titles and education histories.</figcaption>
+</figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>Pure profit, followed by forum clout. In April 2021, an unnamed forum seller offered the 500-million-profile set for a four-figure sum. By June 2021, a user calling themselves <strong>TomLiner</strong> put the 700-million-profile archive up for sale, reportedly asking around $5,000 and dropping a million-record sample to prove it was real.</p>
+<p>Nobody knows TomLiner's real-world identity or whether they built the scraper themselves or just flipped someone else's haul. Once buyers realized the data was valuable for spam, recruiter scams, and spear-phishing, it bounced around underground marketplaces until the whole 187GB archive leaked for free via torrent files in September 2021.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>LinkedIn's PR team stayed firmly on message: "This was not a LinkedIn data breach, and no private member account data from LinkedIn was included in what we've been able to review." They reminded everyone that scraping violates their Terms of Service and pledged to keep fighting scrapers in court and with technical rate limits.</p>
+<p>For regular users, though, the distinction between "breached" and "scraped" did not stop the spam wave. Because the archive is now free and widely circulated, it keeps getting recycled into fresh phishing campaigns years later.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Type your email address into the lookup tool above to check if your profile was swept up in the 125.6 million emails indexed from this scrape. If you are listed, here is what actually helps:</p>
+<ul>
+<li><strong>Be suspicious of "dream job" emails:</strong> Scammers use your leaked job title, education level, and city to send hyper-specific recruiter pitches. Watch out for fake interview links or "coding/skills tests" that ask you to run a downloaded file.</li>
+<li><strong>Lock down your public LinkedIn visibility:</strong> You cannot un-scrape 2021, but you can shrink your footprint for the next bot wave. Open LinkedIn's Visibility settings and restrict what people outside your network and search engines can see.</li>
+<li><strong>Skip the panic password reset (unless you reuse passwords):</strong> No passwords were exposed in this scrape. Still, turning on two-factor authentication (2FA) on LinkedIn stops anyone from using your email to try credential-stuffing attacks.</li>
+<li><strong>Watch for fake colleague messages:</strong> Because your workplace history and social links are mapped together, double-check any sudden email from a "coworker" asking for favors, gift cards, or urgent logins.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/LinkedInScrape">Have I Been Pwned: LinkedIn Scraped Data (2021)</a></li>
+<li><a href="https://therecord.media/scraped-data-of-700-million-linkedin-users-leaked-online-for-free">The Record: Scraped data of 700 million LinkedIn users leaked online for free</a></li>
+<li><a href="https://news.linkedin.com/2021/april/an-update-from-linkedin">LinkedIn Official Statement: An Update From LinkedIn (April 2021)</a></li>
+</ul>

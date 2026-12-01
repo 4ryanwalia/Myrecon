@@ -1,0 +1,36 @@
+<!-- {"timeline":[["2025-10-02","Unauthorized access detected"],["2025-10-10","Canadian Tire discloses breach"],["2026-02-25","38.3M emails added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>If you live in Canada, Canadian Tire is basically a rite of passage. You walk in for windshield washer fluid and walk out with a waffle iron, hockey tape, and a patio chair you definitely did not plan to buy. Under the Canadian Tire Corporation umbrella sit several other big retail banners too, including SportChek, Mark's (L'Equipeur), and Party City. In October 2025, all of those storefronts collided in one massive e-commerce breach.</p>
+<p>On 2 October 2025, unauthorized attackers got into a shared online shopping database and walked out with nearly 42 million records. When Have I Been Pwned (HIBP) indexed the dump in February 2026, it counted <strong>38,306,562 unique email addresses</strong>. To put that number in perspective, Canada's entire population is around 41 million people. That is basically one leaked record for almost every person in the country, plus a few tourists who bought a winter jacket at SportChek.</p>
+<p>The exposed rows included names, email addresses, phone numbers, physical addresses, genders, and passwords. For a smaller slice of accounts, dates of birth and partial credit card details (card type, expiry date, and masked numbers like the last four digits on a paper receipt) were also in the mix.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Canadian Tire confirmed that an unauthorized party accessed an e-commerce database supporting its online stores, though the company has not published a step-by-step technical post-mortem explaining the exact lock the intruder picked. Did they slip in through a misconfigured server, a stolen vendor login, or an unpatched web bug? Canadian Tire kept those details behind closed doors.</p>
+<p>To give credit where it is due, Canadian Tire did get one major engineering choice right: passwords were stored as <strong>PBKDF2 hashes</strong>. Think of a regular weak hash like locking your diary with a cheap luggage padlock that a thief can snap in two seconds. PBKDF2 is more like a heavy safe that forces anyone guessing a password to wait through thousands of deliberate mathematical rounds per try. Even with the stolen database in hand, cracking decent PBKDF2 passwords takes serious time and computing power.</p>
+<p>The real problem is everything sitting next to those hashed passwords. A scammer does not need your password or your full 16-digit card number to ruin your afternoon. When they know your name, home address, birthday, card type, expiry date, and last four digits, they have a ready-made script to sound 100% legit on the phone.</p>
+<blockquote><p>Masked credit card numbers cannot buy anything online, but they can buy something even better for a scammer: your instant trust on a fake "fraud alert" phone call.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80" alt="Parked car representing Canadian Tire retail and automotive customers"><figcaption>One shared e-commerce database meant shoppers across Canadian Tire, SportChek, Mark's, and Party City were swept into the same 38.3 million email breach.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>Nobody has publicly taken credit for the Canadian Tire hack, and neither the company nor law enforcement has named a culprit. No flashy ransomware gang stepped onto a leak site to brag about it, and no forum handle became famous overnight for auctioning it off.</p>
+<p>Still, the motive behind stealing 42 million retail profiles is not exactly a mystery. Fresh, detailed profiles from a wealthy consumer market are prime fuel for phishing campaigns, fake delivery texts, warranty scams, and identity fraud. Even if the passwords are hard to crack, a database packed with real names, phone numbers, and partial card details sells well in underground markets because it turns lazy spam into scary, personalized social engineering.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Canadian Tire disclosed the incident in October 2025 and moved quickly to draw a reassuring boundary around what was <em>not</em> touched: in-store cash registers, Canadian Tire Bank accounts, and Triangle Rewards loyalty points were all reported as unaffected. That is genuinely good news, since loyalty points are usually the first thing attackers drain when they break into a retailer.</p>
+<p>Still, there was a four-month gap between the October 2025 breach and February 2026, when the dataset finally landed on Have I Been Pwned and everyday shoppers could easily verify whether their email was inside. Predictably, the sheer scale of the leak also drew legal attention in Canada, with privacy lawyers eyeing potential class-action claims over how a single shared database exposed tens of millions of accounts at once.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Use the lookup tool at the top of this page to check any email address you have ever typed into Canadian Tire, SportChek, Mark's, or Party City. If you get a hit, here is what actually helps:</p>
+<ul>
+<li><strong>Treat "card confirmation" calls and texts as hostile:</strong> If someone calls claiming there is a problem with your Canadian Tire order, tire warranty, or Visa ending in four specific digits, hang up. Knowing your last four digits and expiry date only proves they read this leak.</li>
+<li><strong>Rotate reused passwords anyway:</strong> PBKDF2 hashing protects strong passwords well, but if you used a short or common password like "MapleLeafs123" on Canadian Tire and anywhere else, change it on every other site and turn on two-factor authentication (2FA).</li>
+<li><strong>Lock down accounts that use birthday verification:</strong> Because dates of birth and physical addresses were exposed for a subset of users, ask your mobile carrier or bank to add a verbal PIN instead of relying on your birthday and postal code to prove who you are.</li>
+<li><strong>Watch for fake delivery and refund links:</strong> Scammers love pairing real home addresses with "your parcel is delayed" text messages. Always check orders by typing the retailer's web address yourself, never through a link in an email or SMS.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/CanadianTire">Have I Been Pwned: Canadian Tire Data Breach</a> (38,306,562 unique email addresses, October 2025 breach date, PBKDF2 password hashes, exposed data classes, added 25 February 2026).</li>
+<li><a href="https://www.canadiantire.ca/">Canadian Tire Corporation</a> (Retail banners covered by the shared e-commerce platform and customer disclosure details).</li>
+<li><a href="https://www.securityweek.com/">SecurityWeek coverage of the October 2025 Canadian Tire e-commerce breach</a> (Scope across Canadian Tire, SportChek, Mark's, and Party City banners).</li>
+</ul>

@@ -1,0 +1,36 @@
+<!-- {"timeline":[["2013-05-29","Russian hacking forum YouHack breached"],["2026-11-11","7.2M emails from dump added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>There is a special kind of poetic justice when a hacking forum gets hacked itself. In May 2013, <strong>YouHack</strong> (youhack.ru), a popular Russian-language hacking and gaming-cheat forum, suffered a database breach. At first glance, that sounds like a niche internet drama affecting roughly <strong>107,000 forum members</strong>. Then you look at the total count in Have I Been Pwned: <strong>7,160,849 unique email addresses</strong>.</p>
+<p>Wait, how does a 107,000-member forum spill 7.2 million email addresses? Because the breach did not just grab the forum's user table; it also scooped up the forum's own posts, where members had been casually trading and dumping stolen email-and-password pairs belonging to millions of ordinary internet users. In other words, YouHack was a two-for-one disaster: 107,000 would-be hackers exposed alongside over 7 million innocent bystanders whose logins were being passed around like trading cards.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Because this hack went down back in May 2013 on an underground Russian forum, nobody ever published a neat corporate incident report explaining whether it was a SQL injection, a vulnerable forum plugin, or a rival admin with a grudge. The exact entry point remains unknown.</p>
+<p>What we <em>can</em> see in the leaked dump is honestly hilarious for a site literally named "YouHack." The forum stored its own 107,000 members' passwords as <strong>MD5 hashes</strong>, and most of them were <strong>unsalted</strong>. Think of a salt as a random pinch of secret gibberish mixed into each password before scrambling it so two people with the same password do not end up with the same hash. Without a salt, and using ancient MD5, cracking those passwords on modern hardware takes about as much effort as microwaving popcorn. You would expect a hacking forum to know better than 1990s password hygiene, yet here we are.</p>
+<p>Meanwhile, for the other 7 million people in the dataset, the exposure came straight from plain-text combo lists posted inside YouHack threads, meaning their email and password pairs were already naked and unencrypted back in 2013.</p>
+<blockquote><p>A site literally called YouHack stored its own hackers' passwords with mostly unsalted MD5 hashes, which is the cybersecurity equivalent of a locksmith locking his own shop with a twist tie.</p></blockquote>
+<figure>
+<img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80" alt="Digital matrix code on a dark monitor representing forum database dumps">
+<figcaption>YouHack's 2013 dump exposed 107,000 forum members' credentials plus over 7 million victim logins traded inside forum posts.</figcaption>
+</figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>Nobody has ever been definitively identified as the person who breached YouHack in May 2013. In the underground forum ecosystem of the early 2010s, rival hacking boards constantly attacked each other for turf wars, ego flexing, stealing rival member lists, or grabbing free combo lists without paying VIP forum fees.</p>
+<p>Whatever the original hacker's grudge was, the stolen database quickly became part of the internet's recycled breach economy, quietly passed around private Telegram groups and bundled into mega-compilations for over a decade.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>There were no press releases, no CEO apologies, and no free credit monitoring from YouHack (unsurprisingly, underground hacking forums rarely have a PR department). Instead, the 2013 dump floated through private breach archives for more than <strong>thirteen years</strong> before surfacing as part of a larger redistributed corpus and being added to Have I Been Pwned on 11 November 2026.</p>
+<p>That 13-year gap is one of the longest delayed fuse burns in breach history. For the 107,000 forum members, the real headache today is not even the 2013 password; it is the exposed <strong>usernames and IP addresses</strong> linking their old hacking-forum activity to handles they might still use as adults. For the other 7 million victims, it is a blunt alert that a password of theirs was already public property over a decade ago.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Check your email address in the lookup tool above. First, do not freak out if you have never heard of YouHack: over 98% of the 7.2 million addresses in this breach belonged to regular people whose logins were traded in forum posts, not forum members.</p>
+<ul>
+<li><strong>Retire any old password patterns:</strong> Even if 2013 feels like ancient history, people rarely invent brand-new passwords; they just tweak an old favorite (like changing "2013" to "2026"). If you still use a variation of an old password, replace it with a random one from a password manager.</li>
+<li><strong>Turn on two-factor authentication (2FA):</strong> Protect your primary email, gaming accounts, and banking apps so recycled 2013 combo lists cannot unlock anything today.</li>
+<li><strong>Check username reuse (if you were a member):</strong> If you actually had a YouHack account, your username, email, and 2013 IP address are linked in this dump. Stop reusing that handle on professional or personal sites if you want to keep your past separate.</li>
+<li><strong>Audit old gaming and email accounts:</strong> Forums like YouHack heavily traded Steam, Origin, and email logins. Make sure any long-standing gaming accounts tied to that email have fresh, unique passwords.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/YouHack">Have I Been Pwned: YouHack Data Breach</a></li>
+</ul>

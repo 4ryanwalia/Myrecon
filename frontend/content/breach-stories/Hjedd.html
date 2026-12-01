@@ -1,0 +1,34 @@
+<!-- {"timeline":[["2022-07-18","Unsecured database found leaking"],["2023-10-05","Added to Have I Been Pwned"]]} -->
+<h2 id="story">What happened</h2>
+<p>Most websites want you to brag about using them. Adult websites are the exact opposite: the entire point is privacy. In July 2022, the Chinese adult content platform Hjedd (hjedd.com) failed that one basic rule in spectacular fashion, leaking more than 13 million customer records onto the open internet.</p>
+<p>The breach, dated July 18, 2022, exposed 13,204,029 unique email addresses - roughly the entire population of Tokyo. Alongside those emails, the leaked database included usernames, IP addresses, and passwords stored as bcrypt hashes. Security reports also noted that the broader exposed dataset contained nicknames, profile details, comments, and private messages.</p>
+<p>Here is the awkward irony of the Hjedd breach: the site's engineers actually did a solid job protecting passwords, yet completely forgot to lock the front door of the database itself.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>You do not need elite Hollywood hacking skills when a company leaves its database wide open without a password. On July 18, 2022, security researcher Anurag Sen discovered an unsecured, misconfigured Hjedd database sitting directly on the public internet with no authentication protecting it. Anyone who stumbled across the server's address could simply read and copy millions of user records.</p>
+<p>Think of it like installing a titanium vault door on your diary (bcrypt password hashing) and then leaving your diary open on a park bench with your name, email, and home IP address stamped on the cover. Bcrypt is a genuinely strong, slow, salted hashing algorithm, which means cracking those leaked passwords is very expensive and slow for attackers. That is great news for password security, except in an adult-site breach, the password is not the main weapon.</p>
+<p>The real damage is simply having your real email address, username, and IP address permanently tied to an adult website in a public hacking-forum dump. You can reset a password in ten seconds, but you cannot un-leak the fact that an account existed.</p>
+<blockquote><p>Hjedd used strong bcrypt hashing to protect user passwords, then left the entire 13-million-row database sitting unlocked on the open internet.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&fit=crop&w=1200&q=80" alt="Data center server racks representing misconfigured cloud databases"><figcaption>Misconfigured servers left without authentication allow anyone scanning the internet to download millions of user records before the site owner even realizes there is a leak.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>Because the database was left exposed without authentication, we do not know exactly who grabbed the first copy or how many automated scrapers downloaded it before it showed up on a popular hacking forum. No named cybercrime gang took credit.</p>
+<p>What is crystal clear is how criminals monetize an adult-site leak: sextortion spam. Scammers buy or download dumps like Hjedd for pennies, then blast out automated emails claiming they hacked your webcam or recorded you watching explicit content. To make the bluff look scary and real, they drop your real email address, your username, or the name of the site right into the subject line, demanding Bitcoin or crypto to keep quiet. It is a pure bluff built on a recycled database file, not an actual webcam hack.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>True to form for shady or loosely run adult platforms, Hjedd never issued a transparent public apology or breach notification to its 13 million users. Copies of the exposed database eventually circulated on underground hacking forums.</p>
+<p>More than a year after the server was first spotted leaking, Have I Been Pwned verified the dataset and added it on October 5, 2023 as a "sensitive" breach. The sensitive tag matters: it means HIBP will not let random strangers type in your email to snoop on whether you had an account there - you have to prove you own the email address first to see the result.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Use the lookup tool above (or a verified Have I Been Pwned notification search, since sensitive breaches require email ownership verification) to check if your address is affected. Because this leak happened back in 2022, extortion emails referencing it can still land in inboxes years later.</p>
+<ul>
+<li><strong>Delete sextortion emails immediately and never pay:</strong> If you get a scary email claiming someone recorded you on your camera and quoting this site or your username, it is a mass-mailed bluff pulled from this leak. Replying or paying only tells scammers your inbox is active.</li>
+<li><strong>Change your password if it was reused:</strong> Even though Hjedd used strong bcrypt hashes, weak or short passwords can still be guessed eventually. If you used that same password anywhere else, swap it out for a unique one.</li>
+<li><strong>Use email aliases for private sign-ups:</strong> In the future, never use your real-name work, school, or main personal email on sites you want to keep private - use a throwaway alias so a future leak cannot tie back to your real identity.</li>
+<li><strong>Do not panic about the exposed IP address:</strong> Home IP addresses change over time and only show a rough city or ISP, not your exact street address, though using a reputable VPN adds an extra privacy layer going forward.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Hjedd">Have I Been Pwned: Hjedd Data Breach</a></li>
+</ul>

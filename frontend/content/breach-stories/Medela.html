@@ -1,0 +1,34 @@
+<!-- {"timeline":[["2026-09-07","ShinyHunters lists Medela for extortion"],["2026-09-08","Ransom deadline expires, data leaked"],["2026-09-30","424k emails added as sensitive on HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>When people hear "medical device company hacked," their minds immediately jump to hospital monitors going dark or leaked patient x-rays. In September 2026, Swiss medical device maker Medela, best known worldwide for breast pumps and hospital vacuum technology, got hit by a cyber extortion campaign that exposed 423,947 unique email addresses. Fortunately, this was not a dump of clinical patient charts, though it was still a massive corporate headache.</p>
+<p>To picture 423,947 accounts, imagine filling Switzerland's largest football stadium, St. Jakob-Park in Basel, eleven times over. According to Have I Been Pwned, the leaked files belonged predominantly to healthcare professionals, Medela staff, clinic buyers, and business leads rather than hospital patients.</p>
+<p>What actually leaked was a rich business contact and customer-service database: work email addresses, full names, salutations, employers, job titles, phone numbers, physical addresses, and support tickets. Passwords were not reported in the dump, so hackers did not walk away with account logins, just a giant, hyper-detailed Rolodex of the medical supply chain.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Here is where we stay strictly honest: neither Medela nor independent security researchers have publicly documented the exact technical door the attackers walked through. We know the extortion gang ShinyHunters claimed to have stolen the data and later published it, but whether they used a stolen employee login, a misconfigured cloud CRM, or a third-party vendor flaw has not been confirmed.</p>
+<p>What the leaked fields do reveal is the type of system that was hit. Salutations, employers, job titles, sales leads, and support tickets are the classic fingerprints of a corporate Customer Relationship Management (CRM) or helpdesk platform. Think of a CRM like a company's master address book combined with every sticky note ever written about a customer call: super handy for sales and support teams, and a goldmine for con artists if someone walks out with a copy.</p>
+<blockquote><p>Wait, translate that: No passwords and no clinical patient records leaked here. The real danger is the support tickets, because a scammer who knows which exact hospital pump your clinic asked about last year can write a phishing email that looks 100% legit.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=1200&q=80" alt="Hospital corridor representing healthcare professionals affected by the Medela breach"><figcaption>The Medela breach primarily exposed corporate contact lists and support tickets for healthcare staff, clinic purchasers, and distributors.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>The culprit was ShinyHunters, one of the most notorious "pay or leak" cyber extortion brands on the internet. ShinyHunters is not a traditional ransomware gang that encrypts your computers and freezes hospital networks; their business model is simpler and colder. They quietly steal massive corporate databases, list the victim on a leak site with a ticking clock, and demand cash not to publish the files.</p>
+<p>On 7 September 2026, ShinyHunters put Medela on its dark-web extortion site and gave the company a razor-thin deadline of 8 September to pay up. Pure financial extortion, no politics, no manifesto, just a 24-hour shakedown.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>When the September 8 deadline came and went without a payoff, ShinyHunters did what extortion groups always do to keep their threats believable: they published the allegedly stolen dataset publicly. By 30 September 2026, Have I Been Pwned had verified the corpus and loaded all 423,947 unique email addresses into its archive.</p>
+<p>Because the records involve healthcare workers, medical device support tickets, and sensitive workplace context, HIBP flagged Medela as a <strong>sensitive</strong> breach. That keeps random internet snoopers from casually searching whether a specific doctor, nurse, or customer appears in the support files.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Because Medela is flagged as a <strong>sensitive</strong> breach, there is no public lookup box on this page. To check safely without exposing anyone else's privacy, verify your own email address through <a href="https://haveibeenpwned.com/NotifyMe">Have I Been Pwned's NotifyMe</a> service. If you manage IT or purchasing for a clinic or hospital, use HIBP's verified Domain Search for your organization's domain rather than passing leaked files around internally.</p>
+<ul>
+<li><strong>Verify any "invoice update" or "order confirmation" twice.</strong> Because job titles, employers, and support tickets were exposed, scammers can email clinic buyers pretending to be Medela with fake bank-account changes or malicious PDF attachments. Call your known vendor rep directly to confirm.</li>
+<li><strong>Watch for realistic product or training lures.</strong> Healthcare professionals routinely get emails about device updates, recalls, and training sessions. Treat unexpected attachments or login links with extra skepticism.</li>
+<li><strong>Report suspicious follow-ups to IT.</strong> If you receive a weird email referencing an old Medela support ticket, forward it to your workplace security team instead of deleting it quietly so they can warn colleagues.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Medela">Have I Been Pwned: Medela Data Breach</a></li>
+<li><a href="https://haveibeenpwned.com/NotifyMe">Have I Been Pwned: NotifyMe (Sensitive Breach Verification)</a></li>
+<li><a href="https://www.medela.com/">Medela</a></li>
+</ul>

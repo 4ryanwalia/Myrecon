@@ -1,0 +1,33 @@
+<!-- {"timeline":[["2024-07-01","Threat actor scrapes SOCRadar feeds"],["2024-08-03","332M email rows dumped on BreachForums"],["2024-08-05","SOCRadar confirms no internal breach"],["2024-08-09","Added to HIBP as Not SOCRadar"]]} -->
+<h2 id="story">What happened</h2>
+<p>Every once in a while, a cybersecurity drama turns out to be 90 percent hype and 10 percent someone pressing "Export to CSV." That is the entire vibe of the "Not SOCRadar" breach, which is literally named that way on Have I Been Pwned (HIBP) so people stop blaming the wrong company.</p>
+<p>On August 3, 2024, a massive 14 GB text file containing more than 332 million rows of email addresses hit a popular hacking forum. The seller proudly claimed the pile had been ripped straight out of SOCRadar, a well-known cyber threat intelligence company that tracks leaks and dark-web chatter for businesses. When HIBP cleaned up the duplicates and garbage lines, it still left 282,478,425 unique, valid-looking email addresses. That is more email addresses than there are people living in Indonesia, all packed into one giant list. The twist? SOCRadar was never actually hacked.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Calling this a "hack" is like walking into a public library, photocopying the phone book on the library's own copier, and bragging to your friends that you broke into the library's vault. SOCRadar builds a legitimate security platform that collects publicly leaked data, Telegram dumps, and threat-intelligence feeds so companies can monitor whether their employees are exposed.</p>
+<p>According to SOCRadar's investigation, a threat actor simply signed up for a legitimate account under a corporate guise and used the platform's standard, built-in search features to scrape email addresses that SOCRadar had already gathered from public sources. No server was exploited. No customer database was stolen. No passwords, names, phone numbers, or credit cards were included. The file was purely a giant scraped list of email addresses pulled out of existing public threat feeds and repackaged with a flashy brand name.</p>
+<blockquote><p>Reality check: on hacking forums, slapping a famous security company's logo on a pile of public data is the oldest clickbait trick in the book. Hype gets upvotes; "I scraped a search bar" does not.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80" alt="Green lines of code streaming across a dark screen"><figcaption>The 14 GB file looked dramatic on a hacking forum, even though it only held email addresses scraped from public threat feeds.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>Two well-known forum handles turned up in the paper trail. Threat researchers and SOCRadar linked the original July 2024 scraping spree to "USDoD," a prolific data broker who loved chasing headlines on cybercrime forums. Then in August 2024, another actor going by "Dominatrix" posted the 332-million-row file for free on BreachForums, hyping it up as a direct SOCRadar compromise.</p>
+<p>The motive was pure forum clout and marketing theater. On underground boards, leaking something that sounds like you owned a cybersecurity firm earns instant street cred, reputation points, and followers. Even better for the leaker, SOCRadar then had to burn days explaining to nervous clients and journalists that its own house was not on fire.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>SOCRadar published a statement walking through its investigation and proving that no internal systems or client secrets were touched, only public-facing threat feeds queried through a regular account. Meanwhile, Troy Hunt at HIBP still decided to index the 282.5 million unique email addresses on August 9, 2024, because even recycled or scraped mega-lists matter when spammers and phishers start blasting them. To avoid smearing an unbreached vendor, Hunt filed it under the delightfully blunt title "Not SOCRadar." There were no fines, no lawsuits, and no emergency breach notifications, because legally speaking there was no corporate intrusion to report.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>You can check whether your inbox made it into this mega-list using the lookup tool above. If you get a hit, take a deep breath: this is one of the lowest-stress breaches you will ever see. Only email addresses were exposed, which means nobody got your password, home address, or phone number from this file. Here is the proportionate response:</p>
+<ul>
+<li><strong>Do not panic-change passwords for this entry alone.</strong> Because no passwords were in the file, an appearance here does not mean any of your accounts were broken into.</li>
+<li><strong>Expect slightly smarter spam.</strong> Spammers love giant email-only lists for deliverability testing, sending junk to see which inboxes bounce and which ones are active. Let your spam filter do its job.</li>
+<li><strong>Never click "unsubscribe" on sketchy emails.</strong> Replying to or clicking unsubscribe links in shady messages from unknown senders just confirms your inbox is read by a real human. Mark them as spam and delete them.</li>
+<li><strong>Check your other breach hits above.</strong> Since this list was scraped from public threat feeds and older leaks, seeing your email here is a polite nudge to check what other breaches it shows up in.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/NotSOCRadar">Have I Been Pwned: Not SOCRadar</a></li>
+<li><a href="https://socradar.io/">SOCRadar Official Platform and Security Advisories</a></li>
+<li><a href="https://www.hackread.com/">Hackread Coverage of the 332M Email Forum Leak (August 2024)</a></li>
+</ul>

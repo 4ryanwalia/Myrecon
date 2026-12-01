@@ -1,0 +1,33 @@
+<!-- {"timeline":[["2025-11-25","Developer supply-chain compromise hits Suno"],["2026-07-20","55.3M emails and Stripe records hit HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>If you have ever typed "heavy metal polka about my failed math test" into an AI box and got back a weirdly catchy song, you probably tried Suno. It is one of the internet's biggest AI music generators, growing so fast that tens of millions of people signed up just to test prompts.</p>
+<p>On November 25, 2025, Suno suffered a massive breach, and then stayed off the public radar for over seven months. When the stolen data surfaced in July 2026 and hit Have I Been Pwned (HIBP), it contained <strong>55,282,226 unique email addresses</strong>, roughly the entire population of South Korea.</p>
+<p>Alongside those 55.3 million emails were phone numbers (where used to sign up), plus tens of thousands of Stripe billing records containing customer names, physical addresses, purchase amounts, and partial credit card info (card type, expiry date, and last four digits). Attackers also grabbed Suno's internal source code.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Reporting linked the Suno breach to a <strong>software supply-chain compromise</strong>. Modern developers do not write every line of code from scratch; they install thousands of tiny third-party packages, like snapping Lego bricks together. Credential-stealing malware tucked inside third-party dependencies infected a Suno developer's machine and quietly lifted their internal credentials.</p>
+<p>Holding a real developer's keys lets an attacker walk straight into code repositories, user tables, and billing exports without picking a single lock. On the payment side, Suno accurately noted that "Suno does not have access to customers' full credit card numbers in Stripe," matching the leak's partial card details.</p>
+<blockquote><p>Suno built an AI that turns text into songs, and then a poisoned code package turned one developer's laptop into a 55-million-user leak.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80" alt="Audio recording microphone representing AI music platforms"><figcaption>A poisoned developer dependency opened the door to 55 million Suno accounts, billing metadata, and internal source code.</figcaption></figure>
+<p>Worse for Suno, portions of the leaked source code reviewed by journalists reportedly exposed how Suno's backend scraped and ingested huge volumes of audio from platforms like YouTube Music, Deezer, and Genius to train its models.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>Unlike loud "pay or leak" gangs that post countdown timers, the exact actors behind Suno's intrusion have not been publicly unmasked under one famous syndicate name. Supply-chain credential stealers often cast wide nets across developer ecosystems before attackers sort through whatever valuable code and user databases they catch.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>For over seven months between November 2025 and July 2026, users had no clue their data was exposed. When outlets like 404 Media broke the story, Suno downplayed the damage, calling leaked code outdated and stressing that full card numbers stayed safe. Still, the training-pipeline revelations poured gasoline on ongoing copyright lawsuits from major record labels and the RIAA. HIBP indexed all 55.28 million accounts on July 20, 2026.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Even if you only generated two joke tracks on Suno, check your email in the lookup tool above. If your account appears:</p>
+<ul>
+<li><strong>Ignore "update your card" subscription emails.</strong> Paying subscribers had their name, billing address, card type, expiry, and last four digits exposed. Scammers quote those real details to trick you into typing your full card number on a fake renewal page. Always manage billing inside Suno's real site.</li>
+<li><strong>Watch for SMS phishing on your phone number.</strong> If you signed up by phone, expect sketchy texts pretending to be billing alerts or recovery codes, and lock your mobile account against SIM-swapping.</li>
+<li><strong>No passwords leaked, so guard your inbox.</strong> HIBP lists no Suno passwords; focus on flagging fake AI-credit or account-verification emails.</li>
+<li><strong>Glance at your card statement.</strong> Only partial Stripe card details leaked, but checking for unfamiliar charges is always smart hygiene.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Suno">Have I Been Pwned: Suno Data Breach</a> (55,282,226 unique emails, Stripe partial card records, November 25, 2025 breach date, and July 20, 2026 catalog date).</li>
+<li><a href="https://techcrunch.com/">TechCrunch</a> (reporting on Suno's copyright lawsuits with major record labels and fallout from leaked training-pipeline details).</li>
+</ul>

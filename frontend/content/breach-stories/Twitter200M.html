@@ -1,0 +1,37 @@
+<!-- {"timeline":[["2021-06-01","Twitter API bug introduced"],["2022-01-13","Twitter patches API flaw"],["2022-07-21","5.4M user subset leaks"],["2023-01-04","200M+ records posted for $2"],["2023-01-05","211.5M emails added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>Half the fun (and sometimes the genuine safety) of Twitter (now X) was being able to post under a random handle like a cartoon frog or an anonymous whistleblower without strangers knowing who you really were. In early January 2023, that wall came crashing down for over 200 million people.</p>
+<p>A massive, cleaned-up archive containing <strong>211,524,284 unique email addresses</strong> (nearly two-thirds the population of the entire United States) was posted on the hacking forum BreachForums for the laughable price of about $2 in forum credits. Inside sat each person's private registration email glued directly to their public Twitter handle, display name, profile info, and follower count. No passwords were leaked, which made some people shrug, until they realized what this file actually did: it turned Twitter into a global unmasking machine.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>This was not a fresh 2023 break-in. It all traced back to a single sloppy API bug introduced by a Twitter code update in June 2021. Normally, your login email is supposed to stay private. Because of the bug, anyone could feed an email address or phone number into a Twitter API endpoint and Twitter's servers would cheerfully reply, "Yep, that belongs to this exact Twitter account ID!"</p>
+<p>If you are a scraper with a list of billions of emails from older breaches, that API bug is basically a magic wand. Throughout late 2021, attackers automated millions of lookups, matched private emails to Twitter IDs, and then scraped the matching public profiles (usernames, names, and follower counts) to build one gigantic master directory. Twitter finally fixed the flaw in January 2022 after a researcher reported it through its bug bounty program, but by then the barn door had been wide open for months and the horses were already on Telegram.</p>
+<blockquote><p>Reality check: a breach does not need passwords to wreck your privacy. Tying a secret burner handle to your real-name email address is something no password reset can ever undo.</p></blockquote>
+<figure>
+<img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&fit=crop&w=1200&q=80" alt="Close-up of social media apps on a smartphone screen">
+<figcaption>A 2021 Twitter API bug let scrapers feed in email addresses and automatically reveal the exact Twitter handles attached to them.</figcaption>
+</figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>Multiple actors cashed in on the exact same bug, which is why the leak arrived in waves. In mid-2022, a seller tried to hawk a smaller 5.4-million-account batch for $30,000. Later that year, another actor claimed to have 400 million records and tried to extort Twitter directly, tagging Elon Musk and threatening GDPR fines.</p>
+<p>By January 4, 2023, a BreachForums user going by <strong>ThinkingOne</strong> (and other forum re-posters) got tired of the paywalls and dumped a deduplicated 200M+ archive for virtually nothing ($2 in forum credits) just to grab attention and reputation. Nobody has publicly unmasked the original scrapers who ran the 2021 API queries, and once the archive became basically free, every phisher and doxxer on earth got a copy.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Have I Been Pwned loaded all 211.5 million unique email addresses on January 5, 2023, the very next day after the $2 forum dump. Meanwhile, Twitter published a blog post on January 11, 2023, claiming after an internal review that there was "no evidence" the 200M data came from exploiting its systems and suggesting it was just a compilation of already-public data from around the web. Security researchers (including Troy Hunt and Alon Gal) were visibly unimpressed, pointing out that private login emails matched to Twitter handles do not magically assemble themselves out of thin air.</p>
+<p>Ireland's Data Protection Commission (DPC) had already opened a formal GDPR inquiry into the earlier 5.4M API leak in December 2022. For everyday users, though, the damage was permanent: journalists, activists, creators, and regular teens with "finsta"-style alt accounts suddenly had their registration emails sitting in a public CSV.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Check every email you have ever used to register a Twitter or X account (including old alt accounts) in the lookup tool above. If Twitter (200M) pops up:</p>
+<ul>
+<li><strong>Check your anonymous or alt accounts first:</strong> If you ran a pseudonymous handle using an email that contains your real name, assume anyone can now connect the two. Changing your password will not erase that link, so decide whether to retire the account or move future alt accounts to a dedicated, unrelated email.</li>
+<li><strong>Watch out for "verification" and "copyright strike" phishing:</strong> Because follower counts were included, scammers sort the list to target popular creators and brand accounts with fake "Your X account will be suspended" emails sent straight to their real login address.</li>
+<li><strong>Switch to a dedicated login email:</strong> If you still use X, change your account's email address to one you do not publish anywhere else, and enable app-based two-factor authentication (2FA).</li>
+<li><strong>Do not panic about passwords, but stay sharp:</strong> No passwords were exposed here, yet attackers routinely pair this email list with passwords stolen from older breaches to try breaking into your X account. Make sure your X password is unique.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Twitter200M">Have I Been Pwned: Twitter (200M) Data Breach</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/200-million-twitter-users-email-addresses-allegedly-leaked-online/">BleepingComputer: 200 million Twitter users' email addresses allegedly leaked online</a></li>
+<li><a href="https://privacy.x.com/en/blog/2023/an-update-on-the-reported-twitter-data-sale">Twitter Privacy Center: An update on the reported Twitter data sale (January 2023)</a></li>
+</ul>

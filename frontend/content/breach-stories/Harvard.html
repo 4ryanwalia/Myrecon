@@ -1,0 +1,32 @@
+<!-- {"timeline":[["2025-11-18","Harvard discovers vishing breach"],["2025-11-22","Harvard begins notifying affiliates"],["2026-02-01","ShinyHunters leaks 1.1GB archive"],["2026-11-03","851k emails cataloged on HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>Harvard University has a 50-billion-dollar endowment, world-class computer scientists, and nearly four centuries of prestige. None of that stopped a smooth-talking scammer on a telephone from walking off with its alumni and donor database.</p>
+<p>On November 18, 2025, Harvard discovered an intruder inside systems run by its Alumni Affairs and Development (AAD) office. After a failed extortion standoff, ShinyHunters dumped a 1.1GB archive of stolen Harvard files onto the dark web in February 2026. Have I Been Pwned (HIBP) indexed <strong>850,537 unique email addresses</strong>, enough people to pack Harvard Stadium 28 times over.</p>
+<p>The dump packed an eye-watering <strong>18 data classes</strong>: names, salutations, emails, phone numbers, home and business addresses, dates of birth, genders, marital statuses, ethnicities, places of birth, citizenship statuses, education levels, occupations, employers, job titles, social media profiles, family members' names, and charitable donation histories.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>No Hollywood zero-day exploit was needed. Harvard's disclosure confirmed the attacker broke in using a <strong>phone-based phishing (vishing)</strong> attack targeting alumni and fundraising systems. A caller posing as IT support or a trusted colleague simply talked staff into handing over access, then exported the donor CRM.</p>
+<blockquote><p>Harvard did not need your citizenship status, marital status, and family tree to teach you calculus. It collected all 18 fields so the fundraising office would know who to ask for a bigger check.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80" alt="University campus buildings representing alumni networks"><figcaption>University fundraising databases hold extraordinarily detailed biographical dossiers on alumni, parents, and donors.</figcaption></figure>
+<p>Harvard emphasized that the compromised systems generally did not store Social Security numbers, passwords, or payment cards. Still, a fundraising dossier is arguably the ultimate social-engineering script: it tells scammers who is wealthy, who donates, who their family members are, and where they were born.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p><strong>ShinyHunters</strong> claimed the breach under its "pay or leak" extortion model: pay to keep high-profile donor records private, or watch them hit the dark web. Harvard refused to pay, so ShinyHunters published the 1.1GB archive in February 2026 to punish refusal and flex a trophy Ivy League name.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Harvard moved fast on initial response: it cut off access on November 18, 2025, hired outside investigators, and began notifying affiliates on November 22, just four days later. Still, the February 2026 dark web dump exposed sensitive donor notes publicly, and HIBP did not catalog the 850,537 emails until November 3, 2026, nearly a year after the phone call.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>If you are a Harvard alum, student, parent, donor, or staff member, check your personal and work emails in the lookup tool above. If your address appears:</p>
+<ul>
+<li><strong>Never donate via an incoming call or email link.</strong> Scammers holding your past donation amounts, event history, and family names can fake convincing "Harvard alumni office" appeals. Always type Harvard's official giving URL yourself.</li>
+<li><strong>Watch out for fake immigration or government calls.</strong> Places of birth and citizenship statuses rarely leak and are prime fuel for fear-based scams targeting international alumni. Real officials never demand phone payments or gift cards.</li>
+<li><strong>Verify any "family emergency" call.</strong> Because family members' names, employers, and birth dates leaked together, confirm alarming calls with relatives on a number you already know.</li>
+<li><strong>Ignore fake "HarvardKey reset" emails.</strong> No passwords or bank details leaked here; anyone demanding an urgent login reset because of the alumni breach is phishing.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Harvard">Have I Been Pwned: Harvard Data Breach</a> (850,537 unique emails, all 18 exposed data classes, ShinyHunters attribution, and November 3, 2026 catalog date).</li>
+<li><a href="https://www.securityweek.com/">SecurityWeek</a> and <a href="https://www.bleepingcomputer.com/">BleepingComputer</a> (reporting on Harvard's November 18 vishing discovery, November 22 notices, and ShinyHunters' February 2026 1.1GB leak).</li>
+</ul>

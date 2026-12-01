@@ -1,0 +1,34 @@
+<!-- {"timeline":[["2023-03-09","48M user records published online"],["2026-11-11","Added to Have I Been Pwned"]]} -->
+<h2 id="story">What happened</h2>
+<p>Collecting loyalty points on groceries and coffee feels harmless: swipe your bank card, earn bonus points, trade them for discounts later. In Russia, SberSpasibo (spasibosberbank.ru) is the giant rewards program run by Sberbank, the country's largest bank. On March 9, 2023, a database allegedly taken from SberSpasibo spilled online with records on a staggering 48 million users - roughly one-third of Russia's entire population.</p>
+<p>Out of those 48 million people, 3,288,711 had unique email addresses listed (most Russian loyalty members signed up by phone number alone). Alongside emails, the dump exposed phone numbers, dates of birth, loyalty program details like membership dates and partner offers redeemed, and bank card numbers stored as unsalted SHA-1 hashes.</p>
+<p>If "hashed bank card numbers" sounds reassuring, hold on. Hashing a 16-digit bank card without a salt is basically locking your bike with a zip tie.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Neither Sberbank nor the leakers ever published a technical breakdown of how the database escaped. Whether it came from a compromised partner, an insider with database access, or an exposed API remains unconfirmed publicly, and we are not going to invent a Hollywood heist to fill the gap.</p>
+<p>What analysts verified right away was the flaw in how those bank card numbers were stored: unsalted SHA-1 hashes. SHA-1 is a fast, outdated scrambling function. With a long random password, guessing takes effort. A bank card number, though, is super predictable: the first six digits are public bank prefixes (so Sberbank cards start with a tiny set of known prefixes), and the last digit is just a math checksum.</p>
+<p>That leaves only nine varying digits in the middle. A modern computer can hash every possible combination for Sberbank's prefixes in short order, match the hashes, and flip the card numbers right back into plain text. Threat-intelligence firm DLBI warned immediately that those hashes were reversible by brute force.</p>
+<blockquote><p>Hashing a predictable 16-digit bank card number with unsalted SHA-1 is like hiding a treasure map by writing it upside down. Anyone with a decent laptop can flip it right back.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80" alt="Digital payment card and banking interface"><figcaption>Because bank card numbers follow strict issuer prefixes and checksum rules, unsalted SHA-1 hashes do little to stop attackers from recovering the original numbers.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>No named hacker group claimed credit, and nobody has confirmed whether the leaker was a data broker, a hacktivist, or an insider. Throughout 2022 and 2023, massive Russian consumer databases regularly surfaced on Telegram channels and hacking forums from both profit-seekers and politically motivated leak crews.</p>
+<p>Whoever uploaded it, phone-scam call centers are the ones who feast on this data. Loyalty records look boring until a fake "bank security officer" calls your phone, confirms your exact date of birth, and mentions the exact partner store where you redeemed Spasibo points. That detail lowers people's guard fast enough to talk them into transferring money to a fake "safe account."</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>When the 48-million-user archive made headlines in March 2023, SberSpasibo gave the classic corporate deflection: they said they were checking if the leak was authentic and warned that fraudsters often stitch old databases together to fake fresh breaches.</p>
+<p>Even so, the dataset circulated underground for over three years before Have I Been Pwned verified and indexed the 3.3 million unique emails on November 11, 2026 - giving scammers years to mine the phone numbers and birth dates inside.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Use the lookup tool above to check your email. Remember that over 44 million people in this dump had no email listed at all - if you used SberSpasibo in 2023, assume your phone number and birth date could still be exposed even if your email search comes back clean.</p>
+<ul>
+<li><strong>Reissue any 2023-era card still in your wallet:</strong> Because unsalted SHA-1 card hashes can be reversed, ask your bank to replace any Sberbank card from early 2023 that you still use.</li>
+<li><strong>Hang up on "bank security" calls mentioning bonus points:</strong> Scammers use leaked birth dates and loyalty redemptions to sound official. Call the number printed on the back of your card instead.</li>
+<li><strong>Never move money to a "safe account":</strong> No real bank asks you to transfer funds or read back SMS codes to stop fraud.</li>
+<li><strong>Ignore unsolicited bonus-point texts:</strong> Check expiring points or partner offers directly inside your official banking app, never through texted links.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/SberSpasibo">Have I Been Pwned: SberSpasibo Data Breach</a></li>
+</ul>

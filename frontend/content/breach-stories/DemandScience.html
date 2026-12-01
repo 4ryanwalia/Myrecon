@@ -1,0 +1,34 @@
+<!-- {"timeline":[["2024-02-28","KryptonZambie lists 132M records for sale"],["2024-08-01","Dataset leaked for free on BreachForums"],["2024-11-13","122M emails added to HIBP; firm confirms"]]} -->
+<h2 id="story">What happened</h2>
+<p>If you have a work email address and a LinkedIn profile, there is a solid chance you were sitting inside DemandScience's database without ever hearing the company's name. DemandScience (owned by Pure Incubation) is a business-to-business (B2B) marketing and lead-generation broker. Its whole job is vacuuming up public business profiles so sales teams know who works where, what their job title is, and how to cold-call them.</p>
+<p>In late February 2024, a hacker popped up on BreachForums claiming to have stolen roughly 132 million records from Pure Incubation and put the database up for sale. When Have I Been Pwned (HIBP) verified and loaded the dump in November 2024, it contained 121,796,165 unique corporate email addresses, plus full names, employers, job titles, business phone numbers, physical office addresses, and social media profile links. That is roughly one professional profile for every single person living in Japan, all neatly sorted by who holds the corporate credit card.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>The cause of this breach is peak corporate IT comedy: a zombie server. DemandScience eventually admitted the leaked data came from a legacy system that had been "decommissioned" roughly two years earlier. In plain English, the company stopped using the old server, stopped updating it, stopped watching it, and forgot to actually pull the plug or wipe the hard drive.</p>
+<p>Think of it like moving out of an old apartment, leaving every filing cabinet in the living room, and tossing the keys under the doormat because you do not live there anymore. Nobody at the office is checking the locks on a retired system, which makes forgotten legacy servers one of the easiest jackpots on the internet. DemandScience has not published a step-by-step technical breakdown of how the intruder accessed that retired box, only confirming that the exposed snapshot was an older copy of aggregated business contact data.</p>
+<blockquote><p>Reality check: "decommissioned" in corporate slang often means "we stopped paying attention to it, not that we actually turned it off."</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&fit=crop&w=1200&q=80" alt="Rows of glowing server racks inside a dark data center"><figcaption>Forgotten legacy servers left online without active monitoring or patching are a classic weak spot for data brokers.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>The person who posted the stash went by the BreachForums alias "KryptonZambie." Their real identity is unknown, and their motive was straightforward money followed by forum reputation. In February 2024, KryptonZambie tried selling the Pure Incubation database to buyers on the hacking forum. When nobody coughed up enough cash, they dumped the entire 122-million-email dataset for essentially nothing (just a handful of forum credits) in August 2024.</p>
+<p>Why do criminals care about business contact lists with no passwords? Because knowing someone's exact job title, employer, direct phone line, and LinkedIn profile is the ultimate cheat sheet for spear-phishing and Business Email Compromise (BEC) scams.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>The PR arc on this one was awkward. When reporters at BleepingComputer first asked DemandScience about the February 2024 forum listing, the company flatly denied any breach, insisting its systems were completely safe and operational. Months later, after KryptonZambie leaked the files for free and Troy Hunt at HIBP verified the records directly with affected people in November 2024, DemandScience finally reversed course and acknowledged the data came from that retired legacy system.</p>
+<p>Because the data was mostly aggregated business contact info rather than passwords, credit cards, or Social Security numbers, DemandScience largely framed it as already-public information, and no major regulatory fines followed. Still, cybersecurity analysts turned the incident into a textbook case study on why you should actually delete old servers instead of just forgetting their logins.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Run your work email (and any older work emails you used in the last few years) through the lookup tool above. No passwords or financial accounts were in this file, so your personal logins are not directly compromised, and if you changed jobs years ago, your entry may already be stale. If you are still at the same company, though, the risk shows up at work:</p>
+<ul>
+<li><strong>Verify boss and vendor requests out-of-band.</strong> Scammers use job titles and employer charts to impersonate executives asking for urgent wire transfers, gift cards, or invoice changes. Always double-check through a separate channel like Slack or a known phone number.</li>
+<li><strong>Expect hyper-specific work phishing and scam calls.</strong> A caller or emailer who knows your title, office address, and LinkedIn profile is not automatically legit; they may just be reading your row from this dump.</li>
+<li><strong>Opt out of B2B data brokers.</strong> Since DemandScience scraped public business sources, your info probably sits in dozens of other sales databases too. Under UK, EU, and several U.S. state privacy laws, you can submit deletion requests to major B2B brokers to shrink your footprint.</li>
+<li><strong>Skip unnecessary password panic.</strong> No passwords leaked here, so save your energy for spotting sketchy work emails and keeping two-factor authentication turned on for your corporate inbox.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/DemandScience">Have I Been Pwned: DemandScience by Pure Incubation</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/demandscience-confirms-data-breach-after-122-million-records-leaked/">BleepingComputer: DemandScience confirms data breach after 122 million records leaked</a></li>
+<li><a href="https://siliconangle.com/2024/11/14/demandscience-confirms-data-breach-following-leak-122m-business-records/">SiliconANGLE: DemandScience confirms data breach following leak of 122M business records</a></li>
+</ul>

@@ -1,0 +1,38 @@
+<!-- {"timeline":[["2020-09-28","Attackers breach Nitro PDF servers"],["2020-10-21","Nitro calls it low-impact in ASX filing"],["2020-10-26","Database auctioned starting at $80,000"],["2021-01-12","77M records dumped free on forum"],["2021-01-19","Added to Have I Been Pwned"]]} -->
+<h2 id="story">What happened</h2>
+<p>Everyone has had that frantic moment five minutes before a deadline where you need to merge a PDF, convert a Word doc, or slap a signature onto a form, so you sign up for the first free PDF tool Google hands you. For tens of millions of students, freelancers, and office workers, that tool was <strong>Nitro</strong> (gonitro.com).</p>
+<p>In late September 2020, hackers broke into Nitro Software's cloud database and walked away with <strong>77,159,696 unique email addresses</strong>, full names, bcrypt password hashes, and a surprisingly juicy extra: the titles of documents users had converted. To put 77 million accounts in perspective, that is roughly the entire population of Germany and Belgium combined, including corporate email addresses belonging to employees at Apple, Google, Microsoft, Chase, and Citibank.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Nitro never published a full blow-by-blow technical postmortem explaining the exact door the attackers picked, which is classic corporate breach etiquette. What we do know is that around 28 September 2020, attackers gained unauthorized access to a Nitro cloud database tied to its PDF and e-signature services and exfiltrated a 14GB user database alongside claims of 1TB of corporate documents.</p>
+<p>The silver lining? Nitro actually used <strong>bcrypt</strong> to hash passwords. Unlike fast, outdated hashes like MD5, bcrypt is intentionally slow and salted, meaning an attacker's computer has to do heavy lifting for every single password guess. Unless your password was literally "password123", bcrypt gave your login a real fighting chance.</p>
+<p>The truly awkward part was the leaked <strong>document titles</strong>. People do not give private files boring code names when they think nobody is watching. They name them things like "Final_Offer_Letter_Signed.pdf", "Divorce_Petition_Draft3.pdf", or "Q4_Layoff_List.pdf". Even without the PDFs themselves, a dated list of file names tied to real names and company emails is a goldmine for social engineering.</p>
+<blockquote><p>In October 2020, Nitro told investors it was an "isolated security incident" with "low impact." Three months later, 77 million user records were sitting on a hacking forum for zero dollars.</p></blockquote>
+<figure>
+<img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&fit=crop&w=1200&q=80" alt="Person working on documents on a laptop at a desk">
+<figcaption>Even when the PDFs stay safe, leaking the exact titles of 77 million converted documents hands scammers a ready-made playbook.</figcaption>
+</figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>The leak was tied to a threat actor claiming affiliation with <strong>ShinyHunters</strong>, the infamous cybercrime syndicate that spent 2020 treating corporate databases like Pok&eacute;mon cards. Their business model was simple: steal massive user tables, auction them privately to the highest bidder, and eventually dump them for free to build street cred on hacking forums.</p>
+<p>In October 2020, the stolen Nitro database hit a private cybercrime auction with a starting bid of $80,000. When the private sales dried up (or the seller decided clout was worth more than exclusivity), the full 77-million-record dump was posted for free in January 2021.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Nitro Software's initial response is a textbook case of corporate damage control aging badly. In an October 2020 filing with the Australian Stock Exchange (ASX), the company described the breach as a "low impact" incident affecting a limited database and reassured the public that customer document contents were not accessed. Security researchers and journalists at BleepingComputer quickly verified the leaked 14GB database when it went public in January 2021, confirming that 77 million accounts (including thousands of major corporate domains) were very real.</p>
+<p>Because Have I Been Pwned received the data from dehashed.com on 19 January 2021 rather than from a neat company notification list, millions of people who created a one-off Nitro account years earlier to convert a single resume had no idea their data was circulating until they checked a breach lookup tool.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Check your personal and work email addresses in the lookup tool above. Even if you barely remember using Nitro, one-time document converter accounts are notorious for sitting forgotten in old databases.</p>
+<ul>
+<li><strong>Change your password if it was weak or reused:</strong> Nitro used bcrypt, which slows down cracking, but weak passwords still get guessed. If you used that same password on your email, school portal, or bank, update it now.</li>
+<li><strong>Be suspicious of hyper-specific phishing emails:</strong> Because converted document titles were exposed alongside names and emails, a scammer could reference a real job offer, contract, or legal topic from 2020 or earlier to trick you into clicking a link.</li>
+<li><strong>Watch out for fake invoice or "sign this PDF" lures:</strong> Attackers love targeting known Nitro users with spoofed e-signature notifications that lead to fake login pages.</li>
+<li><strong>Enable two-factor authentication (2FA):</strong> Protect your main email and work accounts with an authenticator app so a leaked password from a forgotten PDF tool can never compromise your inbox.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Nitro">Have I Been Pwned: Nitro Data Breach</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/70-million-nitro-pdf-user-records-allegedly-stolen-in-data-breach/">BleepingComputer: 70 million Nitro PDF user records allegedly stolen in data breach</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/hacker-leaks-full-database-of-77-million-nitro-pdf-user-records/">BleepingComputer: Hacker leaks full database of 77 million Nitro PDF user records</a></li>
+</ul>

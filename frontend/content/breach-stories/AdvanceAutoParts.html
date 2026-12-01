@@ -1,0 +1,35 @@
+<!-- {"timeline":[["2024-04-14","Unauthorized Snowflake access begins"],["2024-05-23","Advance Auto Parts detects intrusion"],["2024-06-04","Hacker lists stolen data for $1.5M"],["2024-06-14","Company files SEC Form 8-K disclosure"],["2024-06-24","79M emails added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>If you have ever walked into an Advance Auto Parts store for wiper blades, motor oil, or a car battery, or even just applied for a summer job there, your info may have gone on an unscheduled road trip in the spring of 2024. Advance Auto Parts is one of the largest automotive aftermarket chains in North America, with thousands of stores and decades of customer and job-applicant records sitting in the cloud.</p>
+<p>In June 2024, a hacker popped up on a cybercrime forum claiming to have lifted roughly 3 terabytes of company data and slapped a $1.5 million price tag on it. When Have I Been Pwned (HIBP) processed the leaked dataset on June 24, 2024, it found 79,243,727 unique email addresses along with names, phone numbers, and physical addresses. To put 79 million in perspective, that is roughly one email address for every single person living in Germany. On top of that huge customer pile, Advance Auto Parts later told regulators that over 2.3 million current and former employees and job applicants had far more sensitive HR records exposed, including Social Security numbers and driver's license numbers.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>This was not a lone-wolf break-in. Advance Auto Parts was one of the biggest casualties of the massive 2024 Snowflake cloud campaign, which also hammered giants like Ticketmaster, AT&amp;T, and Santander. Snowflake is a cloud data warehouse where big companies park enormous tables of customer and business data. Snowflake's own platform was never hacked; instead, the attackers walked right into customer accounts using valid employee or contractor logins that had been stolen earlier by info-stealer malware on infected computers.</p>
+<p>Think of it like renting a high-security storage unit, dropping your spare key on the sidewalk, and never bothering to turn on the keypad code. Those Advance Auto Parts Snowflake accounts did not enforce multi-factor authentication (MFA), which meant a stolen username and password was all the intruders needed. From April 14 to May 24, 2024, the attackers quietly ran queries and siphoned data out of the cloud environment for nearly six weeks before anyone noticed.</p>
+<blockquote><p>Reality check: paying millions for enterprise cloud security does not help much if the account holding 79 million customer records is still protected by a single password and no two-factor check.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80" alt="Sports car parked on an open road"><figcaption>Advance Auto Parts became one of the highest-profile victims of the 2024 wave of Snowflake cloud intrusions.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>The forum listing came from a threat actor using the handle "Sp1d3r," who is linked to a financially motivated cybercrime cluster that security firm Mandiant tracks as UNC5537. Their playbook in mid-2024 was brutally simple and wildly profitable: buy old info-stealer logs containing Snowflake credentials, log into corporate tenants that lacked MFA, download terabytes of data, and then extort the company or auction the haul on hacking forums.</p>
+<p>In Advance Auto Parts' case, the asking price was $1.5 million. No politics, no grand ideology, just industrialized corporate extortion powered by sloppy cloud hygiene.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Advance Auto Parts spotted the unauthorized cloud activity on May 23, 2024, locked down the environment, and disclosed the incident to the U.S. Securities and Exchange Commission (SEC) on June 14, 2024. The following month, the company filed an official breach notice with the Maine Attorney General confirming that more than 2.3 million employees and job applicants had sensitive identity data exposed, and offered them complimentary credit monitoring.</p>
+<p>Lawsuits piled up almost immediately and were folded into a huge federal multidistrict litigation targeting the Snowflake wave. Advance Auto Parts eventually agreed to a $10 million class-action settlement to resolve claims over the breach. Meanwhile, Snowflake started pushing mandatory MFA policies across its customers so the same trick could not keep wrecking Fortune 500 companies.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Check your email with the lookup tool above to see if you landed in the 79-million-address dump. Your next steps depend on whether you were a regular shopper or someone who worked at (or applied to) Advance Auto Parts:</p>
+<ul>
+<li><strong>Watch out for fake recall, warranty, and order scams.</strong> With your name, email, phone number, and home address exposed, scammers can send super-believable texts or emails about a recalled car part, a battery warranty, or a rewards balance. Always check recalls directly on the automaker's or official government safety site.</li>
+<li><strong>If you worked there or applied for a job, freeze your credit now.</strong> Employee and applicant files included Social Security numbers and driver's license details. Placing a free credit freeze at Equifax, Experian, and TransUnion blocks thieves from opening loans or cards in your name.</li>
+<li><strong>Stay alert for HR and tax phishing.</strong> Former staff and applicants should be extra skeptical of unexpected emails about W-2 tax forms, payroll updates, or benefits changes.</li>
+<li><strong>No password reset is required for this leak alone.</strong> The HIBP dataset did not contain customer passwords, though enabling MFA on your own accounts is the exact lesson Advance Auto Parts learned the hard way.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/AdvanceAutoParts">Have I Been Pwned: Advance Auto Parts Data Breach</a></li>
+<li><a href="https://www.sec.gov/edgar/searchedgar/companysearch">U.S. SEC EDGAR: Advance Auto Parts Form 8-K Filing (June 14, 2024)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/advance-auto-parts-confirms-data-breach-after-hacker-sells-data/">BleepingComputer: Advance Auto Parts confirms data breach after hacker sells data</a></li>
+<li><a href="https://www.cybersecuritydive.com/news/advance-auto-parts-breach-2-million/721156/">Cybersecurity Dive: Advance Auto Parts breach impacted more than 2.3M people</a></li>
+</ul>

@@ -1,0 +1,34 @@
+<!-- {"timeline":[["2023-08-09","PlayCyberGames database breached"],["2023-08-31","Added to Have I Been Pwned"]]} -->
+<h2 id="story">What happened</h2>
+<p>If you ever tried to play an old-school or modded PC game online with friends by tricking it into thinking you were all on the same local network, you know what PlayCyberGames offered. The platform let players connect games with a LAN (local area network) mode or direct IP option over the open internet.</p>
+<p>In August 2023, that gaming community got blindsided. A breach dated August 9, 2023 spilled 3,681,753 customer records onto the web - roughly the entire population of Oklahoma. Every record carried the classic account-takeover starter pack: an email address, a gamer username, and a password hash.</p>
+<p>What turned an already bad leak into a cybersecurity hall-of-fame facepalm was how those passwords were "protected." Spoiler: they really were not.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>How intruders first broke into PlayCyberGames' servers is still unknown. The company never published a post-mortem or even acknowledged the hack, so nobody outside the attacker's circle knows if they exploited a buggy web portal, an outdated plugin, or a weak admin login. We will not guess the entry door when the facts are not public.</p>
+<p>What we do know for sure is what waited inside: passwords hashed with MD5, paired with a constant, unchanging value in the "salt" column. Hashing scrambles a password into a fixed string so a site does not store it in plain text. MD5 is a 1991 algorithm so fast and broken that a single modern graphics card can guess billions of MD5 passwords per second.</p>
+<p>To stop hackers from cracking everyone's passwords at once with precomputed cheat sheets, developers add a "salt" - a random chunk of characters unique to every user before hashing. PlayCyberGames built a salt column, patted itself on the back, and then put the exact same static string in every single row. That is like buying padlocks for 3.7 million lockers and using the exact same key for all of them.</p>
+<blockquote><p>A salt that never changes is not a salt. Using the same constant value for 3.7 million accounts just gives hackers plain MD5 with extra steps.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80" alt="Esports gaming setup with monitors and glowing keyboards"><figcaption>LAN-tunneling gaming platforms attract players who often reuse the same gamer tags and passwords across Steam, Discord, and older multiplayer communities.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>No hacker group claimed credit under a famous name, and nobody has publicly identified the thief. That is typical for mid-sized gaming dumps: grab the user table, crack the easy MD5 hashes, and sell or trade the working email-and-password pairs on underground forums.</p>
+<p>The real prize was not PlayCyberGames accounts themselves - it was credential stuffing. Gamers famously reuse the same username, email, and password across Steam, Discord, Twitch, and Gmail. Once an attacker cracks a weak MD5 list, automated bots immediately test those logins across high-value gaming accounts to steal skins, items, or entire libraries.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>PlayCyberGames responded with the digital equivalent of pulling the blinds shut and pretending nobody was home. According to Have I Been Pwned, the company ignored multiple attempts to privately disclose the breach.</p>
+<p>No warning went up, no forced password resets were sent, and 3.7 million players were never told by the company that their credentials were loose. On August 31, 2023, Have I Been Pwned loaded the records so players could finally find out for themselves.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Run your email through the lookup tool above to see if your PlayCyberGames account made the list. Because the hashes were trivial to crack, assume the plaintext password you used there is now public.</p>
+<ul>
+<li><strong>Kill that password everywhere else:</strong> If you reused your PlayCyberGames password on Discord, Steam, Epic Games, or email, change it immediately to a unique password in a password manager.</li>
+<li><strong>Turn on app-based 2FA:</strong> Lock down your main gaming and email accounts with an authenticator app so a leaked password alone cannot get anyone in.</li>
+<li><strong>Uninstall the old client:</strong> LAN-tunneling tools run with deep network permissions. If you still have the PlayCyberGames client on an old PC, remove it - a company that ghosts breach reports is not one you want running background software.</li>
+<li><strong>Watch for username-linked phishing:</strong> Since gamer tags were tied directly to emails, stay alert for shady Discord messages or phishing links referencing your old handle.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/PlayCyberGames">Have I Been Pwned: PlayCyberGames Data Breach</a></li>
+</ul>

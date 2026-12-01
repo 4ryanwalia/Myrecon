@@ -17,7 +17,28 @@ const groups={
 };
 function industry(slug){return Object.entries(groups).find(([,terms])=>terms.some(t=>slug.includes(t)))?.[0]||'Other / unclassified';}
 function type(b){const t=(b.story?.how||[]).join(' ');if(b.stealer_log)return 'Stealer logs';if(/ransomware/i.test(t))return 'Ransomware';if(/credential stuffing/i.test(t))return 'Credential stuffing';if(/scrap(?:e|ed|ing)/i.test(t))return 'Scraping';if(/vulnerab|unpatched|SQL injection/i.test(t))return 'Software vulnerability';return 'Not classified';}
-function figure(route){const category=industry(route);const p=category==='Healthcare'?photos.health:['Finance & insurance','Retail'].includes(category)?photos.finance:category==='Technology'||/domain|dns|whois|server|infrastructure/.test(route)?photos.infrastructure:/social|instagram|discord|facebook|twitter|username|doublecounter|linkedin/.test(route)?photos.social:photos.research;return `<figure class="story-photo"><img src="${esc(p.image)}" alt="${esc(p.alt)}" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.credit)} / Unsplash</a> · ${esc(p.caption)}</figcaption></figure>`;}
+const photoBySlug={
+  dominosindia:'food',burgerkingrussia:'food',
+  '1win':'gaming',playcybergames:'gaming',doublecounter:'gaming',
+  chess2026:'chess',
+  soundcloud:'music',suno:'music',toolost:'music',
+  harvard:'education',mcgrawhill:'education',careers360:'education',bromcom:'education',
+  railyatri:'travel',gitesdefrance:'travel',
+  cdek:'delivery',
+  advanceautoparts:'auto',cargurus:'auto',canadiantire:'auto',
+  carhartt:'fashion',hottopic:'fashion',luxottica:'fashion',
+  underarmour:'sports',decathlon:'sports',
+  tokopedia:'ecommerce',bloomstoday:'ecommerce',
+  sharecare:'health',mckesson:'health',medela:'health',neogen:'health',
+  angelone:'finance',prosper:'finance',addi:'finance',sberspasibo:'finance',assuranceretraite:'finance',paidwork:'finance',eye4fraud:'finance',
+  twitter200m:'social',linkedinscrape:'social',gravatar:'social',
+  wattpad:'reading',mangatoon:'reading',
+  alienstealerlogs:'cyber',castlerat:'cyber',genesismarket:'cyber',synthientstealerlogthreatdata:'cyber',synthientcredentialstuffingthreatdata:'cyber',telegramcombolists:'cyber',cit0day:'cyber',notsocradar:'cyber',youhack:'cyber',
+  nationalpublicdata:'data',pdl:'data',demandscience:'data',limeleads:'data',bvd:'data',questionpro:'data',crunchbase:'data',
+  afd:'news',thepostmillennial:'news',
+  hathway:'infrastructure',cyrusone:'infrastructure',nitro:'infrastructure',hjedd:'infrastructure'
+};
+function figure(route){const slug=path.basename(route,'.html');const mapped=photoBySlug[slug];const category=industry(route);const p=(mapped&&photos[mapped])||(category==='Healthcare'?photos.health:['Finance & insurance','Retail'].includes(category)?photos.finance:category==='Technology'||/domain|dns|whois|server|infrastructure/.test(route)?photos.infrastructure:/social|instagram|discord|facebook|twitter|username|doublecounter|linkedin/.test(route)?photos.social:photos.research);return `<figure class="story-photo"><img src="${esc(p.image)}" alt="${esc(p.alt)}" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.credit)} / Unsplash</a> · ${esc(p.caption)}</figcaption></figure>`;}
 function timeline(html,route){
   if(html.includes('data-story-timeline'))return html;
   const slug=path.basename(route,'.html'),b=breaches.find(b=>b.slug===slug),c=cases.find(c=>c.slug===slug);

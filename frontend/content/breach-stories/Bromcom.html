@@ -1,0 +1,35 @@
+<!-- {"timeline":[["2026-09-06","Legacy SSO system breached"],["2026-11-23","355k school emails added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>If you go to school in the UK, there is a solid chance your attendance, timetable, or detentions live inside Bromcom. On 6 September 2026, right as British schools were kicking off the new autumn term, the UK education software giant suffered a data breach that exposed 355,051 unique email addresses belonging to school staff and pupils.</p>
+<p>To put 355,051 accounts into perspective, that is roughly the entire population of Cardiff, Wales, except most of them are teachers, school administrators, and students just trying to survive Monday morning algebra. Alongside the email addresses, the exposed records included single sign-on (SSO) registration reference numbers, the name of the SSO provider where applicable (such as Microsoft or Google), and registration or last sign-in dates.</p>
+<p>Before anyone panics about leaked report cards or hacked Google Classroom accounts, here is the good news: Bromcom and forensic investigators confirmed that no passwords, no authentication tokens, and no core student grades, attendance, or financial records were exposed.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>The culprit here is every IT department's worst recurring nightmare: the "legacy system" nobody dared to unplug. The breach happened inside an older single sign-on (SSO) registration component sitting on Bromcom's Communications Server environment.</p>
+<p>Why was an outdated piece of code still plugged in? Because another internal system was still quietly relying on it. In software engineering, this is the digital equivalent of keeping a rusty 1998 toaster plugged into the wall because somehow, if you unplug it, the hallway lights stop working. So everyone leaves it alone until someone breaks in through it.</p>
+<blockquote><p>Wait, translate that: Single Sign-On (SSO) is the "Sign in with Microsoft" or "Sign in with Google" button. The hackers got the guest list showing which school email used which button, not the actual keys to unlock anyone's Microsoft or Google account.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&fit=crop&w=1200&q=80" alt="Server racks representing Bromcom's legacy Communications Server environment"><figcaption>An outdated SSO registration component left running for internal compatibility became the weak link in Bromcom's Communications Server.</figcaption></figure>
+<p>Because the compromised component only tracked registration links rather than storing passwords or live session tokens, the blast radius stayed tightly contained. Bromcom's main Management Information System (MIS), where sensitive student files actually live, stayed locked behind separate doors.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>No named ransomware gang or headline-chasing threat actor publicly claimed responsibility for the Bromcom intrusion, and the identity of the person or group who pulled the data has not been publicly revealed.</p>
+<p>As for why anyone would bother stealing a list of school emails and SSO providers without passwords, the answer is targeted phishing. Knowing that a specific UK teacher or student signs into school systems with Microsoft or Google, plus their real reference number, gives scammers everything they need to craft an eerily convincing "Your school Microsoft account needs re-verification" email.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Once the intrusion was uncovered, Bromcom finally pulled the plug on the dinosaur: the company disabled and completely removed the legacy SSO component, tightened authorization checks, restricted user-removal permissions for SSO, and ramped up audit logging so unusual access stands out faster.</p>
+<p>The leaked email list eventually made its way into breach-aggregation databases, and on 23 November 2026, Have I Been Pwned loaded all 355,051 unique email addresses. Tech outlets like TechRadar warned UK schools and families that even an "email-only" breach is plenty for social engineering scams aimed at busy teachers and students.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>If you are a UK student, teacher, or school staff member whose school uses Bromcom, type your school email into the lookup tool above to see if it was part of the September 2026 leak.</p>
+<ul>
+<li><strong>Watch out for fake "Microsoft" or "Google" school login emails.</strong> Because the breach revealed which SSO provider many accounts used, scammers can tailor fake password-expiry alerts specifically to your school setup. Always go to your school portal directly instead of clicking links in emails.</li>
+<li><strong>Do not trust an email just because it knows your school reference number.</strong> An SSO registration reference number was in the exposed data, so a stranger quoting it does not mean they work for Bromcom or your school's IT desk.</li>
+<li><strong>No emergency password panic required, but check MFA.</strong> No passwords or tokens leaked here, so your account was not directly hijacked. Still, make sure multi-factor authentication is enabled on your school Microsoft or Google account if your school supports it.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Bromcom">Have I Been Pwned: Bromcom Data Breach</a></li>
+<li><a href="https://www.bromcom.com/">Bromcom</a></li>
+<li><a href="https://www.techradar.com/">TechRadar: UK Cybersecurity Coverage</a></li>
+</ul>

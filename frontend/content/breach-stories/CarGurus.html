@@ -1,0 +1,33 @@
+<!-- {"timeline":[["2026-02-14","CarGurus breach occurs"],["2026-02-22","6.1GB leak hits dark web and HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>If you have ever spent midnight pricing out used Honda Civics or daydreaming about a Porsche you definitely cannot afford, you have met CarGurus. It is one of the biggest online car marketplaces in the United States, connecting shoppers with dealerships and offering auto-loan pre-qualification.</p>
+<p>Around Valentine's Day in February 2026, the extortion group ShinyHunters hit CarGurus with a ransom ultimatum. When CarGurus refused to pay, the hackers dumped a 6.1GB archive onto their Tor leak site containing <strong>12,461,887 unique email addresses</strong>, roughly enough people to pack 170 NFL stadiums.</p>
+<p>The leaked files went well beyond a mailing list. They included user account ID mappings, dealer subscription records, names, phone numbers, physical addresses, IP addresses, and auto finance pre-qualification applications along with whether buyers were approved or denied.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>CarGurus brought in outside forensic investigators, declared the incident contained, and assured dealerships that core dealer feeds, APIs, and CRM systems stayed untouched. What CarGurus did not share was the exact security gap that let attackers walk off with 6.1GB of files.</p>
+<p>Early 2026 context offers a loud clue: ShinyHunters was actively hitting companies with <strong>voice phishing (vishing)</strong> against IT help desks, calling staff to talk them into approving single sign-on (SSO) logins or resetting multi-factor authentication. Once you hold one employee's cloud key, you simply download folders like you work there. Still, nobody has independently confirmed vishing as the exact CarGurus entry point, so we treat it as the group's known signature rather than proven fact here.</p>
+<blockquote><p>CarGurus reassured everyone that its website stayed up the whole time, which is a bit like a valet telling you the garage is still open after somebody drove off with your glovebox.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80" alt="Sports car parked outdoors representing online car marketplaces"><figcaption>Auto finance pre-qualification records tell scammers who is actively shopping for a car and how much they want to borrow.</figcaption></figure>
+<p>Even without passwords, finance pre-qualification files are dangerous because of <strong>intent</strong>. Nobody fills out a car-loan pre-qualification form out of boredom. A scammer holding your name, phone number, home address, and loan outcome can call posing as "your auto finance specialist" right when you expect to hear from a lender.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p><strong>ShinyHunters</strong> claimed the breach during its early-2026 extortion spree alongside Crunchbase and SoundCloud. The motive was pure financial extortion: steal internal data, set a ransom deadline, and publish the files for free when CarGurus said no, proving to future victims that their threats were real.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>This one moved fast. Breached around February 14, 2026, the 6.1GB archive was public and indexed on Have I Been Pwned by February 22, just eight days later. HIBP noted that roughly 70% of those email addresses had already surfaced in older, unrelated leaks. CarGurus kept its platform running without interruption and notified affected dealer partners directly.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Check your email in the lookup tool above to see if your car-shopping history landed in the February 2026 leak. If it did, take these steps:</p>
+<ul>
+<li><strong>Screen calls about "approved auto financing."</strong> Scammers holding your phone number, address, and pre-qualification outcome may pose as lenders asking for an application fee or Social Security number. Hang up and call your bank or dealer directly.</li>
+<li><strong>Verify dealership emails independently.</strong> Never wire a deposit or click a payment link from an email claiming to hold a car you searched for; go straight to the dealership's official website.</li>
+<li><strong>Focus on phishing, not password panic.</strong> No passwords or credit cards were listed in HIBP's CarGurus record. The real risk is social engineering built from your name, address, phone number, and IP address.</li>
+<li><strong>Turn on carrier spam filtering.</strong> Never confirm personal details to unknown callers who already know your street address.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/CarGurus">Have I Been Pwned: CarGurus Data Breach</a> (12,461,887 accounts, exposed data classes including finance pre-qualification data, and February 22, 2026 catalog date).</li>
+<li><a href="https://www.securityweek.com/">SecurityWeek</a> and <a href="https://techcrunch.com/">TechCrunch</a> (reporting on the 6.1GB ShinyHunters leak, extortion ultimatum, and CarGurus containment statements).</li>
+</ul>

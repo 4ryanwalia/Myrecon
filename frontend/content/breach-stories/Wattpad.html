@@ -1,0 +1,38 @@
+<!-- {"timeline":[["2020-06-29","Wattpad database breached"],["2020-07-08","Data offered privately for $100,000+"],["2020-07-14","270M records leaked free on forum"],["2020-07-19","Added to Have I Been Pwned"]]} -->
+<h2 id="story">What happened</h2>
+<p>If you grew up reading fanfiction at 2 a.m. under a blanket, you know <strong>Wattpad</strong>. It is one of the world's largest online storytelling communities, where millions of mostly teen and young-adult readers and writers publish novels, fanfic, and poetry. In June 2020, Wattpad got hit with a massive data breach that exposed <strong>268,765,495 unique user accounts</strong>.</p>
+<p>That number is staggering: nearly 270 million accounts is roughly the entire population of Indonesia, the fourth most populous country on Earth. While Wattpad confirmed that user stories, private messages, and payment details were not stored in the breached database, almost every piece of personal profile data attached to those accounts poured onto the internet.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Wattpad has never disclosed the exact technical vulnerability that let intruders scoop up its massive SQL user database in June 2020, stating only that it discovered unauthorized access to a third-party or backend system and brought in external forensic investigators. Whatever the entry point was, the attackers pulled down a giant table packed with 11 distinct types of personal information: names, usernames, email addresses, dates of birth, genders, geographic locations, IP addresses (mostly for accounts created before 2017), profile bios, website URLs, social media links, and passwords.</p>
+<p>On the bright side, Wattpad deserves genuine credit for how it stored passwords: it used <strong>bcrypt</strong> (salted and layered with SHA-256). Think of bcrypt like a heavy vault door that forces a burglar to wait several seconds between every single combination guess. Because of that, the raw password risk was relatively low unless someone used an ultra-weak password.</p>
+<p>The real sting of the Wattpad breach is everything else in the file. Teenagers write candid, unfiltered bios, link their Instagram or Twitter handles, and reuse the exact same quirky username across Discord, Roblox, and TikTok. Bundling a real name, birth date, city, IP address, and social links into one searchable file turns a harmless fanfic pen name into a complete doxxing starter kit.</p>
+<blockquote><p>You can change a leaked password in thirty seconds. You cannot change your date of birth, your hometown, or the cringe-worthy bio you wrote when you were fourteen.</p></blockquote>
+<figure>
+<img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80" alt="Open books stacked on a table representing online storytelling">
+<figcaption>Nearly 270 million Wattpad readers and writers had their emails, bios, birth dates, and linked social handles exposed in July 2020.</figcaption>
+</figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>The stolen Wattpad database first surfaced in private cybercrime channels in early July 2020 with a hefty asking price of over $100,000. Early chatter linked the dump to the notorious <strong>ShinyHunters</strong> breach-selling crew, though ShinyHunters publicly denied being the ones who directly hacked Wattpad. Just days later, by mid-July 2020, the entire 270-million-record archive was posted for free on RaidForums.</p>
+<p>Why do hackers leak a database they were trying to sell for six figures? Usually because someone who bought a copy leaks it for forum reputation, or the seller realizes no one is paying $100,000 and dumps it to flex. Either way, once it went free, tens of thousands of people downloaded it.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>To Wattpad's credit, the company did not try to sweep a 270-million-user breach under the rug. It published a public incident notice, brought in outside cybersecurity experts, and forcibly reset passwords for active users as a precaution. It also reassured writers that their unpublished drafts, private messages, phone numbers, and "Paid Stories" financial data were untouched.</p>
+<p>Have I Been Pwned added the breach on 19 July 2020, making it one of the largest single-platform leaks in its catalog. Years later, the Wattpad dataset still pops up in OSINT (open-source intelligence) tools and doxxing lookups, because so many young users grew up keeping the same email address or social handle they listed in their 2016 Wattpad bio.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Enter your email address (and any old Gmail or school email you used as a teen) in the lookup tool above to see if your Wattpad profile was part of the 2020 dump.</p>
+<ul>
+<li><strong>Check your username and social links:</strong> Because bios, usernames, website URLs, and social media profiles were exposed, search your old Wattpad handle online to see if it still connects a private or teenage pen name to your real adult identity.</li>
+<li><strong>Update reused passwords anyway:</strong> Even though bcrypt protected most Wattpad passwords well, if you used a short or common password there and recycled it on other sites, replace it everywhere.</li>
+<li><strong>Be alert for personalized scams:</strong> With your name, birth date, gender, and general location in the wild, scammers have enough details to make phishing emails or account recovery attempts sound eerily convincing.</li>
+<li><strong>Lock down linked social accounts:</strong> Make sure any Instagram, X/Twitter, or personal sites you once linked in your Wattpad bio have two-factor authentication (2FA) enabled and tight privacy settings.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Wattpad">Have I Been Pwned: Wattpad Data Breach</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/wattpad-data-breach-exposes-account-info-for-millions-of-users/">BleepingComputer: Wattpad data breach exposes account info for millions of users</a></li>
+<li><a href="https://support.wattpad.com/">Wattpad Official Support Center</a></li>
+</ul>

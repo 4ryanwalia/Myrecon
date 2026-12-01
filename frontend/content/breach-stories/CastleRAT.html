@@ -1,0 +1,36 @@
+<!-- {"timeline":[["2026-11-12","Europol Operation Endgame takedown"],["2026-11-13","First 180k emails added to HIBP"],["2026-11-26","Second wave brings total to 431k"]]} -->
+<h2 id="story">What happened</h2>
+<p>Normally, a breach page is about a company that fumbled its customer database. CastleRAT is the exact opposite: nobody hacked a website you trust. Instead, hackers infected people's actual computers with spyware, and then the police kicked down the hackers' servers and handed the stolen list to Have I Been Pwned so victims could finally find out.</p>
+<p>In November 2026, Europol and international law enforcement agencies ran a sweeping crackdown under Operation Endgame, ripping apart the server infrastructure behind several nasty malware families, including CastleRAT, Gootloader, and StealC. Sitting on the seized CastleRAT servers was a mountain of stolen logins harvested straight from victims' machines.</p>
+<p>Europol shared the haul with Have I Been Pwned in two waves: first 180,000 email addresses and 893,000 unique passwords (which showed up over 3 million times across infected accounts), followed by another 251,000 emails and 1.3 million passwords. That brings the total to 430,557 unique email addresses, roughly the entire population of Miami, all compromised from the inside of their own devices.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>CastleRAT is a Remote Access Trojan, or RAT. If an ordinary phishing site is a pickpocket bumping into you on the train, a RAT is someone quietly moving into your attic, watching everything you type, and borrowing your car whenever you fall asleep.</p>
+<p>Once CastleRAT lands on a Windows PC, usually through a shady download, a fake software crack, a poisoned search result, or a booby-trapped attachment, it gives the criminal remote control over the machine. It grabs saved browser passwords, logs keystrokes, and steals session cookies before handing the access off to ransomware crews or other buyers.</p>
+<blockquote><p>Wait, translate that: If your email is in CastleRAT, changing just one website password does nothing. The spyware was sitting on your computer watching you log into everything, including sites that were never breached.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80" alt="Green digital code representing CastleRAT malware infrastructure"><figcaption>Unlike a normal website leak, CastleRAT data was pulled straight off malware command servers seized during Europol's Operation Endgame.</figcaption></figure>
+<p>The password numbers tell a brutal story of their own. In the first batch alone, 893,000 unique passwords appeared more than 3 million times. That means victims were reusing the exact same passwords across three or four accounts on average, turning one bad download into a skeleton key for their entire digital life.</p>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>CastleRAT was not run by a single bored teenager in a hoodie; it operated as part of the modern cybercrime-as-a-service ecosystem. Malware developers build and rent out tools like CastleRAT to "initial access brokers" and ransomware affiliates, who infect as many PCs as possible, strip them for logins, crypto wallets, and corporate VPN access, and sell the best targets to ransomware gangs.</p>
+<p>Law enforcement did not publicly name every operator behind CastleRAT during the takedown announcements, as international investigations and arrests under Operation Endgame are ongoing. The motive, however, is completely clear: industrial-scale theft of credentials and remote access for financial gain.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>This is one of the rare breach stories where the good guys actually broke the usual timeline. Usually, stolen data bounces around underground forums for months or years before victims hear a whisper. Here, Europol dismantled CastleRAT's servers on 12 November 2026 and handed the recovered emails and passwords to Have I Been Pwned literally the next day, 13 November 2026.</p>
+<p>Every password Europol recovered was also fed into HIBP's Pwned Passwords database. Even though CastleRAT's command servers are offline, any stolen login that criminals already copied or sold before the raid is still out there, and any leftover malware on an infected PC still needs to be evicted.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Check your email in the lookup tool above right now. If CastleRAT pops up, assume a computer you used (or a shared PC where you signed in) was infected, and follow these steps in strict order.</p>
+<ul>
+<li><strong>Clean or wipe the device FIRST.</strong> Do not change passwords on a computer that might still have malware on it, or you will just hand over the new ones. Run a full antivirus scan, or better yet, back up personal files and factory-reset the machine.</li>
+<li><strong>Reset passwords from a different, clean device.</strong> Start with your main email account (because email controls password resets for everything else), then banking, social media, and gaming accounts.</li>
+<li><strong>Kill active sessions everywhere.</strong> Use the "Sign out of all devices" button in Google, Microsoft, Apple, Discord, and banking settings so stolen browser cookies stop working immediately.</li>
+<li><strong>Turn on app-based 2FA and use a password manager.</strong> Stop reusing passwords across sites. One unique password per account plus an authenticator app turns a stolen password into useless noise.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/CastleRAT">Have I Been Pwned: CastleRAT</a></li>
+<li><a href="https://haveibeenpwned.com/Passwords">Have I Been Pwned: Pwned Passwords</a></li>
+<li><a href="https://www.europol.europa.eu/">Europol: Operation Endgame Cybercrime Takedowns</a></li>
+</ul>

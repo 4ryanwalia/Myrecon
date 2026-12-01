@@ -1,0 +1,38 @@
+<!-- {"timeline":[["2020-10-03","Researcher exposes Gravatar scraping"],["2021-10-01","167M scraped profiles hit forums"],["2021-12-05","114M cracked emails added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>You might not even remember creating a Gravatar account, yet there is a decent chance your profile picture has been following you around the internet for years. Gravatar (short for "Globally Recognized Avatar" and owned by Automattic, the company behind WordPress) is a handy service that links one profile photo to your email address so your face shows up automatically on blogs, GitHub, Slack, and thousands of websites.</p>
+<p>In October 2020, a security researcher showed that Gravatar's public profile system could be scraped at industrial scale. Soon after, <strong>167 million user profiles</strong> containing names, usernames, and hashed email addresses were harvested and circulated on hacking forums. By December 2021, someone had cracked <strong>113,990,759</strong> of those email hashes back into plain-text email addresses and bundled the whole list for download. That is more than the combined populations of the United Kingdom and Spain, all exposed because they wanted a little circular profile picture next to their blog comments.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Here is the wildest part: nobody actually "hacked" Gravatar's servers. There was no Hollywood-style firewall smash, no stolen admin password, and no secret backdoor. The service simply answered public requests exactly the way it was built to answer them.</p>
+<p>In October 2020, security researcher <strong>Carlo Di Dato</strong> demonstrated a technique to systematically scrape Gravatar profiles in bulk without hitting meaningful rate limits. Gravatar's core design works by taking your email address, scrambling it with an <strong>MD5 hash</strong>, and sticking that hash directly into the public URL of your avatar image on any site you comment on. In the mid-2000s, engineers figured that since a hash is not the raw email address, your email stayed private.</p>
+<p>That assumption aged like milk in a hot car. MD5 is blazingly fast to compute, and email addresses are not random strings of 30 characters; they follow predictable patterns (like "firstname.lastname@gmail.com") and already appear by the billions in older data breaches. Once scrapers grabbed 167 million public MD5 hashes alongside names and usernames, all they had to do was run massive lists of known and guessed email addresses through MD5 and match the outputs. Like checking a phone book backwards, they reversed 114 million hashes (nearly 68%) straight back into real email addresses.</p>
+<blockquote><p>Hashing an email address with MD5 to "hide" it is like wearing a fake mustache when everyone already has your driver's license photo on file.</p></blockquote>
+<figure>
+<img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&fit=crop&w=1200&q=80" alt="Social media profiles and avatars on a smartphone screen">
+<figcaption>Gravatar's public avatar lookup turned millions of blog and WordPress profiles into a giant, reverse-engineered email directory.</figcaption>
+</figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>Carlo Di Dato published his scraping research in October 2020 to warn users and push Automattic to tighten privacy controls. He was not the one selling or dumping the database. Once the technique was public, unknown actors on hacking forums did the actual mass scraping and MD5 cracking.</p>
+<p>Why bother when there are no passwords in the dataset? Because a clean, verified list of 114 million active email addresses mapped directly to real names and usernames is pure gold for spammers, phishing crews, and data brokers. It also acts as a master key for doxxing: if you used an anonymous handle on a forum that supported Gravatar, this list quietly glued your pseudonym straight back to your real email address.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>Automattic published an FAQ explaining that this was a scraping of publicly available profile data rather than a traditional database intrusion, and emphasized that no passwords or private WordPress data were exposed. Technically, they were right. Practically, if your email address suddenly lands in a 114-million-row spreadsheet on a hacking forum, the semantic difference between "scraped" and "breached" feels pretty thin.</p>
+<p>Have I Been Pwned added the 114 million cracked records on 5 December 2021 so users could at least see if their email had been unmasked. Since the incident, Gravatar has tightened rate-limiting on bulk profile enumeration and shifted newer integrations toward stronger SHA-256 hashing, though any email already cracked in the 2020-2021 dump remains permanently out in the wild.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Use the lookup tool above to check any email address you have ever linked to WordPress, GitHub, or blog comments. Remember, <strong>no passwords were exposed</strong> in the Gravatar scrape, so you do not need to panic-reset everything, but you should take a few smart steps to cut off the linkage risk:</p>
+<ul>
+<li><strong>Audit your Gravatar profile:</strong> Log in to Gravatar and check what name, username, and bio are set to public. Remove anything you do not want tied to your email address.</li>
+<li><strong>Watch for targeted phishing:</strong> Because attackers have your name, username, and email together, expect convincing fake emails pretending to be WordPress, GitHub, or services where you use that handle.</li>
+<li><strong>Separate your identities:</strong> If you comment on forums or blogs under a pseudonym, do not attach your work or primary personal email to Gravatar. Use a dedicated alias email or remove the avatar altogether.</li>
+<li><strong>Lock down your main accounts anyway:</strong> Scammers often cross-reference Gravatar emails with older password breaches, so make sure your email account uses a unique password and two-factor authentication (2FA).</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Gravatar">Have I Been Pwned: Gravatar Data Breach</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/114-million-gravatar-users-data-leaked-on-hacking-forum/">BleepingComputer: 114 million Gravatar users' data leaked on hacking forum</a></li>
+<li><a href="https://en.support.gravatar.com/">Gravatar Official Support and Documentation</a></li>
+</ul>

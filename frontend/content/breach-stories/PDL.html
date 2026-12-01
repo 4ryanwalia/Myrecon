@@ -1,0 +1,37 @@
+<!-- {"timeline":[["2019-10-16","Open 4TB Elasticsearch server found"],["2019-11-22","622M unique emails added to HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>Here is a fun question: how do you get caught in a data breach at a company you have never signed up for, never visited, and probably never even heard of? Welcome to the shadowy world of <strong>data enrichment</strong>. In October 2019, security researchers stumbled across an unprotected database sitting wide open on the internet containing <strong>1.2 billion personal records</strong>, including <strong>622,161,052 unique email addresses</strong>.</p>
+<p>That is nearly twice the entire population of the United States. The data came from <strong>People Data Labs (PDL)</strong>, a company that scrapes, buys, and stitches together public and commercial data into detailed professional profiles (names, emails, phone numbers, employers, job titles, locations, and LinkedIn or Facebook links) to sell to recruiters and sales teams. You were never PDL's customer; you were the product on the shelf.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>In October 2019, cybersecurity researchers <strong>Bob Diachenko</strong> and <strong>Vinny Troia</strong> were scanning the internet for misconfigured servers when they hit the jackpot of negligence: a 4-terabyte <strong>Elasticsearch</strong> server with zero password, zero firewall, and zero authentication. Anyone who knew the IP address could simply connect and read 1.2 billion people's profiles like an open Google Doc.</p>
+<p>What is Elasticsearch? Think of it as an industrial-strength search engine that companies use to sift through millions of records in milliseconds. It is fantastic at its job, which also makes it hilariously dangerous when an engineer forgets to lock the front door. And here is the plot twist: the exposed server did not even belong to People Data Labs. Based on the database index names, it belonged to an unnamed <strong>PDL customer</strong> (or third-party user) who bought or obtained the enriched dataset, loaded it onto their own cloud server, and forgot to put a password on it.</p>
+<blockquote><p>One company scraped your life without asking, sold it to a second company you have never heard of, and the second company left the entire 4-terabyte file cabinet unlocked on the sidewalk.</p></blockquote>
+<figure>
+<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Data analytics dashboard showing charts and metrics on a screen">
+<figcaption>An unprotected 4TB Elasticsearch server exposed 1.2 billion enriched profiles containing 622 million unique email addresses.</figcaption>
+</figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>There was no master hacker group in hoodies here, at least not as the root cause. The cause was plain old human carelessness: a misconfigured cloud database left exposed to the open web. Because the server belonged to an unidentified customer and was hosted on Google Cloud without any clear owner branding, nobody has ever publicly named the exact company that left the door unlocked.</p>
+<p>The uncomfortable unknown is who else visited that open server before Diachenko and Troia found it. Automated criminal bots constantly scan the internet for open Elasticsearch ports (like port 9200) every single day. While no specific gang claimed credit, once a 4TB goldmine of verified emails, phone numbers, and job titles sits unprotected online, you have to assume scrapers and scammers saw it too.</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>After the researchers reported the exposure, the server was taken offline within hours, though the mystery owner never stepped forward to apologize or explain. People Data Labs publicly confirmed that it did not own or operate the exposed server and stressed that no passwords, financial data, or credit card numbers were in the dataset, since PDL aggregates professional and public profile information.</p>
+<p>Have I Been Pwned added the 622 million unique email addresses on 22 November 2019 under the entry "Data Enrichment Exposure From PDL Customer." No massive fines hit the mystery owner, and data brokers kept right on enriching and reselling profiles. Still, the incident became a wake-up call showing just how much of your life is floating around in B2B databases without your consent.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Check both your personal and work email addresses using the lookup tool above. Even if you were a student or barely online in 2019, there is a surprisingly high chance your public social profiles or email ended up in a 622-million-person sweep.</p>
+<ul>
+<li><strong>Do not panic about passwords:</strong> No passwords or bank details were part of this exposure, so you do not need to reset logins just for PDL.</li>
+<li><strong>Expect hyper-convincing recruiter or coworker scams:</strong> Because the leak combined your name, employer, job title, phone number, city, and social media links, scammers can craft fake job offers or "hey, it's your manager" texts that sound disturbingly real.</li>
+<li><strong>Guard against SIM swapping and spam calls:</strong> Your phone number paired with your name and location is useful to phone scammers. Put a carrier PIN on your mobile account so nobody can hijack your phone number.</li>
+<li><strong>Opt out of data brokers:</strong> Visit People Data Labs' privacy opt-out page (and other major data brokers) to request removal under privacy laws like GDPR or CCPA. It will not erase the 2019 leak, but it shrinks your footprint in the next one.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/PDL">Have I Been Pwned: Data Enrichment Exposure From PDL Customer</a></li>
+<li><a href="https://www.wired.com/story/billion-records-exposed-online/">WIRED: Over a Billion People's Data Was Exposed in a Single Unsecured Database</a></li>
+<li><a href="https://www.forbes.com/sites/daveywinder/2019/11/23/12-billion-records-exposed-online-in-single-server-leak/">Forbes: 1.2 Billion Records Exposed Online In Single Server Leak</a></li>
+</ul>

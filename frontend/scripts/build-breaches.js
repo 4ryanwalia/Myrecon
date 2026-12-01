@@ -593,9 +593,9 @@ function readStory(name, dir = STORY_DIR) {
   return { html, timeline };
 }
 
-/** Like sanitise(), plus h2/h3. Only the known section ids survive on h2. */
+/** Like sanitise(), plus h2/h3, blockquote, and trusted figures/images. Only known section ids survive on h2. */
 function sanitiseStory(html) {
-  const allowed = /^<\/?(?:a|strong|em|p|ul|ol|li|h2|h3)(?:\s[^<>]*)?>$/i;
+  const allowed = /^<\/?(?:a|strong|em|p|ul|ol|li|h2|h3|blockquote|figure|figcaption|img)(?:\s[^<>]*)?>$/i;
   return String(html).replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, "").replace(/<[^>]*>/g, (tag) => {
     if (!allowed.test(tag)) return "";
     if (/^<a\s/i.test(tag)) {
@@ -604,6 +604,13 @@ function sanitiseStory(html) {
       return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">` : "<a>";
     }
     if (/^<\/a/i.test(tag)) return "</a>";
+    if (/^<img\s/i.test(tag)) {
+      const src = /src\s*=\s*["']([^"']*)["']/i.exec(tag)?.[1] || "";
+      const alt = /alt\s*=\s*["']([^"']*)["']/i.exec(tag)?.[1] || "";
+      if (!/^https:\/\/images\.unsplash\.com\//i.test(src) && !/^\/assets\//.test(src)) return "";
+      return `<img src="${esc(src)}" alt="${esc(alt)}" width="1200" height="800" loading="lazy" decoding="async">`;
+    }
+    if (/^<figure\b/i.test(tag)) return `<figure class="story-inline-photo">`;
     if (/^<h2\s/i.test(tag)) {
       const id = /id\s*=\s*["']([^"']*)["']/i.exec(tag);
       return id && STORY_IDS.has(id[1]) ? `<h2 id="${id[1]}">` : "<h2>";

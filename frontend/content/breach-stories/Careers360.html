@@ -1,0 +1,35 @@
+<!-- {"timeline":[["2026-11-14","22M records listed on forum"],["2026-11-20","3.6M emails loaded on HIBP"]]} -->
+<h2 id="story">What happened</h2>
+<p>Preparing for India's brutal entrance exams like JEE Main or NEET is stressful enough without your exam rank, phone number, and caste category turning up for sale on a hacking forum. In mid-November 2026, a massive database allegedly pulled from Careers360 surfaced online, turning millions of anxious college applications into a public spreadsheet.</p>
+<p>Careers360 is one of India's biggest education and career portals, famous for its college predictors, rank estimators, and admission guides. The leaked files contained roughly 22 million rows covering 3,609,421 unique email addresses. That is more students and applicants than the entire population of Uruguay, and way more people than anyone wants knowing their exact test score.</p>
+<p>Why 22 million rows for 3.6 million emails? Because students rarely use a rank predictor just once. Every time someone plugged in a mock score, checked another college cutoff, or signed up for a counseling alert, it generated another row. Together, the dataset exposed full names, emails, phone numbers, genders, caste categories, and entrance exam marks and ranks. Passwords were not in the dump, which is the lone silver lining.</p>
+
+<h2 id="how">How it happened and what caused it</h2>
+<p>Right now, the honest answer is that nobody outside the attacker's keyboard knows how the database was pulled. Careers360 (operated by Pathfinder Publishing) had not published a technical postmortem or even a formal public confirmation by late November 2026, and the seller did not include a helpful tutorial explaining which bug they exploited.</p>
+<p>What the structure of the data does show is that it closely mirrors the exact forms students fill out in Careers360's exam and college predictor tools. Whether an intruder slipped through an exposed API, a misconfigured database, or stolen internal credentials is still unconfirmed. Whatever the entry point was, the real mistake was hoarding years of deeply personal student profiles in one place without stopping bulk extraction.</p>
+<blockquote><p>Wait, translate that: When a leak has 22 million rows for 3.6 million people, it means the platform logged nearly every time you nervously typed your rank into a predictor tool, and kept all of it neatly tied to your real phone number.</p></blockquote>
+<figure><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80" alt="University campus representing Indian college applicants affected by Careers360"><figcaption>College predictor tools feel harmless at 2 a.m. during exam season, until millions of student ranks and phone numbers end up bundled into one leaked file.</figcaption></figure>
+
+<h2 id="motive">Who was behind it and why they did it</h2>
+<p>On 14 November 2026, an unidentified threat actor put the Careers360 dataset up for sale on a dark-web and hacking forum. No known ransomware gang or famous extortion crew stepped forward to take a bow, and the seller's real identity remains unknown.</p>
+<p>The motive is pure profit. In India's fiercely competitive admissions market, a verified list of 3.6 million students sorted by exam rank, phone number, and reservation category is pure gold for two groups: shady lead-brokers who spam coaching ads, and outright scammers who run fake college-counseling rackets. If a fraudster calls a stressed 18-year-old and recites their exact JEE or NEET rank, it is alarmingly easy to convince them to wire a fake "seat-lock fee."</p>
+
+<h2 id="outcome">What happened after the hack</h2>
+<p>While Careers360 stayed quiet publicly in the immediate aftermath, the cybersecurity world did not wait around. By 20 November 2026, Have I Been Pwned had verified and indexed all 3.6 million unique email addresses, and monitoring services like Mozilla Monitor followed close behind so students and parents could check their exposure.</p>
+<p>Security analysts immediately sounded the alarm about admission and scholarship scams. Because the dataset includes sensitive demographic details like caste categories alongside academic scores, the fallout is not just annoying spam calls; it is a long-term privacy headache for a generation of students whose exam history is now floating around the internet.</p>
+
+<h2 id="for-you">Are you in it, and what to do next</h2>
+<p>Used Careers360 to check a cutoff, download a syllabus, or test a rank predictor? Plug your email into the lookup tool above right now to see if you are in the 3.6 million affected accounts.</p>
+<ul>
+<li><strong>Hang up on "guaranteed seat" or counseling calls.</strong> Scammers armed with this leak can read back your exact name, exam score, and category to sound official. Real counseling boards (like JoSAA or MCC) never ask for admission fees over WhatsApp, UPI links, or cold calls.</li>
+<li><strong>Warn your parents too.</strong> Admission scammers love calling stressed families during counseling season. Let your parents know that anyone quoting your exam rank out of the blue probably bought it from a leak.</li>
+<li><strong>Expect targeted spam on SMS and WhatsApp.</strong> Because phone numbers and academic interests were exposed, filter unknown senders and avoid clicking links in unsolicited "scholarship" or "direct admission" messages.</li>
+<li><strong>No password reset needed for this leak alone.</strong> Passwords were not exposed in this dataset, though if you reused an old password on Careers360 anyway, switching to a unique one is still smart hygiene.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Careers360">Have I Been Pwned: Careers360 Data Breach</a></li>
+<li><a href="https://monitor.mozilla.org/">Mozilla Monitor: Breach Tracking</a></li>
+<li><a href="https://www.careers360.com/">Careers360</a></li>
+</ul>
