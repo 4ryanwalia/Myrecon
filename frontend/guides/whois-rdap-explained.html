@@ -4,7 +4,7 @@
 <!-- Google AdSense -->
 <meta name="google-adsense-account" content="ca-pub-6109270472398539">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
-<script src="/assets/optimized/js/recommendation-analytics.0ce2e196aae3.js" defer></script>
+<script src="/assets/js/recommendation-analytics.js" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
   <script>
@@ -61,10 +61,18 @@
      drops it when styles.css applies, a whole-page shift measured at
      0.1225 CLS, over Google's 0.1 threshold, on every page. */
   *{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/optimized/css/bundle.6c7c8f9f65bb.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"WHOIS and RDAP Explained: Who Owns a Domain?","description":"Read a domain registration record and understand why RDAP is replacing WHOIS.","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/"},"datePublished":"2026-07-12","dateModified":"2026-11-28","mainEntityOfPage":"https://www.myrecon.xyz/guides/whois-rdap-explained.html","editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"}}</script>
   <script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.myrecon.xyz/guides/"},{"@type":"ListItem","position":3,"name":"WHOIS and RDAP Explained: Who Owns a Domain?","item":"https://www.myrecon.xyz/guides/whois-rdap-explained.html"}],"@context":"https://schema.org"}</script>
+  <link rel="stylesheet" href="/assets/css/content-app-promo.css?v=804d909ebd">
+  <link rel="stylesheet" href="/assets/css/content-app-context.css">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/search-discovery.css">
+<link rel="stylesheet" href="/assets/css/article-story.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -86,7 +94,7 @@
 
       <p class="lead">Every domain name has a paper trail: when it was registered, through which company, when it expires, and what locks are on it. Since 2018 that record no longer names a person, and investigators who go looking for a name miss the parts that are still there and still useful.</p>
 
-      <figure class="story-photo"><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Server racks in a server room" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0" target="_blank" rel="noopener">Kevin Ache / Unsplash</a> · Infrastructure · context photograph, not the affected systems</figcaption></figure><h2 id="what-the-registration-record-actually-is">What the registration record actually is</h2>
+      <figure class="story-photo"><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Server racks in a server room" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0" target="_blank" rel="noopener">Kevin Ache / Unsplash</a> · Infrastructure · context photograph, not the affected systems</figcaption></figure><h2 id="what-the-registration-record-actually-is">What the registration record actually is</h2>
       <p>When you register a domain you are buying an entry in a registry's database. The registry runs the top-level domain: Verisign for <span style="font-family:var(--mono)">.com</span>, Nominet for <span style="font-family:var(--mono)">.uk</span>, DENIC for <span style="font-family:var(--mono)">.de</span>. You never deal with the registry directly. You deal with a registrar, which sells the registration and writes it into the registry on your behalf.</p>
       <p>WHOIS is the protocol that lets anyone read that entry back. It dates to 1982, it runs on port 43, and it answers in free-form text that every registry formats a little differently. That format is the root of most of its problems: there is no schema, so every tool that reads WHOIS is really a pile of regular expressions guessing at labels that change between registries.</p>
 
@@ -217,10 +225,10 @@
   </div>
 </footer>
   <script src="/assets/js/env.js?v=10"></script>
-  <script src="/assets/optimized/js/config.cbb669b0dfd9.js"></script>
-  <script src="/assets/optimized/js/app.d1008e11f2b7.js"></script>
-  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
-  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+  <script src="/assets/js/config.js?v=78156bad7a"></script>
+  <script src="/assets/js/app.js?v=d12ff27b5a"></script>
+  <script src="/assets/js/consent.js"></script>
+  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
 
 </body>
 </html>

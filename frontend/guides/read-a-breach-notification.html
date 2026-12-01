@@ -4,7 +4,7 @@
 <!-- Google AdSense -->
 <meta name="google-adsense-account" content="ca-pub-6109270472398539">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
-<script src="/assets/optimized/js/recommendation-analytics.0ce2e196aae3.js" defer></script>
+<script src="/assets/js/recommendation-analytics.js" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
   <script>
@@ -61,11 +61,19 @@
      drops it when styles.css applies, a whole-page shift measured at
      0.1225 CLS, over Google's 0.1 threshold, on every page. */
   *{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/optimized/css/bundle.6c7c8f9f65bb.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Read a Data Breach Notification","description":"Verify a data breach notice, even from a company you don’t recognise. Find the original service and see which exposed information needs action.","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/"},"datePublished":"2026-09-21","dateModified":"2026-11-30","mainEntityOfPage":"https://www.myrecon.xyz/guides/read-a-breach-notification.html","editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"}}</script>
   <script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.myrecon.xyz/guides/"},{"@type":"ListItem","position":3,"name":"How to Read a Data Breach Notification","item":"https://www.myrecon.xyz/guides/read-a-breach-notification.html"}],"@context":"https://schema.org"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this breach notification real or phishing?","acceptedAnswer":{"@type":"Answer","text":"Open the company’s official site or app independently and use the contact details published there to verify the notice. If you recognise the service you used but the sender is unfamiliar, ask that service whether it works with the sender. Keep passwords, full card numbers and one-time codes out of your reply."}},{"@type":"Question","name":"Why did I get a breach notice from a company I’ve never used?","acceptedAnswer":{"@type":"Answer","text":"A company you know may use another provider for payments, billing or customer support. That provider can hold your information and send a breach notice even if you never opened an account with it. Verify the relationship through the service you recognise before acting on the message."}},{"@type":"Question","name":"What does \"we have no evidence of misuse\" actually mean?","acceptedAnswer":{"@type":"Answer","text":"It means nobody has reported harm yet, not that the data is safe. Breached records are often held or traded for months before they are used, and misuse by a third party is largely invisible to the breached company. Treat it as a statement about what they can see, not as reassurance."}},{"@type":"Question","name":"Which exposed data types are the most serious?","acceptedAnswer":{"@type":"Answer","text":"Roughly in order: government identity numbers and financial account details, because they are hard or impossible to change; passwords, especially if unhashed or weakly hashed, because they unlock other accounts; date of birth combined with full name and address, because that trio passes most identity checks; then phone numbers and email addresses, which mainly raise your risk of targeted phishing. An email address alone is the least severe and the most common."}},{"@type":"Question","name":"Should I accept the free credit monitoring they offer?","acceptedAnswer":{"@type":"Answer","text":"It is usually worth taking since it costs nothing, but understand what it does: it tells you after something has happened, it does not prevent it. Where your jurisdiction offers a credit freeze, that is the stronger measure because it blocks new accounts being opened rather than reporting them afterwards. Check whether accepting the offer requires waiving any right to join a claim, in some jurisdictions it has."}},{"@type":"Question","name":"What should I do in the first hour?","acceptedAnswer":{"@type":"Answer","text":"Verify the notice is genuine by going to the company's site directly. Change the password on that account and on any other account where you reused it, which is the step that actually limits damage. Turn on two-factor authentication there. Then check whether the breach included anything you cannot change, such as an identity number, and act on that separately."}}]}</script>
+  <link rel="stylesheet" href="/assets/css/content-app-promo.css?v=804d909ebd">
+  <link rel="stylesheet" href="/assets/css/content-app-context.css">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/search-discovery.css">
+<link rel="stylesheet" href="/assets/css/article-story.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -88,7 +96,7 @@
       <p class="lead">A company you barely remember signing up to emails to say there has been an "incident". The language is careful, the apology is warm, and it is genuinely hard to tell whether you need to do something in the next ten minutes or nothing at all. These notices are written by lawyers, and once you know what the standard phrases are doing, they are much easier to read.</p>
 
       <section class="key-finding">
-        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="before-anything-else">Before anything else</h2>
+        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="before-anything-else">Before anything else</h2>
         <p><strong>Verify the notice through a channel you already trust.</strong> Open the company's website or app independently, or use the contact details from a statement you already have. Look for a notice in your account, on the website, or through official support. Keep passwords, full card numbers and one-time codes out of your reply. See the <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">FTC’s guide to unexpected messages</a>.</p>
       </section>
 
@@ -247,10 +255,10 @@
   </div>
 </footer>
   <script src="/assets/js/env.js?v=10"></script>
-  <script src="/assets/optimized/js/config.cbb669b0dfd9.js"></script>
-  <script src="/assets/optimized/js/app.d1008e11f2b7.js"></script>
-  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
-  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+  <script src="/assets/js/config.js?v=78156bad7a"></script>
+  <script src="/assets/js/app.js?v=d12ff27b5a"></script>
+  <script src="/assets/js/consent.js"></script>
+  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
 
 </body>
 </html>
