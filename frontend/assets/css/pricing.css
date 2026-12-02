@@ -317,6 +317,23 @@
 .subscription-consent { display: flex; align-items: flex-start; gap: 10px; font-size: .83rem; line-height: 1.6; margin: 20px 0; }
 .subscription-consent input { margin-top: 5px; accent-color: var(--accent); }
 .subscription-dialog .btn { width: 100%; justify-content: center; min-height: 46px; }
+.subscription-cancel-form { display: grid; gap: 10px; }
+.subscription-cancel-form input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+.subscription-cancel-form input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+#cancelSubscriptionStatus:not(:empty) { margin: 12px 0; }
 .dialog-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text); font-size: 1.5rem; cursor: pointer; }
 #checkoutStatus { margin: 12px 0 0; }
 .pack-alternative { margin: 20px 0; padding: 16px 20px; }

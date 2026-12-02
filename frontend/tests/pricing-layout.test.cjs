@@ -10,7 +10,7 @@ test('pricing switches periods and providers, requires fresh consent, and fits r
   const browser = await chromium.launch({channel:'chrome', headless:true});
   try {
     const page = await browser.newPage({viewport:{width:1366,height:900}});
-    const errors = []; const creations = []; let currentSubscription = null;
+    const errors = []; const creations = []; const cancellations = []; let currentSubscription = null;
     // One checkout is shown per visitor; this flips between PayPal (intl) and Razorpay (in).
     const useRegion = async (region) => {
       if (await page.locator('.provider-buttons').getAttribute('data-region') !== region) await page.locator('#regionSwitch').click();
@@ -25,6 +25,12 @@ test('pricing switches periods and providers, requires fresh consent, and fits r
           creations.push(route.request().postDataJSON());
           return route.fulfill({status:503,json:{error:'Test checkout stopped before provider approval.'}});
         }
+        return route.fulfill({json:{subscription:currentSubscription}});
+      }
+      if (url.pathname === '/api/billing/subscriptions/cancel') {
+        assert.equal(route.request().method(), 'POST');
+        cancellations.push(route.request().postDataJSON());
+        currentSubscription = {...currentSubscription, status:'cancelled'};
         return route.fulfill({json:{subscription:currentSubscription}});
       }
       if (url.pathname.includes('/assets/')) {
@@ -161,6 +167,34 @@ test('pricing switches periods and providers, requires fresh consent, and fits r
     assert.equal(await page.locator('#cancelSubscription').innerText(), 'Cancel subscription');
     assert.doesNotMatch(await page.locator('#pricingHeading').innerText(), /free/i);
     assert.equal(await page.locator('#trialTimeline').isVisible(),false);
+
+    await page.setViewportSize({width:320,height:640});
+    const cancel = page.locator('#cancelSubscription');
+    const dialog = page.getByRole('dialog', {name:'Cancel subscription?'});
+    const input = dialog.getByRole('textbox', {name:'Type CANCEL to confirm.'});
+    const confirm = dialog.getByRole('button', {name:'Cancel subscription'});
+    await cancel.click();
+    assert.match(await dialog.innerText(), /Your Pro access ends on/);
+    assert.ok(await dialog.evaluate(el => el.getBoundingClientRect().width < innerWidth));
+    assert.equal(await input.evaluate(el => document.activeElement === el), true);
+    await input.fill('wrong');
+    assert.equal(await confirm.isDisabled(), true);
+    await input.press('Enter');
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'hidden'});
+    assert.equal(await cancel.evaluate(el => document.activeElement === el), true);
+    await cancel.click();
+    assert.equal(await input.inputValue(), '');
+    await input.fill('CANCEL');
+    await dialog.getByRole('button', {name:'Keep subscription'}).click();
+    assert.deepEqual(cancellations, []);
+    await cancel.click();
+    await input.fill(' cAnCeL ');
+    await confirm.click();
+    await page.locator('#cancelSubscriptionStatus').getByText('Subscription cancelled.', {exact:false}).waitFor();
+    assert.deepEqual(cancellations, [{subscription_id:'sub_TEST123456'}]);
+    assert.equal(await dialog.isVisible(), false);
+    assert.equal(await cancel.isVisible(), false);
     assert.deepEqual(errors,[]);
   } finally {await browser.close();}
 });

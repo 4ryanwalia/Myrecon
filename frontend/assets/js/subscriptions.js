@@ -382,21 +382,56 @@
       catch (e) { say(e.message); }
       finally { busy = false; render(); }
     });
-    $("#cancelSubscription").addEventListener("click", async () => {
-      const prompt = replaceable()
-        ? "Cancel this unfinished Razorpay checkout? Nothing has been charged."
-        : "Cancel automatic billing? Your confirmed access remains available until the end of the current trial or paid period.";
-      if (busy || !confirm(prompt)) return;
+    const cancelButton = $("#cancelSubscription");
+    const cancelDialog = $("#cancelSubscriptionDialog");
+    const cancelInput = $("#cancelSubscriptionInput");
+    const confirmCancel = $("#confirmCancelSubscription");
+    const cancelStatus = $("#cancelSubscriptionStatus");
+    const confirmed = () => cancelInput.value.trim().toLowerCase() === "cancel";
+    let cancellation = null;
+
+    async function cancelSubscription({ uid, id }) {
       busy = true; render();
+      cancelStatus.textContent = "Cancelling…";
       try {
-        const uid = A.state().user?.uid;
-        const result = await api("/cancel", {});
+        const result = await api("/cancel", { subscription_id: id });
         if (A.state().user?.uid !== uid) return;
         subscription = result.subscription;
-        say("Subscription cancelled. You will not be charged for future periods.");
+        cancelStatus.textContent = "Subscription cancelled. Automatic renewal is off.";
         await A.refreshAccount();
-      } catch (e) { say(e.message); }
+      } catch (e) {
+        if (A.state().user?.uid === uid) cancelStatus.textContent = e.message;
+      }
       finally { busy = false; render(); }
+    }
+
+    cancelButton.addEventListener("click", () => {
+      const uid = A?.state().user?.uid;
+      if (busy || cancelButton.hidden || !uid || !subscription?.id) return;
+      const target = { uid, id: subscription.id };
+      if (replaceable()) {
+        if (confirm("Cancel this unfinished Razorpay checkout? Nothing has been charged.")) cancelSubscription(target);
+        return;
+      }
+      cancellation = target;
+      $("#cancelSubscriptionSummary").textContent = subscription.active && subscription.until > Date.now()
+        ? `Automatic renewal will stop. Your Pro access ends on ${date(subscription.until)}.`
+        : "Automatic renewal will stop. Any confirmed Pro access continues until the current trial or paid period ends.";
+      cancelInput.value = "";
+      confirmCancel.disabled = true;
+      cancelDialog.showModal();
+    });
+    cancelInput?.addEventListener("input", () => { confirmCancel.disabled = !confirmed(); });
+    $("#keepSubscription")?.addEventListener("click", () => cancelDialog.close());
+    cancelDialog?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (busy || !cancelDialog.open || !confirmed() || !cancellation) return;
+      if (cancellation.uid !== A.state().user?.uid || cancellation.id !== subscription?.id || cancelButton.hidden) {
+        cancelDialog.close();
+        return;
+      }
+      cancelDialog.close();
+      cancelSubscription(cancellation);
     });
     if (!A) { say("Sign-in is temporarily unavailable."); return; }
     await A.ready;
@@ -409,6 +444,8 @@
     A.onChange((state) => {
       const uid = state.user?.uid || null;
       if (uid !== userId) {
+        if (cancelDialog?.open) cancelDialog.close();
+        if (cancelStatus) cancelStatus.textContent = "";
         userId = uid; subscription = null;
         if (uid) refresh().catch((e) => say(e.message));
       }

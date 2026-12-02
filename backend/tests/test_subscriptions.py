@@ -114,6 +114,12 @@ def test_cancel_keeps_confirmed_trial_and_cannot_reactivate(monkeypatch):
         calls.append((method, path))
         return remote() if method == "GET" else {}
     monkeypatch.setattr(paypal, "_call", provider)
+    client = app_module.app.test_client()
+    stale = client.post("/api/billing/subscriptions/cancel", json={"subscription_id": "I-PREVIOUS"})
+    assert stale.status_code == 400
+    assert all(method != "POST" for method, _ in calls)
+    response = client.post("/api/billing/subscriptions/cancel", json={"subscription_id": SID})
+    assert response.status_code == 200
     assert sub.cancel(UID)["status"] == "cancelled"
     assert calls[-1][1].endswith("/cancel")
     assert plans.get_account(UID)["subscription_scans_left"] == 3

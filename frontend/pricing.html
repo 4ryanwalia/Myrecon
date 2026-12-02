@@ -185,8 +185,19 @@
       <a class="btn btn-primary" id="resumeSubscription" hidden>Resume PayPal checkout</a>
       <button type="button" class="btn btn-primary" id="resumeRazorpay" hidden>Resume Razorpay checkout</button>
       <button type="button" class="btn btn-ghost" id="refreshSubscription">Check subscription status</button>
-      <button type="button" class="btn btn-ghost" id="cancelSubscription" hidden>Cancel subscription</button>
+      <button type="button" class="btn btn-ghost" id="cancelSubscription" aria-haspopup="dialog" hidden>Cancel subscription</button>
+      <p class="hint" id="cancelSubscriptionStatus" role="status"></p>
       <p class="hint">Need help? <a href="mailto:aryan@bugsnaps.in">Contact support</a>.</p>
+      <dialog id="cancelSubscriptionDialog" class="subscription-dialog" aria-labelledby="cancelSubscriptionHeading" aria-describedby="cancelSubscriptionSummary">
+        <h2 id="cancelSubscriptionHeading">Cancel subscription?</h2>
+        <p id="cancelSubscriptionSummary"></p>
+        <form class="subscription-cancel-form" method="dialog">
+          <label for="cancelSubscriptionInput">Type <strong>CANCEL</strong> to confirm.</label>
+          <input type="text" id="cancelSubscriptionInput" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus>
+          <button type="submit" class="btn btn-primary" id="confirmCancelSubscription" disabled>Cancel subscription</button>
+          <button type="button" class="btn btn-ghost" id="keepSubscription">Keep subscription</button>
+        </form>
+      </dialog>
     </section>
     <details class="panel pack-alternative" data-plan-card="extended"><summary>Prefer a one-time purchase? <span>Explore the Extended Scan Pack</span></summary><div class="pack-content">
       <h2 id="extended-scan-pack">Extended Scan Pack</h2>

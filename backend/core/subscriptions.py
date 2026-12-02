@@ -494,10 +494,12 @@ def current(uid, refresh=True):
     return public(record)
 
 
-def cancel(uid):
+def cancel(uid, expected_id=None):
     sub = current(uid)
     if not sub or not sub.get("id"):
         raise ValueError("No cancellable subscription found. If checkout is still being prepared, contact support.")
+    if expected_id is not None and sub["id"] != expected_id:
+        raise ValueError("Your subscription changed. Check subscription status before cancelling.")
     if sub["status"] in TERMINAL:
         return sub
     provider, sid = sub["provider"], sub["id"]
@@ -565,7 +567,9 @@ def register(app, require_user):
             return responses.error("Accounts are unavailable.", status=503)
         try:
             if request.path.endswith("/cancel"):
-                result = {"subscription": cancel(uid)}
+                body = request.get_json(silent=True)
+                expected_id = body.get("subscription_id") if isinstance(body, dict) else None
+                result = {"subscription": cancel(uid, expected_id)}
             elif request.method == "GET":
                 result = {"subscription": current(uid)}
             else:
