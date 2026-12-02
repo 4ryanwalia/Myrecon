@@ -567,7 +567,7 @@ test('5-pillar SEO regression: zero duplicate assets, 40-60 char titles, 110-160
 
   const skipRedirect = new Set(['404.html', 'ops.html']);
   const allFiles = walkAllHtml(root);
-  const ctaTargets = ['/', '/#tool', '/#tool=email', '/username-checker.html', '/digital-footprint-checker.html', '/reverse-username-lookup.html', '/deep-search.html', '/pricing', '/pricing.html', '/services.html', '/free-osint-tool.html', '/developers.html'];
+  const ctaTargets = ['/', '/#tool', '/#tool=email', '/username-checker.html', '/digital-footprint-checker.html', '/reverse-username-lookup.html', '/deep-search.html', '/pricing', '/pricing.html', '/services.html', '/free-osint-tool.html', '/developers.html', '/dns-lookup.html', '/whois-lookup.html', '/exif-viewer.html'];
 
   const seenTitles = new Map();
   const seenDescs = new Map();

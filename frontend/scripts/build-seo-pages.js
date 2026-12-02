@@ -406,7 +406,7 @@ function renderHub(kind, records) {
     }).filter(([slug]) => !publishedSlugs.has(slug) && !retired[`/guides/${slug}`]);
     // Legacy hand-written guides are served at /guides/<slug>.html; the clean
     // /guides/<slug> path 308-redirects there, so link to the final URL.
-    records = [...records, ...legacy.map(([slug, h1, description]) => ({ kind: 'guide', slug, h1, description, href: `/guides/${slug}.html` }))];
+    records = [...records.filter(record => !record.noindex), ...legacy.map(([slug, h1, description]) => ({ kind: 'guide', slug, h1, description, href: `/guides/${slug}.html` }))];
   }
   const hrefFor = (record) => record.href || routeFor(record);
   const list = records.map((record) => `      <a href="${esc(hrefFor(record))}"><strong>${esc(record.h1)}</strong><br><span>${esc(record.description)}</span></a>`).join("\n");

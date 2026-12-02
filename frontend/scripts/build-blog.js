@@ -290,7 +290,7 @@ function indexPage(articles) {
   }).replace(/</g, "\\u003c");
   const list = JSON.stringify({
     "@context": "https://schema.org", "@type": "ItemList", name: "MyRecon OSINT and privacy articles",
-    itemListElement: articles.map((article, i) => ({ "@type": "ListItem", position: i + 1, name: article.headline, url: article.url })),
+    itemListElement: articles.filter(article => !article.noindex).map((article, i) => ({ "@type": "ListItem", position: i + 1, name: article.headline, url: article.url })),
   }).replace(/</g, "\\u003c");
   const crumbs = JSON.stringify({
     "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -299,8 +299,13 @@ function indexPage(articles) {
       { "@type": "ListItem", position: 2, name: "Blog", item: url },
     ],
   }).replace(/</g, "\\u003c");
-  const categories = [...new Set(articles.map(article => article.category))];
-  const categoryId = category => `topic-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+  const topics = new Map();
+  for (const article of articles) {
+    const id = `topic-${article.category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+    if (!topics.has(id)) topics.set(id, { id, label: article.category, articles: [] });
+    topics.get(id).articles.push(article);
+  }
+  const categories = [...topics.values()];
   const html = `${shellHead({ title: "MyRecon OSINT Research, Privacy & Tool Guides", description, url, crumbs: collection })}
   <main id="main" class="container prose" style="padding-top:44px;padding-bottom:56px">
     <nav class="breadcrumb" aria-label="Breadcrumb" style="font-size:.88rem;margin:0 0 20px;color:var(--text-dim)">
@@ -326,8 +331,8 @@ function indexPage(articles) {
     </div>
     <script type="application/ld+json">${list}</script>
     <script type="application/ld+json">${crumbs}</script>
-    <nav class="blog-topics" aria-label="Article topics">${categories.map(category => `<a href="#${categoryId(category)}">${esc(category)}</a>`).join('')}</nav>
-${categories.map(category => `<section class="blog-category" aria-labelledby="${categoryId(category)}"><h2 id="${categoryId(category)}">${esc(category)}</h2><div class="guide-grid">${articles.filter(article => article.category === category).map(article => `<a class="guide-card" href="/blog/${article.slug}.html"><h3>${esc(article.headline)}</h3><p>${esc(article.description)}</p><span class="read">Read article →</span></a>`).join('\n')}</div></section>`).join('\n')}
+    <nav class="blog-topics" aria-label="Article topics">${categories.map(({ id, label }) => `<a href="#${id}">${esc(label)}</a>`).join('')}</nav>
+${categories.map(({ id, label, articles: topicArticles }) => `<section class="blog-category" aria-labelledby="${id}"><h2 id="${id}">${esc(label)}</h2><div class="guide-grid">${topicArticles.map(article => `<a class="guide-card" href="/blog/${article.slug}.html"><h3>${esc(article.headline)}</h3><p>${esc(article.description)}</p><span class="read">Read article →</span></a>`).join('\n')}</div></section>`).join('\n')}
     <h2 style="font-size:1.2rem;font-weight:700;margin:40px 0 10px">Explore MyRecon</h2>
     <p><a href="/guides/">Privacy and security guides</a> · <a href="/vs/">Tool comparisons</a> · <a href="/breaches/">Breach archive</a> · <a href="/services.html">Removal service</a></p>
   </main>

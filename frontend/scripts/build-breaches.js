@@ -943,6 +943,7 @@ function index(items, earlier = earlierArchiveEntries(items)) {
       <aside class="bx-offer">
         <h2>Case Files: how the breaches that mattered actually happened</h2>
         <p>Read the evidence and see how the response depends on what was exposed. The <a href="/breaches/case-files/equifax-2017.html">Equifax case file</a> explains how to check eligibility for identity restoration. The <a href="/breaches/case-files/lastpass-2022.html">LastPass case file</a> explains what to review when a copy of an old password vault is stolen.</p>
+        <p>If you received a letter or email about an incident, start with the <a href="/guides/read-a-breach-notification.html">guide to reading a breach notice</a>. The <a href="/breaches/case-files/irhythm-2026.html">iRhythm case file</a> gives a worked example of how to read a patient notice. The <a href="/breaches/case-files/home-depot-2014.html">Home Depot case file</a> shows why payment-card and email exposure call for different steps.</p>
         <p><a class="btn btn-sm" href="/breaches/case-files/">Read the case files →</a> <a class="btn btn-ghost btn-sm" href="/#tool=email">Check an email for breach exposure →</a></p>
       </aside>
 

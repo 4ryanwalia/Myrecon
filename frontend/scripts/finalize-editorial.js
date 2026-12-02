@@ -40,7 +40,8 @@ function walk(dir) {
         }
       }
       if (item.name === 'is-myrecon-legit.html') {
-        text = text.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, fs.readFileSync(path.join(root, 'content/is-myrecon-legit-main.html'), 'utf8'));
+        const main = fs.readFileSync(path.join(root, 'content/is-myrecon-legit-main.html'), 'utf8').trimEnd();
+        text = text.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, main);
         text = text.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, '');
         const schema = {
           '@context': 'https://schema.org',

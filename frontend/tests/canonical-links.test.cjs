@@ -63,6 +63,31 @@ test('public directory and lookup aliases lead to their published paths', () => 
   }
 });
 
+test('every public guide extension alias redirects directly to its sitemap URL', () => {
+  const site = 'https://www.myrecon.xyz';
+  const sitemap = fs.readFileSync(path.join(__dirname, '../sitemap-guides.xml'), 'utf8');
+  const guides = [...sitemap.matchAll(/<loc>https:\/\/www\.myrecon\.xyz(\/guides\/[^/<]+)<\/loc>/g)]
+    .map(match => match[1]);
+  const localRules = new Map(config.redirects.filter(rule => !rule.has && !rule.missing)
+    .map(rule => [rule.source, rule]));
+  for (const guide of guides) {
+    const alias = guide.endsWith('.html') ? guide.slice(0, -5) : `${guide}.html`;
+    const rule = localRules.get(alias);
+    assert.ok(rule?.permanent, alias);
+    assert.equal(new URL(rule.destination, site).href, `${site}${guide}`, alias);
+  }
+  const slashAliases = [...localRules.keys()].filter(source => /^\/guides\/[a-z\d-]+\/$/.test(source));
+  assert.ok(slashAliases.includes('/guides/delete-github-account/'));
+  for (const alias of slashAliases) {
+    const rule = localRules.get(alias);
+    const withoutSlash = localRules.get(alias.slice(0, -1));
+    assert.ok(rule.permanent && withoutSlash?.permanent, alias);
+    assert.equal(rule.destination, new URL(withoutSlash.destination, site).href, alias);
+    assert.ok(guides.includes(new URL(rule.destination).pathname), alias);
+  }
+  assert.equal(localRules.has('/guides/this-guide-does-not-exist/'), false);
+});
+
 test('public pages accept only their published trailing-slash form', () => {
   const sitemap = fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8');
   const pages = [...sitemap.matchAll(/<loc>https:\/\/www\.myrecon\.xyz([^<]*)<\/loc>/g)].map(match => match[1]);
@@ -115,5 +140,25 @@ test('legacy short links take both slash forms directly to the canonical host', 
       assert.deepEqual(config.redirects[index], { source, destination: `${site}${canonical}`, permanent: true });
       assert.ok(!config.rewrites.some(rule => rule.source === source), source);
     }
+  }
+});
+
+test('shared compare cards have one public route outside the sitemap', () => {
+  const site = 'https://www.myrecon.xyz';
+  const canonical = '/compare';
+  const sitemap = fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8');
+  const document = fs.readFileSync(path.join(__dirname, '../compare.html'), 'utf8');
+  assert.ok(document.includes(`<link rel="canonical" href="${site}${canonical}">`));
+  assert.ok(document.includes('<meta name="robots" content="noindex, follow">'));
+  assert.ok(!sitemap.includes(`<loc>${site}${canonical}`));
+  assert.ok(config.rewrites.some(rule => rule.source === canonical && rule.destination === '/compare.html'));
+
+  const aliases = ['/compare.html', '/compare.html/', '/compare/'];
+  const slashRedirect = config.redirects.findIndex(rule => rule.source.startsWith('/:page('));
+  assert.ok(slashRedirect >= 0);
+  for (const source of aliases) {
+    const index = config.redirects.findIndex(rule => rule.source === source);
+    assert.ok(index >= 0 && index < slashRedirect, source);
+    assert.deepEqual(config.redirects[index], { source, destination: `${site}${canonical}`, permanent: true });
   }
 });

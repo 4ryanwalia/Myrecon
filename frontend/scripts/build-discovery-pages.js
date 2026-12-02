@@ -210,7 +210,7 @@ const osintBody = `<main id="main" class="container prose discovery-page">
     <h3 id="password-check">How can I check a password without sharing the full password?</h3>
     <p><a href="/#tool">Open the toolbox</a> and select Password. Your browser hashes your entry and sends a short prefix of the hash to request possible matches. A match can describe older exposure. If you've already changed the password, read <a href="/blog/password-still-breached-after-change.html">why a breach warning can remain after a reset</a>.</p>
     <h3 id="domain-records">I manage a domain. Where should I start?</h3>
-    <p>Use the <a href="/#tool=domain">domain lookup</a> for public registration records. If you need to check mail settings such as MX, SPF or DMARC, start with the <a href="/#tool=dns">DNS lookup</a>. For an IP you manage, the <a href="/#tool=ip">IP lookup</a> shows the reported network owner, approximate location and reverse DNS.</p>
+    <p>Use the <a href="/whois-lookup.html">WHOIS and RDAP lookup</a> for public registration records. If you need to check mail settings such as MX, SPF or DMARC, start with the <a href="/dns-lookup.html">DNS lookup</a>. For an IP you manage, the <a href="/#tool=ip">IP lookup</a> shows the reported network owner, approximate location and reverse DNS.</p>
     <h3 id="suspicious-email">I got a suspicious email. How can I tell who really sent it?</h3>
     <p>Copy the full headers from your mail app and paste them into the <a href="/email-header-analyzer.html">email header analyzer</a>. It reads the SPF, DKIM and DMARC results your provider recorded and lays out the delivery path, all in your browser.</p>
     <h3 id="photo-metadata">Does a photo I shared reveal where I live?</h3>
@@ -357,9 +357,10 @@ const lookupBody = `<main id="main" class="container prose discovery-page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">Reverse username lookup</span></nav>
   <h1>Free reverse username search and lookup for public profiles</h1>
   <p class="sub">Start with a handle you know or paste an Instagram, TikTok or GitHub profile link. MyRecon reads the handle and looks for public profiles using it. Open the original pages to check each match.</p>
+  <p>For example, paste <code>github.com/octocat</code> to search for <code>octocat</code>. <a href="#can-you-paste-a-profile-link-instead-of">See accepted profile link formats</a>.</p>
   <username-search-input sample="octocat"></username-search-input>
   <p class="discovery-note">Guest Quick covers 100 supported platforms and shows up to five result cards. A free account includes five Standard searches a day across 560+ supported platforms. <a href="/pricing">See current plans.</a></p>
-  <p><a href="#can-you-paste-a-profile-link-instead-of">See accepted profile link formats</a> or <a href="/videos/reverse-username-search.html">watch the 32-second walkthrough</a>.</p>
+  <p><a href="/videos/reverse-username-search.html">Watch the 32-second walkthrough</a>.</p>
 ${octocatSampleSection()}
   <section>
     <h2>What is reverse username lookup and how does it work?</h2>
