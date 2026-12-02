@@ -205,7 +205,7 @@
         </div>
           <!-- The tool lives in the hero so it is the first thing a visitor sees.
                Existing IDs keep the lookup behavior connected to app.js. -->
-          <div class="tool hero-tool" id="tool" aria-label="OSINT tools">
+          <div class="tool hero-tool" id="tool" role="region" aria-label="OSINT tools" tabindex="-1">
             <!-- Rendered here so the page states every tool without JavaScript; app.js buildTabs() replaces these with the interactive tabs. -->
             <div class="tool-tabs" id="toolTabs" role="tablist" aria-label="Choose a lookup"><button type="button" class="tab" role="tab" id="tab-username" data-tool="username" aria-controls="toolPanel" aria-selected="true" tabindex="0"><span class="tab-ico"></span>Username</button><button type="button" class="tab" role="tab" id="tab-email" data-tool="email" aria-controls="toolPanel" aria-selected="false" tabindex="-1"><span class="tab-ico"></span>Email</button><button type="button" class="tab" role="tab" id="tab-deepsearch" data-tool="deepsearch" aria-controls="toolPanel" aria-selected="false" tabindex="-1"><span class="tab-ico"></span>Deep Search</button><button type="button" class="tab" role="tab" id="tab-domain" data-tool="domain" aria-controls="toolPanel" aria-selected="false" tabindex="-1"><span class="tab-ico"></span>Domain</button><button type="button" class="tab" role="tab" id="tab-dns" data-tool="dns" aria-controls="toolPanel" aria-selected="false" tabindex="-1"><span class="tab-ico"></span>DNS</button><button type="button" class="tab" role="tab" id="tab-ip" data-tool="ip" aria-controls="toolPanel" aria-selected="false" tabindex="-1"><span class="tab-ico"></span>IP</button><button type="button" class="tab" role="tab" id="tab-password" data-tool="password" aria-controls="toolPanel" aria-selected="false" tabindex="-1"><span class="tab-ico"></span>Password</button></div>
             <div class="panel" role="tabpanel" id="toolPanel" tabindex="0">
@@ -257,7 +257,13 @@
                 <a class="privacy-policy-link" href="/privacy.html">Read the full privacy policy <span aria-hidden="true">↗</span></a>
               </div>
             </details>
-            <nav class="tool-support" aria-label="More from MyRecon"><a class="tool-support__feature" href="/footprint"><span class="tool-support__tag">New</span> Footprint tools <span aria-hidden="true">→</span></a><a href="/footprint#mystery">Weekly mystery <span aria-hidden="true">↗</span></a><a href="/#benchmarks">Benchmark evidence <span aria-hidden="true">↗</span></a><a href="/#changelog">What's new <span aria-hidden="true">↗</span></a></nav>
+            <nav class="tool-support" aria-label="More from MyRecon">
+              <a class="tool-support__feature" href="/footprint"><span class="tool-support__tag">New</span> Footprint tools <span aria-hidden="true">→</span></a>
+              <a href="/exif-viewer.html">Remove photo metadata</a>
+              <a href="/footprint#mystery">Weekly mystery <span aria-hidden="true">↗</span></a>
+              <a href="/#benchmarks">Benchmark evidence <span aria-hidden="true">↗</span></a>
+              <a href="/#changelog">What's new <span aria-hidden="true">↗</span></a>
+            </nav>
             <p class="tool-foot"><span class="kbd">Enter</span> to run · results appear below · <a href="/privacy.html">how we handle data</a> · <a href="/vs/">how we compare</a><span class="tool-exit"> · <a href="/" id="toolExit">back to overview</a></span></p>
           </div>
       </div>

@@ -120,7 +120,7 @@ test('public pages accept only their published trailing-slash form', () => {
   assert.ok(config.redirects.indexOf(directoryIndex) < config.redirects.indexOf(slashRules[0]));
 });
 
-test('legacy short links take both slash forms directly to the canonical host', () => {
+test('public short links take both slash forms directly to the canonical host', () => {
   const site = 'https://www.myrecon.xyz';
   const aliases = {
     '/osint-cheat-sheet': '/osint-cheat-sheet.html',
@@ -128,6 +128,8 @@ test('legacy short links take both slash forms directly to the canonical host', 
     '/plan': '/pricing',
     '/learn': '/guides/',
     '/teamwork': '/contact.html',
+    '/exif-viewer': '/exif-viewer.html',
+    '/email-header-analyzer': '/email-header-analyzer.html',
   };
   const sitemap = fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8');
   const hostRedirect = config.redirects.findIndex(rule => rule.has?.some(condition => condition.type === 'host'));

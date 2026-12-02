@@ -4,8 +4,8 @@
 // Formats read: JPEG (APP1 Exif and XMP, APP13 IPTC, APP2 ICC, COM),
 // PNG (eXIf, tEXt, iTXt, zTXt) and WebP (EXIF, XMP chunks). Tag numbers and
 // types follow the CIPA DC-008 Exif 2.32 specification and TIFF 6.0.
-// Removal re-draws the pixels on a canvas and exports a new file; canvas
-// output carries no EXIF, XMP, IPTC or ICC data.
+// Removal redraws the pixels and checks the new file for supported metadata.
+// The browser may add image settings such as a color profile or resolution.
 (function (root) {
   'use strict';
 
@@ -202,8 +202,15 @@
         else if (type === 'ICCP') res.icc = true;
         p = d + len + (len % 2);
       }
-    } else if (startsWith(u8, 4, 'ftyp')) {
-      res.format = 'HEIC/MP4 family';
+    } else if (startsWith(u8, 4, 'ftyp') && !startsWith(u8, 8, 'avif') && !startsWith(u8, 8, 'avis')) {
+      const heifBrands = ['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'hevm', 'hevs', 'mif1', 'msf1'];
+      const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+      const boxEnd = Math.min(dv.getUint32(0), u8.length);
+      const hasHeifBrand = (at) => heifBrands.some((brand) => startsWith(u8, at, brand));
+      if (boxEnd >= 16 && hasHeifBrand(8)) res.format = 'HEIC/HEIF';
+      for (let at = 16; res.format === 'unknown' && at + 4 <= boxEnd; at += 4) {
+        if (hasHeifBrand(at)) res.format = 'HEIC/HEIF';
+      }
     }
     return res;
   };
@@ -228,8 +235,11 @@
     }
     if (t.group === 'ifd0' && t.tag === 0x0112) return ORIENT[v[0]] || String(v[0]);
     if (t.group === 'exif' && t.tag === 0x829A) { const r = v[0]; return r && r[0] && r[1] ? (r[0] < r[1] ? '1/' + Math.round(r[1] / r[0]) : (r[0] / r[1]).toString()) + ' s' : ''; }
-    if (t.group === 'exif' && t.tag === 0x829D) return 'f/' + (+rat(v[0]).toFixed(1));
-    if (t.group === 'exif' && (t.tag === 0x920A)) return (+rat(v[0]).toFixed(1)) + ' mm';
+    if (t.group === 'exif' && (t.tag === 0x829D || t.tag === 0x920A)) {
+      const value = rat(v[0]);
+      if (value == null) return '';
+      return t.tag === 0x829D ? 'f/' + (+value.toFixed(1)) : (+value.toFixed(1)) + ' mm';
+    }
     if (t.group === 'exif' && t.tag === 0xA405) return v[0] + ' mm';
     if (t.group === 'exif' && t.tag === 0x9209) return (v[0] & 1) ? 'Fired' : 'Did not fire';
     if (t.group === 'gps' && (t.tag === 2 || t.tag === 4)) { const d = dms(v); return d == null ? '' : d.toFixed(6) + '°'; }
@@ -268,9 +278,11 @@
     if (res.tiff && res.tiff.thumbnail) risks.push({ level: 'warn', key: 'thumb', text: 'An embedded preview thumbnail is stored inside the file. Some editors crop or blur the main picture without updating it, so check that it shows nothing you removed.' });
     if (res.xmp.length) risks.push({ level: 'warn', key: 'xmp', text: 'XMP metadata is present. It can hold an editing history, creator name, keywords and location fields.' });
     if (res.iptc) risks.push({ level: 'warn', key: 'iptc', text: 'IPTC metadata is present. It is used for captions, bylines, contact details and locations.' });
+    if (res.icc) risks.push({ level: 'info', key: 'icc', text: 'An ICC color profile is present. It is used to display colors.' });
     if (res.text.length) risks.push({ level: 'info', key: 'text', text: res.text.length + ' PNG text field(s): ' + res.text.map((x) => x.key).join(', ') + '.' });
     if (res.comments.length) risks.push({ level: 'info', key: 'comment', text: 'File comment: ' + res.comments.join(' | ').slice(0, 200) + '.' });
-    const count = tags.length + res.xmp.length + (res.iptc ? 1 : 0) + res.text.length + res.comments.length;
+    const exifCount = res.tiff ? Math.max(1, tags.length + Number(Boolean(res.tiff.thumbnail))) : 0;
+    const count = exifCount + res.xmp.length + Number(res.iptc) + res.text.length + res.comments.length;
     return { tags, gps, risks, count };
   };
 
@@ -288,6 +300,7 @@
   const out = doc.getElementById('exif-result');
   const MAX = 40 * 1024 * 1024;
   const urls = [];
+  let selection = 0;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const groupName = { ifd0: 'Image', exif: 'Camera and exposure', gps: 'GPS' };
   const revokeAll = () => { while (urls.length) URL.revokeObjectURL(urls.pop()); };
@@ -346,24 +359,30 @@
   };
 
   const handle = async (file) => {
+    const current = ++selection;
     revokeAll();
-    if (!file) return;
+    if (!file) { out.textContent = ''; return; }
     if (file.size > MAX) { out.innerHTML = '<p class="hdr-error">That file is ' + (file.size / 1048576).toFixed(1) + ' MB. The limit is 40 MB, so the browser tab does not run out of memory.</p>'; return; }
     out.innerHTML = '<p>Reading ' + esc(file.name) + ' in your browser...</p>';
     let buf;
-    try { buf = await readFile(file); } catch (e) { out.innerHTML = '<p class="hdr-error">The browser could not read that file.</p>'; return; }
+    try { buf = await readFile(file); } catch (e) {
+      if (current === selection) out.innerHTML = '<p class="hdr-error">The browser could not read that file.</p>';
+      return;
+    }
+    if (current !== selection) return;
     let res, sum;
     try { res = parse(buf); sum = summarize(res); } catch (e) { out.innerHTML = '<p class="hdr-error">The metadata in this file is damaged and could not be read.</p>'; return; }
     if (res.format === 'unknown') { out.innerHTML = '<p class="hdr-error">That does not look like a JPEG, PNG or WebP image.</p>'; return; }
     const lvl = { bad: 'Exposes', warn: 'Check', info: 'Note' };
     let html = '<section class="hdr-report exif-report" aria-label="Photo metadata">'
       + '<h3>' + esc(file.name) + ' <small>(' + esc(res.format) + ', ' + (file.size / 1024).toFixed(0) + ' KB)</small></h3>';
-    if (res.format === 'HEIC/MP4 family') {
-      html += '<p>This looks like a HEIC or HEIF photo (the iPhone default). This viewer cannot read HEIC metadata yet. Export or convert the photo to JPEG and open that copy here to see what it carries.</p>';
+    if (res.format === 'HEIC/HEIF') {
+      html += '<p>This viewer cannot read or remove metadata from HEIC or HEIF. Export the photo as a JPEG, then open that copy here before sharing it.</p>';
     } else if (!sum.count) {
-      html += '<p class="hdr-flag hdr-ok"><strong>Clean:</strong> no EXIF, GPS, XMP, IPTC or text metadata found in this file.</p>';
+      html += '<p class="hdr-flag hdr-ok"><strong>Check complete:</strong> no supported photo metadata was found.'
+        + (res.icc ? ' The file contains a color profile.' : '') + '</p>';
     } else {
-      html += '<p>' + sum.count + ' metadata ' + (sum.count === 1 ? 'entry' : 'entries') + ' found.</p>'
+      html += '<p>' + sum.count + ' photo metadata ' + (sum.count === 1 ? 'entry' : 'entries') + ' found.</p>'
         + (sum.risks.length ? '<ul class="hdr-flags">' + sum.risks.map((r) => '<li class="hdr-flag hdr-' + r.level + '"><strong>' + lvl[r.level] + ':</strong> ' + esc(r.text) + '</li>').join('') + '</ul>' : '');
       if (sum.gps) {
         const q = sum.gps.lat + ',' + sum.gps.lon;
@@ -376,8 +395,8 @@
       if (res.xmp.length) html += '<details class="hdr-all"><summary>XMP packet (' + res.xmp.length + ')</summary><pre class="exif-xmp">' + esc(res.xmp.join('\n\n').slice(0, 20000)) + '</pre></details>';
       if (res.text.length) html += '<div class="discovery-table-wrap" tabindex="0" role="region" aria-label="PNG text"><table><caption>PNG text fields</caption><tbody>' + res.text.map((x) => '<tr><th scope="row">' + esc(x.key) + '</th><td>' + esc(x.value.slice(0, 2000)) + '</td></tr>').join('') + '</tbody></table></div>';
     }
-    if (res.format !== 'HEIC/MP4 family') {
-      html += '<p><button type="button" class="btn btn-primary" id="exif-strip">Remove all metadata and download a clean copy</button></p><div id="exif-strip-result" aria-live="polite"></div>';
+    if (res.format !== 'HEIC/HEIF') {
+      html += '<p><button type="button" class="btn btn-primary" id="exif-strip">Remove photo metadata</button></p><div id="exif-strip-result" aria-live="polite"></div>';
     }
     html += '</section>';
     out.innerHTML = html;
@@ -385,17 +404,39 @@
     if (btn) btn.addEventListener('click', async () => {
       const box = doc.getElementById('exif-strip-result');
       btn.disabled = true;
-      box.innerHTML = '<p>Re-drawing the picture without metadata...</p>';
+      box.innerHTML = '<p>Creating and checking a new copy...</p>';
       let r = null;
       try { r = await strip(file, res.format); } catch (e) { r = null; }
+      if (current !== selection) return;
+      if (!r) {
+        btn.disabled = false;
+        box.innerHTML = '<p class="hdr-error">Your browser could not create a new copy. Try a smaller image or a different browser.</p>';
+        return;
+      }
+      let remaining = null;
+      let hasColorProfile = false;
+      try {
+        const exported = parse(await r.blob.arrayBuffer());
+        if (['JPEG', 'PNG', 'WebP'].includes(exported.format)) {
+          remaining = summarize(exported).count;
+          hasColorProfile = exported.icc;
+        }
+      } catch (e) {
+        // Show the export separately from its verification status.
+      }
+      if (current !== selection) return;
       btn.disabled = false;
-      if (!r) { box.innerHTML = '<p class="hdr-error">Your browser could not re-encode this image. Try a different browser, or take a screenshot of the photo, which also carries no camera metadata.</p>'; return; }
-      const check = summarize(parse(new Uint8Array(await r.blob.arrayBuffer())));
+      const verified = remaining === 0;
       const ext = r.blob.type === 'image/png' ? 'png' : r.blob.type === 'image/webp' ? 'webp' : 'jpg';
       const base = file.name.replace(/\.[^.]+$/, '') || 'photo';
-      const name = base + '-no-metadata.' + ext;
-      box.innerHTML = '<p class="hdr-flag hdr-ok"><strong>Done:</strong> ' + r.w + ' x ' + r.h + ' pixels, ' + (r.blob.size / 1024).toFixed(0) + ' KB. Checked again after cleaning: ' + check.count + ' metadata entries left.'
-        + (r.scaled ? ' The picture was larger than this browser can draw at once, so it was scaled down to about 16.7 megapixels.' : '')
+      const name = base + (verified ? '-metadata-checked.' : '-exported.') + ext;
+      const status = verified ? 'No supported photo metadata was found in the new copy.'
+        : remaining === null ? 'The copy was created, but its metadata could not be checked.'
+          : 'The new copy still contains supported photo metadata. Check it before sharing.';
+      box.innerHTML = '<p class="hdr-flag ' + (verified ? 'hdr-ok' : 'hdr-warn') + '">' + status
+        + (hasColorProfile ? ' The copy contains a color profile.' : '') + '</p>'
+        + '<p>' + r.w + ' × ' + r.h + ' pixels, ' + (r.blob.size / 1024).toFixed(0) + ' KB.'
+        + (r.scaled ? ' The browser resized the image to create the copy.' : '')
         + '</p><p><a class="btn btn-primary" download="' + esc(name) + '" href="' + objUrl(r.blob) + '">Download ' + esc(name) + '</a></p>';
     });
   };

@@ -214,7 +214,7 @@ const osintBody = `<main id="main" class="container prose discovery-page">
     <h3 id="suspicious-email">I got a suspicious email. How can I tell who really sent it?</h3>
     <p>Copy the full headers from your mail app and paste them into the <a href="/email-header-analyzer.html">email header analyzer</a>. It reads the SPF, DKIM and DMARC results your provider recorded and lays out the delivery path, all in your browser.</p>
     <h3 id="photo-metadata">Does a photo I shared reveal where I live?</h3>
-    <p>Open the original file in the <a href="/exif-viewer.html">EXIF viewer</a>. It shows any GPS position, date, device and serial numbers stored in the photo, and can save a copy with all of it removed. The file is never uploaded.</p>
+    <p>Use the <a href="/exif-viewer.html">photo metadata viewer and remover</a> to check a JPEG, PNG or WebP for details such as GPS coordinates, dates and device information. Create a new copy in your browser and check it for supported private metadata before sharing it. The photo file stays on your device.</p>
   </section>
   <section>
     <h2>What is an OSINT tool and how does it work?</h2>
@@ -829,28 +829,28 @@ buildDiscoveryPage({
 // The file is read by assets/js/exif-viewer.js with FileReader and never
 // uploaded. Tag numbers follow CIPA DC-008 (Exif 2.32). The Google Photos
 // sentence is quoted from support.google.com/photos/answer/6153599, read
-// 1 Dec 2026. Apple and Windows steps could not be confirmed that day, so
-// the page gives none.
+// 1 Dec 2026.
 const exifQuestions = [
-  ['How do I see the EXIF data of a photo?', 'Choose the photo above. The viewer reads the file in your browser and lists every EXIF, GPS, XMP, IPTC and PNG text field it finds, starting with the ones that identify a place, a person or a device.'],
-  ['Does a photo show where it was taken?', 'It can. Phones and many cameras write GPS latitude and longitude into the photo when location access is on for the camera. If the GPS fields are present, the viewer shows the coordinates and a map link you can choose to open.'],
-  ['How do I remove metadata from a photo?', 'Choose the photo, then select Remove all metadata. Your browser redraws the picture on a canvas and saves a new file, which carries no EXIF, GPS, XMP, IPTC or colour profile data. The tool then reads the new file again to confirm nothing is left.'],
-  ['Is my photo uploaded?', 'No. The file is read with your browser\'s FileReader and processed in the tab. The only time anything leaves your device is if you click a map link, which sends the coordinates to that map site.'],
-  ['Does removing EXIF data reduce quality?', 'A JPEG is saved again at quality 0.92, which can change the file size and soften fine detail slightly. PNG output is lossless. Very large photos may be scaled down if the browser cannot draw them at full size, and the page tells you when that happens.'],
+  ['How do I see the EXIF data of a photo?', 'Choose a JPEG, PNG or WebP photo. The viewer reports supported EXIF and GPS fields, XMP data, the presence of IPTC data, and supported file comments and PNG text. It reads the file in your browser.'],
+  ['Does a photo show where it was taken?', 'A photo can contain GPS coordinates if the camera recorded them. When the viewer finds coordinates, it shows them with optional map links. Opening a map link sends those coordinates to the map provider.'],
+  ['How do I remove metadata from a photo?', 'Choose the photo and select Remove photo metadata. Your browser draws a new image from the decoded photo, then checks that copy for supported private metadata, such as EXIF, GPS, XMP and IPTC, before it is ready to download.'],
+  ['Is my photo uploaded?', 'The selected photo file is read and processed on your device. Opening an optional map link shares the displayed coordinates with that map provider.'],
+  ['Can I use an iPhone HEIC photo?', 'Export your HEIC or HEIF photo as a JPEG first and open that copy here. The metadata check applies to the exported file.'],
+  ['Does removing EXIF data reduce quality?', 'JPEG and WebP are compressed again, so the new file can change size or lose fine detail. PNG exports use lossless compression. Very large photos can be scaled down, and the browser may save WebP as PNG when WebP encoding is unavailable.'],
 ];
 
 const exifBody = `<main id="main" class="container prose discovery-page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">EXIF viewer</span></nav>
   <h1>EXIF viewer and remover: see what your photo gives away</h1>
-  <p class="sub">Choose a JPEG, PNG or WebP photo to see its hidden metadata: the GPS location, the date and time, the camera and lens, serial numbers, owner names and editing software. Then download a clean copy with all of it removed. The photo is read in your browser and never uploaded.</p>
+  <p class="sub">Check your photo for GPS location, camera details and other hidden information. Then remove photo metadata and download a new copy. The photo file stays on your device.</p>
   <form id="exif-form" class="tool-form" autocomplete="off">
     <label for="exif-file" id="exif-drop" class="tool-drop">
       <span>Choose a photo or drop it here</span>
-      <input id="exif-file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
+      <input id="exif-file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" aria-describedby="exif-formats">
     </label>
   </form>
+  <p class="discovery-note" id="exif-formats">JPEG, PNG and WebP up to 40 MB. For HEIC or HEIF, export a JPEG copy first.</p>
   <div id="exif-result" aria-live="polite"></div>
-  <p class="discovery-note">Reads JPEG, PNG and WebP up to 40 MB. HEIC files from iPhones are recognised but their metadata is not decoded yet.</p>
 
   <section>
     <h2>What photo metadata can reveal</h2>
@@ -858,15 +858,15 @@ const exifBody = `<main id="main" class="container prose discovery-page">
       <li><strong>Where you were.</strong> GPS latitude, longitude and altitude, sometimes the direction the camera faced. A photo taken at home and shared as an original file can point to the house.</li>
       <li><strong>When.</strong> The date and time the photo was taken, often with the UTC offset, which narrows down the time zone.</li>
       <li><strong>Which device.</strong> Camera or phone make and model, lens, and software version.</li>
-      <li><strong>Who.</strong> Owner, artist and copyright fields, and on some cameras a body or lens serial number. A serial number ties together every photo from the same camera, wherever each one was posted.</li>
+      <li><strong>Who.</strong> Owner, artist and copyright fields can contain names. A matching camera or lens serial number can link photos that include the same value.</li>
       <li><strong>What you cropped out.</strong> Many JPEGs carry a small embedded preview. Some editors crop or blur the main picture without updating the preview, so the viewer shows it to you.</li>
     </ul>
   </section>
 
   <section>
     <h2>How the remover works</h2>
-    <p>The tool draws the decoded picture onto a browser canvas and exports a new file from it. A canvas holds only pixels, so the new file has no EXIF, GPS, XMP, IPTC, comments or colour profile. The picture is rotated the right way up first, so removing the orientation tag does not leave it sideways. The tool then reads the new file again and tells you how many metadata entries are left, which should be zero.</p>
-    <p>Two trade-offs to know about. JPEGs are saved again at quality 0.92, so the file can change size and lose a little fine detail. Photos taken in a wide colour space can look very slightly different once their colour profile is gone.</p>
+    <p>Your browser redraws the decoded picture on a canvas and exports a new file. The tool checks that copy for the private metadata it supports, including EXIF and GPS fields, XMP, IPTC data, embedded EXIF previews, file comments and PNG text.</p>
+    <p>The browser can write its own color profile or resolution information when it saves a file. Re-encoding can affect colors or fine detail. Check the exported picture itself for visible names, faces or landmarks before sharing.</p>
   </section>
 
   <section>
@@ -877,7 +877,7 @@ const exifBody = `<main id="main" class="container prose discovery-page">
 
   <section>
     <h2>Using metadata in an investigation</h2>
-    <p>Metadata is a lead, not proof. Fields can be edited with free tools, and a missing field proves nothing, because many services rewrite images when they are uploaded. Treat a GPS position or a date as something to confirm with independent evidence. For documents rather than photos, see <a href="/guides/document-metadata-forensics-osint">document metadata forensics</a>, and for a wider review of what is public about you, the <a href="/digital-footprint-checker.html">digital footprint checker</a>.</p>
+    <p>Metadata fields can be edited, and many services rewrite images when they are uploaded. Treat a GPS position or a date as a lead and look for independent evidence. Read the <a href="/guides/photo-metadata-exif.html">photo metadata guide</a> for examples, or use the <a href="/digital-footprint-checker.html">digital footprint checker</a> for a wider review of what is public about you.</p>
   </section>
 
   <section>
@@ -890,8 +890,10 @@ const exifBody = `<main id="main" class="container prose discovery-page">
     <ul>
       <li><a href="https://www.cipa.jp/std/documents/download_e.html?DC-008-Translation-2019-E" target="_blank" rel="noopener noreferrer">CIPA DC-008, Exif 2.32</a> (tag numbers, GPS fields, serial number and owner tags).</li>
       <li><a href="https://support.google.com/photos/answer/6153599" target="_blank" rel="noopener noreferrer">Google Photos Help: Understand, find and edit your photos' locations</a> (read <time datetime="2026-12-01">1 December 2026</time>).</li>
+      <li><a href="https://support.apple.com/en-us/116944#converting" target="_blank" rel="noopener noreferrer">Apple Support: Using HEIF or HEVC media on Apple devices</a> (HEIF conversion).</li>
+      <li><a href="https://html.spec.whatwg.org/multipage/canvas.html#serialising-bitmaps-to-a-file" target="_blank" rel="noopener noreferrer">HTML Standard: Serializing bitmaps to a file</a> (color profiles, resolution and PNG export behavior).</li>
     </ul>
-    <p>Updated <time datetime="2026-12-01">1 December 2026</time>. Read our <a href="/about.html#editorial-method">editorial method</a>.</p>
+    <p>Updated <time datetime="2026-12-02">2 December 2026</time>. Read our <a href="/about.html#editorial-method">editorial method</a>.</p>
   </section>
 </main>`;
 
@@ -900,7 +902,7 @@ buildDiscoveryPage({
   description: 'Free EXIF viewer. See the GPS location, date, camera and serial numbers hidden in a photo, then download a clean copy. Nothing is uploaded.',
   url: `${site}/exif-viewer.html`,
   outFileName: 'exif-viewer.html',
-  modifiedAt: '2026-12-01',
+  modifiedAt: '2026-12-02',
   crumbLabel: 'EXIF viewer',
   questions: exifQuestions,
   bodyHtml: exifBody,
