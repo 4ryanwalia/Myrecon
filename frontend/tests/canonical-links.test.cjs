@@ -143,6 +143,21 @@ test('legacy short links take both slash forms directly to the canonical host', 
   }
 });
 
+test('clean lookup and comparison routes receive direct HTML-slash redirects', () => {
+  const site = 'https://www.myrecon.xyz';
+  const sitemap = fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8');
+  const pages = [...sitemap.matchAll(/<loc>https:\/\/www\.myrecon\.xyz(\/(?:find|vs)\/[a-z\d-]+)<\/loc>/g)]
+    .map(match => match[1]);
+  assert.ok(pages.includes('/find/github-profile') && pages.includes('/vs/sherlock'));
+  const genericSlashRule = config.redirects.findIndex(rule => rule.source.startsWith('/:page('));
+  for (const page of pages) {
+    const source = `${page}.html/`;
+    const index = config.redirects.findIndex(rule => rule.source === source && !rule.has && !rule.missing);
+    assert.ok(index >= 0 && index < genericSlashRule, source);
+    assert.deepEqual(config.redirects[index], { source, destination: `${site}${page}`, permanent: true });
+  }
+});
+
 test('shared compare cards have one public route outside the sitemap', () => {
   const site = 'https://www.myrecon.xyz';
   const canonical = '/compare';

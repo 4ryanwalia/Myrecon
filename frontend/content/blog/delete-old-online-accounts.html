@@ -1,130 +1,86 @@
 <!--
 {
-  "title": "How to Find and Delete Old Online Accounts | MyRecon",
-  "headline": "How to Find and Delete Old Online Accounts Safely",
-  "description": "Find forgotten accounts through your inbox, Google and Apple sign-ins, breach records and your old usernames, then close them in the right order.",
+  "title": "How to Delete Old Online Accounts Safely | MyRecon",
+  "headline": "How to Close an Old Online Account You Own",
+  "description": "Close an account you can confirm is yours. Save your data, cancel billing, protect linked sign-ins and verify that the service completed your request.",
   "category": "Account cleanup",
   "datePublished": "2026-09-27",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-02",
   "faq": [
     {
-      "question": "How do I find all my old online accounts?",
-      "answer": "Combine five sources: your password manager or browser's saved logins, an inbox search for welcome and verification emails, the apps listed under Sign in with Google, Sign in with Apple and Facebook login, a breach check of every email address you have used, and a username search for the handles you used years ago. No single source finds everything."
-    },
-    {
-      "question": "Is there a tool that deletes all my accounts at once?",
-      "answer": "No tool can delete accounts on your behalf across services, because each one needs you to sign in or prove ownership. Directories such as JustDeleteMe link straight to each service's deletion page, and tools such as MyRecon help you find the accounts. The deletion itself is one request per service."
+      "question": "Should I disconnect Google or Apple before deleting my account?",
+      "answer": "Keep that sign-in method available through the service's closure process. If you still need the account, add and test another sign-in method before disconnecting it."
     },
     {
       "question": "What if I cannot log in to an old account?",
-      "answer": "Use the service's official account recovery first. If the email address is gone, contact the service's support or privacy team, say the account is yours and ask for it to be closed. Give only what their official process asks for and keep a copy of the request."
+      "answer": "Use the service's official account recovery first. If you still cannot sign in, contact the service through its official help or privacy channel and ask how to confirm ownership for a closure request."
     },
     {
-      "question": "Should I delete or deactivate old accounts?",
-      "answer": "Delete accounts you will never use again. Deactivation usually only hides a profile and keeps your data. On some platforms deactivation is the first stage of deletion, so check the platform's recovery window before assuming the account is gone."
+      "question": "Should I delete or deactivate my old account?",
+      "answer": "Choose deletion when you are ready to close the account permanently. For a temporary break, check what deactivation does and how to reactivate under that provider's rules."
+    },
+    {
+      "question": "How can I verify that my old account closed?",
+      "answer": "Keep the provider's confirmation and any effective date it gives. After that date, check the exact public profile URL while signed out. If the result is unclear, ask the provider for the account's status."
     }
   ]
 }
 -->
-<p class="lead">Most people have far more accounts than they remember: forums from school, shopping sites used once, apps signed into with Google in ten seconds. Each one can hold an old password, a phone number, an address or a public profile under a username you no longer think about. This guide finds them in the order that turns up the most for the least effort, then closes them without breaking anything you still use.</p>
+<p class="lead">If you have decided to close an account you control, do four checks first. Save any data you want, cancel paid renewals, move services that rely on your login and confirm your recovery options. Then submit the provider's closure request and keep its confirmation.</p>
 
-<div class="callout"><p><strong>The short version.</strong> Build a list from five places: saved passwords, your inbox, your Google, Apple and Facebook sign-ins, breach records for your email addresses, and a search of your old usernames. Then, for each account: export what you want, cancel any billing, move any sign-ins that depend on it, and delete it. Keep the confirmation.</p></div>
+<h2 id="why-delete-old-accounts">Confirm that the account is yours</h2>
+<p id="step-1-saved-passwords">Sign in on the provider's official website or app and check the username and contact details in account settings. A saved login gives you a place to start.</p>
+<p id="step-2-search-your-inbox">An old signup or purchase receipt can help you identify the account if you need to contact official support. Keep the original message in your own records.</p>
+<p id="step-4-breach-records">Treat a breach record as a cue to secure any reused password. Confirm the account separately before requesting closure.</p>
+<p id="step-5-username-search">If you are still working out which accounts are yours, use the <a href="/blog/find-your-own-old-accounts.html">forgotten-account discovery guide</a> before taking any action.</p>
 
-<h2 id="why-delete-old-accounts">Why old accounts are worth deleting</h2>
-<p>An abandoned account is still a target for credential stuffing whenever it shares a password with a service you use today. Old sign-up forms also retain sensitive details like dates of birth, delivery addresses, and recovery phone numbers.</p>
-<p>Deleting old accounts reduces your exposed surface across both private breaches and public profiles. An abandoned forum or social profile under your current username lets strangers connect separate parts of your history, and closing it is the exposure you can directly control.</p>
-
-<h2 id="step-1-saved-passwords">Step 1: Start with saved passwords</h2>
-<p>Your password manager or browser already holds a list of sites you have signed in to. Export or scroll that list first. It is the fastest source and usually the largest.</p>
-<ul>
-<li><strong>Browser-saved passwords</strong> in Chrome, Edge, Firefox or Safari list every site where you let the browser remember a login, including ones from years ago if you have synced the same profile since.</li>
-<li><strong>A password manager</strong> shows the same, often with the date each entry was created, which helps you spot the forgotten ones.</li>
-<li>Write each entry into a private list with three columns: the service, the email or username used, and what you plan to do. Never copy the passwords themselves into that list.</li>
-</ul>
-
-<h2 id="step-2-search-your-inbox">Step 2: Search your inbox for sign-up emails</h2>
-<p>Almost every account sends a welcome, verification or receipt email. Searching for those finds accounts your browser never saved. In Gmail, these searches work as written (Outlook and most webmail accept the same words):</p>
-<div class="table-wrap">
-<table class="data-table">
-<caption>Inbox searches that surface forgotten accounts.</caption>
-<thead><tr><th scope="col">Search</th><th scope="col">What it finds</th></tr></thead>
-<tbody>
-<tr><td><code>subject:(welcome OR "confirm your" OR "verify your")</code></td><td>Sign-up and verification emails, the most reliable sign that an account exists</td></tr>
-<tr><td><code>subject:("reset your password" OR "password reset")</code></td><td>Accounts you used long enough to forget the password</td></tr>
-<tr><td><code>subject:(receipt OR "your order" OR invoice)</code></td><td>Shops that probably created an account during checkout</td></tr>
-<tr><td><code>unsubscribe older_than:2y</code></td><td>Services still emailing you that you stopped using years ago</td></tr>
-<tr><td><code>"your account" older_than:5y</code></td><td>The oldest accounts, which are the ones most likely to share an old password</td></tr>
-</tbody>
-</table>
-</div>
-<p>Repeat the searches in every email address you have used, including old school, work and ISP addresses you can still open. An address you no longer control is a problem of its own: see <a href="#when-you-cannot-sign-in">when you cannot sign in</a>.</p>
-
-<h2 id="step-3-sign-in-providers">Step 3: Check Google, Apple and Facebook sign-ins</h2>
-<p>Accounts created with "Sign in with Google", "Sign in with Apple" or a Facebook login often never send a welcome email and never get a saved password. The sign-in provider keeps the list for you.</p>
-<ul>
-<li><strong>Google:</strong> open your Google Account's <a href="https://myaccount.google.com/linkedapps" target="_blank" rel="noopener">linked apps page</a> and select <em>Sign in with Google</em>. Each app shows its details, and <em>Stop using Sign in with Google</em> removes the link. (<a href="https://support.google.com/accounts/answer/13533235" target="_blank" rel="noopener">Google's instructions</a>.)</li>
-<li><strong>Apple:</strong> on an iPhone or iPad, open Settings, tap your name, then tap <em>Sign in with Apple</em>. Select an app and tap <em>Delete</em> to stop using it. (<a href="https://support.apple.com/en-us/102571" target="_blank" rel="noopener">Apple's instructions</a>.)</li>
-<li><strong>Facebook:</strong> the apps, websites and games you logged in to with Facebook are listed in your Facebook settings. (<a href="https://www.facebook.com/help/218345114850283" target="_blank" rel="noopener">Meta's help page</a>.)</li>
-</ul>
-<p><strong>Removing the link does not delete the account on the other site.</strong> It only stops that sign-in method. Note each app in your list first, then close the account on the app's own site. If you remove the link first, you may lose the only way you had to sign in.</p>
-
-<h2 id="step-4-breach-records">Step 4: Use breach records as an account inventory</h2>
-<p>A data breach notice is unwelcome, but a list of the breaches your email address appears in is also a list of services where you had an account. Forums, games and shopping sites that closed or were sold years ago often show up here and nowhere else.</p>
-<p>Run each address through <a href="/#tool=email">MyRecon's email breach check</a>, which queries LeakCheck and XposedOrNot and says when a source could not answer instead of calling the address clean. For every breach it lists, ask two things: does the account still exist, and did you use that password anywhere else? The second question matters more. Change any reused password today, before you get to deleting anything. Our <a href="/guides/check-email-data-breach.html">breach check guide</a> explains how to read the results.</p>
-
-<h2 id="step-5-username-search">Step 5: Search the usernames you used to use</h2>
-<p>Old handles are the accounts strangers find first, because a username search connects them in seconds. Write down every username you have used: gamer tags, forum names, the handle you had at school, variations with numbers or underscores.</p>
-<p>Search each one with <a href="/#tool">MyRecon's username search</a>, which checks 560+ platforms on a free signed-in scan, or check a handle with the <a href="/username-checker.html">username checker</a>. Not every hit is yours: a common handle will match other people. Open each result and confirm it is your account before you plan to close it. Our guide to <a href="/guides/verify-osint-account-matches">verifying account matches</a> explains what counts as proof.</p>
-<p>Searching the web for your old handle in quotation marks also finds forum posts and profiles on small sites that no checker covers.</p>
-
-<h2 id="before-you-delete">Before you delete: four things to do first</h2>
+<h2 id="before-you-delete">Four checks before you request deletion</h2>
 <ol>
-<li><strong>Export what you want to keep.</strong> Photos, messages, purchase history and files. Use the service's own download or export option, and open the file to check it worked before closing the account.</li>
-<li><strong>Cancel billing separately.</strong> Deleting an account or an app may not stop a subscription that runs through the App Store, Google Play or a payment provider. Cancel there first and keep the confirmation.</li>
-<li><strong>Move anything that depends on it.</strong> If other services sign in through this account, or send password resets to this email address, change them first. Closing an email account that other accounts use for recovery can lock you out of all of them.</li>
-<li><strong>Remove personal details you can edit.</strong> On services that keep data after deletion, clearing your phone number, address and profile text first limits what remains.</li>
+<li><strong>Export and open a copy of what you need.</strong> Download photos, files, messages, receipts or purchase history through the provider's export option. Open the downloaded files before closing the account.</li>
+<li><strong>Cancel renewals through the billing provider.</strong> Check where the charge is managed, such as the app store, the service's billing page or a payment provider. Save the cancellation confirmation and check the next renewal date.</li>
+<li><strong>Move dependent services.</strong> Change any login or recovery address on services that depend on this account. If you administer a shared workspace, confirm that the remaining owners can manage it.</li>
+<li><strong>Test the replacement before closing.</strong> Try the new sign-in or recovery method on the services you want to keep. Confirm that you can sign in and receive a verification message if needed.</li>
 </ol>
 
-<h2 id="how-to-delete">How to delete old accounts on each service</h2>
-<p>Look in account, privacy, or security settings for a permanent delete option. Because no single delete online accounts tool can close accounts across third-party platforms for you, use <a href="https://justdeleteme.xyz/" target="_blank" rel="noopener">JustDeleteMe</a> or search the service name plus "delete account" to reach its official help page directly.</p>
-<p>Read the confirmation screen. Many services keep the account recoverable for a period after you ask, and signing back in during that time can cancel the deletion. Our comparison of <a href="/blog/account-deletion-vs-deactivation.html">deactivating and deleting</a> lists the recovery windows on X, Snapchat, Instagram, LinkedIn and Discord. Developer accounts need more care, because deleting one can free the username for someone else: see <a href="/guides/delete-github-account.html">what happens when you delete a GitHub account</a>.</p>
-<p>Save the confirmation email or a screenshot with the date. Two to six weeks later, check whether the profile is still visible while signed out.</p>
+<h2 id="step-3-sign-in-providers">Keep the login you need until closure is complete</h2>
+<p>If you signed up with <a href="https://support.google.com/accounts/answer/13533235" rel="noopener noreferrer">Google</a>, <a href="https://support.apple.com/en-us/102571" rel="noopener noreferrer">Apple</a> or <a href="https://www.facebook.com/help/218345114850283" rel="noopener noreferrer">Facebook</a>, leave that connection in place while you complete the account provider's closure steps. Disconnect it once you have confirmation and no longer need to enter that account.</p>
+<p><strong>Illustrative example.</strong> You use an old email account only to recover a photo service you still want. Change the recovery email in the photo service and verify that its confirmation reaches your new inbox. Then close the old email account through its provider.</p>
 
-<h2 id="when-you-cannot-sign-in">When you cannot sign in</h2>
-<p>Try the service's official account recovery first. If the recovery email or phone number is gone, contact the service's support or privacy team to state the account is yours and request closure.</p>
-<p>Offer only details the owner would know, such as the username, approximate sign-up date, or a past order number, and follow their official verification flow. Never send identity documents to an unofficial address found on a forum; if the account is an impersonator, follow <a href="/blog/report-social-media-impersonation.html">how to report impersonation</a> instead.</p>
+<h2 id="how-to-delete">Submit the request on the provider's site</h2>
+<p>Look in the service's account or privacy settings for its official deletion process. Read the confirmation screen for the closure date, any recovery window and actions that could cancel the request. Compare <a href="/blog/account-deletion-vs-deactivation.html">deleting and deactivating</a> if both options appear. For a developer account, review <a href="/guides/delete-github-account.html">GitHub's account closure considerations</a> before proceeding.</p>
+<p>Save the request date, effective date and reference number. If signing back in can cancel the request, verify its status through the confirmation message or official support.</p>
+
+<h2 id="when-you-cannot-sign-in">Recover access or contact official support</h2>
+<p>Use the provider's official recovery form first. If recovery fails, find its support or privacy contact through the provider's own website and ask how to verify ownership. Share only the details its official process requests. For a profile someone else created in your name, use the <a href="/blog/report-social-media-impersonation.html">impersonation reporting process</a>.</p>
 
 <h2 id="deletion-request-template">A deletion request you can copy</h2>
-<p>Where a service has no delete button, a short written request usually works. Send it from the address on the account if you can. Residents of the EU and UK can cite the right to erasure in Article 17 of the GDPR; California residents have a right to delete under the CCPA. Elsewhere, ask anyway: many services honour the request regardless of where you live.</p>
-<pre><code>Subject: Request to delete my account
+<p>Use the service's official support or privacy form if its settings have no deletion option. Send from the account address if you still control it. Keep a copy of your request.</p>
+<pre><code>Subject: Request to close my account
 
 Hello,
 
-I would like my account on [service] deleted, together with the
-personal data associated with it.
+Please close my account on [service] and delete the associated data
+that your account deletion process covers. Please let me know how
+to verify my ownership through your official process.
 
-Username: [username]
-Email on the account: [email address]
-Approximate sign-up date: [year]
+Account username or email: [identifier requested by the service]
 
-Please confirm when the account and data have been deleted, and
-tell me if any data will be kept and why.
+Please confirm the effective date and explain whether any data will
+be kept and for how long.
 
 Thank you,
 [Your name]</code></pre>
 
-<h2 id="what-deletion-does-not-remove">What deleting an account does not remove</h2>
-<p>Archives, screenshots and reposts can remain after an account closes. If it still appears in Google or Bing, follow the steps to <a href="/blog/account-deletion-vs-deactivation.html#deleted-account-still-in-search">check the result and request a refresh</a>. For live pages that expose personal details, see <a href="/guides/remove-personal-info-from-search.html">removing personal information from search</a>.</p>
-<p>Deleting accounts also does not undo a past breach. If an old site leaked your password, the leak happened when it happened. What protects you now is making sure that password is not in use anywhere else.</p>
+<h2 id="what-deletion-does-not-remove">Check the provider's confirmation and the public profile</h2>
+<p>After the stated closure date, reopen the exact profile URL while signed out. If the page still appears, check whether the provider confirmed a completed closure or only acknowledged the request. Keep the provider's status and what you saw publicly as separate entries.</p>
+<p>If the provider confirms closure but an old snippet or independent copy still appears, follow the <a href="/blog/digital-footprint-checker.html#understand-source-removal-and-search-removal">steps for checking source pages and search results</a>. If an old password was reused elsewhere, replace it on the accounts you are keeping.</p>
 
 <h2 id="faq">Common questions</h2>
-<h3>How do I find all my old online accounts?</h3>
-<p>Combine five sources: your password manager or browser's saved logins, an inbox search for welcome and verification emails, the apps listed under Sign in with Google, Sign in with Apple and Facebook login, a breach check of every email address you have used, and a username search for the handles you used years ago. No single source finds everything.</p>
-<h3>Is there a tool that deletes all my accounts at once?</h3>
-<p>No tool can delete accounts on your behalf across services, because each one needs you to sign in or prove ownership. Directories such as JustDeleteMe link straight to each service's deletion page, and tools such as MyRecon help you find the accounts. The deletion itself is one request per service.</p>
+<h3>Should I disconnect Google or Apple before deleting my account?</h3>
+<p>Keep that sign-in method available through the service's closure process. If you still need the account, add and test another sign-in method before disconnecting it.</p>
 <h3>What if I cannot log in to an old account?</h3>
-<p>Use the service's official account recovery first. If the email address is gone, contact the service's support or privacy team, say the account is yours and ask for it to be closed. Give only what their official process asks for and keep a copy of the request.</p>
-<h3>Should I delete or deactivate old accounts?</h3>
-<p>Delete accounts you will never use again. Deactivation usually only hides a profile and keeps your data. On some platforms deactivation is the first stage of deletion, so check the platform's recovery window before assuming the account is gone.</p>
-
-<p>MyRecon's <a href="/services.html">footprint removal service</a> can help with your own or formally authorised cleanup, including preparing requests where a site accepts them. Some deletions still need the account holder to act directly. For a wider cleanup plan, see the <a href="/guides/digital-footprint-audit-checklist">digital footprint audit checklist</a> and <a href="/blog/find-your-own-old-accounts.html">how to find your own old accounts</a>.</p>
+<p>Use the service's official account recovery first. If you still cannot sign in, contact the service through its official help or privacy channel and ask how to confirm ownership for a closure request.</p>
+<h3>Should I delete or deactivate my old account?</h3>
+<p>Choose deletion when you are ready to close the account permanently. For a temporary break, check what deactivation does and how to reactivate under that provider's rules.</p>
+<h3>How can I verify that my old account closed?</h3>
+<p>Keep the provider's confirmation and any effective date it gives. After that date, check the exact public profile URL while signed out. If the result is unclear, ask the provider for the account's status.</p>
