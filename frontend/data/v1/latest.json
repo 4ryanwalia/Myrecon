@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -14,6 +14,135 @@
   },
   "count": 10,
   "breaches": [
+    {
+      "name": "BreachForums2026",
+      "title": "BreachForums (2026)",
+      "slug": "breachforums2026",
+      "url": "https://www.myrecon.xyz/breaches/breachforums2026.html",
+      "domain": "bf.st",
+      "breach_date": "2026-12-01",
+      "added_date": "2026-12-02T06:50:23Z",
+      "accounts": 711462,
+      "data_classes": [
+        "Email addresses",
+        "Forum posts",
+        "Passwords",
+        "Private messages",
+        "Usernames"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/BreachForums.png",
+      "severity": 62,
+      "band": "Severe",
+      "data_provider": null,
+      "summary": "In December 2026, a recent incarnation of the BreachForums hacking forum was breached by a rival forum and its data published publicly. The data included 711k unique email addresses belonging to both registered users and individuals whose data appeared in forum posts and private messages. Registered user records also included usernames and Argon2 password hashes.",
+      "story": {
+        "background": [
+          "In December 2026, a recent incarnation of the BreachForums hacking forum was breached by a rival forum and its data published publicly . The data included 711k unique email addresses belonging to both registered users and individuals whose data appeared in forum posts and private messages. Registered user records also included usernames and Argon2 password hashes."
+        ],
+        "how": [
+          "The published account does not explain the exact way the data was obtained."
+        ],
+        "motive": [],
+        "outcome": [
+          "Have I Been Pwned lists 711,462 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Email addresses, Forum posts, Passwords, Private messages, Usernames."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "BreachForums2026",
+          "breach_date": "2026-12-01"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Passwords",
+          "why": "Anyone reusing this password elsewhere has those accounts exposed too, credential stuffing is automated and tries them all within days."
+        },
+        {
+          "name": "Private messages",
+          "why": "Content nobody wrote expecting an audience. The damage here is not fraud, it is exposure."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        },
+        {
+          "name": "Usernames",
+          "why": "A matching handle can be a lead to other profiles, but does not prove shared ownership."
+        },
+        {
+          "name": "Forum posts",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        }
+      ],
+      "actions": [
+        "Change this password anywhere you reused it, starting with your email account, that is the one that can reset all the others.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": null
+    },
+    {
+      "name": "ARTE",
+      "title": "ARTE",
+      "slug": "arte",
+      "url": "https://www.myrecon.xyz/breaches/arte.html",
+      "domain": "arte.tv",
+      "breach_date": "2026-11-11",
+      "added_date": "2026-12-02T05:03:09Z",
+      "accounts": 576724,
+      "data_classes": [
+        "Email addresses",
+        "Names"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/ARTE.png",
+      "severity": 35,
+      "band": "Moderate",
+      "data_provider": null,
+      "summary": "In November 2026, data from several services operated by the French-German broadcaster ARTE was published to a public hacking forum. The data included 577k unique email addresses, with approximately 20% of the addresses appearing alongside the owner's name. ARTE confirmed the attack and advised it affected users of services including ARTE VOD, Médiathèque Numérique and the Educ'ARTE education…",
+      "story": {
+        "background": [
+          "In November 2026, data from several services operated by the French-German broadcaster ARTE was published to a public hacking forum . The data included 577k unique email addresses, with approximately 20% of the addresses appearing alongside the owner's name.",
+          "ARTE confirmed the attack and advised it affected users of services including ARTE VOD, Médiathèque Numérique and the Educ'ARTE education platform, but that its main ARTE.tv platform was unaffected."
+        ],
+        "how": [
+          "The published account does not explain the exact way the data was obtained."
+        ],
+        "motive": [],
+        "outcome": [
+          "Have I Been Pwned lists 576,724 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Email addresses, Names."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "ARTE",
+          "breach_date": "2026-11-11"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Names",
+          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        }
+      ],
+      "actions": [
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": null
+    },
     {
       "name": "Decathlon",
       "title": "Decathlon",
@@ -176,8 +305,8 @@
       "story": {
         "background": [
           "In November 2026, an unauthorised party claimed to have obtained data from the music distributor for independent artists, Too Lost. The data contained 724k unique email addresses belonging to artists, their collaborators and fans.",
-          "Some records also contained bcrypt password hashes, while a small subset included partial credit card data (last 4 digits and card type), identity verification information (in some cases, passport, driver's licence or national ID numbers), and payouts made to artists. Too Lost advised that its investigation remains ongoing, external forensic specialists have been engaged, and measures have been taken to secure affected systems and credentials.",
-          "The company is also working with advisors to coordinate communications and support for affected individuals."
+          "Some records also contained bcrypt password hashes, while a small subset included partial credit card data (last 4 digits and card type), identity verification information (including dates of birth and, in some cases, passport, driver's licence or national ID numbers), and payouts made to artists. Not all data classes were present in every record.",
+          "Too Lost advised that its investigation remains ongoing, external forensic specialists have been engaged, and measures have been taken to secure affected systems and credentials. The company is also working with advisors to coordinate communications and support for affected individuals."
         ],
         "how": [
           "The published account does not explain the exact way the data was obtained."
@@ -707,174 +836,6 @@
       ],
       "actions": [
         "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
-        "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
-        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
-      ],
-      "scale_line": null
-    },
-    {
-      "name": "AfD",
-      "title": "AfD",
-      "slug": "afd",
-      "url": "https://www.myrecon.xyz/breaches/afd.html",
-      "domain": "afd.de",
-      "breach_date": "2026-09-09",
-      "added_date": "2026-10-27T07:01:06Z",
-      "accounts": 345439,
-      "data_classes": [
-        "Email addresses",
-        "Email messages"
-      ],
-      "verified": true,
-      "sensitive": true,
-      "stealer_log": false,
-      "logo": "https://logos.haveibeenpwned.com/AfD.png",
-      "severity": 35,
-      "band": "Moderate",
-      "data_provider": null,
-      "summary": "In September 2026, the German political party Alternative für Deutschland (AfD) suffered a data breach which exposed 345k unique email addresses. The following month, hundreds of gigabytes of data containing hundreds of thousands of emails and attachments was published online, with searchable AI-generated summaries and downloadable original files. An analysis of the incident reported that the…",
-      "story": {
-        "background": [
-          "In September 2026, the German political party Alternative für Deutschland (AfD) suffered a data breach which exposed 345k unique email addresses. The following month, hundreds of gigabytes of data containing hundreds of thousands of emails and attachments was published online, with searchable AI-generated summaries and downloadable original files.",
-          "An analysis of the incident reported that the breach was detected as early as 9 September, with a subsequent intrusion occurring five days later. In its public statement , AfD attributed the breach to an attack on a hosting provider, identified in subsequent reporting as the party-owned Alternita Dienstleistungs GmbH."
-        ],
-        "how": [
-          "The published account does not explain the exact way the data was obtained."
-        ],
-        "motive": [],
-        "outcome": [
-          "Have I Been Pwned lists 345,439 email addresses in this breach record. An address total measures the source record's coverage.",
-          "The reported exposed data includes Email addresses, Email messages."
-        ],
-        "editorial": [
-          "Two data classes, but one of them is \"email messages\", and that is the part that matters. An email address list tells you who was on a mailing list. Hundreds of gigabytes of messages and attachments tell you what people wrote to a political party, which under European data protection law counts as special category data because it can reveal political opinions.",
-          "Have I Been Pwned flags this entry as sensitive. The publication format is new and worth watching. The data was released with searchable, AI-generated summaries alongside the original files.",
-          "That lowers the effort needed to find a named person in a leak from days of reading to a single search, which makes the exposure for anyone who merely wrote in, including people who are not members, far greater than the headline count of addresses suggests. The party attributed the breach to an attack on its hosting provider.",
-          "Whatever one thinks of the organisation, the lesson is general: correspondence sent to any campaign, charity or advocacy group sits on someone else's servers indefinitely. If you are in this set, assume messages you sent could be quoted back to you, and treat any contact that references them with caution.",
-          "HIBP marks this record as sensitive, which means it is not publicly searchable in the usual way: an address can only be checked by its verified owner. That design decision exists for exactly this kind of data, where simply being in the file says something about a person's political contact.",
-          "It is also why this archive page avoids any detail about individual correspondents and limits itself to what the record says about the incident. The timeline in the record, detection on 9 September and a second intrusion five days later, describes a problem that recurs across this archive: an organisation that discovers an intrusion does not always succeed in removing the intruder before they return.",
-          "For anyone who handles constituent or member correspondence, the lesson is to keep less of it for less time. Mail that has been deleted under a retention policy cannot be published, summarised or searched by anyone."
-        ]
-      },
-      "check_targets": [
-        {
-          "name": "AfD",
-          "breach_date": "2026-09-09"
-        }
-      ],
-      "fields": [
-        {
-          "name": "Email addresses",
-          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
-        },
-        {
-          "name": "Email messages",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        }
-      ],
-      "actions": [
-        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
-      ],
-      "scale_line": null
-    },
-    {
-      "name": "AssuranceRetraite",
-      "title": "Assurance Retraite",
-      "slug": "assuranceretraite",
-      "url": "https://www.myrecon.xyz/breaches/assuranceretraite.html",
-      "domain": "lassuranceretraite.fr",
-      "breach_date": "2024-09-01",
-      "added_date": "2026-10-20T02:29:36Z",
-      "accounts": 70372,
-      "data_classes": [
-        "Dates of birth",
-        "Email addresses",
-        "Family members' names",
-        "Government issued IDs",
-        "Income levels",
-        "Marital statuses",
-        "Names",
-        "Phone numbers",
-        "Physical addresses"
-      ],
-      "verified": true,
-      "sensitive": false,
-      "stealer_log": false,
-      "logo": "https://logos.haveibeenpwned.com/AssuranceRetraite.png",
-      "severity": 53,
-      "band": "Serious",
-      "data_provider": null,
-      "summary": "In September 2024, the French national pension fund Assurance Retraite suffered a data breach affecting approximately 370k assistance beneficiaries. The data included 70k unique email addresses along with names, dates of birth, physical addresses, phone numbers, income levels, marital statuses, French social security numbers (NIR) and contact details of relatives or other nominated contacts. In…",
-      "story": {
-        "background": [
-          "In September 2024, the French national pension fund Assurance Retraite suffered a data breach affecting approximately 370k assistance beneficiaries . The data included 70k unique email addresses along with names, dates of birth, physical addresses, phone numbers, income levels, marital statuses, French social security numbers (NIR) and contact details of relatives or other nominated contacts.",
-          "In its disclosure notice, Assurance Retraite attributed the breach to a compromised partner account ."
-        ],
-        "how": [
-          "The published account does not explain the exact way the data was obtained."
-        ],
-        "motive": [],
-        "outcome": [
-          "Have I Been Pwned lists 70,372 email addresses in this breach record. An address total measures the source record's coverage.",
-          "The reported exposed data includes Dates of birth, Email addresses, Family members' names, Government issued IDs, Income levels, Marital statuses, Names, Phone numbers, Physical addresses."
-        ],
-        "editorial": [
-          "The people in this set were assistance beneficiaries of France's national pension fund, and the record makes their circumstances plain: income levels and marital statuses sit alongside names, addresses, phone numbers and French social security numbers (NIR). It is hard to design a better list for fraud aimed at vulnerable people.",
-          "The field that stands out is the contact details of relatives or other nominated contacts. That turns one person's record into a small family tree, and it enables the scam where a caller claims to be from the pension fund, already knows the beneficiary's details, and asks a son or daughter to help \"update the file\" or pay a fee to keep the benefit.",
-          "The cause, a compromised partner account, is also typical. Large public bodies increasingly share data with service partners, and the partner is often the weaker link. If you or a relative receive support from l'Assurance retraite, treat any call asking for bank details or a fee as fraud. Hang up and call back on the number from an official letter you already have.",
-          "The dates add a further warning. The breach occurred in September 2024 and HIBP added the data in October 2026, two years later, and the record counts about 370,000 affected beneficiaries but only 70,000 unique email addresses.",
-          "Many of the people in the dataset are older and may not use email at all, which means the follow-up fraud is more likely to arrive by phone or post than by phishing link, and the HIBP count understates how many households are exposed.",
-          "A French social security number cannot be changed, and combined with a date of birth and address it supports attempts to open accounts or claim benefits in someone else's name. Relatives who help an older parent manage their paperwork are in a good position to watch for this: unexpected letters from banks, mobile providers or benefits offices are the early sign.",
-          "The guide to spotting phishing covers the email side; for phone and post, the rule is the same as above: hang up, and call back on a number you already hold."
-        ]
-      },
-      "check_targets": [
-        {
-          "name": "AssuranceRetraite",
-          "breach_date": "2024-09-01"
-        }
-      ],
-      "fields": [
-        {
-          "name": "Government issued IDs",
-          "why": "Passport and licence numbers are used to prove identity to banks and telecoms, and they are effectively permanent."
-        },
-        {
-          "name": "Physical addresses",
-          "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
-        },
-        {
-          "name": "Phone numbers",
-          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
-        },
-        {
-          "name": "Dates of birth",
-          "why": "One of the three things call centres ask to verify identity, and it never changes."
-        },
-        {
-          "name": "Names",
-          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
-        },
-        {
-          "name": "Email addresses",
-          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
-        },
-        {
-          "name": "Family members' names",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
-          "name": "Income levels",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
-          "name": "Marital statuses",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        }
-      ],
-      "actions": [
-        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
-        "Consider a credit freeze. A government identifier cannot be changed, so limiting what can be opened in your name is the only real control.",
         "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
         "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
       ],

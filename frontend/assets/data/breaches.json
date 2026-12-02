@@ -1,9 +1,81 @@
 {
-  "generated": "2026-12-01T17:28:41.083Z",
+  "generated": "2026-12-02T22:47:53.357Z",
   "source": "Have I Been Pwned",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
-  "total_accounts": 5963911583,
+  "total_accounts": 5965199769,
   "breaches": [
+    {
+      "name": "BreachForums2026",
+      "title": "BreachForums (2026)",
+      "slug": "breachforums2026",
+      "url": "https://www.myrecon.xyz/breaches/breachforums2026.html",
+      "domain": "bf.st",
+      "breach_date": "2026-12-01",
+      "added_date": "2026-12-02T06:50:23Z",
+      "accounts": 711462,
+      "data_classes": [
+        "Email addresses",
+        "Forum posts",
+        "Passwords",
+        "Private messages",
+        "Usernames"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/BreachForums.png",
+      "severity": 62,
+      "band": "Severe",
+      "data_provider": null,
+      "summary": "In December 2026, a recent incarnation of the BreachForums hacking forum was breached by a rival forum and its data published publicly. The data included 711k unique email addresses belonging to both registered users and individuals whose data appeared in forum posts and private messages. Registered user records also included usernames and Argon2 password hashes.",
+      "story": {
+        "background": [
+          "In December 2026, a recent incarnation of the BreachForums hacking forum was breached by a rival forum and its data published publicly . The data included 711k unique email addresses belonging to both registered users and individuals whose data appeared in forum posts and private messages. Registered user records also included usernames and Argon2 password hashes."
+        ],
+        "how": [
+          "The published account does not explain the exact way the data was obtained."
+        ],
+        "motive": [],
+        "outcome": [
+          "Have I Been Pwned lists 711,462 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Email addresses, Forum posts, Passwords, Private messages, Usernames."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "BreachForums2026",
+          "breach_date": "2026-12-01"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Passwords",
+          "why": "Anyone reusing this password elsewhere has those accounts exposed too, credential stuffing is automated and tries them all within days."
+        },
+        {
+          "name": "Private messages",
+          "why": "Content nobody wrote expecting an audience. The damage here is not fraud, it is exposure."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        },
+        {
+          "name": "Usernames",
+          "why": "A matching handle can be a lead to other profiles, but does not prove shared ownership."
+        },
+        {
+          "name": "Forum posts",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        }
+      ],
+      "actions": [
+        "Change this password anywhere you reused it, starting with your email account, that is the one that can reset all the others.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": null
+    },
     {
       "name": "Decathlon",
       "title": "Decathlon",
@@ -222,6 +294,63 @@
       "scale_line": null
     },
     {
+      "name": "ARTE",
+      "title": "ARTE",
+      "slug": "arte",
+      "url": "https://www.myrecon.xyz/breaches/arte.html",
+      "domain": "arte.tv",
+      "breach_date": "2026-11-11",
+      "added_date": "2026-12-02T05:03:09Z",
+      "accounts": 576724,
+      "data_classes": [
+        "Email addresses",
+        "Names"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/ARTE.png",
+      "severity": 35,
+      "band": "Moderate",
+      "data_provider": null,
+      "summary": "In November 2026, data from several services operated by the French-German broadcaster ARTE was published to a public hacking forum. The data included 577k unique email addresses, with approximately 20% of the addresses appearing alongside the owner's name. ARTE confirmed the attack and advised it affected users of services including ARTE VOD, Médiathèque Numérique and the Educ'ARTE education…",
+      "story": {
+        "background": [
+          "In November 2026, data from several services operated by the French-German broadcaster ARTE was published to a public hacking forum . The data included 577k unique email addresses, with approximately 20% of the addresses appearing alongside the owner's name.",
+          "ARTE confirmed the attack and advised it affected users of services including ARTE VOD, Médiathèque Numérique and the Educ'ARTE education platform, but that its main ARTE.tv platform was unaffected."
+        ],
+        "how": [
+          "The published account does not explain the exact way the data was obtained."
+        ],
+        "motive": [],
+        "outcome": [
+          "Have I Been Pwned lists 576,724 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Email addresses, Names."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "ARTE",
+          "breach_date": "2026-11-11"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Names",
+          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        }
+      ],
+      "actions": [
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": null
+    },
+    {
       "name": "TooLost",
       "title": "Too Lost",
       "slug": "toolost",
@@ -257,8 +386,8 @@
       "story": {
         "background": [
           "In November 2026, an unauthorised party claimed to have obtained data from the music distributor for independent artists, Too Lost. The data contained 724k unique email addresses belonging to artists, their collaborators and fans.",
-          "Some records also contained bcrypt password hashes, while a small subset included partial credit card data (last 4 digits and card type), identity verification information (in some cases, passport, driver's licence or national ID numbers), and payouts made to artists. Too Lost advised that its investigation remains ongoing, external forensic specialists have been engaged, and measures have been taken to secure affected systems and credentials.",
-          "The company is also working with advisors to coordinate communications and support for affected individuals."
+          "Some records also contained bcrypt password hashes, while a small subset included partial credit card data (last 4 digits and card type), identity verification information (including dates of birth and, in some cases, passport, driver's licence or national ID numbers), and payouts made to artists. Not all data classes were present in every record.",
+          "Too Lost advised that its investigation remains ongoing, external forensic specialists have been engaged, and measures have been taken to secure affected systems and credentials. The company is also working with advisors to coordinate communications and support for affected individuals."
         ],
         "how": [
           "The published account does not explain the exact way the data was obtained."

@@ -1,0 +1,87 @@
+{
+  "api_version": 1,
+  "generated": "2026-12-02",
+  "documentation": "https://www.myrecon.xyz/developers.html",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": {
+    "required": true,
+    "source": "Have I Been Pwned",
+    "source_url": "https://haveibeenpwned.com/",
+    "distributor": "MyRecon",
+    "distributor_url": "https://www.myrecon.xyz",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+  },
+  "breach": {
+    "name": "BreachForums2026",
+    "title": "BreachForums (2026)",
+    "slug": "breachforums2026",
+    "url": "https://www.myrecon.xyz/breaches/breachforums2026.html",
+    "domain": "bf.st",
+    "breach_date": "2026-12-01",
+    "added_date": "2026-12-02T06:50:23Z",
+    "accounts": 711462,
+    "data_classes": [
+      "Email addresses",
+      "Forum posts",
+      "Passwords",
+      "Private messages",
+      "Usernames"
+    ],
+    "verified": true,
+    "sensitive": false,
+    "stealer_log": false,
+    "logo": "https://logos.haveibeenpwned.com/BreachForums.png",
+    "severity": 62,
+    "band": "Severe",
+    "data_provider": null,
+    "summary": "In December 2026, a recent incarnation of the BreachForums hacking forum was breached by a rival forum and its data published publicly. The data included 711k unique email addresses belonging to both registered users and individuals whose data appeared in forum posts and private messages. Registered user records also included usernames and Argon2 password hashes.",
+    "story": {
+      "background": [
+        "In December 2026, a recent incarnation of the BreachForums hacking forum was breached by a rival forum and its data published publicly . The data included 711k unique email addresses belonging to both registered users and individuals whose data appeared in forum posts and private messages. Registered user records also included usernames and Argon2 password hashes."
+      ],
+      "how": [
+        "The published account does not explain the exact way the data was obtained."
+      ],
+      "motive": [],
+      "outcome": [
+        "Have I Been Pwned lists 711,462 email addresses in this breach record. An address total measures the source record's coverage.",
+        "The reported exposed data includes Email addresses, Forum posts, Passwords, Private messages, Usernames."
+      ],
+      "editorial": []
+    },
+    "check_targets": [
+      {
+        "name": "BreachForums2026",
+        "breach_date": "2026-12-01"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Passwords",
+        "why": "Anyone reusing this password elsewhere has those accounts exposed too, credential stuffing is automated and tries them all within days."
+      },
+      {
+        "name": "Private messages",
+        "why": "Content nobody wrote expecting an audience. The damage here is not fraud, it is exposure."
+      },
+      {
+        "name": "Email addresses",
+        "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+      },
+      {
+        "name": "Usernames",
+        "why": "A matching handle can be a lead to other profiles, but does not prove shared ownership."
+      },
+      {
+        "name": "Forum posts",
+        "why": "Adds detail to a profile that can be assembled from several breaches at once."
+      }
+    ],
+    "actions": [
+      "Change this password anywhere you reused it, starting with your email account, that is the one that can reset all the others.",
+      "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+    ],
+    "scale_line": null
+  }
+}
