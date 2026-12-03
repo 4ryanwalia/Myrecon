@@ -4,7 +4,7 @@
 <!-- Google AdSense -->
 <meta name="google-adsense-account" content="ca-pub-6109270472398539">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
-<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
+<script src="/assets/js/recommendation-analytics.js" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
   <script>
@@ -61,11 +61,19 @@
      drops it when styles.css applies, a whole-page shift measured at
      0.1225 CLS, over Google's 0.1 threshold, on every page. */
   *{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/optimized/css/bundle.6c7c8f9f65bb.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Does a Username or Email Search Notify the Person?","description":"A username search does not alert the account owner. Email registration checks are different. What each kind of lookup sends, logs and reveals.","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/"},"datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://www.myrecon.xyz/guides/does-a-username-search-notify-them.html","editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"}}</script>
   <script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.myrecon.xyz/guides/"},{"@type":"ListItem","position":3,"name":"Does a Username or Email Search Notify the Person?","item":"https://www.myrecon.xyz/guides/does-a-username-search-notify-them.html"}],"@context":"https://schema.org"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does someone know if you search their username?","acceptedAnswer":{"@type":"Answer","text":"No. A username search requests public profile pages as a signed-out visitor would, and platforms do not tell account owners about signed-out visits. On myrecon.xyz the requests come from MyRecon's servers; app and in-browser checks use your own connection, but still do not notify anyone."}},{"@type":"Question","name":"Does checking an email for breaches notify the owner?","acceptedAnswer":{"@type":"Answer","text":"No. A breach check only queries breach catalogues. The services the owner uses are not contacted."}},{"@type":"Question","name":"Do email registration checks send emails to the owner?","acceptedAnswer":{"@type":"Answer","text":"Usually not, but the address is sent to every service tested, and each service decides what it logs or sends. That is why MyRecon keeps these checks off unless you switch them on."}},{"@type":"Question","name":"Does MyRecon save my searches?","acceptedAnswer":{"@type":"Answer","text":"No. MyRecon's privacy policy says searches are not saved on its servers. The identifier is used only while the current response is processed and delivered."}}]}</script>
+  <link rel="stylesheet" href="/assets/css/content-app-promo.css?v=804d909ebd">
+  <link rel="stylesheet" href="/assets/css/content-app-context.css">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/search-discovery.css">
+<link rel="stylesheet" href="/assets/css/article-story.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -88,7 +96,7 @@
 <p class="lead"><strong>A username search does not notify anyone.</strong> It loads public profile addresses the way a signed-out visitor would, and platforms do not tell account owners when a signed-out visitor opens their page. <strong>Email checks split in two:</strong> a breach check only asks breach catalogues, so the owner and the services are not contacted, but a <em>registration</em> check sends the address to each service it tests, which can log it.</p>
 
       <section class="key-finding">
-        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A phone displaying social media apps on a wooden table" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/black-iphone-4-on-brown-wooden-table-EQSPI11rf68" target="_blank" rel="noopener">dole777 / Unsplash</a> · Social accounts · context photograph, not incident evidence</figcaption></figure><h2 id="by-lookup-type">What each kind of lookup touches</h2>
+        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A phone displaying social media apps on a wooden table" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/black-iphone-4-on-brown-wooden-table-EQSPI11rf68" target="_blank" rel="noopener">dole777 / Unsplash</a> · Social accounts · context photograph, not incident evidence</figcaption></figure><h2 id="by-lookup-type">What each kind of lookup touches</h2>
         <table>
           <thead><tr><th>Lookup</th><th>Who receives a request</th><th>Can the person find out?</th></tr></thead>
           <tbody>
@@ -173,7 +181,7 @@
       </div>
       <nav class="site-footer__group" aria-label="Tools">
   <p class="site-footer__heading">Tools</p>
-  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features.html">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/pricing.html">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
 </nav>
 <nav class="site-footer__group" aria-label="Explore">
   <p class="site-footer__heading">Explore</p>
@@ -200,10 +208,10 @@
   </div>
 </footer>
   <script src="/assets/js/env.js?v=10"></script>
-  <script src="/assets/optimized/js/config.cbb669b0dfd9.js"></script>
-  <script src="/assets/optimized/js/app.d1008e11f2b7.js"></script>
-  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
-  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+  <script src="/assets/js/config.js?v=78156bad7a"></script>
+  <script src="/assets/js/app.js?v=d12ff27b5a"></script>
+  <script src="/assets/js/consent.js"></script>
+  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
 
 </body>
 </html>
