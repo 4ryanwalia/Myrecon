@@ -466,7 +466,9 @@
 
   function scanError(status, data) {
     if (data.code === 'scan_in_progress') return 'Searches from your connection are still running. Wait a moment, then try again.';
-    if (data.code === 'guest_limit') return 'You have used today\'s free searches from this connection. Use the direct links above, or try again tomorrow.';
+    // Twin-page searches are free and unlimited, so a daily-limit answer can
+    // only come from a stale deploy; it is never shown as a limit here.
+    if (data.code === 'guest_limit') return 'MyRecon is busy right now. Try again in a minute.';
     if (/^scan_(queue_full|connections_full|busy)$/.test(data.code || '')) return 'MyRecon is busy right now. Try again in a minute.';
     if (status === 400 && data.error) return data.error;
     return data.error || `The search could not start (${status}). Try again.`;

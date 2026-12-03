@@ -111,15 +111,20 @@ function buildDiscoveryPage({ title, description, keywords, url, outFileName, cr
     html = html.replace(/<\/body>/i, '  <script src="/assets/js/exif-viewer.js" defer></script>\n</body>');
   }
 
+  // Content-hashed URLs: Vercel's stale-while-revalidate lets a browser run the
+  // previous unversioned script once after a deploy, and an old twin script
+  // does not mark its searches as free.
+  const twinVersion = (rel) => require('node:crypto').createHash('sha256')
+    .update(fs.readFileSync(path.join(root, rel))).digest('hex').slice(0, 10);
   if (/id="audio-twin-form"/.test(bodyHtml) && !/audio-twin\.js/i.test(html)) {
     // env.js carries the production API base (Render); /api is not proxied on Vercel.
-    html = html.replace(/<\/body>/i, '  <script src="/assets/js/env.js"></script>\n  <script src="/assets/js/audio-twin.js" defer></script>\n</body>');
+    html = html.replace(/<\/body>/i, `  <script src="/assets/js/env.js"></script>\n  <script src="/assets/js/audio-twin.js?v=${twinVersion('assets/js/audio-twin.js')}" defer></script>\n</body>`);
   }
 
   // The Audio Twin page themes the whole page, chrome included, from its own
   // stylesheet so nothing leaks into the other tool pages.
   if (/id="audio-twin-form"/.test(bodyHtml) && !/\/assets\/css\/audio-twin\.css/.test(html)) {
-    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/audio-twin.css">\n</head>');
+    html = html.replace('</head>', `<link rel="stylesheet" href="/assets/css/audio-twin.css?v=${twinVersion('assets/css/audio-twin.css')}">\n</head>`);
   }
 
   if (/id="(?:header-analyzer-form|exif-form)"/.test(bodyHtml) && !/\/assets\/css\/tools\.css/.test(html)) {
