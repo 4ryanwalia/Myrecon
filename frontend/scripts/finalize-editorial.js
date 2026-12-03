@@ -54,7 +54,7 @@ function walk(dir) {
               isPartOf: { '@id': 'https://www.myrecon.xyz/#website' },
               author: { '@type': 'Person', '@id': 'https://www.myrecon.xyz/founder.html#person', name: 'Aryan Walia', url: 'https://www.myrecon.xyz/founder.html' },
               editor: { '@type': 'Person', '@id': 'https://www.myrecon.xyz/founder.html#person', name: 'Aryan Walia', url: 'https://www.myrecon.xyz/founder.html' },
-              publisher: { '@type': 'Organization', '@id': 'https://www.myrecon.xyz/#organization', name: 'MyRecon', url: 'https://www.myrecon.xyz/', logo: { '@type': 'ImageObject', url: 'https://www.myrecon.xyz/assets/img/og-image.png', width: 1200, height: 630 } },
+              publisher: { '@type': 'Organization', '@id': 'https://www.myrecon.xyz/#organization', name: 'MyRecon', url: 'https://www.myrecon.xyz/', logo: { '@type': 'ImageObject', url: 'https://www.myrecon.xyz/assets/img/og-image-2026-12.png', width: 1200, height: 630 } },
             },
             { '@type': 'BreadcrumbList', itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'MyRecon', item: 'https://www.myrecon.xyz/' },

@@ -152,7 +152,7 @@ const HEAD = (opts) => `<!DOCTYPE html>
   <meta property="og:title" content="${esc(opts.ogTitle || opts.title)}">
   <meta property="og:description" content="${esc(opts.description)}">
   <meta property="og:url" content="${esc(opts.url)}">
-  <meta property="og:image" content="${SITE}/assets/img/og-image.png">
+  <meta property="og:image" content="${SITE}/assets/img/og-image-2026-12.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
@@ -160,7 +160,7 @@ const HEAD = (opts) => `<!DOCTYPE html>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(opts.ogTitle || opts.title)}">
   <meta name="twitter:description" content="${esc(opts.description)}">
-  <meta name="twitter:image" content="${SITE}/assets/img/og-image.png">
+  <meta name="twitter:image" content="${SITE}/assets/img/og-image-2026-12.png">
   <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=2">
   <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=2">
@@ -258,7 +258,7 @@ function article(c, all) {
       url: `${SITE}/`,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE}/assets/img/og-image.png`,
+        url: `${SITE}/assets/img/og-image-2026-12.png`,
         width: 1200,
         height: 630,
       },
@@ -478,7 +478,7 @@ ${c.records ? `            <span class="cf-card-count">${esc(c.records)}</span>\
         description,
         url,
         isPartOf: { "@id": `${SITE}/#website` },
-        publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "MyRecon", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/img/og-image.png`, width: 1200, height: 630 } },
+        publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "MyRecon", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/img/og-image-2026-12.png`, width: 1200, height: 630 } },
       }),
       extraLd: itemList,
       faqLd: crumbLd,

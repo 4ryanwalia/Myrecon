@@ -124,10 +124,10 @@ function schema(article) {
     inLanguage: "en",
     author: { "@type": "Person", "@id": `${SITE}/founder.html#person`, name: "Aryan Walia", jobTitle: "Penetration Tester and Founder", url: `${SITE}/founder.html` },
     editor: { "@type": "Person", "@id": `${SITE}/founder.html#person`, name: "Aryan Walia", url: `${SITE}/founder.html` },
-    publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "MyRecon", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/img/og-image.png`, width: 1200, height: 630 } },
+    publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "MyRecon", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/img/og-image-2026-12.png`, width: 1200, height: 630 } },
     isPartOf: { "@id": `${SITE}/#website` },
     mainEntityOfPage: article.url,
-    image: article.media ? `${SITE}/assets/img/blog/${article.media.photo}.webp` : `${SITE}/assets/img/og-image.png`,
+    image: article.media ? `${SITE}/assets/img/blog/${article.media.photo}.webp` : `${SITE}/assets/img/og-image-2026-12.png`,
   };
   return json(value);
 }
@@ -192,14 +192,14 @@ function shellHead({ title, description, url, article, crumbs }) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(url)}">
-  <meta property="og:image" content="${SITE}/assets/img/${article?.media ? `blog/${article.media.photo}.webp` : 'og-image.png'}">
+  <meta property="og:image" content="${SITE}/assets/img/${article?.media ? `blog/${article.media.photo}.webp` : 'og-image-2026-12.png'}">
   <meta property="og:image:width" content="${article?.media ? 1600 : 1200}">
   <meta property="og:image:height" content="${article?.media ? 900 : 630}">
   <meta property="og:image:alt" content="${article?.media ? PHOTO_ALT[article.media.photo] : 'MyRecon: public-source research and online privacy'}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <meta name="twitter:image" content="${SITE}/assets/img/${article?.media ? `blog/${article.media.photo}.webp` : 'og-image.png'}">
+  <meta name="twitter:image" content="${SITE}/assets/img/${article?.media ? `blog/${article.media.photo}.webp` : 'og-image-2026-12.png'}">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=2">
   <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=2">
   <link rel="manifest" href="/site.webmanifest">
@@ -286,7 +286,7 @@ function indexPage(articles) {
   const collection = JSON.stringify({
     "@context": "https://schema.org", "@type": "CollectionPage", name: "MyRecon OSINT Research, Privacy & Tool Guides",
     dateModified: articles[0].datePublished,
-    description, url, isPartOf: { "@id": `${SITE}/#website` }, publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "MyRecon", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/img/og-image.png`, width: 1200, height: 630 } },
+    description, url, isPartOf: { "@id": `${SITE}/#website` }, publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "MyRecon", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/img/og-image-2026-12.png`, width: 1200, height: 630 } },
   }).replace(/</g, "\\u003c");
   const list = JSON.stringify({
     "@context": "https://schema.org", "@type": "ItemList", name: "MyRecon OSINT and privacy articles",

@@ -65,7 +65,7 @@ function buildDiscoveryPage({ title, description, keywords, url, outFileName, cr
           url: `${site}/`,
           logo: {
             '@type': 'ImageObject',
-            url: `${site}/assets/img/og-image.png`,
+            url: `${site}/assets/img/og-image-2026-12.png`,
             width: 1200,
             height: 630,
           },
@@ -1265,7 +1265,7 @@ buildDiscoveryPage({
       url: `${site}/`,
       logo: {
         '@type': 'ImageObject',
-        url: `${site}/assets/img/og-image.png`,
+        url: `${site}/assets/img/og-image-2026-12.png`,
         width: 1200,
         height: 630,
       },

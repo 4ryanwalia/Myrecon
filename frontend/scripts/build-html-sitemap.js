@@ -195,7 +195,7 @@ function main() {
           url: `${SITE}/`,
           logo: {
             '@type': 'ImageObject',
-            url: `${SITE}/assets/img/og-image.png`,
+            url: `${SITE}/assets/img/og-image-2026-12.png`,
             width: 1200,
             height: 630,
           },
@@ -256,11 +256,11 @@ function main() {
   <meta property="og:title" content="${esc(TITLE)}">
   <meta property="og:description" content="${esc(DESCRIPTION)}">
   <meta property="og:url" content="${SITE}/directory.html">
-  <meta property="og:image" content="${SITE}/assets/img/og-image.png">
+  <meta property="og:image" content="${SITE}/assets/img/og-image-2026-12.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(TITLE)}">
   <meta name="twitter:description" content="${esc(DESCRIPTION)}">
-  <meta name="twitter:image" content="${SITE}/assets/img/og-image.png">
+  <meta name="twitter:image" content="${SITE}/assets/img/og-image-2026-12.png">
   <link rel="stylesheet" href="/assets/css/styles.css">
   <link rel="stylesheet" href="/assets/css/fx.css">
   <link rel="stylesheet" href="/assets/css/site-footer.css">
