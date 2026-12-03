@@ -138,22 +138,40 @@
     if (url) v = url[1];
     return v.replace(/^@+/, '').slice(0, 60);
   }
+  // A Spotify profile link (Share, Copy link to profile) or URI. Most Spotify
+  // usernames are system-made IDs, so the link is the reliable way in. Its
+  // path starts with /user/, which handleFrom would wrongly read as "user".
+  const SPOTIFY_LINK = /^(?:(?:https?:\/\/)?open\.spotify\.com\/(?:intl-[a-z]{2}(?:-[a-z]{2})?\/)?user\/|spotify:user:)([^/?#:\s]+)/i;
+  function parseInput(value) {
+    const raw = String(value || '').trim();
+    const sp = raw.match(SPOTIFY_LINK);
+    if (sp) {
+      let id = sp[1];
+      try { id = decodeURIComponent(id); } catch {}
+      return { kind: 'spotify', handle: id.slice(0, 60) };
+    }
+    return { kind: 'handle', handle: handleFrom(raw), query: /^https?:\/\//i.test(raw) ? raw : raw.replace(/^@+/, '') };
+  }
+  const spotifyId = (h) => /^[A-Za-z0-9][A-Za-z0-9._-]{0,38}$/.test(h);
+  const spotifyUrl = (h) => `https://open.spotify.com/user/${encodeURIComponent(h)}`;
   if (handleForm) {
     const input = handleForm.elements.q;
     const renderDirect = () => {
       if (!handleDirect) return;
-      const h = handleFrom(input.value);
+      const parsed = parseInput(input.value);
+      const h = parsed.handle;
       handleDirect.replaceChildren();
-      if (!/^[A-Za-z0-9._-]{2,30}$/.test(h)) { handleDirect.hidden = true; return; }
+      if (parsed.kind === 'spotify' ? !spotifyId(h) : !/^[A-Za-z0-9._-]{2,30}$/.test(h)) { handleDirect.hidden = true; return; }
       const enc = encodeURIComponent(h);
       handleDirect.append(document.createTextNode('Or open it yourself: '));
-      [
+      (parsed.kind === 'spotify' ? [['Spotify', spotifyUrl(h)]] : [
         ['Instagram', `https://www.instagram.com/${enc}/`],
+        ['Spotify', spotifyUrl(h)],
         ['TikTok', `https://www.tiktok.com/@${enc}`],
         ['X', `https://x.com/${enc}`],
         ['Threads', `https://www.threads.net/@${enc}`],
         ['Reddit', `https://www.reddit.com/user/${enc}/`],
-      ].forEach(([name, href], i) => {
+      ]).forEach(([name, href], i) => {
         if (i) handleDirect.append(document.createTextNode(' · '));
         const a = document.createElement('a');
         a.href = href;
@@ -167,12 +185,14 @@
     input.addEventListener('input', renderDirect);
     handleForm.addEventListener('submit', (event) => {
       event.preventDefault();
-      const raw = String(input.value || '').trim();
-      const q = /^https?:\/\//i.test(raw) ? raw : raw.replace(/^@+/, '');
-      if (!q) return;
+      const parsed = parseInput(input.value);
+      if (!parsed.handle) return;
       renderDirect();
       root.MyReconAnalytics?.toolCtaSubmit?.('username', 'audio_twin');
-      runScan(q, handleFrom(raw) || q);
+      // A Spotify link only needs the Spotify check: no 100-platform sweep,
+      // so it never spends one of the visitor's daily guest searches.
+      if (parsed.kind === 'spotify') runSpotifyOnly(parsed.handle);
+      else runScan(parsed.query, parsed.handle || parsed.query);
     });
   }
 
@@ -234,10 +254,38 @@
     return card;
   }
 
-  function scanView(handle) {
+  const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.Myrecon.osint&referrer='
+    + encodeURIComponent('utm_source=myrecon.xyz&utm_medium=website&utm_campaign=audio_twin_instagram');
+  const PINNED = new Set(['Instagram', 'Spotify']);
+
+  function link(text, href, cls) {
+    const a = mk('a', cls || '', text);
+    Object.assign(a, { href, target: '_blank', rel: 'noopener noreferrer' });
+    return a;
+  }
+
+  // Instagram and Spotify always get a row of their own, above the cards and
+  // outside the guest card limit: the two a twin is most likely to message on.
+  function pinRow(slot, platform, state, text, actions) {
+    const row = mk('div', `twin-pin twin-pin--${state}`);
+    const icon = mk('span', 'twin-hit__avatar', platform.charAt(0));
+    icon.setAttribute('aria-hidden', 'true');
+    const body = mk('div', 'twin-pin__body');
+    body.append(mk('span', 'twin-hit__platform', platform), mk('span', 'twin-pin__text', text));
+    if (actions && actions.length) {
+      const bar = mk('span', 'twin-pin__actions');
+      actions.forEach((a) => bar.append(a));
+      body.append(bar);
+    }
+    row.append(icon, body);
+    slot.replaceChildren(row);
+  }
+
+  function scanView(handle, spotifyOnly) {
     scanBox.replaceChildren();
+    scanBox.classList.remove('is-error');
     const head = mk('div', 'twin-scan__head');
-    const title = mk('h3', 'twin-scan__title', `Checking @${handle}`);
+    const title = mk('h3', 'twin-scan__title', spotifyOnly ? 'Checking the Spotify profile' : `Checking @${handle}`);
     const stop = mk('button', 'twin-scan__stop', 'Stop');
     stop.type = 'button';
     stop.addEventListener('click', () => scanCtl?.abort('stopped'));
@@ -245,46 +293,108 @@
     const bar = mk('div', 'twin-scan__bar');
     const fill = mk('i');
     bar.append(fill);
-    const status = mk('p', 'twin-scan__status', 'Starting the search…');
+    bar.hidden = spotifyOnly;
+    const status = mk('p', 'twin-scan__status', spotifyOnly ? 'Asking Spotify…' : 'Starting the search…');
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
+    const pinned = mk('div', 'twin-scan__pinned');
+    const spSlot = mk('div', 'twin-pin-slot');
+    const igSlot = mk('div', 'twin-pin-slot');
+    pinned.append(spSlot);
+    if (!spotifyOnly) pinned.prepend(igSlot);
     const grid = mk('div', 'twin-scan__grid');
     const more = mk('p', 'twin-scan__more');
     more.hidden = true;
     const after = mk('div', 'twin-scan__after');
-    scanBox.append(head, bar, status, grid, more, after);
+    scanBox.append(head, bar, status, pinned, grid, more, after);
     scanBox.hidden = false;
+
     const seen = new Set();
+    let igCard = null;
+    let spCard = null;
+    let spDone = false;
+    const spLink = () => link('Open on Spotify ↗', spotifyUrl(handle), 'twin-pin__btn');
+    pinRow(spSlot, 'Spotify', 'checking', 'Checking Spotify…');
+    if (!spotifyOnly) pinRow(igSlot, 'Instagram', 'checking', 'Checking Instagram…');
+
     const add = (r) => {
       if (!r) return;
+      if (r.platform === 'Instagram') { igCard = r; igSlot.replaceChildren(hitCard(r)); return; }
+      if (r.platform === 'Spotify') { spCard = r; spDone = true; spSlot.replaceChildren(hitCard(r)); return; }
       const key = `${r.platform}|${r.url}`;
       if (seen.has(key)) return;
       seen.add(key);
       grid.append(hitCard(r));
     };
+    const instagramFallback = (verdict) => {
+      if (igCard || spotifyOnly) return;
+      if (!/^[A-Za-z0-9._]{1,30}$/.test(handle)) {
+        pinRow(igSlot, 'Instagram', 'none', 'Not checked: Instagram usernames only use letters, numbers, dots and underscores.');
+        return;
+      }
+      if (verdict === 'not_found') {
+        pinRow(igSlot, 'Instagram', 'none', `No Instagram account uses the exact username ${handle}.`);
+        return;
+      }
+      const note = mk('span', 'twin-pin__note', 'The MyRecon Android app checks Instagram from your own phone. ');
+      note.append(link('Get the app', PLAY_URL));
+      pinRow(igSlot, 'Instagram', 'manual',
+        'Instagram blocks checks from our server, so it cannot be confirmed here. One tap checks it yourself:',
+        [link(`Open @${handle} on Instagram ↗`, `https://www.instagram.com/${encodeURIComponent(handle)}/`, 'twin-pin__btn'), note]);
+    };
+    const total = () => seen.size + (igCard ? 1 : 0) + (spCard ? 1 : 0);
+
     return {
       progress(ev) {
         const pct = Math.max(0, Math.min(100, Math.round(Number(ev.percent) || 0)));
         fill.style.width = `${pct}%`;
-        status.textContent = `${pct}% · ${seen.size ? `${seen.size} found so far` : 'checking public profile pages'}`;
+        status.textContent = `${pct}% · ${total() ? `${total()} found so far` : 'checking public profile pages'}`;
       },
       found: add,
       locked(count) {
         more.hidden = !(count > 0);
         more.textContent = `+${count} more found so far.`;
       },
+      // The Spotify check runs beside the sweep; a visible Spotify card from
+      // the sweep wins, since it can carry a name and photo.
+      spotify(result) {
+        if (spCard) return;
+        spDone = true;
+        const verdict = result && result.verdict;
+        if (verdict === 'found') {
+          spCard = { platform: 'Spotify', url: webUrl(result.url) || spotifyUrl(handle), confidence: 'high' };
+          spSlot.replaceChildren(hitCard(spCard));
+        } else if (verdict === 'not_found') {
+          pinRow(spSlot, 'Spotify', 'none', spotifyOnly
+            ? 'Spotify has no profile at that link. Check the link was copied in full.'
+            : `No Spotify user has the username ${handle}. Most Spotify usernames are random IDs, so ask your twin for their Spotify profile link and paste it here.`);
+        } else if (verdict === 'invalid') {
+          pinRow(spSlot, 'Spotify', 'none', 'Not checked: that cannot be a Spotify username. Paste their Spotify profile link instead.');
+        } else {
+          pinRow(spSlot, 'Spotify', 'manual', 'Spotify could not be checked right now.', [spLink()]);
+        }
+        if (spotifyOnly) {
+          stop.remove();
+          title.textContent = spCard ? 'Spotify profile found' : 'Spotify profile not confirmed';
+          status.textContent = spCard
+            ? 'Open it and see whether the music matches your card before you message.'
+            : 'Nothing was confirmed from that link.';
+          after.replaceChildren(mk('p', '', 'A Spotify profile shows public playlists and followers, never who someone is. Chat on the app your twin chose.'));
+        }
+      },
       complete(data) {
         const res = data.results || {};
         const cards = ['profiles', 'documents', 'mentions'].flatMap((k) => (Array.isArray(res[k]) ? res[k] : []));
         if (cards.length) { grid.replaceChildren(); seen.clear(); cards.forEach(add); }
+        instagramFallback(data.instagram_check && data.instagram_check.verdict);
         fill.style.width = '100%';
         stop.remove();
-        const total = Number(data.summary?.total) || seen.size;
-        title.textContent = total ? `@${handle}: ${total} public ${total === 1 ? 'profile' : 'profiles'}` : `@${handle}: nothing confirmed`;
-        status.textContent = total
+        const n = Math.max(Number(data.summary && data.summary.total) || 0, total());
+        title.textContent = n ? `@${handle}: ${n} public ${n === 1 ? 'profile' : 'profiles'}` : `@${handle}: nothing confirmed`;
+        status.textContent = n
           ? 'Same handle on each of these. Open them and look for something that matches your card before you message.'
           : 'No public profile with this exact handle on the platforms checked. Your twin may use a different handle on each app, so ask them.';
-        const hidden = Number(data.guest_preview?.hidden_cards) || 0;
+        const hidden = Number(data.guest_preview && data.guest_preview.hidden_cards) || 0;
         more.replaceChildren();
         more.hidden = !hidden;
         if (hidden) {
@@ -295,18 +405,13 @@
         }
         after.replaceChildren();
         if (data.partial) after.append(mk('p', '', 'Some platforms did not answer, so this list may be incomplete.'));
-        if (!cards.some((c) => c.platform === 'Instagram') && /^[A-Za-z0-9._]{1,30}$/.test(handle)) {
-          const p = mk('p', '', 'Instagram did not confirm from our server, which it often blocks. ');
-          const a = mk('a', '', `Open instagram.com/${handle}`);
-          Object.assign(a, { href: `https://www.instagram.com/${encodeURIComponent(handle)}/`, target: '_blank', rel: 'noopener noreferrer' });
-          p.append(a, ' to check yourself.');
-          after.append(p);
-        }
         after.append(mk('p', '', 'The same handle can belong to different people. A real twin will usually mention Spotify, share music, or match the city on your card.'));
       },
       fail(message) {
         stop.remove();
-        title.textContent = `@${handle}: search stopped`;
+        instagramFallback(null);
+        if (!spDone) pinRow(spSlot, 'Spotify', 'manual', 'Spotify was not checked.', [spLink()]);
+        title.textContent = spotifyOnly ? 'Spotify check stopped' : `@${handle}: search stopped`;
         status.textContent = message;
         scanBox.classList.add('is-error');
       },
@@ -320,7 +425,39 @@
     return data.error || `The search could not start (${status}). Try again.`;
   }
 
-  async function readScan(body, jobId, signal, onJob) {
+  // Spotify through the public handle checker (/api/handle-tryout/check), the
+  // same probe the full sweep uses: Spotify serves a real page with the
+  // profile name to plain clients and a 404 for a missing user. Measured from
+  // Render on 3 Dec 2026: found for spotify and nasa, not_found for a made-up
+  // handle. It has two shared slots, so a busy answer is retried once.
+  async function checkSpotify(id, signal) {
+    if (!spotifyId(id)) return { verdict: 'invalid' };
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let res;
+      try {
+        res = await fetch(`${API_BASE}/api/handle-tryout/check`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ handle: id, platforms: ['Spotify'] }),
+          signal,
+        });
+      } catch (error) {
+        if (signal.aborted) throw error;
+        return { verdict: 'error' };
+      }
+      if (res.status === 503 && attempt === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+        continue;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return { verdict: 'error' };
+      return (data.results || []).find((r) => r.platform === 'Spotify') || { verdict: 'unknown' };
+    }
+    return { verdict: 'busy' };
+  }
+
+  async function readScan(v, body, jobId, signal, onJob) {
     let res;
     try {
       res = await fetch(API_BASE + (jobId ? `/api/username/jobs/${jobId}/stream` : '/api/username/stream'), {
@@ -348,9 +485,9 @@
       let ev;
       try { ev = JSON.parse(text); } catch { return; }
       if (ev.type === 'job' && /^[a-f0-9]{32}$/.test(ev.job_id || '')) onJob(ev.job_id);
-      else if (ev.type === 'progress') view.progress(ev);
-      else if (ev.type === 'found' && ev.result) view.found(ev.result);
-      else if (ev.type === 'found_locked') view.locked(Number(ev.count) || 0);
+      else if (ev.type === 'progress') v.progress(ev);
+      else if (ev.type === 'found' && ev.result) v.found(ev.result);
+      else if (ev.type === 'found_locked') v.locked(Number(ev.count) || 0);
       else if (ev.type === 'complete') result = ev.data || {};
       else if (ev.type === 'error') throw Object.assign(new Error(ev.error || 'The search could not complete. Try again.'), { final: true });
     };
@@ -367,41 +504,55 @@
     return result;
   }
 
-  let view = null;
-  async function runScan(query, handle) {
-    if (!scanBox) return;
+  function startRun() {
     scanCtl?.abort('replaced');
     const ctl = new AbortController();
     scanCtl = ctl;
-    view = scanView(handle);
-    scanBox.classList.remove('is-error');
     root.scrollTo({ top: scanBox.getBoundingClientRect().top + root.scrollY - 90, behavior: 'smooth' });
-    const timer = setTimeout(() => ctl.abort('timeout'), 240000);
     const submit = handleForm?.querySelector('button[type="submit"]');
     if (submit) submit.disabled = true;
+    const done = () => { if (scanCtl === ctl) { scanCtl = null; if (submit) submit.disabled = false; } };
+    const why = (error) => (ctl.signal.reason === 'stopped' ? 'You stopped the search. Anything found so far is still shown.'
+      : ctl.signal.reason === 'timeout' ? 'The search took too long. Try again in a minute.'
+        : (error && error.message) || 'The search could not complete. Try again.');
+    return { ctl, done, why };
+  }
+
+  async function runSpotifyOnly(id) {
+    if (!scanBox) return;
+    const v = scanView(id, true);
+    const { ctl, done, why } = startRun();
+    const timer = setTimeout(() => ctl.abort('timeout'), 60000);
+    try {
+      v.spotify(await checkSpotify(id, ctl.signal));
+    } catch (error) {
+      if (ctl.signal.reason !== 'replaced') v.fail(why(error));
+    } finally { clearTimeout(timer); done(); }
+  }
+
+  async function runScan(query, handle) {
+    if (!scanBox) return;
+    const v = scanView(handle, false);
+    const { ctl, done, why } = startRun();
+    const timer = setTimeout(() => ctl.abort('timeout'), 240000);
+    checkSpotify(handle, ctl.signal).then((r) => v.spotify(r), () => {});
     const body = { username: query, deep: false, scope: 'standard',
       request_id: root.crypto?.randomUUID?.() || `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`.padEnd(16, '0') };
     let jobId = null;
     try {
       let data;
       try {
-        data = await readScan(body, null, ctl.signal, (id) => { jobId = id; });
+        data = await readScan(v, body, null, ctl.signal, (id) => { jobId = id; });
       } catch (error) {
         // Only a durable job can be resumed; the GET never starts or charges a new scan.
         if (!jobId || ctl.signal.aborted || error.final) throw error;
-        data = await readScan(body, jobId, ctl.signal, () => {});
+        data = await readScan(v, body, jobId, ctl.signal, () => {});
       }
       if (!data) throw new Error('The search did not finish. Try again.');
-      if (scanCtl === ctl) view.complete(data);
+      if (scanCtl === ctl) v.complete(data);
     } catch (error) {
-      if (ctl.signal.reason === 'replaced') return;
-      view.fail(ctl.signal.reason === 'stopped' ? 'You stopped the search. Profiles found so far are still shown.'
-        : ctl.signal.reason === 'timeout' ? 'The search took too long. Try again in a minute.'
-        : error.message || 'The search could not complete. Try again.');
-    } finally {
-      clearTimeout(timer);
-      if (scanCtl === ctl) { scanCtl = null; if (submit) submit.disabled = false; }
-    }
+      if (ctl.signal.reason !== 'replaced') v.fail(why(error));
+    } finally { clearTimeout(timer); done(); }
   }
 
   // ---- Page wiring ----------------------------------------------------------
