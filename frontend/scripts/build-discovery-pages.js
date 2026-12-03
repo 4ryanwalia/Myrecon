@@ -925,14 +925,19 @@ buildDiscoveryPage({
 // 2 Dec 2026 with "Audio Twin". Google autocomplete on 3 Dec: "spotify twin
 // finder", "audio twin finder", "how to find my audio twin in spotify".
 // Spotify keeps the twin anonymous ("Identifying information is not shared"),
-// so this page never looks anyone up: assets/js/audio-twin.js makes a match
-// code from both sets of card details, sorted, so twins who BOTH choose to
-// post find each other. Do not add OCR, username extraction or any search for
-// a stranger from city/age/star sign: that unmasks someone Spotify kept
-// anonymous (same reason as the refused stalking pages). Never change the
-// match code (salt audiotwin-2026-v1, normCity rules, field order, sort):
-// codes people already posted would stop matching. Facts come from
-// Spotify's newsroom post (2 Dec 2026) and help pages read on 3 Dec 2026.
+// so this page never looks anyone up: assets/js/audio-twin.js makes match
+// codes from details both twins can see (v2: the two "How you're connected"
+// artists; v1: both cities, ages and star signs), sorted, so twins who BOTH
+// choose to post find each other. Screenshots are read on the device with the
+// self-hosted Tesseract.js in assets/vendor/tesseract (card fields only; the
+// card shows no username). Never add username extraction, a server upload or
+// any search for a stranger from city/age/star sign: that unmasks someone
+// Spotify kept anonymous (same reason as the refused stalking pages). Never
+// change either code (salts audiotwin-2026-v1/v2, normCity, normArtist, field
+// order, sort): codes people already posted would stop matching. The Wrapped
+// look is our own (.twin-page in tools.css): no Spotify logo, green or fonts.
+// Facts come from Spotify's newsroom post (2 Dec 2026, including its Audio
+// Twin demo animation) and help pages read on 3 Dec 2026.
 const twinSigns = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
 const twinSignOptions = `<option value="">Choose</option>${twinSigns.map((s) => `<option>${s}</option>`).join('')}`;
 const twinOpeners = [
@@ -943,64 +948,95 @@ const twinOpeners = [
 ];
 const twinQuestions = [
   ['Can you message your Spotify Audio Twin directly on Spotify?', 'No. Spotify shows your twin\'s city, age, star sign, the time of day they usually listen and when they joined, and says identifying information is not shared. There is no profile, follow button or message option for the twin. The only link between you is a song Spotify picks from your twin\'s top tracks.'],
-  ['How do I find my Spotify Twin on Instagram or TikTok?', 'Only if your twin is looking too. A city, an age and a star sign match thousands of people, so nobody can be looked up from the card. Make a match code on this page and post it with #AudioTwin. If your twin does the same from their side, the codes match and searching the code finds their post.'],
+  ['How do I find my Spotify Twin on Instagram or TikTok?', 'Only if your twin is looking too. A city, an age and a star sign match thousands of people, so nobody can be looked up from the card. Drop your screenshots into this page, get your match codes and post them with #AudioTwin. If your twin does the same from their side, the codes match and searching the code finds their post.'],
   ['Can my Audio Twin see who I am?', 'They see the same kind of details about you: your city, age, star sign, usual listening time and when you joined Spotify. Spotify says identifying information is not shared, so they learn nothing more unless you post it yourself.'],
   ['Is Spotify Twin the same thing as Audio Twin?', 'Yes. Audio Twin is Spotify\'s name for the Wrapped 2026 story. Many people search for it as Spotify Twin or music twin.'],
   ['Why don\'t I have an Audio Twin in my Wrapped?', 'Spotify says you need to be 18 or older and must match with a twin in another country. If either is not true for you, the Audio Twin story does not appear.'],
   ['How do I start a Spotify Blend with my twin?', 'You need to reach your twin first, because a Blend works by invite link. On mobile, go to Your Library, tap the plus icon, choose Blend, tap Invite and send the link. You can invite up to 10 friends to a Blend, and anyone can leave it later from the three-dot menu.'],
-  ['What should I say when I find my Spotify Twin?', `Keep it light and about the music. For example: "${twinOpeners[0]}" or "${twinOpeners[3]}" The match code tool gives you four openers that use your shared song.`],
+  ['What should I say when I find my Spotify Twin?', `Keep it light and about the music. For example: "${twinOpeners[0]}" or "${twinOpeners[3]}" The match code tool gives you four openers that use your shared artists.`],
+  ['Are my Audio Twin screenshots uploaded?', 'No. The page reads the text in your screenshots on your own device, with a reader that downloads once (about 5 MB) and runs in your browser tab. The images and the details never leave your phone or computer.'],
   ['Can an Audio Twin finder website reveal who my twin is?', 'No. Spotify has not released any way to see who your twin is, and no outside site can see Spotify\'s matches. A site that claims to pull a username from the card is guessing. Sites where twins post their own details only work if both people join, and they cannot prove the person is really your twin.'],
 ];
 
-const twinBody = `<main id="main" class="container prose discovery-page">
+const twinBody = `<main id="main" class="container prose discovery-page twin-page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">Spotify Audio Twin finder</span></nav>
-  <h1>Spotify Audio Twin finder: find your Wrapped 2026 twin the opt-in way</h1>
-  <p class="sub">Spotify Wrapped 2026 matched you with an Audio Twin, then kept them anonymous. No site can look your twin up, but you can make it easy for them to find you. Type in both cards' details to get a match code your twin gets too, a ready caption to post, and openers for when you meet.</p>
+  <div class="twin-stage">
+    <div class="twin-stage__glow" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="twin-sticker" aria-hidden="true">Wrapped 2026 edition</p>
+    <h1><span class="twin-h1-top">Spotify Audio Twin finder:</span> <span class="twin-h1-big">find your twin</span> <span class="twin-h1-sub">the opt-in way</span></h1>
+    <p class="sub">Spotify matched you with someone in another country who listens just like you, then kept them anonymous. No site can look your twin up. What you can do is make it easy for them to find you: drop in your two Audio Twin screenshots, get match codes your twin gets too, and post them.</p>
 
-  <form id="audio-twin-form" class="tool-form twin-form" autocomplete="off" aria-describedby="twin-privacy">
-    <fieldset>
-      <legend>Your twin, as shown on your card</legend>
-      <div class="twin-field"><label for="twin-city">City</label><input id="twin-city" name="twin_city" maxlength="60" placeholder="Lisbon" required></div>
-      <div class="twin-field"><label for="twin-age">Age</label><input id="twin-age" name="twin_age" type="number" inputmode="numeric" min="18" max="110" placeholder="24" required></div>
-      <div class="twin-field"><label for="twin-sign">Star sign</label><select id="twin-sign" name="twin_sign" required>${twinSignOptions}</select></div>
-    </fieldset>
-    <fieldset>
-      <legend>You, as your twin's card would show you</legend>
-      <div class="twin-field"><label for="my-city">Your city</label><input id="my-city" name="my_city" maxlength="60" placeholder="Pune" required></div>
-      <div class="twin-field"><label for="my-age">Your age</label><input id="my-age" name="my_age" type="number" inputmode="numeric" min="18" max="110" placeholder="27" required></div>
-      <div class="twin-field"><label for="my-sign">Your star sign</label><select id="my-sign" name="my_sign" required>${twinSignOptions}</select></div>
-      <p class="twin-hint twin-field--wide">Write the city name only, without the country. Use the city you usually listen from, since that is what Spotify will have shown your twin.</p>
-    </fieldset>
-    <fieldset>
-      <legend>Optional</legend>
-      <div class="twin-field twin-field--wide"><label for="twin-shared">Song or genre you share</label><input id="twin-shared" name="shared" maxlength="80" placeholder="Snap by Rosa Linn"></div>
-      <div class="twin-field twin-field--wide"><label for="twin-handle">The handle you will post from</label><input id="twin-handle" name="handle" maxlength="60" autocapitalize="none" spellcheck="false" placeholder="@yourhandle"><p class="twin-hint">Only used to offer a check of what your own handle already shows. It is not added to the caption.</p></div>
-    </fieldset>
-    <button type="submit" class="btn btn-primary">Make my match code</button>
-  </form>
-  <p id="twin-privacy" class="discovery-note">Everything runs in your browser. Nothing you type is sent to MyRecon or anyone else, and nothing is saved. This tool never searches for a person: it only helps two people who both choose to post. MyRecon is not affiliated with Spotify; Spotify and Wrapped are trademarks of Spotify AB.</p>
-  <div id="audio-twin-result" aria-live="polite"></div>
+    <form id="audio-twin-form" class="twin-form" autocomplete="off" aria-describedby="twin-privacy">
+      <div class="twin-card twin-card--upload">
+        <p class="twin-card__step">Step 1</p>
+        <h2 class="twin-card__title">Drop in your Audio Twin screenshots</h2>
+        <label class="twin-drop" for="twin-shots">
+          <span class="twin-drop__big">Choose screenshots</span>
+          <span class="twin-drop__small">The card that says "Your audio twin is close to..." and the "How you're connected" card. Read on your phone, never uploaded.</span>
+          <input id="twin-shots" type="file" accept="image/*" multiple>
+        </label>
+        <p id="twin-read-status" class="twin-read-status" role="status" hidden></p>
+        <p class="twin-hint">No screenshots handy? Type the details in below.</p>
+      </div>
+
+      <div id="twin-confirm" class="twin-card twin-card--pink">
+        <p class="twin-card__step">Step 2</p>
+        <h2 class="twin-card__title">Is this your twin?</h2>
+        <p class="twin-hint">Fix anything we misread. The two artists matter most: your twin sees the same pair.</p>
+        <fieldset>
+          <legend>How you're connected</legend>
+          <div class="twin-field"><label for="artist-from">You two hop from</label><input id="artist-from" name="artist_from" maxlength="60" placeholder="Trueno"></div>
+          <div class="twin-field"><label for="artist-to">to</label><input id="artist-to" name="artist_to" maxlength="60" placeholder="Kacey Musgraves"></div>
+          <div class="twin-field"><label for="twin-shared">Shared genre or song</label><input id="twin-shared" name="shared" maxlength="80" placeholder="Latin R&amp;B"></div>
+        </fieldset>
+        <fieldset>
+          <legend>What your card says about them</legend>
+          <div class="twin-field"><label for="twin-city">Close to</label><input id="twin-city" name="twin_city" maxlength="60" placeholder="Barcelona, Spain" required></div>
+          <div class="twin-field"><label for="twin-age">Age</label><input id="twin-age" name="twin_age" type="number" inputmode="numeric" min="18" max="110" placeholder="33" required></div>
+          <div class="twin-field"><label for="twin-sign">Star sign</label><select id="twin-sign" name="twin_sign" required>${twinSignOptions}</select></div>
+          <div class="twin-field"><label for="twin-listens">Usually listens</label><input id="twin-listens" name="twin_listens" maxlength="30" placeholder="Late night"></div>
+          <div class="twin-field"><label for="twin-joined">Joined Spotify</label><input id="twin-joined" name="twin_joined" maxlength="30" placeholder="June 2020"></div>
+        </fieldset>
+      </div>
+
+      <div class="twin-card twin-card--violet">
+        <p class="twin-card__step">Step 3</p>
+        <h2 class="twin-card__title">Now you, as their card shows you</h2>
+        <fieldset>
+          <legend>About you</legend>
+          <div class="twin-field"><label for="my-city">Your city</label><input id="my-city" name="my_city" maxlength="60" placeholder="Pune" required></div>
+          <div class="twin-field"><label for="my-age">Your age</label><input id="my-age" name="my_age" type="number" inputmode="numeric" min="18" max="110" placeholder="27" required></div>
+          <div class="twin-field"><label for="my-sign">Your star sign</label><select id="my-sign" name="my_sign" required>${twinSignOptions}</select></div>
+          <p class="twin-hint twin-field--wide">Use the big city nearest to where you usually listen: Spotify shows twins a city you are "close to".</p>
+          <div class="twin-field twin-field--wide"><label for="twin-handle">The handle you will post from (optional)</label><input id="twin-handle" name="handle" maxlength="60" autocapitalize="none" spellcheck="false" placeholder="@yourhandle"><p class="twin-hint">Only used to offer a check of what your own handle already shows. It is not added to the caption.</p></div>
+        </fieldset>
+        <button type="submit" class="twin-go">Make my match codes</button>
+      </div>
+    </form>
+    <p id="twin-privacy" class="twin-privacy">Screenshots are read on your device and never uploaded. Nothing you type is sent to MyRecon or anyone else, and nothing is saved. This tool never searches for a person: it only helps two people who both choose to post. MyRecon is not affiliated with Spotify; Spotify and Wrapped are trademarks of Spotify AB.</p>
+    <div id="audio-twin-result" aria-live="polite"></div>
+  </div>
 
   <section>
     <h2>How the Audio Twin finder works</h2>
     <ol class="twin-steps">
-      <li><strong>Read your Audio Twin card.</strong> Open Wrapped in the Spotify app and find the Audio Twin story. Note your twin's city, age and star sign.</li>
-      <li><strong>Make your match code.</strong> Enter your twin's details and your own. The code is built from both sets of details sorted into the same order, so your twin, entering the same two people from their side, gets the identical code.</li>
-      <li><strong>Post it and search it.</strong> Share the caption with #AudioTwin and your code on TikTok, Instagram, Threads, X or Reddit, then search the code. If your twin posted too, their post is the one with your code.</li>
+      <li><strong>Screenshot your Audio Twin story.</strong> Open Wrapped in the Spotify app and screenshot the card with your twin's city, age and star sign, plus the "How you're connected" card.</li>
+      <li><strong>Get your match codes.</strong> The artist code comes from the two artists on the connection card, which your twin's card names too. The details code comes from both people's city, age and star sign. Both are sorted before they are made, so your twin gets the identical codes from their side.</li>
+      <li><strong>Post them and search them.</strong> Share the caption with #AudioTwin and your codes on TikTok, Instagram, Threads, X or Reddit, then search the codes. If your twin posted too, their post is the one with your code.</li>
     </ol>
-    <p>The code only matches if you both type the same cities, ages and star signs. City spellings are the weak point (Munich or München), so the code ignores accents, spaces and capitals, and the caption repeats the details in words for anyone searching by city.</p>
+    <p>The details code only matches if you both type the same cities, ages and star signs, and city spellings are the weak point (Munich or München). That is why the artist code leads, why both codes ignore accents, spaces and capitals, and why the caption repeats the details in words for anyone searching by city.</p>
   </section>
 
   <section>
     <h2>What is Spotify's Audio Twin?</h2>
     <p>Audio Twin is a new story in Spotify Wrapped 2026, which launched on 2 December 2026 and covers listening from 1 January to 15 November 2026. Spotify pairs you with one listener in another country whose taste is close to yours, matching on an artist at the core of your usual sound and one that stands out from your normal rotation.</p>
-    <h3>What the Audio Twin card shows</h3>
+    <h3>What the Audio Twin cards show</h3>
     <ul>
       <li>Your twin's city and age.</li>
       <li>Their star sign.</li>
       <li>The time of day they most often listen.</li>
       <li>When they joined Spotify.</li>
-      <li>Sometimes something you share, such as a top genre or a song you both had on repeat.</li>
+      <li>A "How you're connected" card: the two artists you both hop between, how many of your top artists are the same, and sometimes a shared top genre or a song you both had on repeat.</li>
       <li>A song Spotify picked from your twin's top tracks, as a gift.</li>
     </ul>
     <p>It does not show a name, username, profile picture or link. Spotify's announcement says identifying information is not shared.</p>

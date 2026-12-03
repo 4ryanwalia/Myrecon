@@ -32,33 +32,91 @@
 .exif-thumb figcaption { font-size: .88rem; color: var(--text-dim); }
 .exif-xmp { max-height: 320px; overflow: auto; white-space: pre-wrap; font-size: .8rem; }
 @media (max-width: 520px) { .hdr-summary { grid-template-columns: 1fr; } .hdr-report { padding: 14px; } }
-/* Spotify Audio Twin finder (spotify-audio-twin-finder.html) */
-.twin-form { max-width: 760px; }
-.twin-form fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; margin: 0 0 6px; padding: 14px 16px 16px; border: 1px solid var(--border); border-radius: 12px; }
-.twin-form legend { padding: 0 6px; font-weight: 700; }
+/* Spotify Audio Twin finder (spotify-audio-twin-finder.html). A Wrapped-style
+   look of our own: no Spotify logo, Spotify green or Spotify fonts. Scoped to
+   .twin-page. The stage sets its own colours so it reads the same in the light
+   and dark site themes. Motion is transform-only and off for reduced motion. */
+.twin-page { --tw-ink: #0e0a14; --tw-paper: #fff8ef; --tw-pink: #ff3d8b; --tw-orange: #ff7a1a; --tw-violet: #6b3cff; --tw-cyan: #22d3ee; --tw-sun: #ffd23f; }
+.twin-stage { position: relative; isolation: isolate; overflow: hidden; overflow: clip; margin: 14px 0 40px; padding: clamp(22px, 5vw, 48px) clamp(16px, 4vw, 40px) clamp(24px, 4vw, 40px); border-radius: 28px; color: var(--tw-paper); background: radial-gradient(120% 80% at 0% 0%, #2a1250 0%, transparent 60%), radial-gradient(90% 70% at 100% 10%, #5a0f3c 0%, transparent 60%), radial-gradient(120% 90% at 50% 110%, #3b1a00 0%, transparent 60%), var(--tw-ink); }
+.twin-stage__glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.twin-stage__glow span { position: absolute; border-radius: 50%; opacity: .55; will-change: transform; }
+.twin-stage__glow span:nth-child(1) { width: 46vmax; height: 46vmax; left: -18vmax; top: -16vmax; background: radial-gradient(circle, var(--tw-pink) 0%, transparent 62%); animation: twin-float 14s ease-in-out infinite alternate; }
+.twin-stage__glow span:nth-child(2) { width: 40vmax; height: 40vmax; right: -16vmax; top: 10%; background: radial-gradient(circle, var(--tw-violet) 0%, transparent 62%); animation: twin-float 17s ease-in-out infinite alternate-reverse; }
+.twin-stage__glow span:nth-child(3) { width: 36vmax; height: 36vmax; left: 20%; bottom: -20vmax; background: radial-gradient(circle, var(--tw-orange) 0%, transparent 62%); animation: twin-float 19s ease-in-out infinite alternate; }
+@keyframes twin-float { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(4vmax, 3vmax, 0) scale(1.12); } }
+.twin-sticker { display: inline-block; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; background: var(--tw-sun); color: var(--tw-ink); font-weight: 800; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-3deg); }
+.twin-page .twin-stage h1 { margin: 0 0 14px; color: var(--tw-paper); line-height: .92; letter-spacing: -.03em; }
+.twin-h1-top { display: block; font-size: clamp(1rem, 2.6vw, 1.3rem); font-weight: 700; letter-spacing: 0; opacity: .9; margin-bottom: 8px; }
+.twin-h1-big { display: block; font-size: clamp(2.6rem, 11vw, 6rem); font-weight: 900; text-transform: uppercase; background: linear-gradient(90deg, var(--tw-sun), var(--tw-orange) 35%, var(--tw-pink) 65%, var(--tw-cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.twin-h1-sub { display: block; font-size: clamp(1.4rem, 5vw, 2.6rem); font-weight: 900; font-style: italic; text-transform: lowercase; }
+.twin-page .twin-stage .sub { max-width: 640px; color: rgba(255, 248, 239, .88); font-size: 1.05rem; }
+.twin-form { display: grid; gap: 18px; margin-top: 26px; }
+.twin-card { position: relative; padding: clamp(18px, 3.5vw, 28px); border-radius: 24px; color: var(--tw-ink); background: var(--tw-paper); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+.twin-card--upload { background: linear-gradient(135deg, var(--tw-sun), #ffb347); transform: rotate(-.6deg); }
+.twin-card--pink { background: linear-gradient(160deg, #ff8fc0, var(--tw-pink)); transform: rotate(.5deg); }
+.twin-card--violet { background: linear-gradient(160deg, #b8a4ff, #8d6bff); transform: rotate(-.4deg); }
+.twin-card__step { margin: 0; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.twin-page .twin-card__title { margin: 2px 0 12px; padding: 0; border: 0; color: var(--tw-ink); font-size: clamp(1.5rem, 4.6vw, 2.2rem); font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+.twin-page .twin-card__title::after { display: none; }
+.twin-form fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; margin: 12px 0 0; padding: 14px 16px 16px; border: 2px solid rgba(14, 10, 20, .25); border-radius: 18px; }
+.twin-form legend { padding: 0 6px; font-weight: 800; color: var(--tw-ink); }
 .twin-form .twin-field { display: grid; gap: 6px; min-width: 0; }
 .twin-form .twin-field--wide { grid-column: 1 / -1; }
-.twin-form input, .twin-form select { width: 100%; min-width: 0; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: inherit; font: inherit; }
-.twin-form select option { color: #111; }
-.twin-form input:focus-visible, .twin-form select:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-.twin-form .twin-hint { margin: 0; font-size: .86rem; color: var(--text-dim); }
-.twin-form button[type="submit"] { justify-self: start; }
-#audio-twin-result { max-width: 760px; }
-.twin-code { margin: 20px 0; padding: 20px; border: 1px solid var(--border); border-radius: 14px; text-align: center; }
-.twin-code__label { margin: 0; font-size: .9rem; color: var(--text-dim); }
-.twin-code__value { margin: 4px 0 10px; font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 800; letter-spacing: .06em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.twin-code__note { margin: 12px auto 0; max-width: 560px; font-size: .88rem; color: var(--text-dim); }
-.twin-block { margin: 16px 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; }
-.twin-block h3 { margin: 0 0 8px; font-size: 1.02rem; }
+.twin-form label { font-weight: 700; color: var(--tw-ink); }
+.twin-form input:not([type="file"]), .twin-form select { width: 100%; min-width: 0; padding: 12px 14px; border-radius: 14px; border: 2px solid transparent; background: rgba(255, 255, 255, .92); color: var(--tw-ink); font: inherit; font-weight: 600; }
+.twin-form input::placeholder { color: rgba(14, 10, 20, .4); font-weight: 500; }
+.twin-form input:focus-visible, .twin-form select:focus-visible, .twin-drop:focus-within, .twin-go:focus-visible { outline: 3px solid var(--tw-ink); outline-offset: 2px; }
+.twin-form .is-read input, .twin-form .is-read select { border-color: var(--tw-ink); background: #fff; box-shadow: 0 0 0 4px rgba(255, 210, 63, .9); }
+.twin-form .twin-hint { margin: 0; font-size: .88rem; color: rgba(14, 10, 20, .78); }
+.twin-drop { position: relative; display: grid; gap: 6px; padding: 22px; border: 3px dashed var(--tw-ink); border-radius: 20px; background: rgba(255, 255, 255, .35); cursor: pointer; }
+.twin-drop:hover { background: rgba(255, 255, 255, .55); }
+.twin-drop__big { font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 900; color: var(--tw-ink); }
+.twin-drop__small { font-weight: 500; color: rgba(14, 10, 20, .8); }
+.twin-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.twin-read-status { margin: 12px 0 6px; padding: 12px 14px; border-radius: 14px; background: rgba(14, 10, 20, .88); color: var(--tw-paper); font-weight: 600; }
+.twin-read-status.is-ok { background: var(--tw-ink); box-shadow: inset 4px 0 0 var(--tw-cyan); }
+.twin-read-status.is-warn { background: var(--tw-ink); box-shadow: inset 4px 0 0 var(--tw-pink); }
+.twin-go { justify-self: start; margin-top: 16px; padding: 16px 28px; border: 0; border-radius: 999px; background: var(--tw-ink); color: var(--tw-sun); font: inherit; font-size: 1.1rem; font-weight: 900; letter-spacing: .02em; cursor: pointer; transition: transform .15s ease; }
+.twin-go:hover { transform: translateY(-2px) scale(1.02); }
+.twin-privacy { margin: 18px 0 0; max-width: 760px; font-size: .88rem; color: rgba(255, 248, 239, .78); }
+#audio-twin-result { max-width: 820px; }
+#audio-twin-result:empty { display: none; }
+.twin-code { margin: 26px 0 18px; padding: clamp(20px, 4vw, 32px); border-radius: 26px; text-align: center; color: var(--tw-ink); background: linear-gradient(135deg, var(--tw-cyan), #a5f3fc 40%, var(--tw-sun)); }
+.twin-code__label { margin: 0 0 6px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+.twin-code__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 30px; }
+.twin-code__item { display: grid; justify-items: center; gap: 4px; }
+.twin-code__value { margin: 0; font-size: clamp(2rem, 8vw, 3.2rem); font-weight: 900; letter-spacing: .04em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.twin-code__kind { margin: 0 0 4px; font-weight: 700; font-size: .9rem; }
+.twin-code__note { margin: 14px auto 0; max-width: 580px; font-size: .9rem; }
+.twin-block { margin: 14px 0; padding: 18px 20px; border-radius: 22px; color: var(--tw-ink); background: var(--tw-paper); }
+.twin-block:nth-of-type(2n) { background: #ffe1ee; }
+.twin-block:nth-of-type(3n) { background: #e9e2ff; }
+.twin-page .twin-block h3 { margin: 0 0 8px; color: var(--tw-ink); font-size: 1.05rem; font-weight: 800; }
+.twin-block a { color: #3a1fb8; font-weight: 600; }
 .twin-text { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.twin-opener { padding: 10px 0; border-top: 1px solid var(--border); }
+.twin-opener { padding: 10px 0; border-top: 2px solid rgba(14, 10, 20, .1); }
 .twin-opener:first-of-type { border-top: 0; }
-.twin-copy { min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
-.twin-copy:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.twin-copy { min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--tw-ink); background: transparent; color: var(--tw-ink); font: inherit; font-weight: 800; cursor: pointer; }
+.twin-copy:hover { background: var(--tw-ink); color: var(--tw-paper); }
+.twin-copy:focus-visible { outline: 3px solid var(--tw-ink); outline-offset: 2px; }
 .twin-links { columns: 2; padding-left: 18px; }
-.twin-error { padding: 10px 14px; border-left: 3px solid #c0392b; margin: 14px 0; }
+.twin-error { margin: 18px 0; padding: 12px 16px; border-radius: 16px; background: var(--tw-paper); color: var(--tw-ink); box-shadow: inset 5px 0 0 var(--tw-pink); }
 .twin-error p { margin: 4px 0; }
-.twin-steps { counter-reset: twin; list-style: none; padding-left: 0 !important; display: grid; gap: 12px; }
-.twin-steps li { counter-increment: twin; position: relative; padding: 14px 16px 14px 58px; border: 1px solid var(--border); border-radius: 12px; }
-.twin-steps li::before { content: counter(twin); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); display: grid; place-items: center; font-weight: 700; }
-@media (max-width: 620px) { .twin-form fieldset { grid-template-columns: 1fr; } .twin-links { columns: 1; } }
+.twin-steps { counter-reset: twin; list-style: none; padding-left: 0 !important; display: grid; gap: 14px; }
+.twin-steps li { counter-increment: twin; position: relative; padding: 18px 18px 18px 74px; border-radius: 22px; color: var(--tw-ink); background: var(--tw-sun); }
+.twin-steps li:nth-child(2) { background: #ff9cc6; }
+.twin-steps li:nth-child(3) { background: #b8a4ff; }
+.twin-steps li strong { color: var(--tw-ink); }
+.twin-steps li::before { content: counter(twin); position: absolute; left: 18px; top: 14px; font-size: 2.6rem; font-weight: 900; line-height: 1; color: var(--tw-ink); }
+.twin-page > section > h2 { letter-spacing: -.02em; }
+@media (max-width: 680px) {
+  .twin-form fieldset { grid-template-columns: 1fr; }
+  .twin-links { columns: 1; }
+  .twin-card, .twin-card--upload, .twin-card--pink, .twin-card--violet { transform: none; }
+  .twin-stage { border-radius: 22px; margin-left: -6px; margin-right: -6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .twin-stage__glow span { animation: none; }
+  .twin-go { transition: none; }
+  .twin-go:hover { transform: none; }
+}
