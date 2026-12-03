@@ -82,6 +82,16 @@ class ControllerSDKTests(unittest.TestCase):
         self.assertIn("Auto CPU worker 2", runtime.execute_code.call_args.args[0])
         report.assert_any_call("worker-live", flush=True)
 
+    def test_twin_slot_claims_only_the_twin_lane(self):
+        with patch.dict(controller.os.environ, {"COLAB_WORKER_SLOT": "3"}):
+            result, client, runtime = self.invoke(stream="Live status confirmed for Auto CPU worker 3 twin.\n")
+            identity = controller.notebook_id(controller.os.environ["SCAN_WORKER_TOKEN"], 3)
+        self.assertEqual(result, 0)
+        self.assertEqual(client.assign.call_args.args[0], identity)
+        code = runtime.execute_code.call_args.args[0]
+        self.assertIn("Auto CPU worker 3 twin", code)
+        self.assertIn("lane='twin'", code)
+
     def test_capacity_limit_leaves_existing_assignments_alone(self):
         from colab_cli.client import TooManyAssignmentsError
         result, client, _ = self.invoke(assignments=[TooManyAssignmentsError("capacity")])

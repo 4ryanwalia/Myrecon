@@ -60,14 +60,17 @@ def test_configured_supervisors_start_once(monkeypatch):
     monkeypatch.setenv("COLAB_AUTO_RECOVERY_ENABLED", "true")
     monkeypatch.setenv("COLAB_GOOGLE_CREDENTIALS_JSON", "{}")
     monkeypatch.delenv("COLAB_AUTO_RECOVERY_WORKERS", raising=False)
+    monkeypatch.delenv("COLAB_TWIN_WORKER", raising=False)
     monkeypatch.setattr(recovery, "_threads", {})
     monkeypatch.setattr(recovery.threading, "Thread", Thread)
     monkeypatch.setattr(scan_jobs, "available", lambda: True)
     monkeypatch.setattr(storage, "store", SimpleNamespace(backend="rtdb"))
     recovery.ensure_started()
     recovery.ensure_started()
-    assert started == [1, 2]
+    assert started == [1, 2, 3]
     monkeypatch.setenv("COLAB_AUTO_RECOVERY_WORKERS", "1")
+    assert recovery.configured_slots() == (1, 3)
+    monkeypatch.setenv("COLAB_TWIN_WORKER", "false")
     assert recovery.configured_slots() == (1,)
 
 
@@ -104,6 +107,7 @@ def test_child_termination_waits_before_releasing_control():
 
 def test_child_status_discards_provider_text_and_credentials(monkeypatch):
     monkeypatch.setattr(recovery, "_status", dict(recovery._status))
+    monkeypatch.setenv("COLAB_TWIN_WORKER", "false")
     child = SimpleNamespace(stdout=io.StringIO(
         "authorizing\nprovider error containing secret\nworker-live\nworker-pulse\n"))
     recovery.read_stages(child, threading.Event(), threading.Event())

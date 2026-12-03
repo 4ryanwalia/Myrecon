@@ -39,6 +39,9 @@ services:
         value: "true"
       - key: COLAB_AUTO_RECOVERY_WORKERS
         value: "2"
+      # Slot 3: always-on Colab worker that claims only Spotify Audio Twin scans.
+      - key: COLAB_TWIN_WORKER
+        value: "true"
       # Exact-email Google identity with bounded anonymous public Maps reviews.
       # The operator-authenticated GHunt session belongs only in hosting secrets.
       - key: EMAIL_GHUNT_ENABLED

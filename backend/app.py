@@ -327,7 +327,7 @@ def _scope(body: dict) -> str:
     return scope
 
 
-def _admit_scan(scope: str, cached: bool, job_id=None):
+def _admit_scan(scope: str, cached: bool, job_id=None, free=False):
     """
     Decide whether this scan may run, charging the allowance it uses.
 
@@ -342,6 +342,9 @@ def _admit_scan(scope: str, cached: bool, job_id=None):
         if scope in ("full", "extended"):
             # The Extended tier retains its signed-in credit requirement.
             raise SignInRequired()
+        if free and scope == "standard":
+            # Audio Twin lane: Quick only, never counted against the guest day.
+            return None, None
         if job_id:
             plans.consume_guest_scan(_client_ip(), job_id=job_id)
         else:
@@ -389,6 +392,19 @@ def _card_key(result: dict) -> tuple:
 # 24 Nov 2026: raised from 2). Every other tier is unchanged.
 GUEST_VISIBLE_CARDS = 5
 
+
+def scan_lane(body, scope, deep):
+    """The Spotify Audio Twin page's own lane: Quick scans only (owner's
+    choice, 3 Dec 2026: free, unlimited and every card shown on that page)."""
+    if body.get("source") == "audio_twin" and scope == "standard" and not deep:
+        return "twin"
+    return None
+
+
+def guest_card_limit(lane):
+    """How many guest cards are shown in full; None means all of them."""
+    return None if lane == "twin" else GUEST_VISIBLE_CARDS
+
 # Visible guest slots go to the strongest evidence first. A "low" card is a
 # 200 page with nothing account-specific on it, which on sites that answer
 # every handle the same way is indistinguishable from no account, so it must
@@ -405,7 +421,7 @@ def _guest_slot_eligible(card: dict) -> bool:
     return _confidence_rank(card) < 2
 
 
-def _guest_quick_preview(data: dict, visible_keys=None) -> dict:
+def _guest_quick_preview(data: dict, visible_keys=None, limit=GUEST_VISIBLE_CARDS) -> dict:
     """Return the guest's visible cards and counts, without hidden details or cache mutation."""
     groups = data.get("results") or {}
     cards = [(kind, card) for kind in ("profiles", "documents", "mentions")
@@ -421,11 +437,12 @@ def _guest_quick_preview(data: dict, visible_keys=None) -> dict:
         # Same slot rule as the live path, best evidence first. sorted() is
         # stable, so equal confidence keeps the scan's own order.
         for entry in sorted(cards, key=lambda entry: _confidence_rank(entry[1])):
-            if len(selected) >= GUEST_VISIBLE_CARDS:
+            if limit is not None and len(selected) >= limit:
                 break
             if _guest_slot_eligible(entry[1]):
                 selected.append(entry)
-    selected = selected[:GUEST_VISIBLE_CARDS]
+    if limit is not None:
+        selected = selected[:limit]
     # A found Instagram account is always shown, even past the free cards:
     # it is the profile most guests came to look up, and in a live scan it is
     # among the slowest to answer, so "first to arrive" often missed it.
@@ -463,7 +480,7 @@ def _guest_quick_preview(data: dict, visible_keys=None) -> dict:
              if check.get("platform") == "Instagram"), None),
     }
 
-def _guest_quick_event(event: dict, seen: set, visible: list):
+def _guest_quick_event(event: dict, seen: set, visible: list, limit=GUEST_VISIBLE_CARDS):
     """Never send hidden card fields in live events or progress text."""
     kind = event.get("type")
     if kind == "found":
@@ -475,12 +492,12 @@ def _guest_quick_event(event: dict, seen: set, visible: list):
         if key in seen:
             return None
         seen.add(key)
-        if len(visible) < GUEST_VISIBLE_CARDS or instagram:
+        if limit is None or len(visible) < limit or instagram:
             visible.append(key)
             return event
         return {"type": "found_locked", "count": len(seen) - len(visible)}
     if kind == "complete":
-        return {**event, "data": _guest_quick_preview(event.get("data") or {}, visible)}
+        return {**event, "data": _guest_quick_preview(event.get("data") or {}, visible, limit)}
     if kind == "progress":
         return {"type": "progress", "percent": event.get("percent", 0),
                 "phase": event.get("phase", "Checking platforms"),
@@ -490,11 +507,13 @@ def _guest_quick_event(event: dict, seen: set, visible: list):
     return event if kind == "heartbeat" else None
 
 
-def _standard_response(tool, data, user=None):
+def _standard_response(tool, data, user=None, lane=None):
     """Never mutate the full cached report when projecting it for a guest."""
     if user:
         return data
-    return _guest_quick_preview(data) if tool == "username" else guest_reports.standard(tool, data)
+    if tool == "username":
+        return _guest_quick_preview(data, limit=guest_card_limit(lane))
+    return guest_reports.standard(tool, data)
 
 
 def _guest_username_event(event):
@@ -666,12 +685,14 @@ def _register_routes(app: Flask) -> None:
         username = validation.username(body.get("username", ""))
         deep = validation.boolean(body.get("deep"))
         scope = _scope(body)
+        lane = scan_lane(body, scope, deep)
+        limit = guest_card_limit(lane)
         key = (_cache_key("username_" + scope, username) if scope in ("full", "extended")
                else _cache_key("username", username, deep))
         cached_hit = _cache.get(key) if config.CACHE_ENABLED else None
         # Admitted before the response starts, so a refusal is a real
         # 401/402/429 the page can act on, not an error halfway down a stream.
-        uid, charged = _admit_scan(scope, cached_hit is not None)
+        uid, charged = _admit_scan(scope, cached_hit is not None, free=bool(lane))
         guest = uid is None
         guest_seen, guest_visible = set(), []
 
@@ -679,7 +700,7 @@ def _register_routes(app: Flask) -> None:
             from core import plans
             guest_seen, guest_visible = set(), []
             if cached_hit is not None:
-                shown = _standard_response("username", cached_hit, uid)
+                shown = _standard_response("username", cached_hit, uid, lane)
                 yield json.dumps({"type": "complete", "data": shown,
                                   "history_id": _remember(uid, cached_hit)}) + "\n"
                 return
@@ -705,7 +726,7 @@ def _register_routes(app: Flask) -> None:
                             _cache.set(key, data)
                         event = {**event, "history_id": _remember(uid, data)}
                     if guest:
-                        event = _guest_quick_event(event, guest_seen, guest_visible)
+                        event = _guest_quick_event(event, guest_seen, guest_visible, limit)
                     if event is not None:
                         yield json.dumps(event) + "\n"
             except Exception:

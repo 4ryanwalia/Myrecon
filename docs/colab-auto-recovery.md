@@ -72,8 +72,11 @@ recovers, as long as Render is available.
    `COLAB_AUTO_RECOVERY_ENABLED=true` and `COLAB_AUTO_RECOVERY_WORKERS=2`.
    Optionally set `COLAB_API_ORIGIN` to the HTTPS API origin (defaults to
    `https://myrecon.onrender.com`). Redeploy.
-5. Verify `Auto CPU worker` and `Auto CPU worker 2` appear live in the private
-   Worker Console. Run an
+5. Verify `Auto CPU worker`, `Auto CPU worker 2` and `Auto CPU worker 3 twin`
+   appear live in the private Worker Console. Slot 3 is the always-on Spotify
+   Audio Twin worker: it claims only scans started from that page (lane
+   `twin`), and every worker runs twin scans first. It is on by default; set
+   `COLAB_TWIN_WORKER=false` to drop it. Run an
    authorized test scan. Terminate only the managed runtime and verify a new
    runtime appears and checks in without browser interaction. Verify one scan
    allowance, checkpoint recovery, Render memory and fallback behavior.

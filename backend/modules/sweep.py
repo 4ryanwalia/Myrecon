@@ -173,6 +173,10 @@ UA = (
     "Chrome/124.0.0.0 Mobile Safari/537.36"
 )
 
+# Instagram's alternate addresses answer an honest, named client with the
+# real server-rendered page where a browser-looking one gets a shell.
+HONEST_UA = "MyRecon/1.0 (+https://myrecon.xyz)"
+
 BODY_PEEK_BYTES = 48_000
 PEEK_LIMITS = {
     "Pinterest": 1_800_000,
@@ -477,7 +481,73 @@ class Sweep:
 
     # ── the probe ────────────────────────────────────────────────
 
-    def probe(self, p):  # noqa: C901 - mirrors the Kotlin one branch at a time
+    def probe(self, p):
+        result = self._probe_one(p)
+        if (p["name"] == "Instagram" and result["verdict"] == UNKNOWN
+                and result["reason_code"] not in ("invalid_handle", "out_of_time")):
+            return self._instagram_alternates(p) or result
+        return result
+
+    def _instagram_alternates(self, p):
+        """Retry Instagram through its other public addresses.
+
+        The main probe often meets a block or a login wall from a server. The
+        same profile is also served at other URLs, and one of them may answer.
+        Each answer is held to the same evidence rules: FOUND only when the
+        page title reads "(@handle)" or a profile object carries this exact
+        username, NOT_FOUND only on the JSON API's explicit "user": null.
+        Anything else stays unknown, so a block never reads as absence.
+        """
+        handle = self.handle
+        h = handle.lower()
+        url = self._url_for(p, handle)
+        app_id = {"X-IG-App-ID": "936619743392459"}
+        variants = (
+            ("json", "https://www.instagram.com/api/v1/users/web_profile_info/?username=" + handle, app_id),
+            ("html", "https://www.instagram.com/" + handle + "/", {}),
+            ("html", "https://www.instagram.com/" + handle + "/?hl=en", {}),
+            ("json", "https://www.instagram.com/" + handle + "/?__a=1&__d=dis", app_id),
+            ("html", "https://m.instagram.com/" + handle + "/", {}),
+        )
+        for kind, address, extra in variants:
+            if time.monotonic() > self.deadline or self._stop.is_set():
+                return None
+            headers = {"User-Agent": HONEST_UA, "Accept-Language": "en-US,en;q=0.9",
+                       "Accept": "application/json" if kind == "json" else "text/html,application/xhtml+xml",
+                       **extra}
+            try:
+                resp = self.session.get(address, headers=headers, stream=True,
+                                        timeout=self._request_timeout(), allow_redirects=True)
+                with resp:
+                    code = resp.status_code
+                    landed = _path(resp.url) or ""
+                    raw = _read_peek(resp, PEEK_LIMITS["Instagram"]) if code == 200 else ""
+            except Exception:  # noqa: BLE001 - try the next address
+                continue
+            if code != 200 or not raw.strip():
+                continue
+            if any(landed.endswith(x) or landed == x for x in LANDING_WALL) or "/accounts/login" in landed:
+                continue
+            peek = raw.lower()
+            if kind == "json":
+                if '"user":null' in peek.replace(" ", "") and '"status":"ok"' in peek.replace(" ", ""):
+                    return self._hit(p, NOT_FOUND, url, code, "none", "api_absent")
+                if _profile_object_in(peek, handle, INSTAGRAM_PROFILE_FIELDS):
+                    return self._hit(p, FOUND, url, code, "high", "api_user",
+                                     avatar=_avatar_from_json(raw, address),
+                                     name=_json_field(raw, "full_name"))
+                continue
+            if any(x in peek for x in CHALLENGE_MARKERS):
+                continue
+            m = TITLE_RE.search(peek)
+            title = m.group(1).strip() if m else ""
+            if _title_names_handle(peek, title, h) or _profile_object_in(peek, handle, INSTAGRAM_PROFILE_FIELDS):
+                return self._hit(p, FOUND, url, code, "high", "profile_markup",
+                                 avatar=_avatar_from(raw, url) or _avatar_from_json(raw, url),
+                                 name=_display_name_in(raw, p["name"]))
+        return None
+
+    def _probe_one(self, p):  # noqa: C901 - mirrors the Kotlin one branch at a time
         handle = self.handle
         url = self._url_for(p, handle)
 

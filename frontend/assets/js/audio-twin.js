@@ -264,8 +264,8 @@
     return a;
   }
 
-  // Instagram and Spotify always get a row of their own, above the cards and
-  // outside the guest card limit: the two a twin is most likely to message on.
+  // Instagram always gets a row of its own above the cards; Spotify gets one
+  // only when a profile is confirmed (or when a Spotify link was pasted).
   function pinRow(slot, platform, state, text, actions) {
     const row = mk('div', `twin-pin twin-pin--${state}`);
     const icon = mk('span', 'twin-hit__avatar', platform.charAt(0));
@@ -299,6 +299,10 @@
     status.setAttribute('aria-live', 'polite');
     const pinned = mk('div', 'twin-scan__pinned');
     const spSlot = mk('div', 'twin-pin-slot');
+    // In handle mode the Spotify row appears only when a profile is confirmed:
+    // most Spotify usernames are random IDs, so "no Spotify user has this
+    // username" would read as "your twin is not on Spotify", which is wrong.
+    spSlot.hidden = !spotifyOnly;
     const igSlot = mk('div', 'twin-pin-slot');
     pinned.append(spSlot);
     if (!spotifyOnly) pinned.prepend(igSlot);
@@ -314,13 +318,14 @@
     let spCard = null;
     let spDone = false;
     const spLink = () => link('Open on Spotify ↗', spotifyUrl(handle), 'twin-pin__btn');
-    pinRow(spSlot, 'Spotify', 'checking', 'Checking Spotify…');
-    if (!spotifyOnly) pinRow(igSlot, 'Instagram', 'checking', 'Checking Instagram…');
+    if (spotifyOnly) pinRow(spSlot, 'Spotify', 'checking', 'Checking Spotify…');
+    else pinRow(igSlot, 'Instagram', 'checking', 'Checking Instagram…');
+    const showSpotify = (r) => { spCard = r; spDone = true; spSlot.hidden = false; spSlot.replaceChildren(hitCard(r)); };
 
     const add = (r) => {
       if (!r) return;
       if (r.platform === 'Instagram') { igCard = r; igSlot.replaceChildren(hitCard(r)); return; }
-      if (r.platform === 'Spotify') { spCard = r; spDone = true; spSlot.replaceChildren(hitCard(r)); return; }
+      if (r.platform === 'Spotify') { showSpotify(r); return; }
       const key = `${r.platform}|${r.url}`;
       if (seen.has(key)) return;
       seen.add(key);
@@ -332,14 +337,10 @@
         pinRow(igSlot, 'Instagram', 'none', 'Not checked: Instagram usernames only use letters, numbers, dots and underscores.');
         return;
       }
-      if (verdict === 'not_found') {
-        pinRow(igSlot, 'Instagram', 'none', `No Instagram account uses the exact username ${handle}.`);
-        return;
-      }
       const note = mk('span', 'twin-pin__note', 'The MyRecon Android app checks Instagram from your own phone. ');
       note.append(link('Get the app', PLAY_URL));
       pinRow(igSlot, 'Instagram', 'manual',
-        'Instagram blocks checks from our server, so it cannot be confirmed here. One tap checks it yourself:',
+        'Not confirmed from here. One tap checks it yourself:',
         [link(`Open @${handle} on Instagram ↗`, `https://www.instagram.com/${encodeURIComponent(handle)}/`, 'twin-pin__btn'), note]);
     };
     const total = () => seen.size + (igCard ? 1 : 0) + (spCard ? 1 : 0);
@@ -362,12 +363,11 @@
         spDone = true;
         const verdict = result && result.verdict;
         if (verdict === 'found') {
-          spCard = { platform: 'Spotify', url: webUrl(result.url) || spotifyUrl(handle), confidence: 'high' };
-          spSlot.replaceChildren(hitCard(spCard));
+          showSpotify({ platform: 'Spotify', url: webUrl(result.url) || spotifyUrl(handle), confidence: 'high' });
+        } else if (!spotifyOnly) {
+          // Handle mode: only a confirmed profile is shown, nothing otherwise.
         } else if (verdict === 'not_found') {
-          pinRow(spSlot, 'Spotify', 'none', spotifyOnly
-            ? 'Spotify has no profile at that link. Check the link was copied in full.'
-            : `No Spotify user has the username ${handle}. Most Spotify usernames are random IDs, so ask your twin for their Spotify profile link and paste it here.`);
+          pinRow(spSlot, 'Spotify', 'none', 'Spotify has no profile at that link. Check the link was copied in full.');
         } else if (verdict === 'invalid') {
           pinRow(spSlot, 'Spotify', 'none', 'Not checked: that cannot be a Spotify username. Paste their Spotify profile link instead.');
         } else {
@@ -379,7 +379,7 @@
           status.textContent = spCard
             ? 'Open it and see whether the music matches your card before you message.'
             : 'Nothing was confirmed from that link.';
-          after.replaceChildren(mk('p', '', 'A Spotify profile shows public playlists and followers, never who someone is. Chat on the app your twin chose.'));
+          after.replaceChildren(mk('p', '', 'A Spotify profile shows public playlists and followers, never who someone is. Chat on the app your twin chose.'), deeperCta());
         }
       },
       complete(data) {
@@ -405,12 +405,12 @@
         }
         after.replaceChildren();
         if (data.partial) after.append(mk('p', '', 'Some platforms did not answer, so this list may be incomplete.'));
-        after.append(mk('p', '', 'The same handle can belong to different people. A real twin will usually mention Spotify, share music, or match the city on your card.'));
+        after.append(mk('p', '', 'The same handle can belong to different people. A real twin will usually mention Spotify, share music, or match the city on your card.'), deeperCta());
       },
       fail(message) {
         stop.remove();
         instagramFallback(null);
-        if (!spDone) pinRow(spSlot, 'Spotify', 'manual', 'Spotify was not checked.', [spLink()]);
+        if (!spDone && spotifyOnly) pinRow(spSlot, 'Spotify', 'manual', 'Spotify was not checked.', [spLink()]);
         title.textContent = spotifyOnly ? 'Spotify check stopped' : `@${handle}: search stopped`;
         status.textContent = message;
         scanBox.classList.add('is-error');
@@ -418,8 +418,22 @@
     };
   }
 
+  // Shown under every finished search: the next step for someone who wants more
+  // than the free Quick search this page runs.
+  function deeperCta() {
+    const box = mk('div', 'twin-scan__cta');
+    box.append(mk('p', 'twin-scan__cta-title', 'Want to dig deeper?'),
+      mk('p', '', 'Log in to MyRecon for an Extended search across 3,000+ sites, or try Deep Search for public mentions of the handle around the web. Both come with a MyRecon plan; guests can preview Deep Search.'));
+    const actions = mk('div', 'twin-scan__cta-actions');
+    actions.append(link('Log in for Extended search', '/#tool=username', 'twin-pin__btn'),
+      link('Try Deep Search', '/deep-search.html', 'twin-pin__btn'));
+    box.append(actions);
+    return box;
+  }
+
   function scanError(status, data) {
-    if (data.code === 'guest_limit') return 'You have used today\'s free searches from this connection (5 a day). Use the direct links above, or try again tomorrow.';
+    if (data.code === 'scan_in_progress') return 'Your last search is still running. Wait for it to finish, then try again.';
+    if (data.code === 'guest_limit') return 'You have used today\'s free searches from this connection. Use the direct links above, or try again tomorrow.';
     if (/^scan_(queue_full|connections_full|busy)$/.test(data.code || '')) return 'MyRecon is busy right now. Try again in a minute.';
     if (status === 400 && data.error) return data.error;
     return data.error || `The search could not start (${status}). Try again.`;
@@ -536,7 +550,9 @@
     const { ctl, done, why } = startRun();
     const timer = setTimeout(() => ctl.abort('timeout'), 240000);
     checkSpotify(handle, ctl.signal).then((r) => v.spotify(r), () => {});
-    const body = { username: query, deep: false, scope: 'standard',
+    // source: this page's scans are free, unlimited, show every card and run
+    // first on the dedicated Audio Twin worker (backend scan lane "twin").
+    const body = { username: query, deep: false, scope: 'standard', source: 'audio_twin',
       request_id: root.crypto?.randomUUID?.() || `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`.padEnd(16, '0') };
     let jobId = null;
     try {

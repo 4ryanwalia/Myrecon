@@ -55,7 +55,7 @@ def versions():
 def test_admission_write_failure_preserves_committed_allowance(setup, monkeypatch):
     memory, _ = setup
     monkeypatch.setattr(scan_job_api, "_owner", lambda api: ("owner", "u"))
-    monkeypatch.setattr(api, "_admit_scan", lambda scope, cached, job_id=None:
+    monkeypatch.setattr(api, "_admit_scan", lambda scope, cached, job_id=None, free=False:
                         ("u", plans.consume_standard_scan("u", job_id=job_id)))
     original = jobs.admit
     monkeypatch.setattr(jobs, "admit", lambda *a: (_ for _ in ()).throw(OSError("database unavailable")))
@@ -618,3 +618,37 @@ def test_settled_refund_avoids_repeated_user_reads(setup, monkeypatch):
     monkeypatch.setattr(memory, "get", lambda p: (user_reads.append(p) if p.startswith("web/users/") else None, original_get(p))[1])
     scan_job_runner.maintenance()
     assert user_reads == []
+
+
+def test_twin_lane_runs_first_and_twin_worker_claims_only_it(setup):
+    general = queued("c" * 32, scope="standard")
+    jobs.reserve("d" * 32, "fixture", "standard", False, "guest-owner", None, None, "twin")
+    twin = jobs.admit("d" * 32, None)
+    # The dedicated twin worker never takes general work.
+    assert jobs.claim("colab:twin", versions(), "twin")["id"] == twin["id"]
+    assert jobs.claim("colab:twin", versions(), "twin") is None
+    assert jobs.claim("colab:general", versions())["id"] == general["id"]
+
+
+def test_general_worker_takes_twin_jobs_first(setup):
+    queued("e" * 32, scope="standard")
+    jobs.reserve("f" * 32, "fixture", "standard", False, "guest-owner", None, None, "twin")
+    jobs.admit("f" * 32, None)
+    assert jobs.claim("colab:general", versions())["id"] == "f" * 32
+
+
+def test_one_active_twin_scan_per_owner(setup):
+    jobs.reserve("1" * 32, "fixture", "standard", False, "guest-owner", None, None, "twin")
+    with pytest.raises(jobs.LaneBusy):
+        jobs.reserve("2" * 32, "other", "standard", False, "guest-owner", None, None, "twin")
+    # A different visitor is not blocked.
+    jobs.reserve("3" * 32, "other", "standard", False, "someone-else", None, None, "twin")
+
+
+def test_worker_claim_rejects_unknown_lane(setup):
+    _, client = setup
+    reply = client.post("/api/scan-worker/claim", json={
+        "worker_id": "worker-fixture-003", "catalogues": versions(),
+        "protocol": scan_engine.PROTOCOL, "lane": "vip",
+    }, headers={"Authorization": "Bearer " + config.SCAN_WORKER_TOKEN})
+    assert reply.status_code == 422
