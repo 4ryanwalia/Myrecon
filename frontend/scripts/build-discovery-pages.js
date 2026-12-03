@@ -112,7 +112,8 @@ function buildDiscoveryPage({ title, description, keywords, url, outFileName, cr
   }
 
   if (/id="audio-twin-form"/.test(bodyHtml) && !/audio-twin\.js/i.test(html)) {
-    html = html.replace(/<\/body>/i, '  <script src="/assets/js/audio-twin.js" defer></script>\n</body>');
+    // env.js carries the production API base (Render); /api is not proxied on Vercel.
+    html = html.replace(/<\/body>/i, '  <script src="/assets/js/env.js"></script>\n  <script src="/assets/js/audio-twin.js" defer></script>\n</body>');
   }
 
   // The Audio Twin page themes the whole page, chrome included, from its own

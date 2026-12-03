@@ -181,8 +181,10 @@
   // what a guest may see: up to 5 cards plus a found Instagram, the rest only
   // counted. Nothing from the response is written as HTML.
   const scanBox = document.getElementById('twin-scan');
-  const API_BASE = root.MYRECON_API_BASE || root.MYRECON?.apiBase
-    || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:5000' : '');
+  // env.js (loaded before this file) sets the API base: Render in production.
+  // Vercel does not proxy /api, so a same-origin fallback would 404.
+  const API_BASE = root.MYRECON_API_BASE
+    || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:5000' : 'https://myrecon.onrender.com');
   let scanCtl = null;
 
   function mk(tag, cls, text) {
