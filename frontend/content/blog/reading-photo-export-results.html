@@ -1,0 +1,18 @@
+<!--
+{
+  "title": "What does “metadata-checked” mean on my photo download?",
+  "headline": "What does “metadata-checked” mean on my photo download?",
+  "description": "Read the filename, verification message and pixel dimensions on a MyRecon photo export. Follow a worked example before sharing the copy.",
+  "category": "Photo privacy",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03"
+}
+-->
+<p>Suppose you start with <code>West-Hall-flat-4.jpg</code>. MyRecon offers a download named <code>West-Hall-flat-4-metadata-checked.jpg</code>. The ending tells you something about the new file. The beginning still tells the recipient where you live. Both pieces of information survive in the same download dialog.</p>
+<h2>Read the message above the download</h2>
+<p>The <a href="/exif-viewer.html">photo metadata viewer</a> draws the picture into a fresh image and tries to read the resulting file. When that check finds zero supported photo metadata fields, MyRecon adds <code>-metadata-checked</code> to the name. The word “supported” matters. It describes the fields this reader knows how to look for. You may also see a separate color profile notice. A color profile helps software interpret the colors in the image.</p>
+<p>A name ending in <code>-exported</code> covers two different outcomes. Read the sentence above it. If the copy still contains supported metadata, reopen that copy in the viewer and inspect the listed fields. If the copy could not be checked, the result is unknown. A download button appears in both cases because the browser successfully created a file.</p>
+<h2>Check the two numbers beside “pixels”</h2>
+<p>Say your original is 6000 × 4000 pixels and you need a copy for a print. MyRecon first tries to keep all 24 million pixels. If the browser returns no file on that attempt, the tool retries with a limit of 16,777,216 pixels, preserving the proportions apart from rounding. A resize notice beside the dimensions tells you when that happened. Keep the original for printing. The KB figure beside the dimensions measures file size and cannot tell you how much detail survived.</p>
+<h2>Review the copy you will actually send</h2>
+<p>For the flat photo, rename the download to something like <code>bookshelf.jpg</code>. Open it and zoom in on the shelf. An envelope with an address is part of the picture and survives a metadata export. Crop or cover it in your editor if needed, then check the saved edit again. When attaching the file, select the renamed copy and check its preview. That last step catches an easy mistake when two versions show the same bookshelf.</p>

@@ -1,0 +1,18 @@
+<!--
+{
+  "title": "Why does “Copy all records” include rows I filtered out?",
+  "headline": "Why does “Copy all records” include rows I filtered out?",
+  "description": "Use MyRecon’s DNS filters and clipboard output to hand off one hostname clearly. A worked example shows how an MX row can belong to the wrong name.",
+  "category": "DNS lookup",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03"
+}
+-->
+<p>A club is moving its website. The volunteer doing the move asks for the address record for <code>www.example.org</code>. You open MyRecon, choose the A filter, and copy the results. Your pasted note includes several record types. Before sending it, look at the first line. A perfectly copied address for <code>example.org</code> would answer a different question.</p>
+<h2>Check the name at the top</h2>
+<p>Enter the requested hostname in <a href="/dns-lookup.html">MyRecon DNS Lookup</a>. The standalone tool asks for that exact host, including a leading <code>www</code>. Read the name above the results. If the volunteer also needs the bare domain, run a second lookup for it and keep the two answers under separate headings.</p>
+<h2>Choose the part to hand over</h2>
+<p>The record-type buttons change which rows you see in the table. “Copy all records” builds its text from the full result. Its first line identifies the queried name. The following lines put the type, value and TTL in separate columns. For a complete handoff, paste the block with its first line intact. For a single address, copy the visible A row and write the hostname beside it yourself.</p>
+<p>Here is an illustrative note you could send: <samp>www.example.org — A — 192.0.2.18 — TTL 300 seconds</samp>. Add the time you observed it. If you also found an MX row when looking up the bare domain, keep it with that second lookup. MX describes where mail for that name is directed. Moving it into the website note could lead the next volunteer to edit mail settings during a website move.</p>
+<h2>When the row you need is missing</h2>
+<p>If the table shows a CNAME for the requested host, copy its value and label it CNAME. That value names another host. If you need an address for that next name, look it up separately and label the second observation. If MyRecon reports that the resolver returned no supported records, quote that message with the hostname and time. It gives the next person a specific lookup to repeat.</p>
