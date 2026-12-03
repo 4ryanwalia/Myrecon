@@ -1177,7 +1177,7 @@ const twinBody = `<main id="main" class="container prose discovery-page twin-pag
 </main>`;
 
 buildDiscoveryPage({
-  title: 'Can I Find My Spotify Audio Twin? Opt-In Finder | MyRecon',
+  title: 'Spotify Audio Twin Finder by MyRecon | Wrapped Match Codes',
   description: 'Find your Spotify Audio Twin card in Wrapped, or make opt-in match codes on your device to see if your twin is looking too.',
   url: `${site}/spotify-audio-twin-finder.html`,
   outFileName: 'spotify-audio-twin-finder.html',
