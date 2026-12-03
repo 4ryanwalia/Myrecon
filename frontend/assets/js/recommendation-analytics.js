@@ -20,6 +20,7 @@
   const SOURCE_NAMES = new Set(SOURCES.values());
   const TOOLS = new Set(['username', 'email', 'deepsearch', 'ip', 'domain', 'dns', 'password']);
   const LANDING_CTA_TOOLS = new Set(['github_profile', 'discord_id']);
+  const AUDIO_TWIN_ACTIONS = new Set(['example_try', 'code_generate_own', 'code_copy', 'caption_copy', 'handle_submit']);
   const page = new URL(location.href);
   let referral = null;
   let testUntil = 0;
@@ -121,6 +122,10 @@
       send('scan_complete', { scan_tool: tool,
         scan_scope: ['quick', 'standard', 'full', 'extended'].includes(scope) ? scope : 'not_applicable',
         scan_outcome: partial ? 'partial' : 'complete' });
+    },
+    audioTwinAction(action) {
+      if (!AUDIO_TWIN_ACTIONS.has(action)) return false;
+      return send('audio_twin_action', { twin_action: action });
     },
     signUp(isNewUser) { if (isNewUser === true) send('sign_up', { method: 'Google' }); }
   });

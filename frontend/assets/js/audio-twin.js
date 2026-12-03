@@ -188,7 +188,7 @@
       const parsed = parseInput(input.value);
       if (!parsed.handle) return;
       renderDirect();
-      root.MyReconAnalytics?.toolCtaSubmit?.('username', 'audio_twin');
+      root.MyReconAnalytics?.audioTwinAction?.('handle_submit');
       // A Spotify link only needs the Spotify check: no 100-platform sweep,
       // so it never spends one of the visitor's daily guest searches.
       if (parsed.kind === 'spotify') runSpotifyOnly(parsed.handle);
@@ -643,13 +643,14 @@
     return node;
   }
 
-  function copyButton(getText, label) {
+  function copyButton(getText, label, onCopy) {
     const name = label || 'Copy';
     const btn = el('button', { type: 'button', class: 'twin-copy' }, name);
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(getText());
         btn.textContent = 'Copied';
+        if (onCopy) onCopy();
       } catch (err) {
         btn.textContent = 'Select the text and copy it';
       }
@@ -665,9 +666,13 @@
     root.scrollTo({ top: node.getBoundingClientRect().top + root.scrollY - 80, behavior: reduce ? 'auto' : 'smooth' });
   }
 
-  function block(title, text) {
+  function block(title, text, note, onCopy) {
     const wrap = el('div', { class: 'twin-block' });
-    wrap.append(el('h3', {}, title), el('p', { class: 'twin-text' }, text), copyButton(() => text));
+    wrap.append(el('h3', {}, title), el('p', { class: 'twin-text' }, text));
+    const bar = el('div', { class: 'twin-copy-row' });
+    bar.append(copyButton(() => text, 'Copy', onCopy));
+    if (note) bar.append(el('p', { class: 'twin-copy-note' }, note));
+    wrap.append(bar);
     return wrap;
   }
 
@@ -833,6 +838,40 @@
 
     const dCode = await detailsCode(me, twin);
     const aCode = artistA && normArtist(artistA) && normArtist(artistB) ? await artistCode(artistA, artistB) : null;
+    root.MyReconAnalytics?.audioTwinAction?.('code_generate_own');
+    renderCodeResult({ me, twin, artistA, artistB, listens, joined, shared, handle, dCode, aCode, isExample: false });
+  });
+
+  // ---- Worked example (never overwrites user-typed form fields) -----------
+  const EXAMPLE_PAIR = Object.freeze({
+    me: Object.freeze({ city: 'Pune', age: 27, sign: 'Aries' }),
+    twin: Object.freeze({ city: 'Munich', age: 33, sign: 'Virgo' }),
+    artistA: 'Trueno',
+    artistB: 'Kacey Musgraves',
+    listens: 'Late night',
+    joined: 'June 2020',
+    shared: '',
+    handle: '',
+  });
+
+  async function runExample() {
+    out.replaceChildren();
+    if (!(root.crypto && root.crypto.subtle)) {
+      out.append(el('p', { class: 'twin-error', role: 'alert' }, 'Your browser cannot run the live generator here. For this fictional pair (Pune 27 Aries + Munich 33 Virgo, Trueno & Kacey Musgraves), the codes are #TW35T3Q0 and #AT7DVK7Z.'));
+      return;
+    }
+    const dCode = await detailsCode(EXAMPLE_PAIR.me, EXAMPLE_PAIR.twin);
+    const aCode = await artistCode(EXAMPLE_PAIR.artistA, EXAMPLE_PAIR.artistB);
+    root.MyReconAnalytics?.audioTwinAction?.('example_try');
+    renderCodeResult({ ...EXAMPLE_PAIR, dCode, aCode, isExample: true });
+  }
+
+  document.querySelectorAll('#twin-try-example, [data-try-example]').forEach((btn) => {
+    btn.addEventListener('click', runExample);
+  });
+
+  function renderCodeResult({ me, twin, artistA, artistB, listens, joined, shared, handle, dCode, aCode, isExample }) {
+    out.replaceChildren();
     const tags = aCode ? `#${aCode} #${dCode}` : `#${dCode}`;
     const pageUrl = 'www.myrecon.xyz/spotify-audio-twin-finder.html';
     const hopLine = aCode ? ` We hop from ${artistA} to ${artistB}.` : '';
@@ -842,25 +881,44 @@
     const caption = `Looking for my Audio Twin from Spotify Wrapped 2026. My twin: ${twinLine}. Me: ${me.age}, ${me.sign}, ${me.city}.${hopLine}${sharedLine} If this is you, your codes are ${tags} too. Make yours at ${pageUrl} #AudioTwin #SpotifyWrapped`;
     const shortPost = `Audio Twin search: ${twin.age} ${twin.sign} near ${twin.city}, are you out there? I'm ${me.age}, ${me.sign}, ${me.city}. ${tags} #AudioTwin`;
 
-    const head = el('div', { class: 'twin-code' });
-    head.append(el('p', { class: 'twin-code__label' }, 'Your match codes'));
+    const head = el('div', { class: isExample ? 'twin-code twin-code--example' : 'twin-code' });
+    if (isExample) {
+      head.append(el('p', { class: 'twin-code__badge' }, 'Worked example · fictional pair'));
+      head.append(el('p', { class: 'twin-code__explain' }, 'This example shows how two listeners entering the same cards from opposite sides (Pune, 27, Aries + Munich, 33, Virgo; Trueno & Kacey Musgraves) generate the exact same codes locally without uploading anything.'));
+    } else {
+      head.append(el('p', { class: 'twin-code__label' }, 'Your match codes'));
+    }
     const codes = el('div', { class: 'twin-code__row' });
+    const onCodeCopy = isExample ? null : () => root.MyReconAnalytics?.audioTwinAction?.('code_copy');
+    const onCaptionCopy = isExample ? null : () => root.MyReconAnalytics?.audioTwinAction?.('caption_copy');
     if (aCode) {
       const c = el('div', { class: 'twin-code__item' });
-      c.append(el('p', { class: 'twin-code__value' }, `#${aCode}`), el('p', { class: 'twin-code__kind' }, 'Artist code'), copyButton(() => `#${aCode}`, 'Copy'));
+      c.append(el('p', { class: 'twin-code__value' }, `#${aCode}`), el('p', { class: 'twin-code__kind' }, 'TW Artist code'), copyButton(() => `#${aCode}`, 'Copy', onCodeCopy));
       codes.append(c);
     }
     const d = el('div', { class: 'twin-code__item' });
-    d.append(el('p', { class: 'twin-code__value' }, `#${dCode}`), el('p', { class: 'twin-code__kind' }, 'Details code'), copyButton(() => `#${dCode}`, 'Copy'));
+    d.append(el('p', { class: 'twin-code__value' }, `#${dCode}`), el('p', { class: 'twin-code__kind' }, 'AT Details code'), copyButton(() => `#${dCode}`, 'Copy', onCodeCopy));
     codes.append(d);
     head.append(codes);
     head.append(el('p', { class: 'twin-code__note' }, aCode
-      ? 'The artist code comes from the two artists on your "How you\'re connected" card, which your twin sees too, so it is the one most likely to match. The details code is a backup built from both cities, ages and star signs.'
-      : 'Your twin gets this code only if they type the same two cities, ages and star signs. Add the two connecting artists for a stronger code.'));
+      ? 'TW uses the two connecting artists (most likely to match); AT uses both cities, ages and star signs. Anyone who enters the same details gets the same code, so treat a matching post as an invitation to compare cards, not proof of identity.'
+      : 'AT uses both cities, ages and star signs. Add the two connecting artists for the stronger TW artist code. Anyone who enters the same details gets the same code.'));
+    if (isExample) {
+      const switchBtn = el('button', { type: 'button', class: 'twin-go twin-switch-own' }, 'Use my own cards');
+      switchBtn.addEventListener('click', () => {
+        out.replaceChildren();
+        const target = document.getElementById('twin-step-1') || form;
+        scrollToEl(target);
+        const firstInput = form.querySelector('input[name="artist_from"], input[name="twin_city"]');
+        if (firstInput) firstInput.focus({ preventScroll: true });
+      });
+      head.append(switchBtn);
+    }
     out.append(head);
 
-    out.append(block('Caption for Instagram, TikTok or Threads', caption));
-    out.append(block('Short version for X or a Reddit comment', shortPost));
+    const captionNote = 'Public if posted: includes both cities, ages, star signs, connecting artists, and match codes. Copy just a code above if you prefer to share less.';
+    out.append(block('Caption for Instagram, TikTok or Threads', caption, captionNote, onCaptionCopy));
+    out.append(block('Short version for X or a Reddit comment', shortPost, 'Public if posted: includes both cities, ages, star signs, and match codes.', onCaptionCopy));
 
     const search = el('div', { class: 'twin-block' });
     search.append(el('h3', {}, 'Check whether your twin already posted'));
@@ -920,5 +978,5 @@
     out.append(ice);
 
     scrollToEl(head);
-  });
+  }
 })(typeof window !== 'undefined' ? window : globalThis);

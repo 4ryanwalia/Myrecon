@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/assets/js/recommendation-analytics.js" defer></script>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
   <script>
@@ -50,17 +50,9 @@
   <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
   <link rel="manifest" href="/site.webmanifest">
   <style>*{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
-  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.210dc1632abd.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "MyRecon vs Have I Been Pwned", "description": "Compare Have I Been Pwned and MyRecon: breach information, password-exposure checks, public username research and the limits of each workflow.", "url": "https://www.myrecon.xyz/vs/have-i-been-pwned.html", "dateModified": "2026-09-27", "datePublished": "2026-09-25", "isPartOf": {"@id": "https://www.myrecon.xyz/#website"}, "publisher": {"@id": "https://www.myrecon.xyz/#organization"}, "mainEntityOfPage": "https://www.myrecon.xyz/vs/have-i-been-pwned.html", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MyRecon", "item": "https://www.myrecon.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Comparisons", "item": "https://www.myrecon.xyz/vs/"}, {"@type": "ListItem", "position": 3, "name": "MyRecon vs Have I Been Pwned", "item": "https://www.myrecon.xyz/vs/have-i-been-pwned.html"}]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is MyRecon affiliated with Have I Been Pwned?", "acceptedAnswer": {"@type": "Answer", "text": "No. MyRecon uses HIBP's free Pwned Passwords service and republishes its CC BY licensed breach catalogue with attribution. We are an independent project."}}, {"@type": "Question", "name": "Why doesn't MyRecon search HIBP for my email?", "acceptedAnswer": {"@type": "Answer", "text": "HIBP's email search API requires a paid key. MyRecon's email check uses two free sources, LeakCheck and XposedOrNot, and you can always search HIBP directly on its own site."}}, {"@type": "Question", "name": "Is it safe to type my password into MyRecon's checker?", "acceptedAnswer": {"@type": "Answer", "text": "It is hashed in your browser and only the first five characters of the hash are sent to Pwned Passwords. That prefix is shared by many thousands of passwords, and the password itself never leaves your device."}}]}]}</script>
-  <link rel="stylesheet" href="/assets/css/content-app-promo.css?v=804d909ebd">
-  <link rel="stylesheet" href="/assets/css/content-app-context.css">
-  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
-<link rel="stylesheet" href="/assets/css/article-story.css">
-<link rel="stylesheet" href="/assets/css/android-promo.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -89,7 +81,7 @@
     </section>
     <article class="vs-article container">
     <div class="vs-verdict">
-      <figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="short-answer">Short answer</h2>
+      <figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="short-answer">Short answer</h2>
       <p style="margin:0">For <strong>checking an email against breaches, and being alerted to new ones</strong>, Have I Been Pwned is the reference service and you should use it. <strong>MyRecon</strong> is for everything around that check: combining several breach sources in one answer, then moving on to the usernames, domains, DNS and IPs connected to the same person or company.</p>
     </div>
     <div class="vs-table-wrap"><table class="vs-table">
@@ -170,7 +162,7 @@
       </div>
       <nav class="site-footer__group" aria-label="Tools">
   <p class="site-footer__heading">Tools</p>
-  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features.html">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/pricing.html">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
 </nav>
 <nav class="site-footer__group" aria-label="Explore">
   <p class="site-footer__heading">Explore</p>
@@ -196,11 +188,11 @@
     </div>
   </div>
 </footer>
-  <script src="/assets/js/config.js?v=78156bad7a"></script>
-  <script src="/assets/js/app.js?v=d12ff27b5a"></script>
-  <script src="/assets/js/consent.js"></script>
-  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
+  <script src="/assets/optimized/js/config.cbb669b0dfd9.js"></script>
+  <script src="/assets/optimized/js/app.d1008e11f2b7.js"></script>
+  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
+  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
 
-<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
+<script src="/assets/optimized/js/app-nudge.f538f408021a.js" defer></script>
 </body>
 </html>
