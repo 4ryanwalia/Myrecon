@@ -185,9 +185,13 @@
     if (!workerPromise) {
       workerPromise = (async () => {
         if (!root.Tesseract) await loadScript(`${VENDOR}/tesseract.min.js`);
+        // Same SIMD probe tesseract.js uses. The separate .js + .wasm core is
+        // used because the .wasm.js build fetches a data: URL that CSP blocks.
+        const simd = WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]));
         return root.Tesseract.createWorker('eng', 1, {
           workerPath: `${VENDOR}/worker.min.js`,
-          corePath: `${VENDOR}/core`,
+          workerBlobURL: false,
+          corePath: `${VENDOR}/tesseract-core-${simd ? 'simd-' : ''}lstm.js`,
           langPath: `${VENDOR}/lang`,
           cacheMethod: 'none',
           logger: (m) => onProgress && onProgress(m),
