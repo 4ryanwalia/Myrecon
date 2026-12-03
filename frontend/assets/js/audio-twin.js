@@ -194,7 +194,8 @@
   function webUrl(u) {
     try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; }
   }
-  const CONFIDENCE = { high: 'Account found', medium: 'Possible match', low: 'Unconfirmed' };
+  // Same caveat as the homepage cards: a matching handle is not a person.
+  const CONFIDENCE = { high: 'Account found · not proof it is them', medium: 'Possible match · identity unverified', low: 'Unconfirmed' };
   // Some platforms' meta text arrives entity-encoded ("world&#x27;s"). Parsed
   // in an inert document and read back as text, so it is never markup here.
   function plain(value) {
@@ -268,7 +269,7 @@
       found: add,
       locked(count) {
         more.hidden = !(count > 0);
-        more.textContent = `+${count} more found. Shown at the end.`;
+        more.textContent = `+${count} more found so far.`;
       },
       complete(data) {
         const res = data.results || {};
