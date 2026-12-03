@@ -130,6 +130,7 @@ test('public short links take both slash forms directly to the canonical host', 
     '/teamwork': '/contact.html',
     '/exif-viewer': '/exif-viewer.html',
     '/email-header-analyzer': '/email-header-analyzer.html',
+    '/spotify-audio-twin-finder': '/spotify-audio-twin-finder.html',
   };
   const sitemap = fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8');
   const hostRedirect = config.redirects.findIndex(rule => rule.has?.some(condition => condition.type === 'host'));

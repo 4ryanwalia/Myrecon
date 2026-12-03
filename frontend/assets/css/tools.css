@@ -32,3 +32,33 @@
 .exif-thumb figcaption { font-size: .88rem; color: var(--text-dim); }
 .exif-xmp { max-height: 320px; overflow: auto; white-space: pre-wrap; font-size: .8rem; }
 @media (max-width: 520px) { .hdr-summary { grid-template-columns: 1fr; } .hdr-report { padding: 14px; } }
+/* Spotify Audio Twin finder (spotify-audio-twin-finder.html) */
+.twin-form { max-width: 760px; }
+.twin-form fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; margin: 0 0 6px; padding: 14px 16px 16px; border: 1px solid var(--border); border-radius: 12px; }
+.twin-form legend { padding: 0 6px; font-weight: 700; }
+.twin-form .twin-field { display: grid; gap: 6px; min-width: 0; }
+.twin-form .twin-field--wide { grid-column: 1 / -1; }
+.twin-form input, .twin-form select { width: 100%; min-width: 0; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: inherit; font: inherit; }
+.twin-form select option { color: #111; }
+.twin-form input:focus-visible, .twin-form select:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.twin-form .twin-hint { margin: 0; font-size: .86rem; color: var(--text-dim); }
+.twin-form button[type="submit"] { justify-self: start; }
+#audio-twin-result { max-width: 760px; }
+.twin-code { margin: 20px 0; padding: 20px; border: 1px solid var(--border); border-radius: 14px; text-align: center; }
+.twin-code__label { margin: 0; font-size: .9rem; color: var(--text-dim); }
+.twin-code__value { margin: 4px 0 10px; font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 800; letter-spacing: .06em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.twin-code__note { margin: 12px auto 0; max-width: 560px; font-size: .88rem; color: var(--text-dim); }
+.twin-block { margin: 16px 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; }
+.twin-block h3 { margin: 0 0 8px; font-size: 1.02rem; }
+.twin-text { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.twin-opener { padding: 10px 0; border-top: 1px solid var(--border); }
+.twin-opener:first-of-type { border-top: 0; }
+.twin-copy { min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.twin-copy:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.twin-links { columns: 2; padding-left: 18px; }
+.twin-error { padding: 10px 14px; border-left: 3px solid #c0392b; margin: 14px 0; }
+.twin-error p { margin: 4px 0; }
+.twin-steps { counter-reset: twin; list-style: none; padding-left: 0 !important; display: grid; gap: 12px; }
+.twin-steps li { counter-increment: twin; position: relative; padding: 14px 16px 14px 58px; border: 1px solid var(--border); border-radius: 12px; }
+.twin-steps li::before { content: counter(twin); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); display: grid; place-items: center; font-weight: 700; }
+@media (max-width: 620px) { .twin-form fieldset { grid-template-columns: 1fr; } .twin-links { columns: 1; } }
