@@ -29,6 +29,7 @@ def test_blocked_main_probe_found_through_profile_page_title():
     sweep = sweep_with("nasa", [reply(429), reply(200, page)])
     result = sweep.probe(INSTAGRAM)
     assert result["verdict"] == "found"
+    assert result["display_name"] == "NASA"
     assert sweep.session.get.call_args.kwargs["headers"]["User-Agent"].startswith("MyRecon/")
 
 

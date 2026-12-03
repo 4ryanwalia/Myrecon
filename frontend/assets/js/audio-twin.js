@@ -320,7 +320,19 @@
     const spLink = () => link('Open on Spotify ↗', spotifyUrl(handle), 'twin-pin__btn');
     if (spotifyOnly) pinRow(spSlot, 'Spotify', 'checking', 'Checking Spotify…');
     else pinRow(igSlot, 'Instagram', 'checking', 'Checking Instagram…');
-    const showSpotify = (r) => { spCard = r; spDone = true; spSlot.hidden = false; spSlot.replaceChildren(hitCard(r)); };
+    // Spotify can show several cards: the handle itself as a username, plus
+    // accounts whose display name matches (found through web search).
+    const spUrls = new Set();
+    const showSpotify = (r) => {
+      const key = (webUrl(r.url) || '').replace(/\/intl-[a-z-]+\//i, '/').replace(/\/$/, '').toLowerCase();
+      if (!key || spUrls.has(key)) return;
+      if (!spUrls.size) spSlot.replaceChildren();
+      spUrls.add(key);
+      spCard = spCard || r;
+      spDone = true;
+      spSlot.hidden = false;
+      spSlot.append(hitCard(r));
+    };
 
     const add = (r) => {
       if (!r) return;
@@ -343,7 +355,7 @@
         'Not confirmed from here. One tap checks it yourself:',
         [link(`Open @${handle} on Instagram ↗`, `https://www.instagram.com/${encodeURIComponent(handle)}/`, 'twin-pin__btn'), note]);
     };
-    const total = () => seen.size + (igCard ? 1 : 0) + (spCard ? 1 : 0);
+    const total = () => seen.size + (igCard ? 1 : 0) + spUrls.size;
 
     return {
       progress(ev) {
@@ -352,6 +364,24 @@
         status.textContent = `${pct}% · ${total() ? `${total()} found so far` : 'checking public profile pages'}`;
       },
       found: add,
+      // Accounts whose Spotify display name matches the handle, from a
+      // "site:open.spotify.com <handle>" web search checked against Spotify's
+      // own profile page. Shown only when found; silent otherwise.
+      spotifyNamed(result) {
+        // Search engines sometimes refuse our server. Then the visitor can run
+        // the same search in one tap; this is not a claim either way.
+        if ((!result || result.status === 'unavailable') && !spUrls.size) {
+          spSlot.hidden = false;
+          const q = new URLSearchParams({ q: `site:open.spotify.com ${handle}` }).toString();
+          pinRow(spSlot, 'Spotify', 'manual', 'Spotify accounts are found by display name. Our search was busy, so run it yourself:',
+            [link(`Search Spotify for ${handle} ↗`, `https://www.google.com/search?${q}`, 'twin-pin__btn')]);
+          return;
+        }
+        (result && Array.isArray(result.profiles) ? result.profiles : []).forEach((p) => showSpotify({
+          platform: 'Spotify', url: p.url, display_name: p.display_name, profile_pic_url: p.image,
+          confidence: String(p.display_name || '').toLowerCase() === handle.toLowerCase() ? 'high' : 'medium',
+        }));
+      },
       locked(count) {
         more.hidden = !(count > 0);
         more.textContent = `+${count} more found so far.`;
@@ -359,7 +389,10 @@
       // The Spotify check runs beside the sweep; a visible Spotify card from
       // the sweep wins, since it can carry a name and photo.
       spotify(result) {
-        if (spCard) return;
+        if (spCard && !spotifyOnly) {
+          if (result && result.verdict === 'found') showSpotify({ platform: 'Spotify', url: webUrl(result.url) || spotifyUrl(handle), confidence: 'high' });
+          return;
+        }
         spDone = true;
         const verdict = result && result.verdict;
         if (verdict === 'found') {
@@ -471,6 +504,25 @@
     return { verdict: 'busy' };
   }
 
+  // Most Spotify usernames are random IDs, so the account is found by display
+  // name instead (backend /api/spotify-lookup). Any failure is silent.
+  async function findSpotifyByName(name, signal) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const res = await fetch(`${API_BASE}/api/spotify-lookup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ handle: name }),
+        signal,
+      });
+      if (res.status === 503 && attempt === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 4000));
+        continue;
+      }
+      return res.ok ? res.json() : null;
+    }
+    return null;
+  }
+
   async function readScan(v, body, jobId, signal, onJob) {
     let res;
     try {
@@ -550,6 +602,7 @@
     const { ctl, done, why } = startRun();
     const timer = setTimeout(() => ctl.abort('timeout'), 240000);
     checkSpotify(handle, ctl.signal).then((r) => v.spotify(r), () => {});
+    findSpotifyByName(handle, ctl.signal).then((r) => v.spotifyNamed(r), () => { if (!ctl.signal.aborted) v.spotifyNamed(null); });
     // source: this page's scans are free, unlimited, show every card and run
     // first on the dedicated Audio Twin worker (backend scan lane "twin").
     const body = { username: query, deep: false, scope: 'standard', source: 'audio_twin',

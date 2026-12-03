@@ -291,6 +291,14 @@ def _profile_object_in(body, handle, fields):
     return has_handle and any(f in body for f in fields)
 
 
+def _instagram_name(title):
+    """'NASA (&#064;nasa) &#x2022; Instagram photos and videos' -> 'NASA'."""
+    if not title:
+        return title
+    name = re.sub(r"\s*\(\s*@[^)]*\).*$", "", html.unescape(title)).strip()
+    return name or None
+
+
 def _title_names_handle(peek, title, handle):
     m = OG_TITLE_RE.search(peek)
     og_title = m.group(1) if m else ""
@@ -544,7 +552,8 @@ class Sweep:
             if _title_names_handle(peek, title, h) or _profile_object_in(peek, handle, INSTAGRAM_PROFILE_FIELDS):
                 return self._hit(p, FOUND, url, code, "high", "profile_markup",
                                  avatar=_avatar_from(raw, url) or _avatar_from_json(raw, url),
-                                 name=_display_name_in(raw, p["name"]))
+                                 name=_instagram_name(_display_name_in(raw, p["name"])
+                                                     or (TITLE_RE.search(raw) or [None, None])[1]))
         return None
 
     def _probe_one(self, p):  # noqa: C901 - mirrors the Kotlin one branch at a time
