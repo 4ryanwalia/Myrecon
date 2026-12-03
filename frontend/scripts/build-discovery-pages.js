@@ -4,7 +4,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const site = 'https://www.myrecon.xyz';
 
-function buildDiscoveryPage({ title, description, keywords, url, outFileName, crumbLabel, questions, bodyHtml, videoObject, webApplication, modifiedAt = '2026-10-18' }) {
+function buildDiscoveryPage({ title, description, keywords, url, outFileName, crumbLabel, questions, bodyHtml, videoObject, webApplication, bodyClass, modifiedAt = '2026-10-18' }) {
   let html = fs.readFileSync(path.join(root, 'about.html'), 'utf8');
   html = html.replace(/<title>.*?<\/title>/s, `<title>${title.replace(/&/g, '&amp;')}</title>`);
   html = html.replace(/(<meta\b[^>]*(?:name="(?:description|twitter:description)"|property="og:description")[^>]*content=")[^"]*/g, `$1${description}`);
@@ -89,6 +89,7 @@ function buildDiscoveryPage({ title, description, keywords, url, outFileName, cr
   const discoveryCss = /\/assets\/(?:optimized\/)?css\/discovery(?:\.[a-f0-9]{12})?\.css/.test(html) ? '' : '<link rel="stylesheet" href="/assets/css/discovery.css">\n';
   html = html.replace('</head>', `${discoveryCss}<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>\n</head>`);
   html = html.replace(/<main\b[^>]*>.*?<\/main>/s, bodyHtml);
+  if (bodyClass) html = html.replace(/<body\b([^>]*)>/i, (all, attrs) => (/\bclass=/.test(attrs) ? all : `<body${attrs} class="${bodyClass}">`));
 
   // Replace heavy search application with lightweight editorial shell
   html = html.replace(/<script\b[^>]*src="[^"]*\/(?:assets\/(?:optimized\/)?js\/)?app(?:\.[a-f0-9]{12})?\.js(?:\?[^"]*)?"[^>]*><\/script>/gi, '<script src="/assets/js/editorial-shell.js" defer></script>');
@@ -114,7 +115,13 @@ function buildDiscoveryPage({ title, description, keywords, url, outFileName, cr
     html = html.replace(/<\/body>/i, '  <script src="/assets/js/audio-twin.js" defer></script>\n</body>');
   }
 
-  if (/id="(?:header-analyzer-form|exif-form|audio-twin-form)"/.test(bodyHtml) && !/\/assets\/css\/tools\.css/.test(html)) {
+  // The Audio Twin page themes the whole page, chrome included, from its own
+  // stylesheet so nothing leaks into the other tool pages.
+  if (/id="audio-twin-form"/.test(bodyHtml) && !/\/assets\/css\/audio-twin\.css/.test(html)) {
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/audio-twin.css">\n</head>');
+  }
+
+  if (/id="(?:header-analyzer-form|exif-form)"/.test(bodyHtml) && !/\/assets\/css\/tools\.css/.test(html)) {
     html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/tools.css">\n</head>');
   }
 
@@ -934,8 +941,13 @@ buildDiscoveryPage({
 // any search for a stranger from city/age/star sign: that unmasks someone
 // Spotify kept anonymous (same reason as the refused stalking pages). Never
 // change either code (salts audiotwin-2026-v1/v2, normCity, normArtist, field
-// order, sort): codes people already posted would stop matching. The Wrapped
-// look is our own (.twin-page in tools.css): no Spotify logo, green or fonts.
+// order, sort): codes people already posted would stop matching.
+// Option 1 ("Already have their username?") only takes a handle the visitor
+// TYPES, one the twin shared with them, and hands it to the existing username
+// sweep (/#tool=username&q=). Never derive or suggest a handle from card
+// details. The Wrapped look is our own and themes the whole page, chrome
+// included (body.twin-body, assets/css/audio-twin.css): no Spotify logo, green
+// or fonts. The footer is themed, not removed: it carries the legal links.
 // Facts come from Spotify's newsroom post (2 Dec 2026, including its Audio
 // Twin demo animation) and help pages read on 3 Dec 2026.
 const twinSigns = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
@@ -954,7 +966,8 @@ const twinQuestions = [
   ['Why don\'t I have an Audio Twin in my Wrapped?', 'Spotify says you need to be 18 or older and must match with a twin in another country. If either is not true for you, the Audio Twin story does not appear.'],
   ['How do I start a Spotify Blend with my twin?', 'You need to reach your twin first, because a Blend works by invite link. On mobile, go to Your Library, tap the plus icon, choose Blend, tap Invite and send the link. You can invite up to 10 friends to a Blend, and anyone can leave it later from the three-dot menu.'],
   ['What should I say when I find my Spotify Twin?', `Keep it light and about the music. For example: "${twinOpeners[0]}" or "${twinOpeners[3]}" The match code tool gives you four openers that use your shared artists.`],
-  ['Are my Audio Twin screenshots uploaded?', 'No. The page reads the text in your screenshots on your own device, with a reader that downloads once (about 5 MB) and runs in your browser tab. The images and the details never leave your phone or computer.'],
+  ['Are my Audio Twin screenshots uploaded?', 'No. The page reads the text in your screenshots on your own device, with a reader that downloads once (about 5 MB) and runs in your browser tab. The images, the card details and your match codes never leave your phone or computer.'],
+  ['Can I search my Audio Twin\'s username?', 'Only if your twin gives it to you: Spotify never shows it. Once your twin has shared a handle, for example in a reply to your post or a DM, the username check shows where that exact handle has a public profile, so you can make sure it is really them before you chat. The handle is sent to MyRecon, which checks public profile pages; the person is not notified, and private details are never shown.'],
   ['Can an Audio Twin finder website reveal who my twin is?', 'No. Spotify has not released any way to see who your twin is, and no outside site can see Spotify\'s matches. A site that claims to pull a username from the card is guessing. Sites where twins post their own details only work if both people join, and they cannot prove the person is really your twin.'],
 ];
 
@@ -964,11 +977,32 @@ const twinBody = `<main id="main" class="container prose discovery-page twin-pag
     <div class="twin-stage__glow" aria-hidden="true"><span></span><span></span><span></span></div>
     <p class="twin-sticker" aria-hidden="true">Wrapped 2026 edition</p>
     <h1><span class="twin-h1-top">Spotify Audio Twin finder:</span> <span class="twin-h1-big">find your twin</span> <span class="twin-h1-sub">the opt-in way</span></h1>
-    <p class="sub">Spotify matched you with someone in another country who listens just like you, then kept them anonymous. No site can look your twin up. What you can do is make it easy for them to find you: drop in your two Audio Twin screenshots, get match codes your twin gets too, and post them.</p>
+    <p class="sub">Spotify matched you with someone in another country who listens just like you, then kept them anonymous. No site can look your twin up from the card. Pick your route: check a username your twin already gave you, or make match codes so they can find you.</p>
+    <p class="twin-fanmade">Fan-made by MyRecon. Not affiliated with Spotify.</p>
+
+    <div class="twin-options">
+      <section class="twin-option twin-option--handle" aria-labelledby="twin-opt-handle">
+        <p class="twin-card__step">Option 1</p>
+        <h2 id="twin-opt-handle" class="twin-card__title">Already have their username?</h2>
+        <p>The card never shows one, but if your twin answered your post, sent a DM or shared their handle, check it is really them before you chat. MyRecon shows where that exact handle has a public profile: 100 platforms free, 560+ with a free account.</p>
+        <form id="twin-handle-form" class="twin-handle-form" autocomplete="off">
+          <label for="twin-handle-q">Their username</label>
+          <div class="twin-handle-row"><input id="twin-handle-q" name="q" maxlength="100" autocapitalize="none" spellcheck="false" placeholder="their_handle" required><button type="submit" class="twin-go">Search platforms</button></div>
+        </form>
+        <div id="twin-handle-direct" class="twin-handle-direct" hidden></div>
+        <p class="twin-hint">The handle is sent to MyRecon, which checks public profile pages. They are not notified (<a href="/guides/does-a-username-search-notify-them.html">how that works</a>). Instagram often blocks automated checks, so use the direct links too.</p>
+      </section>
+      <a class="twin-option twin-option--codes" href="#twin-step-1">
+        <span class="twin-card__step">Option 2</span>
+        <span class="twin-card__title">Only have the cards?</span>
+        <span>Drop in your Audio Twin screenshots and get match codes your twin gets too. Post them, and if your twin does the same, you find each other.</span>
+        <span class="twin-option__cta">Start with your screenshots</span>
+      </a>
+    </div>
 
     <form id="audio-twin-form" class="twin-form" autocomplete="off" aria-describedby="twin-privacy">
-      <div class="twin-card twin-card--upload">
-        <p class="twin-card__step">Step 1</p>
+      <div id="twin-step-1" class="twin-card twin-card--upload">
+        <p class="twin-card__step">Option 2, step 1</p>
         <h2 class="twin-card__title">Drop in your Audio Twin screenshots</h2>
         <label class="twin-drop" for="twin-shots">
           <span class="twin-drop__big">Choose screenshots</span>
@@ -1013,7 +1047,7 @@ const twinBody = `<main id="main" class="container prose discovery-page twin-pag
         <button type="submit" class="twin-go">Make my match codes</button>
       </div>
     </form>
-    <p id="twin-privacy" class="twin-privacy">Screenshots are read on your device and never uploaded. Nothing you type is sent to MyRecon or anyone else, and nothing is saved. This tool never searches for a person: it only helps two people who both choose to post. MyRecon is not affiliated with Spotify; Spotify and Wrapped are trademarks of Spotify AB.</p>
+    <p id="twin-privacy" class="twin-privacy">Option 2 runs entirely on your device: screenshots, card details and match codes are never uploaded or saved. Only Option 1 sends anything, the username you type, to MyRecon to check public profile pages. Nothing here searches for a person from their card: the codes only help two people who both choose to post. MyRecon is not affiliated with Spotify; Spotify and Wrapped are trademarks of Spotify AB.</p>
     <div id="audio-twin-result" aria-live="polite"></div>
   </div>
 
@@ -1114,6 +1148,7 @@ buildDiscoveryPage({
   crumbLabel: 'Spotify Audio Twin finder',
   questions: twinQuestions,
   bodyHtml: twinBody,
+  bodyClass: 'twin-body',
   webApplication: {
     '@type': 'WebApplication',
     name: 'MyRecon Spotify Audio Twin finder',

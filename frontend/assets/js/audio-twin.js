@@ -125,6 +125,54 @@
   if (typeof document === 'undefined') return;
   root.AudioTwin = api;
 
+  // ---- Option 1: a username the twin shared --------------------------------
+  // Only ever a handle the visitor typed. It goes to the existing username
+  // sweep; the direct links are opened by the visitor's own browser.
+  const handleForm = document.getElementById('twin-handle-form');
+  const handleDirect = document.getElementById('twin-handle-direct');
+  function handleFrom(value) {
+    let v = String(value || '').trim();
+    const url = v.match(/^(?:https?:\/\/)?(?:www\.)?[a-z0-9.-]+\.[a-z]{2,}\/(?:@)?([^/?#\s]+)/i);
+    if (url) v = url[1];
+    return v.replace(/^@+/, '').slice(0, 60);
+  }
+  if (handleForm) {
+    const input = handleForm.elements.q;
+    const renderDirect = () => {
+      if (!handleDirect) return;
+      const h = handleFrom(input.value);
+      handleDirect.replaceChildren();
+      if (!/^[A-Za-z0-9._-]{2,30}$/.test(h)) { handleDirect.hidden = true; return; }
+      const enc = encodeURIComponent(h);
+      handleDirect.append(document.createTextNode('Or open it yourself: '));
+      [
+        ['Instagram', `https://www.instagram.com/${enc}/`],
+        ['TikTok', `https://www.tiktok.com/@${enc}`],
+        ['X', `https://x.com/${enc}`],
+        ['Threads', `https://www.threads.net/@${enc}`],
+        ['Reddit', `https://www.reddit.com/user/${enc}/`],
+      ].forEach(([name, href], i) => {
+        if (i) handleDirect.append(document.createTextNode(' · '));
+        const a = document.createElement('a');
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = name;
+        handleDirect.append(a);
+      });
+      handleDirect.hidden = false;
+    };
+    input.addEventListener('input', renderDirect);
+    handleForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const raw = String(input.value || '').trim();
+      const q = /^https?:\/\//i.test(raw) ? raw : raw.replace(/^@+/, '');
+      if (!q) return;
+      root.MyReconAnalytics?.toolCtaSubmit?.('username', 'audio_twin');
+      root.location.assign(`/#${new URLSearchParams({ tool: 'username', q }).toString()}`);
+    });
+  }
+
   // ---- Page wiring ----------------------------------------------------------
   const form = document.getElementById('audio-twin-form');
   const out = document.getElementById('audio-twin-result');
