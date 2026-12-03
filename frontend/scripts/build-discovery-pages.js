@@ -4,7 +4,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const site = 'https://www.myrecon.xyz';
 
-function buildDiscoveryPage({ title, description, keywords, url, outFileName, crumbLabel, questions, bodyHtml, videoObject, webApplication, bodyClass, modifiedAt = '2026-10-18' }) {
+function buildDiscoveryPage({ title, description, keywords, url, outFileName, crumbLabel, questions, bodyHtml, videoObject, webApplication, bodyClass, ogImage, modifiedAt = '2026-10-18' }) {
   let html = fs.readFileSync(path.join(root, 'about.html'), 'utf8');
   html = html.replace(/<title>.*?<\/title>/s, `<title>${title.replace(/&/g, '&amp;')}</title>`);
   html = html.replace(/(<meta\b[^>]*(?:name="(?:description|twitter:description)"|property="og:description")[^>]*content=")[^"]*/g, `$1${description}`);
@@ -12,6 +12,15 @@ function buildDiscoveryPage({ title, description, keywords, url, outFileName, cr
   html = html.replace(/https:\/\/www\.myrecon\.xyz\/about\.html/g, url);
   html = html.replace(/(<meta\b[^>]*name="robots"[^>]*content=")[^"]*/g, '$1index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
   html = html.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>.*?<\/script>/gs, '');
+
+  // A page-specific link preview (og/twitter image). The site banner is the
+  // fallback. A new filename makes WhatsApp, X and Facebook fetch it fresh.
+  if (ogImage) {
+    const img = `${site}${ogImage.src}`;
+    html = html.replace(/(<meta\b[^>]*(?:property="og:image"|name="twitter:image")[^>]*content=")[^"]*/g, (all, head) => `${head}${img}`);
+    html = html.replace(/(<meta\b[^>]*(?:property="og:image:alt"|name="twitter:image:alt")[^>]*content=")[^"]*/g, (all, head) => `${head}${ogImage.alt}`);
+    html = html.replace(/(<meta\b[^>]*property="og:image:type"[^>]*content=")[^"]*/g, (all, head) => `${head}${ogImage.type}`);
+  }
 
   if (!html.includes('property="og:locale"')) {
     html = html.replace(/(<meta\b[^>]*property="og:site_name"[^>]*>)/, '$1\n  <meta property="og:locale" content="en_US">');
@@ -1156,10 +1165,16 @@ buildDiscoveryPage({
   questions: twinQuestions,
   bodyHtml: twinBody,
   bodyClass: 'twin-body',
+  ogImage: {
+    src: '/assets/img/og-audio-twin-2026.jpg',
+    type: 'image/jpeg',
+    alt: 'Spotify Audio Twin finder by MyRecon: find your twin the opt-in way. Free, not affiliated with Spotify.',
+  },
   webApplication: {
     '@type': 'WebApplication',
     name: 'MyRecon Spotify Audio Twin finder',
     url: `${site}/spotify-audio-twin-finder.html`,
+    image: `${site}/assets/img/og-audio-twin-2026.jpg`,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Any',
     isAccessibleForFree: true,
