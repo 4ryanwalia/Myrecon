@@ -967,7 +967,7 @@ const twinQuestions = [
   ['How do I start a Spotify Blend with my twin?', 'You need to reach your twin first, because a Blend works by invite link. On mobile, go to Your Library, tap the plus icon, choose Blend, tap Invite and send the link. You can invite up to 10 friends to a Blend, and anyone can leave it later from the three-dot menu.'],
   ['What should I say when I find my Spotify Twin?', `Keep it light and about the music. For example: "${twinOpeners[0]}" or "${twinOpeners[3]}" The match code tool gives you four openers that use your shared artists.`],
   ['Are my Audio Twin screenshots uploaded?', 'No. The page reads the text in your screenshots on your own device, with a reader that downloads once (about 5 MB) and runs in your browser tab. The images, the card details and your match codes never leave your phone or computer.'],
-  ['Can I search my Audio Twin\'s username?', 'Only if your twin gives it to you: Spotify never shows it. Once your twin has shared a handle, for example in a reply to your post or a DM, the username check shows where that exact handle has a public profile, so you can make sure it is really them before you chat. The handle is sent to MyRecon, which checks public profile pages; the person is not notified, and private details are never shown.'],
+  ['Can I search my Audio Twin\'s username?', 'Only if your twin gives it to you: Spotify never shows it. Once your twin has shared a handle, for example in a reply to your post or a DM, Option 1 on this page checks 100 platforms for a public profile with that exact handle, so you can make sure it is really them before you chat. The handle is sent to MyRecon, which checks public profile pages; the person is not notified, and private details are never shown.'],
   ['Can an Audio Twin finder website reveal who my twin is?', 'No. Spotify has not released any way to see who your twin is, and no outside site can see Spotify\'s matches. A site that claims to pull a username from the card is guessing. Sites where twins post their own details only work if both people join, and they cannot prove the person is really your twin.'],
 ];
 
@@ -984,13 +984,13 @@ const twinBody = `<main id="main" class="container prose discovery-page twin-pag
       <section class="twin-option twin-option--handle" aria-labelledby="twin-opt-handle">
         <p class="twin-card__step">Option 1</p>
         <h2 id="twin-opt-handle" class="twin-card__title">Already have their username?</h2>
-        <p>The card never shows one, but if your twin answered your post, sent a DM or shared their handle, check it is really them before you chat. MyRecon shows where that exact handle has a public profile: 100 platforms free, 560+ with a free account.</p>
+        <p>The card never shows one, but if your twin answered your post, sent a DM or shared their handle, check it is really them before you chat. MyRecon checks 100 platforms right here for a public profile with that exact handle. Free, no account needed.</p>
         <form id="twin-handle-form" class="twin-handle-form" autocomplete="off">
           <label for="twin-handle-q">Their username</label>
           <div class="twin-handle-row"><input id="twin-handle-q" name="q" maxlength="100" autocapitalize="none" spellcheck="false" placeholder="their_handle" required><button type="submit" class="twin-go">Search platforms</button></div>
         </form>
         <div id="twin-handle-direct" class="twin-handle-direct" hidden></div>
-        <p class="twin-hint">The handle is sent to MyRecon, which checks public profile pages. They are not notified (<a href="/guides/does-a-username-search-notify-them.html">how that works</a>). Instagram often blocks automated checks, so use the direct links too.</p>
+        <p class="twin-hint">The handle is sent to MyRecon, which checks public profile pages. They are not notified (<a href="/guides/does-a-username-search-notify-them.html">how that works</a>). Up to 5 searches a day without an account. Instagram often blocks automated checks, so use the direct links too.</p>
       </section>
       <a class="twin-option twin-option--codes" href="#twin-step-1">
         <span class="twin-card__step">Option 2</span>
@@ -999,6 +999,7 @@ const twinBody = `<main id="main" class="container prose discovery-page twin-pag
         <span class="twin-option__cta">Start with your screenshots</span>
       </a>
     </div>
+    <section id="twin-scan" class="twin-scan" aria-label="Username search results" hidden></section>
 
     <form id="audio-twin-form" class="twin-form" autocomplete="off" aria-describedby="twin-privacy">
       <div id="twin-step-1" class="twin-card twin-card--upload">

@@ -115,6 +115,41 @@ body.twin-body :focus-visible { outline-color: var(--accent); }
 .twin-handle-row .twin-go { margin: 0; }
 .twin-handle-direct { font-weight: 600; color: var(--tw-ink); }
 .twin-page .twin-option a { color: #2a1590; font-weight: 800; }
+.twin-handle-row .twin-go:disabled { opacity: .6; cursor: progress; }
+
+/* ---- Option 1 results, streamed in place ------------------------------- */
+.twin-scan { margin: 0 0 26px; padding: clamp(18px, 3.5vw, 28px); border-radius: 26px; color: #fff; background: linear-gradient(150deg, var(--tw-violet), #b02cd6 55%, var(--tw-pink)); box-shadow: 0 18px 40px rgba(0, 0, 0, .28); scroll-margin-top: 90px; }
+.twin-scan.is-error { background: linear-gradient(150deg, #4a2a6e, #7a2850); }
+.twin-scan__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.twin-page .twin-scan__title { margin: 0; color: #fff; font-size: clamp(1.3rem, 3.6vw, 1.9rem); font-weight: 900; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.twin-scan__stop { padding: 8px 16px; border-radius: 999px; border: 2px solid #fff; background: transparent; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.twin-scan__stop:hover, .twin-scan__stop:focus-visible { background: #fff; color: var(--tw-violet); }
+.twin-scan__bar { height: 10px; margin: 14px 0 8px; border-radius: 999px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+.twin-scan__bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--tw-sun), var(--tw-cyan)); transition: width .4s ease; }
+.twin-scan__status { margin: 0 0 14px; color: rgba(255, 255, 255, .92); font-weight: 600; }
+.twin-scan__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.twin-scan__grid:empty { display: none; }
+.twin-hit { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border-radius: 18px; background: var(--tw-paper); color: var(--tw-ink); text-decoration: none; box-shadow: 0 8px 20px rgba(14, 10, 20, .22); animation: twin-pop .35s ease both; }
+.twin-page a.twin-hit, .twin-page a.twin-hit:hover { color: var(--tw-ink); text-decoration: none; }
+a.twin-hit { transition: transform .2s ease; }
+a.twin-hit:hover, a.twin-hit:focus-visible { transform: translateY(-3px); }
+.twin-hit__avatar { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: linear-gradient(135deg, var(--tw-sun), var(--tw-pink)); color: var(--tw-ink); font-weight: 900; }
+.twin-hit__avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.twin-hit__body { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.twin-hit__platform { font-weight: 900; }
+.twin-hit__name { font-weight: 700; overflow-wrap: anywhere; }
+.twin-hit__bio { font-size: .88rem; color: rgba(14, 10, 20, .75); overflow-wrap: anywhere; }
+.twin-hit__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+.twin-hit__tag { padding: 2px 9px; border-radius: 999px; font-size: .76rem; font-weight: 800; background: #ffe7a3; }
+.twin-hit__tag--high { background: #b8f5c9; }
+.twin-hit__tag--low { background: #e5dcef; }
+.twin-hit__open { flex: none; font-weight: 900; color: var(--tw-violet); }
+.twin-scan__more { margin: 14px 0 0; font-weight: 700; }
+.twin-scan__after { display: grid; gap: 6px; margin-top: 12px; }
+.twin-scan__after:empty { display: none; }
+.twin-scan__after p { margin: 0; color: rgba(255, 255, 255, .92); }
+.twin-page .twin-scan a:not(.twin-hit) { color: var(--tw-sun); font-weight: 800; }
+@keyframes twin-pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
 
 /* ---- Story-card form --------------------------------------------------- */
 .twin-form { display: grid; gap: 18px; margin-top: 8px; }
@@ -212,4 +247,7 @@ body.twin-body .site-footer__group a:hover, body.twin-body .site-footer__email:h
   body.twin-body::after { animation: none; }
   .twin-go, .twin-option--codes, body.twin-body .icon-btn svg { transition: none; }
   .twin-go:hover, .twin-option--codes:hover, body.twin-body #themeToggle:hover svg { transform: none; }
+  .twin-hit { animation: none; }
+  a.twin-hit, .twin-scan__bar i { transition: none; }
+  a.twin-hit:hover, a.twin-hit:focus-visible { transform: none; }
 }

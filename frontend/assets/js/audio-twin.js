@@ -10,7 +10,9 @@
 //
 // Screenshots are read on the device with a self-hosted Tesseract.js
 // (assets/vendor/tesseract), loaded only when a file is picked. Images and
-// typed details never leave the browser: no upload, beacon or storage call.
+// typed card details never leave the browser: no upload, beacon or storage
+// call. The one exception is Option 1: a username the visitor TYPES is sent
+// to MyRecon's username sweep. It is never derived from card details.
 //
 // FROZEN: never change the salts (audiotwin-2026-v1, audiotwin-2026-v2),
 // normCity, normArtist, the field order or the sort. Codes people already
@@ -127,7 +129,7 @@
 
   // ---- Option 1: a username the twin shared --------------------------------
   // Only ever a handle the visitor typed. It goes to the existing username
-  // sweep; the direct links are opened by the visitor's own browser.
+  // sweep, run on this page; the direct links are opened by the visitor.
   const handleForm = document.getElementById('twin-handle-form');
   const handleDirect = document.getElementById('twin-handle-direct');
   function handleFrom(value) {
@@ -168,9 +170,235 @@
       const raw = String(input.value || '').trim();
       const q = /^https?:\/\//i.test(raw) ? raw : raw.replace(/^@+/, '');
       if (!q) return;
+      renderDirect();
       root.MyReconAnalytics?.toolCtaSubmit?.('username', 'audio_twin');
-      root.location.assign(`/#${new URLSearchParams({ tool: 'username', q }).toString()}`);
+      runScan(q, handleFrom(raw) || q);
     });
+  }
+
+  // The scan runs on this page, through the same guest Quick sweep the
+  // homepage uses (POST /api/username/stream, NDJSON). The server decides
+  // what a guest may see: up to 5 cards plus a found Instagram, the rest only
+  // counted. Nothing from the response is written as HTML.
+  const scanBox = document.getElementById('twin-scan');
+  const API_BASE = root.MYRECON_API_BASE || root.MYRECON?.apiBase
+    || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:5000' : '');
+  let scanCtl = null;
+
+  function mk(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function webUrl(u) {
+    try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; }
+  }
+  const CONFIDENCE = { high: 'Account found', medium: 'Possible match', low: 'Unconfirmed' };
+  // Some platforms' meta text arrives entity-encoded ("world&#x27;s"). Parsed
+  // in an inert document and read back as text, so it is never markup here.
+  function plain(value) {
+    const text = String(value || '').trim();
+    if (!/&(?:#\d+|#x[\da-f]+|[a-z]+);/i.test(text)) return text;
+    return (new DOMParser().parseFromString(text, 'text/html').documentElement.textContent || '').trim();
+  }
+
+  function hitCard(r) {
+    const href = webUrl(r.url);
+    const card = mk(href ? 'a' : 'div', 'twin-hit');
+    if (href) Object.assign(card, { href, target: '_blank', rel: 'noopener nofollow noreferrer' });
+    const platform = r.platform || r.source || (href ? new URL(href).hostname : 'Profile');
+    const avatar = mk('span', 'twin-hit__avatar', platform.charAt(0).toUpperCase());
+    avatar.setAttribute('aria-hidden', 'true');
+    const pic = webUrl(r.profile_pic_url || r.avatar_url);
+    if (pic) {
+      const img = Object.assign(document.createElement('img'), { src: pic, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
+      img.addEventListener('error', () => img.remove());
+      avatar.append(img);
+    }
+    const body = mk('span', 'twin-hit__body');
+    body.append(mk('span', 'twin-hit__platform', platform));
+    const name = plain(r.display_name);
+    if (name && name !== platform) body.append(mk('span', 'twin-hit__name', name.slice(0, 80)));
+    const bio = plain(r.bio);
+    if (bio) body.append(mk('span', 'twin-hit__bio', bio.length > 120 ? `${bio.slice(0, 117)}...` : bio));
+    const conf = CONFIDENCE[r.confidence] ? r.confidence : 'medium';
+    const foot = mk('span', 'twin-hit__foot');
+    foot.append(mk('span', `twin-hit__tag twin-hit__tag--${conf}`, CONFIDENCE[conf]));
+    if (href) foot.append(mk('span', 'twin-hit__open', 'Open ↗'));
+    body.append(foot);
+    card.append(avatar, body);
+    return card;
+  }
+
+  function scanView(handle) {
+    scanBox.replaceChildren();
+    const head = mk('div', 'twin-scan__head');
+    const title = mk('h3', 'twin-scan__title', `Checking @${handle}`);
+    const stop = mk('button', 'twin-scan__stop', 'Stop');
+    stop.type = 'button';
+    stop.addEventListener('click', () => scanCtl?.abort('stopped'));
+    head.append(title, stop);
+    const bar = mk('div', 'twin-scan__bar');
+    const fill = mk('i');
+    bar.append(fill);
+    const status = mk('p', 'twin-scan__status', 'Starting the search…');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    const grid = mk('div', 'twin-scan__grid');
+    const more = mk('p', 'twin-scan__more');
+    more.hidden = true;
+    const after = mk('div', 'twin-scan__after');
+    scanBox.append(head, bar, status, grid, more, after);
+    scanBox.hidden = false;
+    const seen = new Set();
+    const add = (r) => {
+      if (!r) return;
+      const key = `${r.platform}|${r.url}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      grid.append(hitCard(r));
+    };
+    return {
+      progress(ev) {
+        const pct = Math.max(0, Math.min(100, Math.round(Number(ev.percent) || 0)));
+        fill.style.width = `${pct}%`;
+        status.textContent = `${pct}% · ${seen.size ? `${seen.size} found so far` : 'checking public profile pages'}`;
+      },
+      found: add,
+      locked(count) {
+        more.hidden = !(count > 0);
+        more.textContent = `+${count} more found. Shown at the end.`;
+      },
+      complete(data) {
+        const res = data.results || {};
+        const cards = ['profiles', 'documents', 'mentions'].flatMap((k) => (Array.isArray(res[k]) ? res[k] : []));
+        if (cards.length) { grid.replaceChildren(); seen.clear(); cards.forEach(add); }
+        fill.style.width = '100%';
+        stop.remove();
+        const total = Number(data.summary?.total) || seen.size;
+        title.textContent = total ? `@${handle}: ${total} public ${total === 1 ? 'profile' : 'profiles'}` : `@${handle}: nothing confirmed`;
+        status.textContent = total
+          ? 'Same handle on each of these. Open them and look for something that matches your card before you message.'
+          : 'No public profile with this exact handle on the platforms checked. Your twin may use a different handle on each app, so ask them.';
+        const hidden = Number(data.guest_preview?.hidden_cards) || 0;
+        more.replaceChildren();
+        more.hidden = !hidden;
+        if (hidden) {
+          more.append(`+${hidden} more ${hidden === 1 ? 'profile' : 'profiles'} with this handle. `);
+          const a = mk('a', '', 'See all with a free MyRecon account');
+          a.href = `/#${new URLSearchParams({ tool: 'username', q: handle }).toString()}`;
+          more.append(a);
+        }
+        after.replaceChildren();
+        if (data.partial) after.append(mk('p', '', 'Some platforms did not answer, so this list may be incomplete.'));
+        if (!cards.some((c) => c.platform === 'Instagram') && /^[A-Za-z0-9._]{1,30}$/.test(handle)) {
+          const p = mk('p', '', 'Instagram did not confirm from our server, which it often blocks. ');
+          const a = mk('a', '', `Open instagram.com/${handle}`);
+          Object.assign(a, { href: `https://www.instagram.com/${encodeURIComponent(handle)}/`, target: '_blank', rel: 'noopener noreferrer' });
+          p.append(a, ' to check yourself.');
+          after.append(p);
+        }
+        after.append(mk('p', '', 'The same handle can belong to different people. A real twin will usually mention Spotify, share music, or match the city on your card.'));
+      },
+      fail(message) {
+        stop.remove();
+        title.textContent = `@${handle}: search stopped`;
+        status.textContent = message;
+        scanBox.classList.add('is-error');
+      },
+    };
+  }
+
+  function scanError(status, data) {
+    if (data.code === 'guest_limit') return 'You have used today\'s free searches from this connection (5 a day). Use the direct links above, or try again tomorrow.';
+    if (/^scan_(queue_full|connections_full|busy)$/.test(data.code || '')) return 'MyRecon is busy right now. Try again in a minute.';
+    if (status === 400 && data.error) return data.error;
+    return data.error || `The search could not start (${status}). Try again.`;
+  }
+
+  async function readScan(body, jobId, signal, onJob) {
+    let res;
+    try {
+      res = await fetch(API_BASE + (jobId ? `/api/username/jobs/${jobId}/stream` : '/api/username/stream'), {
+        method: jobId ? 'GET' : 'POST',
+        headers: jobId ? {} : { 'Content-Type': 'application/json' },
+        body: jobId ? undefined : JSON.stringify(body),
+        signal,
+      });
+    } catch (error) {
+      if (signal.aborted) throw error;
+      throw Object.assign(new Error('Could not reach MyRecon. Check your connection, or use the direct links above.'), { final: !jobId });
+    }
+    if (!res.ok || !res.body) {
+      let data = {};
+      try { data = await res.json(); } catch {}
+      throw Object.assign(new Error(scanError(res.status, data)), { final: true });
+    }
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let result = null;
+    const line = (text) => {
+      text = text.trim();
+      if (!text) return;
+      let ev;
+      try { ev = JSON.parse(text); } catch { return; }
+      if (ev.type === 'job' && /^[a-f0-9]{32}$/.test(ev.job_id || '')) onJob(ev.job_id);
+      else if (ev.type === 'progress') view.progress(ev);
+      else if (ev.type === 'found' && ev.result) view.found(ev.result);
+      else if (ev.type === 'found_locked') view.locked(Number(ev.count) || 0);
+      else if (ev.type === 'complete') result = ev.data || {};
+      else if (ev.type === 'error') throw Object.assign(new Error(ev.error || 'The search could not complete. Try again.'), { final: true });
+    };
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        let nl;
+        while ((nl = buffer.indexOf('\n')) >= 0) { line(buffer.slice(0, nl)); buffer = buffer.slice(nl + 1); }
+      }
+      if (buffer) line(buffer);
+    } finally { reader.cancel().catch(() => {}); }
+    return result;
+  }
+
+  let view = null;
+  async function runScan(query, handle) {
+    if (!scanBox) return;
+    scanCtl?.abort('replaced');
+    const ctl = new AbortController();
+    scanCtl = ctl;
+    view = scanView(handle);
+    scanBox.classList.remove('is-error');
+    root.scrollTo({ top: scanBox.getBoundingClientRect().top + root.scrollY - 90, behavior: 'smooth' });
+    const timer = setTimeout(() => ctl.abort('timeout'), 240000);
+    const submit = handleForm?.querySelector('button[type="submit"]');
+    if (submit) submit.disabled = true;
+    const body = { username: query, deep: false, scope: 'standard',
+      request_id: root.crypto?.randomUUID?.() || `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`.padEnd(16, '0') };
+    let jobId = null;
+    try {
+      let data;
+      try {
+        data = await readScan(body, null, ctl.signal, (id) => { jobId = id; });
+      } catch (error) {
+        // Only a durable job can be resumed; the GET never starts or charges a new scan.
+        if (!jobId || ctl.signal.aborted || error.final) throw error;
+        data = await readScan(body, jobId, ctl.signal, () => {});
+      }
+      if (!data) throw new Error('The search did not finish. Try again.');
+      if (scanCtl === ctl) view.complete(data);
+    } catch (error) {
+      if (ctl.signal.reason === 'replaced') return;
+      view.fail(ctl.signal.reason === 'stopped' ? 'You stopped the search. Profiles found so far are still shown.'
+        : ctl.signal.reason === 'timeout' ? 'The search took too long. Try again in a minute.'
+        : error.message || 'The search could not complete. Try again.');
+    } finally {
+      clearTimeout(timer);
+      if (scanCtl === ctl) { scanCtl = null; if (submit) submit.disabled = false; }
+    }
   }
 
   // ---- Page wiring ----------------------------------------------------------
