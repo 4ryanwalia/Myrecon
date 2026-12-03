@@ -1,0 +1,24 @@
+/* Google Play reviews block. Plain visible text only: no rating schema, because Google
+   does not allow marking up ratings copied from another site. Source: content/play-reviews.html */
+.play-reviews{box-sizing:border-box;width:min(1100px,calc(100% - 40px));margin:40px auto;padding:28px;border:1px solid var(--border,#353535);border-radius:var(--radius-lg,14px);background:var(--surface,#1d1d1d);color:var(--text,#f2f2ee);font-family:var(--font,system-ui,sans-serif);text-align:left}
+.play-reviews__kicker{display:block;font-family:var(--mono,monospace);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mute,#a2a29c)}
+.play-reviews h2{font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:10px 0 12px;color:var(--text)}
+.play-reviews__score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0 0 6px;font-size:15px;color:var(--text-dim)}
+.play-reviews__score strong{font-size:28px;letter-spacing:-.02em;color:var(--text)}
+.play-reviews__stars,.play-reviews__rating{color:#d99a00;letter-spacing:2px}
+.play-reviews__stars{font-size:18px}
+.play-reviews__off{color:var(--border-strong,#555)}
+.play-reviews__note{margin:0;max-width:70ch;font-size:13px;line-height:1.6;color:var(--text-mute,#a2a29c)}
+.play-reviews__list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;list-style:none;margin:20px 0 16px;padding:0}
+.play-reviews__list li{margin:0;padding:0}
+.play-reviews figure{height:100%;box-sizing:border-box;margin:0;padding:16px;border:1px solid var(--border,#353535);border-radius:10px;background:var(--surface-2,#262626);display:flex;flex-direction:column;gap:10px}
+.play-reviews__rating{font-size:14px}
+.play-reviews blockquote{flex:1;margin:0;padding:0;border:0;font-style:normal}
+.play-reviews blockquote p{margin:0;font-size:15px;line-height:1.55;color:var(--text)}
+.play-reviews blockquote p::before{content:"\201C"}.play-reviews blockquote p::after{content:"\201D"}
+.play-reviews figcaption{font-size:12px;color:var(--text-mute,#a2a29c)}
+.play-reviews__foot{margin:0;font-size:13px;line-height:1.6;color:var(--text-dim)}
+.play-reviews__foot a{font-weight:650;white-space:nowrap}
+@media(max-width:650px){.play-reviews{padding:20px;margin:28px auto;width:calc(100% - 32px)}}
+/* Inside an article column the column already has gutters. */
+.prose .play-reviews{width:100%}
