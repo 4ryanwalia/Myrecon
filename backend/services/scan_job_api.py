@@ -193,7 +193,7 @@ def _handle(api, body, streaming):
             return responses.error("The scan queue is full. Please try again shortly.",
                                    status=429, code="scan_queue_full")
         except jobs.LaneBusy:
-            return responses.error("Your last search is still running. Wait for it to finish, then try again.",
+            return responses.error("Searches from your connection are still running. Wait a moment, then try again.",
                                    status=429, code="scan_in_progress")
     if existing["status"] == "admitting":
         try:

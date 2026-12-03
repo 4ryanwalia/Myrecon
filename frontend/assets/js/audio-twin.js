@@ -432,7 +432,7 @@
   }
 
   function scanError(status, data) {
-    if (data.code === 'scan_in_progress') return 'Your last search is still running. Wait for it to finish, then try again.';
+    if (data.code === 'scan_in_progress') return 'Searches from your connection are still running. Wait a moment, then try again.';
     if (data.code === 'guest_limit') return 'You have used today\'s free searches from this connection. Use the direct links above, or try again tomorrow.';
     if (/^scan_(queue_full|connections_full|busy)$/.test(data.code || '')) return 'MyRecon is busy right now. Try again in a minute.';
     if (status === 400 && data.error) return data.error;
@@ -555,6 +555,11 @@
     const body = { username: query, deep: false, scope: 'standard', source: 'audio_twin',
       request_id: root.crypto?.randomUUID?.() || `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`.padEnd(16, '0') };
     let jobId = null;
+    // Stop, a new search or the timeout ends only this tab's stream; cancel the
+    // server job too so it stops using a worker and the visitor's scan slots.
+    ctl.signal.addEventListener('abort', () => {
+      if (jobId) fetch(`${API_BASE}/api/username/jobs/${jobId}`, { method: 'DELETE', keepalive: true }).catch(() => {});
+    });
     try {
       let data;
       try {

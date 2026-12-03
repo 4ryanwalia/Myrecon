@@ -637,12 +637,14 @@ def test_general_worker_takes_twin_jobs_first(setup):
     assert jobs.claim("colab:general", versions())["id"] == "f" * 32
 
 
-def test_one_active_twin_scan_per_owner(setup):
-    jobs.reserve("1" * 32, "fixture", "standard", False, "guest-owner", None, None, "twin")
+def test_twin_scans_per_owner_are_capped(setup, monkeypatch):
+    monkeypatch.setattr(config, "SCAN_JOB_LIMIT", 8)
+    for n in range(jobs.LANE_ACTIVE_PER_OWNER):
+        jobs.reserve(str(n) * 32, "fixture", "standard", False, "guest-owner", None, None, "twin")
     with pytest.raises(jobs.LaneBusy):
-        jobs.reserve("2" * 32, "other", "standard", False, "guest-owner", None, None, "twin")
+        jobs.reserve("9" * 32, "other", "standard", False, "guest-owner", None, None, "twin")
     # A different visitor is not blocked.
-    jobs.reserve("3" * 32, "other", "standard", False, "someone-else", None, None, "twin")
+    jobs.reserve("8" * 32, "other", "standard", False, "someone-else", None, None, "twin")
 
 
 def test_worker_claim_rejects_unknown_lane(setup):

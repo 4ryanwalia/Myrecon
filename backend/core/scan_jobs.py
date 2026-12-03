@@ -188,6 +188,9 @@ def get(job_id):
 # Lanes: "twin" jobs come from the Spotify Audio Twin page. They run first on
 # every executor, and the dedicated twin worker (Colab slot 3) claims only them.
 LANES = ("twin",)
+# Guest owners are keyed by IP, and mobile carriers put many people behind one
+# address, so a few concurrent twin scans per owner are allowed, not one.
+LANE_ACTIVE_PER_OWNER = 3
 
 
 def reserve(job_id, username, scope, deep, owner, uid, guest_receipt_path=None, lane=None):
@@ -204,11 +207,11 @@ def reserve(job_id, username, scope, deep, owner, uid, guest_receipt_path=None, 
                      for j in current.values())
         if active >= config.SCAN_JOB_LIMIT or len(current) >= 256:
             raise Busy()
-        # Twin-lane scans are free and unlimited, so one at a time per owner
+        # Twin-lane scans are free and unlimited, so a cap of LANE_ACTIVE_PER_OWNER per owner
         # keeps a single visitor from filling the shared queue.
-        if lane in LANES and any(isinstance(j, dict) and j.get("lane") == lane
+        if lane in LANES and sum(isinstance(j, dict) and j.get("lane") == lane
                                  and j.get("owner") == owner and j.get("status") not in TERMINAL
-                                 for j in current.values()):
+                                 for j in current.values()) >= LANE_ACTIVE_PER_OWNER:
             raise LaneBusy()
         current[job_id] = {"id": job_id, "username": username, "scope": scope,
                            "deep": deep, "owner": owner, "uid": uid,
