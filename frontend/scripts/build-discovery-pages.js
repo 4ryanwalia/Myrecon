@@ -193,15 +193,15 @@ const usernameBody = fs.readFileSync(path.join(root, 'content/discovery/username
   .replace('<!-- faq -->', usernameQuestions.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join(''));
 
 buildDiscoveryPage({
-  title: 'Free Username Checker for 560+ Sites | MyRecon',
-  description: 'Run a free username checker across 560+ public platforms. See guest limits, verify live profile leads and test handle registration rules safely.',
+  title: 'Free Social Media Username Checker | MyRecon',
+  description: 'Check a username across 100 public sites for free without signing in. Open matching profiles at their source. A free account unlocks searches across 560+ sites.',
   keywords: 'username checker, free username checker, username lookup tool, social media username search, check username across platforms, find accounts by username, public profile search, osint username search',
   url: `${site}/username-checker.html`,
   outFileName: 'username-checker.html',
   crumbLabel: 'Username checker',
   questions: usernameQuestions,
   bodyHtml: usernameBody,
-  modifiedAt: '2026-11-29',
+  modifiedAt: '2026-12-03',
 });
 
 // 2. Free OSINT tool discovery page
@@ -994,7 +994,7 @@ const twinBody = `<main id="main" class="container prose discovery-page twin-pag
     <h1><span class="twin-h1-top">Spotify Audio Twin finder:</span> <span class="twin-h1-big">find your twin</span> <span class="twin-h1-sub">the opt-in way</span></h1>
     <div class="twin-answer" aria-labelledby="twin-direct-answer">
       <h2 id="twin-direct-answer" class="twin-answer__heading">Can I find my Spotify Audio Twin?</h2>
-      <p>To find your card, open Spotify on your phone and go to <strong>Home → Wrapped → Your Stories</strong> (<a href="/blog/spotify-audio-twin-not-showing.html">card missing?</a>). If you mean the person on the card, Spotify keeps their identity private. If both listeners want to connect, they can independently make a MyRecon match code and choose to post it. Searching that code may surface the other person’s post. Anyone who enters the same details can generate the same code.</p>
+      <p>To find your card, open Spotify on your phone and go to <strong>Home → Wrapped → Your Stories</strong> (<a href="/blog/spotify-audio-twin-not-showing.html">card missing?</a>). If you mean the person on the card, Spotify keeps their identity private. MyRecon generates an opt-in match code in your browser. Both listeners can choose to share their codes and compare cards. MyRecon stores no cards or codes, and a matching code alone cannot verify a Spotify pairing.</p>
       <div class="twin-quick-actions" role="group" aria-label="Choose your next step">
         <button type="button" id="twin-try-example" class="twin-quick-btn twin-quick-btn--primary">Try an example</button>
         <a href="#twin-step-1" class="twin-quick-btn">Make a code from your cards</a>
@@ -1075,12 +1075,6 @@ const twinBody = `<main id="main" class="container prose discovery-page twin-pag
     </form>
     <p id="twin-privacy" class="twin-privacy">Option 2 runs entirely on your device: screenshots, card details and match codes are never uploaded or saved. Only Option 1 sends anything, the username you type, to MyRecon to check public profile pages. Nothing here searches for a person from their card: the codes only help two people who both choose to post. MyRecon is not affiliated with Spotify; Spotify and Wrapped are trademarks of Spotify AB.</p>
     <div id="audio-twin-result" aria-live="polite"></div>
-    <noscript>
-      <div class="twin-block">
-        <h3>Worked example (no JavaScript required)</h3>
-        <p>A 27-year-old Aries in Pune and a 33-year-old Virgo in Munich who connect on Trueno and Kacey Musgraves both get artist code <strong>#TW35T3Q0</strong> and details code <strong>#AT7DVK7Z</strong>, regardless of which side enters the cards first. Enable JavaScript to generate your own codes locally, or read <a href="/blog/spotify-audio-twin-match-codes.html">how match codes work</a>.</p>
-      </div>
-    </noscript>
   </div>
 
   <section>
@@ -1090,6 +1084,8 @@ const twinBody = `<main id="main" class="container prose discovery-page twin-pag
       <li><strong>Get your match codes.</strong> The artist code comes from the two artists on the connection card, which your twin's card names too. The details code comes from both people's city, age and star sign. Both are sorted before they are made, so switching sides produces identical codes when the inputs match.</li>
       <li><strong>Post them and search them.</strong> Share the caption with #AudioTwin and your codes on TikTok, Instagram, Threads, X or Reddit, then search the codes. People who enter the same details can get the same code. Look for someone who has chosen to compare cards.</li>
     </ol>
+    <h3>Worked example with fictional listeners</h3>
+    <p>Two sample cards show Trueno and Kacey Musgraves, with a 27-year-old Aries in Pune and a 33-year-old Virgo in Munich. Either listener gets the same artist code <code>#TW35T3Q0</code> and details code <code>#AT7DVK7Z</code> if they enter the same information. Typing München instead keeps the artist code and changes the details code to <code>#ATCSJGN1</code>. <a href="/blog/spotify-audio-twin-match-codes.html">See the full match-code walkthrough</a>.</p>
     <p>The details code only matches if you both type the same cities, ages and star signs, and city spellings are the weak point (Munich or München). That is why the artist code leads, why both codes ignore accents, spaces and capitals, and why the caption repeats the details in words for anyone searching by city.</p>
   </section>
 
@@ -1178,7 +1174,7 @@ const twinBody = `<main id="main" class="container prose discovery-page twin-pag
 
 buildDiscoveryPage({
   title: 'Spotify Audio Twin Finder by MyRecon | Wrapped Match Codes',
-  description: 'Find your Spotify Audio Twin card in Wrapped, or make opt-in match codes on your device to see if your twin is looking too.',
+  description: 'Find your Audio Twin card in Spotify Wrapped 2026. MyRecon makes optional match codes on your device and never uploads your screenshots.',
   url: `${site}/spotify-audio-twin-finder.html`,
   outFileName: 'spotify-audio-twin-finder.html',
   modifiedAt: '2026-12-03',
