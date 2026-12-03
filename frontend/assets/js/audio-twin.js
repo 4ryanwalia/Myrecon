@@ -834,7 +834,7 @@
     const dCode = await detailsCode(me, twin);
     const aCode = artistA && normArtist(artistA) && normArtist(artistB) ? await artistCode(artistA, artistB) : null;
     const tags = aCode ? `#${aCode} #${dCode}` : `#${dCode}`;
-    const pageUrl = 'myrecon.xyz/spotify-audio-twin-finder';
+    const pageUrl = 'www.myrecon.xyz/spotify-audio-twin-finder.html';
     const hopLine = aCode ? ` We hop from ${artistA} to ${artistB}.` : '';
     const sharedLine = shared ? ` We share ${shared}.` : '';
     const extra = [listens && `listens ${listens.toLowerCase()}`, joined && `joined ${joined}`].filter(Boolean).join(', ');
@@ -864,7 +864,7 @@
 
     const search = el('div', { class: 'twin-block' });
     search.append(el('h3', {}, 'Check whether your twin already posted'));
-    search.append(el('p', {}, 'These open each site\'s own search for your code. A result only appears if your twin chose to post it.'));
+    search.append(el('p', {}, 'These open each site\'s own search for your code. Anyone who entered the same inputs can use the code. A matching post is an invitation to compare cards.'));
     const list = el('ul', { class: 'twin-links' });
     for (const code of [aCode, dCode].filter(Boolean)) {
       const lower = code.toLowerCase();
