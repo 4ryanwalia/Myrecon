@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -12,8 +12,8 @@
     "licence": "https://creativecommons.org/licenses/by/4.0/",
     "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
   },
-  "count": 66,
-  "total_accounts": 5965199769,
+  "count": 67,
+  "total_accounts": 5966883445,
   "breaches": [
     {
       "name": "BreachForums2026",
@@ -86,6 +86,102 @@
         "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
       ],
       "scale_line": null
+    },
+    {
+      "name": "LifeStance",
+      "title": "LifeStance",
+      "slug": "lifestance",
+      "url": "https://www.myrecon.xyz/breaches/lifestance.html",
+      "domain": "lifestance.com",
+      "breach_date": "2026-12-01",
+      "added_date": "2026-12-02T20:04:17Z",
+      "accounts": 1683676,
+      "data_classes": [
+        "Appointments",
+        "Customer feedback",
+        "Email addresses",
+        "Health insurance information",
+        "Names",
+        "Personal health data",
+        "Phone numbers",
+        "Support tickets",
+        "Survey results"
+      ],
+      "verified": true,
+      "sensitive": true,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/LifeStance.png",
+      "severity": 69,
+      "band": "Severe",
+      "data_provider": null,
+      "summary": "In December 2026, the Redwire ransomware group published data they claimed to have obtained from LifeStance Health. The group sent emails directly to patients of the mental and behavioural health services provider, claiming the company had not paid a ransom and directing recipients to a website where the data had been published. The data contained 1.7M unique email addresses belonging to patients…",
+      "story": {
+        "background": [
+          "In December 2026, the Redwire ransomware group published data they claimed to have obtained from LifeStance Health . The group sent emails directly to patients of the mental and behavioural health services provider, claiming the company had not paid a ransom and directing recipients to a website where the data had been published.",
+          "The data contained 1.7M unique email addresses belonging to patients and staff, alongside names, phone numbers, healthcare providers, insurance carriers and appointment dates. The leak also included hundreds of thousands of survey responses, patient reviews and support tickets, some containing sensitive personal information."
+        ],
+        "how": [
+          "The published account does not explain the exact way the data was obtained."
+        ],
+        "motive": [
+          "In December 2026, the Redwire ransomware group published data they claimed to have obtained from LifeStance Health .",
+          "The group sent emails directly to patients of the mental and behavioural health services provider, claiming the company had not paid a ransom and directing recipients to a website where the data had been published."
+        ],
+        "outcome": [
+          "Have I Been Pwned lists 1,683,676 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Appointments, Customer feedback, Email addresses, Health insurance information, Names, Personal health data, Phone numbers, Support tickets, Survey results."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "LifeStance",
+          "breach_date": "2026-12-01"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Health insurance information",
+          "why": "Medical identity fraud is slow to detect and hard to unwind, and the data itself is sensitive for life."
+        },
+        {
+          "name": "Phone numbers",
+          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+        },
+        {
+          "name": "Names",
+          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        },
+        {
+          "name": "Appointments",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Customer feedback",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Personal health data",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Support tickets",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Survey results",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        }
+      ],
+      "actions": [
+        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": "The address count is about 6% of the population of Australia."
     },
     {
       "name": "Decathlon",

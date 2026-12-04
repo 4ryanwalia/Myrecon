@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -14,6 +14,102 @@
   },
   "count": 10,
   "breaches": [
+    {
+      "name": "LifeStance",
+      "title": "LifeStance",
+      "slug": "lifestance",
+      "url": "https://www.myrecon.xyz/breaches/lifestance.html",
+      "domain": "lifestance.com",
+      "breach_date": "2026-12-01",
+      "added_date": "2026-12-02T20:04:17Z",
+      "accounts": 1683676,
+      "data_classes": [
+        "Appointments",
+        "Customer feedback",
+        "Email addresses",
+        "Health insurance information",
+        "Names",
+        "Personal health data",
+        "Phone numbers",
+        "Support tickets",
+        "Survey results"
+      ],
+      "verified": true,
+      "sensitive": true,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/LifeStance.png",
+      "severity": 69,
+      "band": "Severe",
+      "data_provider": null,
+      "summary": "In December 2026, the Redwire ransomware group published data they claimed to have obtained from LifeStance Health. The group sent emails directly to patients of the mental and behavioural health services provider, claiming the company had not paid a ransom and directing recipients to a website where the data had been published. The data contained 1.7M unique email addresses belonging to patients…",
+      "story": {
+        "background": [
+          "In December 2026, the Redwire ransomware group published data they claimed to have obtained from LifeStance Health . The group sent emails directly to patients of the mental and behavioural health services provider, claiming the company had not paid a ransom and directing recipients to a website where the data had been published.",
+          "The data contained 1.7M unique email addresses belonging to patients and staff, alongside names, phone numbers, healthcare providers, insurance carriers and appointment dates. The leak also included hundreds of thousands of survey responses, patient reviews and support tickets, some containing sensitive personal information."
+        ],
+        "how": [
+          "The published account does not explain the exact way the data was obtained."
+        ],
+        "motive": [
+          "In December 2026, the Redwire ransomware group published data they claimed to have obtained from LifeStance Health .",
+          "The group sent emails directly to patients of the mental and behavioural health services provider, claiming the company had not paid a ransom and directing recipients to a website where the data had been published."
+        ],
+        "outcome": [
+          "Have I Been Pwned lists 1,683,676 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Appointments, Customer feedback, Email addresses, Health insurance information, Names, Personal health data, Phone numbers, Support tickets, Survey results."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "LifeStance",
+          "breach_date": "2026-12-01"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Health insurance information",
+          "why": "Medical identity fraud is slow to detect and hard to unwind, and the data itself is sensitive for life."
+        },
+        {
+          "name": "Phone numbers",
+          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+        },
+        {
+          "name": "Names",
+          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        },
+        {
+          "name": "Appointments",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Customer feedback",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Personal health data",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Support tickets",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Survey results",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        }
+      ],
+      "actions": [
+        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": "The address count is about 6% of the population of Australia."
+    },
     {
       "name": "BreachForums2026",
       "title": "BreachForums (2026)",
@@ -690,156 +786,6 @@
         "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
       ],
       "scale_line": "The address count is about 12% of the population of Australia."
-    },
-    {
-      "name": "Harvard",
-      "title": "Harvard",
-      "slug": "harvard",
-      "url": "https://www.myrecon.xyz/breaches/harvard.html",
-      "domain": "harvard.edu",
-      "breach_date": "2025-11-18",
-      "added_date": "2026-11-03T07:24:50Z",
-      "accounts": 850537,
-      "data_classes": [
-        "Charitable donations",
-        "Citizenship statuses",
-        "Dates of birth",
-        "Education levels",
-        "Email addresses",
-        "Employers",
-        "Ethnicities",
-        "Family members' names",
-        "Genders",
-        "Job titles",
-        "Marital statuses",
-        "Names",
-        "Occupations",
-        "Phone numbers",
-        "Physical addresses",
-        "Places of birth",
-        "Salutations",
-        "Social media profiles"
-      ],
-      "verified": true,
-      "sensitive": false,
-      "stealer_log": false,
-      "logo": "https://logos.haveibeenpwned.com/Harvard.png",
-      "severity": 61,
-      "band": "Severe",
-      "data_provider": null,
-      "summary": "In November 2025, Harvard University suffered a data breach later linked to a ShinyHunters \"pay or leak\" extortion attempt. The data contained 851k unique email addresses relating to the university's alumni and fundraising systems, along with extensive profile information for donors, alumni, parents and some faculty, staff and students. In Harvard's disclosure notice, the university stated that…",
-      "story": {
-        "background": [
-          "In November 2025, Harvard University suffered a data breach later linked to a ShinyHunters \"pay or leak\" extortion attempt . The data contained 851k unique email addresses relating to the university's alumni and fundraising systems, along with extensive profile information for donors, alumni, parents and some faculty, staff and students.",
-          "In Harvard's disclosure notice , the university stated that the breach impacted \"personal information such as email addresses, telephone numbers, home and business addresses, event attendance, details of donations to the University, and other biographical information pertaining to University fundraising and alumni engagement activities\"."
-        ],
-        "how": [
-          "The published account does not explain the exact way the data was obtained."
-        ],
-        "motive": [
-          "In November 2025, Harvard University suffered a data breach later linked to a ShinyHunters \"pay or leak\" extortion attempt ."
-        ],
-        "outcome": [
-          "Have I Been Pwned lists 850,537 email addresses in this breach record. An address total measures the source record's coverage.",
-          "The reported exposed data includes Charitable donations, Citizenship statuses, Dates of birth, Education levels, Email addresses, Employers, Ethnicities, Family members' names, Genders, Job titles, Marital statuses, Names, Occupations, Phone numbers, Physical addresses, Places of birth, Salutations, Social media profiles."
-        ],
-        "editorial": [
-          "Eighteen data classes is a lot, and the list reads like the fields of a fundraising database, because that is what it came from: alumni engagement and donor records. Charitable donations, family members' names, ethnicities, places of birth, citizenship statuses and marital statuses are not things a university needs to teach anyone.",
-          "They are things a development office collects to decide whom to ask for money, and how much. That is the uncomfortable point about this breach. The most detailed profiles belong to the people with the closest relationship to the institution: donors, alumni and parents.",
-          "Donation history in particular is a ready-made target list, because it says who gives, how much and to what, which is exactly what a fake charity appeal or a fake \"alumni office\" call needs. Harvard's notice describes the data as relating to fundraising and alumni engagement.",
-          "If you are a Harvard alum or donor, expect approaches that cite real gifts, real classmates or real family members. A genuine development office will never object to you hanging up and calling the number on the university's own website.",
-          "The field list also includes citizenship statuses and places of birth, which are unusual in any breach and sensitive in a particular way for international students and alumni.",
-          "Fraud aimed at people with visa or immigration concerns often impersonates officials and uses fear rather than greed, and a caller who knows where someone was born, what they studied and where they now work can sound very official indeed. Anyone in that position should know that immigration authorities do not demand payment over the phone or by gift card.",
-          "The year between the November 2025 breach and the November 2026 HIBP date also matters: donation records, event attendance and family details may have been used for targeting before most alumni could check whether they were included.",
-          "Universities send many genuine fundraising messages, so a useful habit is to make any donation through the giving page you reach yourself, not through a link or phone number supplied by a caller or an email, however much it seems to know."
-        ]
-      },
-      "check_targets": [
-        {
-          "name": "Harvard",
-          "breach_date": "2025-11-18"
-        }
-      ],
-      "fields": [
-        {
-          "name": "Physical addresses",
-          "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
-        },
-        {
-          "name": "Phone numbers",
-          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
-        },
-        {
-          "name": "Dates of birth",
-          "why": "One of the three things call centres ask to verify identity, and it never changes."
-        },
-        {
-          "name": "Employers",
-          "why": "Connects a personal account to a workplace, which is how attackers pivot from a person to a company."
-        },
-        {
-          "name": "Names",
-          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
-        },
-        {
-          "name": "Email addresses",
-          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
-        },
-        {
-          "name": "Job titles",
-          "why": "Identifies who has access to what, which is how targets for business email compromise are picked."
-        },
-        {
-          "name": "Charitable donations",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
-          "name": "Citizenship statuses",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
-          "name": "Education levels",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
-          "name": "Ethnicities",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
-          "name": "Family members' names",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
-          "name": "Marital statuses",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
-          "name": "Occupations",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
-          "name": "Places of birth",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
-          "name": "Salutations",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
-          "name": "Social media profiles",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
-          "name": "Genders",
-          "why": "Small on its own; useful to anyone assembling a fuller profile."
-        }
-      ],
-      "actions": [
-        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
-        "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
-        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
-      ],
-      "scale_line": null
     }
   ]
 }
