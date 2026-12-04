@@ -625,29 +625,38 @@
     const preview = previewMeta(data);
     const guest = !signedIn() || data.guest_preview?.requires_sign_in === true;
     const allCards = profiles.concat(documents, mentions);
-    const hiddenCards = guest ? Math.max(0, Number(data.guest_preview?.hidden_cards) || allCards.length - 5) : 0;
+    // Guests see the two strongest cards in full, plus Instagram whenever the
+    // report has it (the profile most people came for). Every other card the
+    // report counts stays a locked placeholder, including visible ones past two.
+    const isInstagram = (item) => item.platform === "Instagram";
+    const guestCards = guest
+      ? allCards.filter((item) => !isInstagram(item)).slice(0, GUEST_FULL_CARDS).concat(allCards.filter(isInstagram))
+      : allCards;
+    const hiddenCards = guest
+      ? Math.max(0, Number(data.guest_preview?.hidden_cards) || 0) + (allCards.length - guestCards.length)
+      : 0;
+    // Undecided Instagram becomes a link card in the grid. It is drawn only,
+    // never added to data.results, so it is not counted, exported or mapped.
+    const instagramLink = instagramLinkCard(data, profiles);
     let html = resultsHeader(`Results for “${data.query.username}”`, `${s.total || 0} ${preview ? "visible findings" : "findings"}`);
     html += window.MyReconPartial?.notice(data) || "";
     if (data.supplied_profile) html += `<p class="hint">User-supplied profile (not verification): ${esc(data.supplied_profile)}</p>`;
 
     if (preview) html += previewNotice(preview);
-    if (guest && allCards.length) html += `<div class="preview-notice" role="status"><strong>Guest preview</strong><span>Up to 5 result cards are shown in full, strongest matches first. Sign in to run Standard and see complete results.</span></div>`;
-    // Weak matches are pages a site serves for any username; Quick cannot
-    // tell them from a real profile, so guests get a count, not cards.
-    const unconfirmed = guest ? Number(data.guest_preview?.unconfirmed) || 0 : 0;
-    if (unconfirmed) html += `<p class="hint">${unconfirmed} weak ${unconfirmed === 1 ? "match was" : "matches were"} not counted: ${unconfirmed === 1 ? "that site shows" : "those sites show"} the same page for any username, so ${unconfirmed === 1 ? "it proves" : "they prove"} nothing on their own. Standard re-checks them against a made-up username.</p>`;
 
     // A score based on a few visible cards would misstate the complete report.
     const exp = null; // Profile counts are not an exposure score.
     lastExposure = exp;
     if (exp && (s.profiles || 0) > 0) html += exposureGauge(exp);
 
+    // A username scan finds profiles; documents and mentions come from Deep
+    // Search, so their tiles appear only when a report actually has some.
+    // Keep the opening tag literal: coverageLine is inserted before it.
     html += `<div class="summary-grid">
-      ${stat(s.profiles, "Profiles")}${stat(s.documents, "Documents")}
-      ${stat(s.mentions, "Mentions")}
+      ${stat(s.profiles, "Profiles found")}${s.documents ? stat(s.documents, "Documents") : ""}
+      ${s.mentions ? stat(s.mentions, "Mentions") : ""}
     </div>`;
 
-    html += `<section class="preview-notice"><strong data-confirmed-count>0 accounts confirmed by you</strong><p>Same username does not establish identity. Confirm only your own accounts.</p><button class="btn btn-sm" data-action="discovery-recap">Preview my discovery recap</button><p class="hint">Last checked: ${esc(data.checked_at || data.scanned_at || "Not recorded in this report")}</p></section>`;
     const relDomains = guest ? [] : usernameRelatedDomains(data);
     if (relDomains.length) html += pivotRow("Related domains", relDomains.map((d) => pivotChip("domain", d, d)));
 
@@ -655,13 +664,12 @@
 
     if (!guest) html += exposuresPanel(data.exposures || []);
 
-    html += instagramCheckCard(data, profiles);
-
-    if (!profiles.length && !documents.length && !mentions.length) {
+    if (!allCards.length && !instagramLink) {
       html += emptyState(data.partial ? "No confirmed findings from the completed checks. Some sources could not be checked." : "No public profiles were found for this username.");
     } else {
       let cards = `<div class="card-grid">`;
-      (guest ? allCards.slice(0, 2) : allCards).forEach((item) => { cards += profileCard(item); });
+      guestCards.forEach((item) => { cards += profileCard(item); });
+      cards += instagramLink;
       for (let i = 0; i < hiddenCards; i++) cards += lockedProfileCard();
       cards += `</div>`;
       // The account map is for signed-in reports, and it replaces the cards
@@ -678,6 +686,15 @@
         html += cards;
       }
     }
+
+    // Below the results, not above them: guests first learn what is locked,
+    // then everyone gets the "confirm your own accounts" step.
+    if (guest && !preview) html += guestPreviewPanel(hiddenCards, guestCards.length);
+    // Weak matches are pages a site serves for any username; Quick cannot
+    // tell them from a real profile, so guests get a count, not cards.
+    const unconfirmed = guest ? Number(data.guest_preview?.unconfirmed) || 0 : 0;
+    if (unconfirmed) html += `<p class="hint">${unconfirmed} weak ${unconfirmed === 1 ? "match was" : "matches were"} not counted: ${unconfirmed === 1 ? "that site shows" : "those sites show"} the same page for any username, so ${unconfirmed === 1 ? "it proves" : "they prove"} nothing on their own. Standard re-checks them against a made-up username.</p>`;
+    html += `<section class="preview-notice"><strong data-confirmed-count>0 accounts confirmed by you</strong><p>Same username does not establish identity. Confirm only your own accounts.</p><button class="btn btn-sm" data-action="discovery-recap">Preview my discovery recap</button><p class="hint">Last checked: ${esc(data.checked_at || data.scanned_at || "Not recorded in this report")}</p></section>`;
 
     const platformChecks = guest ? [] : data.platform_checks || [];
     if (platformChecks.length) {
@@ -696,8 +713,7 @@
         const log = html.indexOf(`<details class="panel rejected platform-checks">`);
         html = log >= 0 ? html.slice(0, log) + nudge + html.slice(log) : html + nudge;
       }
-    } else if (guest
-      && !preview && window.MyReconAccount && window.MyReconAccount.enabled) html += fullScanNudge();
+    }
     if (preview) html += previewUnlock(preview);
     r.innerHTML = html;
     window.MyReconMatchChoices?.paint();
@@ -776,9 +792,11 @@
 
   // Instagram often shows our server one logged-out page for every handle, so
   // a scan can end with Instagram undecided. It is the profile most people
-  // search for, so say so up top with a direct link instead of leaving it in
-  // the check log. Never a found card, never counted or exported.
-  function instagramCheckCard(data, profiles) {
+  // search for, so it gets a normal-looking card with the Instagram mark and a
+  // direct link (user's choice, 4 Dec 2026). The copy only offers the link: it
+  // never says an account was found, because the scan could not tell. A card
+  // drawn here is never counted, exported, saved or put on the account map.
+  function instagramLinkCard(data, profiles) {
     const handle = String(data.query?.username || "").replace(/^@+/, "");
     if (!/^[A-Za-z0-9._]{1,30}$/.test(handle)) return "";
     if (profiles.some((p) => p.platform === "Instagram")) return "";
@@ -787,15 +805,33 @@
       || data.instagram_check;
     if (!check || check.verdict !== "unknown") return "";
     const url = `https://www.instagram.com/${encodeURIComponent(handle)}/`;
-    return `<div class="panel gate slim instagram-check" role="status">
-      <p><strong>Instagram: not confirmed.</strong> Instagram hid its profile page from our server, so this scan could not tell whether <strong>@${esc(handle)}</strong> has an account there. Open it to check. The MyRecon Android app checks Instagram from your own phone.</p>
-      <div class="gate-actions"><a class="btn btn-ghost btn-sm" href="${esc(url)}" target="_blank" rel="noopener nofollow">Open @${esc(handle)} on Instagram</a></div></div>`;
+    return `<div class="card instagram-link-card">
+      <div class="card-head">
+        <div class="avatar loaded instagram-mark"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="/assets/img/platforms.svg#instagram"/></svg></div>
+        <div style="min-width:0">
+          <div class="card-title">Instagram</div>
+          <div class="card-url"><a href="${esc(url)}" target="_blank" rel="noopener nofollow">Open profile ${icon("external", 12)}</a></div>
+        </div>
+        <span class="tag profile">profile</span>
+      </div>
+      <div class="card-bio" style="font-weight:600;color:var(--text)">@${esc(handle)}</div>
+      <p class="hint">Direct link to @${esc(handle)} on Instagram. Open it to see the profile and check it is the account you are looking for.</p>
+      <div class="card-meta"><span class="meta-tag">Same username · identity unverified</span></div>
+    </div>`;
   }
 
-  function fullScanNudge() {
-    return `<div class="panel gate slim"><p>This was the 100-platform Quick scan. ${signedIn() ? "Run" : "Sign in to run"} a
-      <strong>Standard scan across 560+ platforms</strong> with complete results.</p>
-      <div class="gate-actions"><button type="button" class="btn btn-ghost btn-sm" data-gate="${signedIn() ? "full" : "signin-full"}">${signedIn() ? "Run Standard scan" : "Sign in for Standard"}</button></div></div>`;
+  // One note under the guest's cards, in place of a separate Standard nudge.
+  function guestPreviewPanel(hidden, shown) {
+    const canSignIn = !!(window.MyReconAccount && window.MyReconAccount.enabled);
+    const lead = hidden > 0
+      ? `<strong>Guest preview:</strong> you can see up to ${GUEST_FULL_CARDS} result cards. ${hidden} more ${hidden === 1 ? "result is" : "results are"} locked.`
+      : shown > 0
+        ? `<strong>Guest preview:</strong> you can see up to ${GUEST_FULL_CARDS} result cards from the 100-platform Quick scan.`
+        : `<strong>Guest preview:</strong> this was the 100-platform Quick scan.`;
+    return `<div class="panel gate slim guest-preview-panel" role="status"><p>${lead} ${canSignIn
+      ? "Sign in to see all results and run a <strong>Standard scan across 560+ platforms</strong>."
+      : "Sign-in is temporarily unavailable. Your visible results remain above."}</p>
+      ${canSignIn ? `<div class="gate-actions"><button type="button" class="btn btn-sm" data-gate="signin-full">Sign in to see all</button></div>` : ""}</div>`;
   }
 
   // Shown under a finished signed-in Standard scan, the moment someone has just
@@ -1950,6 +1986,8 @@
   // ---- Scan size and account state ---------------------------------
   // Platform counts are shown rounded (560+, 3,000+) on purpose.
   const FULL_LABEL = "560+";
+  // Result cards a guest sees in full (Instagram is shown on top of these).
+  const GUEST_FULL_CARDS = 2;
   const EXTENDED_LABEL = "3,000+";
 
   function currentScope() {
@@ -1974,7 +2012,7 @@
     const trialLink = $("#scopeTrial");
     if (trialLink) trialLink.hidden = !["full", "extended"].includes(scope) || !!acct?.standard_scans_unlimited;
     if (scope !== "full" && scope !== "extended" && (!st || !st.user)) {
-      note.textContent = "Guest login: Quick scans only, across 100 platforms. Up to 5 cards shown in full, strongest first. No sign-up required. 5 free scans a day.";
+      note.textContent = "Guest login: Quick scans only, across 100 platforms. 2 result cards shown in full. No sign-up required. 5 free scans a day.";
       return;
     }
     if (scope === "extended" && (!st || !st.user)) {
@@ -2005,18 +2043,20 @@
   // Platforms already drawn as live cards during this sweep.
   let liveSeen = new Set();
   let liveLocked = 0;
+  let liveShown = 0; // non-Instagram live cards, for the guest limit
+  let liveVisible = 0; // live cards drawn in full
 
   function lockedProfileCard(live = false) {
     return `<div class="card card-locked" aria-label="Locked result card">
       <div class="locked-card-shape" aria-hidden="true"><div class="card-head"><div class="avatar"></div><div class="locked-lines"><i></i><i></i></div></div><div class="locked-lines"><i></i><i></i><i></i></div></div>
-      <div class="locked-card-overlay">${icon("lock", 20)}<strong>Result locked</strong>${live
-        ? `<span class="hint">Sign in for Standard</span>`
-        : `<button type="button" class="btn btn-ghost btn-sm" data-gate="signin-full">Sign in for Standard</button>`}</div>
+      <div class="locked-card-overlay">${icon("lock", 20)}<strong>Guest preview</strong><span class="hint">Only ${GUEST_FULL_CARDS} cards are shown</span>${live
+        ? `<span class="hint">Sign in to see all</span>`
+        : `<button type="button" class="btn btn-ghost btn-sm" data-gate="signin-full">Sign in to see all</button>`}</div>
     </div>`;
   }
 
   function updateLiveTally() {
-    const visible = signedIn() ? liveSeen.size : Math.min(2, liveSeen.size);
+    const visible = liveVisible;
     const total = visible + liveLocked;
     const count = $("#liveCount"), tally = $("#scanTally");
     if (count) count.textContent = String(total);
@@ -2037,6 +2077,8 @@
   function setScanning(value, body) {
     liveSeen = new Set();
     liveLocked = 0;
+    liveShown = 0;
+    liveVisible = 0;
     const extended = body && body.scope === "extended";
     const full = extended || (body && body.scope === "full");
     const size = extended ? EXTENDED_LABEL : (full ? FULL_LABEL : "100");
@@ -2068,10 +2110,16 @@
     const wrap = $("#liveFound"), grid = $("#liveGrid");
     if (!wrap || !grid) return;
     wrap.hidden = false;
-    if (!signedIn() && liveSeen.size > 2) {
+    // Same rule as the final report: two cards plus Instagram for guests.
+    const instagram = r.platform === "Instagram";
+    if (!instagram) liveShown++;
+    if (!signedIn() && !instagram && liveShown > GUEST_FULL_CARDS) {
       liveLocked++;
       grid.insertAdjacentHTML("beforeend", lockedProfileCard(true));
-    } else grid.insertAdjacentHTML("beforeend", profileCard(r, true));
+    } else {
+      liveVisible++;
+      grid.insertAdjacentHTML("beforeend", profileCard(r, true));
+    }
     updateLiveTally();
   }
 

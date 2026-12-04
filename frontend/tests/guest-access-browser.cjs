@@ -122,7 +122,7 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `tool overflow at ${width}`);
       count = scans.length;
       const standardSignin = page.locator('[data-gate="signin-full"]').first();
-      assert.equal(await standardSignin.textContent(), 'Sign in for Standard');
+      assert.equal(await standardSignin.textContent(), 'Sign in to see all');
       await standardSignin.click();
       await page.waitForFunction(() => window.MyReconAccount.state().user
         && document.querySelector('input[name="scope"][value="full"]').checked

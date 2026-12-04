@@ -237,6 +237,17 @@ body.tool-mode .hero-copy { display:none; }
 .orbit-control[hidden] { display:none; }
 body.tool-mode.home-page .hero { padding-top:22px; }
 body.tool-mode .hero .orbit { display:none; }
+/* After a lookup the page is the tool: keep the trial invite and the Footprint pill, drop the rest
+   (What's new too: it points at #changelog, a section tool-mode hides). */
+body.tool-mode .privacy-disclosure,
+body.tool-mode .tool-support a[href="/exif-viewer.html"],
+body.tool-mode .tool-support a[href="/footprint#mystery"],
+body.tool-mode .tool-support a[href="/#benchmarks"],
+body.tool-mode .tool-support a[href="/#changelog"] { display:none; }
+body.tool-mode .tool-support { justify-content:flex-start; gap:10px 18px; }
+/* Instagram link card: the brand mark stands in for a profile photo. */
+.instagram-link-card .instagram-mark { display:grid; place-items:center; color:#E4405F; background:var(--surface-2, var(--surface)); }
+.instagram-link-card .instagram-mark svg { width:60%; height:60%; fill:currentColor; }
 @media (max-width:820px) {
   .home-page .hero-tool .tool-tabs { grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); }
 }
