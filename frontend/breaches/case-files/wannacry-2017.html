@@ -4,7 +4,7 @@
 <!-- Google AdSense -->
 <meta name="google-adsense-account" content="ca-pub-6109270472398539">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
-<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
+<script src="/assets/js/recommendation-analytics.js" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
   <script>
@@ -59,7 +59,13 @@
      0.1225 CLS, over Google's 0.1 threshold, on every page. */
   *{box-sizing:border-box;margin:0;padding:0}</style>
   <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/optimized/css/bundle.664551228dac.css">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/fx.css">
+  <link rel="stylesheet" href="/assets/css/breaches.css">
+  <link rel="stylesheet" href="/assets/css/site-footer.css">
+  <link rel="stylesheet" href="/assets/css/article-story.css">
+  <link rel="stylesheet" href="/assets/css/story-experience.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"WannaCry, 2017: the patch had been available for two months","description":"A leaked intelligence-agency exploit turned ransomware into a worm that needed nobody to click anything. Microsoft had shipped the fix in March. The NHS lost 19,000 appointments in May.","datePublished":"2026-09-15","dateModified":"2026-11-28","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"articleSection":"Case Files","about":{"@type":"Thing","name":"WannaCry ransomware outbreak"},"mainEntityOfPage":"https://www.myrecon.xyz/breaches/case-files/wannacry-2017.html","wordCount":1134}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"The Breach Files","item":"https://www.myrecon.xyz/breaches/"},{"@type":"ListItem","position":3,"name":"Case Files","item":"https://www.myrecon.xyz/breaches/case-files/"},{"@type":"ListItem","position":4,"name":"WannaCry ransomware outbreak","item":"https://www.myrecon.xyz/breaches/case-files/wannacry-2017.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is a worm different from ordinary ransomware?","acceptedAnswer":{"@type":"Answer","text":"Ordinary ransomware needs a person to do something, open an attachment, run a file, follow a link. A worm does not. WannaCry carried an exploit for a network file-sharing protocol, so an infected machine could scan for and infect other reachable machines by itself. Nobody at the organisations hit had to make a mistake on the day. One vulnerable machine anywhere on a flat network was enough to take the network."}},{"@type":"Question","name":"If Microsoft had already patched it, why did it spread?","acceptedAnswer":{"@type":"Answer","text":"Because patching a large estate is not one action. MS17-010 shipped in March 2017 and the outbreak was in May, and in between sat change control windows, machines that only patch when someone is logged in, systems whose vendors had not certified the update, and equipment nobody could take offline. The patch existed. Applying it everywhere was a programme of work, not a decision."}},{"@type":"Question","name":"What was the kill switch?","acceptedAnswer":{"@type":"Answer","text":"The malware checked whether a particular unregistered domain resolved before encrypting, and stopped if it did, most likely a check for the kind of sandbox that answers every DNS query. A researcher analysing the sample registered the domain for a few dollars, which halted a large share of new infections worldwide within hours. It was a real and enormous intervention, and it was also luck, and it did nothing for machines already encrypted."}},{"@type":"Question","name":"Did the NHS pay any ransoms?","acceptedAnswer":{"@type":"Answer","text":"The National Audit Office found no NHS organisation paid the ransom. The ransom was in any case a poor deal: the payment and decryption mechanism was crude, tracking who had paid was unreliable, and the operators collected a relatively trivial sum overall. The cost was almost entirely in disruption, cancelled care and recovery, not in payments."}}]}</script>
@@ -259,12 +265,12 @@
     </div>
   </div>
 </footer>
-  <script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script>
+  <script src="/assets/js/editorial-shell.js" defer></script>
   <script src="/assets/js/env.js?v=10" defer></script>
-  <script src="/assets/optimized/js/config.cbb669b0dfd9.js" defer></script>
-  <script src="/assets/optimized/js/breach-check.9783eea5f8d4.js" defer></script>
-  <script src="/assets/optimized/js/consent.498f56c2b80c.js" defer></script>
-  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
-<script src="/assets/optimized/js/article-story.97bcbf6032be.js" defer></script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/breach-check.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+  <script src="/assets/js/fx.js" defer></script>
+<script src="/assets/js/article-story.js" defer></script>
 </body>
 </html>
