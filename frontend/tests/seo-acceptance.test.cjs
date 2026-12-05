@@ -212,6 +212,11 @@ test('R2: sitemaps are complete, consistent, non-duplicate, and contain zero noi
 
   // Required new & upgraded routes in sitemap.xml
   const requiredInSitemap = [
+    `${SITE}/guides/myrecon-black-friday-sale-2026`,
+    `${SITE}/videos/`,
+    `${SITE}/upcoming-osint-tools-2027.html`,
+    `${SITE}/badge.html`,
+    `${SITE}/directory.html`,
     `${SITE}/`,
     `${SITE}/cli.html`,
     `${SITE}/desktop-app.html`,
@@ -231,11 +236,7 @@ test('R2: sitemaps are complete, consistent, non-duplicate, and contain zero noi
   // Intentionally noindex pages must remain excluded from sitemap.xml
   const excludedFromSitemap = [
     `${SITE}/compare`,
-    `${SITE}/directory.html`,
     `${SITE}/badge`,
-    `${SITE}/badge.html`,
-    `${SITE}/upcoming-osint-tools-2027.html`,
-    `${SITE}/videos/`,
     `${SITE}/guides/myrecon-black-friday-sale-2026.html`,
   ];
   for (const url of excludedFromSitemap) {
@@ -252,6 +253,9 @@ test('R2: llms.txt and llm.txt are identical at root, truthful, comprehensive, a
   const llms = fs.readFileSync(llmsPath, 'utf8');
   const llm = fs.readFileSync(llmPath, 'utf8');
   assert.equal(llm, llms, 'frontend/llm.txt must be byte-for-byte identical to frontend/llms.txt');
+  for (const page of extractLocs(read('sitemap.xml'))) {
+    assert.ok(llms.includes(`](${page})`), `Missing canonical page in AI discovery files: ${page}`);
+  }
 
   for (const expectedLink of [
     `${SITE}/cli.html`,

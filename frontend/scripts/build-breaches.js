@@ -540,33 +540,11 @@ function logoFor(b) {
   return p && !/List\.png$/i.test(p) ? p : null;
 }
 
-// An entry is indexed only once it carries a substantial take. The scheduled
+// An entry becomes indexable with a researched story or a substantial take. The scheduled
 // Breach Files job adds new HIBP records with no take; without this they would
 // go live as record-derived pages, the "low value content" AdSense rejected
 // (fifth notice, 2026-11-17). They still build for visitors, but noindex.
 const MIN_TAKE_WORDS = 250;
-// Owner's decision, 25 Nov 2026: archive pages that earned zero Search
-// Console impressions over the 90 days to 24 Nov and were already more than a
-// month old are noindex, follow. They still build, stay linked from the
-// archive and keep their take; they just stop asking Google to index them.
-// Pages newer than a month were left alone until they have had time to rank.
-// Re-check before adding to or removing from this list; slugs, not HIBP Names.
-const NOINDEX_NO_IMPRESSIONS = new Set([
-  "addi", "advanceautoparts", "bloomstoday", "canadiantire", "doublecounter",
-  "genesismarket", "mckesson", "neogen", "nitro", "notsocradar", "pdl",
-  "prosper", "soundcloud", "suno", "synthientcredentialstuffingthreatdata",
-  "synthientstealerlogthreatdata", "tokopedia", "underarmour", "wattpad",
-  // 30 Nov 2026: live since 8-13 Nov, zero impressions even in the site's peak week.
-  "castlerat", "harvard", "sberspasibo", "youhack",
-  // 1 Dec 2026: 5 or fewer impressions in 90 days after 6-12 weeks live. Pages
-  // other articles cite as evidence (telegramcombolists, dominosindia,
-  // railyatri) stay indexed. nationalpublicdata and twitter200m also duplicate
-  // a case file on the same incident.
-  "afd", "cargurus", "demandscience", "eye4fraud", "gitesdefrance", "gravatar",
-  "hjedd", "limeleads", "linkedinscrape", "luxottica", "mangatoon", "mcgrawhill",
-  "medela", "nationalpublicdata", "paidwork", "playcybergames", "thepostmillennial",
-  "twitter200m",
-]);
 function takeWords(editorial) {
   return editorial ? String(editorial).replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length : 0;
 }
@@ -653,7 +631,7 @@ function storyTimeline(points) {
 function article(b, editorial, siblings, tale = readStory(b.Name)) {
   const story = breachStory(b, editorial);
   const archiveUpdate = archiveUpdates.get(b.Name);
-  const indexable = takeWords(editorial) >= MIN_TAKE_WORDS && !NOINDEX_NO_IMPRESSIONS.has(slug(b.Name));
+  const indexable = Boolean(tale) || takeWords(editorial) >= MIN_TAKE_WORDS;
   const storyParagraphs = values => values.map(value => `<p>${esc(value)}</p>`).join('\n');
   const sev = severity(b);
   const url = `${SITE}/breaches/${slug(b.Name)}.html`;
@@ -1105,10 +1083,11 @@ async function main() {
   items.forEach((b) => {
     const editorial = readEditorial(b.Name);
     if (editorial) edited += 1;
-    if (takeWords(editorial) < MIN_TAKE_WORDS) unwritten.push(b.Name);
+    const tale = readStory(b.Name);
+    if (!tale && takeWords(editorial) < MIN_TAKE_WORDS) unwritten.push(b.Name);
     fs.writeFileSync(
       path.join(OUT_DIR, `${slug(b.Name)}.html`),
-      article(b, editorial, items),
+      article(b, editorial, items, tale),
       "utf8",
     );
   });
@@ -1191,4 +1170,4 @@ if (require.main === module) main().catch((err) => {
   process.exit(process.env.MYRECON_REQUIRE_FRESH_BREACHES === "1" || !fs.existsSync(path.join(OUT_DIR, "index.html")) ? 1 : 0);
 });
 
-module.exports = { article, earlierArchiveEntries, index, select, readStory, sanitiseStory, storyTimeline, MIN_TAKE_WORDS, NOINDEX_NO_IMPRESSIONS };
+module.exports = { article, earlierArchiveEntries, index, select, readStory, sanitiseStory, storyTimeline, MIN_TAKE_WORDS };

@@ -50,10 +50,13 @@ test('the audited archive revision is shown and marked separately from the incid
   const schema = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
     .map(([, data]) => JSON.parse(data)).find(data => data['@type'] === 'NewsArticle');
   assert.equal(schema.datePublished, undefined);
-  assert.equal(schema.dateModified, '2026-11-23');
-  assert.match(html, /MyRecon source notes updated <time datetime="2026-11-23">23 November 2026<\/time>/);
+  const revisions = require('../content/breach-archive-revisions.json');
+  const latest = Object.keys(revisions).filter(date => revisions[date].records.includes(record.Name)).sort().at(-1);
+  assert.ok(latest);
+  assert.equal(schema.dateModified, latest);
+  assert.ok(html.includes(`MyRecon source notes updated <time datetime="${latest}">`));
   assert.match(html, /HIBP record updated <time datetime="2025-03-01">1 March 2025<\/time>/);
-  assert.match(html, /https:\/\/github\.com\/4ryanwalia\/Myrecon\/commit\/e0197d44[a-f0-9]+/);
+  assert.ok(html.includes('https://github.com/4ryanwalia/Myrecon/commit/' + revisions[latest].revision));
 });
 
 test('timeline enrichment preserves collection-specific email counts', t => {
@@ -70,7 +73,7 @@ test('timeline enrichment preserves collection-specific email counts', t => {
   ];
   const feed = records.map(b => ({ name: b.Name, slug: b.slug, stealer_log: !!b.IsStealerLog, breach_date: b.BreachDate, added_date: b.AddedDate, story: breachStory(b) }));
   fs.writeFileSync(path.join(root, 'assets/data/breaches.json'), JSON.stringify({ breaches: feed }));
-  for (const b of records) fs.writeFileSync(path.join(root, 'breaches', b.slug + '.html'), designArticle(article(b, '', [b]), `breaches/${b.slug}.html`));
+  for (const b of records) fs.writeFileSync(path.join(root, 'breaches', b.slug + '.html'), designArticle(article(b, '', [b], null), `breaches/${b.slug}.html`));
   execFileSync(process.execPath, [path.join(root, 'scripts/enrich-story-experience.js')]);
   for (const b of records) {
     const html = fs.readFileSync(path.join(root, 'breaches', b.slug + '.html'), 'utf8');

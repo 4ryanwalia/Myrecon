@@ -5,9 +5,7 @@ the breach's HIBP `Name`, the same as in `../breaches/`, for example
 `RailYatri.html`. When a story exists, `scripts/build-breaches.js` shows it at
 the top of the article in place of the templated "How did it happen? / What was
 the motive? / What was the outcome?" blocks. HIBP's description stays on the
-page under "The record in Have I Been Pwned", with its CC BY 4.0 credit. The
-"MyRecon's take" file is still required: the page is only indexable when the
-take has enough words.
+page under "The record in Have I Been Pwned", with its CC BY 4.0 credit. A researched story also qualifies the article for indexing. Articles without a story use the editorial take.
 
 The Android feed (`assets/data/breaches.json`) does not read these files; it
 keeps using `breachStory()`.

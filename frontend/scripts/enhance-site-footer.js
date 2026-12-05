@@ -8,7 +8,7 @@ const logoHash = crypto.createHash("sha256").update(fs.readFileSync(path.join(RO
 const footerHash = crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "assets/css/site-footer.css"))).digest("hex").slice(0, 10);
 // Sitewide links are the strongest internal signal the site sends, so they go
 // to the pages people search for (the tools and their landing pages), not to
-// utility pages. The HTML sitemap and badge page are noindexed and linked
+// utility pages. The HTML sitemap and badge page are linked
 // from the pages that need them instead.
 const GROUPS = [
   ["Tools", [

@@ -4,7 +4,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { toUrlPath, fileForUrl, htmlRewrites, validDate, attribute } = require('./build-sitemap.js');
+const { toUrlPath, fileForUrl, htmlRewrites, validDate, attribute, collectEntries, decodeHtml } = require('./build-sitemap.js');
 let writeIfChangedSafe;
 try { ({ writeIfChangedSafe } = require('./safe-fs.js')); } catch {
   writeIfChangedSafe = (filePath, content, encoding = 'utf8') => {
@@ -27,6 +27,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.myrecon.xyz';
 const START = '<!-- BEGIN GENERATED BLOG LINKS -->';
 const END = '<!-- END GENERATED BLOG LINKS -->';
+const DIRECTORY = '<!-- GENERATED PAGE DIRECTORY -->';
 const markdownLabel = value => String(value).replace(/[\r\n]+/g, ' ').replace(/([\\\[\]])/g, '\\$1');
 
 function normalizeInternalLinks(markdown, root = ROOT) {
@@ -87,7 +88,7 @@ function publicBlogArticles(root = ROOT) {
 function buildLlms(root = ROOT) {
   const target = path.join(root, 'llms.txt');
   const aliasTarget = path.join(root, 'llm.txt');
-  const original = fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n');
+  const original = fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n').split(DIRECTORY)[0].trimEnd() + '\n';
   const begin = original.indexOf(START);
   const finish = original.indexOf(END);
   if (begin < 0 || finish < begin || original.indexOf(START, begin + START.length) >= 0 || original.indexOf(END, finish + END.length) >= 0) {
@@ -98,7 +99,17 @@ function buildLlms(root = ROOT) {
     const alternate = fs.existsSync(article.file.replace(/\.html$/, '.md')) ? ` [Markdown](${SITE}${markdownRoute})` : '';
     return `- [${markdownLabel(article.title)}](${SITE}${article.route}): ${article.description}${alternate}`;
   });
-  const next = normalizeInternalLinks(original.slice(0, begin + START.length) + '\n' + links.join('\n') + '\n' + original.slice(finish), root);
+  const curated = normalizeInternalLinks(original.slice(0, begin + START.length) + '\n' + links.join('\n') + '\n' + original.slice(finish), root);
+  const linked = new Set([...curated.matchAll(/\]\((https:\/\/www\.myrecon\.xyz[^)\s]*)\)/g)].map(match => match[1]));
+  const configPath = path.join(root, 'vercel.json');
+  const rewrites = htmlRewrites(fs.existsSync(configPath) ? JSON.parse(fs.readFileSync(configPath, 'utf8')) : {}, root);
+  const { entries } = collectEntries({ root, gitDateFor: () => '' });
+  const remaining = entries.filter(({ url }) => !linked.has(SITE + url)).map(({ url }) => {
+    const file = fileForUrl(url, root) || rewrites.get(url);
+    const title = fs.readFileSync(file, 'utf8').match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i)[1];
+    return `- [${markdownLabel(decodeHtml(title.trim()))}](${SITE}${url})`;
+  });
+  const next = remaining.length ? `${curated.trimEnd()}\n\n${DIRECTORY}\n## More public pages\n\n${remaining.join('\n')}\n` : curated;
   writeIfChangedSafe(target, next, 'utf8');
   writeIfChangedSafe(aliasTarget, next, 'utf8');
   console.log(`[llms] ${links.length} article links; llms.txt and llm.txt navigation refreshed`);

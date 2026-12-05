@@ -11,7 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { attribute, decodeHtml, isNoindex } = require('./build-sitemap');
+const { attribute, decodeHtml, isNoindex, collectEntries, fileForUrl, htmlRewrites } = require('./build-sitemap');
 let writeIfChangedSafe;
 try { ({ writeIfChangedSafe } = require('./safe-fs')); } catch {
   writeIfChangedSafe = (filePath, content, encoding = 'utf8') => {
@@ -61,25 +61,14 @@ function getPageMetadata(file) {
   return { title, url, desc, file };
 }
 
-function walkDir(dir, relPrefix = '') {
-  const pages = [];
-  if (!fs.existsSync(dir)) return pages;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.isDirectory()) {
-      if (['node_modules', '.git', '.vercel', 'content', 'data', 'scripts', 'tests', 'assets', 'worker-console'].includes(entry.name)) continue;
-      pages.push(...walkDir(path.join(dir, entry.name), path.join(relPrefix, entry.name)));
-    } else if (entry.isFile() && entry.name.endsWith('.html')) {
-      if (['404.html', 'ops.html', 'directory.html', 'sitemap.html'].includes(entry.name)) continue;
-      const full = path.join(dir, entry.name);
-      const metadata = getPageMetadata(full);
-      if (metadata) pages.push(metadata);
-    }
-  }
-  return pages;
-}
-
 function main() {
-  const allPages = walkDir(ROOT);
+  const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  const rewrites = htmlRewrites(config, ROOT);
+  const { entries } = collectEntries({ root: ROOT, gitDateFor: () => '' });
+  const allPages = entries.filter(({ url }) => url !== '/directory.html').map(({ url }) => {
+    const file = fileForUrl(url, ROOT) || rewrites.get(url);
+    return { ...getPageMetadata(file), url };
+  });
 
   // Group pages by directory / topic
   const categories = {
@@ -268,7 +257,7 @@ function main() {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(TITLE)}</title>
   <meta name="description" content="${esc(DESCRIPTION)}">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f7f7f4">
   <link rel="canonical" href="${SITE}/directory.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
