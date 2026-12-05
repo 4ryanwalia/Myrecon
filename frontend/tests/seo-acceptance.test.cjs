@@ -470,7 +470,7 @@ test('R1: MyRecon brand signals are primary with zero sitewide BugSnaps footer o
   const indexH1 = stripTags(indexHtml.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '');
   assert.equal(
     indexH1,
-    'Free username search & digital footprint checker Check your username. Know your footprint.'
+    'MyRecon | Free username search & digital footprint checker Check your username. Know your footprint.'
   );
   const indexNodes = extractJsonLdNodes(indexHtml);
   const org = indexNodes.find((n) => n['@type'] === 'Organization');
