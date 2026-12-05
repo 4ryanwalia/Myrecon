@@ -16,6 +16,10 @@ test('watch pages expose playable assets, captions, source links and matching vi
   assert.equal(video.name,m.title);
   assert.ok(html.includes(`src="${new URL(video.contentUrl).pathname}"`));
   assert.ok(html.includes(`poster="${new URL(video.thumbnailUrl).pathname}"`));
+  for (const tag of ['property="og:image"', 'property="og:video:image"', 'name="twitter:image"']) {
+    assert.deepEqual(html.match(new RegExp(`<meta ${tag}[^>]*>`, 'g')), [`<meta ${tag} content="${video.thumbnailUrl}">`]);
+  }
+  assert.ok(html.includes(`<meta property="og:video" content="${video.contentUrl}">`));
   assert.ok(html.includes(`src="/assets/media/blog/${slug}.vtt"`));
   // A merged article's video links to the page it was merged into.
   const retired = JSON.parse(fs.readFileSync(path.join(root,'content/editorial-redirects.json'),'utf8'))[`/blog/${slug}`];

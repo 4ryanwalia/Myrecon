@@ -25,7 +25,7 @@ const media = JSON.parse(fs.readFileSync(path.join(root, 'content/blog-media.jso
 const out = path.join(root, 'videos');
 fs.mkdirSync(out, { recursive: true });
 const template = fs.readFileSync(path.join(root, 'about.html'), 'utf8');
-function page(title, description, route, body, extra = []) {
+function page(title, description, route, body, video) {
   const url = site + route;
   const pageTitle = `${title} | MyRecon`.length < 40 ? `${title}: Video Guide | MyRecon` : `${title} | MyRecon`;
   const crumbs = [{ '@type': 'ListItem', position: 1, name: 'MyRecon', item: site + '/' }, { '@type': 'ListItem', position: 2, name: 'Videos', item: site + '/videos/' }];
@@ -37,7 +37,24 @@ function page(title, description, route, body, extra = []) {
     .replace(/https:\/\/www\.myrecon\.xyz\/about\.html/g, url)
     .replace(/<main\b[^>]*>[\s\S]*?<\/main>/, `<main id="main" class="container"><article class="article"><h1>${esc(title)}</h1>${body}</article></main>`)
     .replace(/(<meta\b[^>]*name="robots"[^>]*content=")[^"]*/i, (_, before) => before + 'index, follow, max-video-preview:-1, max-image-preview:large');
-  const schema = { '@context': 'https://schema.org', '@graph': [{ '@type': 'BreadcrumbList', itemListElement: crumbs }, ...extra] };
+  const graph = [{ '@type': 'BreadcrumbList', itemListElement: crumbs }];
+  if (video) {
+    graph.push(video);
+    html = html.replace(/^[ \t]*<meta (?:property="og:(?:type|image(?::[^"]+)?)"|name="twitter:image(?::alt)?")[^>]*>\r?\n/gm, '');
+    const preview = [
+      ['property', 'og:type', 'video.other'],
+      ['property', 'og:video', video.contentUrl],
+      ['property', 'og:video:type', 'video/mp4'],
+      ['property', 'og:video:image', video.thumbnailUrl],
+      ['property', 'og:image', video.thumbnailUrl],
+      ['property', 'og:image:type', 'image/jpeg'],
+      ['property', 'og:image:alt', title],
+      ['name', 'twitter:image', video.thumbnailUrl],
+      ['name', 'twitter:image:alt', title],
+    ].map(([attribute, key, value]) => `  <meta ${attribute}="${key}" content="${esc(value)}">`).join('\n');
+    html = html.replace('  <meta property="og:site_name"', marker => preview + '\n' + marker);
+  }
+  const schema = { '@context': 'https://schema.org', '@graph': graph };
   const searchCss = /\/assets\/(?:optimized\/)?css\/search-discovery(?:\.[a-f0-9]{12})?\.css/.test(html) ? '' : '<link rel="stylesheet" href="/assets/css/search-discovery.css">';
   return html.replace(/[ \t]+$/gm, '').replace('</head>', `${searchCss}<script type="application/ld+json">${json(schema)}</script></head>`);
 }
@@ -50,7 +67,7 @@ for (const [slug, m] of Object.entries(media)) {
   const guideHref = nextStep?.guideHref || `/blog/${slug}.html`;
   const toolLink = nextStep ? '' : ', <a href="/#tool">try the MyRecon OSINT scanner</a>';
   const body = `<video class="watch-video" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/media/blog/${slug}-poster.jpg" aria-label="${esc(m.title)}"><source src="/assets/media/blog/${slug}.mp4" type="video/mp4"><track kind="captions" src="/assets/media/blog/${slug}.vtt" srclang="en" label="English" default></video><p>${esc(m.description)}</p><p>32 seconds. Silent explainer with on-screen text and English captions.</p>${nextStepLink}<h2>Video transcript</h2><ol>${m.steps.map(([h,t]) => `<li><strong>${esc(h)}.</strong> ${esc(t)}</li>`).join('')}</ol><h2>Put the workflow into practice</h2><p><a href="${esc(guideHref)}">Read the full guide, sources and limitations</a>${toolLink}, or <a href="/videos/">browse all explainers</a>.</p>`;
-  writeIfChangedSafe(path.join(out, slug + '.html'), page(m.title, m.description, route, body, [video]));
+  writeIfChangedSafe(path.join(out, slug + '.html'), page(m.title, m.description, route, body, video));
   const articlePath = path.join(root, 'blog', slug + '.html');
   // A merged article keeps its video; the link to it resolves through editorial-redirects.json.
   if (!fs.existsSync(articlePath)) continue;

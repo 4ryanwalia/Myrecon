@@ -326,7 +326,7 @@ function buildSitemap(options = {}) {
 
   // Section sitemaps share the aggregate inventory. Keep their URLs stable for
   // existing submissions and let crawlers fetch each section independently.
-  const sections = ['blog', 'breaches', 'find', 'guides', 'privacy', 'vs'];
+  const sections = ['blog', 'breaches', 'field-guide', 'find', 'guides', 'privacy', 'videos', 'vs'];
   const children = [
     ['sitemap-core.xml', entries.filter(entry => !sections.some(section => entry.url.startsWith(`/${section}/`)))],
     ...sections.map(section => [

@@ -12,9 +12,11 @@ const CHILD_SITEMAPS = [
   'sitemap-core.xml',
   'sitemap-blog.xml',
   'sitemap-breaches.xml',
+  'sitemap-field-guide.xml',
   'sitemap-find.xml',
   'sitemap-guides.xml',
   'sitemap-privacy.xml',
+  'sitemap-videos.xml',
   'sitemap-vs.xml',
 ];
 
