@@ -2,6 +2,23 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { isNoindex } = require('./build-sitemap');
+let writeIfChangedSafe;
+try { ({ writeIfChangedSafe } = require('./safe-fs')); } catch {
+  writeIfChangedSafe = (filePath, content, encoding = 'utf8') => {
+    for (let attempt = 0; attempt < 6; attempt++) {
+      try {
+        if (fs.existsSync(filePath) && fs.readFileSync(filePath, encoding) === content) return false;
+        fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        fs.writeFileSync(filePath, content, encoding);
+        return true;
+      } catch (err) {
+        if ((!['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(err.code) && err.errno !== -4094) || attempt === 5) throw err;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 75 * (attempt + 1));
+      }
+    }
+    return false;
+  };
+}
 const root = path.resolve(__dirname, '..');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 function find(value) {
@@ -25,6 +42,6 @@ for (const file of walk(root)) {
   const nav = `<nav class="search-breadcrumbs" aria-label="Breadcrumb"><ol>${items.map((item, i) => `<li>${i === items.length - 1 ? `<span aria-current="page">${esc(item.name)}</span>` : `<a href="${esc(item.item)}">${esc(item.name)}</a>`}</li>`).join('')}</ol></nav>`;
   html = html.replace(/(<main\b[^>]*>)/, '$1' + nav);
   if (!/\/assets\/(?:optimized\/)?css\/search-discovery(?:\.[a-f0-9]{12})?\.css/.test(html)) html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/search-discovery.css"></head>');
-  fs.writeFileSync(file, html); count++;
+  writeIfChangedSafe(file, html); count++;
 }
 console.log(`[breadcrumbs] Added visible trails to ${count} pages`);

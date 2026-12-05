@@ -215,7 +215,7 @@ const osintQuestions = [
 
 const osintBody = `<main id="main" class="container prose discovery-page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">Free OSINT tool</span></nav>
-  <h1>Free OSINT tools online for public self-audits</h1>
+  <h1>MyRecon free OSINT tools online for public self-audits</h1>
   <p class="sub">Use MyRecon's free browser OSINT tools to search a username, check an email address for reported breaches, or review public records for a domain you control.</p>
   <nav class="chips" aria-label="Choose what to check">
     <a class="btn btn-sm btn-ghost" href="#username-check">Username</a>
@@ -289,7 +289,7 @@ const osintBody = `<main id="main" class="container prose discovery-page">
       <li><a href="/osint-cheat-sheet.html">OSINT cheat sheet &amp; Google dork generator</a></li>
       <li><a href="/deep-search.html">Deep Search: public activity &amp; mentions</a></li>
       <li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools for investigators</a></li>
-      <li><a href="/upcoming-osint-tools-2027.html">Upcoming OSINT tools (2026-2027)</a></li>
+      <li><a href="/field-guide/">OSINT field guide: worked examples &amp; evidence checks</a></li>
       <li><a href="/osint-glossary.html">OSINT glossary</a></li>
       <li><a href="/blog/best-username-search-tools.html">Best OSINT username search tools compared</a></li>
       <li><a href="/find/github-profile">GitHub user search and profile lookup guide</a></li>
@@ -381,7 +381,7 @@ function octocatSampleSection() {
 
 const lookupBody = `<main id="main" class="container prose discovery-page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">Reverse username lookup</span></nav>
-  <h1>Free reverse username search and lookup for public profiles</h1>
+  <h1>MyRecon free reverse username search and lookup for public profiles</h1>
   <p class="sub">Start with a handle you know or paste an Instagram, TikTok or GitHub profile link. MyRecon reads the handle and looks for public profiles using it. Open the original pages to check each match.</p>
   <p>For example, paste <code>github.com/octocat</code> to search for <code>octocat</code>. <a href="#can-you-paste-a-profile-link-instead-of">See accepted profile link formats</a>.</p>
   <username-search-input sample="octocat"></username-search-input>
@@ -891,7 +891,7 @@ const exifBody = `<main id="main" class="container prose discovery-page">
 
   <section>
     <h2>How the remover works</h2>
-    <p>Your browser redraws the decoded picture on a canvas and exports a new file. The tool checks that copy for the private metadata it supports, including EXIF and GPS fields, XMP, IPTC data, embedded EXIF previews, file comments and PNG text.</p>
+    <p>Your browser redraws the decoded picture on a canvas and exports a new file. The tool checks that copy for the private metadata it supports, including EXIF and GPS fields, XMP, IPTC data, embedded EXIF previews, file comments and PNG text. Read <a href="/blog/reading-photo-export-results.html">what “metadata-checked” and “exported” photo filenames mean</a> before sharing your download.</p>
     <p>The browser can write its own color profile or resolution information when it saves a file. Re-encoding can affect colors or fine detail. Check the exported picture itself for visible names, faces or landmarks before sharing.</p>
   </section>
 

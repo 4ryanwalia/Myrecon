@@ -16,14 +16,13 @@ const GROUPS = [
     ["Reverse username lookup", "/reverse-username-lookup.html"], ["Username checker", "/username-checker.html"], ["Discord ID lookup", "/discord-id-lookup.html"],
     ["Digital footprint checker", "/digital-footprint-checker.html"], ["Free OSINT tools", "/free-osint-tool.html"],
     ["Deep Search", "/deep-search.html"], ["Footprint tools", "/footprint"], ["All features", "/features.html"], ["Android app", "/app.html"],
-    ["Plans", "/pricing.html"], ["API", "/developers.html"],
+    ["Python CLI", "/cli.html"], ["Desktop app", "/desktop-app.html"], ["Plans", "/pricing.html"], ["API", "/developers.html"],
   ]],
   ["Explore", [
-    ["OSINT guides", "/guides/"], ["OSINT glossary", "/osint-glossary.html"], ["Blog", "/blog/"], ["Breach archive", "/breaches/"], ["Breach case files", "/breaches/case-files/"],
+    ["OSINT guides", "/guides/"], ["OSINT field guide", "/field-guide/"], ["OSINT glossary", "/osint-glossary.html"], ["Blog", "/blog/"], ["Breach archive", "/breaches/"], ["Breach case files", "/breaches/case-files/"],
     ["Platform lookups", "/find/"], ["Instagram username lookup", "/find/instagram-account"], ["GitHub profile lookup", "/find/github-profile"], ["Discord user lookup", "/find/discord-user"], ["Privacy guides", "/privacy/"], ["Free templates", "/templates/"],
   ]],
   ["Compare", [
-    ["Upcoming OSINT tools 2026-2027", "/upcoming-osint-tools-2027.html"],
     ["MyRecon vs Sherlock", "/vs/sherlock"],
     ["WhatsMyName alternatives", "/whatsmyname-alternatives.html"],
     ["Best free OSINT tools", "/blog/best-free-osint-tools-for-investigators.html"],
@@ -53,7 +52,7 @@ function renderFooter() {
       <div class="site-footer__identity">
         <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=${logoHash}" width="36" height="36" alt=""> <span>MyRecon</span></a>
         <p>Public-source research tools for personal audits and authorized work.</p>
-        <a class="site-footer__email" href="mailto:aryan@bugsnaps.in">aryan@bugsnaps.in</a>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
         <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
       </div>
       ${groups}
@@ -61,7 +60,7 @@ function renderFooter() {
     <div class="site-footer__bottom">
       <span>© ${new Date().getFullYear()} MyRecon. Built by Aryan Walia.</span>
       <span class="site-footer__note">Public sources. Careful review.</span>
-      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:aryan@bugsnaps.in" aria-label="Email MyRecon">Email</a></div>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
     </div>
   </div>
 </footer>`;

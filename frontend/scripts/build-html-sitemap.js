@@ -12,6 +12,23 @@
 const fs = require('fs');
 const path = require('path');
 const { attribute, decodeHtml, isNoindex } = require('./build-sitemap');
+let writeIfChangedSafe;
+try { ({ writeIfChangedSafe } = require('./safe-fs')); } catch {
+  writeIfChangedSafe = (filePath, content, encoding = 'utf8') => {
+    for (let attempt = 0; attempt < 6; attempt++) {
+      try {
+        if (fs.existsSync(filePath) && fs.readFileSync(filePath, encoding) === content) return false;
+        fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        fs.writeFileSync(filePath, content, encoding);
+        return true;
+      } catch (err) {
+        if ((!['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(err.code) && err.errno !== -4094) || attempt === 5) throw err;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 75 * (attempt + 1));
+      }
+    }
+    return false;
+  };
+}
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.myrecon.xyz';
@@ -96,6 +113,12 @@ function main() {
       description: 'Defensive methodologies, source verification protocols, and personal security workflows.',
       pages: [],
     },
+    fieldGuide: {
+      name: 'OSINT Field Guide & Verification Notes',
+      jump: 'Field guide',
+      description: 'Concise field notes on interpreting usernames, email headers, DNS records, image exports, and public exposure signals.',
+      pages: [],
+    },
     privacy: {
       name: 'Privacy Protection & Data Broker Opt-Outs',
       jump: 'Privacy',
@@ -132,6 +155,8 @@ function main() {
       categories.find.pages.push(page);
     } else if (u.startsWith('/guides/')) {
       categories.guides.pages.push(page);
+    } else if (u.startsWith('/field-guide/')) {
+      categories.fieldGuide.pages.push(page);
     } else if (u.startsWith('/privacy/')) {
       categories.privacy.pages.push(page);
     } else if (u.startsWith('/vs/')) {
@@ -328,10 +353,10 @@ function main() {
 </html>
 `;
 
-  fs.writeFileSync(path.join(ROOT, 'directory.html'), html, 'utf8');
+  writeIfChangedSafe(path.join(ROOT, 'directory.html'), html, 'utf8');
   const legacySitemapHtml = path.join(ROOT, 'sitemap.html');
   if (fs.existsSync(legacySitemapHtml)) fs.unlinkSync(legacySitemapHtml);
-  console.log(`[html-sitemap] Built directory.html with ${allPages.length} public URLs across 9 categories`);
+  console.log(`[html-sitemap] Built directory.html with ${allPages.length} public URLs across ${populatedCategories.length} categories`);
 }
 
 if (require.main === module) main();

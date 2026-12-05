@@ -4,7 +4,7 @@
 <!-- Google AdSense -->
 <meta name="google-adsense-account" content="ca-pub-6109270472398539">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
-<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
   <script>
@@ -58,19 +58,13 @@
      drops it when styles.css applies, a whole-page shift measured at
      0.1225 CLS, over Google's 0.1 threshold, on every page. */
   *{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
-  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
-  <link rel="stylesheet" href="/assets/css/breaches.css?v=1a8ae53d15">
+  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.664551228dac.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SingHealth, 2018: 1.5 million patients, taken on the way to one of them","description":"An advanced attacker spent months inside Singapore's largest health system, repeatedly and specifically seeking one patient's records. A million and a half others were taken en route.","datePublished":"2026-09-15","dateModified":"2026-11-28","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"articleSection":"Case Files","about":{"@type":"Thing","name":"SingHealth cyberattack"},"mainEntityOfPage":"https://www.myrecon.xyz/breaches/case-files/singhealth-2018.html","wordCount":1170}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"The Breach Files","item":"https://www.myrecon.xyz/breaches/"},{"@type":"ListItem","position":3,"name":"Case Files","item":"https://www.myrecon.xyz/breaches/case-files/"},{"@type":"ListItem","position":4,"name":"SingHealth cyberattack","item":"https://www.myrecon.xyz/breaches/case-files/singhealth-2018.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What was actually taken?","acceptedAnswer":{"@type":"Answer","text":"Demographic records for about 1.5 million people who had visited SingHealth outpatient clinics over a seven-year period: name, national identity card number, address, gender, race and date of birth. For roughly 160,000 of those patients, records of dispensed outpatient medicines were also taken. Diagnoses, doctors' notes and test results were not, the attackers queried a specific database in a specific way, and what they took reflects that."}},{"@type":"Question","name":"Was the Prime Minister specifically targeted?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Committee of Inquiry found that the records of Prime Minister Lee Hsien Loong were repeatedly and specifically targeted, along with those of a number of other individuals. That finding is what separates this case from an ordinary healthcare breach: the bulk data was not the objective but the by-product of reaching one person's prescription history."}},{"@type":"Question","name":"How did the attackers get in?","acceptedAnswer":{"@type":"Answer","text":"Through a front-end workstation, most likely via a phishing email carrying malware. From that foothold they moved laterally through the network over a period of months, obtained credentials for privileged accounts, and eventually reached a server from which they could query the electronic medical records database directly. It is the standard shape of a targeted intrusion: the entry point is mundane, and the work happens afterwards."}},{"@type":"Question","name":"Why were the failings made public in such detail?","acceptedAnswer":{"@type":"Answer","text":"Singapore convened a Committee of Inquiry with public hearings, and its report names specific technical weaknesses and specific human decisions, including administrative accounts with weak passwords, unpatched software, and staff who saw anomalies and did not escalate them. Very few countries publish that level of detail about a government-linked breach. The report is more useful to defenders than almost any vendor incident write-up, precisely because it does not protect anyone."}}]}</script>
   <link rel="alternate" type="application/rss+xml" title="MyRecon: The Breach Files" href="https://www.myrecon.xyz/breaches/feed.xml">
-  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
-<link rel="stylesheet" href="/assets/css/article-story.css">
-<link rel="stylesheet" href="/assets/css/story-experience.css"></head>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="nav">
@@ -93,7 +87,7 @@
           <h1>SingHealth, 2018: 1.5 million patients, taken on the way to one of them</h1>
           <p class="meta">Case file · 5 min read · Updated 28 November 2026</p>
         </div>
-      </header><section class="story-feature" aria-label="Breach briefing"><div class="story-opening"><span class="story-eyebrow">CASE FILE</span><h2 id="singhealth-cyberattack">SingHealth cyberattack</h2><p>An advanced attacker spent months inside Singapore&#39;s largest health system, repeatedly and specifically seeking one patient&#39;s records. A million and a half others were taken en route.</p><a class="story-jump" href="#timelineHeading">Follow the timeline ↓</a></div><figure class="story-photo"><img src="https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="An empty hospital room with a bed and seating" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/hospital-bed-near-couch-KF-h9HMxRKg" target="_blank" rel="noopener">Martha Dominguez de Gouveia / Unsplash</a> · Healthcare · context photograph, not an affected facility</figcaption></figure></section>
+      </header><section class="story-feature" aria-label="Breach briefing"><div class="story-opening"><span class="story-eyebrow">CASE FILE</span><h2 id="singhealth-cyberattack">SingHealth cyberattack</h2><p>An advanced attacker spent months inside Singapore&#39;s largest health system, repeatedly and specifically seeking one patient&#39;s records. A million and a half others were taken en route.</p><a class="story-jump" href="#timelineHeading">Follow the timeline ↓</a></div><figure class="story-photo"><img src="https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="An empty hospital room with a bed and seating" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/hospital-bed-near-couch-KF-h9HMxRKg" target="_blank" rel="noopener">Martha Dominguez de Gouveia / Unsplash</a> · Healthcare · context photograph, not an affected facility</figcaption></figure></section>
 
       <dl class="cf-facts">
         <div class="cf-fact"><dt>People affected</dt><dd>1.5 million patients' personal particulars; about 160,000 patients' outpatient dispensed-medicine records</dd></div>
@@ -236,20 +230,20 @@
       <div class="site-footer__identity">
         <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
         <p>Public-source research tools for personal audits and authorized work.</p>
-        <a class="site-footer__email" href="mailto:aryan@bugsnaps.in">aryan@bugsnaps.in</a>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
         <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
       </div>
       <nav class="site-footer__group" aria-label="Tools">
   <p class="site-footer__heading">Tools</p>
-  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
 </nav>
 <nav class="site-footer__group" aria-label="Explore">
   <p class="site-footer__heading">Explore</p>
-  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/field-guide/">OSINT field guide</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
 </nav>
 <nav class="site-footer__group" aria-label="Compare">
   <p class="site-footer__heading">Compare</p>
-  <ul><li><a href="/upcoming-osint-tools-2027.html">Upcoming OSINT tools 2026-2027</a></li><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
 </nav>
 <nav class="site-footer__group" aria-label="Company">
   <p class="site-footer__heading">Company</p>
@@ -263,16 +257,16 @@
     <div class="site-footer__bottom">
       <span>© 2026 MyRecon. Built by Aryan Walia.</span>
       <span class="site-footer__note">Public sources. Careful review.</span>
-      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:aryan@bugsnaps.in" aria-label="Email MyRecon">Email</a></div>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
     </div>
   </div>
 </footer>
-  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script>
   <script src="/assets/js/env.js?v=10" defer></script>
-  <script src="/assets/js/config.js?v=78156bad7a" defer></script>
-  <script src="/assets/js/breach-check.js?v=fb9bb3c072" defer></script>
-  <script src="/assets/js/consent.js?v=10" defer></script>
-  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
-<script src="/assets/js/article-story.js" defer></script>
+  <script src="/assets/optimized/js/config.cbb669b0dfd9.js" defer></script>
+  <script src="/assets/optimized/js/breach-check.9783eea5f8d4.js" defer></script>
+  <script src="/assets/optimized/js/consent.498f56c2b80c.js" defer></script>
+  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+<script src="/assets/optimized/js/article-story.97bcbf6032be.js" defer></script>
 </body>
 </html>

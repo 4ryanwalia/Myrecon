@@ -24,7 +24,7 @@ const EXCLUDED_PREFIXES = ['blog/', 'guides/', 'breaches/'];
 function excluded(rel) {
   return EXCLUDED.has(rel) || EXCLUDED_PREFIXES.some((prefix) => rel.startsWith(prefix));
 }
-const TAG_RE = /[ \t]*<script src="\/assets\/js\/app-nudge\.js(?:\?v=[^"]*)?" defer><\/script>\r?\n?/g;
+const TAG_RE = /[ \t]*<script src="\/assets\/(?:optimized\/)?js\/app-nudge(?:\.[a-f0-9]{12})?\.js(?:\?v=[^"]*)?" defer><\/script>\r?\n?/g;
 
 function tag() {
   const hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, SCRIPT.slice(1)))).digest('hex').slice(0, 10);

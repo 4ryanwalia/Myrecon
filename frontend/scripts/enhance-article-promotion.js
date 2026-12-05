@@ -1,6 +1,23 @@
 /* Page-specific Android promotion, applied after all page generators. */
 const fs = require('node:fs');
 const path = require('node:path');
+let writeIfChangedSafe;
+try { ({ writeIfChangedSafe } = require('./safe-fs')); } catch {
+  writeIfChangedSafe = (filePath, content, encoding = 'utf8') => {
+    for (let attempt = 0; attempt < 6; attempt++) {
+      try {
+        if (fs.existsSync(filePath) && fs.readFileSync(filePath, encoding) === content) return false;
+        fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        fs.writeFileSync(filePath, content, encoding);
+        return true;
+      } catch (err) {
+        if ((!['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(err.code) && err.errno !== -4094) || attempt === 5) throw err;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 75 * (attempt + 1));
+      }
+    }
+    return false;
+  };
+}
 const root = path.resolve(__dirname, '..');
 function promotionFor(route) {
   const variants = {
@@ -48,7 +65,7 @@ function walk(dir) {
     if (rel === 'pricing.html' || ARTICLE_PREFIXES.some(prefix => rel.startsWith(prefix))) {
       if (article && rel !== 'pricing.html') html = require('./article-story-design').designArticle(html, rel);
       html = html.replace(/<link rel="stylesheet" href="\/assets\/(?:optimized\/)?css\/android-promo[^"]*\.css">\r?\n?/g, '');
-      fs.writeFileSync(file, html.replace(/[ \t]+$/gm, ''));
+      writeIfChangedSafe(file, html.replace(/[ \t]+$/gm, ''));
       continue;
     }
     if (rel === 'index.html') {
@@ -59,7 +76,7 @@ function walk(dir) {
     }
     if (article) html = require('./article-story-design').designArticle(html, rel);
     if (!/\/assets\/(?:optimized\/)?css\/android-promo[.]/.test(html)) html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/android-promo.css">\n</head>');
-    fs.writeFileSync(file, html.replace(/[ \t]+$/gm, ''));
+    writeIfChangedSafe(file, html.replace(/[ \t]+$/gm, ''));
     pages++;
   }
 }

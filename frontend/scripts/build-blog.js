@@ -12,6 +12,23 @@
 const fs = require("fs");
 const path = require("path");
 const { datasetSchemas } = require("./dataset-schema");
+let writeIfChangedSafe;
+try { ({ writeIfChangedSafe } = require("./safe-fs")); } catch {
+  writeIfChangedSafe = (filePath, content, encoding = "utf8") => {
+    for (let attempt = 0; attempt < 6; attempt++) {
+      try {
+        if (fs.existsSync(filePath) && fs.readFileSync(filePath, encoding) === content) return false;
+        fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        fs.writeFileSync(filePath, content, encoding);
+        return true;
+      } catch (err) {
+        if ((!["UNKNOWN", "EBUSY", "EPERM", "EACCES"].includes(err.code) && err.errno !== -4094) || attempt === 5) throw err;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 75 * (attempt + 1));
+      }
+    }
+    return false;
+  };
+}
 
 const ROOT = path.join(__dirname, "..");
 const SOURCE = path.join(ROOT, "content", "blog");
@@ -350,8 +367,8 @@ function main() {
   for (const file of fs.readdirSync(OUT)) {
     if (file.endsWith(".html") && !expected.has(file)) fs.unlinkSync(path.join(OUT, file));
   }
-  for (const article of articles) fs.writeFileSync(path.join(OUT, `${article.slug}.html`), articlePage(article, articles), "utf8");
-  fs.writeFileSync(path.join(OUT, "index.html"), indexPage(articles), "utf8");
+  for (const article of articles) writeIfChangedSafe(path.join(OUT, `${article.slug}.html`), articlePage(article, articles), "utf8");
+  writeIfChangedSafe(path.join(OUT, "index.html"), indexPage(articles), "utf8");
   console.log(`[blog] ${articles.length} original articles and /blog/ index written`);
 }
 

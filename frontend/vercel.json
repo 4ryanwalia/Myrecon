@@ -94,6 +94,26 @@
       "permanent": true
     },
     {
+      "source": "/cli",
+      "destination": "https://www.myrecon.xyz/cli.html",
+      "permanent": true
+    },
+    {
+      "source": "/cli/",
+      "destination": "https://www.myrecon.xyz/cli.html",
+      "permanent": true
+    },
+    {
+      "source": "/desktop-app",
+      "destination": "https://www.myrecon.xyz/desktop-app.html",
+      "permanent": true
+    },
+    {
+      "source": "/desktop-app/",
+      "destination": "https://www.myrecon.xyz/desktop-app.html",
+      "permanent": true
+    },
+    {
       "source": "/find/discord-user.html/",
       "destination": "https://www.myrecon.xyz/find/discord-user",
       "permanent": true
@@ -176,12 +196,12 @@
       "permanent": true
     },
     {
-      "source": "/:hub(blog|breaches(?:/case-files)?|find|guides|privacy|research|templates|videos|vs)/index.html/",
+      "source": "/:hub(blog|breaches(?:/case-files)?|field-guide|find|guides|privacy|research|templates|videos|vs)/index.html/",
       "destination": "https://www.myrecon.xyz/:hub/",
       "permanent": true
     },
     {
-      "source": "/:page((?:(?:blog|breaches(?:/case-files)?|guides|templates|vs)/)?[a-zA-Z0-9-]+\\.html)/",
+      "source": "/:page((?:(?:blog|breaches(?:/case-files)?|field-guide|guides|templates|vs)/)?[a-zA-Z0-9-]+\\.html)/",
       "destination": "https://www.myrecon.xyz/:page",
       "permanent": true
     },
@@ -724,7 +744,7 @@
       "permanent": true
     },
     {
-      "source": "/:hub(blog|breaches(?:/case-files)?|find|guides|privacy|research|templates|videos|vs)/",
+      "source": "/:hub(blog|breaches(?:/case-files)?|field-guide|find|guides|privacy|research|templates|videos|vs)/",
       "has": [{ "type": "host", "value": "myrecon.xyz" }],
       "destination": "https://www.myrecon.xyz/:hub/",
       "permanent": true
@@ -2851,6 +2871,16 @@
       "permanent": true
     },
     {
+      "source": "/field-guide",
+      "destination": "/field-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/field-guide/index.html",
+      "destination": "/field-guide/",
+      "permanent": true
+    },
+    {
       "source": "/find",
       "destination": "/find/",
       "permanent": true
@@ -4621,17 +4651,17 @@
       "source": "/llms.txt",
       "headers": [
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
         }
       ]
     },
     {
-      "source": "/llms-full.txt",
+      "source": "/llm.txt",
       "headers": [
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
         }
       ]
     },

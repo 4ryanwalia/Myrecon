@@ -270,7 +270,7 @@ test('all named and future crawlers share public access and protected-path rules
   assert.equal(groups.length, 1, 'A new named group must not lose shared exclusions');
   const group = groups[0];
   assert.ok(group.agents.includes('*'));
-  for (const agent of ['OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'Googlebot', 'Google-Extended', 'bingbot', 'Applebot', 'Applebot-Extended', 'PerplexityBot', 'Perplexity-User', 'DuckAssistBot', 'Amazonbot', 'Amzn-SearchBot', 'Amzn-User', 'Meta-WebIndexer', 'Meta-ExternalAgent', 'Meta-ExternalFetcher', 'CCBot']) {
+  for (const agent of ['OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'anthropic-ai', 'Googlebot', 'Google-Extended', 'Google-CloudVertexBot', 'Gemini-Deep-Research', 'bingbot', 'Applebot', 'Applebot-Extended', 'PerplexityBot', 'Perplexity-User', 'DuckAssistBot', 'DeepSeekBot', 'MistralAI-User', 'cohere-ai', 'AI2Bot', 'Amazonbot', 'Amzn-SearchBot', 'Amzn-User', 'Meta-WebIndexer', 'Meta-ExternalAgent', 'Meta-ExternalFetcher', 'CCBot']) {
     assert.ok(group.agents.includes(agent.toLowerCase()), agent);
   }
   for (const route of ['/api/', '/content/', '/worker-console/']) assert.ok(group.rules.some(([type, value]) => type === 'disallow' && value === route), route);
@@ -327,4 +327,32 @@ test('the agent discovery manifest advertises the read-only public breach catalo
   assert.deepEqual(api.servers.map(server => server.url), [site + '/data/v1']);
   assert.ok(Object.keys(api.paths).length > 0);
   for (const operations of Object.values(api.paths)) assert.deepEqual(Object.keys(operations), ['get']);
+});
+
+test('llm.txt matches llms.txt, vercel.json allows indexing them, and new pages appear in sitemap.xml', () => {
+  const root = path.resolve(__dirname, '..');
+  const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
+  const llm = fs.readFileSync(path.join(root, 'llm.txt'), 'utf8');
+  assert.equal(llm, llms, 'llm.txt must match llms.txt byte-for-byte');
+
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+  for (const route of ['/llms.txt', '/llm.txt']) {
+    const rule = config.headers.find(r => r.source === route);
+    assert.ok(rule, `vercel.json should configure headers for ${route}`);
+    assert.ok(rule.headers.some(h => h.key === 'Content-Type' && h.value === 'text/plain; charset=utf-8'), `${route} needs text/plain Content-Type`);
+    assert.ok(!rule.headers.some(h => h.key.toLowerCase() === 'x-robots-tag' && /noindex/i.test(h.value)), `${route} must not send X-Robots-Tag: noindex`);
+  }
+  assert.ok(!config.headers.some(r => r.source === '/llms-full.txt'), 'dead /llms-full.txt header rule must stay removed');
+
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  for (const route of [
+    '/cli.html',
+    '/desktop-app.html',
+    '/field-guide/',
+    '/blog/subdomain-discovery-and-wayback-osint.html',
+    '/blog/cross-platform-identity-correlation.html',
+    '/blog/geolocation-and-photo-gps-osint.html',
+  ]) {
+    assert.ok(sitemap.includes(`<loc>${site}${route}</loc>`), `${route} missing from sitemap.xml`);
+  }
 });

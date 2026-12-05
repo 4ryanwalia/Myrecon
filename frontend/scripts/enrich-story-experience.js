@@ -1,5 +1,22 @@
 const fs=require('node:fs');
 const path=require('node:path');
+let writeIfChangedSafe;
+try{({writeIfChangedSafe}=require('./safe-fs'));}catch{
+  writeIfChangedSafe=(filePath,content,encoding='utf8')=>{
+    for(let attempt=0;attempt<6;attempt++){
+      try{
+        if(fs.existsSync(filePath)&&fs.readFileSync(filePath,encoding)===content)return false;
+        fs.mkdirSync(path.dirname(filePath),{recursive:true});
+        fs.writeFileSync(filePath,content,encoding);
+        return true;
+      }catch(err){
+        if((!['UNKNOWN','EBUSY','EPERM','EACCES'].includes(err.code)&&err.errno!==-4094)||attempt===5)throw err;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,75*(attempt+1));
+      }
+    }
+    return false;
+  };
+}
 const root=path.resolve(__dirname,'..');
 const photos=require('../content/editorial-photography.json').photos;
 const breaches=JSON.parse(fs.readFileSync(path.join(root,'assets/data/breaches.json'),'utf8')).breaches;
@@ -78,7 +95,7 @@ function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
     const c=cases.find(c=>route.endsWith('/'+c.slug+'.html'));if(c)html=html.replace(/(<header class="bx-head">[\s\S]*?<\/header>)/,`$1<section class="story-feature"><div class="story-opening"><span class="story-eyebrow">CASE FILE</span><h2>${esc(c.subject)}</h2><p>${esc(c.description)}</p><a class="story-jump" href="#timelineHeading">Follow the timeline ↓</a></div>${figure(route)}</section>`);
   }
   if((html.includes('story-timeline')||route==='breaches/index.html')&&!/\/assets\/(?:optimized\/)?css\/story-experience[.]/.test(html))html=html.replace('</head>','<link rel="stylesheet" href="/assets/css/story-experience.css"></head>');
-  if(html!==before)fs.writeFileSync(file,html);
+  if(html!==before)writeIfChangedSafe(file,html);
 }}
 walk(root);
 console.log('[stories] Applied credited photography, source timelines and archive filters');

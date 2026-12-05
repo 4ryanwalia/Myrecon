@@ -1,0 +1,49 @@
+<!--
+{
+  "title": "Cross-Platform Identity Correlation Guide | MyRecon",
+  "headline": "Cross-Platform Identity Correlation and Evidence Graphs",
+  "description": "Correlate public social profiles using bio, avatar, and link signals in MyRecon without mistaking a shared username for proof of shared identity.",
+  "category": "OSINT Methodology",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04"
+}
+-->
+<p class="lead">Finding the same handle on GitHub, Reddit, and Instagram does not mean the same person owns all three accounts. Effective cross-platform correlation scores independent corroborating signals, tracks provenance for every edge, and keeps unverified handle collisions separate from confirmed identity links.</p>
+
+<h2>Why handle matching alone fails as an identity claim</h2>
+<p>Common handles like <code>alex</code>, <code>dev</code>, or short dictionary words are registered independently by dozens of unrelated people across social networks. Reporting every same-handle hit as a single unified person creates false attribution and puts innocent users at risk.</p>
+<p>In MyRecon's correlation pipeline (<code>cli/views.py</code>, <code>backend/modules/correlator.py</code>, and <code>backend/modules/graph.py</code>), this distinction is enforced in code. Every cluster produced by <code>IdentityCorrelator</code> explicitly sets <code>identity_status = "unverified"</code> and <code>confidence_basis = "retrieval_quality_not_identity"</code>, alongside the standing note that accounts sharing a handle may belong to different people.</p>
+
+<h2>Step 1: Profile enrichment and safe asset handling</h2>
+<p>Before correlating accounts, an analyst needs more than a bare URL. MyRecon's <code>ProfileEnricher</code> (<code>backend/modules/enrichment.py</code>, exposed via <code>myrecon enrich &lt;platform&gt; &lt;username&gt;</code> and Phase 2.5 of the <a href="/desktop-app.html">Desktop GUI</a>) extracts public profile metadata including display names, bios, follower/following counts, post counts, and avatar URLs.</p>
+<p>When enriching platforms such as Instagram, the enricher layers public Open Graph metadata parsing with session-based API and library fallbacks while stripping personal handles from diagnostic logs. Any server-side avatar download passes through <code>core.netguard.safe_get()</code> with a 5 MB bounded read and timeout guard so third-party profile image URLs cannot trigger SSRF against internal metadata endpoints.</p>
+
+<h2>Step 2: Retrieval-quality clustering in IdentityCorrelator</h2>
+<p>Once profile and mention results are collected, <code>IdentityCorrelator.correlate()</code> groups valid HTTP results by normalized handle and discards noisy query strings or junk tokens. It then computes a 0 to 100 retrieval-quality score from explicit signals:</p>
+<ul>
+  <li><strong>Exact handle match (+30):</strong> Matches the target username directly.</li>
+  <li><strong>Valid profile URL (+30):</strong> At least one result falls in the <code>profile</code> category rather than a generic search mention.</li>
+  <li><strong>Enriched metadata (+20, plus +5 each for avatar, bio, and display name):</strong> Confirms that the endpoint returned structured profile fields rather than an empty shell.</li>
+  <li><strong>Multi-platform presence (+10 for 1 platform, +20 for 2+, with diminishing bonuses at 3+ and 5+):</strong> Rewards consistent cross-platform retrieval while dropping low-signal clusters below <code>MIN_CONFIDENCE = 30</code>.</li>
+</ul>
+<p>Because this score measures retrieval quality rather than proof of common ownership, MyRecon labels high scores as stronger leads to inspect manually, never as verified identity.</p>
+
+<h2>Step 3: Provenance-first entity graphs in InvestigationGraph</h2>
+<p>For deeper investigations (<code>myrecon investigate &lt;handle&gt;</code>), <code>backend/modules/graph.py</code> merges entities from username, email, domain, and forensics feeds into a deterministic <code>InvestigationGraph</code> governed by three architectural rules:</p>
+<ol>
+  <li><strong>Mandatory provenance:</strong> Every node and edge retains its source provider and URL; fields without provenance never enter the graph.</li>
+  <li><strong>Canonical normalization:</strong> Content-addressed IDs normalize handles (stripping <code>@</code> and lowercasing), domains (stripping schemes and <code>www.</code>), and Gmail addresses (folding dots and <code>+tag</code> aliases) so duplicate feeds merge automatically onto one node.</li>
+  <li><strong>No appearance-based identity inference:</strong> A face or photo never creates a <code>Person</code> node. Graph merges require a shared identifier such as an email, username, domain, or perceptual photo hash.</li>
+</ol>
+
+<h3>Diminishing-returns confidence weighting</h3>
+<p>Inside <code>InvestigationGraph.score()</code>, weak signals cannot stack linearly to simulate certainty. Named factors in <code>FACTOR_WEIGHTS</code>—from strong identifiers like <code>same_email</code> (45), <code>same_domain_owner</code> (35), <code>same_username_verified</code> (30), and <code>same_photo_hash</code> (30) down to weak hints like <code>same_display_name</code> (8) and <code>same_city</code> (5)—are sorted strongest-first and summed with exponential decay (<code>weight * 0.6 ** index</code>), plus a capped multi-source corroboration bonus.</p>
+
+<h2>How to verify correlated clusters manually</h2>
+<p>Use automated correlation to prioritize review, then apply manual verification before recording any conclusion:</p>
+<ul>
+  <li>Look for explicit bidirectional links (for example, a GitHub bio linking to a personal domain whose RDAP/WHOIS record or site footer links back to the same social handle).</li>
+  <li>Compare independent timestamps, bio phrasing, and linked repositories rather than relying on matching display names.</li>
+  <li>Keep single-handle clusters without cross-links documented as unconfirmed candidates in your investigation log.</li>
+</ul>
+<p>Run <code>myrecon investigate &lt;handle&gt;</code> via the <a href="/cli.html">MyRecon Python CLI</a>, test multi-target Merge Scans in the <a href="/desktop-app.html">Desktop App</a>, or read our <a href="/guides/verify-an-osint-finding.html">guide to verifying OSINT findings</a>.</p>

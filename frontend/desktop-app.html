@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname,
+      page_referrer: analyticsReferrer,
+      send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyRecon Desktop App: PySide6 OSINT Workstation</title>
+  <meta name="description" content="Run the MyRecon PySide6 desktop GUI locally for username enumeration, email breach cards, profile enrichment, identity correlation, and JSON report export.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/desktop-app.html">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="MyRecon Desktop App: PySide6 OSINT Workstation">
+  <meta property="og:description" content="Run the MyRecon PySide6 desktop GUI locally for username enumeration, email breach cards, profile enrichment, identity correlation, and JSON report export.">
+  <meta property="og:url" content="https://www.myrecon.xyz/desktop-app.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MyRecon Desktop App: PySide6 OSINT Workstation">
+  <meta name="twitter:description" content="Run the MyRecon PySide6 desktop GUI locally for username enumeration, email breach cards, profile enrichment, identity correlation, and JSON report export.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.c19f2a77e337.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.myrecon.xyz/desktop-app.html#page","name":"MyRecon Desktop App: PySide6 OSINT Workstation","description":"Run the MyRecon PySide6 desktop GUI locally for username enumeration, email breach cards, profile enrichment, identity correlation, and JSON report export.","url":"https://www.myrecon.xyz/desktop-app.html","dateModified":"2026-12-04","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"publisher":{"@id":"https://www.myrecon.xyz/#organization"},"reviewedBy":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"mainEntity":{"@id":"https://www.myrecon.xyz/desktop-app.html#software"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://www.myrecon.xyz/desktop-app.html#software","name":"MyRecon Desktop App","alternateName":"RECON OSINT Scanner","applicationCategory":"SecurityApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"url":"https://www.myrecon.xyz/desktop-app.html","codeRepository":"https://github.com/4ryanwalia/Myrecon","publisher":{"@id":"https://www.myrecon.xyz/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"PySide6 desktop OSINT application for local username enumeration, profile enrichment, email breach cards, identity correlation and JSON report export."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Desktop App","item":"https://www.myrecon.xyz/desktop-app.html"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/blog/">Blog</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <!-- app-promo-layout:start --><div class="promo-layout"><main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="padding-top:24px"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Desktop App</span></nav>
+    <article class="article">
+      <span class="kicker">Desktop Workstation</span>
+      <h1>MyRecon Desktop App &amp; Local Workstation Guide</h1>
+      <p class="meta">Version 1.0.0 · Updated <time datetime="2026-12-04">4 December 2026</time> · PySide6 6.6+ · MIT License</p>
+
+      <p class="lead">MyRecon includes a PySide6 desktop GUI application (<code>main.py</code> and <code>gui/app.py</code>) built for analysts and individuals who prefer a dedicated local workstation over browser tabs or terminal scripts. Every scan runs in a background Qt worker thread directly from your machine, streams live module logs, enriches found profiles, groups cross-platform candidates, and exports structured JSON reports.</p>
+
+      <section class="key-finding">
+        <h2 id="desktop-installation">Install dependencies and launch the desktop GUI</h2>
+        <p>The desktop client requires <code>PySide6&gt;=6.6.0</code> on top of the core repository requirements listed in <code>requirements-desktop.txt</code>.</p>
+        <pre><code>git clone https://github.com/4ryanwalia/Myrecon.git
+cd Myrecon
+python -m pip install -r requirements-desktop.txt
+python main.py</code></pre>
+        <p>On startup, <code>main.py</code> configures high-DPI scaling, selects a monospace interface font (Cascadia Code, Fira Code, JetBrains Mono, Consolas, or Courier New), applies <code>assets/styles.qss</code> if present, and opens the <code>ReconApp</code> window.</p>
+      </section>
+
+      <h2 id="search-modes-and-pipeline">Search modes and the five-phase scan pipeline</h2>
+      <p>The top <code>SearchHero</code> panel supports four input modes alongside a <strong>Deep Search</strong> checkbox that switches the worker from <code>fast</code> mode (10 username worker threads) to <code>deep</code> mode (15 worker threads and broader queries):</p>
+      <ul>
+        <li><strong>Username:</strong> Scans public platforms for a handle, enriches confirmed profile pages, and builds candidate identity clusters.</li>
+        <li><strong>Email:</strong> Runs email breach and public-source checks and renders severity-coded <code>BreachCard</code> widgets with source counts, exposed field badges, and LeakCheck attribution.</li>
+        <li><strong>Full Name:</strong> Searches public web references for a full name when Google Custom Search credentials are configured.</li>
+        <li><strong>Merge Scan:</strong> Accepts a username, email address, and full name in a single multi-target pass so related findings land in one correlation graph.</li>
+      </ul>
+
+      <p>Inside <code>ScanWorker.run()</code>, the desktop pipeline executes sequentially in a cancellable <code>QThread</code> while updating per-module progress bars (<code>Google Dorking</code>, <code>Username Check</code>, <code>Enrichment</code>, and <code>Email Lookup</code>) and the color-coded <code>TerminalLog</code>:</p>
+      <ol>
+        <li><strong>Phase 1 — Google Dorking:</strong> Runs <code>GoogleDorkEngine</code> across the active query fields. If no API key is configured, dorking runs in simulation mode and those simulated entries are excluded from live UI result cards so real matches remain separate.</li>
+        <li><strong>Phase 2 — Username Enumeration:</strong> Executes <code>UsernameChecker</code> with concurrent workers and categorizes each match into <code>profile</code>, <code>document</code>, or <code>mention</code>.</li>
+        <li><strong>Phase 2.5 — Profile Enrichment:</strong> Iterates over discovered <code>username_check</code> profiles using <code>ProfileEnricher</code>, fetching bios, follower counts, and circular avatar thumbnails and updating existing result cards in place.</li>
+        <li><strong>Phase 3 — Email Investigation:</strong> Runs <code>EmailLookup</code> when an email target is supplied and renders dedicated <code>BreachCard</code> panels for reported breach records.</li>
+        <li><strong>Phase 4 — Identity Correlation:</strong> Runs <code>IdentityCorrelator.correlate()</code> over collected results to score and group candidate clusters, populating the <strong>IDENTITIES</strong> tab while flagging that shared handles remain unverified leads.</li>
+      </ol>
+
+      <h2 id="tabs-filtering-and-export">Result tabs, live filtering, and JSON export</h2>
+      <p>Verified findings appear across five dedicated scroll-area tabs: <code>ALL RESULTS</code>, <code>PROFILES</code>, <code>DOCUMENTS</code>, <code>MENTIONS</code>, and <code>IDENTITIES</code>. A live search input filters visible cards inside the active tab without re-running network requests.</p>
+      <p>Once a scan completes, the toolbar enables three actions:</p>
+      <ul>
+        <li><strong>EXPORT:</strong> Builds a full report via <code>utils.parser.build_report()</code> and saves a timestamped file (<code>recon_&lt;query&gt;_YYYYMMDD_HHMMSS.json</code>) through the native save dialog.</li>
+        <li><strong>COPY URLs:</strong> Copies every confirmed result URL from the active card list directly to the system clipboard.</li>
+        <li><strong>CLEAR:</strong> Resets all five tabs, progress bars, and the terminal log for the next target.</li>
+      </ul>
+
+      <h2 id="google-api-configuration">Optional Google Custom Search configuration</h2>
+      <p>Every core username, email, and correlation check works without credentials. If you want live Google Dorking in the Desktop GUI, expand the collapsible <strong>API Configuration</strong> drawer beneath the search bar or set environment variables read by <code>config.py</code>. (URL-based Google reverse image search is supported in the <a href="/cli.html">Python CLI</a> via <code>myrecon image</code> and in <code>backend/services/image.py</code>, not in the Desktop GUI workflow.)</p>
+      <pre><code>export GOOGLE_API_KEY="your-custom-search-key"
+export GOOGLE_CX_ID="your-search-engine-id"
+python main.py</code></pre>
+      <p>Plaintext keys should never be stored inside tracked source files. Setting <code>GOOGLE_API_KEY</code> and <code>GOOGLE_CX_ID</code> in your local shell environment auto-fills the masked API Key and CX ID fields when <code>ReconApp</code> initializes.</p>
+
+      <h2 id="desktop-scope-and-limits">Scope, provenance, and non-capabilities</h2>
+      <p>The MyRecon Desktop App operates strictly on public sources and user-supplied targets. Like the <a href="/cli.html">MyRecon Python CLI</a> and <a href="/app.html">Android app</a>, it does not bypass private-account controls, perform facial recognition, or run OCR on images. Identity clusters in the <code>IDENTITIES</code> tab reflect retrieval quality and shared handle signals rather than confirmed real-world identity, so every candidate link should be verified at its original source.</p>
+
+      <div class="callout">
+        <p><strong>Choose the right MyRecon client:</strong> Use the <a href="/#tool">hosted web toolkit</a> for zero-install browser checks, install the <a href="/cli.html">Python CLI</a> for scriptable terminal pipelines and local EXIF/PDF forensics, or read our technical guides on <a href="/blog/cross-platform-identity-correlation.html">identity correlation</a> and <a href="/blog/subdomain-discovery-and-wayback-osint.html">subdomain and Wayback OSINT</a>.</p>
+      </div>
+    </article>
+  </main><div class="promo-rail"><aside class="android-promo" aria-label="MyRecon for Android"><div class="promo-art" aria-hidden="true"><span class="promo-art-orbit"></span><svg viewBox="0 0 180 140" fill="none"><rect x="57" y="7" width="70" height="126" rx="15" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M81 17h22M84 122h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="91" cy="65" r="22" stroke="currentColor" stroke-width="2"/><circle cx="91" cy="65" r="10" stroke="currentColor" stroke-width="2"/><path d="m107 81 13 13M91 36v8M62 65h8M112 65h8M91 86v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="promo-art-tag">EXPLORE YOUR FOOTPRINT</span></div><div class="promo-copy"><span class="android-promo-label">MYRECON FOR ANDROID</span><span class="promo-offer">Available on Google Play</span><h2>Your next discovery.<br>On your phone.</h2><p>Take MyRecon with you. Search public usernames, explore breach stories and check your digital footprint on Android.</p><ul class="promo-features"><li>Deep Search</li><li>Username search</li><li>Breach stories</li></ul><a class="android-promo-link" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_general">Get it on Google Play <span aria-hidden="true">↗</span></a><small>Android 11+ · Contains ads<br>Deep Search unlock requirements are shown in the app.</small></div></aside></div></div><!-- app-promo-layout:end -->
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/field-guide/">OSINT field guide</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/env.js"></script>
+  <script src="/assets/optimized/js/config.cbb669b0dfd9.js"></script>
+  <script src="/assets/optimized/js/app.08a0f1b395be.js"></script>
+  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
+  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+<script src="/assets/optimized/js/app-nudge.f538f408021a.js" defer></script>
+</body>
+</html>

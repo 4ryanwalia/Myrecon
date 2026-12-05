@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname,
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geolocation &amp; Photo GPS OSINT Guide | MyRecon</title>
+  <meta name="description" content="Extract EXIF GPS coordinates, perceptual hashes, and PDF or Office metadata locally with MyRecon, then reverse-geocode coordinates via Nominatim.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/blog/geolocation-and-photo-gps-osint.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Geolocation &amp; Photo GPS OSINT Guide | MyRecon">
+  <meta property="og:description" content="Extract EXIF GPS coordinates, perceptual hashes, and PDF or Office metadata locally with MyRecon, then reverse-geocode coordinates via Nominatim.">
+  <meta property="og:url" content="https://www.myrecon.xyz/blog/geolocation-and-photo-gps-osint.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyRecon: public-source research and online privacy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Geolocation &amp; Photo GPS OSINT Guide | MyRecon">
+  <meta name="twitter:description" content="Extract EXIF GPS coordinates, perceptual hashes, and PDF or Office metadata locally with MyRecon, then reverse-geocode coordinates via Nominatim.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.de9122850842.css">
+  <meta name="google-adsense-account" content="ca-pub-6109270472398539">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+  <meta property="article:published_time" content="2026-12-04T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-04T00:00:00Z">
+  <meta property="article:section" content="Media &amp; Geo OSINT">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Photo Forensics, EXIF GPS Decoding, and Coordinate OSINT","description":"Extract EXIF GPS coordinates, perceptual hashes, and PDF or Office metadata locally with MyRecon, then reverse-geocode coordinates via Nominatim.","datePublished":"2026-12-04","dateModified":"2026-12-04","articleSection":"Media & Geo OSINT","inLanguage":"en","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/blog/geolocation-and-photo-gps-osint.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.myrecon.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Photo Forensics, EXIF GPS Decoding, and Coordinate OSINT","item":"https://www.myrecon.xyz/blog/geolocation-and-photo-gps-osint.html"}]}</script>
+  <link rel="alternate" type="text/markdown" href="/blog/geolocation-and-photo-gps-osint.md">
+  <link rel="describedby" href="/llms.txt">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="font-size:.88rem;margin:16px 0 20px;color:var(--text-dim)">
+      <a href="/" style="color:var(--text-dim);text-decoration:none">Home</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <a href="/blog/" style="color:var(--text-dim);text-decoration:none">Blog</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <span style="color:var(--text);font-weight:500" aria-current="page">Photo Forensics, EXIF GPS Decoding, and Coordinate OSINT</span>
+    </nav>
+    <article class="article">
+      <span class="kicker">Media &amp; Geo OSINT</span>
+      <h1>Photo Forensics, EXIF GPS Decoding, and Coordinate OSINT</h1>
+      <p class="meta">Updated <time datetime="2026-12-04">4 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">How we check facts</a></p>
+      <p class="lead">Before sharing a photograph or investigating media provenance, you need to know what metadata the file actually carries and where its coordinates point. MyRecon separates deterministic, offline file forensics from keyless coordinate geocoding so you can inspect bytes locally without uploading sensitive files or guessing landmarks from pixels.</p>
+
+<figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#local-image-and-document-forensics-with-zero-network-calls">Local image and document forensics with zero network calls</a></li><li><a href="#decoding-exif-sub-ifds-and-embedded-gps-coordinates">Decoding EXIF sub-IFDs and embedded GPS coordinates</a></li><li><a href="#keyless-reverse-geocoding-with-myrecon-geo">Keyless reverse geocoding with myrecon geo</a></li><li><a href="#why-myrecon-states-requires-gps-honestly">Why MyRecon states requires_gps honestly</a></li><li><a href="#self-audit-checklist-before-sharing-photos-or-documents">Self-audit checklist before sharing photos or documents</a></li></ul></nav>
+<h2 id="local-image-and-document-forensics-with-zero-network-calls">Local image and document forensics with zero network calls</h2>
+<p>In <code>backend/modules/image_forensics.py</code> (invoked locally via <code>myrecon forensics &lt;path&gt;</code>), every measurement is computed directly from the file bytes on your machine. No file is uploaded to a remote server, and identical input bytes always produce the same JSON or terminal report.</p>
+<p>The forensics engine enforces strict safety limits (<code>MAX_BYTES = 25 MB</code> and <code>MAX_PIXELS = 80,000,000</code> against decompression bombs) and supports both images and office documents:</p>
+<ul>
+  <li><strong>Cryptographic hashes:</strong> Computes exact-byte <code>MD5</code> and <code>SHA-256</code> digests along with byte size to answer whether two files are bit-for-bit identical.</li>
+  <li><strong>Perceptual hashes (<code>aHash</code>, <code>dHash</code>, <code>pHash</code>):</strong> Uses <code>Pillow</code> and <code>numpy</code> to compute 64-bit grayscale digests (including a 32x32 2-D DCT-II transform for <code>pHash</code>) that survive resizing, brightness shifts, and moderate re-compression, paired with bit-level Hamming distance comparisons.</li>
+  <li><strong>Office and PDF metadata:</strong> Inspects <code>docProps/core.xml</code> and <code>docProps/app.xml</code> inside <code>.docx</code>, <code>.xlsx</code>, and <code>.pptx</code> packages as well as PDF Document Information dictionaries and XMP streams using Python's built-in <code>zipfile</code> and XML libraries, surfacing author names, creator software, company fields, and creation/modification timestamps.</li>
+</ul>
+
+<h2 id="decoding-exif-sub-ifds-and-embedded-gps-coordinates">Decoding EXIF sub-IFDs and embedded GPS coordinates</h2>
+<p>Reading only the top-level EXIF header (IFD0) misses most investigative fields. While camera <code>Make</code>, <code>Model</code>, and <code>Software</code> live in IFD0, capture timestamps (<code>DateTimeOriginal</code>), lens model, serial number, exposure settings, and GPS coordinates live inside sub-IFDs pointed to by <code>ExifOffset</code> and <code>GPSInfo</code>.</p>
+<p>MyRecon's <code>extract_exif()</code> and <code>extract_gps()</code> walk both the base IFD and sub-IFDs, converting rational degrees/minutes/seconds tuples into 6-decimal-place coordinates and generating a direct OpenStreetMap link. Reference hemispheres (<code>N</code>/<code>S</code>, <code>E</code>/<code>W</code>) are preserved explicitly, and if a reference letter is missing, <code>ref_assumed</code> flags the ambiguity instead of silently guessing.</p>
+<p>Equally important, an empty EXIF block is treated as an explicit provenance signal: because major social networks strip EXIF headers during upload, a JPEG with zero EXIF tags has very likely been re-encoded by a messaging app or platform pipeline. To clean your own photos before posting, use the browser-based <a href="/exif-viewer.html">MyRecon EXIF viewer and remover</a>, which processes images on-device without uploading them.</p>
+
+<h2 id="keyless-reverse-geocoding-with-myrecon-geo">Keyless reverse geocoding with myrecon geo</h2>
+<p>Once <code>myrecon forensics ./photo.jpg</code> extracts latitude and longitude, the terminal output prints the exact follow-up command: <code>myrecon geo &lt;lat&gt; &lt;lon&gt;</code>. Under the hood, <code>backend/modules/geo_intel.py</code> turns numeric coordinates into structured place context using two keyless public APIs:</p>
+<ol>
+  <li><strong>OpenStreetMap Nominatim (<code>reverse</code>):</strong> Resolves coordinates to the most specific named feature, full address hierarchy, Wikidata ID, and OSM object URL. A process-wide lock enforces Nominatim's 1-request-per-second policy alongside an identifying User-Agent header so shared servers are never rate-banned.</li>
+  <li><strong>Wikipedia Geosearch and REST Summary:</strong> Queries Wikipedia's <code>geosearch</code> API (radius configurable via <code>--radius</code> up to 10,000 meters) for nearby notable landmarks with exact distances in meters, plus the lead summary extract for the linked Wikipedia article.</li>
+</ol>
+<p>To prevent false leads from zeroed-out metadata fields, <code>_valid_coords()</code> explicitly rejects Null Island (<code>0, 0</code>) as well as out-of-range coordinates.</p>
+
+<h2 id="why-myrecon-states-requires-gps-honestly">Why MyRecon states requires_gps honestly</h2>
+<p>Many consumer tools promise AI "landmark recognition" from arbitrary pixels, which requires paid vision APIs and frequently hallucinates lookalike architecture. MyRecon takes the opposite engineering stance: <code>investigate_location()</code> sets <code>"requires_gps": True</code> on every payload and states plainly that location resolution comes from embedded coordinates rather than visual pixel matching. If a photo's GPS IFD was stripped, <code>myrecon geo</code> reports no usable coordinates rather than fabricating a guess.</p>
+<p>Each location report also includes an auditable 0 to 100 confidence score (<code>coordinates resolved to an address</code> +30, <code>named feature</code> +25, <code>Wikidata entity</code> +20, <code>Wikipedia article</code> +15, and <code>notable place within 50 m</code> +10) so you can tell immediately whether coordinates landed on a verified landmark or an unnamed rural road.</p>
+
+<h2 id="self-audit-checklist-before-sharing-photos-or-documents">Self-audit checklist before sharing photos or documents</h2>
+<ul>
+  <li>Inspect local photos and PDFs with <code>myrecon forensics</code> or the <a href="/exif-viewer.html">browser EXIF remover</a> before publishing.</li>
+  <li>Read <a href="/blog/reading-photo-export-results.html">what metadata-checked means on photo exports</a> and verify visible details (street signs, badges, documents on desks) that survive metadata stripping.</li>
+  <li>Use <a href="/guides/document-metadata-forensics-osint">our document metadata forensics guide</a> and the <a href="/cli.html">MyRecon Python CLI</a> to audit <code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>, and <code>.pdf</code> exports for hidden author or organization fields.</li>
+</ul>
+      <div class="callout">
+        <p><strong>Use these checks for your own accounts or work you are authorised to do.</strong> MyRecon reports public-source results; a matching handle is not proof that two accounts belong to the same person. See our <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
+      </div>
+      <aside class="blog-related" aria-label="Related articles"><h2 id="continue-your-research">Continue your research</h2><ul><li><a href="/blog/company-exposed-credential-alerts.html">Which services alert companies about exposed login details?</a></li><li><a href="/blog/spotify-audio-twin-vs-blend.html">Audio Twin, Blend or Wrapped Party? How to compare music on Spotify</a></li><li><a href="/blog/spotify-audio-twin-privacy.html">Spotify Audio Twin privacy: what does your card or screenshot reveal?</a></li></ul></aside>
+      <p><a href="/#tool">Try the MyRecon OSINT tool</a> · <a href="/username-checker.html">Username checker</a> · <a href="/blog/">More from the MyRecon blog</a> · <a href="/guides/">Browse all guides</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/field-guide/">OSINT field guide</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script>
+  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
+  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+</body>
+</html>

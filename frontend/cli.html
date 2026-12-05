@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname,
+      page_referrer: analyticsReferrer,
+      send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyRecon Python CLI: Terminal OSINT &amp; Forensics</title>
+  <meta name="description" content="Install and run the MyRecon Python CLI for username sweeps, breach exposure, DNS and RDAP lookups, local EXIF and PDF forensics, and GPS coordinate checks.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/cli.html">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="MyRecon Python CLI: Terminal OSINT &amp; Forensics">
+  <meta property="og:description" content="Install and run the MyRecon Python CLI for username sweeps, breach exposure, DNS and RDAP lookups, local EXIF and PDF forensics, and GPS coordinate checks.">
+  <meta property="og:url" content="https://www.myrecon.xyz/cli.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MyRecon Python CLI: Terminal OSINT &amp; Forensics">
+  <meta name="twitter:description" content="Install and run the MyRecon Python CLI for username sweeps, breach exposure, DNS and RDAP lookups, local EXIF and PDF forensics, and GPS coordinate checks.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.c19f2a77e337.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.myrecon.xyz/cli.html#page","name":"MyRecon Python CLI: Terminal OSINT & Forensics","description":"Install and run the MyRecon Python CLI for username sweeps, breach exposure, DNS and RDAP lookups, local EXIF and PDF forensics, and GPS coordinate checks.","url":"https://www.myrecon.xyz/cli.html","dateModified":"2026-12-04","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"publisher":{"@id":"https://www.myrecon.xyz/#organization"},"reviewedBy":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"mainEntity":{"@id":"https://www.myrecon.xyz/cli.html#software"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://www.myrecon.xyz/cli.html#software","name":"MyRecon Python CLI","alternateName":"myrecon","applicationCategory":"SecurityApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"url":"https://www.myrecon.xyz/cli.html","downloadUrl":"https://pypi.org/project/myrecon/","codeRepository":"https://github.com/4ryanwalia/Myrecon","publisher":{"@id":"https://www.myrecon.xyz/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"MIT-licensed Python 3.10+ command-line toolkit for OSINT username sweeps, email breach checks, DNS/RDAP lookups, Certificate Transparency subdomains, Wayback history, local file forensics and coordinate lookups."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Python CLI","item":"https://www.myrecon.xyz/cli.html"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/blog/">Blog</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <!-- app-promo-layout:start --><div class="promo-layout"><main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="padding-top:24px"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Python CLI</span></nav>
+    <article class="article">
+      <span class="kicker">Command-Line Reference</span>
+      <h1>MyRecon Python CLI &amp; Local Terminal Reference</h1>
+      <p class="meta">Version 1.0.0 · Updated <time datetime="2026-12-04">4 December 2026</time> · Python 3.10+ · MIT License</p>
+
+      <p class="lead">MyRecon provides an MIT-licensed Python command-line client that runs the same shared lookup services locally from your terminal without an account or web server. Install the <code>myrecon</code> package or run <code>python myrecon.py</code> from a repository clone to execute username sweeps, breach lookups, DNS and RDAP queries, offline image and document forensics, and JSON exports.</p>
+
+      <section class="key-finding">
+        <h2 id="quick-install">Quick installation and first lookup</h2>
+        <p>The base CLI package targets Python 3.10 or newer with lightweight HTTP and HTML parsing dependencies (<code>Flask</code>, <code>requests</code>, <code>urllib3</code>, and <code>beautifulsoup4</code>).</p>
+        <pre><code>pip install myrecon
+myrecon --help
+myrecon username torvalds --deep</code></pre>
+        <p>You can also run directly from a clone of the <a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer">MyRecon GitHub repository</a> with <code>python myrecon.py</code> or <code>python -m cli</code>. Two optional dependency groups cover specialized local workflows:</p>
+        <ul>
+          <li><strong>Image forensics decoding:</strong> <code>pip install Pillow numpy</code> enables EXIF, GPS IFD, and perceptual hash extraction for JPEG, PNG, WebP, TIFF, and GIF files. Document forensics (<code>.pdf</code>, <code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>) uses Python's built-in libraries and needs no extra packages.</li>
+          <li><strong>Local API server:</strong> <code>pip install "myrecon[server]"</code> adds <code>PyJWT[crypto]</code> and <code>cryptography</code> required by <code>myrecon serve</code>.</li>
+        </ul>
+      </section>
+
+      <h2 id="cli-subcommands">All 17 CLI subcommands</h2>
+      <p>Running <code>myrecon</code> with no arguments prints the grouped command menu. Every lookup subcommand invokes the underlying <code>backend/services</code> or <code>backend/modules</code> implementation directly on your machine.</p>
+
+      <h3>Identity and profile correlation</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Identity, enrichment, and entity-graph subcommands in <code>cli/__main__.py</code>.</caption>
+          <thead><tr><th scope="col">Command</th><th scope="col">Example</th><th scope="col">Behavior and requirements</th></tr></thead>
+          <tbody>
+            <tr><td><code>username</code></td><td><code>myrecon username yourhandle --deep</code></td><td>Checks 50 platforms by default or 100 platforms with <code>--deep</code>. Streams live progress unless <code>--quiet</code> is set; <code>--all</code> lists rejected rows.</td></tr>
+            <tr><td><code>name</code></td><td><code>myrecon name "Example Person"</code></td><td>Runs a full-name web search. Requires local <code>GOOGLE_API_KEY</code> and <code>GOOGLE_CX_ID</code> environment variables.</td></tr>
+            <tr><td><code>enrich</code></td><td><code>myrecon enrich Instagram yourhandle</code></td><td>Fetches public profile details (bio, display name, counts, avatar URL) for one supported platform.</td></tr>
+            <tr><td><code>investigate</code></td><td><code>myrecon investigate yourhandle</code></td><td>Builds an <a href="/blog/cross-platform-identity-correlation.html">entity graph and confidence assessment</a> across username, profile, and domain signals.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Email and password exposure</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Email intelligence and k-anonymity password checks.</caption>
+          <thead><tr><th scope="col">Command</th><th scope="col">Example</th><th scope="col">Behavior and requirements</th></tr></thead>
+          <tbody>
+            <tr><td><code>email</code></td><td><code>myrecon email you@example.com</code></td><td>Checks public breach sources, address deliverability/MX records, disposable indicators, Gravatar, GitHub, and linked services.</td></tr>
+            <tr><td><code>password</code></td><td><code>myrecon password</code></td><td>Prompts interactively via <code>getpass</code> so the secret never enters shell history, hashes locally with SHA-1, sends only the 5-character prefix to Pwned Passwords, and estimates brute-force entropy.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Infrastructure and domain intelligence</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Keyless domain, DNS-over-HTTPS, RDAP/WHOIS, IP, and Certificate Transparency lookups.</caption>
+          <thead><tr><th scope="col">Command</th><th scope="col">Example</th><th scope="col">Behavior and requirements</th></tr></thead>
+          <tbody>
+            <tr><td><code>domain</code></td><td><code>myrecon domain example.com</code></td><td>Combined report covering RDAP registration, DNS records, mail spoofing posture, resolved IPs, and primary IP geolocation.</td></tr>
+            <tr><td><code>dns</code></td><td><code>myrecon dns example.com</code></td><td>Queries <code>A</code>, <code>AAAA</code>, <code>MX</code>, <code>NS</code>, <code>TXT</code>, <code>CNAME</code>, <code>SOA</code>, and <code>CAA</code> over DNS-over-HTTPS plus SPF/DMARC grading.</td></tr>
+            <tr><td><code>whois</code></td><td><code>myrecon whois example.com</code></td><td>Fetches registration lifecycle dates, registrar, nameservers, statuses, and DNSSEC status via RDAP with WHOIS fallback.</td></tr>
+            <tr><td><code>ip</code></td><td><code>myrecon ip 1.1.1.1</code></td><td>Returns reverse DNS, approximate geolocation, ISP/organization, ASN, and <code>mobile</code>/<code>proxy</code>/<code>hosting</code> flags.</td></tr>
+            <tr><td><code>subdomains</code></td><td><code>myrecon subdomains example.com --all</code></td><td>Discovers subdomains passively from <a href="/blog/subdomain-discovery-and-wayback-osint.html">Certificate Transparency logs</a> (<code>crt.sh</code> and Certspotter); <code>--all</code> lifts the 40-row preview truncation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Images, local forensics, coordinates, and archives</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Media, local file forensics, coordinate resolution, Wayback history, and utility commands.</caption>
+          <thead><tr><th scope="col">Command</th><th scope="col">Example</th><th scope="col">Behavior and requirements</th></tr></thead>
+          <tbody>
+            <tr><td><code>forensics</code></td><td><code>myrecon forensics ./photo.jpg</code></td><td>Zero-network local analysis of file bytes: MD5/SHA-256 hashes, EXIF/GPS, perceptual hashes (aHash/dHash/pHash), and PDF or Office (<code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>) metadata.</td></tr>
+            <tr><td><code>geo</code></td><td><code>myrecon geo 51.5074 -0.1278 --radius 1000</code></td><td>Keyless coordinate resolution using OpenStreetMap Nominatim (throttled to 1 req/s) and Wikipedia geosearch. See our <a href="/blog/geolocation-and-photo-gps-osint.html">geolocation guide</a>.</td></tr>
+            <tr><td><code>image</code></td><td><code>myrecon image https://example.com/photo.jpg</code></td><td>URL-based Google reverse image search. Requires user-supplied <code>GOOGLE_API_KEY</code> and <code>GOOGLE_CX_ID</code>; never performs face recognition or OCR.</td></tr>
+            <tr><td><code>wayback</code></td><td><code>myrecon wayback https://example.com</code></td><td>Queries Wayback Machine CDX for <code>2xx</code>/<code>3xx</code> monthly captures and flags HTTP 429/503 throttling separately via <code>rate_limited</code>.</td></tr>
+            <tr><td><code>platforms</code></td><td><code>myrecon platforms</code></td><td>Prints the full sorted catalogue of supported platforms checked by the username sweep.</td></tr>
+            <tr><td><code>serve</code></td><td><code>myrecon serve --host 127.0.0.1 --port 5000</code></td><td>Starts the local Flask API server (<code>/api/health</code>, <code>/api/username</code>, <code>/api/dns</code>, etc.) when <code>myrecon[server]</code> is installed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="flags-json-and-exit-codes">Global flags, JSON output, and exit codes</h2>
+      <p>Every lookup command shares three formatting flags designed for terminal pipelines and automated audits:</p>
+      <ul>
+        <li><code>--json</code> prints the raw Python service dictionary to stdout instead of a formatted report, letting you pipe output directly into <code>jq</code> or save snapshots with <code>myrecon domain example.com --json &gt; domain.json</code>.</li>
+        <li><code>--quiet</code> (or <code>-q</code>) suppresses live progress updates and calls the synchronous service path cleanly in scripts.</li>
+        <li><code>--color auto|always|never</code> controls ANSI styling and automatically honors the <code>NO_COLOR</code> environment variable.</li>
+        <li><code>--deep</code> widens <code>username</code> (50 to 100 platforms), <code>name</code>, and <code>image</code> sweeps.</li>
+        <li><code>--all</code> includes rejected/filtered platform rows in <code>username</code>, full lists in <code>subdomains</code>, and untruncated lists in <code>name</code> and <code>image</code>.</li>
+      </ul>
+      <p>The process returns deterministic POSIX exit codes: <code>0</code> on success, <code>1</code> when a lookup returns an error payload, <code>2</code> for validation errors or missing local files, and <code>130</code> on keyboard interrupt.</p>
+
+      <h2 id="verdicts-and-offline-demo">Understanding verdicts and the offline demo</h2>
+      <p>Like the web scanner, the MyRecon CLI follows a strict three-state evidence contract so inconclusive responses never masquerade as confirmed hits or clean checks:</p>
+      <ul>
+        <li><code>found</code> indicates positive account evidence (such as a valid API object or profile marker distinct from a negative control).</li>
+        <li><code>not_found</code> indicates confirmed negative evidence (such as HTTP 404/410 or an explicit missing-user page).</li>
+        <li><code>unknown</code> marks blocks, login walls, timeouts, or ambiguous redirects that cannot confirm or rule out an account.</li>
+      </ul>
+      <p>You can inspect this contract without network calls, API keys, or external packages using the synthetic offline demo included in the repository:</p>
+      <pre><code>python examples/offline_demo.py
+python examples/offline_demo.py --json</code></pre>
+      <p>The demo prints four synthetic rows illustrating <code>found</code>, <code>not_found</code>, and <code>unknown</code> outcomes along with next verification steps.</p>
+
+      <h2 id="cli-vs-web-and-desktop">How the CLI differs from the web app and Desktop GUI</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Feature scope across MyRecon interfaces, verified against the codebase.</caption>
+          <thead><tr><th scope="col">Capability</th><th scope="col">Python CLI</th><th scope="col">Hosted Web (myrecon.xyz)</th><th scope="col">Desktop GUI</th></tr></thead>
+          <tbody>
+            <tr><td>Username sweep scope</td><td>50 platforms default, 100 with <code>--deep</code></td><td>100 guest, 560+ Standard, 3,000+ Extended</td><td>Local multi-phase sweep + dorking</td></tr>
+            <tr><td>Local file forensics</td><td>Yes (<code>myrecon forensics</code>)</td><td>Browser-only EXIF viewer/remover</td><td>No (uses URL/target pipeline)</td></tr>
+            <tr><td>Coordinate reverse geocode</td><td>Yes (<code>myrecon geo</code>)</td><td>No</td><td>No</td></tr>
+            <tr><td>Reverse image search</td><td>Yes (<code>myrecon image</code>, needs Google CSE keys)</td><td>No</td><td>No (CLI / backend only)</td></tr>
+            <tr><td>Face recognition or OCR</td><td>No</td><td>No</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <p><strong>Explore the rest of the local toolkit:</strong> See the <a href="/desktop-app.html">MyRecon Desktop GUI guide</a> for visual card workflows, check <a href="/guides/document-metadata-forensics-osint">document metadata forensics</a>, browse the <a href="/field-guide/">OSINT field guide</a>, or try the <a href="/#tool">browser scanner</a> and <a href="/developers.html">breach metadata API</a>.</p>
+      </div>
+    </article>
+  </main><div class="promo-rail"><aside class="android-promo" aria-label="MyRecon for Android"><div class="promo-art" aria-hidden="true"><span class="promo-art-orbit"></span><svg viewBox="0 0 180 140" fill="none"><rect x="57" y="7" width="70" height="126" rx="15" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M81 17h22M84 122h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="91" cy="65" r="22" stroke="currentColor" stroke-width="2"/><circle cx="91" cy="65" r="10" stroke="currentColor" stroke-width="2"/><path d="m107 81 13 13M91 36v8M62 65h8M112 65h8M91 86v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="promo-art-tag">EXPLORE YOUR FOOTPRINT</span></div><div class="promo-copy"><span class="android-promo-label">MYRECON FOR ANDROID</span><span class="promo-offer">Available on Google Play</span><h2>Your next discovery.<br>On your phone.</h2><p>Take MyRecon with you. Search public usernames, explore breach stories and check your digital footprint on Android.</p><ul class="promo-features"><li>Deep Search</li><li>Username search</li><li>Breach stories</li></ul><a class="android-promo-link" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_general">Get it on Google Play <span aria-hidden="true">↗</span></a><small>Android 11+ · Contains ads<br>Deep Search unlock requirements are shown in the app.</small></div></aside></div></div><!-- app-promo-layout:end -->
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/field-guide/">OSINT field guide</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/env.js"></script>
+  <script src="/assets/optimized/js/config.cbb669b0dfd9.js"></script>
+  <script src="/assets/optimized/js/app.08a0f1b395be.js"></script>
+  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
+  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+<script src="/assets/optimized/js/app-nudge.f538f408021a.js" defer></script>
+</body>
+</html>

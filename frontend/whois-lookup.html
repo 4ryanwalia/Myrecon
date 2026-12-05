@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
 <script>
@@ -41,9 +41,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/favicon.svg?v=ca5a312ec9" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
-  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
-  <link rel="stylesheet" href="/assets/css/domain-lookups.css">
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.78fa6b5572dd.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -77,11 +75,10 @@
     ]
   }
   </script>
-  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script>
   <script src="/assets/js/env.js" defer></script>
-  <script src="/assets/js/config.js?v=78156bad7a" defer></script>
-  <script src="/assets/js/domain-lookups.js" defer></script>
-<link rel="stylesheet" href="/assets/css/android-promo.css">
+  <script src="/assets/optimized/js/config.cbb669b0dfd9.js" defer></script>
+  <script src="/assets/optimized/js/domain-lookups.09f3a3f6db98.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -126,17 +123,43 @@
       <div class="lookup-grid">
         <article class="lookup-card">
           <h3>Registration dates</h3>
-          <p>Domain age is time since the creation date in the current registration record. The expiry date is the end of the current registration term and may change if the domain is renewed.</p>
+          <p>Domain age is the time elapsed since the creation date in the current registration record. The expiry date marks the end of the active registration term and updates when the domain renews.</p>
         </article>
         <article class="lookup-card">
           <h3>Registrar and status</h3>
-          <p>The registrar manages the registration. Status values describe its current state or actions the registrar or registry has restricted, such as transfers.</p>
+          <p>The registrar manages the domain registration and billing. EPP status codes describe its current lifecycle state or restrictions set by the registrar or registry, such as transfer locks.</p>
         </article>
         <article class="lookup-card">
           <h3>Nameservers and DNSSEC</h3>
-          <p>Nameservers indicate where the domain’s DNS is delegated. When the registry publishes a DNSSEC delegation status, the lookup displays it.</p>
+          <p>Nameservers show where the parent registry delegates DNS resolution. When the registry publishes a DNSSEC delegation flag, the lookup displays whether signed delegation is active.</p>
         </article>
       </div>
+      <div class="lookup-table-wrap" style="margin-top:18px" tabindex="0" role="region" aria-label="RDAP versus legacy WHOIS and EPP status codes">
+        <table class="lookup-table">
+          <caption>Key RDAP fields and common EPP domain status codes</caption>
+          <thead>
+            <tr><th scope="col">Field or status</th><th scope="col">What it indicates</th><th scope="col">How to interpret it</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">RDAP vs port-43 WHOIS</th><td>Structured JSON over HTTPS (RFC 7480)</td><td>Replaces plain-text WHOIS with standardized timestamps, registrar IANA IDs, and predictable privacy redaction notices.</td></tr>
+            <tr><th scope="row">Creation date</th><td>Start of the current active registration</td><td>Separates registration age from business age; expired and re-registered domains reset to the new date.</td></tr>
+            <tr><th scope="row"><code>clientTransferProhibited</code></th><td>Registrar-level transfer lock enabled</td><td>Normal protective lock on active domains; must be unlocked before moving registrars.</td></tr>
+            <tr><th scope="row"><code>clientHold</code> / <code>serverHold</code></th><td>Domain suspended from DNS resolution</td><td>Zone will not resolve publicly until the registrar or registry clears the hold.</td></tr>
+            <tr><th scope="row"><code>redemptionPeriod</code></th><td>Expired domain awaiting recovery or release</td><td>Standard renewal window passed; domain enters <code>pendingDelete</code> if unrecovered.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lookup-content" aria-labelledby="whois-verification-steps">
+      <h2 id="whois-verification-steps">Worked domain verification checklist</h2>
+      <p>Registration lookups are most useful when combined with DNS inspection and historical context rather than treated as standalone proof of ownership:</p>
+      <ol style="margin:12px 0 0 1.25em;line-height:1.7;color:var(--text-dim)">
+        <li><strong>Verify the registrar and renewal window.</strong> Check that the registrar name matches your organization billing records and confirm upcoming expiry dates well ahead of renewal cutoffs. Read <a href="/field-guide/how-to-read-a-domain-expiry-date.html">how to read a domain expiry date</a>.</li>
+        <li><strong>Separate the registrar from the DNS provider.</strong> Compare the nameservers listed in RDAP with live <strong>NS</strong> answers in the <a href="/dns-lookup.html">DNS lookup</a>. See <a href="/field-guide/registrar-versus-nameserver-provider.html">registrar versus nameserver provider</a> when records delegate externally.</li>
+        <li><strong>Account for GDPR and privacy redaction.</strong> Missing personal registrant names or addresses are standard under ICANN data-protection rules. Use the official website legal footer or the RDAP registrar abuse contact for legitimate outreach.</li>
+        <li><strong>Distinguish domain age from project history.</strong> Established organizations frequently launch new domains for rebrands, while newly created sites can purchase older expiring domains. Check <a href="/field-guide/what-domain-creation-dates-tell-you.html">what domain creation dates tell you</a> alongside published primary records.</li>
+      </ol>
     </section>
 
     <section class="lookup-content" aria-labelledby="whois-questions">
@@ -144,15 +167,19 @@
       <div class="faq">
         <details>
           <summary>What is the difference between WHOIS and RDAP?</summary>
-          <p>RDAP is a modern protocol for accessing structured registration data. It serves the purpose many users still call WHOIS lookup. <a href="https://lookup.icann.org/en/faq">ICANN Registration Data Lookup FAQ</a></p>
+          <p>RDAP is a modern HTTP-based protocol for accessing structured registration data under RFC 7480. It serves the same domain registration purpose many users still call WHOIS lookup while returning machine-readable JSON fields. <a href="https://lookup.icann.org/en/faq">ICANN Registration Data Lookup FAQ</a></p>
         </details>
         <details>
           <summary>How can I tell how old a domain is?</summary>
-          <p>Enter the registered domain, such as <code>example.com</code>. Use the creation date to estimate how long the current registration has existed. Website launch dates and registration dates can differ.</p>
+          <p>Enter the registered domain, such as <code>example.com</code>. Use the creation date to measure how long the current registration has existed, keeping in mind that website launch dates and prior expired registrations can differ.</p>
         </details>
         <details>
-          <summary>Why is a date sometimes missing?</summary>
-          <p>Fields vary by registry, and some records omit individual dates. A missing date leaves the domain age unknown.</p>
+          <summary>Why is a date or registrant contact missing?</summary>
+          <p>Fields vary by top-level registry, and modern privacy rules omit personal registrant details from public RDAP records. A missing date leaves the domain age unknown, and a redacted contact requires using the organization published contact page.</p>
+        </details>
+        <details>
+          <summary>Why does RDAP show different nameservers than my registrar dashboard?</summary>
+          <p>RDAP displays the nameservers published at the parent TLD registry. If you recently edited NS entries, allow registry propagation time or confirm whether a reseller manages the delegation.</p>
         </details>
       </div>
     </section>
@@ -162,6 +189,8 @@
       <ul>
         <li><a href="/dns-lookup.html">DNS lookup</a></li>
         <li><a href="/guides/whois-rdap-explained.html">WHOIS and RDAP explained</a></li>
+        <li><a href="/field-guide/what-is-a-domain-registrar.html">What is a domain registrar?</a></li>
+        <li><a href="/field-guide/why-domain-contact-details-are-redacted.html">Why domain contact details are redacted</a></li>
       </ul>
     </nav>
   </main><div class="promo-rail"><aside class="android-promo" aria-label="MyRecon for Android"><div class="promo-art" aria-hidden="true"><span class="promo-art-orbit"></span><svg viewBox="0 0 180 140" fill="none"><rect x="57" y="7" width="70" height="126" rx="15" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M81 17h22M84 122h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="91" cy="65" r="22" stroke="currentColor" stroke-width="2"/><circle cx="91" cy="65" r="10" stroke="currentColor" stroke-width="2"/><path d="m107 81 13 13M91 36v8M62 65h8M112 65h8M91 86v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="promo-art-tag">TOOLS THAT TRAVEL WITH YOU</span></div><div class="promo-copy"><span class="android-promo-label">MYRECON FOR ANDROID</span><span class="promo-offer">Available on Google Play</span><h2>A closer look.<br>Wherever you are.</h2><p>Explore domain and DNS information, review device privacy and follow public profile leads from your phone.</p><ul class="promo-features"><li>Domain + DNS</li><li>Device privacy</li><li>Deep Search</li></ul><a class="android-promo-link" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_technical">Get it on Google Play <span aria-hidden="true">↗</span></a><small>Android 11+ · Contains ads<br>Deep Search unlock requirements are shown in the app.<br>Research infrastructure you own or have permission to check.</small></div></aside></div></div><!-- app-promo-layout:end -->
@@ -172,20 +201,20 @@
       <div class="site-footer__identity">
         <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
         <p>Public-source research tools for personal audits and authorized work.</p>
-        <a class="site-footer__email" href="mailto:aryan@bugsnaps.in">aryan@bugsnaps.in</a>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
         <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
       </div>
       <nav class="site-footer__group" aria-label="Tools">
   <p class="site-footer__heading">Tools</p>
-  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
 </nav>
 <nav class="site-footer__group" aria-label="Explore">
   <p class="site-footer__heading">Explore</p>
-  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/field-guide/">OSINT field guide</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
 </nav>
 <nav class="site-footer__group" aria-label="Compare">
   <p class="site-footer__heading">Compare</p>
-  <ul><li><a href="/upcoming-osint-tools-2027.html">Upcoming OSINT tools 2026-2027</a></li><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
 </nav>
 <nav class="site-footer__group" aria-label="Company">
   <p class="site-footer__heading">Company</p>
@@ -199,10 +228,10 @@
     <div class="site-footer__bottom">
       <span>© 2026 MyRecon. Built by Aryan Walia.</span>
       <span class="site-footer__note">Public sources. Careful review.</span>
-      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:aryan@bugsnaps.in" aria-label="Email MyRecon">Email</a></div>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
+<script src="/assets/optimized/js/app-nudge.f538f408021a.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname,
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subdomain Discovery &amp; Wayback OSINT | MyRecon</title>
+  <meta name="description" content="Find subdomains via Certificate Transparency logs with crt.sh and Certspotter, then verify archived URLs with Wayback Machine CDX 2xx/3xx filtering.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/blog/subdomain-discovery-and-wayback-osint.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Subdomain Discovery &amp; Wayback OSINT | MyRecon">
+  <meta property="og:description" content="Find subdomains via Certificate Transparency logs with crt.sh and Certspotter, then verify archived URLs with Wayback Machine CDX 2xx/3xx filtering.">
+  <meta property="og:url" content="https://www.myrecon.xyz/blog/subdomain-discovery-and-wayback-osint.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyRecon: public-source research and online privacy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Subdomain Discovery &amp; Wayback OSINT | MyRecon">
+  <meta name="twitter:description" content="Find subdomains via Certificate Transparency logs with crt.sh and Certspotter, then verify archived URLs with Wayback Machine CDX 2xx/3xx filtering.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.de9122850842.css">
+  <meta name="google-adsense-account" content="ca-pub-6109270472398539">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+  <meta property="article:published_time" content="2026-12-04T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-04T00:00:00Z">
+  <meta property="article:section" content="Infrastructure OSINT">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Certificate Transparency Subdomain Discovery and Wayback OSINT","description":"Find subdomains via Certificate Transparency logs with crt.sh and Certspotter, then verify archived URLs with Wayback Machine CDX 2xx/3xx filtering.","datePublished":"2026-12-04","dateModified":"2026-12-04","articleSection":"Infrastructure OSINT","inLanguage":"en","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/blog/subdomain-discovery-and-wayback-osint.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.myrecon.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Certificate Transparency Subdomain Discovery and Wayback OSINT","item":"https://www.myrecon.xyz/blog/subdomain-discovery-and-wayback-osint.html"}]}</script>
+  <link rel="alternate" type="text/markdown" href="/blog/subdomain-discovery-and-wayback-osint.md">
+  <link rel="describedby" href="/llms.txt">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="font-size:.88rem;margin:16px 0 20px;color:var(--text-dim)">
+      <a href="/" style="color:var(--text-dim);text-decoration:none">Home</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <a href="/blog/" style="color:var(--text-dim);text-decoration:none">Blog</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <span style="color:var(--text);font-weight:500" aria-current="page">Certificate Transparency Subdomain Discovery and Wayback OSINT</span>
+    </nav>
+    <article class="article">
+      <span class="kicker">Infrastructure OSINT</span>
+      <h1>Certificate Transparency Subdomain Discovery and Wayback OSINT</h1>
+      <p class="meta">Updated <time datetime="2026-12-04">4 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">How we check facts</a></p>
+      <p class="lead">Live DNS queries tell you what a domain resolves to right now, but they do not list every hostname an organization has deployed or show what a deleted profile looked like two years ago. Pairing Certificate Transparency subdomain discovery with filtered Wayback Machine CDX lookups fills both gaps using passive, keyless public records.</p>
+
+<figure class="story-photo"><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Server racks in a server room" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0" target="_blank" rel="noopener">Kevin Ache / Unsplash</a> · Infrastructure · context photograph, not the affected systems</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#why-certificate-transparency-reveals-subdomains-passively">Why Certificate Transparency reveals subdomains passively</a></li><li><a href="#interpreting-passive-ct-results-and-stale-hostnames">Interpreting passive CT results and stale hostnames</a></li><li><a href="#how-wayback-machine-cdx-history-works">How Wayback Machine CDX history works</a></li><li><a href="#handling-wayback-throttling-honestly">Handling Wayback throttling honestly</a></li><li><a href="#practical-workflow-for-infrastructure-and-account-audits">Practical workflow for infrastructure and account audits</a></li></ul></nav>
+<h2 id="why-certificate-transparency-reveals-subdomains-passively">Why Certificate Transparency reveals subdomains passively</h2>
+<p>Every publicly trusted TLS certificate issued by a browser-trusted Certificate Authority is recorded in append-only Certificate Transparency (CT) logs. Because certificates list exact hostnames or wildcard Subject Alternative Names (SANs) in their <code>common_name</code> and <code>dns_names</code> fields, querying CT logs surfaces subdomains without sending a single brute-force DNS packet to the target's nameservers.</p>
+<p>In <a href="/cli.html">MyRecon's Python CLI</a> (<code>myrecon subdomains example.com</code>) and the backend module <code>backend/modules/network.py</code>, passive subdomain discovery queries two independent CT aggregators in sequence:</p>
+<ul>
+  <li><strong>Primary source (<code>crt.sh</code>):</strong> Queries <code>https://crt.sh/?q=%.domain&amp;output=json&amp;exclude=expired</code> with a 20-second timeout, reading both <code>name_value</code> multi-line entries and <code>common_name</code>.</li>
+  <li><strong>Fallback source (Certspotter):</strong> Queries <code>https://api.certspotter.com/v1/issuances</code> with <code>include_subdomains=true</code> and <code>expand=dns_names</code> if <code>crt.sh</code> is slow or returns an error, ensuring a transient outage on one CT mirror does not drop the lookup.</li>
+</ul>
+<p>Before deduplicating into the final sorted list, MyRecon normalizes every hostname by stripping whitespace, lowercasing, removing leading wildcard prefixes (<code>*.</code>) and trailing dots, filtering out email addresses containing <code>@</code>, and verifying that each name strictly ends with <code>.domain</code> rather than matching an unrelated domain suffix.</p>
+
+<h2 id="interpreting-passive-ct-results-and-stale-hostnames">Interpreting passive CT results and stale hostnames</h2>
+<p>Certificate Transparency records prove that a TLS certificate was issued for a hostname; they do not prove that the subdomain still resolves today or hosts an active service. Even with <code>exclude=expired</code> passed to <code>crt.sh</code>, a valid certificate can point to decommissioned staging servers, orphaned cloud endpoints, or internal names whose public DNS records have already been removed.</p>
+<p>Follow up passive subdomain discovery with <a href="/dns-lookup.html">live DNS record checks</a> (<code>myrecon dns sub.example.com</code>) or <code>myrecon domain</code> to separate active infrastructure from historical certificate artifacts. By default, <code>myrecon subdomains</code> caps terminal output at 40 rows; pass <code>--all</code> to inspect the full discovered set or <code>--json</code> to pipe every hostname into downstream verification.</p>
+
+<h2 id="how-wayback-machine-cdx-history-works">How Wayback Machine CDX history works</h2>
+<p>Whereas live username or profile checks answer whether a URL exists today, archive history answers two different investigative questions: whether a deleted page (currently returning HTTP 404) used to exist publicly, and whether a modern client-side single-page app was previously captured when it rendered server-side HTML.</p>
+<p>In <code>backend/modules/wayback.py</code> (exposed via <code>myrecon wayback https://example.com</code>), MyRecon queries the Internet Archive's CDX API at <code>https://web.archive.org/cdx/search/cdx</code> using three deliberate safeguards:</p>
+<ol>
+  <li><strong>Bare host/path CDX keys:</strong> Passing a full <code>https://</code> scheme to CDX slows down or breaks exact key matching. MyRecon's <code>_cdx_key()</code> strips the scheme and trailing slash so CDX hits its index directly within a 20-second timeout.</li>
+  <li><strong>Monthly collapsing (<code>collapse=timestamp:6</code>):</strong> Popular URLs accumulate thousands of redundant captures. Collapsing by <code>YYYYMM</code> up to a 300-row limit returns the full chronological shape (<code>first_seen</code>, <code>last_seen</code>, capture count, and latest <code>archive_url</code>) without drowning the caller in duplicate rows.</li>
+  <li><strong>Strict <code>2xx</code>/<code>3xx</code> status filtering:</strong> The Wayback Machine routinely archives error responses, including HTTP 404 "not found" pages. Counting a captured 404 as proof that an account or page once existed would fabricate false positives. MyRecon filters CDX rows so only captures whose <code>statuscode</code> starts with <code>2</code> or <code>3</code> count toward <code>snapshots</code>.</li>
+</ol>
+
+<h2 id="handling-wayback-throttling-honestly">Handling Wayback throttling honestly</h2>
+<p>The Wayback CDX endpoint aggressively rate-limits parallel bursts. Fanning 20 profile URLs at <code>web.archive.org</code> during a bulk username scan triggers HTTP 429 or 503 responses across the board and adds tens of seconds of latency.</p>
+<p>For that reason, MyRecon treats <code>myrecon wayback</code> as a single-URL, on-demand lookup rather than an automatic phase of every username sweep. Just as important, when CDX returns HTTP <code>429</code> or <code>503</code>, <code>history()</code> returns <code>{"rate_limited": True}</code> instead of an empty dictionary, and the CLI tells you explicitly that archive.org throttled the request rather than misleadingly claiming the URL was never archived.</p>
+
+<h2 id="practical-workflow-for-infrastructure-and-account-audits">Practical workflow for infrastructure and account audits</h2>
+<p>Combine passive subdomain enumeration, live DNS/RDAP inspection, and selective archive checks in a repeatable three-step pass:</p>
+<ol>
+  <li>Run <code>myrecon subdomains example.com --all --json &gt; subs.json</code> to collect Certificate Transparency hostnames passively.</li>
+  <li>Verify active DNS records on candidate subdomains via the <a href="/dns-lookup.html">DNS lookup tool</a> or <a href="/whois-lookup.html">WHOIS/RDAP lookup</a> to confirm current ownership and hosting.</li>
+  <li>Use <code>myrecon wayback &lt;url&gt;</code> selectively on high-value deleted pages or historical endpoints, keeping archive capture dates clearly labeled as "no later than" observations rather than creation dates.</li>
+</ol>
+<p>To automate these checks locally, install the <a href="/cli.html">MyRecon Python CLI</a> or explore the <a href="/field-guide/">MyRecon OSINT field guide</a> for record-level verification tips.</p>
+      <div class="callout">
+        <p><strong>Use these checks for your own accounts or work you are authorised to do.</strong> MyRecon reports public-source results; a matching handle is not proof that two accounts belong to the same person. See our <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
+      </div>
+      <aside class="blog-related" aria-label="Related articles"><h2 id="continue-your-research">Continue your research</h2><ul><li><a href="/blog/cross-platform-identity-correlation.html">Cross-Platform Identity Correlation and Evidence Graphs</a></li><li><a href="/blog/check-domain-social-profile-links.html">How to check whether a domain and social profile are connected</a></li><li><a href="/blog/geolocation-and-photo-gps-osint.html">Photo Forensics, EXIF GPS Decoding, and Coordinate OSINT</a></li></ul></aside>
+      <p><a href="/#tool">Try the MyRecon OSINT tool</a> · <a href="/username-checker.html">Username checker</a> · <a href="/blog/">More from the MyRecon blog</a> · <a href="/guides/">Browse all guides</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/field-guide/">OSINT field guide</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script>
+  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
+  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+</body>
+</html>

@@ -19,6 +19,23 @@
 
 const fs = require('fs');
 const path = require('path');
+let writeIfChangedSafe;
+try { ({ writeIfChangedSafe } = require('./safe-fs')); } catch {
+  writeIfChangedSafe = (filePath, content, encoding = 'utf8') => {
+    for (let attempt = 0; attempt < 6; attempt++) {
+      try {
+        if (fs.existsSync(filePath) && fs.readFileSync(filePath, encoding) === content) return false;
+        fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        fs.writeFileSync(filePath, content, encoding);
+        return true;
+      } catch (err) {
+        if ((!['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(err.code) && err.errno !== -4094) || attempt === 5) throw err;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 75 * (attempt + 1));
+      }
+    }
+    return false;
+  };
+}
 
 const ROOT = path.resolve(__dirname, '..');
 const SKIP_DIRS = new Set(['.git', '.vercel', 'content', 'data', 'node_modules', 'scripts', 'tests', 'worker-console', 'assets']);
@@ -69,7 +86,7 @@ for (const file of walk(ROOT)) {
   const html = fs.readFileSync(file, 'utf8');
   const { out, changed } = anchor(html);
   if (changed) {
-    fs.writeFileSync(file, out);
+    writeIfChangedSafe(file, out);
     files++;
     headings += changed;
   }

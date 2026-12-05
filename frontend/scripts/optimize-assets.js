@@ -4,6 +4,23 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { transformSync } = require('esbuild');
 const ROOT = path.resolve(__dirname, '..');
+let writeIfChangedSafe;
+try { ({ writeIfChangedSafe } = require('./safe-fs')); } catch {
+  writeIfChangedSafe = (filePath, content, encoding = 'utf8') => {
+    for (let attempt = 0; attempt < 6; attempt++) {
+      try {
+        if (fs.existsSync(filePath) && fs.readFileSync(filePath, encoding) === content) return false;
+        fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        fs.writeFileSync(filePath, content, encoding);
+        return true;
+      } catch (err) {
+        if ((!['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(err.code) && err.errno !== -4094) || attempt === 5) throw err;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 75 * (attempt + 1));
+      }
+    }
+    return false;
+  };
+}
 
 function optimizeAssets(root = ROOT) {
   const assets = new Map();
@@ -23,10 +40,12 @@ function optimizeAssets(root = ROOT) {
     const before = fs.readFileSync(file, 'utf8');
     const responsive = sizeStoryPhotos(before);
     const after = bundleStyles(root, selfHostFonts(responsive, selfHostedFonts).replace(pattern, (all, attr, quote, url, kind, name, extension) => {
-      if (kind !== extension || name === 'env') return all;
+      if (kind !== extension || name === 'env' || name === 'bundle') return all;
       const source = `/assets/${kind}/${name}.${extension}`;
+      const sourcePath = path.join(root, source);
+      if (!fs.existsSync(sourcePath)) return all;
       if (!assets.has(source)) {
-        const original = fs.readFileSync(path.join(root, source), 'utf8');
+        const original = fs.readFileSync(sourcePath, 'utf8');
         // Moving these files must never change relative resource resolution.
         const relativeCss = [...original.matchAll(/url\(\s*['"]?([^'"\s)]+)/gi)].some(([, value]) => !/^(?:\/|data:|https?:|#)/i.test(value));
         if (extension === 'css' && (relativeCss || /@import\s/i.test(original))) return all;
@@ -35,26 +54,17 @@ function optimizeAssets(root = ROOT) {
         const hash = crypto.createHash('sha256').update(code).digest('hex').slice(0, 12);
         const output = `/assets/optimized/${kind}/${name}.${hash}.${extension}`;
         const destination = path.join(root, output);
-        fs.mkdirSync(path.dirname(destination), { recursive: true });
-        fs.writeFileSync(destination, code);
+        writeIfChangedSafe(destination, code);
         assets.set(source, { output, before: Buffer.byteLength(original), after: Buffer.byteLength(code) });
       }
       return `${attr}=${quote}${assets.get(source).output}${quote}`;
     }));
     if (before !== after) {
-      for (let attempt = 0; attempt < 5; attempt++) {
-        try {
-          fs.writeFileSync(file, after);
-          break;
-        } catch (err) {
-          if (attempt === 4) throw err;
-          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 150 * (attempt + 1));
-        }
-      }
+      writeIfChangedSafe(file, after);
     }
   }
   const report = { pages: pages.length, assets: Object.fromEntries(assets) };
-  fs.writeFileSync(path.join(root, '.asset-optimization.json'), JSON.stringify(report, null, 2) + '\n');
+  writeIfChangedSafe(path.join(root, '.asset-optimization.json'), JSON.stringify(report, null, 2) + '\n');
   const values = [...assets.values()];
   console.log(`[optimize] ${assets.size} shared assets: ${values.reduce((s, a) => s + a.before, 0)} -> ${values.reduce((s, a) => s + a.after, 0)} bytes; ${pages.length} pages`);
   return report;
@@ -117,7 +127,7 @@ function bundleStyles(root, html) {
     const hash = crypto.createHash('sha256').update(css).digest('hex').slice(0, 12);
     const href = `/assets/optimized/css/bundle.${hash}.css`;
     const destination = path.join(root, href);
-    if (!fs.existsSync(destination)) fs.writeFileSync(destination, css);
+    writeIfChangedSafe(destination, css);
     out = out.replace(group[0].tag, `<link rel="stylesheet" href="${href}">`);
     for (const item of group.slice(1)) out = out.replace(new RegExp(`[ \\t]*${item.tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\r?\\n?`), '');
   }

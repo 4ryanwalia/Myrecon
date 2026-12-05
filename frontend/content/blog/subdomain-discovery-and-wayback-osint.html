@@ -1,0 +1,46 @@
+<!--
+{
+  "title": "Subdomain Discovery & Wayback OSINT | MyRecon",
+  "headline": "Certificate Transparency Subdomain Discovery and Wayback OSINT",
+  "description": "Find subdomains via Certificate Transparency logs with crt.sh and Certspotter, then verify archived URLs with Wayback Machine CDX 2xx/3xx filtering.",
+  "category": "Infrastructure OSINT",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04"
+}
+-->
+<p class="lead">Live DNS queries tell you what a domain resolves to right now, but they do not list every hostname an organization has deployed or show what a deleted profile looked like two years ago. Pairing Certificate Transparency subdomain discovery with filtered Wayback Machine CDX lookups fills both gaps using passive, keyless public records.</p>
+
+<h2>Why Certificate Transparency reveals subdomains passively</h2>
+<p>Every publicly trusted TLS certificate issued by a browser-trusted Certificate Authority is recorded in append-only Certificate Transparency (CT) logs. Because certificates list exact hostnames or wildcard Subject Alternative Names (SANs) in their <code>common_name</code> and <code>dns_names</code> fields, querying CT logs surfaces subdomains without sending a single brute-force DNS packet to the target's nameservers.</p>
+<p>In <a href="/cli.html">MyRecon's Python CLI</a> (<code>myrecon subdomains example.com</code>) and the backend module <code>backend/modules/network.py</code>, passive subdomain discovery queries two independent CT aggregators in sequence:</p>
+<ul>
+  <li><strong>Primary source (<code>crt.sh</code>):</strong> Queries <code>https://crt.sh/?q=%.domain&amp;output=json&amp;exclude=expired</code> with a 20-second timeout, reading both <code>name_value</code> multi-line entries and <code>common_name</code>.</li>
+  <li><strong>Fallback source (Certspotter):</strong> Queries <code>https://api.certspotter.com/v1/issuances</code> with <code>include_subdomains=true</code> and <code>expand=dns_names</code> if <code>crt.sh</code> is slow or returns an error, ensuring a transient outage on one CT mirror does not drop the lookup.</li>
+</ul>
+<p>Before deduplicating into the final sorted list, MyRecon normalizes every hostname by stripping whitespace, lowercasing, removing leading wildcard prefixes (<code>*.</code>) and trailing dots, filtering out email addresses containing <code>@</code>, and verifying that each name strictly ends with <code>.domain</code> rather than matching an unrelated domain suffix.</p>
+
+<h2>Interpreting passive CT results and stale hostnames</h2>
+<p>Certificate Transparency records prove that a TLS certificate was issued for a hostname; they do not prove that the subdomain still resolves today or hosts an active service. Even with <code>exclude=expired</code> passed to <code>crt.sh</code>, a valid certificate can point to decommissioned staging servers, orphaned cloud endpoints, or internal names whose public DNS records have already been removed.</p>
+<p>Follow up passive subdomain discovery with <a href="/dns-lookup.html">live DNS record checks</a> (<code>myrecon dns sub.example.com</code>) or <code>myrecon domain</code> to separate active infrastructure from historical certificate artifacts. By default, <code>myrecon subdomains</code> caps terminal output at 40 rows; pass <code>--all</code> to inspect the full discovered set or <code>--json</code> to pipe every hostname into downstream verification.</p>
+
+<h2>How Wayback Machine CDX history works</h2>
+<p>Whereas live username or profile checks answer whether a URL exists today, archive history answers two different investigative questions: whether a deleted page (currently returning HTTP 404) used to exist publicly, and whether a modern client-side single-page app was previously captured when it rendered server-side HTML.</p>
+<p>In <code>backend/modules/wayback.py</code> (exposed via <code>myrecon wayback https://example.com</code>), MyRecon queries the Internet Archive's CDX API at <code>https://web.archive.org/cdx/search/cdx</code> using three deliberate safeguards:</p>
+<ol>
+  <li><strong>Bare host/path CDX keys:</strong> Passing a full <code>https://</code> scheme to CDX slows down or breaks exact key matching. MyRecon's <code>_cdx_key()</code> strips the scheme and trailing slash so CDX hits its index directly within a 20-second timeout.</li>
+  <li><strong>Monthly collapsing (<code>collapse=timestamp:6</code>):</strong> Popular URLs accumulate thousands of redundant captures. Collapsing by <code>YYYYMM</code> up to a 300-row limit returns the full chronological shape (<code>first_seen</code>, <code>last_seen</code>, capture count, and latest <code>archive_url</code>) without drowning the caller in duplicate rows.</li>
+  <li><strong>Strict <code>2xx</code>/<code>3xx</code> status filtering:</strong> The Wayback Machine routinely archives error responses, including HTTP 404 "not found" pages. Counting a captured 404 as proof that an account or page once existed would fabricate false positives. MyRecon filters CDX rows so only captures whose <code>statuscode</code> starts with <code>2</code> or <code>3</code> count toward <code>snapshots</code>.</li>
+</ol>
+
+<h2>Handling Wayback throttling honestly</h2>
+<p>The Wayback CDX endpoint aggressively rate-limits parallel bursts. Fanning 20 profile URLs at <code>web.archive.org</code> during a bulk username scan triggers HTTP 429 or 503 responses across the board and adds tens of seconds of latency.</p>
+<p>For that reason, MyRecon treats <code>myrecon wayback</code> as a single-URL, on-demand lookup rather than an automatic phase of every username sweep. Just as important, when CDX returns HTTP <code>429</code> or <code>503</code>, <code>history()</code> returns <code>{"rate_limited": True}</code> instead of an empty dictionary, and the CLI tells you explicitly that archive.org throttled the request rather than misleadingly claiming the URL was never archived.</p>
+
+<h2>Practical workflow for infrastructure and account audits</h2>
+<p>Combine passive subdomain enumeration, live DNS/RDAP inspection, and selective archive checks in a repeatable three-step pass:</p>
+<ol>
+  <li>Run <code>myrecon subdomains example.com --all --json &gt; subs.json</code> to collect Certificate Transparency hostnames passively.</li>
+  <li>Verify active DNS records on candidate subdomains via the <a href="/dns-lookup.html">DNS lookup tool</a> or <a href="/whois-lookup.html">WHOIS/RDAP lookup</a> to confirm current ownership and hosting.</li>
+  <li>Use <code>myrecon wayback &lt;url&gt;</code> selectively on high-value deleted pages or historical endpoints, keeping archive capture dates clearly labeled as "no later than" observations rather than creation dates.</li>
+</ol>
+<p>To automate these checks locally, install the <a href="/cli.html">MyRecon Python CLI</a> or explore the <a href="/field-guide/">MyRecon OSINT field guide</a> for record-level verification tips.</p>

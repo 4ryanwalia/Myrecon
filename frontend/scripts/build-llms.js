@@ -5,6 +5,23 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { toUrlPath, fileForUrl, htmlRewrites, validDate, attribute } = require('./build-sitemap.js');
+let writeIfChangedSafe;
+try { ({ writeIfChangedSafe } = require('./safe-fs.js')); } catch {
+  writeIfChangedSafe = (filePath, content, encoding = 'utf8') => {
+    for (let attempt = 0; attempt < 6; attempt++) {
+      try {
+        if (fs.existsSync(filePath) && fs.readFileSync(filePath, encoding) === content) return false;
+        fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        fs.writeFileSync(filePath, content, encoding);
+        return true;
+      } catch (err) {
+        if ((!['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(err.code) && err.errno !== -4094) || attempt === 5) throw err;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 75 * (attempt + 1));
+      }
+    }
+    return false;
+  };
+}
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.myrecon.xyz';
@@ -16,7 +33,14 @@ function normalizeInternalLinks(markdown, root = ROOT) {
   const configPath = path.join(root, 'vercel.json');
   const config = fs.existsSync(configPath) ? JSON.parse(fs.readFileSync(configPath, 'utf8')) : {};
   const rewrites = htmlRewrites(config, root);
-  const redirects = new Map((config.redirects || []).filter(rule => !rule.source.includes(':') && !rule.has && !rule.missing).map(rule => [rule.source, rule.destination]));
+  const redirects = new Map();
+  for (const rule of config.redirects || []) {
+    if (rule.source.includes(':') || rule.has || rule.missing) continue;
+    try {
+      const dest = new URL(rule.destination, SITE);
+      if (dest.origin === SITE) redirects.set(rule.source, dest.pathname);
+    } catch { /* Ignore invalid redirect targets. */ }
+  }
   return markdown.replace(/\]\((https:\/\/(?:www\.)?myrecon\.xyz[^)\s]*)\)/g, (match, href) => {
     const url = new URL(href);
     const visited = new Set();
@@ -62,6 +86,7 @@ function publicBlogArticles(root = ROOT) {
 
 function buildLlms(root = ROOT) {
   const target = path.join(root, 'llms.txt');
+  const aliasTarget = path.join(root, 'llm.txt');
   const original = fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n');
   const begin = original.indexOf(START);
   const finish = original.indexOf(END);
@@ -74,8 +99,9 @@ function buildLlms(root = ROOT) {
     return `- [${markdownLabel(article.title)}](${SITE}${article.route}): ${article.description}${alternate}`;
   });
   const next = normalizeInternalLinks(original.slice(0, begin + START.length) + '\n' + links.join('\n') + '\n' + original.slice(finish), root);
-  if (original !== next) fs.writeFileSync(target, next, 'utf8');
-  console.log(`[llms] ${links.length} article links; public canonical navigation refreshed`);
+  writeIfChangedSafe(target, next, 'utf8');
+  writeIfChangedSafe(aliasTarget, next, 'utf8');
+  console.log(`[llms] ${links.length} article links; llms.txt and llm.txt navigation refreshed`);
   return next;
 }
 

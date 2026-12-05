@@ -1,0 +1,44 @@
+<!--
+{
+  "title": "Geolocation & Photo GPS OSINT Guide | MyRecon",
+  "headline": "Photo Forensics, EXIF GPS Decoding, and Coordinate OSINT",
+  "description": "Extract EXIF GPS coordinates, perceptual hashes, and PDF or Office metadata locally with MyRecon, then reverse-geocode coordinates via Nominatim.",
+  "category": "Media & Geo OSINT",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04"
+}
+-->
+<p class="lead">Before sharing a photograph or investigating media provenance, you need to know what metadata the file actually carries and where its coordinates point. MyRecon separates deterministic, offline file forensics from keyless coordinate geocoding so you can inspect bytes locally without uploading sensitive files or guessing landmarks from pixels.</p>
+
+<h2>Local image and document forensics with zero network calls</h2>
+<p>In <code>backend/modules/image_forensics.py</code> (invoked locally via <code>myrecon forensics &lt;path&gt;</code>), every measurement is computed directly from the file bytes on your machine. No file is uploaded to a remote server, and identical input bytes always produce the same JSON or terminal report.</p>
+<p>The forensics engine enforces strict safety limits (<code>MAX_BYTES = 25 MB</code> and <code>MAX_PIXELS = 80,000,000</code> against decompression bombs) and supports both images and office documents:</p>
+<ul>
+  <li><strong>Cryptographic hashes:</strong> Computes exact-byte <code>MD5</code> and <code>SHA-256</code> digests along with byte size to answer whether two files are bit-for-bit identical.</li>
+  <li><strong>Perceptual hashes (<code>aHash</code>, <code>dHash</code>, <code>pHash</code>):</strong> Uses <code>Pillow</code> and <code>numpy</code> to compute 64-bit grayscale digests (including a 32x32 2-D DCT-II transform for <code>pHash</code>) that survive resizing, brightness shifts, and moderate re-compression, paired with bit-level Hamming distance comparisons.</li>
+  <li><strong>Office and PDF metadata:</strong> Inspects <code>docProps/core.xml</code> and <code>docProps/app.xml</code> inside <code>.docx</code>, <code>.xlsx</code>, and <code>.pptx</code> packages as well as PDF Document Information dictionaries and XMP streams using Python's built-in <code>zipfile</code> and XML libraries, surfacing author names, creator software, company fields, and creation/modification timestamps.</li>
+</ul>
+
+<h2>Decoding EXIF sub-IFDs and embedded GPS coordinates</h2>
+<p>Reading only the top-level EXIF header (IFD0) misses most investigative fields. While camera <code>Make</code>, <code>Model</code>, and <code>Software</code> live in IFD0, capture timestamps (<code>DateTimeOriginal</code>), lens model, serial number, exposure settings, and GPS coordinates live inside sub-IFDs pointed to by <code>ExifOffset</code> and <code>GPSInfo</code>.</p>
+<p>MyRecon's <code>extract_exif()</code> and <code>extract_gps()</code> walk both the base IFD and sub-IFDs, converting rational degrees/minutes/seconds tuples into 6-decimal-place coordinates and generating a direct OpenStreetMap link. Reference hemispheres (<code>N</code>/<code>S</code>, <code>E</code>/<code>W</code>) are preserved explicitly, and if a reference letter is missing, <code>ref_assumed</code> flags the ambiguity instead of silently guessing.</p>
+<p>Equally important, an empty EXIF block is treated as an explicit provenance signal: because major social networks strip EXIF headers during upload, a JPEG with zero EXIF tags has very likely been re-encoded by a messaging app or platform pipeline. To clean your own photos before posting, use the browser-based <a href="/exif-viewer.html">MyRecon EXIF viewer and remover</a>, which processes images on-device without uploading them.</p>
+
+<h2>Keyless reverse geocoding with myrecon geo</h2>
+<p>Once <code>myrecon forensics ./photo.jpg</code> extracts latitude and longitude, the terminal output prints the exact follow-up command: <code>myrecon geo &lt;lat&gt; &lt;lon&gt;</code>. Under the hood, <code>backend/modules/geo_intel.py</code> turns numeric coordinates into structured place context using two keyless public APIs:</p>
+<ol>
+  <li><strong>OpenStreetMap Nominatim (<code>reverse</code>):</strong> Resolves coordinates to the most specific named feature, full address hierarchy, Wikidata ID, and OSM object URL. A process-wide lock enforces Nominatim's 1-request-per-second policy alongside an identifying User-Agent header so shared servers are never rate-banned.</li>
+  <li><strong>Wikipedia Geosearch and REST Summary:</strong> Queries Wikipedia's <code>geosearch</code> API (radius configurable via <code>--radius</code> up to 10,000 meters) for nearby notable landmarks with exact distances in meters, plus the lead summary extract for the linked Wikipedia article.</li>
+</ol>
+<p>To prevent false leads from zeroed-out metadata fields, <code>_valid_coords()</code> explicitly rejects Null Island (<code>0, 0</code>) as well as out-of-range coordinates.</p>
+
+<h2>Why MyRecon states requires_gps honestly</h2>
+<p>Many consumer tools promise AI "landmark recognition" from arbitrary pixels, which requires paid vision APIs and frequently hallucinates lookalike architecture. MyRecon takes the opposite engineering stance: <code>investigate_location()</code> sets <code>"requires_gps": True</code> on every payload and states plainly that location resolution comes from embedded coordinates rather than visual pixel matching. If a photo's GPS IFD was stripped, <code>myrecon geo</code> reports no usable coordinates rather than fabricating a guess.</p>
+<p>Each location report also includes an auditable 0 to 100 confidence score (<code>coordinates resolved to an address</code> +30, <code>named feature</code> +25, <code>Wikidata entity</code> +20, <code>Wikipedia article</code> +15, and <code>notable place within 50 m</code> +10) so you can tell immediately whether coordinates landed on a verified landmark or an unnamed rural road.</p>
+
+<h2>Self-audit checklist before sharing photos or documents</h2>
+<ul>
+  <li>Inspect local photos and PDFs with <code>myrecon forensics</code> or the <a href="/exif-viewer.html">browser EXIF remover</a> before publishing.</li>
+  <li>Read <a href="/blog/reading-photo-export-results.html">what metadata-checked means on photo exports</a> and verify visible details (street signs, badges, documents on desks) that survive metadata stripping.</li>
+  <li>Use <a href="/guides/document-metadata-forensics-osint">our document metadata forensics guide</a> and the <a href="/cli.html">MyRecon Python CLI</a> to audit <code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>, and <code>.pdf</code> exports for hidden author or organization fields.</li>
+</ul>
