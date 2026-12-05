@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/assets/js/recommendation-analytics.js" defer></script>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
   <script>
@@ -49,13 +49,12 @@
   <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
   <link rel="manifest" href="/site.webmanifest">
   <style>*{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/styles.css">
-  <link rel="stylesheet" href="/assets/css/fx.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
   <link rel="stylesheet" href="/assets/css/blog.css">
-  <link rel="stylesheet" href="/assets/css/site-footer.css">
-  <link rel="stylesheet" href="/assets/css/article-story.css">
   <meta name="google-adsense-account" content="ca-pub-6109270472398539">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
   <meta property="article:published_time" content="2026-12-03T00:00:00Z">
@@ -63,6 +62,8 @@
   <meta property="article:section" content="Spotify Wrapped">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Spotify Audio Twin privacy: what does your card or screenshot reveal?","description":"Can someone get your Spotify username or Instagram from an Audio Twin screenshot? See what stays private and what a public post reveals.","datePublished":"2026-12-03","dateModified":"2026-12-03","articleSection":"Spotify Wrapped","inLanguage":"en","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/blog/spotify-audio-twin-privacy.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.myrecon.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Spotify Audio Twin privacy: what does your card or screenshot reveal?","item":"https://www.myrecon.xyz/blog/spotify-audio-twin-privacy.html"}]}</script>
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
   <link rel="alternate" type="text/markdown" href="/blog/spotify-audio-twin-privacy.md">
   <link rel="describedby" href="/llms.txt">
 </head>
@@ -90,7 +91,7 @@
       <p class="meta">Updated <time datetime="2026-12-03">3 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">How we check facts</a></p>
       <p>No one can get your Spotify username, Instagram handle, or real name from an Audio Twin screenshot alone. Spotify keeps Audio Twins anonymous and shows only non-identifying clues: a nearby city, age, star sign, usual listening time, join month, connecting artists, and a gift song. If you choose to post your card or a match code publicly, the account you post from is what becomes visible.</p>
 
-<figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#does-my-audio-twin-see-my-name-or-know-that-i-searched">Does my Audio Twin see my name or know that I searched?</a></li><li><a href="#what-spotify-shows-vs-what-a-public-post-reveals">What Spotify shows vs. what a public post reveals</a></li><li><a href="#can-someone-get-my-spotify-username-or-instagram-from-my-screenshot">Can someone get my Spotify username or Instagram from my screenshot?</a></li><li><a href="#how-to-share-less-if-you-still-want-to-connect">How to share less if you still want to connect</a></li></ul></nav>
+<figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#does-my-audio-twin-see-my-name-or-know-that-i-searched">Does my Audio Twin see my name or know that I searched?</a></li><li><a href="#what-spotify-shows-vs-what-a-public-post-reveals">What Spotify shows vs. what a public post reveals</a></li><li><a href="#can-someone-get-my-spotify-username-or-instagram-from-my-screenshot">Can someone get my Spotify username or Instagram from my screenshot?</a></li><li><a href="#how-to-share-less-if-you-still-want-to-connect">How to share less if you still want to connect</a></li></ul></nav>
 <h2 id="does-my-audio-twin-see-my-name-or-know-that-i-searched">Does my Audio Twin see my name or know that I searched?</h2>
 <p>No. Your twin sees the same anonymous summary about you that you see about them—nearby city, age, star sign, listening time, and when you joined Spotify. Spotify’s <a href="https://newsroom.spotify.com/2026-12-02/-wrapped-audio-twin/">Audio Twin announcement</a> states that identifying information is not shared. Searching a hashtag on TikTok, Instagram, X, Threads, or Reddit does not notify your twin, and generating a code on the <a href="/spotify-audio-twin-finder.html">MyRecon Audio Twin finder</a> runs locally in your browser without notifying anyone.</p>
 
@@ -161,7 +162,7 @@
   </div>
 </footer>
   <script src="/assets/js/editorial-shell.js" defer></script>
-  <script src="/assets/js/consent.js"></script>
-  <script src="/assets/js/fx.js" defer></script>
+  <script src="/assets/js/consent.js?v=10"></script>
+  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
 </body>
 </html>
