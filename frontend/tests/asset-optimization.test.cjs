@@ -92,3 +92,27 @@ test('authored story photos offer responsive widths and keep their loading behav
     else assert.match(html, /loading="lazy".*sizes="auto,/);
   }
 });
+
+test('source HTML files never contain deployment-only /assets/optimized/ references', () => {
+  const frontendRoot = path.resolve(__dirname, '..');
+  const offenders = [];
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith('.') || ['assets', 'content', 'data', 'scripts', 'tests', 'node_modules', 'worker-console'].includes(entry.name)) continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith('.html')) {
+        const html = fs.readFileSync(full, 'utf8');
+        if (html.includes('/assets/optimized/')) {
+          offenders.push(path.relative(frontendRoot, full).replace(/\\/g, '/'));
+        }
+      }
+    }
+  }
+  walk(frontendRoot);
+  assert.deepEqual(
+    offenders,
+    [],
+    `Deployment-only /assets/optimized/ references found in HTML files (${offenders.length}): ${offenders.slice(0, 10).join(', ')}`
+  );
+});

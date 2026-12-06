@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
 <script>
@@ -49,7 +49,9 @@
   <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
   <link rel="manifest" href="/site.webmanifest">
   <style>*{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="stylesheet" href="/assets/optimized/css/bundle.59be303a0696.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/blog.css">
   <style>
     .fg-breadcrumb{font-size:.88rem;margin:18px 0 18px;color:var(--text-dim)}
     .fg-breadcrumb a{color:var(--text-dim);text-decoration:none}
@@ -82,7 +84,9 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What a public handle sweep checks and verifies","name":"What a public handle sweep checks and verifies","description":"Understand how public handle sweeps test profile URLs, why matching handles stay unverified leads, and how to confirm account ownership.","datePublished":"2026-11-15","dateModified":"2026-12-03","articleSection":"Usernames and public profiles","inLanguage":"en","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/field-guide/what-a-username-search-checks.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Field guide","item":"https://www.myrecon.xyz/field-guide/"},{"@type":"ListItem","position":3,"name":"What a public handle sweep checks and verifies","item":"https://www.myrecon.xyz/field-guide/what-a-username-search-checks.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many platforms can a browser username search reliably check?","acceptedAnswer":{"@type":"Answer","text":"Modern checkers query dozens to hundreds of public profile URL templates, though actual coverage depends on each site current anti-bot and login-wall policies."}},{"@type":"Question","name":"Why do two username checkers sometimes return different results for the same handle?","acceptedAnswer":{"@type":"Answer","text":"Tools differ in signature matching rules, timeout budgets, and IP reputation, so a site that serves a valid profile to one checker may serve a CAPTCHA or soft-404 to another."}},{"@type":"Question","name":"Does a username search access private posts or account registration emails?","acceptedAnswer":{"@type":"Answer","text":"No. Standard username searches inspect only publicly reachable profile pages and cannot access private account settings, DMs, or registration emails."}}]}</script>
-  <link rel="stylesheet" href="/assets/optimized/css/bundle.ca99d299a662.css">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+<link rel="stylesheet" href="/assets/css/android-promo.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -102,7 +106,7 @@
       <p class="meta">Updated <time datetime="2026-12-03">3 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">Editorial method</a></p>
       <p class="lead">A public handle sweep queries supported websites for profile pages matching a supplied handle and returns candidate links along with clear found, absent, or unknown verdicts.</p>
       <section class="fg-summary" aria-label="Quick answer">
-        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A phone displaying social media apps on a wooden table" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/black-iphone-4-on-brown-wooden-table-EQSPI11rf68" target="_blank" rel="noopener">dole777 / Unsplash</a> · Social accounts · context photograph, not incident evidence</figcaption></figure><h2 id="quick-answer">Quick answer</h2>
+        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A phone displaying social media apps on a wooden table" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/black-iphone-4-on-brown-wooden-table-EQSPI11rf68" target="_blank" rel="noopener">dole777 / Unsplash</a> · Social accounts · context photograph, not incident evidence</figcaption></figure><h2 id="quick-answer">Quick answer</h2>
         <p>A username search sends public profile URL lookups across supported websites and interprets HTTP status codes and page markers to surface candidate accounts using that exact handle.</p>
       </section>
       <section>
@@ -189,9 +193,9 @@
     </div>
   </div>
 </footer>
-  <script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script>
-  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
-  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
-<script src="/assets/optimized/js/app-nudge.f538f408021a.js" defer></script>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/consent.js?v=10"></script>
+  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
+<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
 </body>
 </html>
