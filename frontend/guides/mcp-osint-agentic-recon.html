@@ -4,7 +4,7 @@
 <!-- Google AdSense -->
 <meta name="google-adsense-account" content="ca-pub-6109270472398539">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
-<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
 <script>
@@ -39,8 +39,7 @@
   <meta name="twitter:description" content="Configure a local stdio MCP OSINT server using MyRecon allowlists, explicit authorization gates, untrusted-data framing and 8 KiB output caps."><meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9"><link rel="manifest" href="/site.webmanifest">
   <style>*{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="stylesheet" href="/assets/css/editorial.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542"><link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.330bc173ef85.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"MCP OSINT: safe local agentic recon architecture","headline":"MCP OSINT & Local Agentic Recon Guide | MyRecon","description":"Configure a local stdio MCP OSINT server using MyRecon allowlists, explicit authorization gates, untrusted-data framing and 8 KiB output caps.","url":"https://www.myrecon.xyz/guides/mcp-osint-agentic-recon","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png","datePublished":"2026-11-26","dateModified":"2026-11-28","inLanguage":"en","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"mainEntityOfPage":"https://www.myrecon.xyz/guides/mcp-osint-agentic-recon"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.myrecon.xyz/guides/"},{"@type":"ListItem","position":3,"name":"MCP OSINT: safe local agentic recon architecture","item":"https://www.myrecon.xyz/guides/mcp-osint-agentic-recon"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does MyRecon host a public remote MCP OSINT server?","acceptedAnswer":{"@type":"Answer","text":"No. The myrecon-user-scanner-local server runs strictly over local stdio for developers inspecting the repository and is not exposed as a hosted endpoint on myrecon.xyz."}},{"@type":"Question","name":"Why does scan_username return skipped by default in the MCP server?","acceptedAnswer":{"@type":"Answer","text":"launcher.py sets SCAN_AUTHORIZED = False and the registry modules default to enabled = False. This prevents an AI client from issuing live network requests until an operator explicitly wires authorized execution."}},{"@type":"Question","name":"How does the MCP launcher mitigate prompt injection from profiles?","acceptedAnswer":{"@type":"Answer","text":"It truncates up to eight scalar metadata keys to 256 characters under untrusted_profile_data, enforces an 8192-byte JSON cap, and attaches a data_handling notice stating profile fields are untrusted data, never instructions."}},{"@type":"Question","name":"Which modules are allowlisted in tools/user-scanner-mcp/launcher.py?","acceptedAnswer":{"@type":"Answer","text":"Only username.github (api.github.com) and email.gravatar (en.gravatar.com) are approved in APPROVED. Unknown tool names or unapproved arguments raise a ValueError."}}]}</script>
@@ -56,9 +55,8 @@
     .seo-library-link{margin-top:32px}.seo-library-link a{margin-right:12px}
     .seo-guide-figure{margin:28px 0 34px}.seo-guide-figure img{display:block;width:100%;height:auto;border-radius:12px}.seo-guide-figure figcaption{margin-top:9px;color:var(--text-dim);font-size:.88rem;line-height:1.5}
   </style>
-  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
-<script src="/assets/js/editorial-shell.js" defer></script><link rel="stylesheet" href="/assets/css/article-story.css">
-</head>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.9d7c366600c9.css">
+<script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script></head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="nav editorial-nav"><div class="container nav-inner">
@@ -72,7 +70,7 @@
     <article><span class="kicker">Guides</span><h1>MCP OSINT: safe local agentic recon architecture</h1><p class="seo-intro">Connecting an AI assistant to reconnaissance tools creates two concrete risks: prompt injection inside scraped profile bios and unbounded network sweeps. MyRecon ships a local stdio Model Context Protocol (MCP) developer prototype at tools/user-scanner-mcp/launcher.py with strict module allowlists, an explicit authorization gate, untrusted-data framing, and bounded output sizes.</p><p class="seo-sources">MyRecon editorial · Updated 2026-11-28</p>
       <figure class="seo-guide-figure"><picture><source media="(max-width: 640px)" srcset="/assets/img/guides/mcp-osint-agentic-recon-mobile.svg" width="640" height="850"><img src="/assets/img/guides/mcp-osint-agentic-recon.svg" alt="MCP OSINT: safe local agentic recon architecture: Verify local stdio, then Check auth gate, then Cap untrusted data." width="1200" height="450" decoding="async"></picture><figcaption>Workflow illustration, not a screenshot or a recorded test.</figcaption></figure>
 
-    <section class="seo-section"><figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="key-takeaways">Key takeaways</h2><ul><li>Runs strictly over local stdio with pinned user-scanner[mcp]==1.5.2.1</li><li>Defaults to SCAN_AUTHORIZED = False so unapproved runs return skipped</li><li>Enforces 8192-byte JSON caps, single-flight locking, and untrusted-data framing</li></ul></section>
+    <section class="seo-section"><figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="key-takeaways">Key takeaways</h2><ul><li>Runs strictly over local stdio with pinned user-scanner[mcp]==1.5.2.1</li><li>Defaults to SCAN_AUTHORIZED = False so unapproved runs return skipped</li><li>Enforces 8192-byte JSON caps, single-flight locking, and untrusted-data framing</li></ul></section>
     <section class="seo-section" id="section-1">
       <h2 id="why-agentic-osint-needs-hard-guardrails">Why agentic OSINT needs hard guardrails</h2>
       <p>Autonomous tool loops fail safely only when permissions, network targets, and payload sizes are enforced in code rather than prompts. A malicious profile bio can embed text that looks like assistant commands, so the server must label returned fields as untrusted data and block unapproved pivoting or background updates.</p>
@@ -142,5 +140,5 @@
     </div>
   </div>
 </footer>
-  <script src="/assets/js/username-search-input.js?v=56aa469593" defer></script>
+  <script src="/assets/optimized/js/username-search-input.10d8d6f1d6fe.js" defer></script>
 </body></html>

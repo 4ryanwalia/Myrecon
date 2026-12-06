@@ -21,7 +21,30 @@
         "Keep blocks, missing context and uncertain connections in the evidence record."
       ]
     ],
-    "uploadDate": "2026-10-07T21:52:06.376Z"
+    "uploadDate": "2026-10-07T21:52:06.376Z",
+    "overview": [
+      "Selecting an open-source intelligence tool works best when you start from the exact verification question rather than from a directory of hundreds of links. Username checkers, search-engine operators, web archives, DNS utilities, and image metadata viewers each answer a different class of public-record question and produce different error modes.",
+      "This 32-second explainer outlines a four-step selection habit used across MyRecon guides: narrow the question, pick one tool suited to that data source, inspect the live destination URL yourself, and log any timeouts or login walls as unresolved rather than negative proof."
+    ],
+    "pitfalls": [
+      "Running five overlapping scanners on a broad name without defining which public claim you are testing, which multiplies false positives.",
+      "Treating a tool hit count as verified identity instead of opening each destination URL and checking for independent corroboration.",
+      "Assuming a missing result means an account never existed when the platform may simply block automated requests or require sign-in."
+    ],
+    "faq": [
+      {
+        "q": "How do you choose the right free OSINT tool for a first check?",
+        "a": "Match the tool to the identifier you already hold: use a username checker for handles, WHOIS and DNS lookup for domains, an EXIF viewer for original photos, and indexed search or web archives for public mentions."
+      },
+      {
+        "q": "Why does a tool list not prove which scanner is most accurate?",
+        "a": "Platform anti-bot rules, rate limits, and login walls change weekly. Accuracy depends on the specific platform and test date, so every automated lead still needs direct source inspection."
+      },
+      {
+        "q": "What should you record when an OSINT tool times out or hits a login wall?",
+        "a": "Record the exact URL, timestamp, and response state as inconclusive. A blocked request does not prove an account is absent or deleted."
+      }
+    ]
   },
   "best-username-search-tools": {
     "photo": "research-workspace",
@@ -45,7 +68,30 @@
         "Review setup, exports, coverage and access limits before choosing your workflow."
       ]
     ],
-    "uploadDate": "2026-10-07T21:52:06.376Z"
+    "uploadDate": "2026-10-07T21:52:06.376Z",
+    "overview": [
+      "Evaluating username search tools with an unknown handle makes it impossible to tell whether a tool missed real accounts or fabricated false matches. A controlled known-account test using handles you personally own gives you an objective baseline for precision, false-positive handling, and speed.",
+      "Use this workflow alongside MyRecon benchmark studies to compare browser-based checkers against command-line tools like Sherlock and Maigret before relying on any scanner for an audit or investigation."
+    ],
+    "pitfalls": [
+      "Judging a username checker solely by the number of sites it claims to support rather than how reliably it separates real profiles from soft-404 pages.",
+      "Confusing a taken username with an active account belonging to the same individual, especially on short or dictionary handles.",
+      "Ignoring how a tool reports HTTP 403, 429, or login-redirect responses, which often hide real profiles behind silent misses."
+    ],
+    "faq": [
+      {
+        "q": "What is the best way to benchmark two username search tools?",
+        "a": "Run both tools against a small set of handles you control where you already know which platforms host active profiles and which do not, then compare confirmed hits, false positives, and inconclusive states."
+      },
+      {
+        "q": "Does a green match on a username checker prove handle ownership?",
+        "a": "No. It indicates that a public profile URL responded positively for that string. Two unrelated people frequently register the same handle on different websites."
+      },
+      {
+        "q": "Can a username checker tell if a handle is available to register?",
+        "a": "Not reliably. Reserved names, suspended accounts, and deactivated handles often return unavailable during signup even when no public profile page loads."
+      }
+    ]
   },
   "social-media-osint-tools": {
     "photo": "social-profile-research",
@@ -69,7 +115,30 @@
         "A matching handle or photo is a clue. Check independent evidence before connecting accounts."
       ]
     ],
-    "uploadDate": "2026-10-07T21:52:06.376Z"
+    "uploadDate": "2026-10-07T21:52:06.376Z",
+    "overview": [
+      "Social media open-source research spans three distinct tasks that rarely belong in one monolithic scraper: public profile discovery by handle, indexed mention search across news and forums, and media verification for posted images or clips.",
+      "Separating those three layers keeps your evidence trail clean. When you log the exact profile URL, observation date, and signed-out visibility state, another reviewer can reproduce the public observation without overstating what it proves."
+    ],
+    "pitfalls": [
+      "Mixing public profile observations with unverified third-party aggregator summaries that cache stale bios or outdated follower counts.",
+      "Assuming a reused avatar or display name links two accounts across networks without checking for a reciprocal owner-published link.",
+      "Attempting to bypass privacy settings or login gates, which falls outside lawful public-source OSINT methodology."
+    ],
+    "faq": [
+      {
+        "q": "What separates social media OSINT from scraping private data?",
+        "a": "Public-source OSINT examines only information visible without bypassing authentication, privacy controls, or platform security boundaries, and documents access conditions transparently."
+      },
+      {
+        "q": "Why should profile discovery and media verification stay separate?",
+        "a": "A handle match only suggests where a profile exists, while media verification tests whether a photo or video was reused from an earlier date or different location."
+      },
+      {
+        "q": "How do you verify whether two social profiles belong to the same owner?",
+        "a": "Look for explicit cross-links published by the owner, such as a verified website linking to both profiles, consistent domain ownership, or official organization directories."
+      }
+    ]
   },
   "free-osint-tools-for-beginners": {
     "photo": "research-workspace",
@@ -93,7 +162,30 @@
         "Record supported observations, unknown checks and what the tool could not establish."
       ]
     ],
-    "uploadDate": "2026-10-07T21:52:06.376Z"
+    "uploadDate": "2026-10-07T21:52:06.376Z",
+    "overview": [
+      "Learning open-source intelligence safely starts with a self-audit on accounts and domains you already own. Practicing on your own public footprint lets you verify every hit against ground truth while immediately surfacing forgotten profiles or exposed settings worth tightening.",
+      "This beginner exercise walks through picking one method, inspecting the original page rather than trusting a dashboard summary, and writing a short evidence note that separates confirmed facts from unresolved checks."
+    ],
+    "pitfalls": [
+      "Starting with complex command-line suites before understanding how HTTP status codes, redirects, and cached search snippets work.",
+      "Investigating strangers or private individuals as a practice exercise instead of using your own accounts or published CTF challenges.",
+      "Skipping the written log, which makes it hard to remember which URLs were live versus cached when you revisit findings later."
+    ],
+    "faq": [
+      {
+        "q": "Do beginners need Linux or Python to practice OSINT?",
+        "a": "No. Browser-based tools such as MyRecon username lookup, WHOIS and DNS checkers, web archives, and search operators cover the core verification skills without local setup."
+      },
+      {
+        "q": "What is the safest first OSINT project for a beginner?",
+        "a": "Audit your own primary username and public email exposure across open sources. Because you know the real history of your accounts, you can immediately spot false positives."
+      },
+      {
+        "q": "How should beginners format a basic OSINT evidence note?",
+        "a": "Record the exact query, tool used, UTC date, live destination URL, what was directly visible, and any platforms that blocked or timed out."
+      }
+    ]
   },
   "sherlock-vs-maigret-vs-myrecon": {
     "photo": "research-workspace",
@@ -117,7 +209,30 @@
         "A small exercise or one case study cannot establish accuracy across every platform."
       ]
     ],
-    "uploadDate": "2026-10-07T21:52:06.376Z"
+    "uploadDate": "2026-10-07T21:52:06.376Z",
+    "overview": [
+      "Sherlock, Maigret, and MyRecon solve the same starting problem—checking where a handle appears across public websites—through very different architectures. Sherlock and Maigret run locally from Python in your terminal with configurable site lists, whereas MyRecon runs directly in the browser or Android app with zero environment setup.",
+      "Comparing them fairly requires holding the test handles, platform subset, and capture window constant, because residential IPs, cloud egress IPs, and per-site rate limits produce different inconclusive rates."
+    ],
+    "pitfalls": [
+      "Comparing Maigret raw site count against a smaller curated list without measuring how many extra hits are soft-404 false positives.",
+      "Running terminal tools from a home IP and a web scanner from a datacenter IP without noting how anti-bot blocks affect each.",
+      "Drawing a universal winner from a single handle test rather than matching the workflow to local automation versus quick browser triage."
+    ],
+    "faq": [
+      {
+        "q": "When is a browser tool like MyRecon better than Sherlock or Maigret?",
+        "a": "Choose a browser workflow when you need fast zero-install triage, mobile checks on Android, or integrated breach and DNS utilities without maintaining Python dependencies."
+      },
+      {
+        "q": "When do researchers still prefer Sherlock or Maigret?",
+        "a": "Local CLI tools fit repeatable terminal pipelines, offline HTML/PDF report generation, and custom site signature lists run from a controlled network environment."
+      },
+      {
+        "q": "Why do Sherlock, Maigret, and MyRecon sometimes disagree on the same handle?",
+        "a": "Each tool uses different signature rules, timeouts, and network egress paths. Platforms that throttle cloud IPs or alter HTML templates can return found on one tool and unknown on another."
+      }
+    ]
   },
   "osint-tools-for-journalists": {
     "photo": "research-workspace",
@@ -141,7 +256,30 @@
         "Keep source URLs and limitations. Publish only the conclusion your evidence supports."
       ]
     ],
-    "uploadDate": "2026-10-07T21:52:06.376Z"
+    "uploadDate": "2026-10-07T21:52:06.376Z",
+    "overview": [
+      "Newsroom verification starts with a falsifiable claim rather than an open-ended fishing expedition. Journalists use public-source tools to trace an image, document, or social post back to its earliest primary publication and confirm date, location, and authorship before going to press.",
+      "This short workflow shows how to separate raw discovery leads from publishable facts by preserving original URLs, archive snapshots, and explicit uncertainty notes for editors and fact-checkers."
+    ],
+    "pitfalls": [
+      "Citing a viral repost or aggregator account as the original source without checking archive timestamps or earlier uploads.",
+      "Publishing an uncorroborated handle match as confirmed identity when two unrelated users share a similar screen name.",
+      "Failing to archive volatile social posts or web pages immediately, leaving editors with dead links during pre-publication review."
+    ],
+    "faq": [
+      {
+        "q": "How do journalists preserve volatile online evidence before publication?",
+        "a": "Capture the exact URL, UTC timestamp, full-page view, and a web archive snapshot where appropriate so editors can verify the source even if the original post is edited or deleted."
+      },
+      {
+        "q": "What is the difference between a discovery lead and verification in reporting?",
+        "a": "A discovery lead points you to a candidate profile, document, or image; verification requires corroborating its authenticity, date, and provenance through independent primary sources."
+      },
+      {
+        "q": "Should newsrooms disclose limitations of public-source checks?",
+        "a": "Yes. Explicitly stating when a profile is unverified, login-gated, or based on public records helps readers distinguish confirmed reporting from open questions."
+      }
+    ]
   },
   "instagram-username-search": {
     "photo": "social-profile-research",
@@ -165,7 +303,30 @@
         "Use an owner-published link or your own account records. A handle alone does not prove identity."
       ]
     ],
-    "uploadDate": "2026-10-07T21:52:06.376Z"
+    "uploadDate": "2026-10-07T21:52:06.376Z",
+    "overview": [
+      "Checking an Instagram username requires exact string matching because punctuation such as periods and underscores creates distinct accounts, and display names are neither unique nor tied to the profile URL. Instagram also applies aggressive signed-out login walls that break naive automated scrapers.",
+      "This walkthrough explains how to verify the exact handle on the official domain, document signed-out versus login-gated responses honestly, and confirm account association only through owner-published links."
+    ],
+    "pitfalls": [
+      "Searching a display name instead of the exact handle and mistaking fan pages or parody accounts for the official profile.",
+      "Interpreting an Instagram login wall or temporary rate limit as proof that an account was deleted or banned.",
+      "Using untrusted third-party viewer sites that request your Instagram credentials or display outdated scraped caches."
+    ],
+    "faq": [
+      {
+        "q": "Why does an Instagram profile sometimes ask me to log in when checking a username?",
+        "a": "Instagram frequently serves login gates to signed-out browsers and datacenter IPs to limit automated scraping. A login prompt is an access barrier, not proof that the account is gone."
+      },
+      {
+        "q": "Are dots and underscores significant in Instagram usernames?",
+        "a": "Yes. Every period, underscore, and digit is part of the unique handle, so small punctuation changes lead to completely different accounts."
+      },
+      {
+        "q": "Does checking a public Instagram username notify the account owner?",
+        "a": "Viewing a standard public profile URL or running a public handle check does not send a profile-view notification. Viewing Instagram Stories while signed in does reveal your account to the poster."
+      }
+    ]
   },
   "instagram-osint-public-profile-guide": {
     "photo": "social-profile-research",
@@ -189,7 +350,30 @@
         "Private posts and messages remain outside public-source research. Preserve unresolved checks."
       ]
     ],
-    "uploadDate": "2026-10-07T21:52:06.376Z"
+    "uploadDate": "2026-10-07T21:52:06.376Z",
+    "overview": [
+      "Documenting a public Instagram profile for brand protection, journalism, or personal privacy audits requires clear boundaries between what is directly observable and what is inferred. Public bios, external website links, and tagged official domains provide verifiable signals, whereas lookalike photos or shared first names do not.",
+      "Follow this four-step evidence habit to record observation date, access state, and exact URLs while keeping private posts and direct messages strictly outside public-source scope."
+    ],
+    "pitfalls": [
+      "Treating a bio link as proof of ownership without checking whether the linked website links back to the Instagram profile.",
+      "Failing to note whether a screenshot was taken while signed out or from a logged-in account, which changes what reviewers can reproduce.",
+      "Extrapolating real-world identity or location from unverified captions or reposted travel photos."
+    ],
+    "faq": [
+      {
+        "q": "What public details on an Instagram profile are useful for verification?",
+        "a": "Exact handle, official website links in the bio, reciprocal links from an organization domain, and visible public post dates help establish context when cross-checked against external primary sources."
+      },
+      {
+        "q": "Can OSINT tools view private Instagram accounts or hidden followers?",
+        "a": "No legitimate public-source tool can bypass Instagram privacy controls. Sites claiming to unlock private accounts are typically scams or credential-harvesting traps."
+      },
+      {
+        "q": "How should you log an inconclusive Instagram profile check?",
+        "a": "Note the exact handle checked, the UTC date, the observed response (such as private account, login wall, or unavailable page), and avoid speculating on ownership."
+      }
+    ]
   },
   "reverse-username-search": {
     "photo": "social-profile-research",
@@ -218,7 +402,30 @@
         "Username reuse does not identify a person or guarantee their email address or phone number."
       ]
     ],
-    "uploadDate": "2026-10-07T21:52:06.376Z"
+    "uploadDate": "2026-10-07T21:52:06.376Z",
+    "overview": [
+      "A reverse username search starts from a single known handle and checks whether that exact identifier appears across social media, developer hubs, forums, and gaming platforms. Because people often reuse distinctive handles across years of signups, a handle sweep is a practical starting point for self-audits and authorized impersonation reviews.",
+      "However, handle reuse is never automatic proof that two accounts belong to the same person. Every candidate URL returned by a reverse lookup must be opened directly and evaluated for independent corroborating signals."
+    ],
+    "pitfalls": [
+      "Running a common first name or short dictionary word as a handle and assuming hundreds of unrelated profiles belong to one person.",
+      "Expecting a reverse username lookup to reveal private email addresses, phone numbers, or home addresses—public handle checks only surface public profile URLs.",
+      "Skipping variations such as underscores, trailing digits, or legacy handles when auditing your own old accounts."
+    ],
+    "faq": [
+      {
+        "q": "What can a free reverse username search actually find?",
+        "a": "It checks public profile URLs across supported websites to surface candidate accounts using that exact handle, giving you direct links to inspect manually."
+      },
+      {
+        "q": "Can a reverse username lookup reveal someone else email or phone number?",
+        "a": "No. Public username searches only inspect publicly reachable profile pages; they do not expose private registration emails, phone numbers, or account credentials."
+      },
+      {
+        "q": "How do you confirm two matching usernames belong to the same account owner?",
+        "a": "Look for independent confirmation such as a mutual link from a personal domain, consistent project repositories, or official organization bios rather than relying on the handle string alone."
+      }
+    ]
   },
   "social-media-username-search": {
     "photo": "social-profile-research",
@@ -242,7 +449,30 @@
         "Profile presence, ownership and whether a name can be registered require different evidence."
       ]
     ],
-    "uploadDate": "2026-10-07T21:52:06.376Z"
+    "uploadDate": "2026-10-07T21:52:06.376Z",
+    "overview": [
+      "Searching a handle across multiple social platforms serves two different goals: auditing where an existing brand or personal handle already appears, and checking whether a handle is free for a new project. Those two questions look similar on the surface but require different verification steps.",
+      "A public profile check can surface active pages quickly, yet reserved handles, banned accounts, and login-gated platforms mean final availability can only be confirmed inside each platform official signup flow."
+    ],
+    "pitfalls": [
+      "Assuming a 404 or empty search result guarantees a brand handle is available to register on that network.",
+      "Checking only major networks and forgetting developer hubs, package registries, or creator link pages where impersonators also register names.",
+      "Relying on cached search engine snippets that still display a deleted or renamed account months after it changed."
+    ],
+    "faq": [
+      {
+        "q": "Why is profile presence different from username registration availability?",
+        "a": "Platforms frequently block registration of deactivated, banned, trademarked, or short reserved handles even when visiting the profile URL returns a not-found page."
+      },
+      {
+        "q": "Which platforms should brands include in a social username audit?",
+        "a": "Cover primary social networks, video platforms, developer sites like GitHub, community forums like Reddit, and link-in-bio directories relevant to your audience."
+      },
+      {
+        "q": "How often should you recheck a brand or personal handle across social sites?",
+        "a": "Quarterly checks or checks after major product launches help catch dormant forgotten accounts and lookalike impersonation early."
+      }
+    ]
   },
   "digital-footprint-checker": {
     "photo": "privacy-workspace",
@@ -266,7 +496,30 @@
         "Confirm the visible change. Missing checker results do not prove that all copies disappeared."
       ]
     ],
-    "uploadDate": "2026-10-07T21:52:06.376Z"
+    "uploadDate": "2026-10-07T21:52:06.376Z",
+    "overview": [
+      "A digital footprint check only improves your privacy when it feeds into a prioritized cleanup plan. Start by listing the handles and email addresses you actually control, run a public exposure sweep alongside a data breach check, and sort findings by real risk rather than trying to erase every harmless mention at once.",
+      "Focus first on accounts with reused passwords, exposed personal details, or active breach exposure, then verify each deletion or privacy change directly at the original source URL."
+    ],
+    "pitfalls": [
+      "Deleting an old account before exporting needed records or checking whether other services still use it for sign-in.",
+      "Changing a password on one site while leaving the same breached password active on older forgotten accounts.",
+      "Assuming a clean scanner result means search engines and third-party caches have already removed old snapshots."
+    ],
+    "faq": [
+      {
+        "q": "What should you fix first after a digital footprint check?",
+        "a": "Prioritize accounts linked to breached passwords or sensitive personal details (phone, address, employer), enable unique passwords and MFA, and then deactivate or delete unused profiles."
+      },
+      {
+        "q": "How long does it take for a deleted profile to disappear from search results?",
+        "a": "Even after a platform removes a page, search engines may display cached snippets for days or weeks until recrawl or until you submit an outdated-content removal request."
+      },
+      {
+        "q": "Does a digital footprint checker find private accounts or hidden databases?",
+        "a": "No. Public footprint checkers inspect open web profiles and documented breach disclosures; they cannot access private accounts or non-public databases."
+      }
+    ]
   },
   "instagram-stalking-and-privacy": {
     "photo": "privacy-workspace",
@@ -290,6 +543,29 @@
         "Review your own public details and account security. No tool can guarantee a list of profile visitors."
       ]
     ],
-    "uploadDate": "2026-10-07T21:52:06.376Z"
+    "uploadDate": "2026-10-07T21:52:06.376Z",
+    "overview": [
+      "When dealing with unwanted contact, harassment, or suspected impersonation on Instagram, safety and practical privacy controls matter far more than trying to unmask an anonymous visitor. No third-party app or OSINT tool can reliably show who viewed your Instagram profile.",
+      "This guide focuses on actionable protection: documenting specific unwanted messages or comments safely, using Instagram official block, restrict, and reporting controls, and reducing public personal details in your bio, tags, and linked accounts."
+    ],
+    "pitfalls": [
+      "Installing third-party apps that promise to show profile stalkers or secret viewers—these apps cannot access Instagram view logs and frequently steal account credentials.",
+      "Engaging with or trying to dox an anonymous account based on a guessed username match, which risks targeting an unrelated bystander.",
+      "Leaving public tags, location stickers, or cross-posted handles visible across other platforms while locking down only Instagram."
+    ],
+    "faq": [
+      {
+        "q": "Can any OSINT tool or app show who viewed my Instagram profile?",
+        "a": "No. Instagram does not expose profile-viewer lists to users or external APIs. Any app claiming to list profile stalkers is misleading and may put your account at risk."
+      },
+      {
+        "q": "What evidence should I save before blocking a harassing Instagram account?",
+        "a": "Save the exact profile URL, handle, UTC timestamps, and screenshots of specific unwanted messages or comments in a private folder in case you need to submit a platform report or legal complaint."
+      },
+      {
+        "q": "Which Instagram settings reduce unwanted contact fastest?",
+        "a": "Switch to a private account, limit message requests and story replies to followers, require manual approval for photo tags, remove location tags from current posts, and block or restrict offending accounts."
+      }
+    ]
   }
 }

@@ -5,7 +5,7 @@
   "description": "Use MyRecon’s DNS filters and clipboard output to hand off one hostname clearly. A worked example shows how an MX row can belong to the wrong name.",
   "category": "DNS lookup",
   "datePublished": "2026-12-03",
-  "dateModified": "2026-12-03"
+  "dateModified": "2026-12-05"
 }
 -->
 <p>A club is moving its website. The volunteer doing the move asks for the address record for <code>www.example.org</code>. You open MyRecon, choose the A filter, and copy the results. Your pasted note includes several record types. Before sending it, look at the first line. A perfectly copied address for <code>example.org</code> would answer a different question.</p>
@@ -16,3 +16,25 @@
 <p>Here is an illustrative note you could send: <samp>www.example.org — A — 192.0.2.18 — TTL 300 seconds</samp>. Add the time you observed it. If you also found an MX row when looking up the bare domain, keep it with that second lookup. MX describes where mail for that name is directed. Moving it into the website note could lead the next volunteer to edit mail settings during a website move.</p>
 <h2>When the row you need is missing</h2>
 <p>If the table shows a CNAME for the requested host, copy its value and label it CNAME. That value names another host. If you need an address for that next name, look it up separately and label the second observation. If MyRecon reports that the resolver returned no supported records, quote that message with the hostname and time. It gives the next person a specific lookup to repeat.</p>
+<h2>Why keeping full DNS snapshots matters during migrations</h2>
+<p>Website migrations break email far more often than they break web pages. When a volunteer or contractor edits a DNS zone using a partial note, an accidental change to the apex domain can overwrite <code>MX</code>, <code>SPF</code> (<code>TXT</code>), or domain-verification records that keep mail delivery working.</p>
+<p>Copying the complete record snapshot before making edits gives your team a clean rollback reference. You can inspect every active record type—<code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>MX</code>, <code>NS</code>, and <code>TXT</code>—and verify which records belong to the apex domain (<code>example.org</code>) versus the web subdomain (<code>www.example.org</code>).</p>
+<h2>Quick reference: which DNS record answers which migration question</h2>
+<table>
+  <thead>
+    <tr><th>Migration task</th><th>Exact hostname to query</th><th>Record types to copy</th><th>Common mistake to avoid</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Point www website to a new host</td><td><code>www.example.org</code></td><td><code>CNAME</code> or <code>A</code> / <code>AAAA</code> + TTL</td><td>Copying apex records and accidentally altering mail routing</td></tr>
+    <tr><td>Update bare domain redirect or hosting</td><td><code>example.org</code></td><td><code>A</code>, <code>AAAA</code>, and existing <code>MX</code> / <code>TXT</code></td><td>Deleting SPF or DMARC TXT entries while editing apex A records</td></tr>
+    <tr><td>Audit email delivery before a host move</td><td><code>example.org</code> and <code>_dmarc.example.org</code></td><td><code>MX</code>, <code>TXT</code> (SPF/DMARC)</td><td>Assuming email lives on the same server as the web host</td></tr>
+    <tr><td>Confirm which vendor controls the DNS zone</td><td><code>example.org</code></td><td><code>NS</code></td><td>Editing DNS at the registrar when nameservers point to Cloudflare or Route 53</td></tr>
+  </tbody>
+</table>
+<h2>Frequently asked questions</h2>
+<h3>Why does “Copy all records” ignore the active table filter in MyRecon DNS Lookup?</h3>
+<p>The filter buttons narrow the visual table so you can read one record type quickly, while “Copy all records” preserves the entire lookup snapshot with the queried hostname on line one so nothing critical (like MX or TXT records) is silently dropped during a handoff.</p>
+<h3>Should I query the apex domain and www separately before moving a website?</h3>
+<p>Yes. The apex domain and <code>www</code> subdomain are distinct DNS nodes and frequently use different record types or point to different targets. See our field note on <a href="/field-guide/why-the-apex-and-www-can-differ.html">why apex and www DNS records differ</a>.</p>
+<h3>How should I format a single DNS record in a ticket or chat handoff?</h3>
+<p>Always include four fields on one line: the exact queried hostname, the record type, the full record value, and the observed TTL plus UTC timestamp—for example, <code>www.example.org | CNAME | cname.vercel-dns.com | TTL 300s (2026-12-05 UTC)</code>.</p>

@@ -5,7 +5,7 @@
   "description": "Read the filename, verification message and pixel dimensions on a MyRecon photo export. Follow a worked example before sharing the copy.",
   "category": "Photo privacy",
   "datePublished": "2026-12-03",
-  "dateModified": "2026-12-03"
+  "dateModified": "2026-12-05"
 }
 -->
 <p>Suppose you start with <code>West-Hall-flat-4.jpg</code>. MyRecon offers a download named <code>West-Hall-flat-4-metadata-checked.jpg</code>. The ending tells you something about the new file. The beginning still tells the recipient where you live. Both pieces of information survive in the same download dialog.</p>
@@ -16,3 +16,29 @@
 <p>Say your original is 6000 × 4000 pixels and you need a copy for a print. MyRecon first tries to keep all 24 million pixels. If the browser returns no file on that attempt, the tool retries with a limit of 16,777,216 pixels, preserving the proportions apart from rounding. A resize notice beside the dimensions tells you when that happened. Keep the original for printing. The KB figure beside the dimensions measures file size and cannot tell you how much detail survived.</p>
 <h2>Review the copy you will actually send</h2>
 <p>For the flat photo, rename the download to something like <code>bookshelf.jpg</code>. Open it and zoom in on the shelf. An envelope with an address is part of the picture and survives a metadata export. Crop or cover it in your editor if needed, then check the saved edit again. When attaching the file, select the renamed copy and check its preview. That last step catches an easy mistake when two versions show the same bookshelf.</p>
+<h2>Understanding every export label in MyRecon EXIF Viewer</h2>
+<p>Because browsers re-encode canvas exports locally on your device without uploading your photo to a remote server, the filename suffix and status banner tell you exactly what the verification pass confirmed:</p>
+<table>
+  <thead>
+    <tr><th>Download suffix</th><th>What the local re-check observed</th><th>Recommended next step</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>-metadata-checked</code></td><td>Re-reading the freshly drawn image found zero supported EXIF, GPS, or camera tags</td><td>Rename the file if the original filename contains personal details, then review visible pixels</td></tr>
+    <tr><td><code>-exported</code> (with field list)</td><td>Browser exported the file, but one or more supported fields still appeared on re-check</td><td>Reopen the exported file in the <a href="/exif-viewer.html">EXIF viewer</a> to inspect which fields remain</td></tr>
+    <tr><td><code>-exported</code> (unverified)</td><td>File was created, but the browser could not complete the automatic re-read pass</td><td>Reopen the downloaded copy manually in the viewer before sharing it publicly</td></tr>
+  </tbody>
+</table>
+<h2>Four privacy checks metadata removal cannot do for you</h2>
+<ol>
+  <li><strong>Filename leaks:</strong> Default smartphone names like <code>PXL_20261204_183022.jpg</code> or custom names containing street addresses stay intact until you rename the file yourself. See <a href="/field-guide/what-a-photo-filename-can-disclose.html">what a photo filename can disclose</a>.</li>
+  <li><strong>Visible background clues:</strong> Mail envelopes, license plates, street signs, laptop screens, and reflections in windows remain in the pixels after EXIF stripping.</li>
+  <li><strong>Embedded captions and post text:</strong> Typing a neighborhood or school name into a social post caption exposes location even when the image file is completely clean.</li>
+  <li><strong>Keeping an untouched archival copy:</strong> Always keep your original camera file in a private folder and share only the cleaned derivative copy.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<h3>Does MyRecon upload my photo to a server when checking or removing EXIF metadata?</h3>
+<p>No. The <a href="/exif-viewer.html">MyRecon EXIF viewer and remover</a> reads and re-exports your photo strictly inside local browser memory, so private images never leave your device.</p>
+<h3>Why did my exported photo change from 24 megapixels to 16.7 megapixels?</h3>
+<p>Some mobile and desktop browsers enforce a canvas pixel limit around 16.7 million pixels when drawing very large camera photos. MyRecon scales down proportionally only when the browser refuses the full native canvas size and displays a clear resize notice beside the pixel dimensions.</p>
+<h3>Does a color profile notice mean personal data is still inside my photo?</h3>
+<p>No. An ICC color profile (such as sRGB or Display P3) tells screens how to render colors accurately; it does not store GPS coordinates, camera serial numbers, or personal names.</p>

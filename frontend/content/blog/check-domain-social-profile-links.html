@@ -5,7 +5,7 @@
   "description": "Use registration records and public links to check a claimed connection between a website and a social profile, and record what remains uncertain.",
   "category": "Public profiles",
   "datePublished": "2026-12-04",
-  "dateModified": "2026-12-04"
+  "dateModified": "2026-12-05"
 }
 -->
 <p>Start with the link published by the website. A domain registration record can help you check the domain's spelling, registrar and dates. It generally cannot tell you which Instagram, LinkedIn or other social profile belongs to the publisher.</p>
@@ -15,3 +15,30 @@
 <ol><li>Read the public contact or about page on the exact domain. Record any social link the publisher actually lists, including the full profile URL.</li><li>Open the linked public profile and check the website in its bio. A return link to the same domain supports a shared public presence. A similar handle, logo or display name is much weaker evidence.</li><li>Record both URLs and the date. If only the profile links to the website, describe that one-way claim. If the site is unavailable or the registration contact is redacted, leave the connection unresolved.</li></ol>
 <h2>Can this reveal someone's real name on Instagram?</h2>
 <p>A display name is chosen by the account holder. A public profile can point you to a name the publisher chooses to use professionally, but a handle or domain match cannot verify a private person's legal identity. For suspected impersonation, keep the public profile link and use the platform's reporting flow. <a href="/blog/report-social-media-impersonation.html">How to document and report impersonation</a>.</p>
+<h2>Step-by-step domain-to-social verification checklist</h2>
+<p>When auditing whether a website and a social media handle share the same operator, work outward from the domain rather than backward from a social bio. Anyone can paste a company website into an Instagram or X bio, whereas only the domain controller can publish links on the official website or modify DNS records.</p>
+<ol>
+  <li><strong>Inspect the canonical domain first:</strong> Run the apex domain through <a href="/whois-lookup.html">MyRecon WHOIS and RDAP lookup</a> and <a href="/dns-lookup.html">MyRecon DNS lookup</a> to confirm registration age, active nameservers, and whether apex and <code>www</code> resolve cleanly to the same host.</li>
+  <li><strong>Check structured site disclosures:</strong> Look in the site footer, About page, Press page, and HTML <code>Organization</code> JSON-LD <code>sameAs</code> links for exact social profile URLs.</li>
+  <li><strong>Confirm reciprocal linking:</strong> Visit each listed social profile directly and check whether its bio points back to the exact canonical domain rather than a lookalike TLD or URL shortener.</li>
+  <li><strong>Check historical continuity:</strong> If a link changed recently, check public web archives to verify whether the domain or social handle changed hands rather than assuming continuous ownership.</li>
+</ol>
+<h2>Signals compared: strong vs. weak domain-profile links</h2>
+<table>
+  <thead>
+    <tr><th>Observed signal</th><th>Strength</th><th>What it establishes</th><th>What it leaves open</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Official site links to profile AND profile bio links back to official domain</td><td>Strong</td><td>Mutual public association acknowledged by both endpoints</td><td>Still does not prove private legal ownership without corporate filings</td></tr>
+    <tr><td>Profile bio links to domain, but domain does not list the profile</td><td>Weak (one-way)</td><td>Profile operator claims an association</td><td>Domain owner has not publicly corroborated the profile</td></tr>
+    <tr><td>Shared brand name, logo, or similar handle spelling only</td><td>Very weak</td><td>Visual or lexical similarity only</td><td>Common in fan pages, parody accounts, and impersonators</td></tr>
+    <tr><td>Domain TXT record or rel="me" verification link</td><td>Strong technical signal</td><td>Domain controller explicitly verified that handle or Mastodon/fediverse profile</td><td>Reflects control at verification time; check that it remains live</td></tr>
+  </tbody>
+</table>
+<h2>Frequently asked questions</h2>
+<h3>Can WHOIS or RDAP show which social media accounts a domain owner runs?</h3>
+<p>No. Domain registration records store registrar, registration dates, status codes, and nameservers. Personal registrant contact fields are redacted by default under GDPR and registrar privacy services, and registries do not track social media handles.</p>
+<h3>Why is a one-way bio link from Instagram to a website not enough proof?</h3>
+<p>Any account holder can type any website URL into a social profile bio without owning that domain. Always confirm that the website itself links back to the exact social profile URL.</p>
+<h3>How can you check where else a brand handle appears across platforms?</h3>
+<p>Run the exact handle through the <a href="/username-checker.html">MyRecon username checker</a> or <a href="/reverse-username-lookup.html">reverse username lookup</a>, then open each candidate profile manually to verify reciprocal links back to the primary domain.</p>

@@ -54,6 +54,11 @@ const SECTIONS = [
   { test: (u) => u.startsWith("/guides/"), changefreq: "monthly", priority: "0.8" },
   { test: (u) => u === "/blog/", changefreq: "weekly", priority: "0.9" },
   { test: (u) => u.startsWith("/blog/"), changefreq: "monthly", priority: "0.8" },
+  { test: (u) => u === "/field-guide/", changefreq: "weekly", priority: "0.9" },
+  { test: (u) => u.startsWith("/field-guide/"), changefreq: "monthly", priority: "0.8" },
+  { test: (u) => u === "/videos/", changefreq: "weekly", priority: "0.8" },
+  { test: (u) => u.startsWith("/videos/"), changefreq: "monthly", priority: "0.7" },
+  { test: (u) => u === "/research/" || u.startsWith("/research/"), changefreq: "monthly", priority: "0.8" },
   { test: (u) => u === "/services.html" || u === "/app.html" || u === "/deep-search.html" || u === "/osint-cheat-sheet.html" || u === "/badge.html", changefreq: "monthly", priority: "0.9" },
   { test: (u) => u === "/pricing" || u === "/features" || u === "/privacy-audit" || u === "/enterprise-osint-api", changefreq: "monthly", priority: "0.9" },
   { test: (u) => ["/username-checker.html", "/footprint", "/digital-footprint-checker.html", "/reverse-username-lookup.html", "/free-osint-tool.html", "/watch.html", "/discord-id-lookup.html", "/email-header-analyzer.html", "/exif-viewer.html", "/spotify-audio-twin-finder.html"].includes(u), changefreq: "monthly", priority: "0.8" },
@@ -338,7 +343,10 @@ function buildSitemap(options = {}) {
   }
 
   const links = children.filter(([, urls]) => urls.length)
-    .map(([filename]) => `  <sitemap><loc>${SITE}/${filename}</loc></sitemap>\n`);
+    .map(([filename, urls]) => {
+      const latest = urls.map(entry => entry.lastmod).filter(Boolean).sort().at(-1) || '';
+      return `  <sitemap><loc>${SITE}/${filename}</loc>${latest ? `<lastmod>${latest}</lastmod>` : ''}</sitemap>\n`;
+    });
   const index =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

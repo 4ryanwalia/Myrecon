@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
 <script>
@@ -49,9 +49,7 @@
   <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
   <link rel="manifest" href="/site.webmanifest">
   <style>*{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
-  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
-  <link rel="stylesheet" href="/assets/css/blog.css">
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.59be303a0696.css">
   <style>
     .fg-breadcrumb{font-size:.88rem;margin:18px 0 18px;color:var(--text-dim)}
     .fg-breadcrumb a{color:var(--text-dim);text-decoration:none}
@@ -68,15 +66,23 @@
     .fg-tools{margin:24px 0;padding:16px 18px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
     .fg-tools p{margin:0 0 8px}
     .fg-tools p:last-child{margin-bottom:0}
+    .fg-summary{margin:22px 0;padding:16px 18px;border-left:3px solid var(--accent);border-radius:8px;background:var(--surface)}
+    .fg-summary h2{margin-top:0;font-size:1.1rem}
+    .fg-table-wrap{overflow-x:auto;margin:14px 0 22px}
+    .fg-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .fg-table th,.fg-table td{padding:10px 12px;border:1px solid var(--border);text-align:left;vertical-align:top}
+    .fg-table th{background:var(--surface);font-weight:600}
+    .fg-faq details{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+    .fg-faq summary{cursor:pointer;font-weight:600;line-height:1.4}
+    .fg-faq details p{margin:10px 0 0}
   </style>
   <meta property="article:published_time" content="2026-11-15T00:00:00Z">
   <meta property="article:modified_time" content="2026-12-03T00:00:00Z">
   <meta property="article:section" content="Usernames and public profiles">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to review a renamed profile link","name":"How to review a renamed profile link","description":"Track down stale profile URLs left behind in email signatures, PDFs, and partner directories after renaming a social or developer handle.","datePublished":"2026-11-15","dateModified":"2026-12-03","articleSection":"Usernames and public profiles","inLanguage":"en","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/field-guide/how-to-review-a-renamed-profile-link.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Field guide","item":"https://www.myrecon.xyz/field-guide/"},{"@type":"ListItem","position":3,"name":"How to review a renamed profile link","item":"https://www.myrecon.xyz/field-guide/how-to-review-a-renamed-profile-link.html"}]}</script>
-  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
-<link rel="stylesheet" href="/assets/css/article-story.css">
-<link rel="stylesheet" href="/assets/css/android-promo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do all platforms redirect old profile URLs after a username change?","acceptedAnswer":{"@type":"Answer","text":"No. GitHub redirects renamed repositories and some platforms keep temporary redirects, while many social networks immediately break old handle URLs."}},{"@type":"Question","name":"How can you confirm a renamed profile belongs to the same original owner?","acceptedAnswer":{"@type":"Answer","text":"Check for a reciprocal link from the owner verified website, matching historical posts prior to the rename date, or a permanent platform user ID."}},{"@type":"Question","name":"Why should teams audit old outbound social links on their own website?","acceptedAnswer":{"@type":"Answer","text":"A dead social link in a site footer can be hijacked if someone registers the abandoned handle, turning your own homepage into a traffic funnel for an impersonator."}}]}</script>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.ca99d299a662.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -95,8 +101,12 @@
       <h1>How to review a renamed profile link</h1>
       <p class="meta">Updated <time datetime="2026-12-03">3 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">Editorial method</a></p>
       <p class="lead">Changing a username updates your live profile URL, yet newsletters, partner directories, PDFs, and email signatures can keep pointing visitors to the old address.</p>
+      <section class="fg-summary" aria-label="Quick answer">
+        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="quick-answer">Quick answer</h2>
+        <p>When a saved profile link stops resolving or redirects to a new handle, verify whether the redirect is an official platform alias, a broken legacy link, or a newly registered third-party account.</p>
+      </section>
       <section>
-        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="redirect-differences-across-platforms">Why old profile URLs behave unpredictably</h2>
+        <h2 id="redirect-differences-across-platforms">Why old profile URLs behave unpredictably</h2>
       <p>Some platforms stop serving the old profile URL immediately with a 404 error, while others redirect repository links temporarily or allow a new user to register the vacated name right away.</p>
       <p>Left unchecked, stale links in external profiles can drop visitors on dead pages or send them to someone else who claimed your former handle.</p>
       </section>
@@ -119,6 +129,16 @@
         <li>Audit partner directories, podcast notes, and community forum signatures.</li>
         <li>Re-test every updated link while signed out to confirm the final target.</li>
       </ul>
+      </section>
+      <section>
+        <h2 id="evidence-matrix">Signal and limitation matrix</h2>
+        <div class="fg-table-wrap"><table class="fg-table"><thead><tr><th>Signal observed</th><th>What it supports</th><th>What it does not prove</th><th>Next verification step</th></tr></thead><tbody><tr><td>Automatic HTTP 301/302 redirect to a new handle on same site</td><td>Platform preserved a rename alias to the same account</td><td>Verify bio and history match the original owner</td><td>Update your reference log with the new canonical URL</td></tr><tr><td>Old link returns 404 while official site lists new handle</td><td>Indicates a deliberate rebrand or handle migration</td><td>Does not guarantee the old handle stays unowned</td><td>Confirm the new handle directly from the official domain</td></tr><tr><td>Old link loads an unfamiliar profile with recent join date</td><td>Strong sign the old handle was renamed and later reclaimed</td><td>Must not be attributed to the original organization</td><td>Flag the old link as stale and cite the archive snapshot</td></tr></tbody></table></div>
+      </section>
+      <section class="fg-faq">
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+        <details><summary>Do all platforms redirect old profile URLs after a username change?</summary><p>No. GitHub redirects renamed repositories and some platforms keep temporary redirects, while many social networks immediately break old handle URLs.</p></details>
+        <details><summary>How can you confirm a renamed profile belongs to the same original owner?</summary><p>Check for a reciprocal link from the owner verified website, matching historical posts prior to the rename date, or a permanent platform user ID.</p></details>
+        <details><summary>Why should teams audit old outbound social links on their own website?</summary><p>A dead social link in a site footer can be hijacked if someone registers the abandoned handle, turning your own homepage into a traffic funnel for an impersonator.</p></details>
       </section>
       <div class="fg-tools">
         <p><strong>Apply this check in MyRecon</strong></p>
@@ -169,9 +189,9 @@
     </div>
   </div>
 </footer>
-  <script src="/assets/js/editorial-shell.js" defer></script>
-  <script src="/assets/js/consent.js?v=10"></script>
-  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
-<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
+  <script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script>
+  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
+  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+<script src="/assets/optimized/js/app-nudge.f538f408021a.js" defer></script>
 </body>
 </html>

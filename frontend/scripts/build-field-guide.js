@@ -15,6 +15,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SOURCE = path.join(ROOT, 'content', 'field-guide', 'entries.json');
+const ENRICHMENTS_SOURCE = path.join(ROOT, 'content', 'field-guide', 'enrichments.json');
 const OUT_DIR = path.join(ROOT, 'field-guide');
 const SITE = 'https://www.myrecon.xyz';
 
@@ -166,6 +167,15 @@ function renderHead({ title, description, url, ogType, schemas, extraHead = '' }
     .fg-tools{margin:24px 0;padding:16px 18px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
     .fg-tools p{margin:0 0 8px}
     .fg-tools p:last-child{margin-bottom:0}
+    .fg-summary{margin:22px 0;padding:16px 18px;border-left:3px solid var(--accent);border-radius:8px;background:var(--surface)}
+    .fg-summary h2{margin-top:0;font-size:1.1rem}
+    .fg-table-wrap{overflow-x:auto;margin:14px 0 22px}
+    .fg-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .fg-table th,.fg-table td{padding:10px 12px;border:1px solid var(--border);text-align:left;vertical-align:top}
+    .fg-table th{background:var(--surface);font-weight:600}
+    .fg-faq details{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+    .fg-faq summary{cursor:pointer;font-weight:600;line-height:1.4}
+    .fg-faq details p{margin:10px 0 0}
   </style>
 ${extraHead}${schemas.map((s) => `  <script type="application/ld+json">${safeJson(s)}</script>`).join('\n')}
 </head>`;
@@ -198,7 +208,7 @@ function renderFoot() {
 `;
 }
 
-function renderEntry(entry, bySlug, categoriesById) {
+function renderEntry(entry, bySlug, categoriesById, enrichment) {
   const url = `${SITE}/field-guide/${entry.slug}.html`;
   const category = categoriesById.get(entry.category);
   const displayDate = formatDisplayDate(entry.dateModified);
@@ -253,10 +263,27 @@ function renderEntry(entry, bySlug, categoriesById) {
     ],
   };
 
+  const schemas = [articleSchema, breadcrumbSchema];
+  if (enrichment && Array.isArray(enrichment.faqs) && enrichment.faqs.length) {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: enrichment.faqs.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    });
+  }
+
   const extraHead = `  <meta property="article:published_time" content="${esc(entry.datePublished)}T00:00:00Z">
   <meta property="article:modified_time" content="${esc(entry.dateModified)}T00:00:00Z">
   <meta property="article:section" content="${esc(category.label)}">
 `;
+
+  const quickTakeawayHtml = enrichment && enrichment.quickTakeaway
+    ? `\n      <section class="fg-summary" aria-label="Quick answer">\n        <h2 id="quick-answer">Quick answer</h2>\n        <p>${esc(enrichment.quickTakeaway)}</p>\n      </section>`
+    : '';
 
   const sectionsHtml = entry.sections.map((sec) => {
     const idAttr = sec.id ? ` id="${esc(sec.id)}"` : '';
@@ -266,6 +293,14 @@ function renderEntry(entry, bySlug, categoriesById) {
       : '';
     return `      <section>\n        <h2${idAttr}>${esc(sec.heading)}</h2>\n${paragraphs}${list}\n      </section>`;
   }).join('\n');
+
+  const matrixHtml = enrichment && Array.isArray(enrichment.matrix) && enrichment.matrix.length
+    ? `\n      <section>\n        <h2 id="evidence-matrix">Signal and limitation matrix</h2>\n        <div class="fg-table-wrap"><table class="fg-table"><thead><tr><th>Signal observed</th><th>What it supports</th><th>What it does not prove</th><th>Next verification step</th></tr></thead><tbody>${enrichment.matrix.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>\n      </section>`
+    : '';
+
+  const faqHtml = enrichment && Array.isArray(enrichment.faqs) && enrichment.faqs.length
+    ? `\n      <section class="fg-faq">\n        <h2 id="frequently-asked-questions">Frequently asked questions</h2>\n${enrichment.faqs.map(({ q, a }) => `        <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}\n      </section>`
+    : '';
 
   const toolLinksHtml = Array.isArray(entry.tools) && entry.tools.length
     ? `\n      <div class="fg-tools">\n        <p><strong>Apply this check in MyRecon</strong></p>\n        <p>${entry.tools.map((t) => `<a href="${esc(t.href)}">${esc(t.label)}</a>`).join(' · ')}</p>\n      </div>`
@@ -282,8 +317,8 @@ function renderEntry(entry, bySlug, categoriesById) {
       <span class="kicker">${esc(category.label)}</span>
       <h1>${esc(entry.h1)}</h1>
       <p class="meta">Updated <time datetime="${esc(entry.dateModified)}">${displayDate}</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">Editorial method</a></p>
-      <p class="lead">${entry.lead}</p>
-${sectionsHtml}${toolLinksHtml}
+      <p class="lead">${entry.lead}</p>${quickTakeawayHtml}
+${sectionsHtml}${matrixHtml}${faqHtml}${toolLinksHtml}
       <aside class="blog-related" aria-label="Related field guide entries">
         <h2 id="related-reading">Related field guide entries</h2>
         <ul>${relatedHtml}</ul>
@@ -297,7 +332,7 @@ ${sectionsHtml}${toolLinksHtml}
     throw new Error(`${entry.slug}: rendered <main> word count ${words} is below 320`);
   }
 
-  return `${renderHead({ title: entry.title, description: entry.description, url, ogType: 'article', schemas: [articleSchema, breadcrumbSchema], extraHead })}\n${renderNav()}\n${mainHtml}\n${renderFoot()}`;
+  return `${renderHead({ title: entry.title, description: entry.description, url, ogType: 'article', schemas, extraHead })}\n${renderNav()}\n${mainHtml}\n${renderFoot()}`;
 }
 
 function renderHub(data, entriesByCategory) {
@@ -382,6 +417,9 @@ ${sections}
 function buildFieldGuide() {
   const data = JSON.parse(fs.readFileSync(SOURCE, 'utf8'));
   validateData(data);
+  const enrichments = fs.existsSync(ENRICHMENTS_SOURCE)
+    ? JSON.parse(fs.readFileSync(ENRICHMENTS_SOURCE, 'utf8'))
+    : {};
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const bySlug = new Map(data.entries.map((e) => [e.slug, e]));
@@ -401,7 +439,7 @@ function buildFieldGuide() {
   let written = 0;
   if (writeIfChangedSafe(path.join(OUT_DIR, 'index.html'), renderHub(data, entriesByCategory))) written++;
   for (const entry of data.entries) {
-    const html = renderEntry(entry, bySlug, categoriesById);
+    const html = renderEntry(entry, bySlug, categoriesById, enrichments[entry.slug]);
     if (writeIfChangedSafe(path.join(OUT_DIR, `${entry.slug}.html`), html)) written++;
   }
 

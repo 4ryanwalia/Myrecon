@@ -5,11 +5,43 @@
   "description": "Reduce the personal information people can find about you. Delete old accounts, opt out of people-search sites and follow up on Google Search results.",
   "category": "Privacy Audit",
   "datePublished": "2026-10-14",
-  "dateModified": "2026-11-23"
+  "dateModified": "2026-12-06",
+  "faq": [
+    {
+      "question": "Can you completely erase yourself from the internet for free?",
+      "answer": "You can remove most public profiles, old accounts, people-search listings, and eligible Google Search snippets yourself for free. Official government records, news articles, and third-party mirrors may remain, so the realistic goal is minimizing easily searchable personal exposure."
+    },
+    {
+      "question": "How long do companies retain data after account deletion?",
+      "answer": "Most platforms enforce a 14- to 90-day grace or backup-purge window after you submit a deletion request, and may retain billing, fraud-prevention, or legal compliance logs longer under their published privacy policy."
+    },
+    {
+      "question": "Why does my information still show up on Google after I deleted the account?",
+      "answer": "Google displays cached snippets until Googlebot recrawls the removed page. Submit the deleted URL through Google's Refresh Outdated Content tool so the search snippet updates faster."
+    },
+    {
+      "question": "Do data broker opt-outs stay permanent?",
+      "answer": "Not always. People-search sites periodically re-ingest public records, address changes, and marketing feeds, so checking key brokers every six to twelve months keeps re-listed profiles off the web."
+    }
+  ]
 }
 -->
 <p class="lead">Start at the site that publishes your personal information. Close accounts you no longer use, opt out of people-search listings that show your details and request removal of eligible search results. Track each request separately, because deleting an account, removing a broker record and updating a search result affect different copies.</p>
 <p>If someone is sharing your details to threaten or harass you, start with the <a href="/blog/doxxing-prevention-personal-cybersecurity-guide.html#what-to-do-if-doxxed">steps for documenting and reporting doxxing</a>.</p>
+
+<h2>Removal priority matrix: what to clean up first</h2>
+<table>
+  <caption>Order of operations for removing personal data from public search</caption>
+  <thead>
+    <tr><th scope="col">Exposure layer</th><th scope="col">Primary removal action</th><th scope="col">How to verify completion</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Dormant social &amp; forum accounts</th><td>Locate old handles with a <a href="/username-checker.html">username checker</a> and submit official deletion requests</td><td>Open each profile URL signed out after the platform retention window</td></tr>
+    <tr><th scope="row">People-search &amp; data brokers</th><td>Submit opt-out forms on Spokeo, Whitepages, BeenVerified, and Radaris</td><td>Search your full name and city on each broker after 7–14 days</td></tr>
+    <tr><th scope="row">Google Search snippets</th><td>Use Google Results About You and Refresh Outdated Content</td><td>Run a signed-out exact-phrase search for your name, phone, or handle</td></tr>
+    <tr><th scope="row">Domain WHOIS &amp; breach leaks</th><td>Enable registrar privacy via <a href="/whois-lookup.html">WHOIS/RDAP check</a> and rotate exposed passwords</td><td>Confirm redacted RDAP output and unique password-manager credentials</td></tr>
+  </tbody>
+</table>
 
 <h2>Phase 1: Discover and Delete Inactive Accounts</h2>
 <p>Start with accounts that publish personal details or still retain information you want to remove. Your password manager and old registration emails can help recover the list.</p>
@@ -53,5 +85,15 @@
 <ul>
   <li><strong>Use email aliases:</strong> Use services like SimpleLogin, DuckDuckGo Email Protection, or Apple Hide My Email to generate disposable forwarding addresses for new websites.</li>
   <li><strong>Use a dedicated password manager:</strong> Never reuse passwords across services; generate random 20+ character passphrases for every single login.</li>
-  <li><strong>Run periodic self-audits:</strong> Every six months, search your handles on <a href="/#tool">MyRecon</a> to verify that new public exposures haven't cropped up.</li>
+  <li><strong>Run periodic self-audits:</strong> Every six months, search your handles on <a href="/#tool">MyRecon</a> or run our <a href="/digital-footprint-checker.html">digital footprint checker</a> to verify that new public exposures haven't cropped up.</li>
 </ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Can you completely erase yourself from the internet for free?</h3>
+<p>You can remove most public profiles, old accounts, people-search listings, and eligible Google Search snippets yourself for free. Official government records, news articles, and third-party mirrors may remain, so the realistic goal is minimizing easily searchable personal exposure.</p>
+<h3>How long do companies retain data after account deletion?</h3>
+<p>Most platforms enforce a 14- to 90-day grace or backup-purge window after you submit a deletion request, and may retain billing, fraud-prevention, or legal compliance logs longer under their published privacy policy.</p>
+<h3>Why does my information still show up on Google after I deleted the account?</h3>
+<p>Google displays cached snippets until Googlebot recrawls the removed page. Submit the deleted URL through Google's Refresh Outdated Content tool so the search snippet updates faster.</p>
+<h3>Do data broker opt-outs stay permanent?</h3>
+<p>Not always. People-search sites periodically re-ingest public records, address changes, and marketing feeds, so checking key brokers every six to twelve months keeps re-listed profiles off the web.</p>

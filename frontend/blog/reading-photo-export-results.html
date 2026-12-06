@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
   <script>
@@ -49,21 +49,15 @@
   <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
   <link rel="manifest" href="/site.webmanifest">
   <style>*{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
-  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
-  <link rel="stylesheet" href="/assets/css/blog.css">
+  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.de9122850842.css">
   <meta name="google-adsense-account" content="ca-pub-6109270472398539">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
   <meta property="article:published_time" content="2026-12-03T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-03T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-05T00:00:00Z">
   <meta property="article:section" content="Photo privacy">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What does “metadata-checked” mean on my photo download?","description":"Read the filename, verification message and pixel dimensions on a MyRecon photo export. Follow a worked example before sharing the copy.","datePublished":"2026-12-03","dateModified":"2026-12-03","articleSection":"Photo privacy","inLanguage":"en","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/blog/reading-photo-export-results.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What does “metadata-checked” mean on my photo download?","description":"Read the filename, verification message and pixel dimensions on a MyRecon photo export. Follow a worked example before sharing the copy.","datePublished":"2026-12-03","dateModified":"2026-12-05","articleSection":"Photo privacy","inLanguage":"en","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/blog/reading-photo-export-results.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.myrecon.xyz/blog/"},{"@type":"ListItem","position":3,"name":"What does “metadata-checked” mean on my photo download?","item":"https://www.myrecon.xyz/blog/reading-photo-export-results.html"}]}</script>
-  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
-<link rel="stylesheet" href="/assets/css/article-story.css">
   <link rel="alternate" type="text/markdown" href="/blog/reading-photo-export-results.md">
   <link rel="describedby" href="/llms.txt">
 </head>
@@ -88,9 +82,9 @@
     <article class="article">
       <span class="kicker">Photo privacy</span>
       <h1>What does “metadata-checked” mean on my photo download?</h1>
-      <p class="meta">Updated <time datetime="2026-12-03">3 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">How we check facts</a></p>
+      <p class="meta">Updated <time datetime="2026-12-05">5 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">How we check facts</a></p>
       <p>Suppose you start with <code>West-Hall-flat-4.jpg</code>. MyRecon offers a download named <code>West-Hall-flat-4-metadata-checked.jpg</code>. The ending tells you something about the new file. The beginning still tells the recipient where you live. Both pieces of information survive in the same download dialog.</p>
-<figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#read-the-message-above-the-download">Read the message above the download</a></li><li><a href="#check-the-two-numbers-beside-pixels">Check the two numbers beside “pixels”</a></li><li><a href="#review-the-copy-you-will-actually-send">Review the copy you will actually send</a></li></ul></nav>
+<figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#read-the-message-above-the-download">Read the message above the download</a></li><li><a href="#check-the-two-numbers-beside-pixels">Check the two numbers beside “pixels”</a></li><li><a href="#review-the-copy-you-will-actually-send">Review the copy you will actually send</a></li><li><a href="#understanding-every-export-label-in-myrecon-exif-viewer">Understanding every export label in MyRecon EXIF Viewer</a></li><li><a href="#four-privacy-checks-metadata-removal-cannot-do-for-you">Four privacy checks metadata removal cannot do for you</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ul></nav>
 <h2 id="read-the-message-above-the-download">Read the message above the download</h2>
 <p>The <a href="/exif-viewer.html">photo metadata viewer</a> draws the picture into a fresh image and tries to read the resulting file. When that check finds zero supported photo metadata fields, MyRecon adds <code>-metadata-checked</code> to the name. The word “supported” matters. It describes the fields this reader knows how to look for. You may also see a separate color profile notice. A color profile helps software interpret the colors in the image.</p>
 <p>A name ending in <code>-exported</code> covers two different outcomes. Read the sentence above it. If the copy still contains supported metadata, reopen that copy in the viewer and inspect the listed fields. If the copy could not be checked, the result is unknown. A download button appears in both cases because the browser successfully created a file.</p>
@@ -98,6 +92,32 @@
 <p>Say your original is 6000 × 4000 pixels and you need a copy for a print. MyRecon first tries to keep all 24 million pixels. If the browser returns no file on that attempt, the tool retries with a limit of 16,777,216 pixels, preserving the proportions apart from rounding. A resize notice beside the dimensions tells you when that happened. Keep the original for printing. The KB figure beside the dimensions measures file size and cannot tell you how much detail survived.</p>
 <h2 id="review-the-copy-you-will-actually-send">Review the copy you will actually send</h2>
 <p>For the flat photo, rename the download to something like <code>bookshelf.jpg</code>. Open it and zoom in on the shelf. An envelope with an address is part of the picture and survives a metadata export. Crop or cover it in your editor if needed, then check the saved edit again. When attaching the file, select the renamed copy and check its preview. That last step catches an easy mistake when two versions show the same bookshelf.</p>
+<h2 id="understanding-every-export-label-in-myrecon-exif-viewer">Understanding every export label in MyRecon EXIF Viewer</h2>
+<p>Because browsers re-encode canvas exports locally on your device without uploading your photo to a remote server, the filename suffix and status banner tell you exactly what the verification pass confirmed:</p>
+<div class="blog-table-wrap" tabindex="0" role="region" aria-label="Scrollable comparison table"><table>
+  <thead>
+    <tr><th>Download suffix</th><th>What the local re-check observed</th><th>Recommended next step</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>-metadata-checked</code></td><td>Re-reading the freshly drawn image found zero supported EXIF, GPS, or camera tags</td><td>Rename the file if the original filename contains personal details, then review visible pixels</td></tr>
+    <tr><td><code>-exported</code> (with field list)</td><td>Browser exported the file, but one or more supported fields still appeared on re-check</td><td>Reopen the exported file in the <a href="/exif-viewer.html">EXIF viewer</a> to inspect which fields remain</td></tr>
+    <tr><td><code>-exported</code> (unverified)</td><td>File was created, but the browser could not complete the automatic re-read pass</td><td>Reopen the downloaded copy manually in the viewer before sharing it publicly</td></tr>
+  </tbody>
+</table></div>
+<h2 id="four-privacy-checks-metadata-removal-cannot-do-for-you">Four privacy checks metadata removal cannot do for you</h2>
+<ol>
+  <li><strong>Filename leaks:</strong> Default smartphone names like <code>PXL_20261204_183022.jpg</code> or custom names containing street addresses stay intact until you rename the file yourself. See <a href="/field-guide/what-a-photo-filename-can-disclose.html">what a photo filename can disclose</a>.</li>
+  <li><strong>Visible background clues:</strong> Mail envelopes, license plates, street signs, laptop screens, and reflections in windows remain in the pixels after EXIF stripping.</li>
+  <li><strong>Embedded captions and post text:</strong> Typing a neighborhood or school name into a social post caption exposes location even when the image file is completely clean.</li>
+  <li><strong>Keeping an untouched archival copy:</strong> Always keep your original camera file in a private folder and share only the cleaned derivative copy.</li>
+</ol>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Does MyRecon upload my photo to a server when checking or removing EXIF metadata?</h3>
+<p>No. The <a href="/exif-viewer.html">MyRecon EXIF viewer and remover</a> reads and re-exports your photo strictly inside local browser memory, so private images never leave your device.</p>
+<h3>Why did my exported photo change from 24 megapixels to 16.7 megapixels?</h3>
+<p>Some mobile and desktop browsers enforce a canvas pixel limit around 16.7 million pixels when drawing very large camera photos. MyRecon scales down proportionally only when the browser refuses the full native canvas size and displays a clear resize notice beside the pixel dimensions.</p>
+<h3>Does a color profile notice mean personal data is still inside my photo?</h3>
+<p>No. An ICC color profile (such as sRGB or Display P3) tells screens how to render colors accurately; it does not store GPS coordinates, camera serial numbers, or personal names.</p>
       <div class="callout">
         <p><strong>Use these checks for your own accounts or work you are authorised to do.</strong> MyRecon reports public-source results; a matching handle is not proof that two accounts belong to the same person. See our <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
       </div>
@@ -143,8 +163,8 @@
     </div>
   </div>
 </footer>
-  <script src="/assets/js/editorial-shell.js" defer></script>
-  <script src="/assets/js/consent.js?v=10"></script>
-  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
+  <script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script>
+  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
+  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
 </body>
 </html>

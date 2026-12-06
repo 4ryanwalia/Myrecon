@@ -25,7 +25,7 @@ const media = JSON.parse(fs.readFileSync(path.join(root, 'content/blog-media.jso
 const out = path.join(root, 'videos');
 fs.mkdirSync(out, { recursive: true });
 const template = fs.readFileSync(path.join(root, 'about.html'), 'utf8');
-function page(title, description, route, body, video) {
+function page(title, description, route, body, video, faqItems) {
   const url = site + route;
   const pageTitle = `${title} | MyRecon`.length < 40 ? `${title}: Video Guide | MyRecon` : `${title} | MyRecon`;
   const crumbs = [{ '@type': 'ListItem', position: 1, name: 'MyRecon', item: site + '/' }, { '@type': 'ListItem', position: 2, name: 'Videos', item: site + '/videos/' }];
@@ -54,11 +54,23 @@ function page(title, description, route, body, video) {
     ].map(([attribute, key, value]) => `  <meta ${attribute}="${key}" content="${esc(value)}">`).join('\n');
     html = html.replace('  <meta property="og:site_name"', marker => preview + '\n' + marker);
   }
+  if (Array.isArray(faqItems) && faqItems.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    });
+  }
   const schema = { '@context': 'https://schema.org', '@graph': graph };
   const searchCss = /\/assets\/(?:optimized\/)?css\/search-discovery(?:\.[a-f0-9]{12})?\.css/.test(html) ? '' : '<link rel="stylesheet" href="/assets/css/search-discovery.css">';
   return html.replace(/[ \t]+$/gm, '').replace('</head>', `${searchCss}<script type="application/ld+json">${json(schema)}</script></head>`);
 }
-for (const [slug, m] of Object.entries(media)) {
+const mediaEntries = Object.entries(media);
+for (let idx = 0; idx < mediaEntries.length; idx++) {
+  const [slug, m] = mediaEntries[idx];
   for (const suffix of ['.mp4', '-poster.jpg', '.vtt']) if (!fs.existsSync(path.join(root, 'assets/media/blog', slug + suffix))) throw Error('Missing video asset: ' + slug + suffix);
   const route = `/videos/${slug}.html`;
   const video = { '@type': 'VideoObject', '@id': site + route + '#video', name: m.title, description: m.description, uploadDate: m.uploadDate, thumbnailUrl: site + `/assets/media/blog/${slug}-poster.jpg`, contentUrl: site + `/assets/media/blog/${slug}.mp4`, duration: 'PT32S', inLanguage: 'en', transcript: m.steps.map(([h,t]) => `${h}. ${t}`).join(' '), mainEntityOfPage: site + route };
@@ -66,8 +78,19 @@ for (const [slug, m] of Object.entries(media)) {
   const nextStepLink = nextStep ? `<p><a class="btn btn-primary" href="${esc(nextStep.href)}">${esc(nextStep.label)}</a></p>` : '';
   const guideHref = nextStep?.guideHref || `/blog/${slug}.html`;
   const toolLink = nextStep ? '' : ', <a href="/#tool">try the MyRecon OSINT scanner</a>';
-  const body = `<video class="watch-video" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/media/blog/${slug}-poster.jpg" aria-label="${esc(m.title)}"><source src="/assets/media/blog/${slug}.mp4" type="video/mp4"><track kind="captions" src="/assets/media/blog/${slug}.vtt" srclang="en" label="English" default></video><p>${esc(m.description)}</p><p>32 seconds. Silent explainer with on-screen text and English captions.</p>${nextStepLink}<h2>Video transcript</h2><ol>${m.steps.map(([h,t]) => `<li><strong>${esc(h)}.</strong> ${esc(t)}</li>`).join('')}</ol><h2>Put the workflow into practice</h2><p><a href="${esc(guideHref)}">Read the full guide, sources and limitations</a>${toolLink}, or <a href="/videos/">browse all explainers</a>.</p>`;
-  writeIfChangedSafe(path.join(out, slug + '.html'), page(m.title, m.description, route, body, video));
+  const overviewHtml = Array.isArray(m.overview) && m.overview.length
+    ? `<h2>Why this workflow matters</h2>${m.overview.map(p => `<p>${esc(p)}</p>`).join('')}`
+    : '';
+  const pitfallsHtml = Array.isArray(m.pitfalls) && m.pitfalls.length
+    ? `<h2>Common verification pitfalls to avoid</h2><ul>${m.pitfalls.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`
+    : '';
+  const faqHtml = Array.isArray(m.faq) && m.faq.length
+    ? `<h2>Frequently asked questions</h2>${m.faq.map(({ q, a }) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`
+    : '';
+  const relatedVideos = [1, 2, 3].map(offset => mediaEntries[(idx + offset) % mediaEntries.length]);
+  const relatedHtml = `<h2>Related video guides</h2><ul>${relatedVideos.map(([rSlug, rMedia]) => `<li><a href="/videos/${esc(rSlug)}.html">${esc(rMedia.title)}</a>: ${esc(rMedia.description)}</li>`).join('')}</ul>`;
+  const body = `<video class="watch-video" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/media/blog/${slug}-poster.jpg" aria-label="${esc(m.title)}"><source src="/assets/media/blog/${slug}.mp4" type="video/mp4"><track kind="captions" src="/assets/media/blog/${slug}.vtt" srclang="en" label="English" default></video><p>${esc(m.description)}</p><p>32 seconds. Silent explainer with on-screen text and English captions.</p>${nextStepLink}${overviewHtml}<h2>Video transcript</h2><ol>${m.steps.map(([h,t]) => `<li><strong>${esc(h)}.</strong> ${esc(t)}</li>`).join('')}</ol>${pitfallsHtml}${faqHtml}<h2>Put the workflow into practice</h2><p><a href="${esc(guideHref)}">Read the full guide, sources and limitations</a>${toolLink}, or <a href="/videos/">browse all explainers</a>.</p>${relatedHtml}`;
+  writeIfChangedSafe(path.join(out, slug + '.html'), page(m.title, m.description, route, body, video, m.faq));
   const articlePath = path.join(root, 'blog', slug + '.html');
   // A merged article keeps its video; the link to it resolves through editorial-redirects.json.
   if (!fs.existsSync(articlePath)) continue;
@@ -75,5 +98,9 @@ for (const [slug, m] of Object.entries(media)) {
   if (!article.includes(`href="${route}"`)) article = article.replace('</video>', `</video><p><a href="${route}">Watch this explainer on its dedicated video page</a>.</p>`);
   writeIfChangedSafe(articlePath, article);
 }
-writeIfChangedSafe(path.join(out, 'index.html'), page('Public-source research video guides', 'Watch short captioned OSINT video guides for public username checks, social media profile verification, and personal digital footprint cleanup.', '/videos/', `<p>Choose a short workflow, watch the captioned explainer, then follow the full sourced guide or <a href="/#tool">open the MyRecon OSINT tool</a>.</p><ul>${Object.entries(media).map(([slug,m]) => `<li><a href="/videos/${slug}.html">${esc(m.title)}</a><p>${esc(m.description)}</p></li>`).join('')}</ul>`));
-console.log(`[videos] Built ${Object.keys(media).length} watch pages and video hub`);
+const hubBody = `<p>Watch short, 32-second captioned OSINT explainers built for fast visual review. Every video covers a single public-source workflow—from username verification and tool benchmarking to Instagram privacy checks and digital footprint cleanup—without background audio so you can follow along silently with English captions.</p>`
+  + `<p>Each video page includes a full step-by-step transcript, common verification pitfalls, frequently asked questions, and a direct link to the full sourced article. Use these walkthroughs alongside the <a href="/#tool">MyRecon OSINT scanner</a>, <a href="/username-checker.html">username checker</a>, <a href="/digital-footprint-checker.html">digital footprint checker</a>, and <a href="/field-guide/">OSINT field guide</a>.</p>`
+  + `<h2>All captioned OSINT video guides</h2><ul>${mediaEntries.map(([slug,m]) => `<li><a href="/videos/${slug}.html">${esc(m.title)}</a><p>${esc(m.description)}</p></li>`).join('')}</ul>`
+  + `<h2>How to use these walkthroughs in a real audit</h2><p>Start with the workflow closest to your current question, note what public evidence the method can and cannot establish, and verify every returned URL directly at the source platform. If you want a full product tour of MyRecon itself, see the <a href="/watch.html">60-second MyRecon product walkthrough</a> or explore the <a href="/guides/">step-by-step OSINT guides</a>.</p>`;
+writeIfChangedSafe(path.join(out, 'index.html'), page('Public-source research video guides', 'Watch short captioned OSINT video guides for public username checks, social media profile verification, and personal digital footprint cleanup.', '/videos/', hubBody));
+console.log(`[videos] Built ${mediaEntries.length} watch pages and video hub`);

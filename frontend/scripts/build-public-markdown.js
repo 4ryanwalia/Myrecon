@@ -5,6 +5,7 @@ const TurndownService = require('turndown');
 const { tables } = require('turndown-plugin-gfm');
 const { fileForUrl, toUrlPath } = require('./build-sitemap');
 const { publicBlogArticles } = require('./build-llms');
+const { writeIfChangedSafe } = require('./safe-fs');
 
 const SITE = 'https://www.myrecon.xyz';
 
@@ -56,11 +57,11 @@ function buildPublicMarkdown(root) {
     }
 
     const result = turndown.turndown(article) + '\n';
-    fs.writeFileSync(file.replace(/\.html$/, '.md'), result, 'utf8');
+    writeIfChangedSafe(file.replace(/\.html$/, '.md'), result, 'utf8');
     if (route !== research.route) {
       const alternate = `<link rel="alternate" type="text/markdown" href="${route.replace(/\.html$/, '.md')}">`;
       const discovery = '<link rel="describedby" href="/llms.txt">';
-      if (!html.includes(alternate)) fs.writeFileSync(file, html.replace('</head>', `  ${alternate}\n  ${discovery}\n</head>`), 'utf8');
+      if (!html.includes(alternate)) writeIfChangedSafe(file, html.replace('</head>', `  ${alternate}\n  ${discovery}\n</head>`), 'utf8');
     }
   }
   console.log(`[markdown] ${articles.length} public articles and the research catalogue`);

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
 <script>
@@ -49,9 +49,7 @@
   <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
   <link rel="manifest" href="/site.webmanifest">
   <style>*{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
-  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
-  <link rel="stylesheet" href="/assets/css/blog.css">
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.59be303a0696.css">
   <style>
     .fg-breadcrumb{font-size:.88rem;margin:18px 0 18px;color:var(--text-dim)}
     .fg-breadcrumb a{color:var(--text-dim);text-decoration:none}
@@ -68,15 +66,23 @@
     .fg-tools{margin:24px 0;padding:16px 18px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
     .fg-tools p{margin:0 0 8px}
     .fg-tools p:last-child{margin-bottom:0}
+    .fg-summary{margin:22px 0;padding:16px 18px;border-left:3px solid var(--accent);border-radius:8px;background:var(--surface)}
+    .fg-summary h2{margin-top:0;font-size:1.1rem}
+    .fg-table-wrap{overflow-x:auto;margin:14px 0 22px}
+    .fg-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .fg-table th,.fg-table td{padding:10px 12px;border:1px solid var(--border);text-align:left;vertical-align:top}
+    .fg-table th{background:var(--surface);font-weight:600}
+    .fg-faq details{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+    .fg-faq summary{cursor:pointer;font-weight:600;line-height:1.4}
+    .fg-faq details p{margin:10px 0 0}
   </style>
   <meta property="article:published_time" content="2026-11-15T00:00:00Z">
   <meta property="article:modified_time" content="2026-12-03T00:00:00Z">
   <meta property="article:section" content="Usernames and public profiles">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What a public handle sweep checks and verifies","name":"What a public handle sweep checks and verifies","description":"Understand how public handle sweeps test profile URLs, why matching handles stay unverified leads, and how to confirm account ownership.","datePublished":"2026-11-15","dateModified":"2026-12-03","articleSection":"Usernames and public profiles","inLanguage":"en","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/field-guide/what-a-username-search-checks.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Field guide","item":"https://www.myrecon.xyz/field-guide/"},{"@type":"ListItem","position":3,"name":"What a public handle sweep checks and verifies","item":"https://www.myrecon.xyz/field-guide/what-a-username-search-checks.html"}]}</script>
-  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
-<link rel="stylesheet" href="/assets/css/article-story.css">
-<link rel="stylesheet" href="/assets/css/android-promo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many platforms can a browser username search reliably check?","acceptedAnswer":{"@type":"Answer","text":"Modern checkers query dozens to hundreds of public profile URL templates, though actual coverage depends on each site current anti-bot and login-wall policies."}},{"@type":"Question","name":"Why do two username checkers sometimes return different results for the same handle?","acceptedAnswer":{"@type":"Answer","text":"Tools differ in signature matching rules, timeout budgets, and IP reputation, so a site that serves a valid profile to one checker may serve a CAPTCHA or soft-404 to another."}},{"@type":"Question","name":"Does a username search access private posts or account registration emails?","acceptedAnswer":{"@type":"Answer","text":"No. Standard username searches inspect only publicly reachable profile pages and cannot access private account settings, DMs, or registration emails."}}]}</script>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.ca99d299a662.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -95,8 +101,12 @@
       <h1>What a public handle sweep checks and verifies</h1>
       <p class="meta">Updated <time datetime="2026-12-03">3 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">Editorial method</a></p>
       <p class="lead">A public handle sweep queries supported websites for profile pages matching a supplied handle and returns candidate links along with clear found, absent, or unknown verdicts.</p>
+      <section class="fg-summary" aria-label="Quick answer">
+        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A phone displaying social media apps on a wooden table" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/black-iphone-4-on-brown-wooden-table-EQSPI11rf68" target="_blank" rel="noopener">dole777 / Unsplash</a> · Social accounts · context photograph, not incident evidence</figcaption></figure><h2 id="quick-answer">Quick answer</h2>
+        <p>A username search sends public profile URL lookups across supported websites and interprets HTTP status codes and page markers to surface candidate accounts using that exact handle.</p>
+      </section>
       <section>
-        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A phone displaying social media apps on a wooden table" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/black-iphone-4-on-brown-wooden-table-EQSPI11rf68" target="_blank" rel="noopener">dole777 / Unsplash</a> · Social accounts · context photograph, not incident evidence</figcaption></figure><h2 id="how-platform-checks-decide">How public profile checks evaluate responses</h2>
+        <h2 id="how-platform-checks-decide">How public profile checks evaluate responses</h2>
       <p>Automated handle sweeps request public profile endpoints or platform APIs and inspect status codes alongside page content. Under HTTP semantics, a 200 OK response alone is unreliable because many sites serve generic shells or sign-in screens for missing accounts.</p>
       <p>MyRecon compares response markers against control signals so blocked requests, challenges, and ambiguous shells stay labeled as unknown instead of false matches.</p>
       </section>
@@ -119,6 +129,16 @@
         <li>Free signed-in Standard scans expand checks across 560+ platforms with full cards.</li>
         <li>Every match remains a lead until corroborated directly on the original platform.</li>
       </ul>
+      </section>
+      <section>
+        <h2 id="evidence-matrix">Signal and limitation matrix</h2>
+        <div class="fg-table-wrap"><table class="fg-table"><thead><tr><th>Signal observed</th><th>What it supports</th><th>What it does not prove</th><th>Next verification step</th></tr></thead><tbody><tr><td>Confirmed public profile response (HTTP 200 + marker)</td><td>Indicates a public page currently exists at that handle</td><td>Does not prove who owns or operates the account</td><td>Open the profile URL and look for independent links</td></tr><tr><td>HTTP 404 or explicit not-found marker</td><td>No public profile loaded at that exact URL</td><td>Does not guarantee the username is available to register</td><td>Check platform signup directly if testing availability</td></tr><tr><td>HTTP 403, 429, timeout, or login redirect</td><td>Platform blocked or gated the automated check</td><td>Neither confirms nor rules out an active account</td><td>Inspect manually in a browser and log as inconclusive</td></tr></tbody></table></div>
+      </section>
+      <section class="fg-faq">
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+        <details><summary>How many platforms can a browser username search reliably check?</summary><p>Modern checkers query dozens to hundreds of public profile URL templates, though actual coverage depends on each site current anti-bot and login-wall policies.</p></details>
+        <details><summary>Why do two username checkers sometimes return different results for the same handle?</summary><p>Tools differ in signature matching rules, timeout budgets, and IP reputation, so a site that serves a valid profile to one checker may serve a CAPTCHA or soft-404 to another.</p></details>
+        <details><summary>Does a username search access private posts or account registration emails?</summary><p>No. Standard username searches inspect only publicly reachable profile pages and cannot access private account settings, DMs, or registration emails.</p></details>
       </section>
       <div class="fg-tools">
         <p><strong>Apply this check in MyRecon</strong></p>
@@ -169,9 +189,9 @@
     </div>
   </div>
 </footer>
-  <script src="/assets/js/editorial-shell.js" defer></script>
-  <script src="/assets/js/consent.js?v=10"></script>
-  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
-<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
+  <script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script>
+  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
+  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+<script src="/assets/optimized/js/app-nudge.f538f408021a.js" defer></script>
 </body>
 </html>

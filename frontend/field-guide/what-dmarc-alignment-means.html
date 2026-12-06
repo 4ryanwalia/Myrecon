@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
 <script>
@@ -49,9 +49,7 @@
   <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
   <link rel="manifest" href="/site.webmanifest">
   <style>*{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
-  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
-  <link rel="stylesheet" href="/assets/css/blog.css">
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.59be303a0696.css">
   <style>
     .fg-breadcrumb{font-size:.88rem;margin:18px 0 18px;color:var(--text-dim)}
     .fg-breadcrumb a{color:var(--text-dim);text-decoration:none}
@@ -68,15 +66,23 @@
     .fg-tools{margin:24px 0;padding:16px 18px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
     .fg-tools p{margin:0 0 8px}
     .fg-tools p:last-child{margin-bottom:0}
+    .fg-summary{margin:22px 0;padding:16px 18px;border-left:3px solid var(--accent);border-radius:8px;background:var(--surface)}
+    .fg-summary h2{margin-top:0;font-size:1.1rem}
+    .fg-table-wrap{overflow-x:auto;margin:14px 0 22px}
+    .fg-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .fg-table th,.fg-table td{padding:10px 12px;border:1px solid var(--border);text-align:left;vertical-align:top}
+    .fg-table th{background:var(--surface);font-weight:600}
+    .fg-faq details{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+    .fg-faq summary{cursor:pointer;font-weight:600;line-height:1.4}
+    .fg-faq details p{margin:10px 0 0}
   </style>
   <meta property="article:published_time" content="2026-11-15T00:00:00Z">
   <meta property="article:modified_time" content="2026-12-03T00:00:00Z">
   <meta property="article:section" content="Email headers">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What DMARC alignment means","name":"What DMARC alignment means","description":"See how DMARC links SPF or DKIM authentication back to the visible From domain, and why DMARC fail warns of address spoofing.","datePublished":"2026-11-15","dateModified":"2026-12-03","articleSection":"Email headers","inLanguage":"en","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/field-guide/what-dmarc-alignment-means.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Field guide","item":"https://www.myrecon.xyz/field-guide/"},{"@type":"ListItem","position":3,"name":"What DMARC alignment means","item":"https://www.myrecon.xyz/field-guide/what-dmarc-alignment-means.html"}]}</script>
-  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
-<link rel="stylesheet" href="/assets/css/article-story.css">
-<link rel="stylesheet" href="/assets/css/android-promo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between relaxed and strict DMARC alignment?","acceptedAnswer":{"@type":"Answer","text":"Relaxed alignment (default) allows subdomains like mail.example.com to align with example.com, whereas strict alignment requires an exact hostname match."}},{"@type":"Question","name":"Do both SPF and DKIM need to align for DMARC to pass?","acceptedAnswer":{"@type":"Answer","text":"No. DMARC passes as long as at least one of SPF or DKIM both authenticates and aligns with the visible From domain."}},{"@type":"Question","name":"Why should organizations check their own _dmarc TXT record during security audits?","acceptedAnswer":{"@type":"Answer","text":"A missing DMARC record or permanent p=none policy lets attackers spoof your exact domain in phishing campaigns targeting customers and employees."}}]}</script>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.ca99d299a662.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -95,8 +101,12 @@
       <h1>What DMARC alignment means</h1>
       <p class="meta">Updated <time datetime="2026-12-03">3 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">Editorial method</a></p>
       <p class="lead">DMARC passes only when the domain in the visible From header aligns with a domain that passed SPF or DKIM authentication, tying authentication directly to what readers see.</p>
+      <section class="fg-summary" aria-label="Quick answer">
+        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="quick-answer">Quick answer</h2>
+        <p>DMARC ties SPF and DKIM to the visible From header that humans actually see. Alignment passes only when the authenticated SPF Return-Path or DKIM d= domain matches the visible From domain under relaxed or strict rules.</p>
+      </section>
       <section>
-        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><h2 id="relaxed-versus-strict-alignment">How identifier alignment protects the From line</h2>
+        <h2 id="relaxed-versus-strict-alignment">How identifier alignment protects the From line</h2>
       <p>A domain passes DMARC when at least one passing mechanism, either SPF on Return-Path or DKIM on d=, matches the organizational domain in the From address (relaxed alignment) or matches the exact hostname (strict alignment).</p>
       <p>Even if both SPF and DKIM pass for an unrelated bulk-mail or attacker domain, DMARC fails because neither authenticated identity aligns with the From domain claimed to the user.</p>
       </section>
@@ -119,6 +129,16 @@
         <li>Check p=none, p=quarantine, or p=reject at _dmarc.<domain> using DNS lookup.</li>
         <li>Remember that lookalike domains can pass their own DMARC, so inspect spelling carefully.</li>
       </ul>
+      </section>
+      <section>
+        <h2 id="evidence-matrix">Signal and limitation matrix</h2>
+        <div class="fg-table-wrap"><table class="fg-table"><thead><tr><th>Signal observed</th><th>What it supports</th><th>What it does not prove</th><th>Next verification step</th></tr></thead><tbody><tr><td>dmarc=pass (aligned via SPF, DKIM, or both)</td><td>Authenticated domain matches the visible From domain</td><td>Does not stop lookalike domains (e.g., examp1e.com) or hacked accounts</td><td>Verify exact From domain spelling and Reply-To address</td></tr><tr><td>dmarc=fail with p=none policy</td><td>Spoofing or misconfiguration detected, but domain is monitor-only</td><td>Allows unauthenticated mail into inboxes unless spam filters block it</td><td>Domain owners should progress from p=none to p=quarantine or p=reject</td></tr><tr><td>dmarc=fail with p=reject policy</td><td>Domain owner explicitly instructs receivers to reject unaligned mail</td><td>Strongest anti-spoofing posture for visible From protection</td><td>Investigate forwarding or misconfigured SaaS senders if legitimate mail fails</td></tr></tbody></table></div>
+      </section>
+      <section class="fg-faq">
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+        <details><summary>What is the difference between relaxed and strict DMARC alignment?</summary><p>Relaxed alignment (default) allows subdomains like mail.example.com to align with example.com, whereas strict alignment requires an exact hostname match.</p></details>
+        <details><summary>Do both SPF and DKIM need to align for DMARC to pass?</summary><p>No. DMARC passes as long as at least one of SPF or DKIM both authenticates and aligns with the visible From domain.</p></details>
+        <details><summary>Why should organizations check their own _dmarc TXT record during security audits?</summary><p>A missing DMARC record or permanent p=none policy lets attackers spoof your exact domain in phishing campaigns targeting customers and employees.</p></details>
       </section>
       <div class="fg-tools">
         <p><strong>Apply this check in MyRecon</strong></p>
@@ -169,9 +189,9 @@
     </div>
   </div>
 </footer>
-  <script src="/assets/js/editorial-shell.js" defer></script>
-  <script src="/assets/js/consent.js?v=10"></script>
-  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
-<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
+  <script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script>
+  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
+  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+<script src="/assets/optimized/js/app-nudge.f538f408021a.js" defer></script>
 </body>
 </html>

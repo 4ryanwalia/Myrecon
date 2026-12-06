@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
 <script>
@@ -49,9 +49,7 @@
   <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
   <link rel="manifest" href="/site.webmanifest">
   <style>*{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
-  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
-  <link rel="stylesheet" href="/assets/css/blog.css">
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.59be303a0696.css">
   <style>
     .fg-breadcrumb{font-size:.88rem;margin:18px 0 18px;color:var(--text-dim)}
     .fg-breadcrumb a{color:var(--text-dim);text-decoration:none}
@@ -68,15 +66,23 @@
     .fg-tools{margin:24px 0;padding:16px 18px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
     .fg-tools p{margin:0 0 8px}
     .fg-tools p:last-child{margin-bottom:0}
+    .fg-summary{margin:22px 0;padding:16px 18px;border-left:3px solid var(--accent);border-radius:8px;background:var(--surface)}
+    .fg-summary h2{margin-top:0;font-size:1.1rem}
+    .fg-table-wrap{overflow-x:auto;margin:14px 0 22px}
+    .fg-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .fg-table th,.fg-table td{padding:10px 12px;border:1px solid var(--border);text-align:left;vertical-align:top}
+    .fg-table th{background:var(--surface);font-weight:600}
+    .fg-faq details{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+    .fg-faq summary{cursor:pointer;font-weight:600;line-height:1.4}
+    .fg-faq details p{margin:10px 0 0}
   </style>
   <meta property="article:published_time" content="2026-11-15T00:00:00Z">
   <meta property="article:modified_time" content="2026-12-03T00:00:00Z">
   <meta property="article:section" content="Domain registration">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why domain contact details are redacted","name":"Why domain contact details are redacted","description":"Learn why RDAP and WHOIS records redact registrant names and emails under privacy rules, and how to locate valid organization contacts.","datePublished":"2026-11-15","dateModified":"2026-12-03","articleSection":"Domain registration","inLanguage":"en","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/field-guide/why-domain-contact-details-are-redacted.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Field guide","item":"https://www.myrecon.xyz/field-guide/"},{"@type":"ListItem","position":3,"name":"Why domain contact details are redacted","item":"https://www.myrecon.xyz/field-guide/why-domain-contact-details-are-redacted.html"}]}</script>
-  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
-<link rel="stylesheet" href="/assets/css/article-story.css">
-<link rel="stylesheet" href="/assets/css/android-promo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do almost all WHOIS lookups hide the domain owner name now?","acceptedAnswer":{"@type":"Answer","text":"Following GDPR in 2018, ICANN updated its registration data policy so registrars redact personal registrant fields by default to prevent spam, doxxing, and unauthorized scraping."}},{"@type":"Question","name":"Does WHOIS privacy protection mean a website is a scam?","acceptedAnswer":{"@type":"Answer","text":"No. Millions of legitimate startups, nonprofits, and enterprises use registrar privacy protection to keep employee personal details out of public scrapers."}},{"@type":"Question","name":"What public technical signals remain visible when WHOIS is redacted?","acceptedAnswer":{"@type":"Answer","text":"Registrar name, creation and expiry dates, EPP status codes, authoritative nameservers, DNS records, and public TLS certificate logs remain openly inspectable."}}]}</script>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.ca99d299a662.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -95,8 +101,12 @@
       <h1>Why domain contact details are redacted</h1>
       <p class="meta">Updated <time datetime="2026-12-03">3 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">Editorial method</a></p>
       <p class="lead">Modern RDAP and WHOIS records routinely omit or redact registrant names, street addresses, and personal emails, limiting what public lookups reveal about ownership.</p>
+      <section class="fg-summary" aria-label="Quick answer">
+        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Server racks in a server room" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0" target="_blank" rel="noopener">Kevin Ache / Unsplash</a> · Infrastructure · context photograph, not the affected systems</figcaption></figure><h2 id="quick-answer">Quick answer</h2>
+        <p>Modern WHOIS and RDAP records redact personal registrant names, addresses, and emails by default under GDPR and registrar privacy services. Redaction is standard privacy hygiene, not evidence of wrongdoing.</p>
+      </section>
       <section>
-        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Server racks in a server room" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0" target="_blank" rel="noopener">Kevin Ache / Unsplash</a> · Infrastructure · context photograph, not the affected systems</figcaption></figure><h2 id="gdpr-and-privacy-proxy-redaction">Data protection and privacy proxy services</h2>
+        <h2 id="gdpr-and-privacy-proxy-redaction">Data protection and privacy proxy services</h2>
       <p>Since GDPR enforcement and ICANN temporary specification updates, registrars redact individual contact fields by default or replace them with privacy proxy placeholders and anonymized web contact forms.</p>
       <p>A redacted record is completely standard for legitimate businesses and individuals alike; by itself, privacy protection is neither suspicious nor evidence of hidden ownership.</p>
       </section>
@@ -119,6 +129,16 @@
         <li>Use official website legal notices and published contact pages for verification.</li>
         <li>Keep privacy redaction active on personal domains to prevent home address scraping.</li>
       </ul>
+      </section>
+      <section>
+        <h2 id="evidence-matrix">Signal and limitation matrix</h2>
+        <div class="fg-table-wrap"><table class="fg-table"><thead><tr><th>Signal observed</th><th>What it supports</th><th>What it does not prove</th><th>Next verification step</th></tr></thead><tbody><tr><td>REDACTED FOR PRIVACY in RDAP/WHOIS output</td><td>Standard default applied by most ICANN registrars today</td><td>Never proof that a website operator is hiding illicit activity</td><td>Use DNS, SSL, site disclosures, and archive history instead</td></tr><tr><td>Proxy privacy service name (e.g., Domains By Proxy)</td><td>Commercial privacy shield masking personal contact fields</td><td>Cannot be attributed as the actual website owner</td><td>Verify ownership through the site official contact and legal pages</td></tr><tr><td>Exposed corporate org name on legacy registration</td><td>May reflect an older enterprise domain registration</td><td>Could still be outdated after acquisitions or rebrands</td><td>Cross-check against current corporate filings and homepage</td></tr></tbody></table></div>
+      </section>
+      <section class="fg-faq">
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+        <details><summary>Why do almost all WHOIS lookups hide the domain owner name now?</summary><p>Following GDPR in 2018, ICANN updated its registration data policy so registrars redact personal registrant fields by default to prevent spam, doxxing, and unauthorized scraping.</p></details>
+        <details><summary>Does WHOIS privacy protection mean a website is a scam?</summary><p>No. Millions of legitimate startups, nonprofits, and enterprises use registrar privacy protection to keep employee personal details out of public scrapers.</p></details>
+        <details><summary>What public technical signals remain visible when WHOIS is redacted?</summary><p>Registrar name, creation and expiry dates, EPP status codes, authoritative nameservers, DNS records, and public TLS certificate logs remain openly inspectable.</p></details>
       </section>
       <div class="fg-tools">
         <p><strong>Apply this check in MyRecon</strong></p>
@@ -169,9 +189,9 @@
     </div>
   </div>
 </footer>
-  <script src="/assets/js/editorial-shell.js" defer></script>
-  <script src="/assets/js/consent.js?v=10"></script>
-  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
-<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
+  <script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script>
+  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
+  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+<script src="/assets/optimized/js/app-nudge.f538f408021a.js" defer></script>
 </body>
 </html>

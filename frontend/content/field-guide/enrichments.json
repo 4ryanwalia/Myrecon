@@ -1,0 +1,2370 @@
+{
+  "what-is-open-source-intelligence": {
+    "quickTakeaway": "Open-source intelligence relies exclusively on publicly reachable records, web pages, and technical metadata collected without bypassing authentication or access controls. Its reliability comes from separating raw discovery leads from independently verified facts.",
+    "matrix": [
+      [
+        "Public organization homepage listing",
+        "Shows what the publisher currently claims as official",
+        "Does not prove third-party mirrors are up to date",
+        "Compare against archived snapshots and linked domains"
+      ],
+      [
+        "Cached search engine snippet",
+        "Indicates a page existed at the time of last crawl",
+        "Does not confirm the live page still contains that text",
+        "Open the live URL and log the UTC observation date"
+      ],
+      [
+        "Login-gated social profile",
+        "Signals an identifier may be registered on that platform",
+        "Cannot establish account activity or ownership",
+        "Mark the check unresolved and look for public primary sources"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Does open-source intelligence include private databases or leaked credentials?",
+        "a": "Standard public-source OSINT focuses on openly accessible records, official registries, and lawful public disclosures rather than unauthorized access to private accounts or restricted systems."
+      },
+      {
+        "q": "Why must collection and verification stay separate in an OSINT audit?",
+        "a": "Raw search hits frequently contain stale directories, shared names, and scraped mirrors. Separating collection from verification prevents unconfirmed leads from being cited as established facts."
+      },
+      {
+        "q": "What minimum metadata should accompany every public OSINT observation?",
+        "a": "Record the exact destination URL, UTC date and time of capture, whether you were signed out, and the specific claim the page supports or leaves unresolved."
+      }
+    ]
+  },
+  "why-do-people-use-osint": {
+    "quickTakeaway": "Organizations, journalists, defenders, and everyday individuals use OSINT to verify public claims, audit exposed accounts, spot brand impersonation, and assess domain or infrastructure risk using lawful open data.",
+    "matrix": [
+      [
+        "Personal digital footprint self-audit",
+        "Surfaces forgotten profiles and public bio details",
+        "Does not reveal private accounts behind login gates",
+        "Secure or close confirmed accounts through official settings"
+      ],
+      [
+        "Brand impersonation review",
+        "Identifies lookalike handles and unapproved domains",
+        "Cannot identify the human operator behind an alias",
+        "Compile an evidence log for platform trademark reporting"
+      ],
+      [
+        "Journalistic source check",
+        "Traces public claims back to earliest primary records",
+        "Cannot substitute for direct on-the-record confirmation",
+        "Cross-check dates, archives, and official organization statements"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "How do everyday individuals benefit from OSINT techniques?",
+        "a": "Individuals use public username sweeps, breach archive lookups, and search operators to discover forgotten accounts, check password exposure, and tighten public privacy settings."
+      },
+      {
+        "q": "How do cybersecurity teams apply OSINT defensively?",
+        "a": "Defenders monitor public DNS records, certificate transparency logs, domain registrations, and breach disclosures to spot exposed services and phishing lookalikes early."
+      },
+      {
+        "q": "When is OSINT inappropriate to use?",
+        "a": "OSINT should never be used for harassment, doxxing, stalking, unauthorized account access, or drawing defamatory conclusions from uncorroborated handle matches."
+      }
+    ]
+  },
+  "how-to-write-a-research-question": {
+    "quickTakeaway": "A strong OSINT research question names one specific entity or identifier, one testable public property, and a clear timeframe so any independent reviewer can verify the exact same claim.",
+    "matrix": [
+      [
+        "Broad prompt: find everything on an entity",
+        "Produces unfocused search noise and false leads",
+        "Cannot define when the review is complete",
+        "Rewrite into one falsifiable claim tied to an identifier"
+      ],
+      [
+        "Scoped question with identifier and date",
+        "Defines exact primary sources and stop criteria",
+        "Still bounded by what is publicly visible",
+        "Document both confirming records and unanswered gaps"
+      ],
+      [
+        "Compound multi-claim question",
+        "Blends verified observations with speculative links",
+        "Hides which sub-claim lacks evidence",
+        "Split into separate single-claim checks in the log"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "What three elements belong in every OSINT research question?",
+        "a": "Specify the exact identifier or organization, the public attribute being tested, and the relevant timeframe or scope boundary."
+      },
+      {
+        "q": "Why do broad research prompts increase false positives?",
+        "a": "Without a narrow question, analysts collect loosely related pages and subconsciously force unrelated handles or names into a single narrative."
+      },
+      {
+        "q": "How do you know when an OSINT check is complete?",
+        "a": "A well-scoped question establishes clear stopping criteria: once the designated primary sources are checked and unresolved barriers are logged, collection stops."
+      }
+    ]
+  },
+  "primary-sources-in-public-research": {
+    "quickTakeaway": "A primary source is the original publisher, registry, or authoritative platform record behind a claim. Tracing past aggregators and reposts to the primary source eliminates transcription errors and stale caches.",
+    "matrix": [
+      [
+        "Official organization press page or registry",
+        "Direct primary record from the authoritative publisher",
+        "Still subject to later edits or corrections",
+        "Check the publication timestamp and archive the URL"
+      ],
+      [
+        "Aggregator or data-broker summary",
+        "Useful only as a secondary pointer to check further",
+        "Frequently merges unrelated people or stale records",
+        "Locate the underlying public filing or official profile"
+      ],
+      [
+        "Social repost or screenshot of a document",
+        "Shows a claim is circulating publicly",
+        "Easy to crop, alter, or strip of original context",
+        "Retrieve the original document directly from the issuer"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why are people-search aggregators considered secondary sources?",
+        "a": "Aggregators combine automated scrapes from multiple outdated feeds and regularly conflate people with shared names, addresses, or phone numbers."
+      },
+      {
+        "q": "What should you do when a primary source is no longer online?",
+        "a": "Check reputable public web archives for dated snapshots, verify whether an official successor page exists, and explicitly note in your report that the live primary page is gone."
+      },
+      {
+        "q": "Can a social media post ever be a primary source?",
+        "a": "Yes, when the question is specifically what an official verified account published at a given time, provided you inspect the original post URL rather than a third-party screenshot."
+      }
+    ]
+  },
+  "what-counts-as-independent-corroboration": {
+    "quickTakeaway": "Independent corroboration means two or more sources confirm the same fact through separate origin chains rather than copying each other. Three articles repeating one unverified post count as a single source, not three.",
+    "matrix": [
+      [
+        "Two distinct registries or official domains",
+        "Strong independent confirmation of a public link",
+        "Does not confirm unstated private details",
+        "Log both URLs and verify neither scrapes the other"
+      ],
+      [
+        "Reciprocal bio link between site and profile",
+        "Confirms the site owner acknowledges that profile",
+        "Requires checking that the domain itself is authentic",
+        "Inspect the domain WHOIS and official contact page"
+      ],
+      [
+        "Multiple blogs quoting one viral post",
+        "Shows repetition, not independent verification",
+        "Cannot elevate an unverified rumor to fact",
+        "Trace the citation chain back to the single origin"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "How can you tell if two websites are truly independent sources?",
+        "a": "Inspect their cited links, publication timestamps, wording, and underlying data providers. If both trace back to the same press release, API, or viral thread, they are one origin."
+      },
+      {
+        "q": "Is a matching username on two sites independent corroboration?",
+        "a": "No. Shared handles are common coincidences. Independent corroboration requires an explicit cross-link, verified domain connection, or separate primary record."
+      },
+      {
+        "q": "What if only one public source supports a finding?",
+        "a": "Report it transparently as a single-source observation with the exact URL and date rather than inflating confidence."
+      }
+    ]
+  },
+  "how-circular-reporting-works": {
+    "quickTakeaway": "Circular reporting happens when Source A publishes an unverified claim, Source B repeats it, and Source A or Source C later cites Source B as independent proof, creating an illusion of consensus from a single flawed origin.",
+    "matrix": [
+      [
+        "Identical phrasing or unusual numbers across outlets",
+        "Strong warning sign of shared single-source copying",
+        "Does not prove independent reporting occurred",
+        "Sort publications by earliest timestamp to find the origin"
+      ],
+      [
+        "Wiki or directory entry citing a blog that cited the wiki",
+        "Classic closed citation loop with zero primary evidence",
+        "Provides no independent verification value",
+        "Discard the loop and seek official primary documentation"
+      ],
+      [
+        "Syndicated press wire republished on ten sites",
+        "Ten copies of one publisher statement",
+        "Not ten independent journalistic confirmations",
+        "Cite the single original wire release once"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "How do analysts detect circular reporting quickly?",
+        "a": "Build a chronological timeline of every citation, look for verbatim phrases or identical figures, and check whether each outlet names a distinct primary record."
+      },
+      {
+        "q": "Why does circular reporting show up often in breach and OSINT coverage?",
+        "a": "Automated news scrapers, aggregators, and social threads rapidly restate early unconfirmed estimates, making a single rumor look widely corroborated within hours."
+      },
+      {
+        "q": "How should you document a claim affected by circular reporting?",
+        "a": "Attribute the claim strictly to its earliest identifiable origin, note that later copies add no new evidence, and mark the claim unverified until a primary source appears."
+      }
+    ]
+  },
+  "how-to-read-a-correction-notice": {
+    "quickTakeaway": "Correction notices and update logs reveal which specific facts changed after initial publication. Reading them carefully prevents you from citing retracted figures, outdated timelines, or superseded attributions.",
+    "matrix": [
+      [
+        "Explicit dated correction at top or bottom of article",
+        "Clarifies which earlier statement was inaccurate",
+        "Does not invalidate unrelated verified sections",
+        "Cite the corrected figure and note the revision date"
+      ],
+      [
+        "Silent edit visible only via web archive diff",
+        "Shows wording changed without a public notice",
+        "Does not explain why the publisher edited the text",
+        "Compare live text against archived captures before quoting"
+      ],
+      [
+        "Editor note retracting an entire report",
+        "Signals the original conclusions are no longer supported",
+        "Cannot be used as positive evidence for the original claim",
+        "Remove the retracted source from active evidence logs"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why should OSINT analysts check for correction notices before citing an article?",
+        "a": "Search snippets and cached quotes often preserve the original erroneous headline even after the publisher issued a formal correction on the live page."
+      },
+      {
+        "q": "What is the difference between an update and a correction?",
+        "a": "An update adds newly confirmed developments over time, whereas a correction explicitly fixes an error that was wrong when originally published."
+      },
+      {
+        "q": "How do you cite a corrected public source cleanly?",
+        "a": "Reference the live URL, include both the original publication date and the correction date, and rely solely on the revised text."
+      }
+    ]
+  },
+  "publication-date-versus-event-date": {
+    "quickTakeaway": "The date a page, photo, or breach notice is published is frequently weeks, months, or years after the underlying event occurred. Confusing publication timestamps with event dates distorts timelines and attribution.",
+    "matrix": [
+      [
+        "Article or blog datePublished header",
+        "Shows when the publisher posted the page",
+        "Does not prove the described incident happened that day",
+        "Read the body text for the actual incident timeframe"
+      ],
+      [
+        "Breach disclosure notice date",
+        "Marks when the organization notified affected users",
+        "Often lags months behind the initial unauthorized access",
+        "Separate breach date, discovery date, and disclosure date"
+      ],
+      [
+        "Social post upload timestamp",
+        "Records when the file was uploaded to that network",
+        "Does not prove the photo or video was captured that day",
+        "Check shadows, weather, landmarks, and earlier uploads"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why do data breach timelines have multiple dates?",
+        "a": "An intrusion may occur on one date, be detected weeks later, and be legally disclosed months after forensic review finishes. Each milestone answers a different question."
+      },
+      {
+        "q": "How can search engine dates mislead an OSINT timeline?",
+        "a": "Search engines frequently display the date a CMS template was refreshed or a sitemap updated rather than when the underlying event took place."
+      },
+      {
+        "q": "How should timelines record both dates?",
+        "a": "Maintain separate columns for Event Date (when it happened) and Source Date (when the record was published or captured)."
+      }
+    ]
+  },
+  "how-to-record-a-negative-finding": {
+    "quickTakeaway": "A negative finding means no matching public record appeared under the exact query and access conditions you tested, not that an account or record does not exist anywhere.",
+    "matrix": [
+      [
+        "HTTP 404 on a checked profile URL",
+        "No public profile loaded at that exact path at check time",
+        "Does not prove the handle was never used or is registerable",
+        "Log exact URL, status, and UTC time as not observed"
+      ],
+      [
+        "Platform returned HTTP 403 or login prompt",
+        "Access was blocked before profile state could be read",
+        "Cannot be recorded as absent or deleted",
+        "Classify strictly as inconclusive due to access barrier"
+      ],
+      [
+        "Zero hits in a breach archive query",
+        "Identifier did not appear in that specific indexed dataset",
+        "Does not guarantee the email was never exposed elsewhere",
+        "Note which dataset was queried and its coverage limits"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why is recording negative findings valuable in an OSINT report?",
+        "a": "Logging what you checked and did not find prevents teammates from repeating dead-end queries and shows reviewers the exact breadth of your search."
+      },
+      {
+        "q": "What wording avoids overstating a negative OSINT result?",
+        "a": "Write that no public record was observed on a specific platform for that exact handle on that date rather than claiming no account exists."
+      },
+      {
+        "q": "Should blocked or timed-out checks be grouped with negative findings?",
+        "a": "No. Keep confirmed not-found results separate from inconclusive timeouts, CAPTCHAs, and login walls."
+      }
+    ]
+  },
+  "what-is-selection-bias-in-osint": {
+    "quickTakeaway": "Selection bias occurs when you only inspect sources that are easy to scrape, English-language, or confirm your initial hunch, causing your conclusions to reflect tool coverage rather than reality.",
+    "matrix": [
+      [
+        "Relying on one automated username checker",
+        "Captures only platforms with stable public endpoints",
+        "Misses login-walled, regional, and niche networks",
+        "Document the tool site list and blind spots explicitly"
+      ],
+      [
+        "Searching only one language or region",
+        "Surfaces local news and regional directories only",
+        "Misses primary filings published in other languages",
+        "Test local-language terms and regional registries when in scope"
+      ],
+      [
+        "Stopping after the first confirming hit",
+        "Risks confirmation bias and missed contradictions",
+        "Ignores disconfirming evidence on primary pages",
+        "Actively test alternative explanations before concluding"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "How does tool coverage create selection bias in OSINT?",
+        "a": "Every scanner skips sites with strict bot protection or private APIs. Treating the resulting list as a complete footprint mistakes what was easy to fetch for everything that exists."
+      },
+      {
+        "q": "What is the simplest countermeasure against confirmation bias?",
+        "a": "Write down one alternative hypothesis, such as two different people sharing a handle, and actively look for evidence that could disprove your first assumption."
+      },
+      {
+        "q": "Should an OSINT report list sources that were unavailable or out of scope?",
+        "a": "Yes. Naming major blind spots helps readers judge how much weight to place on the visible sample."
+      }
+    ]
+  },
+  "how-to-express-confidence-in-a-finding": {
+    "quickTakeaway": "Clear confidence labels tie each conclusion directly to the quality and independence of its underlying public evidence, keeping verified observations distinct from working leads.",
+    "matrix": [
+      [
+        "Direct observation on verified primary source",
+        "High confidence for what was visibly displayed",
+        "Limited to the exact date and public state observed",
+        "Attach exact URL and UTC capture timestamp"
+      ],
+      [
+        "Two matching attributes without reciprocal link",
+        "Moderate or working lead requiring further review",
+        "Insufficient to declare confirmed identity ownership",
+        "Seek an owner-published cross-link before upgrading"
+      ],
+      [
+        "Single matching handle or cached snippet only",
+        "Low confidence candidate lead",
+        "High risk of false positive or stale data",
+        "Flag as unverified and do not merge into identity profile"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why avoid percentage scores like 87% confident in OSINT reports?",
+        "a": "Arbitrary percentages imply mathematical precision that qualitative web evidence does not have. Plain verbal tiers tied to explicit evidence criteria are clearer and more honest."
+      },
+      {
+        "q": "Can a finding confidence level change over time?",
+        "a": "Yes. If an organization later publishes an official link or retracts a page, update the confidence tier and record the new date."
+      },
+      {
+        "q": "What is the most common confidence mistake in username investigations?",
+        "a": "Treating a matching username across two platforms as high-confidence proof of the same individual without independent corroboration."
+      }
+    ]
+  },
+  "how-to-redact-a-research-screenshot": {
+    "quickTakeaway": "Effective redaction removes unrelated bystanders, private tokens, and browser chrome permanently using opaque solid boxes and flattened exports rather than translucent highlighters or reversible blur filters.",
+    "matrix": [
+      [
+        "Solid opaque rectangle over flattened PNG export",
+        "Permanently removes underlying pixel data",
+        "Does not strip embedded file metadata unless cleaned",
+        "Check the exported PNG in an EXIF viewer before sharing"
+      ],
+      [
+        "Gaussian blur or pixelation over text",
+        "Often partially reversible on fixed-width fonts or digits",
+        "Unsafe for credentials, tokens, or personal identifiers",
+        "Replace with a solid opaque mask and re-export"
+      ],
+      [
+        "Full desktop capture with open tabs and bookmarks",
+        "Accidentally leaks analyst tools, emails, or other cases",
+        "Introduces unrelated private data into the report",
+        "Crop strictly to the relevant browser viewport and URL bar"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why is blurring sensitive text in a screenshot considered unsafe?",
+        "a": "Blur and mosaic filters transform pixels mathematically and can sometimes be partially reversed, especially on known fonts, short IDs, or email addresses. Solid opaque boxes destroy the pixels."
+      },
+      {
+        "q": "What parts of a research screenshot should stay visible for verification?",
+        "a": "Keep the relevant public claim, page domain or URL context, and observation date visible while masking bystander handles, private inbox previews, and analyst bookmarks."
+      },
+      {
+        "q": "Can a PDF or image editor still retain redacted text underneath?",
+        "a": "Yes, if annotations are not flattened. Always export a flattened raster copy and verify the hidden text cannot be selected or recovered."
+      }
+    ]
+  },
+  "what-a-username-search-checks": {
+    "quickTakeaway": "A username search sends public profile URL lookups across supported websites and interprets HTTP status codes and page markers to surface candidate accounts using that exact handle.",
+    "matrix": [
+      [
+        "Confirmed public profile response (HTTP 200 + marker)",
+        "Indicates a public page currently exists at that handle",
+        "Does not prove who owns or operates the account",
+        "Open the profile URL and look for independent links"
+      ],
+      [
+        "HTTP 404 or explicit not-found marker",
+        "No public profile loaded at that exact URL",
+        "Does not guarantee the username is available to register",
+        "Check platform signup directly if testing availability"
+      ],
+      [
+        "HTTP 403, 429, timeout, or login redirect",
+        "Platform blocked or gated the automated check",
+        "Neither confirms nor rules out an active account",
+        "Inspect manually in a browser and log as inconclusive"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "How many platforms can a browser username search reliably check?",
+        "a": "Modern checkers query dozens to hundreds of public profile URL templates, though actual coverage depends on each site current anti-bot and login-wall policies."
+      },
+      {
+        "q": "Why do two username checkers sometimes return different results for the same handle?",
+        "a": "Tools differ in signature matching rules, timeout budgets, and IP reputation, so a site that serves a valid profile to one checker may serve a CAPTCHA or soft-404 to another."
+      },
+      {
+        "q": "Does a username search access private posts or account registration emails?",
+        "a": "No. Standard username searches inspect only publicly reachable profile pages and cannot access private account settings, DMs, or registration emails."
+      }
+    ]
+  },
+  "display-name-versus-username": {
+    "quickTakeaway": "A username (handle) is the unique URL identifier assigned to one account on a platform, whereas a display name is a freely editable label that thousands of unrelated accounts can share at the same time.",
+    "matrix": [
+      [
+        "Exact handle in profile URL (e.g., /handle)",
+        "Uniquely addresses one account on that platform today",
+        "Can still be renamed or recycled over time",
+        "Record both the exact URL and permanent numeric ID if visible"
+      ],
+      [
+        "Editable display name in profile header",
+        "Can be copied verbatim by impersonators or fan pages",
+        "Never unique and cannot serve as a reliable pivot alone",
+        "Inspect the underlying handle and linked official domain"
+      ],
+      [
+        "Subtle homoglyph or punctuation swap in handle",
+        "Common impersonation tactic such as an extra underscore",
+        "Visually mimics an official account at a glance",
+        "Copy the raw URL text and inspect character by character"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Can two accounts on the same platform share the exact same display name?",
+        "a": "Yes. Most social platforms allow unlimited accounts to use identical display names, which is why verification must anchor on the unique handle and profile URL."
+      },
+      {
+        "q": "Why do username checkers require exact handles instead of display names?",
+        "a": "Automated checkers build deterministic profile URLs from the unique handle. Display names contain spaces and duplicates that cannot map cleanly to a single profile URL."
+      },
+      {
+        "q": "What should you record if an account changes its username later?",
+        "a": "Capture the exact profile URL, display name, observation date, and any public numeric user ID (such as a Discord snowflake or GitHub ID) that remains stable across renames."
+      }
+    ]
+  },
+  "what-is-a-recycled-handle": {
+    "quickTakeaway": "A recycled handle is a username that a previous owner abandoned, renamed, or deleted and that a completely different person later registered, breaking old links and creating false historical attributions.",
+    "matrix": [
+      [
+        "Old article linking to a handle with mismatched bio/posts",
+        "Strong indicator the handle changed hands after publication",
+        "Does not prove the current owner wrote the old content",
+        "Compare account creation date against the historical mention"
+      ],
+      [
+        "Recent account creation date on an old handle",
+        "Confirms the current profile postdates earlier references",
+        "Cannot reveal who held the handle previously",
+        "Check public web archives for older snapshots of that URL"
+      ],
+      [
+        "Consistent historical archive snapshots + current domain link",
+        "Supports continuity of ownership over time",
+        "Still verify no unannounced transfer occurred",
+        "Check the organization official website for current links"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "How can you spot a recycled username during an OSINT audit?",
+        "a": "Compare the current profile creation date, posting history, language, and external links against archived snapshots or the date of the historical mention you are verifying."
+      },
+      {
+        "q": "Why are recycled handles a major security and privacy risk?",
+        "a": "When an organization renames a social handle without reserving the old name, an unrelated party or impersonator can claim it and inherit traffic from years of old blog links and printed materials."
+      },
+      {
+        "q": "What should brands do before renaming an official handle?",
+        "a": "Update links on the official website first and, where platform policy permits, park or clearly redirect references so visitors are not sent to an uncontrolled recycled handle."
+      }
+    ]
+  },
+  "why-a-profile-returns-a-login-wall": {
+    "quickTakeaway": "A login wall appears when a platform restricts signed-out or datacenter traffic to protect user privacy and curb scraping. It is an access boundary rather than evidence that a profile exists or was deleted.",
+    "matrix": [
+      [
+        "Redirect to /accounts/login or sign-in prompt",
+        "Platform refused to render profile content signed out",
+        "Cannot confirm whether the handle is active or nonexistent",
+        "Log as inconclusive (login-gated) without guessing"
+      ],
+      [
+        "Profile loads in residential browser but blocks scanner",
+        "Confirms IP-based or bot-mitigation filtering",
+        "Still shows only what is publicly visible signed out",
+        "Record the manual browser observation with UTC date"
+      ],
+      [
+        "Explicit page-not-found banner before any login gate",
+        "Indicates no public profile is currently mapped there",
+        "Does not prove the handle is available to claim",
+        "Note the exact banner text and observation date"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Which major platforms frequently show login walls during username checks?",
+        "a": "Instagram, LinkedIn, Facebook, and X routinely apply login walls to signed-out sessions and automated requests, making automated status checks unreliable on those networks."
+      },
+      {
+        "q": "Does hitting a login wall mean the account is set to private?",
+        "a": "Not necessarily. Platforms often serve the exact same login prompt for public accounts, private accounts, and even nonexistent handles when traffic looks automated."
+      },
+      {
+        "q": "How should OSINT reports classify login-walled URLs?",
+        "a": "Classify them strictly as inconclusive or unverified due to authentication gate, never as confirmed hits or confirmed absences."
+      }
+    ]
+  },
+  "what-an-unavailable-username-means": {
+    "quickTakeaway": "Seeing a username marked unavailable during signup or missing from a profile search can stem from an active private account, a suspended handle, a platform cooldown, or a reserved keyword.",
+    "matrix": [
+      [
+        "Signup form says username taken, profile URL returns 404",
+        "Handle is blocked by suspension, deactivation, or reservation",
+        "Does not prove an active public user controls it",
+        "Choose an alternative handle rather than assuming squatting"
+      ],
+      [
+        "Profile URL loads an active public page",
+        "Handle is currently held by an active account",
+        "Does not prove the owner is the person you expect",
+        "Inspect bio links and posting context before attributing"
+      ],
+      [
+        "Platform policy bans trademarked or system words",
+        "Handle is permanently reserved by platform rules",
+        "Not tied to any individual user account",
+        "Consult the platform username guidelines"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why can a username be unavailable even when no profile loads at that URL?",
+        "a": "Most platforms refuse to release handles tied to suspended, deleted, or recently renamed accounts, and reserve system words like admin, support, or security."
+      },
+      {
+        "q": "Can a username checker accurately tell me if a brand name is free to register?",
+        "a": "A checker quickly flags handles that already have live public profiles, saving time, but final registration availability must always be verified inside each platform signup flow."
+      },
+      {
+        "q": "How long do platforms hold deactivated usernames?",
+        "a": "Retention policies vary widely: some platforms lock deleted handles permanently while others release them after a 14-to-90-day cooldown window."
+      }
+    ]
+  },
+  "how-to-review-a-renamed-profile-link": {
+    "quickTakeaway": "When a saved profile link stops resolving or redirects to a new handle, verify whether the redirect is an official platform alias, a broken legacy link, or a newly registered third-party account.",
+    "matrix": [
+      [
+        "Automatic HTTP 301/302 redirect to a new handle on same site",
+        "Platform preserved a rename alias to the same account",
+        "Verify bio and history match the original owner",
+        "Update your reference log with the new canonical URL"
+      ],
+      [
+        "Old link returns 404 while official site lists new handle",
+        "Indicates a deliberate rebrand or handle migration",
+        "Does not guarantee the old handle stays unowned",
+        "Confirm the new handle directly from the official domain"
+      ],
+      [
+        "Old link loads an unfamiliar profile with recent join date",
+        "Strong sign the old handle was renamed and later reclaimed",
+        "Must not be attributed to the original organization",
+        "Flag the old link as stale and cite the archive snapshot"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Do all platforms redirect old profile URLs after a username change?",
+        "a": "No. GitHub redirects renamed repositories and some platforms keep temporary redirects, while many social networks immediately break old handle URLs."
+      },
+      {
+        "q": "How can you confirm a renamed profile belongs to the same original owner?",
+        "a": "Check for a reciprocal link from the owner verified website, matching historical posts prior to the rename date, or a permanent platform user ID."
+      },
+      {
+        "q": "Why should teams audit old outbound social links on their own website?",
+        "a": "A dead social link in a site footer can be hijacked if someone registers the abandoned handle, turning your own homepage into a traffic funnel for an impersonator."
+      }
+    ]
+  },
+  "how-to-inventory-official-brand-accounts": {
+    "quickTakeaway": "An official brand account inventory maps every authorized social handle, developer org, and link hub against your primary domain so your team can spot forgotten accounts and report impersonators quickly.",
+    "matrix": [
+      [
+        "Account linked from official domain footer/about page",
+        "Verified part of the authorized brand footprint",
+        "Still needs periodic MFA and admin access review",
+        "Record owner team, recovery email, and last audit date"
+      ],
+      [
+        "Dormant legacy account found via handle sweep",
+        "Potential takeover or confusion risk if unmonitored",
+        "Not necessarily malicious, often created for past campaigns",
+        "Regain access to archive cleanly or add an official notice"
+      ],
+      [
+        "Lookalike handle using brand logo without domain link",
+        "Candidate impersonation or parody account",
+        "Do not assume criminal intent without checking context",
+        "Capture URL, date, and bio for platform impersonation review"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Where should an organization publish its official social media list?",
+        "a": "Publish canonical links in your primary domain footer, about page, or press kit, and reinforce them in Organization sameAs JSON-LD so visitors and search engines have one source of truth."
+      },
+      {
+        "q": "What fields belong in an internal brand account inventory?",
+        "a": "Track platform name, exact handle, canonical URL, owning team, recovery email domain, MFA status, and date of last verification."
+      },
+      {
+        "q": "How often should organizations run a brand handle audit?",
+        "a": "Run a sweep quarterly and before major product launches, rebrands, or domain migrations to catch dormant or lookalike accounts early."
+      }
+    ]
+  },
+  "how-to-check-a-public-portfolio-byline": {
+    "quickTakeaway": "Verifying a public author byline or portfolio link means checking that the publication domain is authentic, the author profile links back to the claimed portfolio, and the work date matches the creator history.",
+    "matrix": [
+      [
+        "Reciprocal link between publication author page and portfolio",
+        "Strong public confirmation of authorship attribution",
+        "Does not verify private employment dates or contracts",
+        "Log both live URLs and observation date"
+      ],
+      [
+        "Portfolio screenshot of an article with no live link",
+        "Unverified claim until checked against the publisher site",
+        "Screenshots can be edited or depict unpublished drafts",
+        "Search the publisher domain directly for the headline"
+      ],
+      [
+        "Common author name across multiple publications",
+        "High risk of merging two writers who share a name",
+        "Byline string alone cannot establish identity",
+        "Compare beats, bio details, and linked domains"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why can two writers share the exact same byline name on major sites?",
+        "a": "Newsrooms and blogs rarely enforce globally unique author names, so common names frequently collide across unrelated contributors."
+      },
+      {
+        "q": "How do you verify a byline on a publication that shut down?",
+        "a": "Search public web archives for the original publication domain and author page, and look for independent mentions in contemporary press or industry directories."
+      },
+      {
+        "q": "What makes a portfolio verification check reproducible?",
+        "a": "Link directly to the live publisher URL or dated archive capture rather than relying on cropped screenshots."
+      }
+    ]
+  },
+  "how-to-review-a-club-handover": {
+    "quickTakeaway": "Student clubs, community groups, and local nonprofits frequently lose control of legacy handles and domains during leadership transitions. A handover audit verifies ownership, recovery emails, and public links before outgoing officers leave.",
+    "matrix": [
+      [
+        "Shared role-based recovery email on club domain",
+        "Survives annual officer turnover cleanly",
+        "Requires updating admin access and MFA at handover",
+        "Test login and backup codes with incoming officers"
+      ],
+      [
+        "Account registered to a graduated member personal email",
+        "High lockout risk and unclear custody",
+        "Cannot be recovered easily once the alumnus loses access",
+        "Transfer recovery email and ownership before transition"
+      ],
+      [
+        "Multiple overlapping club handles from past years",
+        "Confuses new members and search engines",
+        "Old accounts may display outdated meeting schedules",
+        "Consolidate bio links to the active official handle"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "What is the most common cause of orphaned community social accounts?",
+        "a": "Registering official club accounts to one officer personal email or phone number without documenting credentials or transferring recovery ownership at the end of the term."
+      },
+      {
+        "q": "Should a club delete old social accounts or leave a forwarding bio?",
+        "a": "If the club still controls the old handle, updating the bio with the current official handle prevents someone else from reclaiming the old username."
+      },
+      {
+        "q": "What public items belong on a club handover checklist?",
+        "a": "Domain registrar login, DNS provider, official website CMS, every active social handle, link-in-bio page, and shared email aliases."
+      }
+    ]
+  },
+  "how-to-check-a-creator-link-page": {
+    "quickTakeaway": "Creator link-in-bio pages such as Linktree or personal hubs act as public routing tables. Verify that the link hub is linked from the creator primary platform before trusting any destination listed inside it.",
+    "matrix": [
+      [
+        "Creator primary profile links to hub, hub links to secondary sites",
+        "Establishes a verifiable owner-published link chain",
+        "Does not guarantee linked third-party stores are secure",
+        "Inspect each destination domain before trusting payment links"
+      ],
+      [
+        "Standalone link hub found via search with no inbound bio link",
+        "Unverified page that could be a clone or impersonator",
+        "Cannot prove the creator controls those outbound links",
+        "Check the creator official social bio for the real hub URL"
+      ],
+      [
+        "Shortened redirect URLs inside a link hub",
+        "Hides the final destination domain from quick inspection",
+        "Can mask affiliate, phishing, or retired destinations",
+        "Inspect the final resolved URL without submitting credentials"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why do impersonators clone creator link-in-bio pages?",
+        "a": "Link hubs are fast to duplicate with identical avatars and bios, allowing scammers to swap a single donation, merch, or sponsor URL while keeping other links legitimate."
+      },
+      {
+        "q": "How do you verify a creator link hub is authentic?",
+        "a": "Start from the creator established primary account or verified domain and follow its outbound bio link rather than trusting a link hub found in search results."
+      },
+      {
+        "q": "What should creators check periodically on their own link page?",
+        "a": "Click every outbound link quarterly to confirm no social handle was renamed, no domain expired, and no destination redirects unexpectedly."
+      }
+    ]
+  },
+  "how-to-audit-a-public-speaker-bio": {
+    "quickTakeaway": "Conference and podcast speaker bios often lag behind real job changes and preserve outdated handles or domains. Auditing them against current primary sources keeps public records accurate and catches stale exposure.",
+    "matrix": [
+      [
+        "Event bio matches current company page and social handles",
+        "Consistent public snapshot as of the event date",
+        "Reflects status at publication, not guaranteed current",
+        "Check the event date and current official profiles"
+      ],
+      [
+        "Old conference bio lists a retired email or personal handle",
+        "Reveals legacy exposure still indexed by search engines",
+        "Does not mean the speaker still uses that contact",
+        "Request a bio update from the organizer if auditing yourself"
+      ],
+      [
+        "Bio claims an affiliation absent from organization records",
+        "Requires independent verification before repeating",
+        "Could reflect an outdated role, advisory title, or error",
+        "Check archived company team pages or official press releases"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why do old speaker bios remain high in search results for years?",
+        "a": "Conference websites often have strong domain authority and rarely delete past event schedules, keeping old titles, photos, and handles indexed long after a role changes."
+      },
+      {
+        "q": "How can individuals reduce unwanted exposure from past event bios?",
+        "a": "Run a search for your name and past handles to list indexed speaker pages, then politely ask event organizers to remove personal emails or outdated links."
+      },
+      {
+        "q": "Should researchers treat a speaker bio as a primary employment record?",
+        "a": "Treat it as a self-submitted snapshot from that specific event date and corroborate current roles against official organization pages."
+      }
+    ]
+  },
+  "how-to-interpret-an-inconclusive-profile-match": {
+    "quickTakeaway": "An inconclusive profile match happens when a check returns a login gate, rate limit, soft-404, or a live profile lacking enough context to link to your subject. Preserving ambiguity protects the integrity of your audit.",
+    "matrix": [
+      [
+        "Live profile with matching handle but empty bio and zero posts",
+        "Confirms the handle is registered on that platform",
+        "Provides zero evidence connecting it to a specific person",
+        "Record as registered handle, ownership unconfirmed"
+      ],
+      [
+        "Scanner flags found, manual visit shows generic error page",
+        "Classic soft-404 false positive in automated signature",
+        "Not a real active profile",
+        "Discard the false positive and note the manual check"
+      ],
+      [
+        "HTTP 429 rate limit or Cloudflare challenge",
+        "Network request was throttled before reading profile",
+        "Leaves profile existence completely undetermined",
+        "Retry manually later or log explicitly as blocked"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why is preserving inconclusive results better than guessing?",
+        "a": "Forcing an uncertain check into either found or not found corrupts the evidence trail and can cause false accusations or missed security risks."
+      },
+      {
+        "q": "What is a soft-404 in username searching?",
+        "a": "A soft-404 occurs when a website returns an HTTP 200 OK status code for a nonexistent profile URL while displaying a user not found message in the page body, tricking naive checkers."
+      },
+      {
+        "q": "How should inconclusive matches be presented in a final report?",
+        "a": "Place them in a dedicated Unresolved or Needs Manual Review section with the exact URL, HTTP state, and reason the check could not be completed."
+      }
+    ]
+  },
+  "what-is-a-domain-registrar": {
+    "quickTakeaway": "A domain registrar is the accredited company that manages the registration record and renewal billing for a domain name, which is often completely separate from where the website is hosted or where DNS records are served.",
+    "matrix": [
+      [
+        "Registrar name in RDAP/WHOIS output",
+        "Identifies where the domain registration is managed",
+        "Does not tell you where the website files or email are hosted",
+        "Check NS, A, and MX records separately via DNS lookup"
+      ],
+      [
+        "Registrar abuse contact email",
+        "Provides the official channel for phishing or trademark notices",
+        "Cannot disclose private registrant data without legal process",
+        "Attach full URLs and UTC timestamps to abuse reports"
+      ],
+      [
+        "Recent registrar transfer status",
+        "Shows domain stewardship moved between registrars",
+        "Does not by itself prove the underlying owner changed",
+        "Compare nameservers and archive snapshots before and after"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Is a domain registrar the same as a web host?",
+        "a": "No. A registrar manages the domain lease with the registry, while a web host stores and serves the site content. Many organizations use different vendors for registrar, DNS, and hosting."
+      },
+      {
+        "q": "How do you check which registrar manages a domain?",
+        "a": "Run an RDAP or WHOIS lookup on the apex domain and inspect the Sponsoring Registrar or entity role labeled registrar."
+      },
+      {
+        "q": "Why does registrar identity matter in phishing or brand investigations?",
+        "a": "Knowing the sponsoring registrar tells defenders which accredited abuse desk has authority to review clear phishing or malware domains."
+      }
+    ]
+  },
+  "what-domain-creation-dates-tell-you": {
+    "quickTakeaway": "A domain creation date in RDAP or WHOIS shows when the current registration period started. A brand-new creation date on a site claiming decades of history is a strong anomaly, while an old date still does not guarantee continuous ownership.",
+    "matrix": [
+      [
+        "Domain created days ago claiming multi-year brand history",
+        "Strong red flag for lookalike or newly spun-up site",
+        "Could rarely be a legitimate rebrand to a new domain",
+        "Check official company announcements and SSL cert history"
+      ],
+      [
+        "Domain created ten years ago",
+        "Shows the registration has existed continuously since then",
+        "Does not rule out a recent domain purchase or drop-catch",
+        "Inspect web archive snapshots to check for sudden topic shifts"
+      ],
+      [
+        "Missing creation date in certain ccTLD registries",
+        "Reflects registry policy rather than a hidden or fake domain",
+        "Cannot be interpreted as brand new or suspicious",
+        "Check certificate transparency logs and archive first-seen dates"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Does a domain creation date reset when a domain is transferred between registrars?",
+        "a": "No. A standard registrar transfer preserves the original creation date. The creation date resets only if the domain fully expires, drops back to the registry, and is registered anew."
+      },
+      {
+        "q": "Can an old domain still be used for a new scam or impersonation?",
+        "a": "Yes. Buyers routinely purchase aged domains at aftermarket auctions, so always compare the creation date against historical archive snapshots."
+      },
+      {
+        "q": "Where can you verify domain age if WHOIS omits the creation date?",
+        "a": "Check RDAP first, then inspect public certificate transparency logs and web archive earliest capture dates for corroborating timeline bounds."
+      }
+    ]
+  },
+  "how-to-read-a-domain-expiry-date": {
+    "quickTakeaway": "The domain expiration date shows when the current paid registration term ends. A short remaining window is normal for auto-renewing domains, while an expired status with hold codes signals renewal failure or abandonment.",
+    "matrix": [
+      [
+        "Expiry date within 12 months on an active site",
+        "Completely normal because most domains renew annually",
+        "Does not imply the site is temporary or untrustworthy",
+        "Focus on creation date, archive history, and TLS continuity"
+      ],
+      [
+        "Status clientHold or redemptionPeriod after expiry",
+        "Indicates the domain lapsed and may soon stop resolving",
+        "Still belongs to the prior registrant during grace windows",
+        "Monitor renewal status if auditing your own organization domain"
+      ],
+      [
+        "Multi-year expiration window (3 to 10 years out)",
+        "Shows prepaid long-term registration commitment",
+        "Not sufficient on its own to establish trustworthiness",
+        "Verify organization identity via primary site and DNS records"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Does a one-year domain expiration date mean a website is suspicious?",
+        "a": "No. Standard registrar auto-renewal cycles renew legitimate business domains one year at a time, so a near-term expiry date is routine."
+      },
+      {
+        "q": "What happens immediately after a domain passes its expiration date?",
+        "a": "Most registries place the domain into an auto-renew grace period, followed by a redemption grace period and pendingDelete before releasing it to the public."
+      },
+      {
+        "q": "Why should site owners monitor their own domain expiry dates in OSINT audits?",
+        "a": "Accidental expiration causes instant website and email outages and risks losing the domain to drop-catchers who can intercept traffic or email."
+      }
+    ]
+  },
+  "why-domain-contact-details-are-redacted": {
+    "quickTakeaway": "Modern WHOIS and RDAP records redact personal registrant names, addresses, and emails by default under GDPR and registrar privacy services. Redaction is standard privacy hygiene, not evidence of wrongdoing.",
+    "matrix": [
+      [
+        "REDACTED FOR PRIVACY in RDAP/WHOIS output",
+        "Standard default applied by most ICANN registrars today",
+        "Never proof that a website operator is hiding illicit activity",
+        "Use DNS, SSL, site disclosures, and archive history instead"
+      ],
+      [
+        "Proxy privacy service name (e.g., Domains By Proxy)",
+        "Commercial privacy shield masking personal contact fields",
+        "Cannot be attributed as the actual website owner",
+        "Verify ownership through the site official contact and legal pages"
+      ],
+      [
+        "Exposed corporate org name on legacy registration",
+        "May reflect an older enterprise domain registration",
+        "Could still be outdated after acquisitions or rebrands",
+        "Cross-check against current corporate filings and homepage"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why do almost all WHOIS lookups hide the domain owner name now?",
+        "a": "Following GDPR in 2018, ICANN updated its registration data policy so registrars redact personal registrant fields by default to prevent spam, doxxing, and unauthorized scraping."
+      },
+      {
+        "q": "Does WHOIS privacy protection mean a website is a scam?",
+        "a": "No. Millions of legitimate startups, nonprofits, and enterprises use registrar privacy protection to keep employee personal details out of public scrapers."
+      },
+      {
+        "q": "What public technical signals remain visible when WHOIS is redacted?",
+        "a": "Registrar name, creation and expiry dates, EPP status codes, authoritative nameservers, DNS records, and public TLS certificate logs remain openly inspectable."
+      }
+    ]
+  },
+  "registrar-versus-nameserver-provider": {
+    "quickTakeaway": "Your registrar holds the domain lease, while your nameserver (NS) provider answers live DNS queries for your website and email. Separating the two in an audit prevents misidentifying hosting infrastructure.",
+    "matrix": [
+      [
+        "Registrar X with Cloudflare or Route 53 nameservers",
+        "DNS is delegated to an external DNS/CDN provider",
+        "Registrar control panel DNS records are no longer active",
+        "Query the live NS records rather than assuming registrar defaults"
+      ],
+      [
+        "Shared hosting provider nameservers on multiple domains",
+        "Shows domains use the same commercial DNS vendor",
+        "Does not prove those domains share the same owner",
+        "Avoid linking unrelated sites purely by common NS records"
+      ],
+      [
+        "Custom vanity nameservers (ns1.example.com)",
+        "Indicates self-managed or branded DNS delegation",
+        "Still check the glue IP addresses to see underlying host",
+        "Run A/AAAA lookups on the nameserver hostnames"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why do organizations use a different nameserver provider than their registrar?",
+        "a": "Specialized DNS providers like Cloudflare, AWS Route 53, and NS1 offer faster global anycast resolution, DDoS mitigation, and API-driven DNS automation."
+      },
+      {
+        "q": "Can two websites sharing Cloudflare nameservers be linked to the same owner?",
+        "a": "No. Major DNS providers assign the same nameserver pairs across millions of unrelated customers. Shared nameservers alone are not an ownership signal."
+      },
+      {
+        "q": "Where do you check which nameservers are authoritative for a domain?",
+        "a": "Inspect the NS records returned by a live DNS lookup and verify they match the nameserver delegation listed in RDAP/WHOIS."
+      }
+    ]
+  },
+  "instagram-privacy-check-by-username": {
+    "quickTakeaway": "Auditing your own Instagram privacy by username shows what a signed-out stranger or search engine can see from your handle, bio, tagged posts, and linked accounts before you tighten settings.",
+    "matrix": [
+      [
+        "Public bio listing city, school, or secondary handles",
+        "Immediately visible to any visitor and search crawler",
+        "Cannot be hidden without editing the bio directly",
+        "Remove personal identifiers you do not want indexed"
+      ],
+      [
+        "Cross-platform handle reuse on forums or GitHub",
+        "Links your Instagram identity to older public accounts",
+        "Easily surfaced by any free username sweep",
+        "Audit reused handles and unlink or rename dormant profiles"
+      ],
+      [
+        "Private account toggle enabled in Instagram settings",
+        "Hides posts and follower lists from non-followers",
+        "Profile photo, bio text, and username remain public",
+        "Keep your bio and profile picture free of sensitive details"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "What remains public even after you set an Instagram account to Private?",
+        "a": "Your username, display name, profile photo, and bio text remain publicly visible to anyone who visits your profile URL or finds your handle in search."
+      },
+      {
+        "q": "How can you check what Google has indexed about your Instagram username?",
+        "a": "Run a site:instagram.com search for your exact handle in a signed-out browser and check both web results and image results for cached bios or reposts."
+      },
+      {
+        "q": "What is the fastest way to shrink your Instagram public footprint?",
+        "a": "Switch to a private account, strip location and workplace clues from your bio, disable photo auto-tagging, and audit reused handles on other platforms with MyRecon."
+      }
+    ]
+  },
+  "free-social-media-osint-tools-on-android": {
+    "quickTakeaway": "Running free social media OSINT checks on Android works cleanly through mobile web tools and lightweight apps like MyRecon without rooting your phone, installing Termux, or sharing social credentials.",
+    "matrix": [
+      [
+        "Browser or Android app public username sweep",
+        "Fast on-device triage across public profile URLs",
+        "Subject to mobile network rate limits and login walls",
+        "Open candidate URLs in a private browser tab to verify"
+      ],
+      [
+        "Mobile EXIF and DNS/WHOIS browser utilities",
+        "Verifies image metadata and domain records on the go",
+        "Avoid uploading private files to untrusted remote servers",
+        "Prefer client-side browser tools that inspect files locally"
+      ],
+      [
+        "Third-party Android apps asking for social logins",
+        "High risk of account compromise or policy violation",
+        "Never needed for legitimate public-source OSINT",
+        "Avoid completely and stick to signed-out public lookups"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Do you need Termux or root access to run OSINT checks on Android?",
+        "a": "No. Modern browser-based tools and the MyRecon Android app let you run username sweeps, breach checks, and digital footprint audits on standard Android 11+ devices without root or CLI setup."
+      },
+      {
+        "q": "Why should you verify social links in an incognito tab on mobile?",
+        "a": "Opening a profile link in your signed-in mobile app can trigger recommendation algorithms or story view logs. A signed-out browser tab keeps inspection strictly public."
+      },
+      {
+        "q": "What makes a mobile OSINT app safe to install?",
+        "a": "Check that it never requests your social media passwords, clearly states its public sources, and limits Android permissions to what the tool actually needs."
+      }
+    ]
+  },
+  "osint-exposure-and-stealer-log-alerts": {
+    "quickTakeaway": "Infostealer malware harvests saved browser passwords, session cookies, and autofill data from infected devices. Triaging an exposure alert requires checking which device was infected, revoking active sessions, and rotating every saved credential.",
+    "matrix": [
+      [
+        "Classic third-party website data breach",
+        "Exposes credentials stored on one breached service",
+        "Does not mean your personal computer is infected",
+        "Change the password on that site and anywhere you reused it"
+      ],
+      [
+        "Infostealer log alert showing multiple personal accounts",
+        "Strong signal of past malware infection on a personal device",
+        "Password resets alone fail if stolen session cookies remain active",
+        "Clean or reinstall the device first, revoke sessions, then rotate passwords"
+      ],
+      [
+        "Unverified dark-web monitoring scare banner",
+        "Often recycles old public combo lists to sell subscriptions",
+        "Does not prove a fresh compromise occurred",
+        "Verify the exact breach name and date in documented breach archives"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "How is a stealer-log exposure different from a normal company data breach?",
+        "a": "A company breach leaks data from one vendor server, whereas an infostealer infects an individual computer and steals saved passwords and active browser session cookies across many sites at once."
+      },
+      {
+        "q": "Why must you revoke active sessions after a suspected stealer-log exposure?",
+        "a": "Infostealers capture live session tokens that can bypass passwords and MFA until the session expires or you explicitly sign out all devices from each account security page."
+      },
+      {
+        "q": "In what order should you respond to a credible stealer-log alert?",
+        "a": "First isolate and clean the affected device, next sign out all active sessions and rotate email and password-manager master credentials from a clean device, then enable phishing-resistant MFA."
+      }
+    ]
+  },
+  "why-the-apex-and-www-can-differ": {
+    "quickTakeaway": "The apex domain (example.com) and the www subdomain (www.example.com) are separate DNS nodes that can point to different servers, CDNs, or redirect rules. Auditing both prevents missed hosts and broken canonicals.",
+    "matrix": [
+      [
+        "Apex 301/308 redirects cleanly to www (or vice versa)",
+        "Standard canonical host configuration for search engines",
+        "Does not guarantee both share the same DNS record type",
+        "Confirm HSTS and TLS certificates cover both hostnames"
+      ],
+      [
+        "Apex and www return different A records or HTML",
+        "Two distinct servers or split-hosting setup",
+        "Causes duplicate indexing if canonical tags disagree",
+        "Inspect HTTP headers and canonical tags on both URLs"
+      ],
+      [
+        "www resolves via CNAME while apex uses ALIAS/A",
+        "Normal RFC-compliant DNS delegation pattern",
+        "Apex cannot legally hold a standard CNAME alongside SOA/NS",
+        "Query A, AAAA, and CNAME separately for each host"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why can www use a CNAME record while the apex domain cannot?",
+        "a": "DNS rules forbid placing a CNAME at the zone apex alongside required SOA and NS records, so providers use A/AAAA records or proprietary ALIAS/ANAME flattening at the apex."
+      },
+      {
+        "q": "How do mismatched apex and www responses hurt SEO?",
+        "a": "If both hostnames return HTTP 200 with conflicting canonicals, search engines split crawl budget and link equity across duplicate URLs instead of consolidating on one canonical host."
+      },
+      {
+        "q": "Should OSINT domain checks inspect both the apex and www?",
+        "a": "Yes. Comparing DNS answers, TLS certificates, and HTTP redirects across both hostnames often reveals legacy servers or misconfigured redirects."
+      }
+    ]
+  },
+  "what-a-dns-a-record-tells-you": {
+    "quickTakeaway": "A DNS A record maps a hostname to one or more IPv4 addresses. On modern websites behind cloud CDNs, an A record identifies the network edge or hosting provider rather than a dedicated private server.",
+    "matrix": [
+      [
+        "A record resolves to Cloudflare, Fastly, or Vercel IP",
+        "Site sits behind a shared anycast CDN or edge proxy",
+        "Does not expose the origin server IP or link unrelated sites",
+        "Check ASN ownership before attributing shared IPs"
+      ],
+      [
+        "Multiple A records returned for one hostname",
+        "Indicates round-robin load balancing or multi-region edge",
+        "Does not mean the domain is compromised or unstable",
+        "Verify all returned IPs belong to the same hosting ASN"
+      ],
+      [
+        "A record points to a dedicated corporate IP block",
+        "Strong infrastructure link to that organization network",
+        "Still verify reverse DNS and TLS cert SANs",
+        "Cross-check ASN registration and WHOIS netblock"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Does sharing an IPv4 A record prove two websites have the same owner?",
+        "a": "Almost never on modern shared hosting or CDNs. Thousands of unrelated domains routinely share the exact same Cloudflare, AWS, or Vercel IPv4 addresses."
+      },
+      {
+        "q": "What is the difference between an A record and an AAAA record?",
+        "a": "An A record maps a hostname to a 32-bit IPv4 address (like 93.184.216.34), whereas an AAAA record maps it to a 128-bit IPv6 address."
+      },
+      {
+        "q": "How should analysts document an A record observation?",
+        "a": "Record the queried hostname, returned IPv4 addresses, TTL value, hosting ASN, and UTC lookup date, because cloud IPs rotate frequently."
+      }
+    ]
+  },
+  "what-a-dns-aaaa-record-tells-you": {
+    "quickTakeaway": "A DNS AAAA record maps a hostname to an IPv6 address. Checking AAAA alongside A records confirms dual-stack reachability and ensures IPv6 traffic routes to the same legitimate CDN or host.",
+    "matrix": [
+      [
+        "AAAA record present matching CDN IPv6 range",
+        "Domain supports modern dual-stack IPv6 connectivity",
+        "Does not change domain ownership or email routing",
+        "Confirm TLS certificate and HTTP response match IPv4"
+      ],
+      [
+        "No AAAA record published for a domain",
+        "Site currently serves traffic over IPv4 only",
+        "Common on legacy hosts and not a security defect by itself",
+        "Verify A record and HTTP/HTTPS availability normally"
+      ],
+      [
+        "Stale AAAA record pointing to an old host after migration",
+        "Causes intermittent failures only for IPv6 visitors",
+        "Easy to miss when testing only from IPv4 networks",
+        "Audit both A and AAAA whenever migrating hosting providers"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why do some websites fail for mobile users when an AAAA record is misconfigured?",
+        "a": "Many mobile carriers prefer IPv6 by default. If a site migrates its IPv4 A record to a new host but forgets to update or remove an old AAAA record, IPv6 visitors hit the dead server."
+      },
+      {
+        "q": "Can an IPv6 AAAA address pinpoint a server street address?",
+        "a": "No. Like IPv4, IPv6 geolocation resolves to the hosting provider or anycast network point of presence rather than a physical office or home."
+      },
+      {
+        "q": "How do you inspect AAAA records quickly?",
+        "a": "Use a DNS lookup tool querying record type AAAA on both the apex domain and www subdomain and compare the owning ASN against the A record."
+      }
+    ]
+  },
+  "how-to-read-a-dns-cname": {
+    "quickTakeaway": "A DNS CNAME record creates an alias from one hostname to another canonical target hostname. Reading CNAME chains reveals third-party SaaS platforms, CDN endpoints, and potential dangling-subdomain risks.",
+    "matrix": [
+      [
+        "Subdomain CNAME pointing to github.io, vercel-dns, or shopify",
+        "Shows which managed SaaS or CDN serves that subdomain",
+        "Does not expose private account credentials or admin emails",
+        "Verify the target service is actively claimed and serving HTTPS"
+      ],
+      [
+        "CNAME pointing to an unclaimed or deleted cloud resource",
+        "Dangling DNS risk that can allow subdomain takeover",
+        "Requires checking whether the target provider rejects claims",
+        "Remove obsolete CNAME records promptly during site audits"
+      ],
+      [
+        "Multi-hop CNAME chain resolving to final A/AAAA",
+        "Common in enterprise CDN and traffic-management setups",
+        "Adds minor DNS lookup latency if overly long",
+        "Follow the chain to the terminal A/AAAA record and ASN"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "What is a dangling CNAME record in security audits?",
+        "a": "A dangling CNAME occurs when a domain points a subdomain to an external cloud or SaaS hostname that was later deleted, potentially letting another party claim that target hostname."
+      },
+      {
+        "q": "Why do verification guides look at CNAME records on subdomains?",
+        "a": "CNAME targets reveal which hosting, helpdesk, newsletter, or e-commerce vendor powers subdomains like docs., status., or shop. without intrusive scanning."
+      },
+      {
+        "q": "Can a hostname have both a CNAME and a TXT record?",
+        "a": "No. Standard DNS specifications prohibit a CNAME record from coexisting with any other record type at the exact same hostname."
+      }
+    ]
+  },
+  "what-mx-priority-means": {
+    "quickTakeaway": "MX (Mail Exchanger) records tell sending mail servers where to deliver email for a domain, and lower priority numbers are tried first. Inspecting MX targets shows which email provider handles a domain inbox.",
+    "matrix": [
+      [
+        "Priority 10 primary MX, priority 20 backup MX",
+        "Senders try priority 10 first and fall back to 20 on failure",
+        "Lower number always means higher preference, not higher number",
+        "Check all listed MX hostnames and their mail provider"
+      ],
+      [
+        "MX pointing to Google Workspace, Microsoft 365, or Proton",
+        "Identifies the hosted mail platform serving the domain",
+        "Does not reveal individual mailbox names or users",
+        "Cross-check SPF and DMARC TXT records for alignment"
+      ],
+      [
+        "Null MX record (0 .)",
+        "Explicitly declares the domain does not accept email",
+        "Good defensive practice for parked or brand-protection domains",
+        "Pair with a strict v=DMARC1; p=reject policy"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "In DNS MX records, is priority 1 higher or lower priority than priority 10?",
+        "a": "Priority 1 is higher preference. Sending mail servers always attempt delivery to the MX record with the lowest numeric priority value first."
+      },
+      {
+        "q": "What does it mean if two MX records share the exact same priority number?",
+        "a": "Equal priority values instruct sending servers to distribute mail randomly across those servers for load balancing."
+      },
+      {
+        "q": "Can a domain send email even if it has no MX record?",
+        "a": "Yes. Outbound mail relies on SPF, DKIM, and DMARC authentication rather than MX records, though receiving bounces requires valid mail routing."
+      }
+    ]
+  },
+  "what-a-dns-ttl-measures": {
+    "quickTakeaway": "DNS TTL (Time To Live) specifies in seconds how long recursive resolvers may cache a DNS answer before querying authoritative nameservers again. Low TTLs aid fast migrations; high TTLs reduce lookup latency.",
+    "matrix": [
+      [
+        "Low TTL (60 to 300 seconds)",
+        "Enables rapid IP failover, CDN routing, or planned migrations",
+        "Not inherently suspicious; standard for cloud and CDN edges",
+        "Recheck later if investigating an active hosting move"
+      ],
+      [
+        "High TTL (3600 to 86400 seconds)",
+        "Reduces DNS query load for stable records like MX or TXT",
+        "Slows down emergency cutovers if an IP must change urgently",
+        "Lower TTL 24 hours ahead of planned DNS migrations"
+      ],
+      [
+        "Decreasing TTL counter across two quick lookups",
+        "Normal countdown of remaining cache time on a recursive resolver",
+        "Does not mean the domain owner is editing records live",
+        "Query the authoritative nameserver directly to see configured TTL"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why does the TTL number drop every time I refresh a DNS lookup?",
+        "a": "Recursive resolvers return the remaining cache lifetime in seconds, so the value counts down toward zero until the resolver refreshes the record from the authoritative nameserver."
+      },
+      {
+        "q": "Does a 60-second TTL mean a domain is using fast-flux malware?",
+        "a": "No. Many mainstream cloud platforms, load balancers, and CDNs default to 60-to-300-second TTLs for traffic management and resilience."
+      },
+      {
+        "q": "How long should you wait for a DNS change to propagate globally?",
+        "a": "Propagation generally completes within the duration of the previous record TTL, though some stubborn ISP resolvers may cache answers slightly longer."
+      }
+    ]
+  },
+  "how-to-read-dns-txt-records": {
+    "quickTakeaway": "DNS TXT records store machine-readable text strings used for email authentication (SPF, DMARC) and third-party domain ownership verification tokens (Google, Microsoft, Stripe, Apple, and more).",
+    "matrix": [
+      [
+        "v=spf1 include:... ~all or -all",
+        "Declares which mail servers are authorized to send for the domain",
+        "Does not replace DKIM or DMARC enforcement",
+        "Check _dmarc.domain TXT record alongside SPF"
+      ],
+      [
+        "google-site-verification or ms= verification token",
+        "Shows past or current ownership verification with that vendor",
+        "Old tokens often remain long after a team stops using a service",
+        "Do not assume every TXT verification token is an active integration"
+      ],
+      [
+        "Multiple v=spf1 TXT records at the apex",
+        "Invalid SPF configuration causing PermError on mail receivers",
+        "Breaks email authentication rather than strengthening it",
+        "Merge all authorized senders into a single v=spf1 record"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Are DNS TXT records publicly visible to anyone on the internet?",
+        "a": "Yes. Anyone can query a domain TXT records, which is why you should never place secrets, passwords, or private API keys inside DNS TXT entries."
+      },
+      {
+        "q": "Why do old SaaS verification TXT records show up in OSINT domain audits?",
+        "a": "Site admins rarely clean up domain-verification strings after testing a tool, leaving historical clues about services evaluated in the past, though stale tokens do not prove current usage."
+      },
+      {
+        "q": "Where is a domain DMARC policy stored in DNS?",
+        "a": "DMARC is published as a TXT record on the _dmarc subdomain (for example, _dmarc.example.com), separate from the apex SPF record."
+      }
+    ]
+  },
+  "what-is-photo-metadata": {
+    "quickTakeaway": "Photo metadata is embedded technical information inside an image file, covering EXIF camera parameters, IPTC captions, and XMP edit history, that travels with original files until stripped on export or upload.",
+    "matrix": [
+      [
+        "Original camera JPEG or HEIC file",
+        "Often contains camera model, lens, capture time, and optional GPS",
+        "Timestamps reflect the device clock, which can be wrong or edited",
+        "Inspect locally in a browser EXIF viewer without uploading"
+      ],
+      [
+        "Image downloaded from major social media platforms",
+        "EXIF and GPS are typically stripped during server re-encoding",
+        "Absence of EXIF is normal and not evidence of tampering",
+        "Verify visual clues, shadows, and earliest upload history instead"
+      ],
+      [
+        "XMP software tag showing Photoshop or Lightroom",
+        "Indicates the file was saved or exported by that editor",
+        "Does not prove deceptive manipulation; routine color/crop edits add it",
+        "Compare against original capture if authenticity is in question"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "What are the three main standards of photo metadata?",
+        "a": "EXIF stores camera and technical capture settings, IPTC stores editorial captions, credits, and copyright, and XMP stores extensible Adobe/editor workflow history."
+      },
+      {
+        "q": "Can photo metadata be edited or forged easily?",
+        "a": "Yes. Free utilities like ExifTool can rewrite dates, camera models, and GPS coordinates in seconds, so EXIF must always be corroborated against visual content."
+      },
+      {
+        "q": "How do you check a photo metadata safely without leaking a private image?",
+        "a": "Use a client-side browser tool such as the MyRecon EXIF viewer so the file is parsed strictly inside your browser memory and never uploaded to a remote server."
+      }
+    ]
+  },
+  "what-exif-gps-coordinates-reveal": {
+    "quickTakeaway": "Embedded EXIF GPS tags record the latitude, longitude, and sometimes altitude reported by a device when a photo was taken. They can expose home or workplace locations when original files are shared directly.",
+    "matrix": [
+      [
+        "Precise GPSLatitude and GPSLongitude in original file",
+        "Shows coordinates reported by the capture device location service",
+        "Can drift indoors or be altered manually before sharing",
+        "Verify coordinates against visible landmarks before relying on them"
+      ],
+      [
+        "Missing GPS tags in a camera photo",
+        "Location tagging was disabled or stripped during export",
+        "Does not prove the photo was taken indoors or scrubbed maliciously",
+        "Note GPS absent without speculating on intent"
+      ],
+      [
+        "Original photo shared via email attachment or cloud link",
+        "Retains full GPS tags unless explicitly cleaned first",
+        "High personal privacy risk for home, school, or travel photos",
+        "Strip EXIF metadata before sharing raw originals publicly"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Do WhatsApp, Instagram, and X strip EXIF GPS coordinates automatically?",
+        "a": "Most major social networks strip EXIF GPS tags when re-encoding standard photo uploads, whereas sending a photo as an uncompressed document, email attachment, or raw download link preserves GPS."
+      },
+      {
+        "q": "How accurate are smartphone EXIF GPS coordinates?",
+        "a": "Outdoors with clear sky, smartphone GPS is often within 5 to 15 meters, while indoor shots or tall urban canyons can drift by tens or hundreds of meters."
+      },
+      {
+        "q": "How can you remove GPS coordinates before sharing a photo?",
+        "a": "Disable camera location tags in phone settings for everyday shots, or run images through a local client-side EXIF remover before posting or emailing."
+      }
+    ]
+  },
+  "why-photo-timestamps-disagree": {
+    "quickTakeaway": "A single photo can carry four different timestamps, filesystem modified time, EXIF DateTimeOriginal, EXIF GPS UTC time, and platform upload time, that legitimately disagree due to time zones, exports, and device clocks.",
+    "matrix": [
+      [
+        "Filesystem Date Modified vs EXIF DateTimeOriginal",
+        "Filesystem time updates whenever a file is copied or downloaded",
+        "Filesystem time almost never reflects when the shutter fired",
+        "Check EXIF DateTimeOriginal and OffsetTimeOriginal first"
+      ],
+      [
+        "Camera clock missing time-zone offset during travel",
+        "Local capture time shifts by several hours relative to UTC",
+        "Not proof of backdating or fabrication",
+        "Cross-check sun angle, shadows, and GPS UTC timestamp if present"
+      ],
+      [
+        "Social media upload date vs EXIF capture date",
+        "Users routinely upload older photos days or years later",
+        "Upload date only proves the image existed by that time",
+        "Treat upload time strictly as an upper bound on capture date"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Which timestamp inside a photo file is most reliable for capture time?",
+        "a": "When intact on an unedited original, EXIF DateTimeOriginal paired with OffsetTimeOriginal (and GPSTimeStamp in UTC if present) is the closest indicator, though it still depends on the camera clock."
+      },
+      {
+        "q": "Why does downloading a photo change its creation date on my computer?",
+        "a": "Operating systems stamp newly downloaded files with the current local download time, overwriting filesystem creation metadata while leaving internal EXIF fields unchanged unless re-encoded."
+      },
+      {
+        "q": "Can shadows or weather confirm a disputed photo timestamp?",
+        "a": "Yes. Comparing shadow directions, sun elevation, and historical weather archives against the claimed date and location provides independent physical corroboration."
+      }
+    ]
+  },
+  "what-image-orientation-metadata-does": {
+    "quickTakeaway": "The EXIF Orientation tag (values 1 through 8) tells image viewers how to rotate raw sensor pixels for display. Stripping metadata without baking in rotation causes sideways photos and reveals how a file was processed.",
+    "matrix": [
+      [
+        "Orientation tag 6 or 8 on an unrotated sensor capture",
+        "Indicates a portrait smartphone shot stored in landscape sensor order",
+        "Normal camera behavior, not a sign of image editing",
+        "Ensure tools apply rotation before stripping EXIF tags"
+      ],
+      [
+        "Orientation tag 1 after export or social download",
+        "Pixels were rotated into display order during re-encoding",
+        "Confirms the file passed through an export or compression pipeline",
+        "Note that the file is a processed derivative, not raw camera output"
+      ],
+      [
+        "Thumbnail orientation disagrees with main image",
+        "Suggests an editor rotated the main image without updating thumbnail",
+        "Requires inspecting both pixel buffers carefully",
+        "Document the discrepancy without jumping to conclusions"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why do photos sometimes appear sideways after removing EXIF metadata?",
+        "a": "If a metadata stripper deletes the EXIF Orientation tag without physically rotating the pixel grid first, browsers and viewers fall back to raw landscape sensor orientation."
+      },
+      {
+        "q": "What do EXIF orientation values 1, 3, 6, and 8 mean?",
+        "a": "1 is normal horizontal, 3 is rotated 180 degrees, 6 is rotated 90 degrees clockwise, and 8 is rotated 270 degrees clockwise (90 counter-clockwise)."
+      },
+      {
+        "q": "Does an orientation tag of 1 mean a photo was edited?",
+        "a": "Not necessarily: landscape shots naturally carry orientation 1, as do files re-encoded by modern messaging apps and web export pipelines."
+      }
+    ]
+  },
+  "how-thumbnails-affect-image-review": {
+    "quickTakeaway": "Some JPEG files embed a small EXIF preview thumbnail alongside the full image. If a tool crops or redacts the main image without regenerating the embedded thumbnail, the old uncropped preview can leak sensitive details.",
+    "matrix": [
+      [
+        "Embedded EXIF thumbnail matches main image",
+        "Consistent original camera output or clean editor export",
+        "Still check whether the thumbnail carries extra resolution or context",
+        "Strip embedded thumbnails when cleaning photos for privacy"
+      ],
+      [
+        "Thumbnail shows uncropped or unredacted version of main image",
+        "Classic leaky-crop artifact from older editing software",
+        "Exposes faces, documents, or backgrounds you intended to hide",
+        "Re-export as a clean flattened file and verify zero thumbnail remains"
+      ],
+      [
+        "No embedded thumbnail present",
+        "Common in PNGs, WebPs, and modern social-media re-encodes",
+        "Normal and does not indicate suspicious tampering",
+        "Focus verification on the main visible image and provenance"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "How can an embedded JPEG thumbnail leak cropped-out information?",
+        "a": "Certain older image editors modify only the main JPEG pixel stream when cropping or masking, leaving the original full-frame EXIF thumbnail untouched inside the file header."
+      },
+      {
+        "q": "How do you prevent thumbnail privacy leaks when sharing screenshots or photos?",
+        "a": "Export through a metadata cleaner or browser EXIF remover that strips all APP1/EXIF segments including embedded thumbnails before publishing."
+      },
+      {
+        "q": "Do PNG screenshots contain EXIF thumbnails?",
+        "a": "Standard PNG screenshots rarely embed EXIF thumbnails, though some screenshot tools store software version, DPI, or color profile chunks worth checking."
+      }
+    ]
+  },
+  "how-to-review-photo-captions-for-privacy": {
+    "quickTakeaway": "Stripping EXIF metadata does not protect privacy if the visible caption, alt text, filename, or IPTC description still reveals a home neighborhood, school name, real-time travel absence, or bystander identity.",
+    "matrix": [
+      [
+        "Real-time caption announcing travel away from home",
+        "Tells public viewers a residence may be unattended",
+        "Remains visible to search engines even after EXIF removal",
+        "Delay travel posts until returning home"
+      ],
+      [
+        "Caption naming a local cafe, gym, or recurring routine",
+        "Builds a predictable pattern-of-life trail over multiple posts",
+        "Small clues combine across posts into precise geolocation",
+        "Avoid naming daily routine locations on public accounts"
+      ],
+      [
+        "IPTC Description or Keywords embedded in exported photo",
+        "Travels inside file metadata even when EXIF GPS is off",
+        "Indexable by photo galleries and search engines",
+        "Inspect and clear IPTC/XMP caption fields before publishing"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why do privacy audits check captions alongside EXIF metadata?",
+        "a": "Most people remember to strip GPS tags yet accidentally type the exact venue, neighborhood, coworker name, or date right into the caption or alt text."
+      },
+      {
+        "q": "Are photo captions searchable on Google?",
+        "a": "Yes. Public captions, alt text, and hashtags on indexed social and blog pages are routinely crawled by search engines and AI retrievers."
+      },
+      {
+        "q": "What quick check should you run before posting a public photo?",
+        "a": "Review the visible background, the filename, the caption, tagged accounts, and embedded EXIF/IPTC fields as one combined privacy pass."
+      }
+    ]
+  },
+  "why-a-screenshot-can-still-reveal-location": {
+    "quickTakeaway": "Even though screenshots carry no camera GPS tags, visual cues inside the frame, browser tabs, local weather widgets, clock time zones, language settings, Wi-Fi names, and map pins, frequently disclose location and identity.",
+    "matrix": [
+      [
+        "OS status bar showing local time, carrier, or Wi-Fi SSID",
+        "Narrows country, time zone, or specific workplace/venue network",
+        "Often overlooked when taking a quick full-screen capture",
+        "Crop out the top status bar and taskbar before sharing"
+      ],
+      [
+        "Open browser bookmarks, tabs, or autocomplete bar",
+        "Exposes private portals, local schools, or employer domains",
+        "Can link an anonymous handle directly to a real-world identity",
+        "Capture inside a clean incognito window cropped to the page"
+      ],
+      [
+        "Background street signs, transit maps, or regional power outlets",
+        "Enables visual geolocation without any file metadata",
+        "Permanently visible once shared publicly",
+        "Review the entire frame perimeter before publishing"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Do screenshots contain EXIF GPS coordinates?",
+        "a": "No. Operating systems do not embed GPS coordinates in standard screenshots, which gives many users a false sense of anonymity while visual clues remain in plain sight."
+      },
+      {
+        "q": "What visual details in screenshots most often leak personal information?",
+        "a": "Mobile carrier names, local time, open browser tabs, logged-in profile avatars in the corner, notification banners, and local weather widgets."
+      },
+      {
+        "q": "What is the safest way to take a screenshot for a public guide or report?",
+        "a": "Use a clean guest or private browser window, hide the bookmarks bar, crop tightly to the relevant element, and redact any personal identifiers with solid opaque boxes."
+      }
+    ]
+  },
+  "how-to-check-a-resized-photo-export": {
+    "quickTakeaway": "Resized and compressed image exports lose sensor dimensions, original EXIF blocks, and fine pixel detail. Checking pixel dimensions and compression artifacts tells you whether you are inspecting an original capture or a derivative copy.",
+    "matrix": [
+      [
+        "Standard social-media width (e.g., 1080px, 1200px, 2048px)",
+        "Strong indicator of platform resizing and recompression",
+        "Cannot be treated as an untouched camera original",
+        "Search for a higher-resolution primary upload if verifying details"
+      ],
+      [
+        "Full native sensor resolution (e.g., 4032x3024) + intact EXIF",
+        "Consistent with an original or lightly handled camera export",
+        "Still check for edits or metadata rewriting",
+        "Preserve a read-only hash of the original before reviewing"
+      ],
+      [
+        "Heavy JPEG blocking around text or edges",
+        "Shows repeated re-saving or messaging-app compression",
+        "Does not by itself prove intentional image manipulation",
+        "Avoid reading compression artifacts as proof of forgery"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why does resizing a photo usually erase its EXIF metadata?",
+        "a": "Most web platforms and quick export pipelines decode the image into raw pixels, scale it down, and re-encode a fresh JPEG or WebP without copying the original EXIF headers."
+      },
+      {
+        "q": "Can compression artifacts alone prove a photo was photoshopped?",
+        "a": "No. Double compression happens naturally whenever a legitimate photo is saved, uploaded to social media, and downloaded again."
+      },
+      {
+        "q": "How do you tell if an image was scaled down from a smartphone original?",
+        "a": "Compare its pixel dimensions against typical native camera ratios (such as 4032x3024) and check whether standard platform widths like 1080px or 2048px appear."
+      }
+    ]
+  },
+  "how-to-describe-missing-exif-data": {
+    "quickTakeaway": "Missing EXIF metadata is the default state of almost every image downloaded from the web or messaging apps. Accurate reporting states that metadata was absent without implying concealment or tampering.",
+    "matrix": [
+      [
+        "Zero EXIF tags on an image saved from a social network",
+        "Expected result of normal platform stripping",
+        "Never evidence of forgery, deception, or deliberate scrubbing",
+        "Log as no EXIF present (consistent with web re-encoding)"
+      ],
+      [
+        "Zero EXIF tags on a file claimed to be straight from camera",
+        "Notable mismatch with the claimed provenance",
+        "Could still result from accidental sharing through a chat app",
+        "Ask for the original file transfer method before drawing conclusions"
+      ],
+      [
+        "Partial EXIF with only color profile or software tag",
+        "Common output of screenshot utilities and web export tools",
+        "Does not prove camera origin or capture date",
+        "Record the exact remaining fields transparently"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Does missing EXIF data mean someone deliberately hid a photo location?",
+        "a": "No. Major social networks, chat apps, and CMS pipelines automatically strip EXIF metadata from billions of ordinary uploads every day."
+      },
+      {
+        "q": "How should an OSINT report phrase the absence of EXIF metadata?",
+        "a": "Write neutrally: \"No EXIF metadata was present in the inspected copy, which is consistent with standard web or messaging-app export.\""
+      },
+      {
+        "q": "How can you verify a photo when EXIF metadata is absent?",
+        "a": "Use reverse image search to find the earliest public appearance, inspect visual landmarks and lighting, and verify the publishing source credibility."
+      }
+    ]
+  },
+  "what-a-photo-filename-can-disclose": {
+    "quickTakeaway": "Default camera and screenshot filenames often encode the capture date, local time, device ecosystem, or sequence number, even after all internal EXIF metadata has been stripped.",
+    "matrix": [
+      [
+        "PXL_20261104_142210123.jpg or IMG_20261104_142210.jpg",
+        "Encodes Pixel/Android capture date and UTC or local time",
+        "Filename can be renamed manually by anyone",
+        "Treat filename timestamps as secondary clues to corroborate"
+      ],
+      [
+        "IMG_4821.HEIC or DSC04821.JPG",
+        "Suggests Apple iOS or Sony/Nikon camera naming convention",
+        "Cannot identify a specific individual device or owner",
+        "Rename files to neutral slugs before publishing publicly"
+      ],
+      [
+        "Screenshot 2026-11-04 at 9.15.22 AM.png",
+        "Reveals macOS screenshot format and local clock time",
+        "Reveals OS environment and local time zone habits",
+        "Strip dates and personal project labels from public filenames"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Does removing EXIF metadata also clean the photo filename?",
+        "a": "No. Metadata tools edit bytes inside the file while leaving the operating system filename intact. Always rename files manually before uploading if the name holds dates or private notes."
+      },
+      {
+        "q": "What can default smartphone filenames reveal?",
+        "a": "Depending on the phone maker, filenames may encode exact capture timestamps, burst sequence counts, whether portrait or night mode was used, and the device ecosystem."
+      },
+      {
+        "q": "Are photo filenames reliable forensic proof of capture date?",
+        "a": "No. Anyone can rename a file in two seconds, so filename patterns are only soft supporting signals unless corroborated by independent evidence."
+      }
+    ]
+  },
+  "why-keep-a-photo-original-and-a-sharing-copy": {
+    "quickTakeaway": "Maintaining an untouched archival original alongside a stripped sharing copy preserves verifiable provenance for future disputes while protecting your privacy whenever you post or email images publicly.",
+    "matrix": [
+      [
+        "Private read-only original file",
+        "Retains full resolution, original EXIF, and cryptographic hash",
+        "Must never be uploaded directly to public forums or untrusted sites",
+        "Store in encrypted personal backup or case archive"
+      ],
+      [
+        "Metadata-stripped public sharing copy",
+        "Safe for blogs, social media, and external reports",
+        "Loses forensic capture headers by design",
+        "Verify zero GPS or IPTC tags remain before distribution"
+      ],
+      [
+        "Overwriting the only copy with a cropped/stripped edit",
+        "Irreversibly destroys original context and verification trail",
+        "Makes later authenticity disputes hard to resolve",
+        "Always export to a new filename rather than saving over originals"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why should journalists and researchers keep untouched original photos?",
+        "a": "If a published image authenticity or timeline is challenged later, having the unedited original file and its SHA-256 hash lets editors verify provenance cleanly."
+      },
+      {
+        "q": "What is the simplest two-folder workflow for safe photo handling?",
+        "a": "Keep raw captures in a private originals folder and export cleaned, renamed, metadata-free copies into a separate publish folder before uploading anywhere."
+      },
+      {
+        "q": "Does stripping metadata reduce visual image quality?",
+        "a": "Lossless EXIF removal strips only header bytes and leaves image pixels identical, whereas re-saving as a compressed JPEG can slightly soften detail."
+      }
+    ]
+  },
+  "how-to-compare-two-photo-exports": {
+    "quickTakeaway": "Comparing two versions of the same image, checking file hashes, pixel dimensions, metadata blocks, and visual crops, determines which copy is closer to the original source and what changed between them.",
+    "matrix": [
+      [
+        "Identical SHA-256 hashes",
+        "Bit-for-bit identical files with zero modifications",
+        "Does not explain where the file originally came from",
+        "Log the hash as a single canonical artifact"
+      ],
+      [
+        "Different hashes, wider crop and higher resolution on Copy A",
+        "Copy A is closer to the original capture than Copy B",
+        "Copy B may simply be a routine social-media crop",
+        "Use the widest, highest-resolution copy for visual verification"
+      ],
+      [
+        "Altered text, removed object, or cloned pixels between copies",
+        "Confirms substantive visual editing occurred between versions",
+        "Does not identify which copy is authentic without earliest provenance",
+        "Trace both copies back to the earliest dated primary publication"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why do two visually identical photos often have completely different SHA-256 hashes?",
+        "a": "Changing a single metadata byte, re-encoding JPEG compression, or resizing by one pixel completely changes a cryptographic hash even when the picture looks identical to the eye."
+      },
+      {
+        "q": "How do you identify which copy of an image is closer to the original?",
+        "a": "Look for larger native pixel dimensions, a wider uncropped field of view, intact camera EXIF headers, less compression noise, and an earlier publication timestamp."
+      },
+      {
+        "q": "What tools help compare two image exports locally?",
+        "a": "Check file dimensions and metadata in a client-side EXIF viewer, compute SHA-256 hashes locally, and inspect side-by-side crops at 100% zoom."
+      }
+    ]
+  },
+  "what-is-an-email-header": {
+    "quickTakeaway": "An email header is the hidden routing and authentication block prepended to every message as it travels between mail servers. Reading raw headers verifies the real sending infrastructure behind a displayed sender name.",
+    "matrix": [
+      [
+        "Authentication-Results header from your receiving provider",
+        "Shows live SPF, DKIM, and DMARC pass/fail verdicts at delivery",
+        "Only trustworthy when stamped by your own receiving mail server",
+        "Read the topmost Authentication-Results block first"
+      ],
+      [
+        "Received hop chain (read bottom to top)",
+        "Traces server-to-server relay path and delivery timestamps",
+        "Earliest hops below your provider can be forged by spammers",
+        "Anchor on the boundary hop accepted by your own mail server"
+      ],
+      [
+        "Display From header alone",
+        "Easily spoofed without DMARC enforcement",
+        "Never sufficient by itself to verify sender authenticity",
+        "Cross-check From domain against DKIM d= and SPF domains"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Where do you find the raw email header in Gmail or Outlook?",
+        "a": "In Gmail, open the message menu and choose Show original. In Outlook web, choose View > View message source. Paste only the header block into an analyzer."
+      },
+      {
+        "q": "Is it safe to paste an email header into a browser analyzer?",
+        "a": "Prefer a client-side analyzer like the MyRecon email header analyzer that parses headers locally in your browser without sending your private email addresses or routing details to a server."
+      },
+      {
+        "q": "Why do email headers list Received lines in reverse chronological order?",
+        "a": "Each mail server prepends its own Received line to the top of the message, so the newest hop sits at the top and the original sending hop sits near the bottom."
+      }
+    ]
+  },
+  "from-versus-reply-to-in-email": {
+    "quickTakeaway": "The From header shows who claims to have sent a message, while Reply-To controls where your response actually goes. A mismatch between a trusted brand From domain and a free-webmail Reply-To is a classic phishing indicator.",
+    "matrix": [
+      [
+        "From matches official domain, Reply-To is unrelated free webmail",
+        "Strong phishing or business-email-compromise red flag",
+        "Rarely legitimate for small newsletters using personal inboxes",
+        "Verify out-of-band before replying or sending sensitive data"
+      ],
+      [
+        "From is no-reply@company.com, Reply-To is support@company.com",
+        "Normal corporate routing within the same organizational domain",
+        "Still confirm DKIM and DMARC pass for company.com",
+        "Check Authentication-Results to confirm domain alignment"
+      ],
+      [
+        "Reply-To omitted from headers",
+        "Replies default straight back to the From address",
+        "Does not prove From is authentic without SPF/DKIM/DMARC",
+        "Inspect full authentication headers before trusting urgent requests"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why do attackers use a different Reply-To address in phishing emails?",
+        "a": "When an attacker spoofs or compromises a sending service, setting Reply-To to an attacker-controlled inbox redirects victim replies away from the legitimate organization."
+      },
+      {
+        "q": "Does DMARC validate the Reply-To header?",
+        "a": "No. DMARC checks alignment strictly against the visible From header domain, not the Reply-To address, which is why inspecting Reply-To manually remains important."
+      },
+      {
+        "q": "When is a mismatched Reply-To address completely legitimate?",
+        "a": "Helpdesk platforms, ticketing systems, event tools, and newsletters often send from an automated address while routing replies to a support or coordinator mailbox."
+      }
+    ]
+  },
+  "what-a-message-id-means": {
+    "quickTakeaway": "The Message-ID header assigns a globally unique identifier to an email (formatted like unique-string@sending-host) used for threading replies and tracking mail logs across servers.",
+    "matrix": [
+      [
+        "Message-ID domain matches the claimed mail platform (e.g., mail.gmail.com)",
+        "Consistent with normal client or ESP message generation",
+        "Can be custom-formatted by sending software or relays",
+        "Corroborate with Received hops and DKIM d= domain"
+      ],
+      [
+        "Message-ID domain conflicts with claimed corporate sender",
+        "Indicates third-party bulk mailer, CRM, or potential spoof",
+        "Legitimate marketing tools frequently stamp their own domain",
+        "Check whether DKIM and SPF authorize that third-party mailer"
+      ],
+      [
+        "Missing or malformed Message-ID header",
+        "Common in misconfigured scripts or low-effort spam tools",
+        "Not standalone proof of malice, but warrants closer inspection",
+        "Inspect SPF, DKIM, DMARC, and Received timestamps"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Can a Message-ID header identify the exact person who sent an email?",
+        "a": "No. A Message-ID identifies the message instance and usually names the generating mail server or ESP domain, not a private individual identity."
+      },
+      {
+        "q": "Why do email clients need the Message-ID header?",
+        "a": "Email clients reference Message-ID inside In-Reply-To and References headers to group replies into threaded conversations."
+      },
+      {
+        "q": "Can an attacker forge a Message-ID header?",
+        "a": "Yes. The sending client or script can insert any string as the Message-ID, though reputable receiving providers still record their own verified delivery hops above it."
+      }
+    ]
+  },
+  "how-to-read-received-timestamps": {
+    "quickTakeaway": "Reading Received header timestamps from bottom to top traces how many seconds an email spent at each mail relay and exposes delivery delays, time-zone offsets, or forged pre-delivery hops.",
+    "matrix": [
+      [
+        "Consistent UTC progression bottom to top within seconds",
+        "Normal healthy SMTP handoff across mail relays",
+        "Remember each hop displays that server local time-zone offset",
+        "Normalize every hop to UTC before measuring delays"
+      ],
+      [
+        "Multi-minute or multi-hour gap between two hops",
+        "Indicates greylisting, spam-filter queuing, or deferred retry",
+        "Common during high load and not proof of tampering",
+        "Identify which server accepted the message after the delay"
+      ],
+      [
+        "Bottom hop timestamp later than top receiving server timestamp",
+        "Clock skew on a relay or forged fake Received line",
+        "Never trust hops below the first server you control",
+        "Anchor timeline analysis on your receiving provider edge hop"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why do Received timestamps sometimes appear to go backward in time?",
+        "a": "Usually because two mail servers have slightly skewed system clocks or display different local time-zone offsets (like -0500 vs +0530). Converting all hops to UTC resolves apparent jumps."
+      },
+      {
+        "q": "Which Received hop is the most trustworthy in an email header?",
+        "a": "The topmost Received line stamped by your own receiving mail provider (such as Google or Microsoft) is the boundary you can trust; anything below it could have been injected prior to delivery."
+      },
+      {
+        "q": "Do Received headers always expose the sender home IP address?",
+        "a": "No. Modern webmail providers like Gmail, Outlook, and Proton omit the sender residential IP address from outbound Received headers for user privacy."
+      }
+    ]
+  },
+  "what-spf-evaluates-in-email": {
+    "quickTakeaway": "SPF (Sender Policy Framework) checks whether the IP address of the sending mail server is authorized in the DNS TXT record of the hidden Return-Path (envelope sender) domain, not the visible From address.",
+    "matrix": [
+      [
+        "spf=pass on Return-Path matching visible From domain",
+        "Sending server IP was authorized for that envelope domain",
+        "Does not protect message body integrity during transit",
+        "Verify DKIM and DMARC alignment alongside SPF"
+      ],
+      [
+        "spf=pass on unrelated third-party Return-Path domain",
+        "SPF passed for the attacker or ESP envelope, not the visible From",
+        "Fails DMARC SPF alignment against the visible From domain",
+        "Check whether DMARC passed via DKIM instead"
+      ],
+      [
+        "spf=softfail or spf=fail after email forwarding",
+        "Forwarding server IP is not listed in original sender SPF",
+        "Very common false-failure on forwarded mail or mailing lists",
+        "Check if the DKIM signature survived forwarding intact"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why can SPF pass even on a spoofed phishing email?",
+        "a": "SPF validates the hidden Return-Path (envelope) domain rather than the visible From header. Without DMARC alignment, an attacker can pass SPF using their own domain while spoofing another visible From address."
+      },
+      {
+        "q": "What is the difference between ~all (softfail) and -all (hardfail) in SPF?",
+        "a": "Softfail (~all) marks unauthorized IPs as suspicious without demanding immediate rejection, whereas hardfail (-all) signals stricter rejection policy, especially when paired with DMARC."
+      },
+      {
+        "q": "Why does email forwarding break SPF?",
+        "a": "When a server forwards mail, the receiving server sees the forwarder IP address, which is not listed in the original sender SPF record. DKIM or ARC is needed to preserve authentication across forwards."
+      }
+    ]
+  },
+  "what-dkim-signing-domains-mean": {
+    "quickTakeaway": "DKIM adds a cryptographic signature verified against a public key published in DNS at selector._domainkey.domain. Inspecting the d= signing domain confirms which domain cryptographically vouched for the message headers and body.",
+    "matrix": [
+      [
+        "dkim=pass with d= matching the visible From domain",
+        "Message headers and body were signed by that domain key and unaltered",
+        "Confirms domain authorization, not whether the account itself was compromised",
+        "Confirm DMARC pass and inspect links before trusting"
+      ],
+      [
+        "dkim=pass with d= belonging to a third-party ESP",
+        "Signed by the email delivery vendor rather than the brand domain",
+        "Does not satisfy DMARC DKIM alignment for the brand From domain",
+        "Check whether the brand also publishes an aligned DKIM or SPF record"
+      ],
+      [
+        "dkim=fail (body hash did not verify)",
+        "Message content was altered in transit by a relay or mailing list",
+        "Often caused by mailing-list footers or antivirus banners",
+        "Inspect ARC headers and Received path to see where modification occurred"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "What do the d= and s= tags mean inside a DKIM-Signature header?",
+        "a": "The d= tag names the signing domain, and the s= tag names the selector used to fetch the public key from DNS at s._domainkey.d."
+      },
+      {
+        "q": "Can a legitimate email have more than one DKIM signature?",
+        "a": "Yes. Messages sent through platforms like SendGrid, Mailchimp, or Google Workspace commonly carry both the sender custom domain signature and the provider own signature."
+      },
+      {
+        "q": "Does a passing DKIM signature guarantee an email is not phishing?",
+        "a": "No. A compromised mailbox or an attacker using their own lookalike domain can send messages with valid DKIM signatures. Always verify the exact domain spelling and request context."
+      }
+    ]
+  },
+  "what-dmarc-alignment-means": {
+    "quickTakeaway": "DMARC ties SPF and DKIM to the visible From header that humans actually see. Alignment passes only when the authenticated SPF Return-Path or DKIM d= domain matches the visible From domain under relaxed or strict rules.",
+    "matrix": [
+      [
+        "dmarc=pass (aligned via SPF, DKIM, or both)",
+        "Authenticated domain matches the visible From domain",
+        "Does not stop lookalike domains (e.g., examp1e.com) or hacked accounts",
+        "Verify exact From domain spelling and Reply-To address"
+      ],
+      [
+        "dmarc=fail with p=none policy",
+        "Spoofing or misconfiguration detected, but domain is monitor-only",
+        "Allows unauthenticated mail into inboxes unless spam filters block it",
+        "Domain owners should progress from p=none to p=quarantine or p=reject"
+      ],
+      [
+        "dmarc=fail with p=reject policy",
+        "Domain owner explicitly instructs receivers to reject unaligned mail",
+        "Strongest anti-spoofing posture for visible From protection",
+        "Investigate forwarding or misconfigured SaaS senders if legitimate mail fails"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between relaxed and strict DMARC alignment?",
+        "a": "Relaxed alignment (default) allows subdomains like mail.example.com to align with example.com, whereas strict alignment requires an exact hostname match."
+      },
+      {
+        "q": "Do both SPF and DKIM need to align for DMARC to pass?",
+        "a": "No. DMARC passes as long as at least one of SPF or DKIM both authenticates and aligns with the visible From domain."
+      },
+      {
+        "q": "Why should organizations check their own _dmarc TXT record during security audits?",
+        "a": "A missing DMARC record or permanent p=none policy lets attackers spoof your exact domain in phishing campaigns targeting customers and employees."
+      }
+    ]
+  },
+  "how-forwarded-mail-changes-header-interpretation": {
+    "quickTakeaway": "Automatic forwarding and mailing lists add new Received hops, routinely break SPF, and sometimes modify message bodies enough to invalidate DKIM, making ARC headers and DKIM alignment essential when auditing forwarded mail.",
+    "matrix": [
+      [
+        "spf=fail + dkim=pass on a forwarded message",
+        "Classic clean forward where DKIM survived untouched",
+        "DMARC still passes through aligned DKIM",
+        "Confirm the forwarding hop in Received headers"
+      ],
+      [
+        "spf=fail + dkim=fail + arc=pass",
+        "Intermediate forwarder modified headers/body after verifying original mail",
+        "ARC reports what an earlier trusted hop observed, depending on trust chain",
+        "Inspect Authentication-Results and ARC-Authentication-Results together"
+      ],
+      [
+        "Manual user forward (Fwd: in subject)",
+        "Creates a brand-new email sent from the forwarder mailbox",
+        "Original sender raw headers are stripped by the forwarding client",
+        "Request the original message attached as an .eml file for header analysis"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why can you not analyze the original sender headers from a manually forwarded email?",
+        "a": "Clicking Forward in Gmail or Outlook creates a brand-new message with your own headers and copies only a text summary of the original. Ask for the original message as an .eml attachment instead."
+      },
+      {
+        "q": "What is ARC (Authenticated Received Chain) in email headers?",
+        "a": "ARC lets trusted intermediary servers such as mailing lists or forwarding services cryptographically preserve the original SPF, DKIM, and DMARC verdicts observed before forwarding."
+      },
+      {
+        "q": "How do you spot an automatic forwarding rule in raw headers?",
+        "a": "Look for extra Received hops through an intermediate mailbox provider, X-Forwarded-To or Delivered-To headers, and an SPF failure paired with an intact original DKIM signature."
+      }
+    ]
+  },
+  "what-search-snippets-can-leave-out": {
+    "quickTakeaway": "Search engine snippets are stitched excerpts from cached crawls that routinely omit surrounding negations, dates, corrections, or page deletions. Never cite a search snippet without opening the live destination page.",
+    "matrix": [
+      [
+        "Snippet shows two keywords near each other separated by ...",
+        "Ellipsis hides paragraphs that may separate unrelated sections",
+        "Frequently creates false links between names on directory pages",
+        "Open the live page and search for both terms in context"
+      ],
+      [
+        "Snippet displays text no longer on the live page",
+        "Search index is serving a stale cached version",
+        "Does not prove the publisher still stands by that statement",
+        "Compare the live URL against dated public web archives"
+      ],
+      [
+        "Snippet date conflicts with article body date",
+        "Crawler picked up a sidebar comment or template update date",
+        "Unreliable for constructing an incident timeline",
+        "Verify the actual publication and event dates inside the article"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Why can a Google search snippet link two unrelated people together?",
+        "a": "Search engines stitch non-adjacent sentences around your query terms using ellipses, which can pull a name from one directory row next to an address or title from another row."
+      },
+      {
+        "q": "How long can deleted page text linger in search snippets?",
+        "a": "Depending on crawl frequency, outdated snippets can persist for days or weeks until Googlebot recrawls the 404/410 status or the site owner submits a removal request."
+      },
+      {
+        "q": "Should OSINT notes ever cite a search-results page URL as a source?",
+        "a": "No. Search results change constantly by region and time. Always open and cite the underlying primary destination URL or a dated web archive capture."
+      }
+    ]
+  },
+  "how-to-document-a-broken-source-link": {
+    "quickTakeaway": "When a cited public URL returns 404, 410, or redirects to an unrelated domain, document the exact HTTP status, observation date, and any verifiable archived snapshot rather than silently deleting the trail.",
+    "matrix": [
+      [
+        "Original URL returns 404, dated archive snapshot exists",
+        "Confirms what the page published on the archived capture date",
+        "Does not confirm why the page was later removed",
+        "Cite both the original URL (noted offline) and the archive URL"
+      ],
+      [
+        "Original URL redirects to a parked or unrelated domain",
+        "Indicates domain expiration or ownership change",
+        "Current destination must not be attributed to the original publisher",
+        "Mark the original link defunct and rely only on pre-expiry archives"
+      ],
+      [
+        "Original URL returns 404 with zero archive captures",
+        "Claim cannot currently be verified from that link",
+        "Cannot be presented as confirmed live evidence",
+        "Flag the reference as unverified/unavailable in the audit log"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between HTTP 404 and HTTP 410 on a broken source link?",
+        "a": "HTTP 404 means the resource was not found at that path, whereas HTTP 410 explicitly signals the publisher intentionally and permanently removed the page."
+      },
+      {
+        "q": "Why should you keep broken source URLs in an audit log instead of erasing them?",
+        "a": "Preserving the original URL with its offline status and check date shows reviewers you actually tested the citation and allows future lookup in archives."
+      },
+      {
+        "q": "How do you prevent link rot in ongoing OSINT documentation?",
+        "a": "Record the canonical URL, UTC observation timestamp, and a public web archive capture URL at the moment you first verify a volatile page."
+      }
+    ]
+  },
+  "what-a-public-web-archive-can-establish": {
+    "quickTakeaway": "Public web archives such as the Wayback Machine provide dated snapshots showing what a URL served at a specific capture time, useful for proving prior publication, tracking edits, and detecting recycled domains.",
+    "matrix": [
+      [
+        "Dated archive capture showing exact claim on official domain",
+        "Establishes the text appeared at that URL on the capture date",
+        "Does not prove how long before or after the text remained live",
+        "Inspect neighboring capture dates to bound the visibility window"
+      ],
+      [
+        "No archive capture exists for a URL on a given date",
+        "Archive crawlers simply did not snapshot that URL then",
+        "Never proof that a page did not exist on that date",
+        "Look for independent contemporary citations or other archives"
+      ],
+      [
+        "Broken images or missing JS widgets inside an archive capture",
+        "Normal limitation of static crawler archiving",
+        "Does not indicate page tampering or deliberate deletion",
+        "Inspect the raw archived HTML source when layout renders poorly"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "Can a Wayback Machine snapshot prove when a webpage was first created?",
+        "a": "No. The earliest snapshot only proves the page existed by that date; it may have been online for months before an archive crawler first visited it."
+      },
+      {
+        "q": "How do web archives help detect domain ownership changes?",
+        "a": "Browsing captures across multiple years reveals sudden topic shifts, language changes, or parking pages that signal an expired domain was bought by a new owner."
+      },
+      {
+        "q": "Why do some websites not appear in public web archives at all?",
+        "a": "Pages behind login walls, dynamic client-side apps, or sites with archival exclusions or low inbound links may never be captured by public archive crawlers."
+      }
+    ]
+  },
+  "how-to-evaluate-a-public-dataset-s-coverage": {
+    "quickTakeaway": "Every public OSINT or breach dataset has inclusion rules, collection dates, and blind spots. Reading the methodology before querying prevents mistaking a partial sample for universal coverage.",
+    "matrix": [
+      [
+        "Documented scope, date range, and sampling method",
+        "Lets analysts state exact bounds on what results represent",
+        "Does not extend beyond the listed platforms or timeframe",
+        "Cite dataset version, date range, and inclusion criteria"
+      ],
+      [
+        "Zero results for an identifier in a public dataset",
+        "Identifier was absent from that specific indexed collection",
+        "Never proves total absence across the entire internet",
+        "Note dataset boundaries alongside the negative finding"
+      ],
+      [
+        "Undocumented scraped dataset with unknown provenance",
+        "High risk of stale, duplicated, or misattributed rows",
+        "Unsuitable as standalone proof in formal reporting",
+        "Corroborate every lead directly against live primary sources"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "What four questions should you ask before relying on a public OSINT dataset?",
+        "a": "Ask what sources were included, when the data was collected, how duplicates or false positives were filtered, and what major platforms or regions were excluded."
+      },
+      {
+        "q": "Why can two breach checkers report different breach counts for the same email?",
+        "a": "Each service applies different verification thresholds for combo lists, infostealer logs, and unverified leaks, so their indexed catalogues intentionally differ."
+      },
+      {
+        "q": "How should you cite a public dataset in a research report?",
+        "a": "Include the dataset name, publisher, release or query date, exact CSV or URL reference, and a one-sentence summary of its scope limitations."
+      }
+    ]
+  },
+  "how-to-hand-off-an-osint-finding": {
+    "quickTakeaway": "A reproducible OSINT handoff packages the exact research question, primary source URLs, UTC timestamps, access states, and clear boundaries between verified facts and open leads so the next reviewer can verify everything independently.",
+    "matrix": [
+      [
+        "Structured evidence table with URL, UTC date, and status",
+        "Allows rapid independent verification by editors or legal teams",
+        "Still requires keeping private working notes properly secured",
+        "Include both confirmed hits and inconclusive/blocked checks"
+      ],
+      [
+        "Narrative summary mixing confirmed facts and speculation",
+        "Risks downstream readers repeating unverified leads as truth",
+        "Hard to audit or update when one link changes",
+        "Separate Direct Observations from Open Questions clearly"
+      ],
+      [
+        "Raw unredacted screenshots with analyst tabs visible",
+        "Leaks bystander data and internal workspace details",
+        "Creates privacy and compliance liability on handoff",
+        "Redact unrelated handles and strip image metadata before sharing"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "What is the gold-standard test for an OSINT handoff document?",
+        "a": "A reviewer who was not involved in the original search should be able to follow your exact URLs, dates, and steps and reach the same narrow conclusions without guessing."
+      },
+      {
+        "q": "Should failed or blocked queries be included in an OSINT handoff?",
+        "a": "Yes. Documenting blocked platforms, login walls, and empty checks saves the next analyst from repeating dead ends and prevents overstating coverage."
+      },
+      {
+        "q": "What format works best for structured OSINT handoffs?",
+        "a": "Pair a concise executive summary with a structured CSV or Markdown evidence log containing identifier, platform, canonical URL, UTC timestamp, observation, and confidence tier."
+      }
+    ]
+  }
+}

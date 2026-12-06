@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+<script src="/assets/optimized/js/recommendation-analytics.f4410fd099e6.js" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
 <script>
@@ -49,9 +49,7 @@
   <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
   <link rel="manifest" href="/site.webmanifest">
   <style>*{box-sizing:border-box;margin:0;padding:0}</style>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=ae5df3d542">
-  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
-  <link rel="stylesheet" href="/assets/css/blog.css">
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.59be303a0696.css">
   <style>
     .fg-breadcrumb{font-size:.88rem;margin:18px 0 18px;color:var(--text-dim)}
     .fg-breadcrumb a{color:var(--text-dim);text-decoration:none}
@@ -68,15 +66,23 @@
     .fg-tools{margin:24px 0;padding:16px 18px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
     .fg-tools p{margin:0 0 8px}
     .fg-tools p:last-child{margin-bottom:0}
+    .fg-summary{margin:22px 0;padding:16px 18px;border-left:3px solid var(--accent);border-radius:8px;background:var(--surface)}
+    .fg-summary h2{margin-top:0;font-size:1.1rem}
+    .fg-table-wrap{overflow-x:auto;margin:14px 0 22px}
+    .fg-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .fg-table th,.fg-table td{padding:10px 12px;border:1px solid var(--border);text-align:left;vertical-align:top}
+    .fg-table th{background:var(--surface);font-weight:600}
+    .fg-faq details{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+    .fg-faq summary{cursor:pointer;font-weight:600;line-height:1.4}
+    .fg-faq details p{margin:10px 0 0}
   </style>
   <meta property="article:published_time" content="2026-11-15T00:00:00Z">
   <meta property="article:modified_time" content="2026-12-03T00:00:00Z">
   <meta property="article:section" content="Usernames and public profiles">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Display name versus username","name":"Display name versus username","description":"Learn why profile display names differ from unique URL handles across social platforms and how mixing them up derails OSINT lookups.","datePublished":"2026-11-15","dateModified":"2026-12-03","articleSection":"Usernames and public profiles","inLanguage":"en","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/field-guide/display-name-versus-username.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Field guide","item":"https://www.myrecon.xyz/field-guide/"},{"@type":"ListItem","position":3,"name":"Display name versus username","item":"https://www.myrecon.xyz/field-guide/display-name-versus-username.html"}]}</script>
-  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
-<link rel="stylesheet" href="/assets/css/article-story.css">
-<link rel="stylesheet" href="/assets/css/android-promo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can two accounts on the same platform share the exact same display name?","acceptedAnswer":{"@type":"Answer","text":"Yes. Most social platforms allow unlimited accounts to use identical display names, which is why verification must anchor on the unique handle and profile URL."}},{"@type":"Question","name":"Why do username checkers require exact handles instead of display names?","acceptedAnswer":{"@type":"Answer","text":"Automated checkers build deterministic profile URLs from the unique handle. Display names contain spaces and duplicates that cannot map cleanly to a single profile URL."}},{"@type":"Question","name":"What should you record if an account changes its username later?","acceptedAnswer":{"@type":"Answer","text":"Capture the exact profile URL, display name, observation date, and any public numeric user ID (such as a Discord snowflake or GitHub ID) that remains stable across renames."}}]}</script>
+  <link rel="stylesheet" href="/assets/optimized/css/bundle.ca99d299a662.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -95,8 +101,12 @@
       <h1>Display name versus username</h1>
       <p class="meta">Updated <time datetime="2026-12-03">3 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">Editorial method</a></p>
       <p class="lead">A display name is the editable label visitors read at the top of a profile, whereas a username is usually the unique handle embedded in the account public address.</p>
+      <section class="fg-summary" aria-label="Quick answer">
+        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A phone displaying social media apps on a wooden table" width="1200" height="800" loading="lazy" decoding="async" srcset="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="auto, (max-width: 900px) calc(100vw - 40px), 860px"><figcaption><a href="https://unsplash.com/photos/black-iphone-4-on-brown-wooden-table-EQSPI11rf68" target="_blank" rel="noopener">dole777 / Unsplash</a> · Social accounts · context photograph, not incident evidence</figcaption></figure><h2 id="quick-answer">Quick answer</h2>
+        <p>A username (handle) is the unique URL identifier assigned to one account on a platform, whereas a display name is a freely editable label that thousands of unrelated accounts can share at the same time.</p>
+      </section>
       <section>
-        <figure class="story-photo"><img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A phone displaying social media apps on a wooden table" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/black-iphone-4-on-brown-wooden-table-EQSPI11rf68" target="_blank" rel="noopener">dole777 / Unsplash</a> · Social accounts · context photograph, not incident evidence</figcaption></figure><h2 id="why-platforms-separate-them">Why platforms treat display names and handles differently</h2>
+        <h2 id="why-platforms-separate-them">Why platforms treat display names and handles differently</h2>
       <p>Most social networks allow spaces, emojis, and duplicate display names so multiple people or organizations can show the same readable title. By contrast, the username or handle in the URL must normally be unique within that service.</p>
       <p>Impersonators frequently copy a real person display name and avatar while registering a slightly altered handle with extra dots, underscores, or numbers.</p>
       </section>
@@ -119,6 +129,16 @@
         <li>Check account creation dates or post history when two handles differ by one character.</li>
         <li>List official handles explicitly on your verified organization website.</li>
       </ul>
+      </section>
+      <section>
+        <h2 id="evidence-matrix">Signal and limitation matrix</h2>
+        <div class="fg-table-wrap"><table class="fg-table"><thead><tr><th>Signal observed</th><th>What it supports</th><th>What it does not prove</th><th>Next verification step</th></tr></thead><tbody><tr><td>Exact handle in profile URL (e.g., /handle)</td><td>Uniquely addresses one account on that platform today</td><td>Can still be renamed or recycled over time</td><td>Record both the exact URL and permanent numeric ID if visible</td></tr><tr><td>Editable display name in profile header</td><td>Can be copied verbatim by impersonators or fan pages</td><td>Never unique and cannot serve as a reliable pivot alone</td><td>Inspect the underlying handle and linked official domain</td></tr><tr><td>Subtle homoglyph or punctuation swap in handle</td><td>Common impersonation tactic such as an extra underscore</td><td>Visually mimics an official account at a glance</td><td>Copy the raw URL text and inspect character by character</td></tr></tbody></table></div>
+      </section>
+      <section class="fg-faq">
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+        <details><summary>Can two accounts on the same platform share the exact same display name?</summary><p>Yes. Most social platforms allow unlimited accounts to use identical display names, which is why verification must anchor on the unique handle and profile URL.</p></details>
+        <details><summary>Why do username checkers require exact handles instead of display names?</summary><p>Automated checkers build deterministic profile URLs from the unique handle. Display names contain spaces and duplicates that cannot map cleanly to a single profile URL.</p></details>
+        <details><summary>What should you record if an account changes its username later?</summary><p>Capture the exact profile URL, display name, observation date, and any public numeric user ID (such as a Discord snowflake or GitHub ID) that remains stable across renames.</p></details>
       </section>
       <div class="fg-tools">
         <p><strong>Apply this check in MyRecon</strong></p>
@@ -169,9 +189,9 @@
     </div>
   </div>
 </footer>
-  <script src="/assets/js/editorial-shell.js" defer></script>
-  <script src="/assets/js/consent.js?v=10"></script>
-  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
-<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
+  <script src="/assets/optimized/js/editorial-shell.dc630e419b36.js" defer></script>
+  <script src="/assets/optimized/js/consent.498f56c2b80c.js"></script>
+  <script src="/assets/optimized/js/fx.8304528e50c5.js" defer></script>
+<script src="/assets/optimized/js/app-nudge.f538f408021a.js" defer></script>
 </body>
 </html>
