@@ -221,6 +221,7 @@ function jsonLd(record, route) {
       image: imageUrl,
       datePublished: record.published_at || record.modified_at,
       dateModified: record.modified_at, inLanguage: "en",
+      speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".seo-intro"] },
       isPartOf: { "@id": `${SITE}/#website` },
       author: { "@type": "Person", "@id": `${SITE}/founder.html#person`, name: "Aryan Walia", jobTitle: "Penetration Tester and Founder", url: `${SITE}/founder.html` },
       ...(type === "WebPage"

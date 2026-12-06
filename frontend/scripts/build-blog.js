@@ -139,6 +139,7 @@ function schema(article) {
     dateModified: article.dateModified,
     articleSection: article.category,
     inLanguage: "en",
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".article-body > p:first-of-type"] },
     author: { "@type": "Person", "@id": `${SITE}/founder.html#person`, name: "Aryan Walia", jobTitle: "Penetration Tester and Founder", url: `${SITE}/founder.html` },
     editor: { "@type": "Person", "@id": `${SITE}/founder.html#person`, name: "Aryan Walia", url: `${SITE}/founder.html` },
     publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "MyRecon", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/img/og-image-2026-12.png`, width: 1200, height: 630 } },

@@ -888,15 +888,29 @@ function index(items, earlier = earlierArchiveEntries(items)) {
         dateModified,
         description,
         url,
+        speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".sub"] },
         isPartOf: { "@id": `${SITE}/#website` },
         publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "MyRecon", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/img/og-image-2026-12.png`, width: 1200, height: 630 } },
       }),
       extraLd: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "MyRecon", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "The Breach Files", item: url },
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "MyRecon", item: `${SITE}/` },
+              { "@type": "ListItem", position: 2, name: "The Breach Files", item: url },
+            ],
+          },
+          {
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            mainEntity: [
+              { "@type": "Question", name: "How is The Breach Files compiled?", acceptedAnswer: { "@type": "Answer", text: "Each archive record cites the public Have I Been Pwned breach catalogue under CC BY 4.0 and pairs it with MyRecon's computed severity score, exposed-field breakdown, and remediation steps." } },
+              { "@type": "Question", name: "What does the MyRecon severity score measure?", acceptedAnswer: { "@type": "Answer", text: "The 0 to 100 severity score weighs exposed data classes (such as plaintext passwords, financial records, or government IDs) alongside affected account scale so every rating traces back to fields in the public record." } },
+              { "@type": "Question", name: "Does appearing in a stealer log mean the website itself was breached?", acceptedAnswer: { "@type": "Answer", text: "No. Infostealer log collections contain credentials harvested from malware-infected personal devices rather than a server-side compromise of the listed website, though affected users should still change passwords and enable MFA." } },
+            ],
+          },
         ],
       }),
     }) +
@@ -979,6 +993,13 @@ ${earlier.map(entry => `          <li><a href="${esc(entry.url)}">${esc(entry.ti
       </section>
 
 ` : ''}
+      <section aria-labelledby="breachFaqHeading" style="margin:28px 0">
+        <h2 class="bx-h2" id="breachFaqHeading">Frequently asked questions</h2>
+        <details style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)"><summary style="cursor:pointer;font-weight:600">How is The Breach Files compiled?</summary><p style="color:var(--text-dim);margin-top:8px">Each archive record cites the public Have I Been Pwned breach catalogue under CC BY 4.0 and pairs it with MyRecon's computed severity score, exposed-field breakdown, and remediation steps.</p></details>
+        <details style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)"><summary style="cursor:pointer;font-weight:600">What does the MyRecon severity score measure?</summary><p style="color:var(--text-dim);margin-top:8px">The 0 to 100 severity score weighs exposed data classes (such as plaintext passwords, financial records, or government IDs) alongside affected account scale so every rating traces back to fields in the public record.</p></details>
+        <details style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)"><summary style="cursor:pointer;font-weight:600">Does appearing in a stealer log mean the website itself was breached?</summary><p style="color:var(--text-dim);margin-top:8px">No. Infostealer log collections contain credentials harvested from malware-infected personal devices rather than a server-side compromise of the listed website, though affected users should still change passwords and enable MFA.</p></details>
+      </section>
+
       <p class="bx-method" id="method">Breach records come from <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned</a> and are used under a <a href="${LICENCE}" target="_blank" rel="noopener">CC BY 4.0 licence</a>. Severity scoring and the analysis of what each exposed field means are MyRecon's own, computed from the record so that every claim traces back to a value in it. Editorial commentary is marked as such on each article, and the long-form reporting lives in the <a href="/breaches/case-files/">case files</a>, where every page cites its sources.</p>
     </div>
   </main>` +
