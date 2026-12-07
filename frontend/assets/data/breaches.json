@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-06T08:56:48.462Z",
+  "generated": "2026-12-07T09:54:01.903Z",
   "source": "Have I Been Pwned",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
-  "total_accounts": 5966883445,
+  "total_accounts": 6240788553,
   "breaches": [
     {
       "name": "BreachForums2026",
@@ -567,6 +567,75 @@
         "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
       ],
       "scale_line": null
+    },
+    {
+      "name": "DoorDash2026",
+      "title": "DoorDash (2026)",
+      "slug": "doordash2026",
+      "url": "https://www.myrecon.xyz/breaches/doordash2026.html",
+      "domain": "doordash.com",
+      "breach_date": "2026-10-22",
+      "added_date": "2026-12-07T06:46:10Z",
+      "accounts": 273905108,
+      "data_classes": [
+        "Email addresses",
+        "Names",
+        "Phone numbers",
+        "Physical addresses"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/DoorDash.png",
+      "severity": 79,
+      "band": "Severe",
+      "data_provider": null,
+      "summary": "In November 2026, DoorDash identified an AI-powered cyberattack and subsequent data breach they believe commenced in October. A group calling themselves \"The Cabal\" later claimed responsibility for the breach and published a sample of 6.9M consumer rows containing email addresses, names, phone numbers and physical addresses, which they claimed formed part of a \"300M+ row corpus\". A collection of…",
+      "story": {
+        "background": [
+          "In November 2026, DoorDash identified an AI-powered cyberattack and subsequent data breach they believe commenced in October . A group calling themselves \"The Cabal\" later claimed responsibility for the breach and published a sample of 6.9M consumer rows containing email addresses, names, phone numbers and physical addresses, which they claimed formed part of a \"300M+ row corpus\".",
+          "A collection of 274M unique email addresses allegedly obtained in the breach was subsequently provided to HIBP. In their disclosure notice , DoorDash advised that they had shut down the unauthorised access and had \"directly notified affected users as required\"."
+        ],
+        "how": [
+          "In their disclosure notice , DoorDash advised that they had shut down the unauthorised access and had \"directly notified affected users as required\"."
+        ],
+        "motive": [],
+        "outcome": [
+          "Have I Been Pwned lists 273,905,108 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Email addresses, Names, Phone numbers, Physical addresses."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "DoorDash2026",
+          "breach_date": "2026-10-22"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Physical addresses",
+          "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
+        },
+        {
+          "name": "Phone numbers",
+          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+        },
+        {
+          "name": "Names",
+          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        }
+      ],
+      "actions": [
+        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+        "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": "The address count is roughly the size of the population of Brazil."
     },
     {
       "name": "DoubleCounter",
