@@ -189,16 +189,36 @@ PEEK_LIMITS = {
 }
 
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.DOTALL)
-PROFILE_USERNAME_RE = re.compile(
-    r"""<meta[^>]+property=["']profile:username["'][^>]+content=["']([^"']+)["']""", re.I
-)
-OG_IMAGE_RES = (
-    re.compile(r"""<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']""", re.I),
-    re.compile(r"""<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']""", re.I),
-    re.compile(r"""<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']""", re.I),
-    re.compile(r"""<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image["']""", re.I),
-)
-OG_TITLE_RE = re.compile(r"""<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']""", re.I)
+# Meta tags are read with a tokenizer, never with one regex spanning
+# `<meta ... content="(.*?)" ... property=...>`: with DOTALL that lazy group
+# can run to the end of the document from every <meta>, which is quadratic,
+# and froze every username scan on YouTube's 2 MB channel page (2026-12-08).
+# Each alternative below starts with a different character, so the tag and
+# attribute scans are linear, and a quoted value may still hold `'` or `>`.
+_META_TAG_RE = re.compile(r"""<meta\b(?:[^>"']|"[^"]*"|'[^']*')*>""", re.I)
+_META_ATTR_RE = re.compile(r"""([a-zA-Z_:][-\w:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))""")
+
+
+def _meta_values(raw, keys):
+    """First `content` for each wanted property/name key, in document order."""
+    wanted = {k.lower() for k in keys}
+    found = {}
+    for tag in _META_TAG_RE.finditer(raw or ""):
+        attrs = {}
+        for m in _META_ATTR_RE.finditer(tag.group(0), 5):
+            name = m.group(1).lower()
+            if name not in attrs:
+                attrs[name] = next(v for v in m.group(2, 3, 4) if v is not None)
+        content = attrs.get("content")
+        if content is None:
+            continue
+        for attr in ("property", "name"):
+            key = (attrs.get(attr) or "").strip().lower()
+            if key in wanted and key not in found:
+                found[key] = content
+        if len(found) == len(wanted):
+            break
+    return found
 UNICODE_ESCAPE = re.compile(r"\\u([0-9a-fA-F]{4})")
 _WS = re.compile(r"\s+")
 
@@ -261,9 +281,9 @@ def clean_avatar(raw, base=None):
 
 
 def _avatar_from(peek, base):
-    for rx in OG_IMAGE_RES:
-        m = rx.search(peek)
-        cleaned = clean_avatar(m.group(1), base) if m else None
+    values = _meta_values(peek, ("og:image", "twitter:image"))
+    for key in ("og:image", "twitter:image"):
+        cleaned = clean_avatar(values[key], base) if values.get(key) else None
         if cleaned:
             return cleaned
     return None
@@ -291,28 +311,47 @@ def _profile_object_in(body, handle, fields):
     return has_handle and any(f in body for f in fields)
 
 
+def _decode_title(text):
+    if not text:
+        return ""
+    decoded = UNICODE_ESCAPE.sub(lambda m: chr(int(m.group(1), 16)), text)
+    return html.unescape(decoded)
+
+
+def _og_title_in(raw):
+    return _meta_values(raw, ("og:title",)).get("og:title", "")
+
+
 def _instagram_name(title):
     """'NASA (&#064;nasa) &#x2022; Instagram photos and videos' -> 'NASA'."""
     if not title:
-        return title
-    name = re.sub(r"\s*\(\s*@[^)]*\).*$", "", html.unescape(title)).strip()
+        return None
+    cleaned = _decode_title(title).strip()
+    if not cleaned or cleaned.lower() == "instagram":
+        return None
+    name = re.sub(r"\s*\(\s*@[^)]*\).*$", "", cleaned).strip()
     return name or None
 
 
 def _title_names_handle(peek, title, handle):
-    m = OG_TITLE_RE.search(peek)
-    og_title = m.group(1) if m else ""
-    at = r"(?:@|&#0*64;|&commat;|%40)"
-    rx = re.compile(r"\(\s*" + at + re.escape(handle) + r"\s*\)")
-    return bool(rx.search(title) or rx.search(og_title))
+    og_title = _decode_title(_og_title_in(peek))
+    clean_title = _decode_title(title)
+    h = handle.lower()
+    rx = re.compile(r"\(\s*(?:@|%40)" + re.escape(h) + r"\s*\)", re.I)
+    return bool(rx.search(clean_title) or rx.search(og_title))
 
 
 def _display_name_in(raw, name):
-    m = OG_TITLE_RE.search(raw)
-    if not m:
-        return None
-    value = m.group(1).strip()
+    value = _og_title_in(raw).strip()
     return value if value and value.lower() != name.lower() else None
+
+
+def _clean_display_name(p, raw):
+    name = _display_name_in(raw, p["name"])
+    if p["name"] == "Instagram":
+        fallback = name or (TITLE_RE.search(raw) or [None, None])[1]
+        return _instagram_name(fallback)
+    return name
 
 
 def _control_handle():
@@ -439,6 +478,40 @@ class Sweep:
         lower = body.strip().lower()
         url = self._url_for(p, handle)
 
+        if p["name"] == "Instagram":
+            # i.instagram.com web_profile_info frequently returns 404 or
+            # {"data":{"user":null}} to unauthenticated/datacenter clients even
+            # for real public accounts. Only an explicit matching user object
+            # confirms FOUND here; anything else falls through to HTML/alternates.
+            if code != 200:
+                return None
+            try:
+                payload = json.loads(body)
+            except (ValueError, TypeError):
+                return None
+            if not isinstance(payload, dict):
+                return None
+            data_obj = payload.get("data")
+            gql_obj = payload.get("graphql")
+            user_obj = (
+                (data_obj.get("user") if isinstance(data_obj, dict) else None)
+                or (gql_obj.get("user") if isinstance(gql_obj, dict) else None)
+                or payload.get("user")
+            )
+            if not isinstance(user_obj, dict) or not user_obj:
+                return None
+            uname = user_obj.get("username")
+            if not isinstance(uname, str) or uname.strip().casefold() != handle.casefold():
+                return None
+            raw_name = user_obj.get("full_name") or user_obj.get("name")
+            name = (html.unescape(raw_name).strip()
+                    if isinstance(raw_name, str) and raw_name.strip() else None)
+            raw_pic = user_obj.get("profile_pic_url_hd") or user_obj.get("profile_pic_url")
+            avatar = (clean_avatar(raw_pic, api) if isinstance(raw_pic, str) else None) \
+                or _avatar_from_json(body, api)
+            return self._hit(p, FOUND, url, code, "high", "api_user",
+                             avatar=avatar, name=name)
+
         missing = (p.get("api_missing") or "").lower()
         if missing and missing in lower:
             return self._hit(p, NOT_FOUND, url, code, "none", "api_absent")
@@ -541,19 +614,22 @@ class Sweep:
                 if '"user":null' in peek.replace(" ", "") and '"status":"ok"' in peek.replace(" ", ""):
                     return self._hit(p, NOT_FOUND, url, code, "none", "api_absent")
                 if _profile_object_in(peek, handle, INSTAGRAM_PROFILE_FIELDS):
+                    raw_name = _json_field(raw, "full_name")
+                    name = html.unescape(raw_name).strip() if raw_name else None
                     return self._hit(p, FOUND, url, code, "high", "api_user",
                                      avatar=_avatar_from_json(raw, address),
-                                     name=_json_field(raw, "full_name"))
+                                     name=name or None)
                 continue
             if any(x in peek for x in CHALLENGE_MARKERS):
+                continue
+            if any(x in peek for x in NOT_FOUND_MARKERS) or any(x in peek for x in AUTH_WALL_MARKERS):
                 continue
             m = TITLE_RE.search(peek)
             title = m.group(1).strip() if m else ""
             if _title_names_handle(peek, title, h) or _profile_object_in(peek, handle, INSTAGRAM_PROFILE_FIELDS):
                 return self._hit(p, FOUND, url, code, "high", "profile_markup",
                                  avatar=_avatar_from(raw, url) or _avatar_from_json(raw, url),
-                                 name=_instagram_name(_display_name_in(raw, p["name"])
-                                                     or (TITLE_RE.search(raw) or [None, None])[1]))
+                                 name=_clean_display_name(p, raw))
         return None
 
     def _probe_one(self, p):  # noqa: C901 - mirrors the Kotlin one branch at a time
@@ -648,7 +724,7 @@ class Sweep:
         if exists and exists in peek:
             return self._hit(p, FOUND, url, code, "high", "exists_string",
                              avatar=_avatar_from(raw, url) or _avatar_from_json(raw, url),
-                             name=_display_name_in(raw, p["name"]))
+                             name=_clean_display_name(p, raw))
 
         if any(x in peek for x in NOT_FOUND_MARKERS):
             return absent("not_found_text", code)
@@ -660,15 +736,15 @@ class Sweep:
         def hit(conf, reason):
             return self._hit(p, FOUND, url, code, conf, reason,
                              avatar=_avatar_from(raw, url) or _avatar_from_json(raw, url),
-                             name=_display_name_in(raw, p["name"]))
+                             name=_clean_display_name(p, raw))
 
         if p.get("echoes_handle"):
             return unknown("echo_only", code)
         if _title_names_handle(peek, title, h):
             return hit("high", "profile_markup")
 
-        dm = PROFILE_USERNAME_RE.search(raw)
-        if dm and dm.group(1).strip().lower() == h:
+        declared = _meta_values(raw, ("profile:username",)).get("profile:username")
+        if declared and declared.strip().lower() == h:
             return hit("high", "profile_markup")
         profile_markup = any(x in peek for x in PROFILE_MARKUP)
         mentions_handle = h in peek
@@ -687,6 +763,8 @@ class Sweep:
         if not _differs(target, reference):
             return absent("same_as_control", code) if reference.looks_absent \
                 else unknown("echo_only", code)
+        if p["name"] == "Instagram":
+            return unknown("ambiguous", code)
         if reference.looks_absent:
             return hit("medium", "differential")
         if profile_markup:
@@ -753,6 +831,5 @@ class Sweep:
             "not_found": sum(1 for h in hits if h["verdict"] == NOT_FOUND),
             "undetermined": sum(1 for h in hits if h["verdict"] == UNKNOWN and not h["unreachable"]),
             "unreachable": sum(1 for h in hits if h["verdict"] == UNKNOWN and h["unreachable"]),
-            "unchecked": sum(1 for h in hits if h["reason_code"] == "out_of_time"),
         }
         return hits, coverage

@@ -70,8 +70,11 @@ def _enrich_profiles(found: list[dict], emit=_noop) -> None:
 
     def _run(result):
         nonlocal done
+        had_error = "error" in result
         try:
             enricher.enrich(result)
+            if not had_error:
+                result.pop("error", None)
         except Exception:
             pass
         with lock:
@@ -512,7 +515,6 @@ def _run_full(username: str, emit=_noop, extended: bool = False, sweep_results=N
         },
         "coverage": coverage,
         "user_scanner": scan_selected(username, "username", permitted=False),
-        "partial": bool(coverage.get("unchecked")),
         "results": {"profiles": profiles, "documents": documents, "mentions": mentions},
         "identity_clusters": clusters,
         "exposures": exposures,
@@ -553,7 +555,7 @@ def stream_username(username: str, deep: bool = False, scope: str = "standard"):
                 holder["data"] = _run_full(username, emit, extended=scope == "extended", stop_event=stop)
             else:
                 holder["data"] = _run_username(username, deep, emit)
-        except Exception as e:  # noqa: BLE001
+        except Exception:  # noqa: BLE001
             holder["error"] = "The scan could not complete. Please try again."
         finally:
             emit(None)  # sentinel

@@ -3,9 +3,11 @@ import contextlib
 import hashlib
 import importlib
 import io
+import ipaddress
 import json
 from pathlib import Path
 import re
+import socket
 import ssl
 import sys
 from urllib.parse import parse_qsl, urlsplit
@@ -17,14 +19,64 @@ else:
 CATALOG = json.loads((Path(__file__).resolve().parents[1] / "data" / "email-account-services.json").read_text(encoding="utf-8"))
 CATALOG["services"] += selected.SERVICES
 
+DEFAULT_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7",
+    "Accept-Language": "en-US,en;q=0.9",
+}
 
-def normalize(raw, row, blocked=False, failed=False):
+_PRIORITY_IDS = frozenset({
+    "huggingface", "hackerrank", "wix", "mewe", "medal", "nba", "skyscanner", "espn",
+    "spotify", "twitter", "soundcloud", "amazon", "patreon", "ebay", "venmo",
+    "strava", "lastfm", "gravatar", "protonmail", "zoho",
+})
+
+
+def _is_disallowed_ip(address: str) -> bool:
+    try:
+        parsed = ipaddress.ip_address(address.split("%")[0])
+    except ValueError:
+        return True
+    mapped = getattr(parsed, "ipv4_mapped", None)
+    if mapped is not None:
+        parsed = mapped
+    return (
+        parsed.is_private
+        or parsed.is_loopback
+        or parsed.is_link_local
+        or parsed.is_reserved
+        or parsed.is_multicast
+        or parsed.is_unspecified
+    )
+
+
+def _resolve_ips(host: str) -> list:
+    try:
+        ipaddress.ip_address(host.split("%")[0])
+        return [host]
+    except ValueError:
+        pass
+    info = socket.getaddrinfo(host, None, proto=socket.IPPROTO_TCP)
+    return [entry[4][0] for entry in info]
+
+
+def normalize(raw, row, blocked=False, failed=False, http_throttled=None, invalid_signal=False):
     status, reason = "unavailable", "No readable registration answer"
     if blocked:
         status, reason = "skipped", "Request could create an account, attempt a password, or send a recovery message"
+    elif not failed and invalid_signal:
+        status, reason = "no_signal", "Service rejected email format or returned no registration signal; this does not prove no account"
+    elif http_throttled is True:
+        status, reason = "rate_limited", "Provider rate-limited this check"
     elif not failed and isinstance(raw, dict):
         if raw.get("rateLimit") is True:
-            status, reason = "rate_limited", "Provider blocked or rate-limited this check"
+            if http_throttled is False:
+                status, reason = "unavailable", "Scraper/selector failed"
+            else:
+                status, reason = "rate_limited", "Provider blocked or rate-limited this check"
         elif raw.get("error"):
             pass
         elif raw.get("exists") is True:
@@ -37,8 +89,19 @@ def normalize(raw, row, blocked=False, failed=False):
 
 def request_allowed(request):
     url = urlsplit(str(request.url))
-    if url.scheme != "https":
+    if url.scheme != "https" or not url.hostname:
         return False
+    if url.username is not None or url.password is not None:
+        return False
+    host = url.hostname.lower().rstrip(".")
+    if host in ("localhost", "localhost.localdomain") or host.endswith((".local", ".internal")):
+        return False
+    try:
+        ipaddress.ip_address(host.split("%")[0])
+        if _is_disallowed_ip(host):
+            return False
+    except ValueError:
+        pass
     if re.search(r"reset|recover|forgot|send.?email|send.?code|send.?otp", url.path, re.I):
         return False
     # Checks may submit email-validation forms. Never submit credentials,
@@ -73,10 +136,11 @@ async def run(email, httpx, trio, checkpoint=None):
              "status": "timeout" if r["enabled"] else "skipped",
              "reason": "Scan time budget reached" if r["enabled"] else r["skip_reason"]}
             for r in CATALOG["services"]]
-    limiter = trio.CapacityLimiter(12)
+    limiter = trio.CapacityLimiter(24)
     # Loading the CA store for every client monopolises CPU on small hosts.
     # Keep cookies/sessions isolated, but reuse the immutable TLS trust setup.
     tls_context = ssl.create_default_context()
+    dns_cache = {}
     finished = 0
 
     def save_progress():
@@ -85,10 +149,25 @@ async def run(email, httpx, trio, checkpoint=None):
         if checkpoint and finished % 12 == 0:
             checkpoint(rows)
 
+    async def ensure_public_host(request):
+        host = (urlsplit(str(request.url)).hostname or "").lower().rstrip(".")
+        if not host:
+            return False, True
+        addresses = dns_cache.get(host)
+        if addresses is None:
+            try:
+                addresses = await trio.to_thread.run_sync(_resolve_ips, host)
+            except (socket.gaierror, UnicodeError, ValueError, OSError):
+                return False, False
+            dns_cache[host] = addresses
+        if not addresses or any(_is_disallowed_ip(addr) for addr in addresses):
+            return False, True
+        return True, False
+
     async def check(index, row):
         if not row["enabled"]: return
         async with limiter:
-            blocked, failed, throttled = False, False, False
+            blocked, failed, throttled, invalid_signal = False, False, False, False
             calls = 0
             out = []
             async def before(request):
@@ -98,18 +177,34 @@ async def run(email, httpx, trio, checkpoint=None):
                         or (row.get("engine") and not selected.permitted(request, row))):
                     blocked = True
                     raise httpx.RequestError("Request excluded", request=request)
+                public_ok, ssrf_blocked = await ensure_public_host(request)
+                if not public_ok:
+                    if ssrf_blocked:
+                        blocked = True
+                    raise httpx.RequestError("Destination host blocked or unreachable", request=request)
             async def after(response):
-                nonlocal failed, throttled
-                if response.status_code in (403, 429): throttled = True
-                elif response.status_code >= 500: failed = True
+                nonlocal failed, throttled, invalid_signal
+                if response.status_code in (403, 429):
+                    throttled = True
+                elif response.status_code >= 500:
+                    failed = True
+                elif row["id"] == "spotify" and response.status_code == 200:
+                    try:
+                        body = await response.aread()
+                        data = json.loads(body)
+                        if isinstance(data, dict) and data.get("status") == 130:
+                            invalid_signal = True
+                    except (ValueError, TypeError, AttributeError):
+                        pass
             try:
                 module = None if row.get("engine") else importlib.import_module(row["module"])
                 if module and hashlib.sha256(Path(module.__file__).read_text(encoding="utf-8").encode("utf-8")).hexdigest() != row["sha256"]:
                     rows[index] = normalize(None, row)
                     rows[index]["reason"] = "Module differs from reviewed version"
                     return
-                with trio.move_on_after(7) as timeout:
+                with trio.move_on_after(6) as timeout:
                     async with httpx.AsyncClient(timeout=4, follow_redirects=False, verify=tls_context,
+                                                  headers=DEFAULT_HEADERS,
                                                   event_hooks={"request": [before], "response": [after]}) as client:
                         if module:
                             await getattr(module, row["id"])(email, client, out)
@@ -120,23 +215,23 @@ async def run(email, httpx, trio, checkpoint=None):
                     return
                 raw = out[-1] if out else None
                 if throttled: raw = {"rateLimit": True}
-                rows[index] = normalize(raw, row, blocked=blocked, failed=failed)
+                rows[index] = normalize(raw, row, blocked=blocked, failed=failed,
+                                        http_throttled=throttled, invalid_signal=invalid_signal)
             except Exception:
-                rows[index] = normalize(None, row, blocked=blocked)
+                rows[index] = normalize(None, row, blocked=blocked, http_throttled=throttled)
             finally:
                 save_progress()
 
-    with trio.move_on_after(35):
+    with trio.move_on_after(45):
         async with trio.open_nursery() as nursery:
             # Nursery scheduling is not FIFO. Consumers take from this ordered
             # queue so mainstream checks really start before the long tail.
-            order = sorted(enumerate(CATALOG["services"]), key=lambda pair:
-                           pair[1]["id"] not in {"huggingface", "hackerrank", "spotify", "github", "instagram", "twitter", "pinterest", "soundcloud", "amazon", "patreon"})
+            order = sorted(enumerate(CATALOG["services"]), key=lambda pair: pair[1]["id"] not in _PRIORITY_IDS)
             pending = iter(order)
             async def consume():
                 for index, row in pending:
                     await check(index, row)
-            for _ in range(min(12, len(order))):
+            for _ in range(min(24, len(order))):
                 nursery.start_soon(consume)
     return rows
 

@@ -126,3 +126,83 @@ def test_a_handle_with_only_echo_pages_shows_no_locked_findings():
                                       "unconfirmed": 15, "requires_sign_in": True}
     assert shown["summary"]["total"] == 0
     assert "echo0.example" not in str(shown)
+
+
+def test_quick_tier_clean_display_name_when_api_returns_404(monkeypatch):
+    from unittest.mock import Mock
+
+    def make_resp(status, body, url):
+        resp = Mock(status_code=status, encoding="utf-8", url=url)
+        resp.__enter__ = Mock(return_value=resp)
+        resp.__exit__ = Mock(return_value=False)
+        resp.iter_content.return_value = iter([body])
+        return resp
+
+    html_body = (
+        b'<html><head>'
+        b'<meta property="og:title" content="NASA (&#064;nasa) &#x2022; Instagram photos and videos">'
+        b'<meta property="og:image" content="https://scontent.cdninstagram.com/nasa.jpg">'
+        b'<title>NASA (&#064;nasa) &#x2022; Instagram photos and videos</title>'
+        b'</head><body></body></html>'
+    )
+    replies = iter([
+        make_resp(404, b"", "https://i.instagram.com/api/v1/users/web_profile_info/?username=nasa"),
+        make_resp(200, html_body, "https://www.instagram.com/nasa/"),
+    ])
+    monkeypatch.setattr(sweep.requests.Session, "get", lambda self, *a, **k: next(replies))
+
+    r = _check("nasa")
+    assert r["exists"] is True
+    assert r["confidence"] == "high"
+    assert r["display_name"] == "NASA"
+    assert r["profile_pic_url"] == "https://scontent.cdninstagram.com/nasa.jpg"
+
+
+def test_extract_metadata_cleans_instagram_og_title():
+    from modules.username_checker import extract_metadata
+
+    result = {"platform": "Instagram", "url": "https://www.instagram.com/nasa/"}
+    extract_metadata(result, {"og:title": "NASA (@nasa) • Instagram photos and videos"})
+    assert result["display_name"] == "NASA"
+
+
+def test_enrich_instagram_clears_prior_429_error_when_fallback_succeeds(monkeypatch):
+    from unittest.mock import Mock
+    from modules import enrichment
+
+    html_resp = Mock(status_code=429, text="")
+    sess_home = Mock(status_code=200, text="")
+    api_resp = Mock(status_code=200)
+    api_resp.json.return_value = {
+        "data": {
+            "user": {
+                "username": "nasa",
+                "full_name": "NASA",
+                "biography": "Exploring space",
+                "edge_followed_by": {"count": 100},
+                "edge_follow": {"count": 10},
+                "edge_owner_to_timeline_media": {"count": 5},
+                "profile_pic_url_hd": "https://scontent.cdninstagram.com/nasa.jpg",
+                "is_private": False,
+                "is_verified": True,
+            }
+        }
+    }
+    sess = Mock()
+    sess.cookies = {}
+    sess.headers = {}
+    sess.get.side_effect = [sess_home, api_resp]
+    monkeypatch.setattr(enrichment.requests, "get", Mock(return_value=html_resp))
+    monkeypatch.setattr(enrichment.requests, "Session", Mock(return_value=sess))
+    monkeypatch.setattr(enrichment.time, "sleep", lambda *_: None)
+
+    out = enrichment._enrich_instagram("nasa")
+    assert out["display_name"] == "NASA"
+    assert out["bio"] == "Exploring space"
+    assert "error" not in out
+
+
+def test_enrich_instagram_short_shell_is_unknown_not_not_found():
+    from modules import enrichment
+
+    assert enrichment._detect_ig_account_status("<html><title>Instagram</title></html>", {}) == "unknown"

@@ -157,9 +157,16 @@ const server = http.createServer((req, res) => {
     await paste('https://github.com/stream-check');
     await page.waitForFunction(() => document.querySelector('#liveGrid') !== null && document.querySelector('#runBtn').disabled);
     while (!pendingStream) await page.waitForTimeout(25);
+    await page.locator('#breachesCueInline').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#breachesCueInline .breaches-cue-cta').getAttribute('target'), '_blank');
+    assert.equal(await page.locator('#navLinks a[href="/breaches/"]').getAttribute('target'), '_blank');
+    assert.equal(await page.locator('#navLinks a[href="/breaches/"]').evaluate(el => el.classList.contains('is-breaches-highlighted')), true);
     pendingStream.emitCard(0);
     await page.locator('#liveGrid .card').first().waitFor();
     assert.match(await page.locator('#liveGrid').textContent(), /Same username/);
+    await page.locator('#breachesCueInline [data-breaches-dismiss]').click();
+    assert.equal(await page.locator('#breachesCueInline').count(), 0);
+    assert.ok(await page.evaluate(() => JSON.parse(localStorage.getItem('myrecon-breaches-cue-seen') || '{}').status === 'dismissed'));
     const inFlightCount = scans.length;
     await page.locator('#queryInput').press('Enter');
     assert.equal(scans.length, inFlightCount);
@@ -186,12 +193,15 @@ const server = http.createServer((req, res) => {
     const emailForm = page.locator('username-search-input');
     await emailForm.getByRole('textbox', { name: 'Email address' }).fill('fixture@example.com');
     const linkedCheckbox = emailForm.getByRole('checkbox');
+    assert.equal(await linkedCheckbox.isChecked(), true);
+    await linkedCheckbox.uncheck();
     assert.equal(await linkedCheckbox.isChecked(), false);
     await linkedCheckbox.check();
     const emailRequest = page.waitForRequest(request => new URL(request.url()).pathname.replace(/\/$/, '') === '/api/email');
     await emailForm.getByRole('button', { name: 'Look up this email' }).click();
     assert.deepEqual((await emailRequest).postDataJSON(), { email: 'fixture@example.com', check_linked_accounts: true });
     assert.equal(new URL(page.url()).hash, '#tool=email');
+    assert.equal(await page.locator('#linkedAccountsToggle').isChecked(), true);
     assert.deepEqual(errors, []);
     console.log('Profile browser checks passed: auto paste, canonical handle, source label, duplicate suppression, ambiguity, cancel, manual submit.');
   } finally { server.closeAllConnections(); server.close(); await browser.close(); }

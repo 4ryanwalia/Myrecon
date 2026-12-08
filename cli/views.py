@@ -172,10 +172,38 @@ def email_report(data: dict) -> None:
     ui.kv("breaches", _num(summary.get("breach_count")))
     ui.kv("leaked records", _num(summary.get("records_found")))
     ui.kv("records exposed", _num(summary.get("records_exposed")))
+
+    platform_summary = data.get("platform_summary") or {}
+    ps_counts = platform_summary.get("counts") or {}
+    ps_cov = platform_summary.get("coverage") or {}
+    if platform_summary and ps_counts.get("linked_platforms") is not None:
+        ui.kv("linked platforms", _num(ps_counts.get("linked_platforms")))
+    if ps_cov.get("attempted"):
+        cat = ps_cov.get("catalogue")
+        cov_text = f"{ps_cov.get('checked', 0)} of {ps_cov['attempted']} answered"
+        if cat:
+            cov_text += f" ({cat} in catalogue)"
+        ui.kv("platform coverage", cov_text)
     ui.kv("linked accounts", summary.get("linked_accounts"))
 
+    platforms = platform_summary.get("platforms") or []
+    linked_platforms = [p for p in platforms if p.get("linked")]
+    historical_only = [p for p in platforms if not p.get("linked") and p.get("historical")]
+    if linked_platforms:
+        ui.section(f"Linked platforms ({len(linked_platforms)})")
+        for row in linked_platforms:
+            kinds = ", ".join(row.get("kinds") or [])
+            detail = row.get("domain") or row.get("url") or ""
+            if kinds:
+                detail = (detail + "  [" + kinds + "]").strip()
+            ui.kv(row.get("name", ""), detail or "linked signal", indent=4)
+    if historical_only:
+        ui.section(f"Historical breach associations ({len(historical_only)})")
+        for row in historical_only:
+            ui.kv(row.get("name", ""), row.get("domain") or "historical breach only", indent=4)
+
     services = (data.get("linked_services") or {}).get("services") or []
-    if services:
+    if services and not platforms:
         ui.section(f"Linked services ({len(services)})")
         for row in services:
             when = f' ({row["date"]})' if row.get("date") else ""

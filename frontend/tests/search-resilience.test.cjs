@@ -31,7 +31,7 @@ function appRenderer() {
     location: { href: "https://myrecon.xyz/" },
     document: { addEventListener() {}, querySelector: (s) => s === "#results" ? results : null, querySelectorAll: () => [] } };
   vm.runInNewContext(script("app.js").replace(/\}\)\(\);\s*$/,
-    "globalThis.adapter = { renderUsername, renderSafely, buildTextSummary };})();"), context);
+    "globalThis.adapter = { renderUsername, renderSafely, buildTextSummary, profileCard };})();"), context);
   return { results, api: context.adapter, window: context.window };
 }
 
@@ -142,4 +142,23 @@ test("Deep Search source links reject script URLs and escape provider content", 
   assert.doesNotMatch(html, /(?:href|src)="javascript:/);
   assert.doesNotMatch(html, /<img/);
   assert.match(html, /&lt;img/);
+});
+
+test("Instagram profileCard renders clean display_name and profile_pic_url and index.html wires defaults", () => {
+  const { api } = appRenderer();
+  const card = api.profileCard({
+    platform: "Instagram",
+    url: "https://www.instagram.com/nasa/",
+    display_name: "NASA",
+    profile_pic_url: "https://cdn.example.com/nasa.jpg",
+    confidence: "high",
+    exists: true,
+  });
+  assert.match(card, />NASA</);
+  assert.match(card, /src="https:\/\/cdn\.example\.com\/nasa\.jpg"/);
+  assert.doesNotMatch(card, /&#064;/);
+
+  const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.match(indexHtml, /id="linkedAccountsToggle"[^>]*checked/);
+  assert.match(indexHtml, /src="\/assets\/js\/breaches-cue\.js"/);
 });

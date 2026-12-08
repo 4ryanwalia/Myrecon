@@ -145,7 +145,7 @@ def _cmd_email(args) -> tuple:
     from services.email import scan_email
 
     address = validation.email(args.email)
-    return scan_email(address), views.email_report
+    return scan_email(address, check_linked_accounts=bool(args.linked)), views.email_report
 
 
 def _cmd_password(args) -> tuple:
@@ -350,8 +350,10 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--all", action="store_true")
     p.set_defaults(func=_cmd_name)
 
-    p = add("email", "Breach exposure, Gravatar, GitHub and address analysis.")
+    p = add("email", "Breach exposure, Gravatar, GitHub, linked platforms and address analysis.")
     p.add_argument("email")
+    p.add_argument("--linked", action="store_true",
+                   help="also check linked accounts across 60+ tested services (sends address to checked services)")
     p.set_defaults(func=_cmd_email)
 
     p = add("password", "Check a password against Pwned Passwords via SHA-1 k-anonymity.")
@@ -445,6 +447,7 @@ def _home() -> None:
     ui.section("Options")
     for flag, text in (
         ("--deep", "wider, slower sweep (username, name, image)"),
+        ("--linked", "check linked accounts across 60+ tested services (email)"),
         ("--all", "show every row, including platforms checked and rejected"),
         ("--json", "raw result instead of a report — redirects cleanly"),
         ("--quiet, -q", "no progress line"),

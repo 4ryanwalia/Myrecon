@@ -10,7 +10,7 @@
       let lookup = {
         tool,
         query: tool && tool !== "password" ? fragment.get("q") : null,
-        linkedAccounts: tool === "email" && fragment.get("linked") === "1",
+        linkedAccounts: tool === "email" && fragment.has("linked") ? fragment.get("linked") === "1" : null,
       };
       fragment.delete("q");
       fragment.delete("linked");
@@ -228,8 +228,8 @@
               <div class="detect-hint" id="detectHint" role="status" hidden></div>
               <div class="email-options" id="emailOptions" hidden>
                 <label class="email-toggle" for="linkedAccountsToggle">
-                  <span><strong>Check linked accounts</strong><span class="hint" id="linkedAccountsHelp">Check 100+ service modules, including Spotify, with Holehe. Sends this email to responding services. Breach-linked services such as Canva appear in results too.</span></span>
-                  <input id="linkedAccountsToggle" type="checkbox" role="switch" aria-describedby="linkedAccountsHelp">
+                  <span><strong>Check linked accounts</strong><span class="hint" id="linkedAccountsHelp">Check 60+ tested services for linked accounts (sends this email to checked services; uncheck for breach-only lookup). Breach-linked services such as Canva appear in results too.</span></span>
+                  <input id="linkedAccountsToggle" type="checkbox" role="switch" aria-describedby="linkedAccountsHelp" checked>
                 </label>
               </div>
               <div class="opt-row" id="deepWrap">
@@ -511,6 +511,7 @@
   <script src="/assets/js/profile-input.js" defer></script>
   <script src="/assets/js/discovery.js" defer></script>
   <script src="/assets/js/deep-search.js" defer></script>
+  <script src="/assets/js/breaches-cue.js" defer></script>
   <script src="/assets/js/app.js" defer></script>
   <script src="/assets/js/consent.js" defer></script>
   <script src="/assets/js/fx.js" defer></script>

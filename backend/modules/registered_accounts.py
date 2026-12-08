@@ -1,20 +1,35 @@
-"""Bounded process adapter for optional Holehe registration signals.
+"""Bounded process adapter for optional Holehe + native MyRecon registration signals.
 
 No email is placed in argv, stored or logged. The separately installed GPL
-runtime is pinned; its implementation is not copied into this repository.
+runtime is pinned and runs in an isolated subprocess; its implementation is not
+copied into this repository.
 """
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import subprocess
 import sys
 import threading
+
+from modules.email_native_checks import NATIVE_SERVICE_IDS, SERVICES as NATIVE_SERVICES, scan_native_checks
 from modules.selected_email_checks import SERVICES as SELECTED_SERVICES
 
 CATALOG_PATH = Path(__file__).resolve().parents[1] / "data" / "email-account-services.json"
 CATALOG = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
 HOLEHE_SERVICES = tuple(CATALOG["services"])
-CATALOG["services"] += SELECTED_SERVICES
+WORKER_SERVICES = tuple(HOLEHE_SERVICES) + tuple(SELECTED_SERVICES)
+
+_NATIVE_BY_ID = {svc["id"]: dict(svc) for svc in NATIVE_SERVICES}
+_HOLEHE_IDS = {svc["id"] for svc in HOLEHE_SERVICES}
+CATALOG["services"] = (
+    [dict(_NATIVE_BY_ID[svc["id"]]) if svc["id"] in _NATIVE_BY_ID else dict(svc) for svc in HOLEHE_SERVICES]
+    + [dict(svc) for svc in SELECTED_SERVICES]
+    + [dict(svc) for svc in NATIVE_SERVICES if svc["id"] not in _HOLEHE_IDS]
+)
+
 _SLOTS = threading.BoundedSemaphore(2)
+_STATES = {"found", "no_signal", "unavailable", "rate_limited", "skipped", "timeout"}
+WORKER_TIMEOUT_SECONDS = 52
 
 
 def result(rows, status="ok"):
@@ -24,7 +39,7 @@ def result(rows, status="ok"):
     attempted = len(rows) - counts["skipped"]
     if status == "ok":
         status = "ok" if checked == attempted else "partial" if checked else "unavailable"
-    return {"status": status, "engine": "Holehe + MyRecon selected checks", "source": CATALOG["source"],
+    return {"status": status, "engine": "Holehe + MyRecon native & selected checks", "source": CATALOG["source"],
             "revision": CATALOG["revision"], "catalogue_count": len(rows),
             "checked": checked, "attempted": attempted, "found": counts["found"],
             "partial": checked < attempted, "counts": counts, "services": rows}
@@ -38,23 +53,74 @@ def baseline(status="unavailable"):
             for r in CATALOG["services"]]
 
 
+def _validated_rows(rows):
+    if not isinstance(rows, list):
+        return None
+    if len(rows) == len(WORKER_SERVICES):
+        expected_list = WORKER_SERVICES
+    elif len(rows) == len(CATALOG["services"]):
+        expected_list = CATALOG["services"]
+    else:
+        return None
+    by_id = {}
+    for row, expected in zip(rows, expected_list):
+        if (not isinstance(row, dict) or row.get("id") != expected["id"]
+                or row.get("status") not in _STATES or not isinstance(row.get("reason"), str)):
+            return None
+        by_id[expected["id"]] = {
+            "service": expected["name"], "id": expected["id"],
+            "domain": expected["domain"], "method": expected["method"],
+            "engine": expected.get("engine", "Holehe"),
+            "status": row["status"], "reason": row["reason"],
+        }
+    return by_id
+
+
+def _validated_native(rows):
+    if not isinstance(rows, list):
+        return {}
+    by_id = {}
+    for row in rows:
+        if (isinstance(row, dict) and row.get("id") in _NATIVE_BY_ID
+                and row.get("status") in _STATES and isinstance(row.get("reason"), str)):
+            expected = _NATIVE_BY_ID[row["id"]]
+            by_id[expected["id"]] = {
+                "service": expected["name"], "id": expected["id"],
+                "domain": expected["domain"], "method": expected["method"],
+                "engine": expected.get("engine", "MyRecon native checks"),
+                "status": row["status"], "reason": row["reason"],
+            }
+    return by_id
+
+
 def scan_registered_accounts(email: str) -> dict:
     if not _SLOTS.acquire(blocking=False):
         return result(baseline(), "busy")
     try:
         interrupted = False
         timed_out = False
-        try:
-            proc = subprocess.run([sys.executable, str(Path(__file__).with_name("holehe_worker.py"))],
-                                  input=json.dumps({"email": email}), text=True,
-                                  stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                                  timeout=42, check=False)
-            output = proc.stdout
-            interrupted = proc.returncode != 0
-        except subprocess.TimeoutExpired as exc:
-            output = exc.stdout or ""
-            interrupted = True
-            timed_out = True
+        native_failed = False
+        native_by_id = {}
+
+        with ThreadPoolExecutor(max_workers=1) as native_pool:
+            native_future = native_pool.submit(scan_native_checks, email)
+            try:
+                proc = subprocess.run([sys.executable, str(Path(__file__).with_name("holehe_worker.py"))],
+                                      input=json.dumps({"email": email}), text=True,
+                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                      timeout=WORKER_TIMEOUT_SECONDS, check=False)
+                output = proc.stdout
+                interrupted = proc.returncode != 0
+            except subprocess.TimeoutExpired as exc:
+                output = exc.stdout or ""
+                interrupted = True
+                timed_out = True
+            try:
+                native_by_id = _validated_native(native_future.result())
+            except Exception:
+                native_failed = True
+                native_by_id = {}
+
         if isinstance(output, bytes):
             output = output.decode("utf-8", errors="replace")
         # Recover the latest complete checkpoint, even if termination cut off
@@ -68,25 +134,34 @@ def scan_registered_accounts(email: str) -> dict:
                     break
             except ValueError:
                 continue
-        if data is None:
+
+        worker_by_id = _validated_rows(data.get("services")) if isinstance(data, dict) else None
+        if worker_by_id is None and not native_by_id:
             return result(baseline("timeout" if timed_out else "unavailable"), "unavailable")
-        rows = data.get("services") if isinstance(data, dict) else None
-        if not isinstance(rows, list) or len(rows) != len(CATALOG["services"]):
-            return result(baseline(), "unavailable")
-        states = {"found", "no_signal", "unavailable", "rate_limited", "skipped", "timeout"}
+
+        fallback_status = "timeout" if timed_out else "unavailable"
         clean = []
-        for row, expected in zip(rows, CATALOG["services"]):
-            if (not isinstance(row, dict) or row.get("id") != expected["id"]
-                    or row.get("status") not in states or not isinstance(row.get("reason"), str)):
-                return result(baseline(), "unavailable")
-            clean.append({"service": expected["name"], "id": expected["id"],
-                          "domain": expected["domain"], "method": expected["method"],
-                          "engine": expected.get("engine", "Holehe"),
-                          "status": row["status"], "reason": row["reason"]})
+        for expected in CATALOG["services"]:
+            sid = expected["id"]
+            if sid in NATIVE_SERVICE_IDS and sid in native_by_id:
+                clean.append(native_by_id[sid])
+            elif worker_by_id is not None and sid in worker_by_id:
+                clean.append(worker_by_id[sid])
+            else:
+                clean.append({
+                    "service": expected["name"], "id": sid,
+                    "domain": expected["domain"], "method": expected["method"],
+                    "engine": expected.get("engine", "Holehe"),
+                    "status": fallback_status if expected["enabled"] else "skipped",
+                    "reason": "Registration check unavailable" if expected["enabled"] else expected["skip_reason"],
+                })
+
         # The worker returns only the fixed public service schema, never
         # recovery phone numbers, names, email fragments or provider bodies.
-        return result(clean, "ok" if data.get("status", "ok") == "ok" and not interrupted else
-                      "partial" if any(r["status"] in ("found", "no_signal") for r in clean) else "unavailable")
+        worker_clean = worker_by_id is not None and data.get("status", "ok") == "ok" and not interrupted
+        any_answered = any(r["status"] in ("found", "no_signal") for r in clean)
+        final_status = "ok" if (worker_clean and not native_failed) else ("partial" if any_answered else "unavailable")
+        return result(clean, final_status)
     except (subprocess.TimeoutExpired, OSError, ValueError, TypeError):
         return result(baseline("timeout"), "unavailable")
     finally:

@@ -23,10 +23,16 @@ esc = lambda x: html.escape(str(x), quote=True)
 
 
 def table(caption, headers, rows, identity=""):
-    return f'<table{f" id={chr(34)}{identity}{chr(34)}" if identity else ""}><caption>{caption}</caption><thead><tr>' + ''.join(
-        f'<th scope="col">{esc(h)}</th>' for h in headers) + '</tr></thead><tbody>' + ''.join(
-        '<tr>' + ''.join(f'<{"th scope=\"row\"" if i == 0 else "td"}>{cell}</{"th" if i == 0 else "td"}>'
-            for i, cell in enumerate(row)) + '</tr>' for row in rows) + '</tbody></table>'
+    table_id = f' id="{esc(identity)}"' if identity else ""
+    head = "".join(f'<th scope="col">{esc(h)}</th>' for h in headers)
+    body = "".join(
+        "<tr>" + "".join(
+            f'<th scope="row">{cell}</th>' if i == 0 else f"<td>{cell}</td>"
+            for i, cell in enumerate(row)
+        ) + "</tr>"
+        for row in rows
+    )
+    return f"<table{table_id}><caption>{caption}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
 
 
 def validate(data):

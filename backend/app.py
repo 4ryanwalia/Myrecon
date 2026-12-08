@@ -18,7 +18,7 @@ import re
 import sys
 import threading
 
-from flask import Flask, request, g, Response, jsonify, stream_with_context
+from flask import Flask, request, Response, jsonify, stream_with_context
 
 import config
 from core.cache import TTLCache
@@ -33,6 +33,8 @@ log = logging.getLogger("myrecon")
 _cache = TTLCache(ttl=config.CACHE_TTL)
 _limiter = RateLimiter(config.RATE_LIMIT_REQUESTS, config.RATE_LIMIT_WINDOW)
 _worker_limiter = RateLimiter(120, 60)
+_public_enrich_limiter = RateLimiter(10, 60)
+PUBLIC_ENRICH_PLATFORMS = frozenset({"Instagram", "Pinterest", "TikTok", "Threads"})
 
 
 def create_app() -> Flask:
@@ -696,7 +698,6 @@ def _register_routes(app: Flask) -> None:
         # 401/402/429 the page can act on, not an error halfway down a stream.
         uid, charged = _admit_scan(scope, cached_hit is not None, free=bool(lane))
         guest = uid is None
-        guest_seen, guest_visible = set(), []
 
         def generate():
             from core import plans
@@ -943,9 +944,9 @@ def _register_routes(app: Flask) -> None:
     def api_email_accounts():
         if request.method == "OPTIONS":
             return ("", 204)
-        from modules.registered_accounts import scan_registered_accounts
+        from services.email import scan_registered_accounts_summary
         email = validation.email(_json_body().get("email", ""))
-        return responses.ok({"registration_checks": scan_registered_accounts(email)})
+        return responses.ok(scan_registered_accounts_summary(email))
 
     @app.route("/api/domain", methods=["POST", "OPTIONS"])
     def api_domain():
@@ -1006,15 +1007,28 @@ def _register_routes(app: Flask) -> None:
         For clients that a platform refuses to answer. The Android sweep runs
         on-device by design, but Instagram blocks by address and a phone that
         has been refused cannot recover on its own, so it asks the server,
-        which is usually not the address being refused. Cached, because the
-        answer is identical for every caller asking about the same handle.
+        which is usually not the address being refused. Public unauthenticated
+        access is strictly limited to PUBLIC_ENRICH_PLATFORMS with tight
+        per-IP rate limiting and zero scan storage.
         """
         if request.method == "OPTIONS":
             return ("", 204)
-        _require_user()
         body = _json_body()
         platform = validation.platform_name(body.get("platform", ""))
         handle = validation.username(body.get("username", ""))
+        if platform in PUBLIC_ENRICH_PLATFORMS:
+            user = _signed_in_user()
+            if user is None and config.RATE_LIMIT_ENABLED:
+                allowed, retry_after = _public_enrich_limiter.check(_client_ip())
+                if not allowed:
+                    resp = responses.error(
+                        "Enrichment rate limit exceeded. Please slow down and try again shortly.",
+                        status=429, code="rate_limited",
+                    )
+                    resp[0].headers["Retry-After"] = str(retry_after)
+                    return resp
+        else:
+            _require_user()
         return responses.ok(cached_enrich(platform, handle))
 
     @app.route("/api/wayback", methods=["POST", "OPTIONS"])
@@ -1040,7 +1054,7 @@ def _register_routes(app: Flask) -> None:
     @app.route("/api/plans")
     def api_plans():
         """Public: tiers, limits, and whether sign-in and payments are live."""
-        from core import buymeacoffee, paypal, plans, razorpay, store, subscriptions
+        from core import buymeacoffee, plans, razorpay, store, subscriptions
         return responses.ok({
             # Only ever true on a local development server; see config.py.
             "dev_test_account": config.DEV_TEST_ACCOUNT,

@@ -180,8 +180,8 @@ test("registration coverage exposes Spotify signals and unknown services separat
     { service: "Instagram", status: "rate_limited", reason: "Provider blocked" },
     { service: "<unsafe>", status: "timeout", reason: "Timed out" }] };
   const html = api.linkedServices({ services: [{ service: "Spotify", kind: "registration", evidence: "Registration signal" }] }, { enabled: true }, data);
-  assert.match(html, /1 answered of 111 eligible/);
-  assert.match(html, /123 service checks/);
+  assert.match(html, /1 answered of 111 run/);
+  assert.doesNotMatch(html, /in catalogue|123 service checks/);
   assert.match(html, /Blocked or rate limited/);
   assert.match(html, /&lt;unsafe&gt;/);
   assert.doesNotMatch(html, /<unsafe>/);

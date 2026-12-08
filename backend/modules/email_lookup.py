@@ -157,6 +157,44 @@ def _service_key(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", key)
 
 
+def _service_match_keys(name: str = "", domain: str = "", service_id: str = "") -> list[str]:
+    """Candidate keys for matching a service across names, IDs, subdomains, and alt TLDs."""
+    keys: list[str] = []
+
+    def add_key(value: str) -> None:
+        if value and value not in keys:
+            keys.append(value)
+
+    def add_domain_keys(raw: str) -> None:
+        host = str(raw or "").strip().lower().rstrip(".")
+        if not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", host):
+            return
+        labels = host.split(".")
+        if (
+            len(labels) >= 3
+            and len(labels[-1]) == 2
+            and labels[-2] in {"co", "com", "org", "net", "edu", "gov", "ac", "ne", "or"}
+        ):
+            stem = labels[:-2]
+        elif len(labels) >= 2 and re.fullmatch(r"[a-z]{2,12}", labels[-1]):
+            stem = labels[:-1]
+        else:
+            stem = labels
+        if stem:
+            add_key(re.sub(r"[^a-z0-9]", "", "".join(stem)))
+            registrable = re.sub(r"[^a-z0-9]", "", stem[-1])
+            if len(stem) == 1 or len(registrable) >= 2:
+                add_key(registrable)
+        add_key(re.sub(r"[^a-z0-9]", "", host))
+
+    for raw in (name, service_id):
+        add_key(_service_key(raw))
+        add_domain_keys(raw)
+    add_key(_service_key(domain))
+    add_domain_keys(domain)
+    return keys
+
+
 def _domain_of(name: str) -> str:
     name = str(name or "").strip().lower()
     return name if re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", name) else ""
@@ -243,20 +281,47 @@ def _linked_services(gravatar: dict, github, pgp: dict, breaches: dict,
 
 
 def _merge_registration_services(services: dict, registration: dict) -> dict:
-    rows = {_service_key(r["service"]): {**r} for r in services["services"]}
+    rows: dict = {}
+    key_to_primary: dict[str, str] = {}
+    for r in services["services"]:
+        primary = _service_key(r["service"])
+        if not primary:
+            continue
+        rows[primary] = {**r}
+        for alias in _service_match_keys(r.get("service", ""), r.get("domain", ""), r.get("id", "")):
+            key_to_primary.setdefault(alias, primary)
+
     for check in registration.get("services", []):
         if check.get("status") != "found":
             continue
-        key = _service_key(check["domain"] or check["service"])
-        old = rows.get(key)
-        if old:
+        candidates = _service_match_keys(
+            check.get("service", ""),
+            check.get("domain", ""),
+            check.get("id", ""),
+        )
+        if not candidates:
+            continue
+        engine = check.get("engine", "Holehe")
+        domain = check.get("domain", "")
+        matched_primary = next((key_to_primary[k] for k in candidates if k in key_to_primary), None)
+        if matched_primary is not None:
+            old = rows[matched_primary]
             old["registration_status"] = "found"
-            old["registration_evidence"] = check["reason"]
-            old["registration_engine"] = check.get("engine", "Holehe")
+            old["registration_evidence"] = check.get("reason", "")
+            old["registration_source"] = engine
+            old["registration_engine"] = engine
+            if domain and not old.get("domain"):
+                old["domain"] = domain
+            if domain and not old.get("url"):
+                old["url"] = f"https://{domain}"
         else:
-            rows[key] = {"service": check["service"], "kind": "registration", "domain": check["domain"],
-                         "url": f'https://{check["domain"]}', "date": "", "evidence": check["reason"],
-                         "registration_engine": check.get("engine", "Holehe")}
+            primary = candidates[0]
+            rows[primary] = {"service": check.get("service") or domain, "kind": "registration", "domain": domain,
+                             "url": f"https://{domain}" if domain else "", "date": "",
+                             "evidence": check.get("reason", ""), "source": engine,
+                             "registration_engine": engine}
+            for alias in candidates:
+                key_to_primary.setdefault(alias, primary)
     ordered = sorted(rows.values(), key=lambda r: (r["kind"] == "breach", r["service"].lower()))
     return {**services, "services": ordered, "count": len(ordered),
             "from_registration": sum(r["kind"] == "registration" or r.get("registration_status") == "found" for r in ordered)}

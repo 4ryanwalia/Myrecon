@@ -145,11 +145,12 @@ def build_platform_summary(data):
 
     registration = data.get("registration_checks") or {}
     for item in _rows(registration.get("services", [])):
-        check(item.get("service", ""), item.get("status", "unknown"), "Holehe",
+        engine = item.get("engine") or "Holehe"
+        check(item.get("service", ""), item.get("status", "unknown"), engine,
               item.get("domain", ""), item.get("reason", ""))
         if item.get("status") == "found":
             evidence(item.get("service", ""), "registration", "registration_signal",
-                     "Holehe", item.get("reason", ""), domain=item.get("domain", ""))
+                     engine, item.get("reason", ""), domain=item.get("domain", ""))
     for item in _rows(report.get("registrations", [])) + _rows(enrichment.get("registrations", [])):
         if item.get("status") != "found":
             continue
@@ -175,7 +176,7 @@ def build_platform_summary(data):
         # Review retrieval has its own coverage and cannot establish accounts.
         source(item, "reviews" if "review" in _text(item.get("name")).lower() else "profiles")
     if enabled and registration.get("status"):
-        source({"name": "Holehe", "status": registration["status"]}, "registrations")
+        source({"name": registration.get("engine") or "Holehe", "status": registration["status"]}, "registrations")
 
     counts = {key: 0 for key in ("total_platforms", "linked_platforms", "public_profile_platforms",
                                "registration_platforms", "historical_platforms",
@@ -203,7 +204,8 @@ def build_platform_summary(data):
         counts["owner_declared_platforms"] += row["owner_declared"]
     coverage["checked"] = coverage["found"] + coverage["not_found"]
     coverage["attempted"] = coverage["checked"] + coverage["unknown"]
-    coverage.update(catalogue_platforms=len(checks), source_count=len(source_rows), sources=source_rows)
+    coverage.update(catalogue=registration.get("catalogue_count", len(checks)),
+                    catalogue_platforms=len(checks), source_count=len(source_rows), sources=source_rows)
     incomplete = coverage["unknown"] > 0 or any(
         item["scope"] != "reviews" and item["status"] not in _SKIPPED | {"ok", "found", "not_found", "no_match"}
         for item in source_rows)

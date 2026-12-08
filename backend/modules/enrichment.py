@@ -7,10 +7,8 @@
 """
 
 import html
-import hashlib
 import re
 import time
-from typing import Optional
 
 import requests
 
@@ -112,14 +110,14 @@ def _parse_ig_meta_tags(page_html: str) -> dict:
     meta_tags = re.findall(r'<meta\s+([^>]+?)/?>', page_html, re.IGNORECASE)
     meta_map = {}
     for tag_attrs in meta_tags:
-        content_m = re.search(r'content\s*=\s*["\']([^"\']*)["\']', tag_attrs, re.IGNORECASE)
+        content_m = re.search(r'content\s*=\s*(?P<q>["\'])(?P<val>.*?)(?P=q)', tag_attrs, re.IGNORECASE | re.DOTALL)
         if not content_m:
             continue
-        content = html.unescape(content_m.group(1))
-        prop_m = re.search(r'(?:property|name)\s*=\s*["\']([^"\']*)["\']', tag_attrs, re.IGNORECASE)
+        content = html.unescape(content_m.group("val"))
+        prop_m = re.search(r'(?:property|name)\s*=\s*(?P<q>["\'])(?P<val>.*?)(?P=q)', tag_attrs, re.IGNORECASE)
         if not prop_m:
             continue
-        prop = prop_m.group(1).lower()
+        prop = prop_m.group("val").lower()
         if prop not in meta_map:
             meta_map[prop] = content
     return meta_map
@@ -153,9 +151,20 @@ def _detect_ig_account_status(page_html: str, meta_map: dict) -> str:
 
     # ── Page is very small / has no meaningful content ────────
     if len(page_html) < 5000:
-        return "not_found"
+        return "unknown"
 
     return "unknown"
+
+
+def _extract_display_name_with_handle(title: str) -> str:
+    """Extract display name before trailing (@handle)/[@handle] while preserving internal '@'."""
+    m = re.match(
+        r'^(.*?)\s*(?:\(\s*@[^\s)]+\s*\)|\[\s*@[^\s\]]+\s*\])\s*'
+        r'(?:(?:[\u2022|·\-\u2013\u2014]|on\s+(?:Instagram|TikTok|Pinterest)).*)?$',
+        title,
+        re.IGNORECASE,
+    )
+    return m.group(1).strip() if m else ""
 
 
 def _extract_ig_data_from_meta(meta_map: dict, data: dict) -> None:
@@ -187,9 +196,9 @@ def _extract_ig_data_from_meta(meta_map: dict, data: dict) -> None:
     # Display name from og:title  ("Aryan walia (@4ryanwalia) …")
     title = meta_map.get("og:title", "")
     if title:
-        name_m = re.match(r'^(.*?)\s*[\(\[]?@', title)
-        if name_m:
-            data["display_name"] = name_m.group(1).strip()
+        display_name = _extract_display_name_with_handle(title)
+        if display_name:
+            data["display_name"] = display_name
 
     # Also check the plain 'description' meta (has the actual user-written bio)
     # Format: '67 Followers, 93 Following, 0 Posts - Aryan walia (@user) on Instagram: "bio text"'
@@ -226,64 +235,75 @@ def _enrich_instagram(username: str) -> dict:
 
     _ig_log.info("Enriching Instagram profile: %s", username)
 
+    saw_404 = False
+    saw_429 = False
+
     # ── Step 1: Public profile page (OG meta tags) ───────────
     #   Instagram serves <meta property="og:*"> tags to any HTTP client.
-    #   These contain follower counts, bio excerpt, and profile picture URL.
-    try:
-        _ig_log.debug("Method 1: Fetching public page for %s", username)
-        resp = requests.get(
-            f"https://www.instagram.com/{username}/",
-            headers={**MOBILE_HEADERS, "Accept": "text/html,application/xhtml+xml"},
-            timeout=12,
-        )
+    #   Try Mobile Safari first, then MyRecon's honest UA if blocked/empty.
+    step1_attempts = (
+        ("mobile", {**MOBILE_HEADERS, "Accept": "text/html,application/xhtml+xml"}),
+        ("honest", {
+            "User-Agent": "MyRecon/1.0 (+https://myrecon.xyz)",
+            "Accept": "text/html,application/xhtml+xml",
+            "Accept-Language": "en-US,en;q=0.9",
+        }),
+    )
+    for label, hdrs in step1_attempts:
+        try:
+            _ig_log.debug("Method 1 (%s): Fetching public page for %s", label, username)
+            resp = requests.get(
+                f"https://www.instagram.com/{username}/",
+                headers=hdrs,
+                timeout=12,
+            )
 
-        if resp.status_code == 200:
-            page_html = resp.text
-            meta_map = _parse_ig_meta_tags(page_html)
-            status = _detect_ig_account_status(page_html, meta_map)
+            if resp.status_code == 200:
+                page_html = resp.text
+                meta_map = _parse_ig_meta_tags(page_html)
+                status = _detect_ig_account_status(page_html, meta_map)
 
-            if status == "not_found":
-                _ig_log.info("Instagram account '%s' does not exist", username)
-                data["error"] = "Account not found"
-                return data
-
-            if status == "exists" or meta_map.get("og:image"):
-                _extract_ig_data_from_meta(meta_map, data)
-
-                has_data = data.get("bio") or data.get("profile_pic_url") or data.get("followers")
-                if has_data:
-                    _ig_log.info(
-                        "Instagram data found for %s: followers=%s, has_pic=%s, has_bio=%s",
-                        username,
-                        data.get("followers", "N/A"),
-                        bool(data.get("profile_pic_url")),
-                        bool(data.get("bio")),
-                    )
+                if status == "not_found":
+                    _ig_log.info("Instagram account '%s' does not exist", username)
+                    data["error"] = "Account not found"
                     return data
+
+                if status == "exists" or meta_map.get("og:image"):
+                    _extract_ig_data_from_meta(meta_map, data)
+
+                    has_data = data.get("bio") or data.get("profile_pic_url") or data.get("followers")
+                    if has_data:
+                        data.pop("error", None)
+                        _ig_log.info(
+                            "Instagram data found for %s: followers=%s, has_pic=%s, has_bio=%s",
+                            username,
+                            data.get("followers", "N/A"),
+                            bool(data.get("profile_pic_url")),
+                            bool(data.get("bio")),
+                        )
+                        return data
+                    _ig_log.debug("Method 1 (%s) returned no usable data for %s", label, username)
                 else:
-                    _ig_log.debug("Method 1 returned no usable data for %s", username)
+                    _ig_log.debug(
+                        "Account status for %s: %s (meta keys: %s)",
+                        username, status, list(meta_map.keys()),
+                    )
+
+            elif resp.status_code == 404:
+                _ig_log.info("Instagram returned 404 (%s) for '%s'", label, username)
+                saw_404 = True
+            elif resp.status_code == 429:
+                _ig_log.warning("Instagram rate-limited (429, %s) when fetching %s", label, username)
+                saw_429 = True
             else:
-                _ig_log.debug(
-                    "Account status for %s: %s (meta keys: %s)",
-                    username, status, list(meta_map.keys()),
-                )
+                _ig_log.debug("Instagram returned HTTP %d (%s) for %s", resp.status_code, label, username)
 
-        elif resp.status_code == 404:
-            _ig_log.info("Instagram returned 404 for '%s'", username)
-            data["error"] = "Account not found"
-            return data
-        elif resp.status_code == 429:
-            _ig_log.warning("Instagram rate-limited (429) when fetching %s", username)
-            data["error"] = "Rate limited, try again later"
-        else:
-            _ig_log.debug("Instagram returned HTTP %d for %s", resp.status_code, username)
-
-    except requests.exceptions.Timeout:
-        _ig_log.warning("Timeout fetching Instagram page for %s", username)
-    except requests.exceptions.ConnectionError:
-        _ig_log.warning("Connection error fetching Instagram for %s", username)
-    except Exception as e:
-        _ig_log.debug("Method 1 failed for %s: %s", username, e)
+        except requests.exceptions.Timeout:
+            _ig_log.warning("Timeout fetching Instagram page for %s", username)
+        except requests.exceptions.ConnectionError:
+            _ig_log.warning("Connection error fetching Instagram for %s", username)
+        except Exception as e:
+            _ig_log.debug("Method 1 (%s) failed for %s: %s", label, username, e)
 
     # ── Step 2: Web API endpoint (session-based) ─────────────
     try:
@@ -307,23 +327,41 @@ def _enrich_instagram(username: str) -> dict:
         )
         if r.status_code == 200:
             j = r.json()
-            user = j.get("data", {}).get("user", {})
-            if not user:
-                user = j.get("graphql", {}).get("user", j.get("user", {}))
-            if user:
-                data["bio"] = user.get("biography", "") or ""
-                data["display_name"] = user.get("full_name", "") or ""
-                data["followers"] = user.get("edge_followed_by", {}).get("count", 0)
-                data["following"] = user.get("edge_follow", {}).get("count", 0)
-                data["posts"] = user.get("edge_owner_to_timeline_media", {}).get("count", 0)
-                data["profile_pic_url"] = user.get("profile_pic_url_hd", user.get("profile_pic_url", ""))
-                data["is_private"] = user.get("is_private", False)
-                data["is_verified"] = user.get("is_verified", False)
-                if data.get("profile_pic_url"):
-                    data["profile_pic_data"] = _download_image(data["profile_pic_url"])
-                if data.get("bio") or data.get("profile_pic_url"):
-                    _ig_log.info("Method 2 succeeded for %s", username)
+            if isinstance(j, dict):
+                ig_data = j.get("data")
+                user = ig_data.get("user") if isinstance(ig_data, dict) else None
+                if not isinstance(user, dict):
+                    graphql = j.get("graphql")
+                    user = graphql.get("user") if isinstance(graphql, dict) else None
+                if not isinstance(user, dict):
+                    user = j.get("user") if isinstance(j.get("user"), dict) else None
+                if not user and "data" in j and j.get("status") == "ok" and (
+                    ig_data is None or (isinstance(ig_data, dict) and ig_data.get("user") is None)
+                ):
+                    saw_404 = True
+                    data["error"] = "Account not found"
                     return data
+                if user:
+                    data["bio"] = html.unescape(user.get("biography", "") or "")
+                    data["display_name"] = html.unescape(user.get("full_name", "") or "").strip()
+                    data["followers"] = (user.get("edge_followed_by") or {}).get("count", 0)
+                    data["following"] = (user.get("edge_follow") or {}).get("count", 0)
+                    data["posts"] = (user.get("edge_owner_to_timeline_media") or {}).get("count", 0)
+                    data["profile_pic_url"] = user.get("profile_pic_url_hd", user.get("profile_pic_url", ""))
+                    data["is_private"] = user.get("is_private", False)
+                    data["is_verified"] = user.get("is_verified", False)
+                    if data.get("profile_pic_url"):
+                        data["profile_pic_data"] = _download_image(data["profile_pic_url"])
+                    if data.get("bio") or data.get("profile_pic_url"):
+                        data.pop("error", None)
+                        _ig_log.info("Method 2 succeeded for %s", username)
+                        return data
+        elif r.status_code == 404:
+            saw_404 = True
+            _ig_log.debug("Web API returned HTTP %d for %s", r.status_code, username)
+        elif r.status_code == 429:
+            saw_429 = True
+            _ig_log.debug("Web API returned HTTP %d for %s", r.status_code, username)
         else:
             _ig_log.debug("Web API returned HTTP %d for %s", r.status_code, username)
     except Exception as e:
@@ -345,6 +383,7 @@ def _enrich_instagram(username: str) -> dict:
         data["is_verified"] = profile.is_verified
         if data["profile_pic_url"]:
             data["profile_pic_data"] = _download_image(data["profile_pic_url"])
+        data.pop("error", None)
         _ig_log.info("Method 3 (instaloader) succeeded for %s", username)
         return data
     except ImportError:
@@ -354,8 +393,13 @@ def _enrich_instagram(username: str) -> dict:
 
     # ── All methods exhausted ────────────────────────────────
     if not data.get("error"):
-        _ig_log.warning("Instagram data not found for %s (all methods failed)", username)
-        data["error"] = "Data temporarily unavailable"
+        if saw_404:
+            data["error"] = "Account not found"
+        elif saw_429:
+            data["error"] = "Rate limited, try again later"
+        else:
+            _ig_log.warning("Instagram data not found for %s (all methods failed)", username)
+            data["error"] = "Data temporarily unavailable"
 
     return data
 
@@ -466,31 +510,11 @@ def _enrich_from_og_tags(url: str) -> dict:
         with safe_get(url, headers=HEADERS, timeout=TIMEOUT, stream=True) as resp:
             if resp.status_code != 200:
                 return data
-            html = _bounded_body(resp, 2_000_000, TIMEOUT).decode(
+            page_html = _bounded_body(resp, 2_000_000, TIMEOUT).decode(
                 resp.encoding or "utf-8", errors="replace"
             )
 
-        # Step 1: Find ALL <meta ...> tags
-        meta_tags = re.findall(r'<meta\s+([^>]+?)/?>', html, re.IGNORECASE)
-
-        # Step 2: Parse each meta tag into a dict of attributes
-        meta_map = {}  # property/name -> content
-        for tag_attrs in meta_tags:
-            # Extract content attribute
-            content_m = re.search(r'content\s*=\s*["\']([^"\']*)["\']', tag_attrs, re.IGNORECASE)
-            if not content_m:
-                continue
-            import html
-            content = html.unescape(content_m.group(1))
-
-            # Extract property or name attribute
-            prop_m = re.search(r'(?:property|name)\s*=\s*["\']([^"\']*)["\']', tag_attrs, re.IGNORECASE)
-            if not prop_m:
-                continue
-            prop = prop_m.group(1).lower()
-
-            if prop not in meta_map:
-                meta_map[prop] = content
+        meta_map = _parse_ig_meta_tags(page_html)
 
         def _get(key: str) -> str:
             return meta_map.get(key, "")
@@ -513,9 +537,9 @@ def _enrich_from_og_tags(url: str) -> dict:
         # Display name: og:title > twitter:title > <title> tag
         title = _get("og:title") or _get("twitter:title")
         if not title:
-            m = re.search(r'<title[^>]*>([^<]+)</title>', html, re.IGNORECASE)
+            m = re.search(r'<title[^>]*>([^<]+)</title>', page_html, re.IGNORECASE)
             if m:
-                title = m.group(1).strip()
+                title = html.unescape(m.group(1)).strip()
         if title:
             data["display_name"] = title[:100]
 
@@ -535,17 +559,17 @@ def _enrich_twitter(username: str) -> dict:
         url = f"https://syndication.twitter.com/srv/timeline-profile/screen-name/{username}"
         resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
         if resp.status_code == 200:
-            html = resp.text
+            page_html = resp.text
             # Extract display name from the timeline HTML
-            name_m = re.search(r'data-testid="UserName"[^>]*>.*?<span[^>]*>([^<]+)</span>', html, re.DOTALL)
+            name_m = re.search(r'data-testid="UserName"[^>]*>.*?<span[^>]*>([^<]+)</span>', page_html, re.DOTALL)
             if name_m:
-                data["display_name"] = name_m.group(1).strip()
+                data["display_name"] = html.unescape(name_m.group(1).strip())
             # Extract bio
-            bio_m = re.search(r'data-testid="UserDescription"[^>]*>([^<]+)', html)
+            bio_m = re.search(r'data-testid="UserDescription"[^>]*>([^<]+)', page_html)
             if bio_m:
-                data["bio"] = bio_m.group(1).strip()[:200]
+                data["bio"] = html.unescape(bio_m.group(1).strip())[:200]
             # Try profile pic
-            pic_m = re.search(r'src="(https://pbs\.twimg\.com/profile_images/[^"]+)"', html)
+            pic_m = re.search(r'src="(https://pbs\.twimg\.com/profile_images/[^"]+)"', page_html)
             if pic_m:
                 data["profile_pic_url"] = pic_m.group(1)
                 data["profile_pic_data"] = _download_image(data["profile_pic_url"])
@@ -578,21 +602,8 @@ def _enrich_tiktok(username: str) -> dict:
             "Accept": "text/html,application/xhtml+xml",
         }, timeout=TIMEOUT)
         if resp.status_code == 200:
-            html = resp.text[:10000]
-            # Parse meta tags
-            meta_tags = re.findall(r'<meta\s+([^>]+?)/?>',  html, re.IGNORECASE)
-            meta_map = {}
-            for tag_attrs in meta_tags:
-                content_m = re.search(r'content\s*=\s*["\']([^"\']*)["\']', tag_attrs, re.IGNORECASE)
-                if not content_m:
-                    continue
-                content = content_m.group(1)
-                prop_m = re.search(r'(?:property|name)\s*=\s*["\']([^"\']*)["\']', tag_attrs, re.IGNORECASE)
-                if not prop_m:
-                    continue
-                prop = prop_m.group(1).lower()
-                if prop not in meta_map:
-                    meta_map[prop] = content
+            page_html = resp.text[:10000]
+            meta_map = _parse_ig_meta_tags(page_html)
 
             desc = meta_map.get("og:description", "")
             if desc:
@@ -612,9 +623,9 @@ def _enrich_tiktok(username: str) -> dict:
 
             title = meta_map.get("og:title", "")
             if title:
-                name_m = re.match(r'^(.*?)\s*[\(\[]?@', title)
-                if name_m:
-                    data["display_name"] = name_m.group(1).strip()
+                display_name = _extract_display_name_with_handle(title)
+                if display_name:
+                    data["display_name"] = display_name
 
             pic = meta_map.get("og:image", "")
             if pic and pic.startswith("http") and "tiktok" in pic:
@@ -655,40 +666,30 @@ def _enrich_pinterest(username: str) -> dict:
         )
         if resp.status_code != 200:
             return data
-        html = resp.text
-
-        # Parse meta tags for bio/title
-        meta_tags = re.findall(r'<meta\s+([^>]+?)/?>', html, re.IGNORECASE)
-        meta_map = {}
-        for tag_attrs in meta_tags:
-            content_m = re.search(r'content\s*=\s*["\']([^"\']*)["\']', tag_attrs, re.IGNORECASE)
-            if not content_m:
-                continue
-            content = content_m.group(1)
-            prop_m = re.search(r'(?:property|name)\s*=\s*["\']([^"\']*)["\']', tag_attrs, re.IGNORECASE)
-            if not prop_m:
-                continue
-            prop = prop_m.group(1).lower()
-            if prop not in meta_map:
-                meta_map[prop] = content
+        page_html = resp.text
+        meta_map = _parse_ig_meta_tags(page_html)
 
         desc = meta_map.get("og:description", "") or meta_map.get("description", "")
         if desc:
             data["bio"] = desc[:200]
         title = meta_map.get("og:title", "")
         if title:
-            name_m = re.match(r'^(.*?)\s*\(', title)
-            if name_m:
-                data["display_name"] = name_m.group(1).strip()
+            display_name = _extract_display_name_with_handle(title)
+            if display_name:
+                data["display_name"] = display_name
             else:
-                data["display_name"] = title.replace(" - Profile | Pinterest", "").strip()[:100]
+                name_m = re.match(r'^(.*?)\s*\(', title)
+                if name_m and name_m.group(1).strip():
+                    data["display_name"] = name_m.group(1).strip()
+                else:
+                    data["display_name"] = title.replace(" - Profile | Pinterest", "").strip()[:100]
 
         # Extract profile pic from embedded JSON (image_xlarge_url)
-        pic_m = re.search(r'"image_xlarge_url"\s*:\s*"([^"]+)"', html)
+        pic_m = re.search(r'"image_xlarge_url"\s*:\s*"([^"]+)"', page_html)
         if not pic_m:
-            pic_m = re.search(r'"image_large_url"\s*:\s*"([^"]+)"', html)
+            pic_m = re.search(r'"image_large_url"\s*:\s*"([^"]+)"', page_html)
         if not pic_m:
-            pic_m = re.search(r'"image_medium_url"\s*:\s*"([^"]+)"', html)
+            pic_m = re.search(r'"image_medium_url"\s*:\s*"([^"]+)"', page_html)
         if pic_m:
             pic_url = pic_m.group(1).replace("\\/", "/")
             if pic_url.startswith("http"):
@@ -696,10 +697,10 @@ def _enrich_pinterest(username: str) -> dict:
                 data["profile_pic_data"] = _download_image(pic_url)
 
         # Try to get follower count from JSON
-        followers_m = re.search(r'"follower_count"\s*:\s*(\d+)', html)
+        followers_m = re.search(r'"follower_count"\s*:\s*(\d+)', page_html)
         if followers_m:
             data["followers"] = int(followers_m.group(1))
-        pins_m = re.search(r'"pin_count"\s*:\s*(\d+)', html)
+        pins_m = re.search(r'"pin_count"\s*:\s*(\d+)', page_html)
         if pins_m:
             data["enriched_data"] = {"pins": int(pins_m.group(1))}
 

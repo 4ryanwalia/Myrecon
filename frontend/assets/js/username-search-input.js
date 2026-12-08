@@ -29,7 +29,7 @@
           <label for="seo-email">Email address</label>
           <div class="row"><input id="seo-email" name="email" type="email" autocomplete="off" spellcheck="false" maxlength="320" placeholder="name@example.com" required>
           <button type="submit">Look up this email</button></div>
-          <label class="opt"><input type="checkbox" name="linked"> <span>Also check linked accounts on 100+ services with Holehe. This sends the address to each service it checks.</span></label>
+          <label class="opt"><input type="checkbox" name="linked" checked> <span>Check linked accounts on 60+ tested services (sends address to checked services; uncheck for breach-only lookup).</span></label>
           <p>Free, no sign-in. Check addresses you own or are authorized to review.</p>
         </form>` : `
         <form aria-label="Search a public username">
@@ -42,7 +42,7 @@
       const form = root.querySelector("form");
       const go = (value) => {
         const params = new URLSearchParams({ tool: email ? "email" : "username", q: value });
-        if (email && form.querySelector('input[name="linked"]')?.checked) params.set("linked", "1");
+        if (email) params.set("linked", form.querySelector('input[name="linked"]')?.checked ? "1" : "0");
         window.location.assign(`/#${params.toString()}`);
       };
       form.addEventListener("submit", (event) => {

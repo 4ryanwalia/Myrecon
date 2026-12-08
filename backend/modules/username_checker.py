@@ -244,21 +244,21 @@ def parse_meta(page_html: str) -> dict:
     meta: dict = {}
     for m in re.finditer(r"<meta\s+([^>]+?)/?>", page_html, re.IGNORECASE):
         attrs = m.group(1)
-        cm = re.search(r'content\s*=\s*["\']([^"\']*)["\']', attrs, re.IGNORECASE)
-        km = re.search(r'(?:property|name)\s*=\s*["\']([^"\']*)["\']', attrs, re.IGNORECASE)
+        cm = re.search(r'content\s*=\s*(?P<q>["\'])(?P<val>.*?)(?P=q)', attrs, re.IGNORECASE | re.DOTALL)
+        km = re.search(r'(?:property|name)\s*=\s*(?P<q>["\'])(?P<val>.*?)(?P=q)', attrs, re.IGNORECASE)
         if cm and km:
-            key = km.group(1).lower()
+            key = km.group("val").lower()
             if key not in meta:
-                meta[key] = _html.unescape(cm.group(1)).strip()
+                meta[key] = _html.unescape(cm.group("val")).strip()
     tm = re.search(r"<title[^>]*>([^<]*)</title>", page_html, re.IGNORECASE)
     if tm:
         meta["__title__"] = _html.unescape(tm.group(1)).strip()
     cn = re.search(
-        r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']',
+        r'<link[^>]+rel=(?P<q>["\'])canonical(?P=q)[^>]*href=(?P<q2>["\'])(?P<val>.*?)(?P=q2)',
         page_html, re.IGNORECASE,
     )
     if cn:
-        meta["__canonical__"] = cn.group(1).strip()
+        meta["__canonical__"] = cn.group("val").strip()
     return meta
 
 
@@ -448,7 +448,15 @@ def extract_metadata(result: dict, meta: dict) -> None:
 
     title = (meta.get("og:title") or meta.get("__title__") or "").strip()
     if title and title.lower() not in ("instagram", "facebook", "tiktok", "twitter", "x"):
-        result["display_name"] = title[:100]
+        is_instagram = (
+            result.get("platform") == "Instagram"
+            or "instagram.com" in (result.get("url") or "").lower()
+        )
+        if is_instagram:
+            from modules.sweep import _instagram_name
+            title = _instagram_name(title) or ""
+        if title:
+            result["display_name"] = title[:100]
 
 
 DESKTOP_UA = (
@@ -649,11 +657,13 @@ class UsernameChecker:
         platform = _sweep_platforms().get(name.lower())
         if platform is None:
             return
+        sweep = Sweep(username, deadline_seconds=self.SLOW_TIMEOUT * 3, concurrency=2)
         try:
-            hit = Sweep(username, deadline_seconds=self.SLOW_TIMEOUT * 3,
-                        concurrency=2).probe(platform)
+            hit = sweep.probe(platform)
         except Exception:  # noqa: BLE001 - keep the page-score result
             return
+        finally:
+            sweep.session.close()
         if hit["verdict"] == FOUND:
             # Confirmed against the control, so never left as a weak "low".
             result["confidence"] = "high" if hit.get("confidence") == "high" else "medium"
@@ -688,12 +698,14 @@ class UsernameChecker:
         if platform is None:
             result.update(status_code=-3, reason="request failed")
             return result
+        sweep = Sweep(username, deadline_seconds=self.SLOW_TIMEOUT * 3, concurrency=2)
         try:
-            hit = Sweep(username, deadline_seconds=self.SLOW_TIMEOUT * 3,
-                        concurrency=2).probe(platform)
+            hit = sweep.probe(platform)
         except Exception:  # noqa: BLE001 - one platform must not fail a scan
             result.update(status_code=-3, reason="request failed")
             return result
+        finally:
+            sweep.session.close()
 
         status = hit.get("status_code") or 0
         result["status_code"] = status

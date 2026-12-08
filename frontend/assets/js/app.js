@@ -212,7 +212,7 @@
     email: {
       label: "Email", icon: "mail", placeholder: "e.g. name@example.com",
       endpoint: CFG.endpoints.email, field: "email",
-      sub: "Free email results, no sign-in required. See reported breaches and exposed data, with optional public account checks.",
+      sub: "Free email results, no sign-in required. Check reported breaches and linked accounts across 60+ tested services (uncheck for breach-only lookup).",
       examples: ["test@gmail.com", "contact@github.com"],
     },
     deepsearch: {
@@ -250,6 +250,7 @@
   };
 
   let activeTool = "username";
+  let activeRequestId = 0;
   let lastResult = null;
   let lastExposure = null;
   let guestSnapshot = null, resultUid = null, activeScanUid = null, revealingGuest = false;
@@ -379,13 +380,18 @@
   const resultsEl = () => $("#results");
 
   function setLoading(tool) {
+    const emailLinked = tool === "email" && $("#linkedAccountsToggle")?.checked;
+    const message = emailLinked
+      ? "Checking breach sources, public profiles, and 60+ tested services for linked accounts…"
+      : `Running the ${esc(TOOLS[tool].label.toLowerCase())} lookup and gathering data.`;
     resultsEl().innerHTML = `
-      <div class="loading" role="status" aria-live="polite">
+      <div class="loading" id="scanProgress" role="status" aria-live="polite">
         <div class="spinner"></div>
         <h3>Investigating…</h3>
-        <p>Running the ${esc(TOOLS[tool].label.toLowerCase())} lookup and gathering data.</p>
+        <p>${message}</p>
         <div class="progress"><i></i></div>
       </div>`;
+    window.MyReconBreachesCue?.setScanning(true, { tool });
   }
 
   function setError(msg) {
@@ -396,6 +402,7 @@
     } else {
       resultsEl().innerHTML = `<div class="error-box" role="alert">${esc(msg)}</div>`;
     }
+    window.MyReconBreachesCue?.setScanning(false);
   }
 
   // A result-view error must still leave a usable response and recovery path.
@@ -444,6 +451,7 @@
         body = "Explore 3,000+ platforms with Pro. Try 3 Extended scans free over 7 days, then get 10 per paid month or 120 per paid year. Cancel before the trial ends to avoid the first charge. Paid plans renew automatically.";
         action = `<a class="btn btn-primary" href="/pricing" data-trial-offer="gate_extended">Try Pro free for 7 days</a>
           <button type="button" class="btn btn-ghost" data-gate="full">Run a free standard scan</button>`;
+        offer = "gate_extended";
         break;
       }
       default:
@@ -451,8 +459,9 @@
         body = esc(err.message);
     }
     resultsEl().innerHTML = `<div class="panel gate" role="alert">
-        offer = "gate_extended";
       <h3>${esc(title)}</h3><p>${body}</p><div class="gate-actions">${action}</div></div>`;
+    if (offer) window.MyReconAnalytics?.trialOfferView?.(offer, true, acct.trial_eligible);
+    window.MyReconBreachesCue?.setScanning(false);
   }
 
   function resultsHeader(title, count) {
@@ -460,7 +469,6 @@
       <div class="results-bar">
         <h2>${esc(title)}</h2>
         <span class="hint">${count}</span>
-    if (offer) window.MyReconAnalytics?.trialOfferView?.(offer, true, acct.trial_eligible);
         <div class="results-actions">
           <button type="button" class="btn btn-sm" data-action="share-native">Share report</button>
           <button type="button" class="btn btn-ghost btn-sm" data-action="save">Save</button>
@@ -857,6 +865,8 @@
         <span class="hint">Uses 1 of your ${left} Extended ${left === 1 ? "scan" : "scans"}.</span></div></div>`;
     }
     const trial = acct.trial_eligible !== false;
+    // The caller always inserts what this returns, so the offer is on the page.
+    window.MyReconAnalytics?.trialOfferView?.("extended_nudge", true, acct.trial_eligible);
     return `<div class="panel gate slim extended-nudge">${lead}
       <div class="gate-actions"><a class="btn btn-sm" href="/pricing#plans" data-trial-offer="extended_nudge">${trial ? "Try Pro free for 7 days" : "See Pro plans"}</a>
       <span class="hint">${trial
@@ -865,8 +875,6 @@
   }
 
   // Addresses and identifiers the handle leaks, as opposed to where it exists.
-    // The caller always inserts what this returns, so the offer is on the page.
-    window.MyReconAnalytics?.trialOfferView?.("extended_nudge", true, acct.trial_eligible);
   // Kept above the profile grid because it is the finding a person is least
   // likely to already know about themselves.
   function exposuresPanel(exposures) {
@@ -981,7 +989,7 @@
         </div>
         <span class="tag ${esc(cat)}">${esc(cat)}</span>
       </div>
-      ${r.display_name && r.display_name !== platform ? `<div class="card-bio" style="font-weight:600;color:var(--text)">${esc(r.display_name)}</div>` : ""}
+      ${String(r.display_name || "").trim() && String(r.display_name).trim() !== platform ? `<div class="card-bio" style="font-weight:600;color:var(--text)">${esc(String(r.display_name).trim())}</div>` : ""}
       ${r.bio ? `<div class="card-bio">${esc(r.bio.slice(0, 150))}</div>` : ""}
       ${r.metadata_source ? `<div class="hint">Source: ${safeUrl(r.metadata_source.url) ? `<a href="${esc(safeUrl(r.metadata_source.url))}" target="_blank" rel="noopener nofollow">${esc(r.metadata_source.platform || platform)} public account data</a>` : esc(r.metadata_source.platform || platform)}</div>` : ""}
       ${publicLinks.length ? `<div class="card-bio">Public links: ${publicLinks.map(u => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener nofollow">${esc(hostOf(u))}</a>`).join(" · ")}</div>` : ""}
@@ -1054,7 +1062,7 @@
     const summary = window.MyReconEmailOutcome.platforms?.(data);
     if (!summary) return "";
     const coverage = summary.coverage || {};
-    const observed = (data.platform_summary?.platforms || []).filter(p => p.status === "found");
+    const observed = (Array.isArray(data.platform_summary?.platforms) ? data.platform_summary.platforms : []).filter(p => p && typeof p === "object" && p.status === "found");
     const names = summary.names || [];
     const chips = names.map(name => {
       const row = observed.find(p => p.name === name);
@@ -1142,6 +1150,98 @@
     }).join("")}</div></section>`;
   }
 
+  // Category for a linked platform, matched on its domain (or name). A
+  // service not listed here falls under "Other"; nothing is inferred from it.
+  const EMAIL_PLATFORM_GROUPS = [
+    ["Work and productivity", ["microsoft", "atlassian", "dropbox", "wix", "wordpress", "insightly", "lastpass", "freelancer", "anydo", "any.do", "neocities", "axonaut", "gravatar"]],
+    ["Design and creative", ["adobe", "canva", "figma", "flickr", "behance"]],
+    ["Developer and tech", ["github", "huggingface", "hackerrank", "hackthebox", "codecademy", "xda-developers", "howtogeek", "firefox", "teamtreehouse"]],
+    ["Learning", ["coursera", "classdojo", "speak", "allen", "myanimelist"]],
+    ["Music and video", ["spotify", "deezer", "gaana", "jiosaavn", "justwatch", "soundcloud"]],
+    ["Gaming", ["chess", "crazygames", "medal"]],
+    ["Social and community", ["twitter", "pinterest", "mewe", "plurk", "instagram", "rambler", "mybb", "taringa"]],
+    ["News and sport", ["aljazeera", "indiatimes", "timesofindia", "flipboard", "espn", "nba", "bbc"]],
+    ["Shopping, travel and fitness", ["flipkart", "skyscanner", "polarsteps", "myfitnesspal", "fitnessblender", "naturabuy", "dominos", "laposte", "caringbridge", "bodybuilding"]],
+  ];
+  function emailPlatformGroup(p) {
+    const key = `${p.domain || ""} ${p.name || ""}`.toLowerCase();
+    if (/^\s*x\s*$/.test(String(p.name || "").toLowerCase())) return "Social and community";
+    const hit = EMAIL_PLATFORM_GROUPS.find(([, keys]) => keys.some((k) => key.includes(k)));
+    return hit ? hit[0] : "Other";
+  }
+
+  function emailLinkedSummaryCard(data) {
+    const summary = window.MyReconEmailOutcome.platforms?.(data);
+    if (!summary) return "";
+    const coverage = summary.coverage || {};
+    const linkedRows = (summary.platforms || []).filter(p => p.linked);
+    const linkedCount = Number.isFinite(summary.linked) ? summary.linked : linkedRows.length;
+    const completed = Number.isFinite(coverage.completed) ? coverage.completed : 0;
+    const attempted = Number.isFinite(coverage.attempted) ? coverage.attempted : 0;
+    const catalogue = Number.isFinite(coverage.catalogue) ? coverage.catalogue : attempted;
+    const gap = Number.isFinite(coverage.unavailable) ? coverage.unavailable : 0;
+    const statusLabel = coverage.enabled === false ? "off"
+      : coverage.status === "ok" ? "complete"
+      : coverage.status === "incomplete" ? "partial"
+      : coverage.status || "unknown";
+    const rowHtml = (p) => {
+      const monogram = esc(String(p.name || "?").slice(0, 2).toUpperCase());
+      const href = safeUrl(p.url || (p.domain ? `https://${p.domain}` : ""));
+      const label = href
+        ? `<a href="${esc(href)}" target="_blank" rel="noopener nofollow">${esc(p.name)} ↗</a>`
+        : esc(p.name);
+      const badges = [
+        p.profile ? `<span class="pill ok">Public profile</span>` : "",
+        p.registration ? `<span class="pill">Registration signal</span>` : "",
+        p.historical ? `<span class="pill">Also in breach</span>` : "",
+      ].filter(Boolean).join("");
+      return `<li><span class="linked-platform-mono" aria-hidden="true">${monogram}</span><div class="linked-platform-meta"><strong>${label}</strong>${p.domain ? `<span class="hint">${esc(p.domain)}</span>` : ""}</div><div class="linked-platform-badges">${badges}</div></li>`;
+    };
+    // Grouped by what the service is for, so a long list reads as a picture
+    // of how the address is used. Groups only sort; they add no evidence.
+    const groups = new Map();
+    linkedRows.forEach((p) => {
+      const g = emailPlatformGroup(p);
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push(p);
+    });
+    const ordered = [...groups.entries()].sort((a, b) => (a[0] === "Other" ? 1 : b[0] === "Other" ? -1 : b[1].length - a[1].length));
+    const glance = ordered.length > 1
+      ? `<div class="linked-group-glance" aria-label="Where this address is used"><span class="hint">Where this address shows up:</span> ${ordered.map(([g, rows]) => `<span class="pill">${esc(g)} · ${rows.length}</span>`).join(" ")}</div>`
+      : "";
+    const rowsHtml = linkedRows.length
+      ? glance + `<div class="linked-groups">` + ordered.map(([g, rows]) => `<div class="linked-group"><h4 class="linked-group-head">${esc(g)} <span class="hint">${rows.length}</span></h4><ul class="linked-platform-list" aria-label="${esc(g)}">${rows.map(rowHtml).join("")}</ul></div>`).join("") + `</div>`
+      : `<p class="hint">${coverage.enabled === false ? "Linked-account checks were turned off for this run." : "No linked-platform accounts were returned by the responding sources."}</p>`;
+    const breakdownItems = [
+      ["Checked", attempted],
+      ["Answered", completed],
+      coverage.found ? ["Matched", coverage.found] : null,
+      coverage.notFound ? ["No signal", coverage.notFound] : null,
+      coverage.rateLimited ? ["Rate limited", coverage.rateLimited] : null,
+      coverage.timedOut ? ["Timed out", coverage.timedOut] : null,
+      coverage.otherUnavailable ? ["Unavailable", coverage.otherUnavailable] : null,
+      !coverage.rateLimited && !coverage.timedOut && !coverage.otherUnavailable && gap ? ["Unavailable", gap] : null,
+      coverage.skipped ? ["Not checked", coverage.skipped] : null,
+    ].filter(Boolean);
+    const breakdownHtml = (attempted > 0 || catalogue > 0 || (coverage.sources || []).length > 0) ? `<details class="linked-coverage-breakdown">
+      <summary>Coverage breakdown (${esc(completed)} of ${esc(attempted)} answered${gap ? ` · ${esc(gap)} unresolved` : ""})</summary>
+      <dl class="linked-coverage-stats">${breakdownItems.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      ${(coverage.sources || []).length ? `<ul class="source-coverage">${coverage.sources.map((s) => `<li><strong>${esc(s.name)}</strong>: ${esc(String(s.status || "unknown").replace(/_/g, " "))}</li>`).join("")}</ul>` : ""}
+    </details>` : "";
+    return `<section class="linked-summary-card" aria-label="Linked platforms summary">
+      <div class="linked-summary-head">
+        <div>
+          <span class="hint">Linked account discovery</span>
+          <h3><span class="linked-summary-count">${esc(linkedCount)}</span> ${linkedCount === 1 ? "linked platform found" : "linked platforms found"}</h3>
+        </div>
+        <span class="pill ${coverage.status === "ok" ? "ok" : ""}">${esc(statusLabel)}</span>
+      </div>
+      <p class="hint">${coverage.enabled === false ? "Enable “Check linked accounts” to check 60+ tested services." : `${esc(completed)} of ${esc(attempted)} platforms answered.`}${summary.historicalOnly ? ` ${esc(summary.historicalOnly)} historical breach-only ${summary.historicalOnly === 1 ? "association is" : "associations are"} kept separate.` : ""}</p>
+      ${rowsHtml}
+      ${breakdownHtml}
+    </section>`;
+  }
+
   function renderEmail(data) {
     const a = data.analysis || {}, g = data.gravatar || {}, s = data.summary || {};
     const breaches = data.breaches || {}, hibp = data.hibp;
@@ -1155,7 +1255,7 @@
     lastExposure = exp;
     const dw = data.darkweb || {};
     const breached = outcome.found, count = s.breach_count || 0;
-    html += `<div class="breach ${outcome.state === "no_match" ? "clean" : !breached ? "incomplete" : ""}" role="status">
+    html += `<div class="email-summary-pair"><div class="breach ${outcome.state === "no_match" ? "clean" : !breached ? "incomplete" : ""}" role="status">
       <h3>${esc(outcome.label)}
         <span class="sev" style="color:${breached ? "var(--danger)" : outcome.partial ? "var(--warn)" : "var(--ok)"}">${breached
           ? count > 0 ? count.toLocaleString() + (count === 1 ? " breach" : " breaches") : "detected"
@@ -1179,7 +1279,7 @@
         return `<span class="pill ${danger ? "danger" : ""}">${esc(f)}</span>`;
       }).join("")}</div>` : ""}
       ${dw.error ? `<div class="hint" style="margin-top:10px">${esc(dw.error)}</div>` : ""}
-    </div>`;
+    </div>${emailLinkedSummaryCard(data)}</div>`;
 
     html += emailEvidenceTimeline(data);
     html += emailBreachList(data);
@@ -1318,9 +1418,19 @@
     }
     if (registration && registration.status !== "skipped") {
       const statuses = { found: "Registration signal", no_signal: "No registration signal", unavailable: "Unavailable", rate_limited: "Blocked or rate limited", timeout: "Timed out", skipped: "Skipped" };
-      html += `<details class="registration-coverage"><summary>Email registration checks: ${registration.checked || 0} answered of ${registration.attempted || 0} eligible · ${registration.catalogue_count || 0} service checks</summary>
-        <p class="hint">Every service has its own outcome. Skipped or blocked checks are not negative results.</p>
-        <ul class="svc-list">${(registration.services || []).map((r) => `<li><span class="svc-name">${esc(r.service)}</span><span class="pill">${esc(statuses[r.status] || r.status)}</span><span class="svc-ev">${esc(r.engine || "Holehe")} · ${esc(r.reason)}</span></li>`).join("")}</ul></details>`;
+      const all = registration.services || [];
+      const item = (r) => `<li><span class="svc-name">${esc(r.service)}</span><span class="pill${r.status === "found" ? " ok" : ""}">${esc(statuses[r.status] || r.status)}</span><span class="svc-ev">${esc(r.engine || "Holehe")} · ${esc(r.reason)}</span></li>`;
+      const part = (rows) => `<ul class="svc-list">${rows.map(item).join("")}</ul>`;
+      const found = all.filter((r) => r.status === "found");
+      const negative = all.filter((r) => r.status === "no_signal");
+      const unresolved = all.filter((r) => ["unavailable", "rate_limited", "timeout"].includes(r.status));
+      const notChecked = all.filter((r) => r.status === "skipped");
+      html += `<details class="registration-coverage"><summary>Email registration checks: ${registration.checked || 0} answered of ${registration.attempted || 0} run${found.length ? ` · ${found.length} registered` : ""}</summary>
+        <p class="hint">Every service has its own outcome. Blocked, timed-out and not-checked services are not negative results.</p>
+        ${found.length ? `<h4 class="svc-group-head">Registration signal (${found.length})</h4>${part(found)}` : ""}
+        ${negative.length ? `<h4 class="svc-group-head">No registration signal (${negative.length})</h4>${part(negative)}` : ""}
+        ${unresolved.length ? `<h4 class="svc-group-head">Could not check this time (${unresolved.length})</h4>${part(unresolved)}` : ""}
+        ${notChecked.length ? `<details class="svc-not-checked"><summary>Not checked (${notChecked.length}): blocked by the service, unsafe to ask, or never reported</summary>${part(notChecked)}</details>` : ""}</details>`;
     }
     html += `<p class="hint svc-note">Breach records show historical service associations. Registration signals are service responses, not verified profiles or proof of ownership. No signal does not prove no account. Combined leak lists are excluded from account evidence. <a href="https://github.com/megadose/holehe" target="_blank" rel="noopener">Holehe source</a></p>`;
     return html;
@@ -1872,19 +1982,22 @@
   async function run(fromPrimaryCta = false) {
     clearTimeout(profileTimer); pendingProfileUrl = null;
     if ($("#runBtn").disabled) return;
-    if (activeTool !== "email") await window.MyReconAccount?.ready;
-    const tool = TOOLS[activeTool];
+    const startedTool = activeTool;
+    const requestId = ++activeRequestId;
+    if (startedTool !== "email") await window.MyReconAccount?.ready;
+    if (requestId !== activeRequestId) return;
+    const tool = TOOLS[startedTool];
     const input = $("#queryInput");
     // Never trim a secret, leading and trailing spaces are part of a password.
     let value = tool.secret ? input.value : input.value.trim();
-    if (activeTool === "username") {
+    if (startedTool === "username") {
       const parsed = window.MyReconProfileInput.parse(value);
       profilePreview(parsed);
       if (parsed.error) { toast(parsed.error, "err"); return; }
       value = parsed.handle;
     }
     if (!value) { input.focus(); toast("Enter something to investigate.", "err"); return; }
-    if (fromPrimaryCta) window.MyReconAnalytics?.toolCtaSubmit?.(activeTool, "homepage_tool");
+    if (fromPrimaryCta) window.MyReconAnalytics?.toolCtaSubmit?.(startedTool, "homepage_tool");
     if (tool.route) {
       if (window.MyReconDeepSearch) {
         enterToolMode();
@@ -1910,20 +2023,25 @@
           <div class="progress"><i></i></div>
         </div>`;
       try {
-        renderPassword(await pwnedCount(value), value);
+        const count = await pwnedCount(value);
+        if (requestId !== activeRequestId) return;
+        renderPassword(count, value);
         window.MyReconAnalytics?.scanComplete("password", null, false);
       } catch (e) {
+        if (requestId !== activeRequestId) return;
         setError(e.message);
       } finally {
-        if (activeTool === "deepsearch" && window.MyReconDeepSearch) window.MyReconDeepSearch.select(true);
-        else $("#runBtn").disabled = false;
+        if (requestId === activeRequestId) {
+          if (activeTool === "deepsearch" && window.MyReconDeepSearch) window.MyReconDeepSearch.select(true);
+          else $("#runBtn").disabled = false;
+        }
       }
       return;
     }
 
     const body = { [tool.field]: value };
-    if (activeTool === "username") body.supplied_profile = window.MyReconProfileInput.parse(input.value).url || null;
-    if (activeTool === "email") body.check_linked_accounts = !!$("#linkedAccountsToggle")?.checked;
+    if (startedTool === "username") body.supplied_profile = window.MyReconProfileInput.parse(input.value).url || null;
+    if (startedTool === "email") body.check_linked_accounts = !!$("#linkedAccountsToggle")?.checked;
     if (tool.deep) {
       const scope = currentScope();
       body.deep = scope !== "quick";
@@ -1935,34 +2053,41 @@
     guestSnapshot = null;
     try { sessionStorage.removeItem(GUEST_REPORT_KEY); } catch {}
     try {
-      if (activeTool === "username") {
+      if (startedTool === "username") {
         if (body.scope === "full" || body.scope === "extended") {
           const account = window.MyReconAccount;
           if (account) {
             await account.ready;
+            if (requestId !== activeRequestId) return;
             if (account.load) await account.load();
+            if (requestId !== activeRequestId) return;
           }
           if (!signedIn()) throw new GateError("Sign in before running this scan.", "sign_in_required", null, body.scope);
         }
-        await runUsernameStream(value, body);
+        await runUsernameStream(value, body, requestId);
       } else {
-        setLoading(activeTool);
+        setLoading(startedTool);
         const data = await api(tool.endpoint, body);
-        lastResult = { tool: activeTool, query: value, data };
-        rememberGuestReport(activeTool, value, data);
-        renderSafely(RENDERERS[activeTool] || renderIp, data);
-        window.MyReconAnalytics?.scanComplete(activeTool, null, !!data.partial
-          || (activeTool === "email" && !!window.MyReconEmailOutcome?.(data)?.partial));
-        pushHistory(activeTool, value);
+        if (requestId !== activeRequestId) return;
+        lastResult = { tool: startedTool, query: value, data };
+        rememberGuestReport(startedTool, value, data);
+        renderSafely(RENDERERS[startedTool] || renderIp, data);
+        window.MyReconBreachesCue?.notifyScanComplete({ tool: startedTool });
+        window.MyReconAnalytics?.scanComplete(startedTool, null, !!data.partial
+          || (startedTool === "email" && !!window.MyReconEmailOutcome?.(data)?.partial));
+        pushHistory(startedTool, value);
         bindActions();
       }
     } catch (e) {
+      if (requestId !== activeRequestId) return;
       if (e instanceof GateError) setGate(e); else setError(e.message);
     } finally {
-      activeScanUid = null;
-      if (activeTool === "deepsearch" && window.MyReconDeepSearch) window.MyReconDeepSearch.select(true);
-      else $("#runBtn").disabled = false;
-      refreshScopeNote(activeTool !== "email");
+      if (requestId === activeRequestId) {
+        activeScanUid = null;
+        if (activeTool === "deepsearch" && window.MyReconDeepSearch) window.MyReconDeepSearch.select(true);
+        else $("#runBtn").disabled = false;
+        refreshScopeNote(activeTool !== "email");
+      }
     }
   }
 
@@ -2092,7 +2217,7 @@
     const full = extended || (body && body.scope === "full");
     const size = extended ? EXTENDED_LABEL : (full ? FULL_LABEL : "100");
     resultsEl().innerHTML = `
-      <div class="loading scan" role="status" aria-live="polite">
+      <div class="loading scan" id="scanProgress" role="status" aria-live="polite">
         <div class="scan-head">
           <div class="spinner" aria-hidden="true"></div>
           <div class="scan-meta">
@@ -2108,6 +2233,7 @@
         <div class="section-label">Found so far: <span id="liveCount">0</span></div>
         <div class="card-grid" id="liveGrid"></div>
       </div>`;
+    window.MyReconBreachesCue?.setScanning(true, { tool: "username" });
   }
 
   // A hit from the stream, drawn the moment its platform answers. These are
@@ -2149,7 +2275,8 @@
       ? "Results will appear below as platforms respond." : detailText;
   }
 
-  async function runUsernameStream(value, body) {
+  async function runUsernameStream(value, body, requestId = (typeof activeRequestId === "number" ? activeRequestId : 0)) {
+    const isStale = (id) => typeof activeRequestId === "number" && id !== activeRequestId;
     body = { ...body, request_id: body.request_id || crypto.randomUUID() };
     let jobId = null;
     const controller = new AbortController();
@@ -2159,21 +2286,25 @@
     const timer = setTimeout(() => controller.abort(), wait[body.scope] || 240000);
     try {
       try {
-        await consumeUsernameStream(value, body, controller.signal, null, id => { jobId = id; });
+        await consumeUsernameStream(value, body, controller.signal, null, id => { jobId = id; }, requestId);
       } catch (error) {
         // Only a durable-job acknowledgement permits a safe reconnect.
         // GET resumes the same job and never admits or charges a new scan.
+        if (isStale(requestId)) return;
         if (!jobId || error.name === "AbortError" || error instanceof GateError) throw error;
-        await consumeUsernameStream(value, body, controller.signal, jobId);
+        await consumeUsernameStream(value, body, controller.signal, jobId, () => {}, requestId);
       }
     }
     catch (error) {
+      if (isStale(requestId)) return;
       if (error.name === "AbortError") throw new Error(profileCancelled ? "Scan cancelled; results are incomplete." : "The scan reached its time limit. Try again later.");
       throw error;
-    } finally { clearTimeout(timer); profileController = null; }
+    } finally { clearTimeout(timer); if (profileController === controller) profileController = null; }
   }
 
-  async function consumeUsernameStream(value, body, signal, resumeJob = null, onJob = () => {}) {
+  async function consumeUsernameStream(value, body, signal, resumeJob = null, onJob = () => {}, requestId = (typeof activeRequestId === "number" ? activeRequestId : 0)) {
+    const isStale = (id) => typeof activeRequestId === "number" && id !== activeRequestId;
+    if (isStale(requestId)) return;
     setScanning(value, body);
     let res;
     const requestUid = window.MyReconAccount?.state()?.user?.uid || null;
@@ -2181,6 +2312,7 @@
     try {
       const endpoint = resumeJob ? "/api/username/jobs/" + encodeURIComponent(resumeJob) + "/stream" : CFG.endpoints.usernameStream;
       const headers = requestUid ? await authHeaders() : {};
+      if (isStale(requestId)) return;
       if (requestUid && window.MyReconAccount?.state()?.user?.uid !== requestUid) throw new Error("Your account changed. Start this lookup again.");
       res = await fetch(CFG.apiBase + endpoint, {
         method: resumeJob ? "GET" : "POST",
@@ -2194,7 +2326,8 @@
       if (error.name === "AbortError") throw error;
       throw new Error("Could not reach the MyRecon API. Check your connection or try later.");
     }
-    if (res.status === 404 && !resumeJob) return runUsernameFallback(value, body); // older backend
+    if (isStale(requestId)) return;
+    if (res.status === 404 && !resumeJob) return runUsernameFallback(value, body, requestId); // older backend
     if (!res.ok || !res.body) {
       let data = {};
       try { data = await res.json(); } catch {}
@@ -2208,6 +2341,7 @@
     let savedId = null;
 
     const handleLine = (line) => {
+      if (isStale(requestId)) return;
       if (requestUid && window.MyReconAccount?.state()?.user?.uid !== requestUid) throw new Error("Your account changed before the scan finished. Start this lookup again.");
       line = line.trim();
       if (!line) return;
@@ -2222,7 +2356,7 @@
 
     try { while (true) {
       const { value: chunk, done } = await reader.read();
-      if (done) break;
+      if (done || isStale(requestId)) break;
       buffer += decoder.decode(chunk, { stream: true });
       let nl;
       while ((nl = buffer.indexOf("\n")) >= 0) {
@@ -2230,14 +2364,16 @@
         buffer = buffer.slice(nl + 1);
       }
     }
-    if (buffer) handleLine(buffer);
+    if (buffer && !isStale(requestId)) handleLine(buffer);
     } finally { await reader.cancel().catch(() => {}); }
 
+    if (isStale(requestId)) return;
     if (!finalData) throw new Error("The scan did not complete. Please try again.");
     if (!finalData.guest_access && (window.MyReconAccount?.state()?.user?.uid || null) !== requestUid) throw new Error("Your account changed before the report could be displayed.");
     lastResult = { tool: "username", query: value, data: finalData };
     rememberGuestReport("username", value, finalData);
     renderSafely(renderUsername, finalData);
+    window.MyReconBreachesCue?.notifyScanComplete({ tool: "username" });
     window.MyReconAnalytics?.scanComplete("username", body.deep ? body.scope : "quick", !!finalData.partial);
     if (savedId) toast("Saved to your scans.");
     pushHistory("username", value);
@@ -2247,18 +2383,22 @@
   // A scan from the account's history, shown as it was. Nothing is rescanned
   // and nothing is charged; the result comes back from the user's own store.
   async function openSavedScan(id) {
+    const requestId = ++activeRequestId;
     setLoading("username");
     try {
       if (window.MyReconAccount) await window.MyReconAccount.ready;
+      if (requestId !== activeRequestId) return;
       if (!signedIn()) {
         throw new GateError("Sign in to open your saved scans.", "sign_in_required");
       }
       const requestUid = window.MyReconAccount.state().user.uid;
       const headers = await authHeaders();
+      if (requestId !== activeRequestId) return;
       if (window.MyReconAccount.state().user?.uid !== requestUid) throw new Error("Your account changed. Open this scan again.");
       const res = await fetch(CFG.apiBase + "/api/history/" + encodeURIComponent(id),
         { headers });
       const data = await res.json().catch(() => ({}));
+      if (requestId !== activeRequestId) return;
       if (!res.ok || data.status === "error") throw errorFrom(res, data);
       if (window.MyReconAccount.state().user?.uid !== requestUid) throw new Error("Your account changed before the saved scan arrived.");
       const scan = data.scan;
@@ -2274,16 +2414,21 @@
       refreshScopeNote(false);
       toast("Opened a saved scan. Nothing was rescanned.");
     } catch (e) {
+      if (requestId !== activeRequestId) return;
       if (e instanceof GateError) setGate(e); else setError(e.message);
     }
   }
 
-  async function runUsernameFallback(value, body) {
+  async function runUsernameFallback(value, body, requestId = (typeof activeRequestId === "number" ? activeRequestId : 0)) {
+    const isStale = (id) => typeof activeRequestId === "number" && id !== activeRequestId;
+    if (isStale(requestId)) return;
     setLoading("username");
     const data = await api(CFG.endpoints.username, body);
+    if (isStale(requestId)) return;
     lastResult = { tool: "username", query: value, data };
     rememberGuestReport("username", value, data);
     renderSafely(renderUsername, data);
+    window.MyReconBreachesCue?.notifyScanComplete({ tool: "username" });
     window.MyReconAnalytics?.scanComplete("username", body.deep ? body.scope : "quick", !!data.partial);
     pushHistory("username", value);
     bindActions();
@@ -2731,9 +2876,18 @@
   }
 
   function switchTool(name) {
+    if (!TOOLS[name]) return;
+    activeRequestId++;
+    if (profileController) {
+      profileCancelled = true;
+      profileController.abort();
+      profileController = null;
+    }
+    const runBtn = $("#runBtn");
+    if (runBtn) runBtn.disabled = false;
+    window.MyReconBreachesCue?.setScanning(false);
     clearTimeout(profileTimer); pendingProfileUrl = null;
     $("#profileInputPreview")?.remove();
-    if (!TOOLS[name]) return;
     activeTool = name;
     lastResult = null;
     lastExposure = null;
@@ -3025,9 +3179,10 @@
       const initialLookup = typeof takeInitialLookup === "function" ? takeInitialLookup() : null;
       const lookup = !params.has("q") && initialLookup?.tool === linked ? initialLookup : null;
       const linkedQuery = params.get("q") ?? lookup?.query;
-      // Landing-page email forms ask for the optional account checks with
-      // linked=1. Only ever switches the toggle on, and only for Email.
-      const linkedAccounts = linked === "email" && (params.get("linked") === "1" || lookup?.linkedAccounts === true);
+      const linkedParam = params.get("linked");
+      const linkedAccounts = linked === "email"
+        ? (linkedParam === "0" ? false : linkedParam === "1" ? true : lookup?.linkedAccounts ?? null)
+        : null;
       params.delete("linked");
       if (params.has("q")) {
         params.delete("q");
@@ -3041,7 +3196,7 @@
       if (linked && TOOLS[linked] && !TOOLS[linked].secret) {
         switchTool(linked);
         const toggle = $("#linkedAccountsToggle");
-        if (linkedAccounts && toggle) toggle.checked = true;
+        if (toggle && linkedAccounts !== null) toggle.checked = linkedAccounts;
         if (params.get("scan")) openSavedScan(params.get("scan"));
         else if (linkedQuery) { $("#queryInput").value = linkedQuery; run(); }
         else $("#tool")?.scrollIntoView({ block: "start" });

@@ -83,6 +83,9 @@ const server = http.createServer((req, res) => {
     await page.locator('#runBtn').click();
     await page.locator('.email-overview').waitFor();
     assert.equal(requestBody.check_linked_accounts, true);
+    assert.equal(await page.locator('.email-summary-pair .linked-summary-card').isVisible(), true);
+    assert.match(await page.locator('.linked-summary-card h3').textContent(), /linked platform/);
+    assert.equal(await page.locator('.linked-coverage-breakdown').count(), 1);
     assert.equal(await page.locator('.email-evidence-counts strong').allTextContents().then(v => v.join(',')), '4,1,1,2');
     assert.equal(await page.locator('.email-profile-card').count(), 4);
     assert.equal(await page.locator('.email-review').count(), 8);

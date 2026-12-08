@@ -64,22 +64,34 @@
     return [...unique.values()];
   }
   function platformCoverage(data, supplied = {}) {
+    data = data && typeof data === "object" ? data : {};
+    supplied = supplied && typeof supplied === "object" ? supplied : {};
     const sources = rows(supplied.sources).length ? rows(supplied.sources) : sourceRows(data);
     const platformSources = sources.filter(s => s.scope !== "reviews" && !/\breviews?\b/i.test(s.name || ""));
     const excluded = new Set(["skipped", "disabled", "unconfigured", "off"]);
     const completedStates = new Set(["ok", "found", "no_match", "no_signal", "not_found"]);
     const attemptedSources = platformSources.filter(s => !excluded.has(s.status));
     const registration = data.registration_checks || {};
+    const regServices = rows(registration.services);
     const attempted = count(supplied.attempted) ?? ((count(registration.attempted) || 0) + attemptedSources.length);
     const completed = count(supplied.checked) ?? count(supplied.completed) ?? ((count(registration.checked) || 0) + attemptedSources.filter(s => completedStates.has(s.status)).length);
     const unavailable = count(supplied.unknown) ?? count(supplied.unavailable) ?? Math.max(0, attempted - completed);
     const unconfigured = platformSources.filter(s => s.status === "unconfigured").length;
     const skipped = count(supplied.skipped) ?? platformSources.filter(s => ["skipped", "disabled", "off"].includes(s.status)).length;
+    const catalogue = count(supplied.catalogue) ?? count(supplied.catalogue_platforms) ?? count(registration.catalogue_count) ?? attempted;
+    const found = count(supplied.found) ?? regServices.filter(s => s.status === "found").length;
+    const notFound = count(supplied.not_found) ?? regServices.filter(s => ["no_signal", "not_found", "no_match"].includes(s.status)).length;
+    const rateLimited = count(supplied.rate_limited) ?? regServices.filter(s => s.status === "rate_limited").length;
+    const timedOut = count(supplied.timeout) ?? regServices.filter(s => s.status === "timeout").length;
+    const otherUnavailable = count(supplied.unavailable_checks) ?? regServices.filter(s => s.status === "unavailable").length;
     const aggregate = data.platform_summary || data.evidence_report?.platform_summary || {};
     const enabled = aggregate.enabled ?? data.account_checks?.enabled;
     const failed = attemptedSources.some(s => !completedStates.has(s.status));
     const status = enabled === false ? "off" : unavailable || unconfigured || failed || ["partial", "unavailable"].includes(aggregate.status) ? "incomplete" : attempted ? "ok" : "unknown";
-    return { enabled, status, attempted, completed, unavailable, unconfigured, skipped, sources };
+    return {
+      enabled, status, attempted, completed, unavailable, unconfigured, skipped,
+      catalogue, found, notFound, rateLimited, timedOut, otherUnavailable, sources,
+    };
   }
   // These are counts of platforms with returned email evidence, never a count
   // of accounts owned by a person. Server aggregation is authoritative for new
@@ -88,12 +100,12 @@
     data = data && typeof data === "object" ? data : {};
     const supplied = data.platform_summary || data.evidence_report?.platform_summary;
     const platforms = new Map();
-    const add = (name, kind, basis = "") => {
+    const add = (name, kind, basis = "", meta = {}) => {
       const platform = canonicalPlatform(name);
       if (!platform) return;
       let row = platforms.get(platform.id);
       if (!row) {
-        row = { ...platform, profile: false, registration: false, historical: false, declared: false, linked: false };
+        row = { ...platform, profile: false, registration: false, historical: false, declared: false, linked: false, domain: "", url: "", status: "" };
         platforms.set(platform.id, row);
       }
       const historical = kind === "breach" || kind === "historical" || ["historical_commit", "historical_public_link", "historical_breach"].includes(basis);
@@ -103,6 +115,9 @@
       row.historical ||= historical;
       row.declared ||= declared;
       row.linked ||= kind === "registration" || (kind === "profile" && ["exact_public_email", "public_email", "provider_email", "email_hash"].includes(basis));
+      if (meta.domain && !row.domain) row.domain = String(meta.domain);
+      if (meta.url && !row.url) row.url = String(meta.url);
+      if (meta.status && !row.status) row.status = String(meta.status);
     };
     if (supplied && typeof supplied === "object" && Array.isArray(supplied.platforms)) {
       rows(supplied.platforms).forEach(row => {
@@ -110,37 +125,46 @@
         const basis = Array.isArray(row.basis) ? row.basis : [];
         const hasEvidence = row.status === "found" || row.historical || row.owner_declared;
         if (!hasEvidence) return;
-        kinds.forEach(kind => add(row.name || row.id, kind, basis.find(v => ["historical_commit", "historical_public_link", "historical_breach", "owner_declared", "public_link"].includes(v)) || ""));
-        if (row.historical) add(row.name || row.id, "historical");
-        if (row.owner_declared) add(row.name || row.id, "declared");
+        const meta = { domain: row.domain || "", url: row.url || "", status: row.status || "" };
+        const matchedBasis = basis.find(v => ["historical_commit", "historical_public_link", "historical_breach", "owner_declared", "public_link"].includes(v)) || "";
+        kinds.forEach(kind => add(row.name || row.id, kind, matchedBasis, meta));
+        if (row.historical) add(row.name || row.id, "historical", "", meta);
+        if (row.owner_declared) add(row.name || row.id, "declared", "", meta);
         const platform = canonicalPlatform(row.name || row.id);
-        if (!platform || !platforms.has(platform.id)) return;
+        if (!platform) return;
+        if (!platforms.has(platform.id) && row.status === "found") {
+          add(row.name || row.id, row.linked === false ? "account" : "registration", matchedBasis, meta);
+        }
+        if (!platforms.has(platform.id)) return;
         const entry = platforms.get(platform.id);
         // The server may have both current and historical evidence for one
         // platform. Its basis array preserves that overlap.
         if (basis.some(v => ["provider_email", "public_email", "exact_public_email", "email_hash"].includes(v))) entry.linked = true;
         if (typeof row.linked === "boolean") entry.linked = row.linked;
+        if (row.domain && !entry.domain) entry.domain = String(row.domain);
+        if (row.url && !entry.url) entry.url = String(row.url);
+        if (row.status && !entry.status) entry.status = String(row.status);
       });
     } else {
       [...rows(data.evidence_report?.profiles), ...rows(data.profile_enrichment?.profiles)].forEach(p => {
-        add(p.platform, "profile", p.basis);
-        rows(p.provenance).forEach(observation => add(p.platform, "profile", observation.basis));
+        add(p.platform, "profile", p.basis, { url: p.url || "" });
+        rows(p.provenance).forEach(observation => add(p.platform, "profile", observation.basis, { url: observation.url || p.url || "" }));
       });
       [...rows(data.evidence_report?.registrations), ...rows(data.profile_enrichment?.registrations)].forEach(r => {
-        if (!r.status || r.status === "found") add(r.service || r.platform || r.domain, "registration");
+        if (!r.status || r.status === "found") add(r.service || r.platform || r.domain, "registration", "", { domain: r.domain || "", url: r.url || "", status: r.status || "found" });
       });
-      rows(data.registration_checks?.services).forEach(r => { if (r.status === "found") add(r.service || r.domain, "registration"); });
+      rows(data.registration_checks?.services).forEach(r => { if (r.status === "found") add(r.service || r.domain, "registration", "", { domain: r.domain || "", url: r.url || "", status: "found" }); });
       rows(data.linked_services?.services).forEach(r => {
-        if (["profile", "registration", "breach"].includes(r.kind)) add(r.service, r.kind, r.basis);
-        if (r.registration_status === "found") add(r.service, "registration");
-        rows(r.historical_evidence).forEach(() => add(r.service, "breach", "historical_breach"));
+        if (["profile", "registration", "breach"].includes(r.kind)) add(r.service, r.kind, r.basis, { domain: r.domain || "", url: r.url || "" });
+        if (r.registration_status === "found") add(r.service, "registration", "", { domain: r.domain || "", url: r.url || "", status: "found" });
+        rows(r.historical_evidence).forEach(() => add(r.service, "breach", "historical_breach", { domain: r.domain || "" }));
       });
       const github = data.github || {};
       if (!data.evidence_report && (!github.status || github.status === "found") &&
           ((typeof github.username === "string" && github.username.trim()) || (typeof github.url === "string" && /^https?:\/\//.test(github.url)))) {
-        add("GitHub", "profile", github.basis || "historical_commit");
+        add("GitHub", "profile", github.basis || "historical_commit", { url: github.url || "" });
       }
-      if (!data.evidence_report && data.gravatar?.exists) add("Gravatar", "profile", "email_hash");
+      if (!data.evidence_report && data.gravatar?.exists) add("Gravatar", "profile", "email_hash", { url: data.gravatar?.profile_url || "" });
     }
     const list = [...platforms.values()].sort((a, b) => a.name.localeCompare(b.name));
     const counts = supplied?.counts || {};

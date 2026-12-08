@@ -161,3 +161,21 @@ def test_service_projects_summary_after_evidence_and_retains_partial_findings(mo
     assert result["platform_summary"]["counts"]["historical_platforms"] == 1
     assert result["summary"]["linked_platforms_count"] == 1
     assert result["partial"] is True
+
+
+def test_summary_projects_catalogue_count_and_native_engine_attribution():
+    result = summarize(registration_checks={
+        "status": "ok",
+        "engine": "Holehe + MyRecon native & selected checks",
+        "catalogue_count": 156,
+        "services": [
+            {"service": "Canva", "domain": "canva.com", "status": "found", "engine": "MyRecon native checks", "reason": "Signal"},
+            {"service": "Figma", "domain": "figma.com", "status": "no_signal", "engine": "MyRecon native checks", "reason": "No signal"},
+        ],
+    })
+    assert result["counts"]["linked_platforms"] == 1
+    assert result["coverage"]["catalogue"] == 156
+    assert result["coverage"]["checked"] == 1
+    assert result["coverage"]["unknown"] == 1
+    canva = next(p for p in result["platforms"] if p["id"] == "canva")
+    assert canva["linked"] and canva["sources"] == ["MyRecon native checks"]

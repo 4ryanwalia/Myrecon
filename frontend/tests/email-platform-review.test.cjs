@@ -369,3 +369,41 @@ test('review and breach outages preserve separate platform coverage in exported 
   assert.equal(exported.summary.review_coverage_incomplete, true);
   assert.equal(exported.summary.coverage_incomplete, true);
 });
+
+test('renderEmail places linked-platforms summary card beside breach summary with coverage breakdown and safe links', () => {
+  const data = completeReport();
+  data.platform_summary = {
+    enabled: true,
+    status: 'partial',
+    counts: { total_platforms: 3, linked_platforms: 2, historical_platforms: 1, historical_only_platforms: 1 },
+    platforms: [
+      { id: 'spotify', name: 'Spotify', domain: 'spotify.com', url: 'https://open.spotify.com', status: 'found', kinds: ['registration'], basis: ['registration_signal'], linked: true },
+      { id: 'github', name: 'GitHub', domain: 'github.com', url: 'https://github.com/dev', status: 'found', kinds: ['profile'], basis: ['exact_public_email'], linked: true },
+      { id: 'canva', name: 'Canva', status: 'found', kinds: ['breach'], basis: ['historical_breach'], linked: false, historical: true },
+      { id: 'xss', name: '<script>bad</script>', url: 'javascript:alert(1)', status: 'found', kinds: ['registration'], basis: ['registration_signal'], linked: true },
+    ],
+    coverage: { catalogue: 165, attempted: 150, checked: 98, found: 2, not_found: 96, unknown: 52, skipped: 15, sources: [] },
+  };
+  data.registration_checks = {
+    status: 'partial',
+    catalogue_count: 165,
+    attempted: 150,
+    checked: 98,
+    services: [
+      { service: 'Spotify', status: 'found', reason: 'Registration signal' },
+      { service: 'Instagram', status: 'rate_limited', reason: 'Rate limited' },
+      { service: 'Discord', status: 'timeout', reason: 'Timed out' },
+    ],
+  };
+  const { api, results } = renderer();
+  api.renderEmail(data);
+  assert.match(results.innerHTML, /class="email-summary-pair"/);
+  assert.match(results.innerHTML, /class="linked-summary-card"/);
+  assert.match(results.innerHTML, /<span class="linked-summary-count">2<\/span> linked platforms found/);
+  assert.match(results.innerHTML, /98 of 150 platforms answered./);
+  assert.match(results.innerHTML, /class="linked-coverage-breakdown"/);
+  assert.match(results.innerHTML, /<dt>Rate limited<\/dt><dd>1<\/dd>/);
+  assert.match(results.innerHTML, /<dt>Timed out<\/dt><dd>1<\/dd>/);
+  assert.match(results.innerHTML, /&lt;script&gt;bad&lt;\/script&gt;/);
+  assert.doesNotMatch(results.innerHTML, /<script>bad|href="javascript:/);
+});

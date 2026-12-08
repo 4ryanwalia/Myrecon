@@ -149,3 +149,71 @@ def test_registration_outage_marks_email_partial_without_losing_breach_matches(m
     assert any(error["source"] == "Registration checks" for error in out["errors"])
     assert out["summary"]["breached"] and out["summary"]["breach_status"] == "ok"
     assert out["linked_services"]["count"] == 1
+
+
+@pytest.mark.parametrize("platform", ["Instagram", "Pinterest", "TikTok", "Threads"])
+def test_enrich_allows_unauthenticated_public_platforms_with_tight_rate_limit(monkeypatch, platform):
+    from core.ratelimit import RateLimiter
+    from services import enrich as enrich_service
+
+    calls = []
+    monkeypatch.setattr(config, "RATE_LIMIT_ENABLED", True)
+    monkeypatch.setattr(config, "CACHE_ENABLED", False)
+    monkeypatch.setattr(appmod, "_limiter", RateLimiter(100, 60))
+    monkeypatch.setattr(appmod, "_public_enrich_limiter", RateLimiter(1, 60))
+    monkeypatch.setattr(enrich_service, "enrich_profile", lambda p, u: calls.append((p, u)) or {
+        "status": "ok", "query": {"platform": p, "username": u},
+        "profile": {"platform": p, "username": u, "display_name": "NASA"},
+    })
+    client = appmod.create_app().test_client()
+    ok_resp = client.post("/api/enrich", json={"platform": platform, "username": "nasa"})
+    assert ok_resp.status_code == 200
+    assert ok_resp.json["profile"]["display_name"] == "NASA"
+    assert calls == [(platform, "nasa")]
+    limited = client.post("/api/enrich", json={"platform": platform, "username": "nasa"})
+    assert limited.status_code == 429
+    assert limited.json["code"] == "rate_limited"
+
+
+@pytest.mark.parametrize("platform", ["GitHub", "X", "Reddit", "instagram"])
+def test_enrich_still_requires_sign_in_for_non_allowlisted_platforms(monkeypatch, platform):
+    monkeypatch.setattr(config, "RATE_LIMIT_ENABLED", False)
+    client = appmod.create_app().test_client()
+    resp = client.post("/api/enrich", json={"platform": platform, "username": "nasa"})
+    assert resp.status_code == 401
+    assert resp.json["code"] == "sign_in_required"
+
+
+def test_cli_email_linked_flag_and_report_view(monkeypatch, capsys):
+    from cli import __main__ as cli_main
+    from cli import views
+
+    calls = []
+    sample = {
+        "status": "ok",
+        "query": {"email": EMAIL},
+        "summary": {"breached": False, "breach_count": 0, "records_found": 0,
+                    "records_exposed": 0, "linked_accounts": ["Spotify"]},
+        "platform_summary": {
+            "counts": {"linked_platforms": 2},
+            "coverage": {"checked": 40, "attempted": 50, "catalogue": 156},
+            "platforms": [
+                {"id": "spotify", "name": "Spotify", "domain": "spotify.com", "linked": True,
+                 "historical": False, "kinds": ["registration"]},
+                {"id": "canva", "name": "Canva", "domain": "canva.com", "linked": True,
+                 "historical": True, "kinds": ["registration", "breach"]},
+                {"id": "adobe", "name": "Adobe", "domain": "adobe.com", "linked": False,
+                 "historical": True, "kinds": ["breach"]},
+            ],
+        },
+        "linked_services": {"services": []},
+    }
+    monkeypatch.setattr(service, "scan_email", lambda address, check_linked_accounts=False: calls.append((address, check_linked_accounts)) or sample)
+    assert cli_main.main(["email", EMAIL, "--linked", "--color", "never"]) == 0
+    assert calls == [(EMAIL, True)]
+    out = capsys.readouterr().out
+    assert "linked platforms" in out
+    assert "40 of 50 answered (156 in catalogue)" in out
+    assert "Linked platforms (2)" in out
+    assert "Spotify" in out
+    assert "Historical breach associations (1)" in out

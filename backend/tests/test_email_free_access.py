@@ -83,8 +83,17 @@ def test_related_email_results_are_complete_and_free(client_factory, monkeypatch
     monkeypatch.setattr(module, function, lambda value: calls.append(value) or result)
     response = client_factory().post(route, json={"email": EMAIL}, headers=headers)
     assert response.status_code == 200
-    expected = {"status": "ok", "registration_checks": result} if route.endswith("/accounts") else result
-    assert response.json == expected
+    if route.endswith("/accounts"):
+        body = response.json
+        assert body["status"] == "ok"
+        assert body["registration_checks"] == result
+        assert body["linked_services"]["services"] == []
+        assert body["linked_services"]["count"] == 0
+        assert body["platform_summary"]["counts"]["linked_platforms"] == 0
+        assert "coverage" in body["platform_summary"]
+        assert "platforms" in body["platform_summary"]
+    else:
+        assert response.json == result
     assert calls == [EMAIL]
     assert "no-store" in response.headers["Cache-Control"]
 

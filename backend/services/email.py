@@ -160,3 +160,25 @@ def scan_email(email: str, check_linked_accounts: bool = False) -> dict:
     # charge; a later reviewed integration must explicitly authorize workers.
     result["user_scanner"] = scan_selected(email, "email", permitted=False)
     return result
+
+
+def scan_registered_accounts_summary(email: str) -> dict:
+    """Run registration checks and project deduplicated linked_services + platform_summary."""
+    from modules.email_lookup import _merge_registration_services
+    from modules.registered_accounts import scan_registered_accounts
+
+    registration = scan_registered_accounts(email)
+    linked_services = _merge_registration_services(
+        {"services": [], "count": 0, "from_breaches": 0, "from_profiles": 0, "compilations_skipped": 0},
+        registration,
+    )
+    platform_summary = build_platform_summary({
+        "account_checks": {"enabled": True, "sources": []},
+        "registration_checks": registration,
+        "linked_services": linked_services,
+    })
+    return {
+        "registration_checks": registration,
+        "linked_services": linked_services,
+        "platform_summary": platform_summary,
+    }
