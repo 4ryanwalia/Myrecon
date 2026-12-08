@@ -9,7 +9,9 @@ from pathlib import Path
 import subprocess
 import sys
 import threading
+import time
 
+from modules import runtime_diag
 from modules.email_native_checks import NATIVE_SERVICE_IDS, SERVICES as NATIVE_SERVICES, scan_native_checks
 from modules.selected_email_checks import SERVICES as SELECTED_SERVICES
 
@@ -92,6 +94,27 @@ def _validated_native(rows):
     return by_id
 
 
+def _log_diag(start, t_native, t_total, native_by_id, worker_by_id, worker_timed_out):
+    """One stderr line per scan: phase times, timeouts and container resources.
+
+    Carries no email address and no provider text, only counts and numbers.
+    """
+    try:
+        def timeouts(rows):
+            return sum(r.get("status") == "timeout" for r in (rows or {}).values())
+        end = runtime_diag.snapshot()
+        line = {
+            "native_s": round(t_native, 1), "total_s": round(t_total, 1),
+            "native_timeouts": timeouts(native_by_id), "worker_timeouts": timeouts(worker_by_id),
+            "worker_killed": worker_timed_out,
+            "start": {k: start.get(k) for k in ("mem_mb", "nr_throttled", "throttled_s", "cpu_usage_s", "load")},
+            "end": end,
+        }
+        print("email-checks-diag " + json.dumps(line, separators=(",", ":")), file=sys.stderr, flush=True)
+    except Exception:
+        pass
+
+
 def scan_registered_accounts(email: str) -> dict:
     if not _SLOTS.acquire(blocking=False):
         return result(baseline(), "busy")
@@ -105,11 +128,17 @@ def scan_registered_accounts(email: str) -> dict:
         # worker's interpreter start-up and module imports starved the native
         # TLS handshakes of CPU on Render's free plan, so up to 45 of them ran
         # out of time. Natives finish in ~3 s on an idle core (20 s cap).
+        t0 = time.monotonic()
+        try:
+            diag_start = runtime_diag.snapshot()
+        except Exception:
+            diag_start = {}
         try:
             native_by_id = _validated_native(scan_native_checks(email))
         except Exception:
             native_failed = True
             native_by_id = {}
+        t_native = time.monotonic() - t0
         try:
             proc = subprocess.run([sys.executable, str(Path(__file__).with_name("holehe_worker.py"))],
                                   input=json.dumps({"email": email}), text=True,
@@ -138,6 +167,7 @@ def scan_registered_accounts(email: str) -> dict:
 
         worker_by_id = _validated_rows(data.get("services")) if isinstance(data, dict) else None
         if worker_by_id is None and not native_by_id:
+            _log_diag(diag_start, t_native, time.monotonic() - t0, native_by_id, worker_by_id, timed_out)
             return result(baseline("timeout" if timed_out else "unavailable"), "unavailable")
 
         fallback_status = "timeout" if timed_out else "unavailable"
@@ -162,6 +192,7 @@ def scan_registered_accounts(email: str) -> dict:
         worker_clean = worker_by_id is not None and data.get("status", "ok") == "ok" and not interrupted
         any_answered = any(r["status"] in ("found", "no_signal") for r in clean)
         final_status = "ok" if (worker_clean and not native_failed) else ("partial" if any_answered else "unavailable")
+        _log_diag(diag_start, t_native, time.monotonic() - t0, native_by_id, worker_by_id, timed_out)
         return result(clean, final_status)
     except (subprocess.TimeoutExpired, OSError, ValueError, TypeError):
         return result(baseline("timeout"), "unavailable")

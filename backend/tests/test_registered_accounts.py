@@ -315,3 +315,29 @@ def test_native_checks_finish_before_the_holehe_worker_starts(monkeypatch):
     monkeypatch.setattr(adapter.subprocess, "run", run)
     adapter.scan_registered_accounts("person@example.com")
     assert order == ["native:start", "native:end", "worker"]
+
+
+def test_scan_logs_one_diag_line_without_the_email(monkeypatch, capsys):
+    monkeypatch.setattr(adapter, "scan_native_checks", lambda email: [])
+    monkeypatch.setattr(adapter.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=1, stdout=""))
+    monkeypatch.setattr(adapter.runtime_diag, "snapshot", lambda: {"mem_mb": 1, "procs": [["python x.py", 5]]})
+    adapter.scan_registered_accounts("secret.person@example.com")
+    adapter.scan_registered_accounts("secret.person@example.com")  # second scan: same shape
+    err = capsys.readouterr().err
+    lines = [l for l in err.splitlines() if l.startswith("email-checks-diag ")]
+    assert len(lines) == 2
+    payload = json.loads(lines[0].split(" ", 1)[1])
+    assert {"native_s", "total_s", "native_timeouts", "worker_timeouts", "end"} <= set(payload)
+    assert "secret.person" not in err and "example.com" not in err
+
+
+def test_a_failing_snapshot_never_breaks_the_scan(monkeypatch):
+    def boom():
+        raise RuntimeError("no /proc")
+    monkeypatch.setattr(adapter, "scan_native_checks", lambda email: [])
+    monkeypatch.setattr(adapter.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=1, stdout=""))
+    monkeypatch.setattr(adapter.runtime_diag, "snapshot", boom)
+    try:
+        adapter.scan_registered_accounts("person@example.com")
+    except RuntimeError:
+        raise AssertionError("diagnostics must not break a scan")
