@@ -70,7 +70,7 @@
   <link rel="stylesheet" href="/assets/css/search-discovery.css">
   <link rel="stylesheet" href="/assets/css/article-story.css">
   <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Email Authentication Explained: SPF, DKIM and DMARC","description":"How SPF, DKIM, and DMARC stop spammers spoofing your domain, and how to read them.","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/"},"datePublished":"2026-07-12","dateModified":"2026-11-28","mainEntityOfPage":"https://www.myrecon.xyz/guides/spf-dkim-dmarc-explained.html","editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Email Authentication Explained: SPF, DKIM and DMARC","description":"How SPF, DKIM, and DMARC stop spammers spoofing your domain, and how to read them.","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/"},"datePublished":"2026-07-12","dateModified":"2026-12-08","mainEntityOfPage":"https://www.myrecon.xyz/guides/spf-dkim-dmarc-explained.html","editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"}}</script>
   <script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.myrecon.xyz/guides/"},{"@type":"ListItem","position":3,"name":"SPF, DKIM and DMARC Explained for Email Security","item":"https://www.myrecon.xyz/guides/spf-dkim-dmarc-explained.html"}],"@context":"https://schema.org"}</script>
 </head>
 <body>
@@ -89,7 +89,7 @@
 <span class="kicker">Domain intelligence</span>
       <h1>Email Authentication Explained: SPF, DKIM and DMARC</h1>
 
-      <p class="meta">Updated 14 September 2026 · 6 min read</p>
+      <p class="meta">Updated 8 December 2026 · 6 min read</p>
 
       <p class="lead">Email was designed without any way to check who sent a message. The From line is free text, and anything can write anything in it. SPF, DKIM and DMARC are three layers bolted on afterwards to fix that, and understanding what each one actually checks explains why a domain can pass two of them and still be forged.</p>
 
@@ -141,6 +141,38 @@
       </ol>
       <p>A payment company on <span style="font-family:var(--mono)">p=reject</span> with a tight SPF record has an email security team. A company presenting itself as a bank with no DMARC record at all is telling you something, and it is worth writing down before you go looking for anything subtler.</p>
 
+      <h2 id="spf-dkim-dmarc-examples-real-records">SPF, DKIM and DMARC examples: two real domains, read line by line</h2>
+      <p>These records were fetched on 8 December 2026 over DNS over HTTPS from Cloudflare's public resolver. Records change, so look them up again before relying on them. They show the two postures you will meet most often: a domain that sends a lot of mail, and a domain that sends none.</p>
+      <h3>google.com: a domain that sends mail</h3>
+      <pre style="white-space:pre-wrap;font-family:var(--mono);font-size:.88rem">google.com.        TXT  "v=spf1 include:_spf.google.com ~all"
+_dmarc.google.com. TXT  "v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"</pre>
+      <ul>
+        <li><strong><span style="font-family:var(--mono)">include:_spf.google.com</span></strong> hands the list of permitted servers to a second record that Google maintains separately, so the sending ranges can change without touching the top-level record.</li>
+        <li><strong><span style="font-family:var(--mono)">~all</span></strong> is a soft fail for anything not listed. That looks weak on its own, but it does not matter much here, because the DMARC record does the enforcing.</li>
+        <li><strong><span style="font-family:var(--mono)">p=reject</span></strong> tells receivers to refuse mail that fails DMARC, meaning mail whose visible From domain is not aligned with a passing SPF or DKIM result.</li>
+        <li><strong><span style="font-family:var(--mono)">rua=</span></strong> asks receivers to send daily aggregate reports to that address, which is how the domain owner finds senders it did not know about.</li>
+      </ul>
+      <p>The same zone holds more than a dozen other TXT records: verification tokens for Microsoft, Apple, Facebook, DocuSign and others. None of them affect mail. Our <a href="/guides/dns-records-explained.html">DNS records guide</a> explains why they still matter to an investigator.</p>
+      <h3>example.com: a domain that sends no mail at all</h3>
+      <pre style="white-space:pre-wrap;font-family:var(--mono);font-size:.88rem">example.com.        TXT  "v=spf1 -all"
+example.com.        MX   0 .
+_dmarc.example.com. TXT  "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s"</pre>
+      <ul>
+        <li><strong><span style="font-family:var(--mono)">v=spf1 -all</span></strong> is a null SPF record: no server at all is allowed to send for this domain.</li>
+        <li><strong><span style="font-family:var(--mono)">MX 0 .</span></strong> is a null MX, defined in <a href="https://www.rfc-editor.org/info/rfc7505/" target="_blank" rel="noopener noreferrer">RFC 7505</a>. It says the domain accepts no mail, so senders fail fast instead of retrying for days.</li>
+        <li><strong><span style="font-family:var(--mono)">sp=reject</span></strong> applies the reject policy to every subdomain as well.</li>
+        <li><strong><span style="font-family:var(--mono)">adkim=s; aspf=s</span></strong> switch alignment from relaxed to strict: the authenticated domain must match the From domain exactly, not just share the organisational domain.</li>
+      </ul>
+      <p>This is the configuration the setup section below recommends for every domain you own that never sends mail, including defensive registrations.</p>
+
+      <h2 id="why-these-records-became-mandatory">Why these records became mandatory for bulk senders</h2>
+      <p>For years SPF, DKIM and DMARC were best practice. Since 2024 the largest mailbox providers have required them from anyone sending at volume:</p>
+      <ul>
+        <li><strong>Google, from 1 February 2024.</strong> Senders of more than 5,000 messages a day to Gmail accounts must set up SPF, DKIM and DMARC, align the From domain with either the SPF or the DKIM domain, keep spam rates in Postmaster Tools below 0.30%, and support one-click unsubscribe for marketing mail (<a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener noreferrer">Google email sender guidelines</a>).</li>
+        <li><strong>Microsoft Outlook.com, from 5 May 2025.</strong> Domains sending more than 5,000 messages a day to Outlook.com consumer addresses must pass SPF and DKIM and publish DMARC of at least <span style="font-family:var(--mono)">p=none</span>, aligned with SPF or DKIM. Non-compliant mail goes to Junk first, and Microsoft says it may later be rejected with error <span style="font-family:var(--mono)">550 5.7.515</span> (<a href="https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730" target="_blank" rel="noopener noreferrer">Microsoft announcement, April 2025</a>).</li>
+      </ul>
+      <p>Note what both rules accept: DMARC at <span style="font-family:var(--mono)">p=none</span>. Meeting the bulk-sender bar and being protected against spoofing are different things. For an investigator, a <span style="font-family:var(--mono)">p=none</span> record on a large sender often means "published to satisfy Gmail", not "enforced".</p>
+
       <h2 id="what-none-of-it-stops">What none of it stops</h2>
       <p>This is the part that gets lost, and it is the reason a perfect DMARC record does not end phishing.</p>
       <ul>
@@ -180,7 +212,7 @@
       <p style="margin-top:28px"><a class="btn btn-ghost" href="/guides/">← All guides</a></p>
 
 
-      <p class="guide-sources" style="font-size:0.9rem;color:var(--text-dim);margin-top:20px"><strong>Primary references (checked <time datetime="2026-11-28">28 November 2026</time>):</strong> <a href="https://www.rfc-editor.org/info/rfc7208/" target="_blank" rel="noopener noreferrer">RFC 7208: Sender Policy Framework (SPF)</a>, <a href="https://www.rfc-editor.org/info/rfc6376/" target="_blank" rel="noopener noreferrer">RFC 6376: DomainKeys Identified Mail (DKIM)</a>, <a href="https://www.rfc-editor.org/info/rfc7489/" target="_blank" rel="noopener noreferrer">RFC 7489: DMARC Specification</a>. Reviewed by <a href="/founder.html">Aryan Walia</a> (<a href="/about.html#editorial-method">editorial method</a>).</p>
+      <p class="guide-sources" style="font-size:0.9rem;color:var(--text-dim);margin-top:20px"><strong>Primary references (checked <time datetime="2026-11-28">28 November 2026</time>):</strong> <a href="https://www.rfc-editor.org/info/rfc7208/" target="_blank" rel="noopener noreferrer">RFC 7208: Sender Policy Framework (SPF)</a>, <a href="https://www.rfc-editor.org/info/rfc6376/" target="_blank" rel="noopener noreferrer">RFC 6376: DomainKeys Identified Mail (DKIM)</a>, <a href="https://www.rfc-editor.org/info/rfc7489/" target="_blank" rel="noopener noreferrer">RFC 7489: DMARC Specification</a>, <a href="https://www.rfc-editor.org/info/rfc7505/" target="_blank" rel="noopener noreferrer">RFC 7505: Null MX</a>. Sender requirements and live records checked <time datetime="2026-12-08">8 December 2026</time>: <a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener noreferrer">Google email sender guidelines</a>, <a href="https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730" target="_blank" rel="noopener noreferrer">Microsoft Outlook high-volume sender requirements</a>. Reviewed by <a href="/founder.html">Aryan Walia</a> (<a href="/about.html#editorial-method">editorial method</a>).</p>
 </article>
 <p class="content-app-context" data-content-app-context>Try MyRecon username search on Android. <a href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_guides">Get it on Google Play</a>.</p>
 </main>

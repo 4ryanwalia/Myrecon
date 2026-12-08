@@ -5,7 +5,7 @@
   "description": "A reused handle can link profiles that were meant for different audiences. Learn how to audit your own usernames and reduce accidental connections.",
   "category": "Privacy",
   "datePublished": "2026-09-27",
-  "dateModified": "2026-11-30"
+  "dateModified": "2026-12-08"
 }
 -->
 <p class="lead">Using one memorable handle everywhere is convenient, but it acts as a permanent public join key across separate parts of your life. Reviewing where your handles appear and separating work, hobby, and private identities gives you real control over what strangers and automated scrapers can link together.</p>
@@ -13,6 +13,19 @@
 <h2>Why a repeated handle creates a link</h2>
 <p>Search engines and public username tools check predictable profile URLs for the same string across hundreds of sites. Once one public profile appears, its bio, personal website, public email, repository commits, or reused avatar often point directly to other accounts. Each clue looks harmless in isolation; combined, they map your workplace, city, hobbies, and posting history.</p>
 <p>A shared handle is not proof of identity, because common names are reused by unrelated people or reassigned after deletion. For your own privacy, however, the risk works the other way: an observer only needs two corroborating clues to connect accounts you intended to keep separate. See <a href="https://ssd.eff.org/" target="_blank" rel="noopener noreferrer">EFF Surveillance Self-Defense</a> and <a href="https://www.ncsc.gov.uk/guidance/social-media-how-to-use-it-safely" target="_blank" rel="noopener noreferrer">UK NCSC social media safety guidance</a> (checked <time datetime="2026-11-28">28 November 2026</time>) for practical threat-modeling baselines.</p>
+
+<h2>What research says about linking accounts by username</h2>
+<p>This is not only a theory. In <a href="https://arxiv.org/abs/1101.5578" target="_blank" rel="noopener noreferrer">"How Unique and Traceable are Usernames?"</a>, presented at the Privacy Enhancing Technologies Symposium in 2011, Perito, Castelluccia, Kaafar and Manils tested whether usernames alone, with no profile details, could link accounts on different services to the same person. Their findings, from usernames gathered on real services:</p>
+<ul>
+  <li><strong>People reuse a small set of related handles.</strong> Most users pick a few similar usernames and use them across many services, often with small changes such as an added number or underscore.</li>
+  <li><strong>Unusual handles are close to unique.</strong> The authors measured each handle's "entropy", meaning how unpredictable the string is. High-entropy usernames almost always belonged to a single person, so finding the same unusual handle on two sites was strong evidence of one owner.</li>
+  <li><strong>A large share of profiles could be linked</strong> using only the username string. The method failed for people who deliberately chose unrelated usernames on each service, which is exactly the protection recommended below.</li>
+</ul>
+<p>The practical reading: a common handle like <em>alex23</em> links you to many strangers and so says little, while a distinctive handle like <em>quietmarlinfox</em> works almost like a fingerprint. If you want separate parts of your life to stay separate, the handle that needs changing is the unusual one you are proud of, not the generic one.</p>
+
+<h2>Released usernames can be claimed by someone else</h2>
+<p>Deleting or renaming an account does not retire the old handle forever. On many platforms it returns to the pool, and a stranger can register it. Anyone who follows an old link, old mention or old search result then lands on their profile, not yours. X's help centre says the username on a deactivated account becomes available to other accounts 30 days after deactivation, while usernames on suspended accounts are never released. Other platforms have their own rules, and they change, so check the platform's help page before you rename or delete.</p>
+<p>Two habits limit the damage. Before deleting an account, update any bio links, portfolios and email signatures that point to it, so nothing you control keeps sending people to a handle you no longer own. After deleting, search the old handle again a month later. If a new account has claimed it, note that in your audit so you never mistake it for yours. The same risk applies in reverse when you research someone else: a matching handle may be a recycled one. Our <a href="/field-guide/what-is-a-recycled-handle">field guide entry on recycled handles</a> covers how to tell.</p>
 
 <h2>How username reuse compounds data-breach exposure</h2>
 <p>Reused handles also bridge public profiles and historical data breaches. When an old forum loses usernames alongside email addresses or password hashes, anyone who links your current public handle to that legacy username can pivot from your public persona to an exposed email address, and test reused passwords across active accounts.</p>
@@ -47,4 +60,4 @@
 </table>
 <p>Changing a handle on an existing account does not erase old posts, third-party quotes, or archived pages. Review the old account directly, update public fields you control, and use official search-result refresh tools after deletion (see <a href="/guides/remove-personal-info-from-search.html">removing personal info from search</a>). Never assume a new handle alone delivers anonymity: writing style, timezone patterns, reused photos, and linked domains can still correlate accounts.</p>
 
-<div class="callout"><p><strong>Privacy is about choice, not invisibility.</strong> Decide which audiences should connect your profiles, separate the rest deliberately, and re-audit once or twice a year. Read our <a href="/guides/social-media-privacy.html">social media privacy guide</a>, <a href="/blog/account-deletion-vs-deactivation.html">account deletion vs deactivation</a>, and <a href="/about.html#editorial-method">editorial method</a>. Sources checked <time datetime="2026-11-28">28 November 2026</time>.</p></div>
+<div class="callout"><p><strong>Privacy is about choice, not invisibility.</strong> Decide which audiences should connect your profiles, separate the rest deliberately, and re-audit once or twice a year. Read our <a href="/guides/social-media-privacy.html">social media privacy guide</a>, <a href="/blog/account-deletion-vs-deactivation.html">account deletion vs deactivation</a>, and <a href="/about.html#editorial-method">editorial method</a>. Sources checked <time datetime="2026-11-28">28 November 2026</time>; research and platform sections added <time datetime="2026-12-08">8 December 2026</time>.</p></div>
