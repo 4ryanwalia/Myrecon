@@ -11,7 +11,7 @@
   var analyticsPage = new URL(window.location.href);
   var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
   gtag('config', 'G-3L8YYC6NKF', {
-    page_location: analyticsPage.origin + analyticsPage.pathname,
+    page_location: analyticsPage.origin + analyticsPage.pathname + (function (kept) { analyticsPage.searchParams.forEach(function (value, key) { if (/^(utm_(source|medium|campaign|content|term)|gclid)$/.test(key) && /^[A-Za-z0-9_.-]{1,100}$/.test(value) && !kept.has(key)) kept.set(key, value); }); kept = kept.toString(); return kept ? '?' + kept : ''; })(new URLSearchParams()),
     page_referrer: analyticsReferrer,
     send_page_view: !(
         analyticsPage.searchParams.get('mr_benchmark') === '1' ||

@@ -21,6 +21,10 @@
   const TOOLS = new Set(['username', 'email', 'deepsearch', 'ip', 'domain', 'dns', 'password']);
   const LANDING_CTA_TOOLS = new Set(['github_profile', 'discord_id']);
   const AUDIO_TWIN_ACTIONS = new Set(['example_try', 'code_generate_own', 'code_copy', 'caption_copy', 'handle_submit']);
+  // Every place the web offers the Pro trial. One view per surface per page
+  // load answers "did this visitor ever see the offer", not how often.
+  const TRIAL_SURFACES = new Set(['gate_standard_limit', 'gate_extended', 'extended_nudge', 'scope_link', 'pricing_page']);
+  const trialViews = new Set();
   const page = new URL(location.href);
   let referral = null;
   let testUntil = 0;
@@ -127,8 +131,28 @@
       if (!AUDIO_TWIN_ACTIONS.has(action)) return false;
       return send('audio_twin_action', { twin_action: action });
     },
-    signUp(isNewUser) { if (isNewUser === true) send('sign_up', { method: 'Google' }); }
+    signUp(isNewUser) { if (isNewUser === true) send('sign_up', { method: 'Google' }); },
+    trialOfferView(surface, signedIn, trialEligible) {
+      if (!TRIAL_SURFACES.has(surface) || trialViews.has(surface)) return false;
+      if (!send('trial_offer_view', { offer_surface: surface,
+        signed_in: signedIn === true ? 'yes' : 'no',
+        offer_kind: trialEligible === false ? 'subscribe' : 'trial' })) return false;
+      trialViews.add(surface);
+      return true;
+    },
+    trialOfferClick(surface) {
+      if (!TRIAL_SURFACES.has(surface)) return false;
+      return send('trial_offer_click', { offer_surface: surface });
+    }
   });
+  // Offer links carry data-trial-offer="<surface>"; one listener covers markup
+  // that is re-rendered after every scan.
+  try {
+    document.addEventListener('click', (event) => {
+      const link = event?.target?.closest?.('[data-trial-offer]');
+      if (link) window.MyReconAnalytics.trialOfferClick(link.getAttribute('data-trial-offer'));
+    }, true);
+  } catch {}
   if (referral) write(KEY, JSON.stringify(referral));
   function visit() {
     configureAds();

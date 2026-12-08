@@ -11,6 +11,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { PAGE_LOCATION } = require('./install-google-tag');
 const { datasetSchemas } = require("./dataset-schema");
 let writeIfChangedSafe;
 try { ({ writeIfChangedSafe } = require("./safe-fs")); } catch {
@@ -194,7 +195,7 @@ function shellHead({ title, description, url, article, crumbs }) {
     var analyticsPage = new URL(window.location.href);
     var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
     gtag('config', 'G-3L8YYC6NKF', {
-      page_location: analyticsPage.origin + analyticsPage.pathname,
+      ${PAGE_LOCATION}
       page_referrer: analyticsReferrer
     });
   </script>

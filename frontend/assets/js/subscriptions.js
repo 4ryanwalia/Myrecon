@@ -455,5 +455,7 @@
     if (userId) await refresh().catch((e) => say(e.message));
     if (new URLSearchParams(location.search).has("subscription")) say(userId ? "Check your subscription status below. Returning from checkout alone does not confirm authorization." : "Sign in to the same account to confirm your subscription.");
     render();
+    // Sent once sign-in state is known, so signed_in is truthful.
+    window.MyReconAnalytics?.trialOfferView?.("pricing_page", !!userId, subscription?.trial_eligible);
   });
 })();

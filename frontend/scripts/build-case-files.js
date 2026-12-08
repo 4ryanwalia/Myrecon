@@ -34,6 +34,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { PAGE_LOCATION } = require('./install-google-tag');
 const breachPageFooter = require('./breach-page-footer');
 const { caseStory, caseTargets, unknownMotive } = require('./breach-story');
 const { validDate } = require('./build-sitemap');
@@ -136,7 +137,7 @@ const HEAD = (opts) => `<!DOCTYPE html>
     var analyticsPage = new URL(window.location.href);
     var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
     gtag('config', 'G-3L8YYC6NKF', {
-      page_location: analyticsPage.origin + analyticsPage.pathname,
+      ${PAGE_LOCATION}
       page_referrer: analyticsReferrer
     });
   </script>

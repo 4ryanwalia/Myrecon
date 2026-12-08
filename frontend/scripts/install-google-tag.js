@@ -16,6 +16,12 @@ const PAGE_VIEW = `send_page_view: !(
           }
         })()
       )`;
+// GA4 reads campaign tags from page_location, so stripping the query sent every
+// tagged visit (our own links, and AI apps that add utm_source but no referrer)
+// to "direct". Only campaign keys with short, plain values survive; search
+// inputs and anything else in the query never leave the page.
+const OLD_PAGE_LOCATION = 'page_location: analyticsPage.origin + analyticsPage.pathname,';
+const PAGE_LOCATION = "page_location: analyticsPage.origin + analyticsPage.pathname + (function (kept) { analyticsPage.searchParams.forEach(function (value, key) { if (/^(utm_(source|medium|campaign|content|term)|gclid)$/.test(key) && /^[A-Za-z0-9_.-]{1,100}$/.test(value) && !kept.has(key)) kept.set(key, value); }); kept = kept.toString(); return kept ? '?' + kept : ''; })(new URLSearchParams()),";
 const TAG = `${ATTRIBUTION}
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=${TAG_ID}"></script>
@@ -26,7 +32,7 @@ const TAG = `${ATTRIBUTION}
   var analyticsPage = new URL(window.location.href);
   var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
   gtag('config', '${TAG_ID}', {
-    page_location: analyticsPage.origin + analyticsPage.pathname,
+    ${PAGE_LOCATION}
     page_referrer: analyticsReferrer,
     ${PAGE_VIEW}
   });
@@ -34,7 +40,7 @@ const TAG = `${ATTRIBUTION}
 
 // Treat this loading and measurement change as the same editorial content.
 function normalizeAnalyticsBootstrap(html) {
-  return html?.replace(ATTRIBUTION_SCRIPT, '').replace(OLD_PAGE_VIEW, PAGE_VIEW);
+  return html?.replace(ATTRIBUTION_SCRIPT, '').replace(OLD_PAGE_VIEW, PAGE_VIEW).replace(OLD_PAGE_LOCATION, PAGE_LOCATION);
 }
 
 function updateGoogleTag(html, file) {
@@ -51,7 +57,7 @@ function updateGoogleTag(html, file) {
   let next = ATTRIBUTION_SCRIPT.test(html)
     ? html.replace(ATTRIBUTION_SCRIPT, tag => /\sdefer(?:\s|=|>)/i.test(tag) ? tag : tag.replace('>', ' defer>'))
     : html.slice(0, insertion) + '\n' + ATTRIBUTION + html.slice(insertion);
-  next = next.replace(OLD_PAGE_VIEW, PAGE_VIEW);
+  next = next.replace(OLD_PAGE_VIEW, PAGE_VIEW).replace(OLD_PAGE_LOCATION, PAGE_LOCATION);
   if (!next.includes('send_page_view:')) {
     next = next.replace('page_referrer: analyticsReferrer', `page_referrer: analyticsReferrer,\n    ${PAGE_VIEW}`);
   }
@@ -91,4 +97,4 @@ function visit(directory) {
 }
 
 if (require.main === module) console.log(`[google-tag] updated ${visit(ROOT)} HTML pages`);
-module.exports = { updateGoogleTag, normalizeAnalyticsBootstrap };
+module.exports = { updateGoogleTag, normalizeAnalyticsBootstrap, PAGE_LOCATION };

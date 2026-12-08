@@ -412,7 +412,7 @@
   function setGate(err) {
     const acct = err.account || {};
     const canSignIn = !!(window.MyReconAccount && window.MyReconAccount.enabled);
-    let title, body, action = "";
+    let title, body, action = "", offer = "";
     switch (err.code) {
       case "guest_limit":
         title = "That's today's free scans";
@@ -426,7 +426,8 @@
       case "standard_daily_limit":
         title = "You have used today's 5 standard scans";
         body = "Your free allowance resets at midnight UTC. Want to keep exploring? Try Pro free for 7 days with unlimited Standard scans, Deep Search and 3 Extended scans. Then your selected plan renews automatically; cancel before the trial ends to avoid the first charge.";
-        action = `<a class="btn btn-primary" href="/pricing">Try Pro free for 7 days</a>`;
+        action = `<a class="btn btn-primary" href="/pricing" data-trial-offer="gate_standard_limit">Try Pro free for 7 days</a>`;
+        offer = "gate_standard_limit";
         break;
       case "sign_in_required":
       case "auth_invalid":
@@ -441,7 +442,7 @@
       case "upgrade_required": {
         title = "Get more Extended scans";
         body = "Explore 3,000+ platforms with Pro. Try 3 Extended scans free over 7 days, then get 10 per paid month or 120 per paid year. Cancel before the trial ends to avoid the first charge. Paid plans renew automatically.";
-        action = `<a class="btn btn-primary" href="/pricing">Try Pro free for 7 days</a>
+        action = `<a class="btn btn-primary" href="/pricing" data-trial-offer="gate_extended">Try Pro free for 7 days</a>
           <button type="button" class="btn btn-ghost" data-gate="full">Run a free standard scan</button>`;
         break;
       }
@@ -450,6 +451,7 @@
         body = esc(err.message);
     }
     resultsEl().innerHTML = `<div class="panel gate" role="alert">
+        offer = "gate_extended";
       <h3>${esc(title)}</h3><p>${body}</p><div class="gate-actions">${action}</div></div>`;
   }
 
@@ -458,6 +460,7 @@
       <div class="results-bar">
         <h2>${esc(title)}</h2>
         <span class="hint">${count}</span>
+    if (offer) window.MyReconAnalytics?.trialOfferView?.(offer, true, acct.trial_eligible);
         <div class="results-actions">
           <button type="button" class="btn btn-sm" data-action="share-native">Share report</button>
           <button type="button" class="btn btn-ghost btn-sm" data-action="save">Save</button>
@@ -855,13 +858,15 @@
     }
     const trial = acct.trial_eligible !== false;
     return `<div class="panel gate slim extended-nudge">${lead}
-      <div class="gate-actions"><a class="btn btn-sm" href="/pricing#plans">${trial ? "Try Pro free for 7 days" : "See Pro plans"}</a>
+      <div class="gate-actions"><a class="btn btn-sm" href="/pricing#plans" data-trial-offer="extended_nudge">${trial ? "Try Pro free for 7 days" : "See Pro plans"}</a>
       <span class="hint">${trial
         ? "Includes 3 Extended scans during the trial, then 10 a month. Renews automatically until cancelled."
         : "Pro includes 10 Extended scans a month or 120 a year."}</span></div></div>`;
   }
 
   // Addresses and identifiers the handle leaks, as opposed to where it exists.
+    // The caller always inserts what this returns, so the offer is on the page.
+    window.MyReconAnalytics?.trialOfferView?.("extended_nudge", true, acct.trial_eligible);
   // Kept above the profile grid because it is the finding a person is least
   // likely to already know about themselves.
   function exposuresPanel(exposures) {
@@ -2010,7 +2015,11 @@
     const acct = st && st.user ? A.state().account : null;
     const scope = currentScope();
     const trialLink = $("#scopeTrial");
-    if (trialLink) trialLink.hidden = !["full", "extended"].includes(scope) || !!acct?.standard_scans_unlimited;
+    if (trialLink) {
+      trialLink.hidden = !["full", "extended"].includes(scope) || !!acct?.standard_scans_unlimited;
+      trialLink.setAttribute("data-trial-offer", "scope_link");
+      if (!trialLink.hidden) window.MyReconAnalytics?.trialOfferView?.("scope_link", !!(st && st.user), acct?.trial_eligible);
+    }
     if (scope !== "full" && scope !== "extended" && (!st || !st.user)) {
       note.textContent = "Guest login: Quick scans only, across 100 platforms. 2 result cards shown in full. No sign-up required. 5 free scans a day.";
       return;

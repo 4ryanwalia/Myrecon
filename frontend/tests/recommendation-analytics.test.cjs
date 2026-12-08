@@ -99,7 +99,7 @@ test('the inline pageview guard works before deferred attribution is available',
   const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)][0][1];
   function pageView(path, getItem) {
     const window = { location: { href: 'https://www.myrecon.xyz' + path } };
-    const scope = { window, URL, Date, document: { referrer: 'https://example.org/private?secret=1' }, sessionStorage: { getItem } };
+    const scope = { window, URL, URLSearchParams, Date, document: { referrer: 'https://example.org/private?secret=1' }, sessionStorage: { getItem } };
     Object.defineProperty(scope, 'dataLayer', { get: () => window.dataLayer });
     vm.runInNewContext(inline, scope);
     return window.dataLayer.find(item => item[0] === 'config')[2];
@@ -111,6 +111,49 @@ test('the inline pageview guard works before deferred attribution is available',
   assert.equal(normal.send_page_view, true);
   assert.equal(normal.page_location, 'https://www.myrecon.xyz/');
   assert.equal(normal.page_referrer, 'https://example.org');
+  // GA4 attributes campaigns from page_location, so tags must survive; inputs must not.
+  const tagged = pageView('/?q=private@example.com&utm_source=android_app&utm_medium=app&utm_campaign=breach_story&gclid=Cj0K_abc-1.2', () => null);
+  assert.equal(tagged.page_location,
+    'https://www.myrecon.xyz/?utm_source=android_app&utm_medium=app&utm_campaign=breach_story&gclid=Cj0K_abc-1.2');
+  const ai = pageView('/blog/x.html?utm_source=chatgpt.com', () => null);
+  assert.equal(ai.page_location, 'https://www.myrecon.xyz/blog/x.html?utm_source=chatgpt.com');
+  const hostile = pageView('/?utm_source=private@example.com&utm_term=a%20b&utm_content=' + 'x'.repeat(101) + '&UTM_SOURCE=x&utm_id=1', () => null);
+  assert.equal(hostile.page_location, 'https://www.myrecon.xyz/');
+});
+
+test('generated pages and existing pages share one campaign-preserving location line', () => {
+  const { PAGE_LOCATION } = require('../scripts/install-google-tag');
+  const legacy = updateGoogleTag('<head></head><main>Public guide</main>', 'test page')
+    .replace(PAGE_LOCATION, 'page_location: analyticsPage.origin + analyticsPage.pathname,');
+  assert.doesNotMatch(legacy, /kept\.set/);
+  const migrated = updateGoogleTag(legacy, 'test page');
+  assert.ok(migrated.includes(PAGE_LOCATION));
+  assert.equal(normalizeAnalyticsBootstrap(legacy), normalizeAnalyticsBootstrap(migrated));
+  for (const generator of ['build-blog', 'build-breaches', 'build-case-files', 'build-html-sitemap']) {
+    const src = fs.readFileSync(require('node:path').join(__dirname, `../scripts/${generator}.js`), 'utf8');
+    assert.match(src, /\$\{PAGE_LOCATION\}/, generator);
+    assert.doesNotMatch(src, /page_location: analyticsPage\.origin \+ analyticsPage\.pathname,/, generator);
+  }
+});
+
+test('trial offer views are bounded, once per surface, and skip benchmark traffic', () => {
+  const a = load('https://www.myrecon.xyz/?q=private@example.com');
+  assert.equal(a.api.trialOfferView('gate_extended', true, true), true);
+  assert.equal(a.api.trialOfferView('gate_extended', true, true), false);
+  assert.equal(a.api.trialOfferView('pricing_page', false, false), true);
+  assert.equal(a.api.trialOfferView('private@example.com', true), false);
+  assert.equal(a.api.trialOfferClick('extended_nudge'), true);
+  assert.equal(a.api.trialOfferClick('/pricing'), false);
+  assert.deepEqual(a.events.map(e => e[1]), ['trial_offer_view', 'trial_offer_view', 'trial_offer_click']);
+  assert.equal(a.events[0][2].offer_surface, 'gate_extended');
+  assert.equal(a.events[0][2].signed_in, 'yes');
+  assert.equal(a.events[0][2].offer_kind, 'trial');
+  assert.equal(a.events[1][2].signed_in, 'no');
+  assert.equal(a.events[1][2].offer_kind, 'subscribe');
+  assert.doesNotMatch(JSON.stringify(a.events), /private|example\.com/);
+  const b = load('https://www.myrecon.xyz/pricing?mr_benchmark=1');
+  assert.equal(b.api.trialOfferView('pricing_page', true, true), false);
+  assert.equal(b.events.length, 0);
 });
 
 test('migrates existing fingerprinted attribution without changing editorial content', () => {
