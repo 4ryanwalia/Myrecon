@@ -14,6 +14,15 @@ import sys
 import tempfile
 import uuid
 
+# Wall-clock ceiling for the long-running worker cell. It must be a real,
+# long deadline, never 0: google-colab-cli 0.7.5 pins jupyter-kernel-client
+# 0.9.0, whose execute_interactive turns timeout=0 into Event.wait(0) plus
+# get_msg(timeout=0) in a loop that never sleeps. Each controller then spun a
+# core for its whole session, three of them pinned Render's 0.15 CPU, and every
+# email check behind them timed out. The parent stops a session at
+# MAX_SESSION_AGE (11 h), so 12 h is never reached in practice.
+EXECUTE_TIMEOUT_SECONDS = 12 * 3600
+
 
 def notebook_id(token, slot=1):
     # Stable across Render restarts; never attaches to the user's other notebooks.
@@ -138,7 +147,7 @@ def run():
         print("bootstrapping", flush=True)
         # No CLI history logger or file containing remote code/worker credentials.
         outputs = runtime.execute_code(bootstrap(archive, origin, token, worker_label, lane),
-                                       timeout=0, output_hook=observe)
+                                       timeout=EXECUTE_TIMEOUT_SECONDS, output_hook=observe)
         if configuration_error:
             return 78
         return 1 if any(item.get("output_type") == "error" for item in outputs) else 0
