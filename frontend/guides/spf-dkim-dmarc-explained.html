@@ -144,7 +144,7 @@
       <h2 id="spf-dkim-dmarc-examples-real-records">SPF, DKIM and DMARC examples: two real domains, read line by line</h2>
       <p>These records were fetched on 8 December 2026 over DNS over HTTPS from Cloudflare's public resolver. Records change, so look them up again before relying on them. They show the two postures you will meet most often: a domain that sends a lot of mail, and a domain that sends none.</p>
       <h3>google.com: a domain that sends mail</h3>
-      <pre style="white-space:pre-wrap;font-family:var(--mono);font-size:.88rem">google.com.        TXT  "v=spf1 include:_spf.google.com ~all"
+      <pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:.88rem">google.com.        TXT  "v=spf1 include:_spf.google.com ~all"
 _dmarc.google.com. TXT  "v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"</pre>
       <ul>
         <li><strong><span style="font-family:var(--mono)">include:_spf.google.com</span></strong> hands the list of permitted servers to a second record that Google maintains separately, so the sending ranges can change without touching the top-level record.</li>
@@ -154,7 +154,7 @@ _dmarc.google.com. TXT  "v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.
       </ul>
       <p>The same zone holds more than a dozen other TXT records: verification tokens for Microsoft, Apple, Facebook, DocuSign and others. None of them affect mail. Our <a href="/guides/dns-records-explained.html">DNS records guide</a> explains why they still matter to an investigator.</p>
       <h3>example.com: a domain that sends no mail at all</h3>
-      <pre style="white-space:pre-wrap;font-family:var(--mono);font-size:.88rem">example.com.        TXT  "v=spf1 -all"
+      <pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:.88rem">example.com.        TXT  "v=spf1 -all"
 example.com.        MX   0 .
 _dmarc.example.com. TXT  "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s"</pre>
       <ul>

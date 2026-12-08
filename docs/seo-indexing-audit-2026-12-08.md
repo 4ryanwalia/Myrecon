@@ -14,7 +14,7 @@ Read from Search Console (property `sc-domain:myrecon.xyz`) on 8 Dec 2026, plus 
 | Not found (404) | 1 |
 | URLs in sitemap.xml | 383 (was 229 on 1 Dec) |
 
-The "600" figure is the top of the chart's y-axis, not a page count. The site has never had 3,500 indexed pages. The figures in the pasted SEO advice came from a different, much larger site.
+The "600" figure is most likely the top of the chart's y-axis (600 is the highest gridline); the other plausible source is 156 + 354 = 510 known pages. Search Console has never shown this site near 3,500 indexed pages, so that figure came from the pasted advice, not from this property.
 
 **What this means:** "Crawled, currently not indexed" means Google found the page, fetched it and chose not to index it. Discovery is not the bottleneck, so internal links and recrawl requests will not fix these pages. Quality and site-level trust after the November 2026 core update will.
 
@@ -43,12 +43,12 @@ They also added the 64 new /field-guide/ pages, about 600 words each with 1 cita
 
 ## Batch 1, upgraded 8 Dec (commit 24c08b21)
 
-Picked from pages live 6+ weeks with 5 or fewer impressions in 3 months and real search demand (Google autocomplete). Titles and URLs are unchanged. Every new fact is from a page read on 8 Dec.
+Picked from pages live 6+ weeks with 5 or fewer impressions in 3 months and real search demand (Google autocomplete). Titles and URLs are unchanged. Every new fact is from a primary page read on 8 Dec. One claim that could not be read directly (X's 30-day username release, page behind a bot challenge) was generalised rather than stated.
 
 | Page | Added |
 |---|---|
 | /blog/why-online-privacy-matters | Pew 2023 + FTC 2024 data table, with each source's limits |
-| /blog/username-reuse-privacy | PETS 2011 username-linkability study; X's 30-day release rule |
+| /blog/username-reuse-privacy | 2011 INRIA username-linkability study; released handles can be re-registered |
 | /blog/free-osint-tools-for-beginners | Bellingcat toolkit, Trace Labs, Berkeley Protocol |
 | /guides/public-profile-evidence-logging | Screenshots as evidence: FRE 901, 902(13)/(14); what strengthens a capture |
 | /guides/spf-dkim-dmarc-explained | Real google.com / example.com records; Google 2024 and Microsoft 2025 sender rules |
