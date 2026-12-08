@@ -3,11 +3,19 @@
 import importlib
 import sys
 
+import pytest
+
 
 def _load_web_main():
+    # web_main.py is laptop-only (gitignored), so a clean checkout such as CI
+    # has no module to test: skip there instead of failing every push.
     saved_path = list(sys.path)
     try:
         return importlib.import_module("web_main")
+    except ModuleNotFoundError as exc:
+        if exc.name != "web_main":
+            raise
+        pytest.skip("web_main.py is gitignored and only exists on the laptop")
     finally:
         sys.path[:] = saved_path
 

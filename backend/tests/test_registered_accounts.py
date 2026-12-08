@@ -295,3 +295,23 @@ def test_every_enabled_check_was_measured_or_is_native():
     rows = {r["id"]: r for r in adapter.CATALOG["services"]}
     assert rows["instagram"]["enabled"] is False
     assert "Meta" in rows["instagram"]["skip_reason"]
+
+
+def test_native_checks_finish_before_the_holehe_worker_starts(monkeypatch):
+    # Side by side, the worker's interpreter start-up starved the native TLS
+    # handshakes of CPU on Render's free plan (up to 45 native timeouts).
+    order = []
+
+    def native(email):
+        order.append("native:start")
+        order.append("native:end")
+        return []
+
+    def run(*args, **kwargs):
+        order.append("worker")
+        return SimpleNamespace(returncode=1, stdout="")
+
+    monkeypatch.setattr(adapter, "scan_native_checks", native)
+    monkeypatch.setattr(adapter.subprocess, "run", run)
+    adapter.scan_registered_accounts("person@example.com")
+    assert order == ["native:start", "native:end", "worker"]

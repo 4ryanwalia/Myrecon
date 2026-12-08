@@ -54,11 +54,15 @@ jobs:
           # not secrets; access is enforced by the database rules and the
           # server's token check. Exactly this literal, nothing else AIza-shaped.
           public_firebase_web_key='AIzaSyA8NWjy6WSCBSevzODJfosUqq05FbGV00M'
+          # Plus the public Firebase web keys of the four third-party sites the
+          # email registration check asks (see .gitleaks.toml): exact literals only.
+          third_party_web_keys='AIzaSyAkBGn9sKEUBSMQ9CTFyHHxXas0tdcpts8|AIzaSyDv6JIzdDvbTBS-JWdR4Kl22UvgWGAyuo8|AIzaSyAbB_C9TGxqWryYcmx74MeTTeUXdUB4HU4|AIzaSyDWz9TZvPscN7qFdG6z1bvLh98eXVBSUPM'
           if grep -rInE "$pattern" \
                --exclude-dir=.git --exclude-dir=node_modules \
                --exclude-dir=build --exclude-dir=.gradle \
                --exclude=security.yml --exclude=.gitleaks.toml . \
-               | grep -vF "$public_firebase_web_key" ; then
+               | grep -vF "$public_firebase_web_key" \
+               | grep -vE "$third_party_web_keys" ; then
             echo "::error::A credential-shaped literal is present in the tree."
             exit 1
           fi

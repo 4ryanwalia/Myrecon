@@ -4,7 +4,6 @@ No email is placed in argv, stored or logged. The separately installed GPL
 runtime is pinned and runs in an isolated subprocess; its implementation is not
 copied into this repository.
 """
-from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import subprocess
@@ -102,24 +101,26 @@ def scan_registered_accounts(email: str) -> dict:
         native_failed = False
         native_by_id = {}
 
-        with ThreadPoolExecutor(max_workers=1) as native_pool:
-            native_future = native_pool.submit(scan_native_checks, email)
-            try:
-                proc = subprocess.run([sys.executable, str(Path(__file__).with_name("holehe_worker.py"))],
-                                      input=json.dumps({"email": email}), text=True,
-                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                                      timeout=WORKER_TIMEOUT_SECONDS, check=False)
-                output = proc.stdout
-                interrupted = proc.returncode != 0
-            except subprocess.TimeoutExpired as exc:
-                output = exc.stdout or ""
-                interrupted = True
-                timed_out = True
-            try:
-                native_by_id = _validated_native(native_future.result())
-            except Exception:
-                native_failed = True
-                native_by_id = {}
+        # Native checks first, then the Holehe worker. Run side by side, the
+        # worker's interpreter start-up and module imports starved the native
+        # TLS handshakes of CPU on Render's free plan, so up to 45 of them ran
+        # out of time. Natives finish in ~3 s on an idle core (20 s cap).
+        try:
+            native_by_id = _validated_native(scan_native_checks(email))
+        except Exception:
+            native_failed = True
+            native_by_id = {}
+        try:
+            proc = subprocess.run([sys.executable, str(Path(__file__).with_name("holehe_worker.py"))],
+                                  input=json.dumps({"email": email}), text=True,
+                                  stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                  timeout=WORKER_TIMEOUT_SECONDS, check=False)
+            output = proc.stdout
+            interrupted = proc.returncode != 0
+        except subprocess.TimeoutExpired as exc:
+            output = exc.stdout or ""
+            interrupted = True
+            timed_out = True
 
         if isinstance(output, bytes):
             output = output.decode("utf-8", errors="replace")

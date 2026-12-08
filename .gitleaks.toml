@@ -4,7 +4,11 @@
 # myrecon-bugsnaps project. The browser needs it to offer Google sign-in, and
 # Firebase documents web keys as public identifiers rather than secrets: what
 # protects data is the Realtime Database rules and the server's ID-token check.
-# Only this exact string is allowed; every other Google key shape still fails.
+# The four AIza literals after it are other companies' Firebase *web* keys (CrazyGames,
+# JustWatch, Speak, Al Jazeera). Each ships in that site's own public pages; the email
+# registration check in backend/modules/email_native_checks.py calls the same public
+# createAuthUri lookup their sign-in form uses. They grant no access to anything of ours.
+# Only these exact strings are allowed; every other Google key shape still fails.
 # See .github/workflows/security.yml for the matching grep exception.
 
 [extend]
@@ -14,6 +18,10 @@ useDefault = true
 description = "Public identifiers and verified false positives"
 regexes = [
   '''AIzaSyA8NWjy6WSCBSevzODJfosUqq05FbGV00M''',
+  '''AIzaSyAkBGn9sKEUBSMQ9CTFyHHxXas0tdcpts8''',
+  '''AIzaSyDv6JIzdDvbTBS-JWdR4Kl22UvgWGAyuo8''',
+  '''AIzaSyAbB_C9TGxqWryYcmx74MeTTeUXdUB4HU4''',
+  '''AIzaSyDWz9TZvPscN7qFdG6z1bvLh98eXVBSUPM''',
   '''ed34c84a1c19af372b78c1a66d636aaa''',
   '''articleSection''',
 ]

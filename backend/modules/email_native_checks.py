@@ -45,6 +45,10 @@ PER_HOST_TIMEOUT = 4.0
 PER_SERVICE_TIMEOUT = 6.0
 MAX_REDIRECTS = 2
 CONCURRENCY = 16
+# One retry pass for checks that got no answer, inside the same total budget.
+RETRY_MIN_SECONDS = 3.0
+RETRY_CONCURRENCY = 6
+RETRY_SERVICE_TIMEOUT = 8.0
 
 DEFAULT_HEADERS = {
     "User-Agent": (
@@ -918,7 +922,7 @@ async def run_native_checks(email: str, *, budget_seconds: float = MAX_BUDGET_SE
     tls_context = ssl.create_default_context()
     dns_cache = {}
 
-    async def run_one(index: int, row: dict):
+    async def run_one(index: int, row: dict, gate=limiter, per_service=PER_SERVICE_TIMEOUT):
         if not row.get("enabled", True):
             rows[index].update(status="skipped", reason=row.get("skip_reason") or "Check disabled")
             return
@@ -926,25 +930,39 @@ async def run_native_checks(email: str, *, budget_seconds: float = MAX_BUDGET_SE
         if runner is None:
             rows[index] = _normalize(None, row)
             return
-        async with limiter:
+        async with gate:
             try:
-                with trio.move_on_after(PER_SERVICE_TIMEOUT) as timeout:
+                with trio.move_on_after(per_service) as timeout:
                     async with httpx.AsyncClient(
                         timeout=PER_HOST_TIMEOUT, follow_redirects=False,
                         verify=tls_context, headers=DEFAULT_HEADERS,
                     ) as client:
                         raw = await runner(email, client, dns_cache)
                 if timeout.cancelled_caught:
+                    rows[index]["status"] = "timeout"
                     rows[index]["reason"] = "Service time budget reached"
                     return
                 rows[index] = _normalize(raw, row)
             except Exception:
                 rows[index] = _normalize(None, row)
 
+    started = trio.current_time()
     with trio.move_on_after(budget_seconds):
         async with trio.open_nursery() as nursery:
             for index, row in enumerate(SERVICES):
                 nursery.start_soon(run_one, index, row)
+
+        # On a CPU-starved host (Render free plan) the first concurrent pass can
+        # run out of time on handshakes alone. Give checks that got NO answer one
+        # more try, fewer at a time. Only timeouts are retried: an answered check
+        # is never asked twice, and every check is a read-only lookup.
+        remaining = budget_seconds - (trio.current_time() - started)
+        retry = [i for i, r in enumerate(rows) if r["status"] == "timeout"]
+        if retry and remaining > RETRY_MIN_SECONDS:
+            gate = trio.CapacityLimiter(RETRY_CONCURRENCY)
+            async with trio.open_nursery() as nursery:
+                for index in retry:
+                    nursery.start_soon(run_one, index, SERVICES[index], gate, RETRY_SERVICE_TIMEOUT)
     return rows
 
 
