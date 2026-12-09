@@ -38,7 +38,7 @@ def test_catalogue_has_expanded_modules_and_spotify_is_eligible():
     # 2026-12-08: checks that never answered, or answered "no account" even
     # for widely registered addresses, were measured and disabled. Each one
     # must still say why, so the page never shows an unexplained skip.
-    assert TOTAL_ENABLED >= 60
+    assert TOTAL_ENABLED >= 78  # 60, plus 18 silent checks measured on 2026-12-09
     assert all(r["skip_reason"] for r in rows if not r["enabled"])
     assert next(r for r in rows if r["id"] == "spotify")["enabled"]
     assert all(not r["enabled"] for r in rows if r["method"] == "password recovery")
@@ -341,3 +341,23 @@ def test_a_failing_snapshot_never_breaks_the_scan(monkeypatch):
         adapter.scan_registered_accounts("person@example.com")
     except RuntimeError:
         raise AssertionError("diagnostics must not break a scan")
+
+
+def test_second_pass_checks_are_enabled_and_silent():
+    """2026-12-09: 18 measured silent checks. None may call a reset, OTP or login step."""
+    import inspect
+    from modules import email_native_checks as native
+    added = ["wondershare", "sunnxt", "aslbloom", "secondline", "tatacliq", "annaabi", "hercul",
+             "bandlab", "edx", "cake", "marca", "makeuseof", "androidpolice", "screenrant",
+             "gamerant", "cbr", "collider", "thegamer"]
+    rows = {s["id"]: s for s in native.SERVICES}
+    for sid in added:
+        assert rows[sid]["enabled"], sid
+        runner = native._RUNNERS[sid]
+        source = inspect.getsource(runner) if not runner.__name__ == "<lambda>" else ""
+        for word in ("forgot", "reset", "passcode", "password", "/login"):
+            assert word not in source.lower(), (sid, word)
+        if "sendotp" in source.lower():  # Tata Neu: the lookup must ask for no code
+            assert '"sendOtp": False' in source, sid
+    # Flipkart stays on by the owner's choice (2026-12-09).
+    assert rows["flipkart"]["enabled"]

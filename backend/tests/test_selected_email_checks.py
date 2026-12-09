@@ -47,7 +47,7 @@ def test_only_explicit_signals(service, code, payload, expected):
 def test_selected_catalogue_is_missing_from_holehe_and_preserves_it():
     assert len(adapter.HOLEHE_SERVICES) == 123
     assert len(selected.SERVICES) == 8
-    assert len(adapter.CATALOG["services"]) == 158
+    assert len(adapter.CATALOG["services"]) == 176  # 158, plus 18 native checks added 2026-12-09
     assert not ({r["id"] for r in selected.SERVICES} & {r["id"] for r in adapter.HOLEHE_SERVICES})
 
 

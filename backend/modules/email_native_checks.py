@@ -107,6 +107,29 @@ SERVICES = [
     {"id": "adobe", "name": "Adobe", "domain": "adobe.com", "method": "auth lookup"},  # one Adobe ID covers Behance, Photoshop, Acrobat
     {"id": "flipboard", "name": "Flipboard", "domain": "flipboard.com", "method": "email validation"},
     {"id": "allen", "name": "ALLEN", "domain": "allen.in", "method": "auth lookup"},
+    # Added 2026-12-09 (first pass, measured again in the second pass): strictly silent, read-only signup-field email-availability
+    # validators (return explicit available/taken status, send nothing). Live-verified
+    # against widely registered addresses and random non-existent controls.
+    {"id": "bandlab", "name": "BandLab", "domain": "bandlab.com", "method": "email validation"},
+    {"id": "edx", "name": "edX", "domain": "edx.org", "method": "email validation"},
+    {"id": "cake", "name": "Cake", "domain": "cakeapp.me", "method": "email validation"},
+    {"id": "marca", "name": "Marca", "domain": "marca.com", "method": "email validation"},
+    {"id": "makeuseof", "name": "MakeUseOf", "domain": "makeuseof.com", "method": "email validation"},
+    {"id": "androidpolice", "name": "Android Police", "domain": "androidpolice.com", "method": "email validation"},
+    {"id": "screenrant", "name": "Screen Rant", "domain": "screenrant.com", "method": "email validation"},
+    {"id": "gamerant", "name": "Game Rant", "domain": "gamerant.com", "method": "email validation"},
+    {"id": "cbr", "name": "CBR", "domain": "cbr.com", "method": "email validation"},
+    {"id": "collider", "name": "Collider", "domain": "collider.com", "method": "email validation"},
+    {"id": "thegamer", "name": "TheGamer", "domain": "thegamer.com", "method": "email validation"},
+    # Added 2026-12-09 (second pass, see the section above _RUNNERS): silent
+    # lookups only, kept after measurement.
+    {"id": "wondershare", "name": "Wondershare", "domain": "wondershare.com", "method": "auth lookup"},
+    {"id": "sunnxt", "name": "Sun NXT", "domain": "sunnxt.com", "method": "auth lookup"},
+    {"id": "aslbloom", "name": "ASL Bloom", "domain": "aslbloom.com", "method": "public lookup"},
+    {"id": "secondline", "name": "Second Line", "domain": "autobizline.com", "method": "public lookup"},
+    {"id": "tatacliq", "name": "Tata Neu (Tata CLiQ, BigBasket, Croma)", "domain": "tatadigital.com", "method": "auth lookup"},
+    {"id": "hercul", "name": "Hercul", "domain": "hercul.hr", "method": "email validation"},
+    {"id": "annaabi", "name": "Annaabi", "domain": "annaabi.ee", "method": "email validation"},
 ]
 
 # Measured 2026-12-08: these endpoints now give the same answer for every
@@ -854,6 +877,221 @@ async def _check_allen(email, client, dns_cache):
     return None
 
 
+# ---------------------------------------------------------------------------
+# Added 2026-12-09 (second pass). Endpoint patterns adapted from User Scanner
+# (MIT, see header). Only silent sign-up / login-option lookups: no password,
+# reset, passcode, OTP, magic link or form submission. Checks the upstream
+# project marks "loud" were read and left out (they call forgot-password,
+# passcode or OTP endpoints, so they message the person being searched).
+# Each one below was kept only if it found widely registered generic addresses
+# and never "found" a random one. Measured and dropped the same day: Vimeo
+# (418 block), Apple ID (503), Fox News (v1 retired), LingQ (rejects all
+# addresses), Locket (502), Wisio (host gone), Emirates (timeouts), Rappi,
+# Playtomic, Alza, Threadless, Tindie, Dirbam, start.me (bot-blocked without a
+# browser TLS fingerprint), Komoot (never answers "no"). Kick is excluded: its
+# verify step may email a code to addresses that have no account.
+# ---------------------------------------------------------------------------
+
+def _rate_limited(r):
+    return r.status_code in (403, 429)
+
+
+
+
+async def _check_wondershare(email, client, dns_cache):
+    base = "https://accounts.wondershare.com/api/v3"
+    headers = {"x-lang": "en-us", "Referer": "https://accounts.wondershare.com/m/register"}
+    first = await _safe_request(client, "GET", f"{base}/csrf-token", dns_cache, headers=headers)
+    token = first.cookies.get("req_identity") if first.status_code == 200 else None
+    if not token:
+        return {"rateLimit": True} if _rate_limited(first) else None
+    r = await _safe_request(
+        client, "PUT", f"{base}/account/inspect", dns_cache, json={"email": email},
+        headers={**headers, "x-csrf-token": token, "Origin": "https://accounts.wondershare.com"},
+        cookies=first.cookies,
+    )
+    if _rate_limited(r):
+        return {"rateLimit": True}
+    data = (_json_or_none(r) or {}).get("data") if r.status_code == 200 else None
+    exist = data.get("exist") if isinstance(data, dict) else None
+    return {"exists": exist == 1} if exist in (1, 2) else None
+
+
+
+async def _check_sunnxt(email, client, dns_cache):
+    r = await _safe_request(
+        client, "GET", "https://api.sunnxt.com/user/v2/userAccountStatus/", dns_cache,
+        params={"userid": email, "partner_id": "", "source": ""},
+        headers={"clientkey": "1bd3195692e434d1ad72ad4db17e7b00841d6ef0f16616cfe33d8bb2e5a719e3",
+                 "contentlanguage": "english", "x-myplex-platform": "android", "appversion": "200380",
+                 "x-ucv": "5"},
+    )
+    if _rate_limited(r):
+        return {"rateLimit": True}
+    data = _json_or_none(r) if r.status_code == 200 else None
+    if isinstance(data, dict) and data.get("status") == "SUCCESS" and isinstance(data.get("user_available"), bool):
+        return {"exists": data["user_available"]}
+    return None
+
+
+async def _check_aslbloom(email, client, dns_cache):
+    r = await _safe_request(client, "POST", "https://app.aslbloom.com/api/searchForUser", dns_cache,
+                            json={"email": email})
+    if _rate_limited(r):
+        return {"rateLimit": True}
+    found = (_json_or_none(r) or {}).get("foundUser") if r.status_code == 200 else None
+    return {"exists": found == "YES"} if found in ("YES", "NO") else None
+
+
+
+async def _check_secondline(email, client, dns_cache):
+    import uuid
+    r = await _safe_request(
+        client, "POST", "https://autobizline.com/secondline/user/has_user/", dns_cache,
+        data={"api_token": "S(FNMSLDFKSD)FLKSlsdflkladf09asdfsafdasdf90123iksf=!@*#",
+              "from_channel": "android", "device_id": str(uuid.uuid4()), "user_number": email},
+    )
+    if _rate_limited(r):
+        return {"rateLimit": True}
+    data = _json_or_none(r) if r.status_code == 200 else None
+    if isinstance(data, dict) and data.get("result") == "success":
+        if "yes" in (data.get("has_user"), data.get("has_account")):
+            return {"exists": True}
+        if data.get("has_user") == "no" and data.get("has_account") == "no":
+            return {"exists": False}
+    return None
+
+
+
+async def _check_tatacliq(email, client, dns_cache):
+    # Tata Neu single sign-on (Tata CLiQ, BigBasket, Croma, 1mg, Westside). sendOtp is false.
+    r = await _safe_request(
+        client, "POST", "https://api.tatadigital.com/api/v2/sso/check-email", dns_cache,
+        json={"email": email, "sendOtp": False},
+        headers={"client_id": "TATACLIQ-ANDROID-APP", "appversion": "103.22.0", "appplatform": "android"},
+    )
+    if _rate_limited(r):
+        return {"rateLimit": True}
+    data = _json_or_none(r) if r.status_code == 200 else None
+    if not isinstance(data, dict):
+        return None
+    if data.get("userType") in ("existing", "migrated") or data.get("emailEnrolled") is True:
+        return {"exists": True}
+    if data.get("userType") == "new" or data.get("message") == "User is not found":
+        return {"exists": False}
+    return None
+
+
+
+
+
+
+async def _check_hercul(email, client, dns_cache):
+    # Only the availability endpoint; the upstream second step (which emails the owner) is never called.
+    r = await _safe_request(client, "GET",
+                            "https://api.hercul.hr/api/auth/email-available/" + quote(email, safe=""), dns_cache)
+    if _rate_limited(r):
+        return {"rateLimit": True}
+    available = (_json_or_none(r) or {}).get("isAvailable") if r.status_code == 200 else None
+    return {"exists": not available} if isinstance(available, bool) else None
+
+
+
+
+
+async def _check_annaabi(email, client, dns_cache):
+    r = await _safe_request(client, "GET", "https://annaabi.ee/register.php", dns_cache,
+                            params={"go": "1", "emailcheck": email},
+                            headers={"Referer": "https://annaabi.ee/register.php"})
+    if _rate_limited(r) or r.headers.get("cf-mitigated") == "challenge":
+        return {"rateLimit": True}
+    body = r.text if r.status_code == 200 else ""
+    taken = 'value="2" id="psemail"' in body and "Sellise emailiga kasutaja on juba registreerinud" in body
+    free = 'value="1" id="psemail"' in body and "See email on vaba" in body
+    return {"exists": taken} if taken != free else None
+
+
+
+
+async def _check_bandlab(email, client, dns_cache):
+    """BandLab signup-field validator: returns isValid and isAvailable booleans."""
+    r = await _safe_request(
+        client, "GET", "https://www.bandlab.com/api/v1.3/validation/user", dns_cache,
+        params={"email": email},
+        headers={"Referer": "https://www.bandlab.com/sign-up"},
+    )
+    if r.status_code in (403, 429):
+        return {"rateLimit": True}
+    if r.status_code == 200:
+        data = _json_or_none(r)
+        if isinstance(data, dict) and data.get("isValid") is True and isinstance(data.get("isAvailable"), bool):
+            return {"exists": not data["isAvailable"]}
+    return None
+
+async def _check_edx(email, client, dns_cache):
+    """edX registration-field validator: returns empty decision string when available."""
+    r = await _safe_request(
+        client, "POST", "https://courses.edx.org/api/user/v1/validation/registration", dns_cache,
+        data={"email": email},
+        headers={"Origin": "https://authn.edx.org", "Referer": "https://authn.edx.org/register"},
+    )
+    if r.status_code in (403, 429):
+        return {"rateLimit": True}
+    if r.status_code == 200:
+        data = _json_or_none(r)
+        decisions = data.get("validation_decisions") if isinstance(data, dict) else None
+        if isinstance(decisions, dict) and isinstance(decisions.get("email"), str):
+            msg = decisions["email"].strip().lower()
+            if "already associated" in msg or "already exists" in msg:
+                return {"exists": True}
+            if msg == "":
+                return {"exists": False}
+    return None
+
+async def _check_cake(email, client, dns_cache):
+    """Cake signup email validator: DUPLICATED when taken, hasError=False when available."""
+    r = await _safe_request(
+        client, "GET", "https://api.cakeapp.me/gw/auth/email/validate", dns_cache,
+        params={"timezone": "330", "lang": "en", "languageToLearn": "en",
+                "appVersion": "6.8.0", "os": "android", "osVersion": "11", "email": email},
+        headers={"User-Agent": "okhttp/4.12.0"},
+    )
+    if r.status_code in (403, 429):
+        return {"rateLimit": True}
+    if r.status_code == 200:
+        data = _json_or_none(r)
+        if isinstance(data, dict) and data.get("result") == "SUCCESS":
+            inner = data.get("data")
+            if isinstance(inner, dict):
+                if inner.get("hasError") is True and inner.get("errorType") == "DUPLICATED":
+                    return {"exists": True}
+                if inner.get("hasError") is False:
+                    return {"exists": False}
+    return None
+
+async def _check_marca(email, client, dns_cache):
+    """Marca registration check: OK or code 017 when registered, 404 + code 302 when absent."""
+    r = await _safe_request(
+        client, "GET", "https://seguro.marca.com/ueregistro/v2/usuarios/comprobacion/" + quote(email, safe="@") + "/2",
+        dns_cache,
+        headers={"User-Agent": _MOBILE_UA, "Origin": "https://www.marca.com", "Referer": "https://www.marca.com/"},
+    )
+    if r.status_code in (403, 429):
+        return {"rateLimit": True}
+    if r.status_code in (200, 400, 404):
+        data = _json_or_none(r)
+        if isinstance(data, dict):
+            status = data.get("status")
+            code = str((data.get("data") or {}).get("codigo", "")) if isinstance(data.get("data"), dict) else ""
+            if r.status_code == 200 and status == "OK":
+                return {"exists": True}
+            if r.status_code == 400 and status == "NOK" and code == "017":
+                return {"exists": True}
+            if r.status_code == 404 and status == "NOK" and code == "302":
+                return {"exists": False}
+    return None
+
+
 _RUNNERS = {
     "adobe": _check_adobe,
     "flipboard": _check_flipboard,
@@ -891,6 +1129,24 @@ _RUNNERS = {
     "neocities": _check_neocities,
     "polarsteps": _check_polarsteps,
     "bbc": _check_bbc,
+    "bandlab": _check_bandlab,
+    "edx": _check_edx,
+    "cake": _check_cake,
+    "marca": _check_marca,
+    "makeuseof": lambda e, c, d: _check_user_exists_endpoint(e, c, d, "https://www.makeuseof.com/check-user-exists/", "https://www.makeuseof.com/"),
+    "androidpolice": lambda e, c, d: _check_user_exists_endpoint(e, c, d, "https://www.androidpolice.com/check-user-exists/", "https://www.androidpolice.com/"),
+    "screenrant": lambda e, c, d: _check_user_exists_endpoint(e, c, d, "https://screenrant.com/check-user-exists/", "https://screenrant.com/"),
+    "gamerant": lambda e, c, d: _check_user_exists_endpoint(e, c, d, "https://gamerant.com/check-user-exists/", "https://gamerant.com/"),
+    "cbr": lambda e, c, d: _check_user_exists_endpoint(e, c, d, "https://www.cbr.com/check-user-exists/", "https://www.cbr.com/"),
+    "collider": lambda e, c, d: _check_user_exists_endpoint(e, c, d, "https://collider.com/check-user-exists/", "https://collider.com/"),
+    "thegamer": lambda e, c, d: _check_user_exists_endpoint(e, c, d, "https://www.thegamer.com/check-user-exists/", "https://www.thegamer.com/"),
+    "wondershare": _check_wondershare,
+    "sunnxt": _check_sunnxt,
+    "aslbloom": _check_aslbloom,
+    "secondline": _check_secondline,
+    "tatacliq": _check_tatacliq,
+    "hercul": _check_hercul,
+    "annaabi": _check_annaabi,
 }
 
 
