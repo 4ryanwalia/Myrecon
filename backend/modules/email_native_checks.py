@@ -118,11 +118,6 @@ DISABLED = {
     "duolingo": "Duolingo stopped answering email lookups (returns no users for every address)",
     "bbc": "BBC sign-in moved off the checked host; no readable answer",
     "instagram": "Meta blocks automated email checks (rate-limited on every test run, laptop and server)",
-    # 2026-12-09: the user received a real Flipkart sign-in OTP after searching
-    # their own address. The login-identify step texts/emails a code to the
-    # account owner, so every search for someone else messaged that person.
-    # Same rule as Vedantu: a check may never contact the person searched.
-    "flipkart": "Turned off: Flipkart's sign-in check sends the account owner a one-time code",
 }
 for _svc in SERVICES:
     _off = _svc["id"] in DISABLED

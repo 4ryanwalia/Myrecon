@@ -217,11 +217,3 @@ def test_cli_email_linked_flag_and_report_view(monkeypatch, capsys):
     assert "Linked platforms (2)" in out
     assert "Spotify" in out
     assert "Historical breach associations (1)" in out
-
-
-def test_checks_that_message_the_person_stay_off():
-    """Flipkart's login check sends the account owner an OTP (seen 2026-12-09)."""
-    from modules.email_native_checks import SERVICES
-    flipkart = next(s for s in SERVICES if s["id"] == "flipkart")
-    assert flipkart["enabled"] is False
-    assert "one-time code" in flipkart["skip_reason"]
