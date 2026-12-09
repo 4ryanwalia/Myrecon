@@ -38,7 +38,7 @@ def test_catalogue_has_expanded_modules_and_spotify_is_eligible():
     # 2026-12-08: checks that never answered, or answered "no account" even
     # for widely registered addresses, were measured and disabled. Each one
     # must still say why, so the page never shows an unexplained skip.
-    assert TOTAL_ENABLED >= 60
+    assert TOTAL_ENABLED >= 59  # 60 until Flipkart was turned off on 2026-12-09 (it sends the owner an OTP)
     assert all(r["skip_reason"] for r in rows if not r["enabled"])
     assert next(r for r in rows if r["id"] == "spotify")["enabled"]
     assert all(not r["enabled"] for r in rows if r["method"] == "password recovery")
