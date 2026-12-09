@@ -181,3 +181,34 @@ def test_failures_do_not_become_negative_findings(monkeypatch, tmp_path, failure
     assert result["profiles"] == []
     assert result["status"] == {"timeout": "timeout", "auth": "authentication_required"}.get(failure, "unavailable")
     assert "PRIVATE" not in str(result)
+
+
+def test_profile_container_reads_current_reply_shape():
+    """Google's 2026-12 reply: no 'name' list, cover photo without a container."""
+    from modules.email_ghunt import profile_container
+    reply = {"people": {"x": {
+        "personId": "110645643330432429899",
+        "metadata": {"identityInfo": {"sourceIds": [
+            {"container": "PROFILE", "lastUpdated": "2025-01-02T03:04:05Z"},
+            {"container": "CONTACT", "lastUpdated": "2025-01-01T00:00:00Z"}]},
+            "bestDisplayName": {"displayName": "Jane Doe"}},
+        "photo": [{"metadata": {"container": "PROFILE"}, "url": "https://lh3.googleusercontent.com/a/x", "isDefault": False},
+                  {"metadata": {"container": "CONTACT"}, "url": "https://lh3.googleusercontent.com/a/private", "isDefault": False}],
+        "email": [{"metadata": {"container": "CONTACT"}, "value": "private@example.com"}],
+        "coverPhoto": [{"imageUrl": "https://lh3.googleusercontent.com/c=w1", "isDefault": True, "metadata": {}}],
+        "inAppReachability": [{"metadata": {"container": "PROFILE"}, "appType": "MAPS"}],
+    }}}
+    public = profile_container(reply)
+    assert public["personId"] == "110645643330432429899"
+    assert public["names"] == {"PROFILE": {"fullname": "Jane Doe"}}
+    assert public["profilePhotos"]["PROFILE"]["url"].endswith("/a/x")
+    assert public["emails"] == {}  # the contact container's email never leaves
+    assert public["inAppReachability"] == {"PROFILE": {"apps": ["Maps"]}}
+    assert "private" not in json.dumps(public)
+
+
+def test_profile_container_without_public_profile_is_no_match():
+    from modules.email_ghunt import profile_container
+    assert profile_container({}) is None
+    assert profile_container({"people": {"x": {"personId": "110645643330432429899", "metadata": {
+        "identityInfo": {"sourceIds": [{"container": "CONTACT"}]}}}}}) is None

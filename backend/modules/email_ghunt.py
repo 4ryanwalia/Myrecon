@@ -139,6 +139,51 @@ def enrich_ghunt_email(email):
     return result
 
 
+def profile_container(data):
+    """The PROFILE container of a raw People lookup reply, or None when there is none.
+
+    Only public-profile fields are kept: id, profile edit date, the exact email,
+    display name, profile photo and in-app reachability. Contacts, domain and
+    other containers never leave this function.
+    """
+    people = _dict(_dict(data).get("people"))
+    person = next((p for p in people.values() if isinstance(p, dict)), None)
+    if person is None:
+        return None
+    meta = _dict(person.get("metadata"))
+    source_ids = [s for s in (_dict(meta.get("identityInfo")).get("sourceIds") or [])
+                  if isinstance(s, dict) and s.get("container") == "PROFILE"]
+    person_id = text(person.get("personId"), 40)
+    if not source_ids or not re.fullmatch(r"\d{15,25}", person_id):
+        return None
+
+    def profile_items(key):
+        return [i for i in (person.get(key) or [])
+                if isinstance(i, dict) and _dict(i.get("metadata")).get("container") == "PROFILE"]
+
+    public = {"personId": person_id,
+              "sourceIds": {"PROFILE": {"lastUpdated": text(source_ids[0].get("lastUpdated"), 80)}},
+              "emails": {}, "names": {}, "profilePhotos": {}, "inAppReachability": {}}
+    emails = profile_items("email")
+    if emails:
+        public["emails"]["PROFILE"] = {"value": text(emails[0].get("value"), 254)}
+    names = profile_items("name")
+    name = text(names[0].get("displayName"), 300) if names else ""
+    # Newer replies carry the name only as the best display name, which is the
+    # profile's own when the PROFILE container is present.
+    name = name or text(_dict(meta.get("bestDisplayName")).get("displayName"), 300)
+    if name:
+        public["names"]["PROFILE"] = {"fullname": name}
+    photos = profile_items("photo")
+    if photos and isinstance(photos[0].get("isDefault"), bool):
+        public["profilePhotos"]["PROFILE"] = {"url": text(photos[0].get("url"), 3000),
+                                              "isDefault": photos[0]["isDefault"]}
+    apps = [text(a.get("appType"), 80).title() for a in profile_items("inAppReachability")]
+    if apps:
+        public["inAppReachability"]["PROFILE"] = {"apps": [a for a in apps if a][:30]}
+    return public
+
+
 async def _public_worker(email, session):
     """No login dialog, Calendar, Play Games, geolocation inference or cookies extraction."""
     from importlib.metadata import version
@@ -146,7 +191,6 @@ async def _public_worker(email, session):
         return {"status": "unavailable"}
     from ghunt import globals as gb
     from ghunt.objects.base import GHuntCreds
-    from ghunt.objects.encoders import GHuntEncoder
     from ghunt.apis.peoplepa import PeoplePaHttp
     from ghunt.helpers import auth
     from ghunt.errors import GHuntInvalidSession, GHuntLoginError
@@ -162,19 +206,30 @@ async def _public_worker(email, session):
             await auth.check_and_gen(client, creds)
         except (GHuntInvalidSession, GHuntLoginError):
             return {"status": "authentication_required"}
-        # Only the exact-email public identity is needed here. GHunt's optional
-        # cover-photo parser currently assumes metadata Google no longer sends.
-        # The separate public Maps reader supplies names, photos and review counts.
-        found, target = await PeoplePaHttp(creds).people_lookup(client, email, params_template="just_gaia_id")
-        if not found or "PROFILE" not in target.sourceIds:
+        # GHunt's own email command asks for the fuller "max_details" view. Its
+        # parser then breaks on Google's current reply (cover photos no longer
+        # carry a container, 2026-12-09), so the raw reply is captured and only
+        # the PROFILE container is read here. The parser's result is not used.
+        api = PeoplePaHttp(creds)
+        captured = {}
+        query = api._query
+
+        async def capture(*args, **kwargs):
+            response = await query(*args, **kwargs)
+            captured["text"] = response.text
+            return response
+        api._query = capture
+        try:
+            await api.people_lookup(client, email, params_template="max_details")
+        except (GHuntInvalidSession, GHuntLoginError):
+            return {"status": "authentication_required"}
+        except Exception:
+            pass  # A parser failure; the captured reply is read below.
+        if "text" not in captured:
+            return {"status": "unavailable"}
+        public = profile_container(json.loads(captured["text"] or "{}"))
+        if public is None:
             return {"status": "no_match"}
-        # Project the response before any file write. Other containers stay in memory only.
-        public = {"personId": target.personId}
-        for field in ("sourceIds", "emails", "names", "profilePhotos", "inAppReachability"):
-            collection = getattr(target, field, {})
-            public[field] = {"PROFILE": collection["PROFILE"]} if "PROFILE" in collection else {}
-        public = json.loads(json.dumps(public, cls=GHuntEncoder))
-        # Only the normalized public schema is written by the entrypoint below.
         return {"status": "found", "query": email, "profile": public, "stats": {}}
 
 
