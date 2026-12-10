@@ -59,6 +59,10 @@
       }
     },
     {
+      "heading": "Checking and removing document metadata without the CLI",
+      "body": "You can read the main fields in programs you already have. In Microsoft Word, Excel or PowerPoint, File then Info shows the author, who last modified the file, and the created and modified dates. In Adobe Acrobat Reader, File then Properties (Ctrl+D) shows the author, the creating application, the PDF producer and the dates. LibreOffice shows similar fields under File then Properties.\n\nBecause DOCX, XLSX and PPTX files are ZIP archives, you can also copy a file, rename the copy to .zip and open docProps/core.xml in a text editor to see the raw creator, lastModifiedBy and revision values. Work on a copy so the original still matches the hash in your evidence log.\n\nBefore sharing a document of your own, remove what you do not want to publish. Word, Excel and PowerPoint offer File, Info, Check for Issues, Inspect Document, which finds and removes personal information and hidden content. LibreOffice has a setting to remove personal information on saving under Tools, Options, LibreOffice, Security, Options. Exporting to PDF writes new metadata of its own, so check the PDF's properties after export as well."
+    },
+    {
       "heading": "Chain-of-custody logging with evidence templates",
       "body": "Run myrecon forensics <path> --json to save structured hashes and metadata fields directly into your local case folder. Because metadata tags can be forged or stripped before publication, treat author and software strings as corroborating clues and record file hashes inside an evidence log.",
       "link": {
@@ -78,7 +82,7 @@
   ],
   "published_at": "2026-11-26",
   "reviewed_at": "2026-11-28",
-  "modified_at": "2026-11-28",
+  "modified_at": "2026-12-10",
   "reviewer": "MyRecon editorial",
   "cta": {
     "label": "Explore MyRecon web OSINT checks",

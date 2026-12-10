@@ -5,7 +5,7 @@
   "description": "Correlate public social profiles using bio, avatar, and link signals in MyRecon without mistaking a shared username for proof of shared identity.",
   "category": "OSINT Methodology",
   "datePublished": "2026-12-04",
-  "dateModified": "2026-12-04"
+  "dateModified": "2026-12-10"
 }
 -->
 <p class="lead">Finding the same handle on GitHub, Reddit, and Instagram does not mean the same person owns all three accounts. Effective cross-platform correlation scores independent corroborating signals, tracks provenance for every edge, and keeps unverified handle collisions separate from confirmed identity links.</p>
@@ -37,7 +37,7 @@
 </ol>
 
 <h3>Diminishing-returns confidence weighting</h3>
-<p>Inside <code>InvestigationGraph.score()</code>, weak signals cannot stack linearly to simulate certainty. Named factors in <code>FACTOR_WEIGHTS</code>—from strong identifiers like <code>same_email</code> (45), <code>same_domain_owner</code> (35), <code>same_username_verified</code> (30), and <code>same_photo_hash</code> (30) down to weak hints like <code>same_display_name</code> (8) and <code>same_city</code> (5)—are sorted strongest-first and summed with exponential decay (<code>weight * 0.6 ** index</code>), plus a capped multi-source corroboration bonus.</p>
+<p>Inside <code>InvestigationGraph.score()</code>, weak signals cannot stack linearly to simulate certainty. Named factors in <code>FACTOR_WEIGHTS</code> (from strong identifiers like <code>same_email</code> (45), <code>same_domain_owner</code> (35), <code>same_username_verified</code> (30), and <code>same_photo_hash</code> (30) down to weak hints like <code>same_display_name</code> (8) and <code>same_city</code> (5)) are sorted strongest-first and summed with exponential decay (<code>weight * 0.6 ** index</code>), plus a capped multi-source corroboration bonus.</p>
 
 <h2>How to verify correlated clusters manually</h2>
 <p>Use automated correlation to prioritize review, then apply manual verification before recording any conclusion:</p>
@@ -46,4 +46,5 @@
   <li>Compare independent timestamps, bio phrasing, and linked repositories rather than relying on matching display names.</li>
   <li>Keep single-handle clusters without cross-links documented as unconfirmed candidates in your investigation log.</li>
 </ul>
+<p>Write down the reason for every link you record, not only the link itself. "Same handle" and "same avatar" are reasons anyone can copy. "The personal site lists both accounts" or "both profiles link the same repository" are reasons the owner had to create. Anyone reviewing your log can then see which connections rest on owner-made evidence and which are still guesses.</p>
 <p>Run <code>myrecon investigate &lt;handle&gt;</code> via the <a href="/cli.html">MyRecon Python CLI</a>, test multi-target Merge Scans in the <a href="/desktop-app.html">Desktop App</a>, or read our <a href="/guides/verify-an-osint-finding.html">guide to verifying OSINT findings</a>.</p>

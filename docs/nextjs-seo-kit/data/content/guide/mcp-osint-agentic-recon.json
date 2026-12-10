@@ -93,6 +93,10 @@
       }
     },
     {
+      "heading": "Checklist before connecting any OSINT MCP server",
+      "body": "Whatever server you install, read its tool list before connecting it to an assistant. For each tool, note which arguments it accepts. A tool that takes an arbitrary URL, a proxy or a recursion depth can be steered much further than one that takes a single username.\n\nCheck the transport. A local stdio server runs only when your assistant starts it, while a remote HTTP server is reachable over the network and needs its own authentication. Check what the server does with targets: whether it logs them, stores results or sends them to a third party.\n\nFinally, check how returned text is handled. Profile bios, page titles and post text are written by strangers and can contain instructions aimed at the assistant. A careful server labels that text as untrusted data, limits its size and never follows links found inside it. Keep your assistant's approval prompt on for tool calls, so you see each scan before it runs."
+    },
+    {
       "heading": "Honest authorization model and prototype scope",
       "body": "Because SCAN_AUTHORIZED is fixed to False in launcher.py and cannot be toggled by tool arguments or environment variables, default calls return skipped with zero subprocesses or network requests. This is strictly a local developer prototype in the repository, not a hosted MCP server on myrecon.xyz."
     }
@@ -108,7 +112,7 @@
   ],
   "published_at": "2026-11-26",
   "reviewed_at": "2026-11-28",
-  "modified_at": "2026-11-28",
+  "modified_at": "2026-12-10",
   "reviewer": "MyRecon editorial",
   "cta": {
     "label": "Run a browser handle check on MyRecon",

@@ -60,6 +60,10 @@
       }
     },
     {
+      "heading": "Check a handle and its past names yourself",
+      "body": "For a custom domain handle, look up the DNS TXT record at _atproto followed by the domain, for example with nslookup -type=TXT _atproto.example.com on Windows or dig TXT _atproto.example.com on macOS and Linux. The record should read did= followed by the full DID. A domain can instead serve the DID as plain text at https://example.com/.well-known/atproto-did. If that DID matches the one the profile reports, the domain owner chose the handle.\n\nFor a did:plc account, the PLC directory keeps a public log of changes. Opening https://plc.directory/ followed by the DID and /log/audit returns every recorded operation with its date, including the handle the account claimed at each point. Bluesky's own account, for example, shows an earlier bluesky-team.bsky.social handle before its move to bsky.app. A past handle helps connect old links and mentions to the current account, but it shows what the account called itself, not who runs it.\n\nHandles follow domain name rules: each part uses only letters, digits and hyphens, cannot start or end with a hyphen, and has at most 63 characters. A handle written with an underscore cannot be valid, so treat it as a typo or a lookalike and check the real profile."
+    },
+    {
       "heading": "Worked verification workflow and false-positive checks",
       "body": "Start by checking whether extracted bio links in declared fields point reciprocally back to a known website or GitHub profile. Confirm each post URL on bsky.app directly in a signed-out browser, and treat reposts or same-display-name accounts as unrelated unless corroborated.",
       "link": {
@@ -77,11 +81,12 @@
     "https://docs.bsky.app/docs/api/app-bsky-actor-get-profile",
     "https://docs.bsky.app/docs/api/app-bsky-feed-get-author-feed",
     "https://atproto.com/specs/handle",
-    "/deep-search.html"
+    "/deep-search.html",
+    "https://github.com/did-method-plc/did-method-plc"
   ],
   "published_at": "2026-11-26",
-  "reviewed_at": "2026-11-26",
-  "modified_at": "2026-11-26",
+  "reviewed_at": "2026-12-10",
+  "modified_at": "2026-12-10",
   "reviewer": "MyRecon editorial",
   "cta": {
     "label": "Run a public handle sweep on MyRecon",
@@ -103,6 +108,10 @@
     {
       "question": "Can public XRPC lookups read blocked or private Bluesky data?",
       "answer": "No. Queries to public.api.bsky.app only inspect publicly accessible AppView records within a 14-second deadline and 2 MB response cap, and non-200 errors remain unresolved."
+    },
+    {
+      "question": "Can I see a Bluesky account's old handles?",
+      "answer": "For accounts with a did:plc identifier, yes. The public PLC directory audit log at plc.directory/<DID>/log/audit lists each recorded operation with its date, including the handle the account used at that time. It shows names the account claimed, not who controls it."
     }
   ],
   "takeaways": [

@@ -5,7 +5,7 @@
   "description": "Learn open-source username intelligence techniques: HTTP soft-404 traps, WAF challenges, handle permutations and multi-source corroboration.",
   "category": "OSINT Methodology",
   "datePublished": "2026-10-13",
-  "dateModified": "2026-11-28"
+  "dateModified": "2026-12-10"
 }
 -->
 <p class="lead">In open-source intelligence (OSINT), a username is frequently the starting pivot point for an entire investigation. Tracing how a single handle is reused across hundreds of platforms reveals digital footprints, operational security mistakes, and public online relationships.</p>
@@ -37,6 +37,10 @@
   <li><strong>Phase 3: Artifact Extraction:</strong> For every confirmed profile, extract visual and textual indicators: avatar images, bio descriptions, joined dates, follower networks, and linked external URLs.</li>
   <li><strong>Phase 4: Independent Corroboration:</strong> Pivot into external databases: check whether an associated email has experienced credential exposure using the <a href="/#tool">breach lookup tool</a>, inspect domain registration details via <a href="/#tool=domain">WHOIS/RDAP</a> (<a href="https://www.rfc-editor.org/info/rfc7480/" target="_blank" rel="noopener noreferrer">RFC 7480</a>, checked 28 Nov 2026), and corroborate shared context before finalizing any findings.</li>
 </ol>
+
+<h2 id="what-measurements-show">What measurements show about automated checks</h2>
+<p>Two datasets MyRecon publishes show how often these obstacles decide the result. In a daily benchmark of ten fixed usernames on GitHub, GitLab and Hacker News, a plain status-code check could not reach a definite answer for 1,064 of 2,040 checks between 29 September and 7 December 2026. When MyRecon replayed all 690 active WhatsMyName rules on 27 November 2026, 291 of them (42.2%) still separated a known account from a random control name, while 269 could not classify either request using the rule's own conditions.</p>
+<p>The practical lesson is to treat a scanner's unknown rows as part of the result. A tool's site count tells you how many sites it asks, not how many it can still read correctly. Run a control handle that should not exist next to the real one: any site that reports the control as found is matching an error page, and its answer for the real handle should not be trusted either. Both datasets and their limits are described on the <a href="/research/">research page</a>.</p>
 
 <h2>Ethical standards in open-source research</h2>
 <p>Open-source intelligence relies exclusively on voluntarily published, publicly accessible records. Ethical researchers never engage in social engineering, unauthorized access attempts, or surveillance of private communications. Adhering to the principle of corroboration ensures that innocent users are not falsely conflated with malicious actors who happen to share a common screen name.</p>

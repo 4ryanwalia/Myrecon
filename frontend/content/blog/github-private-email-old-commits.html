@@ -5,7 +5,7 @@
   "description": "GitHub email privacy affects new activity. Check your own Git history for old author and committer addresses and set up a no-reply address for future commits.",
   "category": "Privacy",
   "datePublished": "2026-11-30",
-  "dateModified": "2026-11-30"
+  "dateModified": "2026-12-10"
 }
 -->
 <p class="lead">Turning on <em>Keep my email addresses private</em> on GitHub won't remove an email stored in an old commit. GitHub uses a no-reply address for new commits you make through its website with that setting enabled. For new commits from your terminal, set the address in Git too.</p>
@@ -44,6 +44,11 @@ git config --get user.email</code></pre>
 <pre><code>Second example | new-address@example.invalid | new-address@example.invalid
 Original example | old-address@example.invalid | old-address@example.invalid</code></pre>
 <p>The new setting appeared on the second commit. The first still held the old address in both fields. GitHub's privacy setting governs its own web commits. This local exercise illustrates why changing Git configuration alone leaves old commits intact.</p>
+
+<h2 id="what-others-can-see">How to see the address a stranger sees on your commits</h2>
+<p>Anyone can read the email recorded in a public commit without signing in. Open the commit on GitHub and add <code>.patch</code> to the end of its address: the plain-text patch starts with a <code>From:</code> line showing the author name and email. Try it on one of your own older commits to see exactly what is visible.</p>
+<p>To find every public commit that used an address, GitHub's commit search accepts an <code>author-email:</code> qualifier, for example <code>author-email:you@example.com</code>, and a matching <code>committer-email:</code> qualifier. Searching for the address as text inside files is a separate check, and GitHub's code search across all public repositories needs you to be signed in.</p>
+<p>When you copy your no-reply address, note which form it takes. Accounts created after 18 July 2017 get an address made of an ID number and the username, ending in <code>@users.noreply.github.com</code>; older accounts may have one with the username alone. See <a href="https://docs.github.com/en/search-github/searching-on-github/searching-commits">searching commits</a> and the <a href="https://docs.github.com/en/account-and-profile/reference/email-addresses-reference">email address reference</a>, both checked on 10 December 2026.</p>
 
 <h2 id="if-your-email-is-already-public">What if my email is already in public Git history?</h2>
 <p>Set the address you want to use for future commits first. If old public commits still matter, discuss the specific repository and commit IDs with its maintainers before any history rewrite. Rewriting history changes commit IDs and can affect pull requests, branches, forks, and collaborators' clones. A rewrite also leaves copies that other people already downloaded. GitHub explains these effects in <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">its guidance on sensitive data in repositories</a>.</p>
