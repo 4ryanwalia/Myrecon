@@ -30,7 +30,7 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Telegram Username Search: How Lookups Work | MyRecon</title>
+  <title>Telegram Username Search: Free Handle Check | MyRecon</title>
   <meta name="description" content="Search a Telegram username the reliable way, understand basic vs collectible usernames, and learn why t.me links can't prove an account exists.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f7f7f4">
@@ -99,6 +99,12 @@
         <p>Search the username inside the Telegram app, using the search box in the chat list. Telegram says that once someone sets a username, other users can find them "in search under 'global results'". Opening <code>t.me/username</code> in a browser is less reliable, because Telegram's web pages answer for names that have no account behind them, which is why MyRecon reports Telegram as <strong>unknown</strong> rather than found.</p>
         <p class="method">Telegram rules are quoted from Telegram's FAQ, read 26 November 2026. The MyRecon behaviour is from the platform catalogue its scans run on.</p>
       </section>
+      <form class="quick-check" data-quick-check action="/" method="get" role="search" aria-labelledby="qc-telegram-label" style="margin:24px 0;padding:18px;border:1px solid var(--border);border-radius:14px">
+        <label id="qc-telegram-label" for="qc-telegram" style="display:block;font-weight:600;margin-bottom:10px">Free Telegram username search: see where else a handle is used</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="qc-telegram" name="q" type="text" placeholder="e.g. a handle without the @" required maxlength="64" autocomplete="off" spellcheck="false" style="flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface,transparent);color:inherit;font:inherit"><button class="btn btn-primary" type="submit">Search this username</button></div>
+        <p style="margin:10px 0 0;font-size:0.9rem;color:var(--text-dim)">Opens the free MyRecon username search with this handle filled in. Telegram itself only answers inside the app, so MyRecon reports Telegram as unknown and checks the same handle on 100+ other sites. Search handles you own or are authorised to research.</p>
+      </form>
+
 
       <h2 id="how-usernames-work">How Telegram usernames work</h2>
       <p>A Telegram account does not need a username. Telegram's FAQ says plainly: "You don't have to get one", and warns that "choosing a username on Telegram makes it possible for people to find you in global search and send you messages even if they don't have your number".</p>
@@ -215,5 +221,6 @@
   <script src="/assets/js/consent.js"></script>
   <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
 
+<script src="/assets/js/quick-check.js" defer></script>
 </body>
 </html>

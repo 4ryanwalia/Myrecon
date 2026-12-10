@@ -157,6 +157,20 @@
     </section>
 
     <section class="lookup-content" aria-labelledby="dns-verification-steps">
+      <h2 id="dns-misreadings">Reading DNS answers correctly</h2>
+      <p>A DNS answer is a snapshot from one resolver at one moment. These details explain most "the record is wrong" moments.</p>
+      <ul style="margin:12px 0 0 1.25em;line-height:1.7;color:var(--text-dim)">
+        <li><strong>TTL is why changes look slow.</strong> Every record carries a time to live in seconds. Resolvers may keep serving the old answer until that time runs out, so what people call "propagation" is mostly caches expiring. Lower the TTL a day before a planned change.</li>
+        <li><strong>"No such name" and "no records of this type" are different.</strong> NXDOMAIN means the name does not exist at all. An empty answer for one type means the name exists but has no record of that type, for example a domain with MX records but no AAAA.</li>
+        <li><strong>A CNAME cannot sit at the apex.</strong> RFC 1034 does not allow a CNAME next to other records with the same name, and the apex always has NS and SOA records. DNS providers work around this with features called ALIAS, ANAME or CNAME flattening, which return plain A records instead.</li>
+        <li><strong>CDN addresses hide the real server.</strong> When A records point to a CDN or proxy, the IP address describes that provider, not the site owner. Geolocating it tells you where the CDN edge is, not where the company is.</li>
+        <li><strong>Several A records are normal.</strong> Multiple addresses usually mean load balancing or a CDN, not a misconfiguration.</li>
+      </ul>
+
+      <h2 id="dns-osint">What TXT records reveal about a domain</h2>
+      <p>Services ask domain owners to prove control by publishing a TXT record, and many of those records name the service. Lines that start with <code>google-site-verification=</code>, <code>MS=</code>, <code>facebook-domain-verification=</code> or similar show which platforms the domain has been connected to, and the <code>include:</code> entries in an SPF record name the companies allowed to send its email. For your own domain, this is a quick inventory of old integrations worth removing. For a domain you are checking, it shows which providers really send its mail, which helps you judge whether a message claiming to be from that domain is plausible. Read the <a href="/guides/spf-dkim-dmarc-explained.html">SPF, DKIM and DMARC guide</a> for how those mail records decide delivery.</p>
+<p style="font-size:0.9rem;color:var(--text-dim)"><strong>Sources (checked <time datetime="2026-12-10">10 December 2026</time>):</strong> <a href="https://www.rfc-editor.org/rfc/rfc1034" target="_blank" rel="noopener noreferrer">RFC 1034: Domain names, concepts</a>, <a href="https://www.rfc-editor.org/rfc/rfc2308" target="_blank" rel="noopener noreferrer">RFC 2308: Negative caching (NXDOMAIN and NODATA)</a>, <a href="https://www.rfc-editor.org/rfc/rfc7208" target="_blank" rel="noopener noreferrer">RFC 7208: SPF</a>.</p>
+
       <h2 id="dns-verification-steps">Worked DNS verification workflow</h2>
       <p>Public DNS answers reflect live configuration retrieved via DNS-over-HTTPS (RFC 8484). Follow a repeatable sequence when auditing a domain you manage or reviewing suspicious mail:</p>
       <ol style="margin:12px 0 0 1.25em;line-height:1.7;color:var(--text-dim)">

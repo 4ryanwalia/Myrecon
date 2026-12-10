@@ -170,6 +170,38 @@
     </section>
 
     <section>
+      <h2 id="infrastructure-and-method-terms">More terms: infrastructure, breaches and method (A-W)</h2>
+      <dl>
+        <dt><strong>ASN (Autonomous System Number)</strong></dt>
+        <dd>The number that identifies a network operator on the internet, such as a hosting company, mobile carrier or CDN. Looking up the ASN behind an IP address tells you whose network it is, which is often more useful than a city-level <a href="/guides/ip-geolocation-reverse-dns.html">IP geolocation</a> guess.</dd>
+        <dt><strong>Attribution</strong></dt>
+        <dd>Linking an account, domain or action to a specific person or organisation. It is the hardest step in any investigation and needs several independent pieces of evidence; a shared username or photo alone is never enough.</dd>
+        <dt><strong>Certificate Transparency (CT)</strong></dt>
+        <dd>Public, append-only logs of every TLS certificate issued by trusted certificate authorities. Searching them shows the subdomains a domain has requested certificates for, including test and staging hosts.</dd>
+        <dt><strong>Chronolocation</strong></dt>
+        <dd>Working out when a photo or video was taken from what it shows, such as shadows, weather, signage or events, rather than trusting its metadata.</dd>
+        <dt><strong>Combo list</strong></dt>
+        <dd>A file of email and password pairs assembled from many older breaches and stealer logs. Combo lists explain why an address can appear in a "breach" for a site the owner never used.</dd>
+        <dt><strong>Credential stuffing</strong></dt>
+        <dd>Automated login attempts that replay leaked email and password pairs on other sites. It works because people reuse passwords, which is why a unique password per site and two-factor authentication stop it.</dd>
+        <dt><strong>Data broker</strong></dt>
+        <dd>A company that collects and sells personal information such as addresses, phone numbers and relatives from public records and commercial sources. See <a href="/guides/how-data-brokers-work.html">how data brokers work</a> and how to opt out.</dd>
+        <dt><strong>Geolocation (of media)</strong></dt>
+        <dd>Finding where a photo or video was taken by matching landmarks, terrain, signs or street furniture against maps and street-level imagery. EXIF GPS, when present, is a lead to verify the same way.</dd>
+        <dt><strong>Google dork</strong></dt>
+        <dd>A search query that uses operators such as <code>site:</code>, <code>filetype:</code> or <code>intitle:</code> to narrow results. Build them with the <a href="/osint-cheat-sheet.html">OSINT cheat sheet</a> and use them on your own exposure first.</dd>
+        <dt><strong>Lookalike domain (typosquatting)</strong></dt>
+        <dd>A domain that imitates a real one with a swapped letter, extra word or different ending, used for phishing. Check suspicious ones with the <a href="/link-checker.html">link checker</a>.</dd>
+        <dt><strong>Passive DNS</strong></dt>
+        <dd>Historical records of what a domain resolved to over time, collected by observing real DNS traffic. It shows past hosting and shared infrastructure that a live <a href="/dns-lookup.html">DNS lookup</a> cannot.</dd>
+        <dt><strong>Selector</strong></dt>
+        <dd>Any identifier you can search on: a username, email address, phone number, domain or account ID. Good research records which selector led to which finding.</dd>
+        <dt><strong>Sock puppet</strong></dt>
+        <dd>A research account that does not reveal the researcher's real identity. Many platforms forbid fake accounts in their terms, so professional teams follow written rules on when one may be used, and personal audits do not need one.</dd>
+        <dt><strong>Wayback snapshot</strong></dt>
+        <dd>A dated copy of a web page saved by the Internet Archive. Snapshots show what a page said before it changed and help date when a site or profile first appeared.</dd>
+      </dl>
+
       <h2 id="verification-rules-and-boundaries">4. Verification rules and ethical boundaries</h2>
       <p>Every term in this glossary sits inside strict ethical and evidentiary boundaries. A matching handle never proves two accounts belong to the same person, and an unavailable check never confirms that a handle or address is clean.</p>
       <p>Use MyRecon strictly for self-audits and authorized research, never for stalking, harassment, or attempting private access. For hands-on query syntax and upcoming tooling context, visit our cheat sheet or the 2026-2027 landscape brief.</p>

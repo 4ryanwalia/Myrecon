@@ -192,6 +192,20 @@
     </section>
 
     <section class="lookup-content" aria-labelledby="whois-verification-steps">
+      <h2 id="whois-misreadings">Five common WHOIS misreadings</h2>
+      <p>Most wrong conclusions from a WHOIS or RDAP record come from reading a field as something it is not. These are the ones that come up most when people check a domain before trusting it.</p>
+      <ul style="margin:12px 0 0 1.25em;line-height:1.7;color:var(--text-dim)">
+        <li><strong>"Updated" does not mean the owner changed.</strong> The updated date moves whenever the registrar touches the record: a renewal, a nameserver change, a contact edit or a lock change. Treat it as "something changed", then look at what.</li>
+        <li><strong>An old creation date does not prove an old owner.</strong> When a domain expires and is re-registered, the record starts again. A domain that was bought after it lapsed can also keep its history in archives while the new owner has none of it. Compare the site in the <a href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">Wayback Machine</a> before and after the date you care about.</li>
+        <li><strong>The registrar is not the web host.</strong> The registrar sold the name. Who runs the website or mail is in DNS: run the <a href="/dns-lookup.html">DNS lookup</a> and read the nameservers, A records and MX records.</li>
+        <li><strong>"WHOIS server not found" is not "domain not registered".</strong> Since 28 January 2025, ICANN no longer requires generic top-level domain registries and registrars to run the old WHOIS service (except for .com, .name and .post). RDAP is the source that must answer, which is why this tool reads RDAP.</li>
+        <li><strong>Country-code domains follow their own rules.</strong> Domains such as .uk, .de or .in are run by national registries under their own policies, so they may show fewer fields, different status names or no RDAP data at all. A thin record there is normal, not suspicious.</li>
+      </ul>
+
+      <h2 id="whois-for-phishing">Using domain age to judge a suspicious link</h2>
+      <p>Phishing sites usually live on names registered days or weeks before the message arrives, because older lookalike domains get reported and blocked. A very young creation date on a domain that copies a bank, shop or delivery company is a strong warning sign. Age alone proves nothing: a brand-new domain can belong to a real new business, and a crook can buy an old one. Combine it with the spelling of the domain and where the link actually leads. The <a href="/link-checker.html">suspicious link checker</a> does those checks together, and the registrar abuse contact in the RDAP record is the right place to report a phishing domain.</p>
+<p style="font-size:0.9rem;color:var(--text-dim)"><strong>Sources (checked <time datetime="2026-12-10">10 December 2026</time>):</strong> <a href="https://www.icann.org/rdap" target="_blank" rel="noopener noreferrer">ICANN: Registration Data Access Protocol</a>, <a href="https://www.rfc-editor.org/rfc/rfc9083" target="_blank" rel="noopener noreferrer">RFC 9083: RDAP JSON responses</a>.</p>
+
       <h2 id="whois-verification-steps">Worked domain verification checklist</h2>
       <p>Registration lookups are most useful when combined with DNS inspection and historical context rather than treated as standalone proof of ownership:</p>
       <ol style="margin:12px 0 0 1.25em;line-height:1.7;color:var(--text-dim)">

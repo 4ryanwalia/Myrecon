@@ -99,6 +99,12 @@
         <p>MyRecon's signed-in Standard scan checks <strong>53 gaming platforms</strong> among its 561 sites, and the Extended scan adds <strong>109 more gaming and fan sites</strong> from its 3,000+ catalogue. Those include Steam, Xbox (through xboxgamertag.com), PlayStation (through PSNProfiles), Roblox, Minecraft (through NameMC), Fortnite Tracker, Chess.com, Lichess, osu!, Speedrun.com, Faceit and Twitch.</p>
         <p class="method">Counts are taken from the platform catalogues the scans run on, read 25 November 2026. A "found" result means a public page answered for that exact name, not that it belongs to the person you have in mind.</p>
       </section>
+      <form class="quick-check" data-quick-check action="/" method="get" role="search" aria-labelledby="qc-gamertag-label" style="margin:24px 0;padding:18px;border:1px solid var(--border);border-radius:14px">
+        <label id="qc-gamertag-label" for="qc-gamertag" style="display:block;font-weight:600;margin-bottom:10px">Reverse gamertag lookup: search a gaming name across 100+ sites</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="qc-gamertag" name="q" type="text" placeholder="e.g. a gamertag or gaming handle" required maxlength="64" autocomplete="off" spellcheck="false" style="flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface,transparent);color:inherit;font:inherit"><button class="btn btn-primary" type="submit">Search this username</button></div>
+        <p style="margin:10px 0 0;font-size:0.9rem;color:var(--text-dim)">Opens the free MyRecon username search with this name filled in. Spaces in Xbox gamertags are not allowed in most other handles, so also try the name without spaces. Search names you own or are authorised to research.</p>
+      </form>
+
 
       <h2 id="what-a-gamertag-lookup-can-find">What a reverse gamertag lookup can and cannot find</h2>
       <p>A reverse gamertag lookup takes one name and asks every site it knows whether a public profile exists under it. When it works, it shows where a player uses the same name: a Steam profile, a Twitch channel, a Chess.com account, a speedrun record, a mod site.</p>
@@ -226,5 +232,6 @@
   <script src="/assets/js/consent.js"></script>
   <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
 
+<script src="/assets/js/quick-check.js" defer></script>
 </body>
 </html>

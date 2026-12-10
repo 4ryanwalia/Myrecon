@@ -30,7 +30,7 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reddit Username Lookup: What a Profile Shows | MyRecon</title>
+  <title>Reddit User Lookup: Free Username Check | MyRecon</title>
   <meta name="description" content="Look up a Reddit username, read account age and visible history, and learn why Reddit names are permanent and deleted accounts keep their posts.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f7f7f4">
@@ -103,6 +103,12 @@
         </ul>
         <p class="method">Quotes are from Reddit Help articles on usernames, account deletion, cake day and profile visibility, read 26 November 2026.</p>
       </section>
+      <form class="quick-check" data-quick-check action="/" method="get" role="search" aria-labelledby="qc-reddit-label" style="margin:24px 0;padding:18px;border:1px solid var(--border);border-radius:14px">
+        <label id="qc-reddit-label" for="qc-reddit" style="display:block;font-weight:600;margin-bottom:10px">Free Reddit user lookup: search a username across Reddit and 100+ sites</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="qc-reddit" name="q" type="text" placeholder="e.g. a Reddit username without u/" required maxlength="64" autocomplete="off" spellcheck="false" style="flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface,transparent);color:inherit;font:inherit"><button class="btn btn-primary" type="submit">Search this username</button></div>
+        <p style="margin:10px 0 0;font-size:0.9rem;color:var(--text-dim)">Opens the free MyRecon username search with this name filled in. Reddit names are permanent, so a match on another site is a lead to verify, not proof it is the same person. Search names you own or are authorised to research.</p>
+      </form>
+
 
       <h2 id="how-to-look-up">How to look up a Reddit username</h2>
       <ol>
@@ -206,5 +212,6 @@
   <script src="/assets/js/consent.js"></script>
   <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
 
+<script src="/assets/js/quick-check.js" defer></script>
 </body>
 </html>

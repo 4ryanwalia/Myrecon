@@ -1,44 +1,193 @@
 {
-  "note": "One primary search query per page. Used as the anchor text the first time an indexed page links to it in a related-pages block. Queries marked gsc came from that page's own Search Console queries (90 days to 7 Dec 2026). Two pages must never share a query: tests/related-links.test.cjs checks it.",
+  "note": "One primary search query per page. Used as the anchor text the first time an indexed page links to it in a related-pages block. Queries marked gsc came from that page's own Search Console queries (90 days to 7 Dec 2026). Two pages must never share a query: tests/related-links.test.cjs checks it. Queries marked gsc-volume come from the Keyword Planner table in docs/seo-recovery-plan-2026-11-28.md (1K-100K searches a month).",
   "pages": {
-    "/username-checker.html": { "query": "social media username checker", "from": "gsc" },
-    "/reverse-username-lookup.html": { "query": "reverse username lookup", "from": "gsc" },
-    "/videos/reverse-username-search.html": { "query": "reverse username search video walkthrough", "from": "gsc" },
-    "/free-osint-tool.html": { "query": "online OSINT search tools", "from": "gsc" },
-    "/blog/best-free-osint-tools-for-investigators.html": { "query": "best OSINT tools for 2027", "from": "gsc" },
-    "/blog/instagram-osint-public-profile-guide.html": { "query": "Instagram OSINT", "from": "gsc" },
-    "/blog/account-deletion-vs-deactivation.html": { "query": "deactivate vs delete an account", "from": "gsc" },
-    "/blog/instagram-username-search.html": { "query": "search Instagram by username on Google", "from": "gsc" },
-    "/find/github-profile": { "query": "GitHub profile search", "from": "gsc" },
-    "/blog/delete-old-online-accounts.html": { "query": "how to delete old online accounts", "from": "gsc" },
-    "/vs/sherlock": { "query": "Sherlock vs MyRecon", "from": "gsc" },
-    "/about.html": { "query": "about MyRecon", "from": "gsc" },
-    "/blog/best-sherlock-alternatives.html": { "query": "Sherlock alternatives", "from": "title" },
-    "/blog/best-username-search-tools.html": { "query": "username search tools compared", "from": "title" },
-    "/blog/best-data-breach-checkers.html": { "query": "best free data breach checkers", "from": "title" },
-    "/blog/best-osint-apps-for-android.html": { "query": "OSINT apps for Android", "from": "title" },
-    "/guides/username-osint-search.html": { "query": "username OSINT", "from": "title" },
-    "/guides/search-usernames-across-social-platforms": { "query": "search a username across social platforms", "from": "title" },
-    "/blog/osint-username-tools-and-techniques.html": { "query": "how to verify username OSINT results", "from": "title" },
-    "/blog/find-your-own-old-accounts.html": { "query": "find your old online accounts", "from": "title" },
-    "/footprint": { "query": "old account finder", "from": "title" },
-    "/digital-footprint-checker.html": { "query": "digital footprint checker", "from": "title" },
-    "/blog/digital-footprint-checker.html": { "query": "check your digital footprint cleanup worked", "from": "title" },
-    "/guides/reduce-your-digital-footprint.html": { "query": "how to clear your digital footprint", "from": "title" },
-    "/blog/how-to-remove-yourself-from-the-internet.html": { "query": "remove yourself from the internet", "from": "title" },
-    "/reverse-email-lookup.html": { "query": "free reverse email lookup", "from": "title" },
-    "/guides/check-email-data-breach.html": { "query": "check if your email was in a data breach", "from": "title" },
-    "/app.html": { "query": "MyRecon Android app", "from": "title" },
-    "/developers.html": { "query": "free data breach API", "from": "title" },
-    "/deep-search.html": { "query": "Deep Search for public profiles", "from": "title" },
-    "/osint-tool-pricing.html": { "query": "how much OSINT tools cost", "from": "title" },
-    "/osint-cheat-sheet.html": { "query": "OSINT cheat sheet", "from": "title" },
-    "/blog/sherlock-vs-maigret-vs-myrecon.html": { "query": "Sherlock vs Maigret", "from": "title" },
-    "/blog/best-deep-search-tools.html": { "query": "deep search tools", "from": "title" },
-    "/blog/best-email-osint-tools.html": { "query": "email OSINT tools", "from": "title" },
-    "/vs/have-i-been-pwned.html": { "query": "MyRecon vs Have I Been Pwned", "from": "title" },
-    "/blog/how-to-find-someones-social-media-accounts.html": { "query": "find public social media accounts", "from": "title" },
-    "/link-checker.html": { "query": "is this link safe", "from": "title" },
-    "/blog/check-someone-before-a-first-date.html": { "query": "check someone before a first date", "from": "title" }
+    "/username-checker.html": {
+      "query": "social media username checker",
+      "from": "gsc"
+    },
+    "/reverse-username-lookup.html": {
+      "query": "reverse username lookup",
+      "from": "gsc"
+    },
+    "/videos/reverse-username-search.html": {
+      "query": "reverse username search video walkthrough",
+      "from": "gsc"
+    },
+    "/free-osint-tool.html": {
+      "query": "online OSINT search tools",
+      "from": "gsc"
+    },
+    "/blog/best-free-osint-tools-for-investigators.html": {
+      "query": "best OSINT tools for 2027",
+      "from": "gsc"
+    },
+    "/blog/instagram-osint-public-profile-guide.html": {
+      "query": "Instagram OSINT",
+      "from": "gsc"
+    },
+    "/blog/account-deletion-vs-deactivation.html": {
+      "query": "deactivate vs delete an account",
+      "from": "gsc"
+    },
+    "/blog/instagram-username-search.html": {
+      "query": "search Instagram by username on Google",
+      "from": "gsc"
+    },
+    "/find/github-profile": {
+      "query": "GitHub profile search",
+      "from": "gsc"
+    },
+    "/blog/delete-old-online-accounts.html": {
+      "query": "how to delete old online accounts",
+      "from": "gsc"
+    },
+    "/vs/sherlock": {
+      "query": "Sherlock vs MyRecon",
+      "from": "gsc"
+    },
+    "/about.html": {
+      "query": "about MyRecon",
+      "from": "gsc"
+    },
+    "/blog/best-sherlock-alternatives.html": {
+      "query": "Sherlock alternatives",
+      "from": "title"
+    },
+    "/blog/best-username-search-tools.html": {
+      "query": "username search tools compared",
+      "from": "title"
+    },
+    "/blog/best-data-breach-checkers.html": {
+      "query": "best free data breach checkers",
+      "from": "title"
+    },
+    "/blog/best-osint-apps-for-android.html": {
+      "query": "OSINT apps for Android",
+      "from": "title"
+    },
+    "/guides/username-osint-search.html": {
+      "query": "username OSINT",
+      "from": "title"
+    },
+    "/guides/search-usernames-across-social-platforms": {
+      "query": "search a username across social platforms",
+      "from": "title"
+    },
+    "/blog/osint-username-tools-and-techniques.html": {
+      "query": "how to verify username OSINT results",
+      "from": "title"
+    },
+    "/blog/find-your-own-old-accounts.html": {
+      "query": "find your old online accounts",
+      "from": "title"
+    },
+    "/footprint": {
+      "query": "old account finder",
+      "from": "title"
+    },
+    "/digital-footprint-checker.html": {
+      "query": "digital footprint checker",
+      "from": "title"
+    },
+    "/blog/digital-footprint-checker.html": {
+      "query": "check your digital footprint cleanup worked",
+      "from": "title"
+    },
+    "/guides/reduce-your-digital-footprint.html": {
+      "query": "how to clear your digital footprint",
+      "from": "title"
+    },
+    "/blog/how-to-remove-yourself-from-the-internet.html": {
+      "query": "remove yourself from the internet",
+      "from": "title"
+    },
+    "/reverse-email-lookup.html": {
+      "query": "free reverse email lookup",
+      "from": "title"
+    },
+    "/guides/check-email-data-breach.html": {
+      "query": "check if your email was in a data breach",
+      "from": "title"
+    },
+    "/app.html": {
+      "query": "MyRecon Android app",
+      "from": "title"
+    },
+    "/developers.html": {
+      "query": "free data breach API",
+      "from": "title"
+    },
+    "/deep-search.html": {
+      "query": "Deep Search for public profiles",
+      "from": "title"
+    },
+    "/osint-tool-pricing.html": {
+      "query": "how much OSINT tools cost",
+      "from": "title"
+    },
+    "/osint-cheat-sheet.html": {
+      "query": "OSINT cheat sheet",
+      "from": "title"
+    },
+    "/blog/sherlock-vs-maigret-vs-myrecon.html": {
+      "query": "Sherlock vs Maigret",
+      "from": "title"
+    },
+    "/blog/best-deep-search-tools.html": {
+      "query": "deep search tools",
+      "from": "title"
+    },
+    "/blog/best-email-osint-tools.html": {
+      "query": "email OSINT tools",
+      "from": "title"
+    },
+    "/vs/have-i-been-pwned.html": {
+      "query": "MyRecon vs Have I Been Pwned",
+      "from": "title"
+    },
+    "/blog/how-to-find-someones-social-media-accounts.html": {
+      "query": "find public social media accounts",
+      "from": "title"
+    },
+    "/link-checker.html": {
+      "query": "is this link safe",
+      "from": "title"
+    },
+    "/blog/check-someone-before-a-first-date.html": {
+      "query": "check someone before a first date",
+      "from": "title"
+    },
+    "/guides/telegram-username-search.html": {
+      "query": "telegram username search",
+      "from": "gsc-volume"
+    },
+    "/guides/reddit-username-lookup.html": {
+      "query": "reddit user lookup",
+      "from": "gsc-volume"
+    },
+    "/guides/reverse-gamertag-lookup.html": {
+      "query": "reverse gamertag lookup",
+      "from": "gsc-volume"
+    },
+    "/discord-id-lookup.html": {
+      "query": "Discord ID lookup",
+      "from": "gsc-volume"
+    },
+    "/whois-lookup.html": {
+      "query": "WHOIS lookup and domain age",
+      "from": "title"
+    },
+    "/dns-lookup.html": {
+      "query": "DNS record lookup",
+      "from": "title"
+    },
+    "/exif-viewer.html": {
+      "query": "EXIF viewer",
+      "from": "gsc-volume"
+    },
+    "/osint-glossary.html": {
+      "query": "OSINT glossary",
+      "from": "title"
+    }
   }
 }

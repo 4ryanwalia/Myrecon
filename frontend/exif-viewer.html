@@ -117,6 +117,19 @@
   </section>
 
   <section>
+    <h2 id="how-to-read-the-dates-and-gps-fields">How to read the dates and GPS fields</h2>
+    <p>The viewer shows raw field names because the differences between them matter.</p>
+    <ul>
+      <li><strong>Three dates, three meanings.</strong> <code>DateTimeOriginal</code> is when the shutter fired. <code>DateTimeDigitized</code> is when the image was stored digitally, usually the same moment for a phone photo. <code>DateTime</code> is when software last changed the file, so an editor or export app moves it. The date your computer shows for the file is not EXIF at all: it changes when the file is copied or downloaded.</li>
+      <li><strong>Time zones are often missing.</strong> EXIF dates are written as local clock time. The offset fields (<code>OffsetTimeOriginal</code> and related tags) arrived in EXIF 2.31 in 2016, so older cameras and some apps record a time with no zone. Without an offset, do not convert the time to another zone.</li>
+      <li><strong>GPS needs its reference letters.</strong> Latitude and longitude are stored as degrees, minutes and seconds plus a reference: N or S, and E or W. A tool that ignores the reference puts the point in the wrong hemisphere, so check both. Altitude has its own reference for above or below sea level.</li>
+      <li><strong>Software and orientation tell a story.</strong> A <code>Software</code> value naming an editor shows the file passed through it. An <code>Orientation</code> value means the pixels are stored sideways and viewers rotate them on screen, which is normal for phone photos and not a sign of editing.</li>
+      <li><strong>No metadata is not proof of tampering.</strong> Screenshots, messaging apps and many upload pipelines create files with little or no EXIF. An empty result usually says how the file was shared, not that someone hid something.</li>
+    </ul>
+    <p class="discovery-note">Field names and meanings follow the <a href="https://www.cipa.jp/std/documents/download_e.html?DC-008-Translation-2023-E" target="_blank" rel="noopener noreferrer">CIPA EXIF standard (DC-008)</a>, checked 10 December 2026.</p>
+  </section>
+
+  <section>
     <h2 id="using-metadata-in-an-investigation">Using metadata in an investigation</h2>
     <p>Metadata fields can be edited, and many services rewrite images when they are uploaded. Treat a GPS position or a date as a lead and look for independent evidence. Read the <a href="/guides/photo-metadata-exif.html">photo metadata guide</a> for examples, or use the <a href="/digital-footprint-checker.html">digital footprint checker</a> for a wider review of what is public about you.</p>
   </section>

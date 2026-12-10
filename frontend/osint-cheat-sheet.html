@@ -242,6 +242,18 @@
     </section>
 
     <section class="prose" style="margin:36px 0">
+      <h2 id="self-exposure-audit">Personal exposure audit: six searches to run on yourself</h2>
+      <p>The generator above is built around a username. These searches cover the rest of what strangers can find about you. Run them in a private window so your own search history does not shape the results, and note each hit in the <a href="/templates/digital-footprint-audit-template.html">digital footprint audit template</a>.</p>
+      <ol style="margin:12px 0 0 1.25em;line-height:1.7">
+        <li><strong>Your name and town together:</strong> <code>"First Last" "Town"</code>. Add a former town, school or employer in a second search. People-search and data broker pages usually show up here first.</li>
+        <li><strong>Every email address you use:</strong> <code>"name@example.com"</code> in quotes. Hits on forums, paste sites or old CVs show where an address was published; then check it in a <a href="/reverse-email-lookup.html">breach lookup</a>.</li>
+        <li><strong>Your phone number in each format:</strong> search it with and without the country code and with spaces or dashes, for example <code>"555 010 0199"</code> and <code>"+15550100199"</code> (a reserved fictional number). Sites store numbers differently, so one format can miss the page.</li>
+        <li><strong>Old and current usernames:</strong> <code>"oldhandle" -site:instagram.com</code> removes the profile you know about and shows where else the name appears. Then run the <a href="/username-checker.html">username checker</a> for profiles search engines do not index.</li>
+        <li><strong>Your street address:</strong> the house number and street name in quotes, without the town. Property, delivery and listing sites tend to surface this way.</li>
+        <li><strong>Your profile photos:</strong> run your main profile pictures through a reverse image search. See the <a href="/guides/reverse-image-search.html">reverse image search guide</a> for which engines to use.</li>
+      </ol>
+      <p><strong>What to do with the results.</strong> Delete or lock old accounts you control (the <a href="/blog/delete-old-online-accounts.html">old account deletion guide</a> covers the steps). Opt out of data broker listings one by one, as explained in <a href="/guides/how-data-brokers-work.html">how data brokers work</a>. For Google results that show your phone number, email or home address, Google's "Results about you" tool lets you ask for their removal from Search, which hides the result but does not delete the page itself.</p>
+
       <h2 id="search-operator-limits-and-ethics">What search operators miss and ethical limits</h2>
       <p>Search engines only return pages they have crawled and retained. New profiles, pages blocked by <code>robots.txt</code> or <code>noindex</code> directives, and login-walled platforms such as Instagram, LinkedIn, or Discord will not appear reliably in dork results, while repeated automated queries can trigger CAPTCHAs and rate limits.</p>
       <p>Treat an empty dork search as unindexed rather than absent. When you need direct endpoint checks across 560+ platforms or live infrastructure verification, switch to the <a href="/#tool=username">MyRecon username sweep</a> or <a href="/#tool=domain">domain RDAP and DNS lookup</a>, check our <a href="/osint-glossary.html">OSINT glossary</a> for key terminology, and restrict all checks to your own footprint or authorized defensive assessments.</p>
