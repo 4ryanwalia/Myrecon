@@ -33,6 +33,12 @@ const PRUNED_SECTIONS = ['blog', 'breaches', 'guides', 'videos', 'vs', 'find', '
 const DROPPED_ROOT_PAGES = ['is-myrecon-legit.html'];
 const SKIP_DIRS = new Set(['.git', '.vercel', 'node_modules', 'scripts', 'tests', 'content']);
 const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.mjs', '.css', '.md', '.webmanifest', '.svg']);
+const MOBILE_PAGES = new Set(['/assets/footprint/index.html', '/badge.html', '/exif-viewer.html']);
+const RESEARCH_DATASETS = [
+  { article: 'username-search-benchmark-research', id: 'dataset', section: 'http-status', links: ['november-controls', 'http-200-username-evidence'] },
+  { article: 'username-search-benchmark-research', id: 'repeated-tool-checks', section: 'repeatability', links: ['repeated-tool-checks'] },
+  { article: 'username-search-controlled-study-2026', id: 'dataset', section: 'controlled-study', links: [''] },
+];
 const REWRITES = [
   [/^\/pricing$/, '/pricing.html'], [/^\/features$/, '/features.html'], [/^\/badge$/, '/badge.html'],
   [/^\/compare$/, '/compare.html'], [/^\/username-checker$/, '/username-checker.html'],
@@ -92,6 +98,7 @@ function main() {
     if (f.endsWith('/index.html') && parts.length === 3) continue; // section hub
     if (!keep.has(f)) removed.add(f);
   }
+  const researchLinks = relocateResearchDatasets(removed);
   for (const f of removed) {
     fs.rmSync(path.join(ROOT, f.slice(1)), { force: true });
     all.delete(f);
@@ -107,7 +114,7 @@ function main() {
     if (OLD_HOST.test(p)) p = p.replace(OLD_HOST, '') || '/';
     else if (/^[a-z][a-z0-9+.-]*:/i.test(p) || p.startsWith('//')) return false;
     if (!p.startsWith('/')) return false; // relative links are rare in generated pages; leave them
-    const f = fileForPath(p, exists);
+    const f = fileForPath(p.replace(/\.md(?=[?#]|$)/, '.html'), exists);
     return Boolean(f && removed.has(f));
   };
 
@@ -121,7 +128,12 @@ function main() {
     let text = fs.readFileSync(full, 'utf8');
     const before = text;
 
-    if (ext === '.html') text = pruneHtmlLinks(text, isRemovedUrl, stats);
+    if (ext === '.html') {
+      text = pruneHtmlLinks(text, isRemovedUrl, stats);
+      if (MOBILE_PAGES.has(f)) {
+        text = text.replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-mobile.css">\n</head>');
+      }
+    }
     if (ext === '.xml') text = pruneXml(text, isRemovedUrl);
     if (ext === '.js' || ext === '.mjs') {
       // Links inside script templates: keep the words, drop the dead link.
@@ -145,6 +157,8 @@ function main() {
       text = JSON.stringify(data, null, indent ? indent[1] : undefined) + (text.endsWith('\n') ? '\n' : '');
     }
     if (ext === '.txt' || ext === '.md') {
+      if (f === '/llm.txt' || f === '/llms.txt') text = fixResearchDiscoveryLinks(text, researchLinks);
+      if (f === '/research/index.md') text = linkToResearchSections(text, researchLinks);
       text = text.split('\n').filter(line => {
         const urls = line.match(/https?:\/\/(?:www\.)?myrecon\.xyz[^\s)<>"']*/gi) || [];
         return !urls.some(isRemovedUrl);
@@ -158,8 +172,15 @@ function main() {
     }
     text = swapDomain(text, v);
     text = swapBrand(text, v);
+    text = text.replaceAll('/assets/img/og-image-2026-12.png', '/assets/img/myosint-social-2026-12.png');
     if (text !== before) { fs.writeFileSync(full, text, 'utf8'); stats.files++; }
   }
+
+  const variantAssets = path.join(__dirname, 'site-variants', VARIANT);
+  for (const filename of ['myosint-social-2026-12.png', 'og-image-2026-12.png']) {
+    fs.copyFileSync(path.join(variantAssets, 'social.png'), path.join(ROOT, 'assets/img', filename));
+  }
+  fs.copyFileSync(path.join(variantAssets, 'mobile.css'), path.join(ROOT, 'assets/css/myosint-mobile.css'));
 
   // Drop child sitemaps that ended up empty, and their index entries.
   const indexPath = path.join(ROOT, 'sitemap-index.xml');
@@ -176,6 +197,68 @@ function main() {
   }
 
   console.log(`site-variant ${VARIANT}: removed ${removed.size} pages, dropped ${stats.links} links, rewrote ${stats.files} files`);
+}
+
+function relocateResearchDatasets(removed) {
+  const origin = 'https://www.myrecon.xyz';
+  const links = new Map();
+  const relocated = new Map();
+  const script = /(<script\b[^>]*\btype="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g;
+  for (const { article, id, section, links: fragments } of RESEARCH_DATASETS) {
+    const oldPath = `/blog/${article}.html`;
+    if (!removed.has(oldPath)) continue;
+    const oldId = `${origin}${oldPath}#${id}`;
+    const articleHtml = fs.readFileSync(path.join(ROOT, oldPath.slice(1)), 'utf8');
+    const dataset = [...articleHtml.matchAll(script)]
+      .flatMap(([, , body]) => {
+        const json = JSON.parse(body);
+        return json['@graph'] || json;
+      })
+      .find(node => node['@type'] === 'Dataset' && node['@id'] === oldId);
+    if (!dataset) throw new Error(`Missing Dataset ${oldId}`);
+    const url = `${origin}/research/#${section}`;
+    delete dataset['@context'];
+    relocated.set(oldId, { ...dataset, '@id': url, url });
+    for (const fragment of fragments) links.set(`${oldPath}${fragment ? `#${fragment}` : ''}`, section);
+  }
+  if (!relocated.size) return links;
+
+  const file = path.join(ROOT, 'research/index.html');
+  let html = fs.readFileSync(file, 'utf8');
+  html = html.replace(script, (match, open, body, close) => {
+    const graph = JSON.parse(body);
+    const catalog = graph['@graph']?.find(node => node['@type'] === 'DataCatalog');
+    if (!catalog) return match;
+    catalog.dataset = catalog.dataset.map(entry => relocated.get(entry['@id']) || entry);
+    return `${open}${JSON.stringify(graph).replaceAll('<', '\\u003c')}${close}`;
+  });
+  html = html.replace(/<cite><a href="([^"]+)"/g, (match, href) => (
+    links.has(href) ? `<cite><a href="#${links.get(href)}"` : match));
+  // The same paragraphs already link to the pinned evidence, so remove the lead-in to the pruned article.
+  html = html.replace(/<p><a href="([^"]+)">Read [^<]+<\/a>(?: or |, )(<a\b[^>]*>)open the /g, (match, href, evidenceLink) => (
+    links.has(href) ? `<p>${evidenceLink}Open the ` : match));
+  fs.writeFileSync(file, html, 'utf8');
+  return links;
+}
+
+function fixResearchDiscoveryLinks(text, sections) {
+  const origin = 'https://www.myrecon.xyz';
+  const controlledStudy = '/blog/username-search-controlled-study-2026';
+  const section = sections.get(`${controlledStudy}.html`);
+  if (section) {
+    const oldLink = `[Controlled eight-platform username study (Markdown)](${origin}${controlledStudy}.md)`;
+    text = text.replace(oldLink, `[Controlled eight-platform username study](${origin}/research/#${section})`);
+  }
+  return linkToResearchSections(text, sections, true);
+}
+
+function linkToResearchSections(text, sections, fragmentsOnly = false) {
+  return text.replace(/\]\(https:\/\/www\.myrecon\.xyz(\/blog\/[^\s)]+)\)/g, (match, href) => {
+    const section = sections.get(href);
+    return section && (!fragmentsOnly || href.includes('#'))
+      ? `](https://www.myrecon.xyz/research/#${section})`
+      : match;
+  });
 }
 
 function pruneHtmlLinks(html, isRemovedUrl, stats) {

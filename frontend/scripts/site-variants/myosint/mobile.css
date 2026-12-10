@@ -1,0 +1,35 @@
+@media (max-width: 520px) {
+  main p code {
+    overflow-wrap: anywhere;
+  }
+
+  #exif-form,
+  #exif-drop {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  #exif-file {
+    width: 100%;
+    min-width: 0;
+  }
+
+  header:has(> .main-tool-link) {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 450px) {
+  header:has(> .main-tool-link) {
+    column-gap: 16px;
+    row-gap: 9px;
+  }
+
+  header:has(> .main-tool-link) > .brand {
+    flex-basis: 100%;
+  }
+
+  header > .main-tool-link {
+    margin-left: 0;
+  }
+}
