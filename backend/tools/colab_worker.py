@@ -30,7 +30,7 @@ class Worker:
     _LABEL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$")
 
     def __init__(self, api_url, token, concurrency=16, worker_label="Colab worker",
-                 http=None, on_activity=None, lane=None):
+                 http=None, on_activity=None):
         parts = urlsplit(api_url)
         if (parts.scheme != "https" or not parts.hostname or parts.username or parts.password
                 or parts.query or parts.fragment or parts.path not in ("", "/")):
@@ -43,10 +43,6 @@ class Worker:
         self.token = token
         self.concurrency = max(1, min(32, concurrency))
         self.worker_label = worker_label.strip()
-        # "twin": claim only Spotify Audio Twin page scans (the always-on slot 3).
-        if lane not in (None, "twin"):
-            raise ValueError("Unknown worker lane")
-        self.lane = lane
         self.worker_id = secrets.token_hex(16)
         self.http = http or requests.Session()
         self.catalogues = {scope: scan_engine.fingerprint(scope) for scope in ("standard", "full", "extended")}
@@ -176,8 +172,6 @@ class Worker:
                         "worker_label": self.worker_label, "catalogues": self.catalogues,
                         "protocol": scan_engine.PROTOCOL,
                         "wait_seconds": min(10, max(0, end - time.monotonic()))}
-                    if self.lane:
-                        request["lane"] = self.lane
                     response = self.call("claim", request)
                     self.note_presence(response)
                     job = response.get("job")

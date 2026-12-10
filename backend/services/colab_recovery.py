@@ -24,19 +24,21 @@ _INITIAL_STATUS = {"stage": "disabled", "updated_at": 0, "retry_at": None}
 _STAGES = {"authorizing", "assigned", "bootstrapping", "worker-live", "render-unavailable"}
 
 
-TWIN_SLOT = 3
+THIRD_SLOT = 3
 
 
 def configured_slots():
-    """General workers 1-2, plus slot 3: the always-on Audio Twin worker.
+    """Workers 1-2, plus slot 3. All three take general scan work.
 
-    Slot 3 claims only twin-lane jobs (see scan_jobs.claim). It is on unless
-    COLAB_TWIN_WORKER is set to false, independent of the general count, so
-    a dashboard value of "2" for COLAB_AUTO_RECOVERY_WORKERS cannot drop it.
+    Slot 3 was the Audio Twin worker until that page was retired on
+    11 Dec 2026; it now joins the general pool. It is still switched by
+    COLAB_TWIN_WORKER (the old name, kept so the Render dashboard needs no
+    change), independent of COLAB_AUTO_RECOVERY_WORKERS, so a dashboard
+    value of "2" there cannot drop it.
     """
     general = (1,) if os.getenv("COLAB_AUTO_RECOVERY_WORKERS", "2").strip() == "1" else (1, 2)
-    twin = os.getenv("COLAB_TWIN_WORKER", "true").strip().lower() not in ("false", "0", "no", "off")
-    return general + ((TWIN_SLOT,) if twin else ())
+    third = os.getenv("COLAB_TWIN_WORKER", "true").strip().lower() not in ("false", "0", "no", "off")
+    return general + ((THIRD_SLOT,) if third else ())
 
 
 def note(stage, retry_in=None, *, slot=1):

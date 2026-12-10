@@ -33,7 +33,7 @@ def notebook_id(token, slot=1):
     return uuid.UUID(bytes=digest[:16])
 
 
-def bootstrap(archive, origin, token, worker_label="Auto CPU worker", lane=None):
+def bootstrap(archive, origin, token, worker_label="Auto CPU worker"):
     payload = base64.b64encode(archive).decode("ascii")
     digest = hashlib.sha256(archive).hexdigest()
     return f'''
@@ -61,7 +61,7 @@ class Activity:
             print('MYRECON_WORKER_PULSE', flush=True)
 
 worker = Worker({origin!r}, {token!r}, concurrency=16,
-                worker_label={worker_label!r}, on_activity=Activity(), lane={lane!r})
+                worker_label={worker_label!r}, on_activity=Activity())
 try:
     worker.run(duration_minutes=600)
 except WorkerConfigurationError:
@@ -89,9 +89,7 @@ def run():
         slot = int(os.getenv("COLAB_WORKER_SLOT", "1"))
         if slot not in (1, 2, 3):
             return 78
-        # Slot 3 is the dedicated Audio Twin worker: it claims only twin-lane jobs.
-        worker_label = {1: "Auto CPU worker", 2: "Auto CPU worker 2", 3: "Auto CPU worker 3 twin"}[slot]
-        lane = "twin" if slot == 3 else None
+        worker_label = {1: "Auto CPU worker", 2: "Auto CPU worker 2", 3: "Auto CPU worker 3"}[slot]
         identity = notebook_id(token, slot)
         # Fix the refresh destination; never trust a supplied token_uri.
         credentials = Credentials(None, refresh_token=info["refresh_token"],
@@ -146,7 +144,7 @@ def run():
                         print("render-unavailable", flush=True)
         print("bootstrapping", flush=True)
         # No CLI history logger or file containing remote code/worker credentials.
-        outputs = runtime.execute_code(bootstrap(archive, origin, token, worker_label, lane),
+        outputs = runtime.execute_code(bootstrap(archive, origin, token, worker_label),
                                        timeout=EXECUTE_TIMEOUT_SECONDS, output_hook=observe)
         if configuration_error:
             return 78

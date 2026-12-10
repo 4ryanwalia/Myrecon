@@ -620,37 +620,15 @@ def test_settled_refund_avoids_repeated_user_reads(setup, monkeypatch):
     assert user_reads == []
 
 
-def test_twin_lane_runs_first_and_twin_worker_claims_only_it(setup):
-    general = queued("c" * 32, scope="standard")
-    jobs.reserve("d" * 32, "fixture", "standard", False, "guest-owner", None, None, "twin")
-    twin = jobs.admit("d" * 32, None)
-    # The dedicated twin worker never takes general work.
-    assert jobs.claim("colab:twin", versions(), "twin")["id"] == twin["id"]
-    assert jobs.claim("colab:twin", versions(), "twin") is None
-    assert jobs.claim("colab:general", versions())["id"] == general["id"]
-
-
-def test_general_worker_takes_twin_jobs_first(setup):
-    queued("e" * 32, scope="standard")
-    jobs.reserve("f" * 32, "fixture", "standard", False, "guest-owner", None, None, "twin")
-    jobs.admit("f" * 32, None)
-    assert jobs.claim("colab:general", versions())["id"] == "f" * 32
-
-
-def test_twin_scans_per_owner_are_capped(setup, monkeypatch):
-    monkeypatch.setattr(config, "SCAN_JOB_LIMIT", 8)
-    for n in range(jobs.LANE_ACTIVE_PER_OWNER):
-        jobs.reserve(str(n) * 32, "fixture", "standard", False, "guest-owner", None, None, "twin")
-    with pytest.raises(jobs.LaneBusy):
-        jobs.reserve("9" * 32, "other", "standard", False, "guest-owner", None, None, "twin")
-    # A different visitor is not blocked.
-    jobs.reserve("8" * 32, "other", "standard", False, "someone-else", None, None, "twin")
-
-
-def test_worker_claim_rejects_unknown_lane(setup):
+def test_worker_still_sending_the_retired_twin_lane_takes_general_work(setup):
+    # Colab notebooks started before the Audio Twin page was retired (11 Dec
+    # 2026) keep sending lane "twin" until they restart. They must not be
+    # refused or left idle: the lane is ignored and the next queued scan is theirs.
     _, client = setup
+    job = queued("c" * 32, scope="standard")
     reply = client.post("/api/scan-worker/claim", json={
-        "worker_id": "worker-fixture-003", "catalogues": versions(),
-        "protocol": scan_engine.PROTOCOL, "lane": "vip",
+        "worker_id": "worker-fixture-003", "worker_label": "Auto CPU worker 3 twin",
+        "catalogues": versions(), "protocol": scan_engine.PROTOCOL, "lane": "twin",
     }, headers={"Authorization": "Bearer " + config.SCAN_WORKER_TOKEN})
-    assert reply.status_code == 422
+    assert reply.status_code == 200
+    assert reply.json["job"]["id"] == job["id"]

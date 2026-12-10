@@ -103,7 +103,7 @@ def _owner(api):
 def _visible(api, job, data):
     if job.get("uid"):
         return data
-    limit = api.guest_card_limit(job.get("lane"))
+    limit = api.GUEST_VISIBLE_CARDS
     # Reconstruct the same arrival-order visible cards for streams and job
     # polls, with the same slot rule as api._guest_quick_event.
     from services.search import _live_view
@@ -159,16 +159,14 @@ def _handle(api, body, streaming):
     owner, uid = _owner(api)
     if uid is None and scope in ("full", "extended"):
         raise api.SignInRequired()
-    lane = api.scan_lane(body, scope, deep)
     # Parameters are bound into the id: changing scope/user cannot reuse a
     # receipt to bypass payment or obtain another person's report.
-    raw = json.dumps([owner, request_id, username, scope, deep] + ([lane] if lane else []))
+    raw = json.dumps([owner, request_id, username, scope, deep])
     job_id = hmac.new(config.SECRET_KEY.encode(), raw.encode(), hashlib.sha256).hexdigest()[:32]
     existing = jobs.get(job_id)
     if existing is None:
         from core import store as storage
-        # Free twin-lane guests are never charged, so they carry no receipt.
-        guest_path = plans.guest_job_path(api._client_ip()) if uid is None and not lane else None
+        guest_path = plans.guest_job_path(api._client_ip()) if uid is None else None
         guest = storage.store.get(guest_path) if guest_path else None
         if (plans.job_receipt(uid, job_id) is not None or
                 isinstance(guest, dict) and job_id in (guest.get("jobs") or {})):
@@ -178,8 +176,8 @@ def _handle(api, body, streaming):
                else api._cache_key("username", username, deep))
         cached = api._cache.get(key) if config.CACHE_ENABLED else None
         if cached is not None:
-            cached_uid, _ = api._admit_scan(scope, True, free=bool(lane))
-            shown = api._standard_response("username", cached, cached_uid, lane)
+            cached_uid, _ = api._admit_scan(scope, True)
+            shown = api._standard_response("username", cached, cached_uid)
             history_id = api._remember(cached_uid, cached)
             if streaming:
                 response = Response(json.dumps({"type": "complete", "data": shown,
@@ -188,17 +186,13 @@ def _handle(api, body, streaming):
                 return response
             return responses.ok({**shown, "history_id": history_id})
         try:
-            existing = jobs.reserve(job_id, username, scope, deep, owner, uid, guest_path, lane)
+            existing = jobs.reserve(job_id, username, scope, deep, owner, uid, guest_path)
         except jobs.Busy:
             return responses.error("The scan queue is full. Please try again shortly.",
                                    status=429, code="scan_queue_full")
-        except jobs.LaneBusy:
-            return responses.error("Searches from your connection are still running. Wait a moment, then try again.",
-                                   status=429, code="scan_in_progress")
     if existing["status"] == "admitting":
         try:
-            admitted_uid, charged = api._admit_scan(scope, False, job_id=job_id,
-                                                    free=existing.get("lane") in jobs.LANES)
+            admitted_uid, charged = api._admit_scan(scope, False, job_id=job_id)
             if admitted_uid != uid:
                 raise RuntimeError("Scan identity changed during admission")
             jobs.admit(job_id, charged)
@@ -267,7 +261,7 @@ def events(api, job_id):
                     event = {"type": "found", "result": _live_view(row, job["username"])}
                     if not job.get("uid"):
                         event = api._guest_quick_event(event, guest_seen, guest_visible,
-                                                       api.guest_card_limit(job.get("lane")))
+                                                       api.GUEST_VISIBLE_CARDS)
                     if event is not None:
                         yield json.dumps(event) + "\n"
         time.sleep(3)
@@ -340,10 +334,9 @@ def register(app, api):
                 wait_seconds = body.get("wait_seconds", 0)
                 if type(wait_seconds) not in (int, float) or not math.isfinite(wait_seconds) or not 0 <= wait_seconds <= 10:
                     raise ValueError("Invalid worker wait")
-                lane = body.get("lane")
-                if lane is not None and lane not in jobs.LANES:
-                    raise ValueError("Invalid worker lane")
-                job = jobs.claim("colab:" + worker_id, versions, lane) if jobs.pending_dispatch() else None
+                # Notebooks started before 11 Dec 2026 may still send lane "twin" (the
+                # retired Audio Twin worker). Every worker now takes general work.
+                job = jobs.claim("colab:" + worker_id, versions) if jobs.pending_dispatch() else None
                 # Optional bounded long poll. Keep HTTP threads for users and
                 # heartbeats; older notebooks retain immediate responses.
                 if not job and wait_seconds and _worker_wait_slots.acquire(blocking=False):
@@ -352,7 +345,7 @@ def register(app, api):
                         while not job and time.monotonic() < until:
                             time.sleep(min(0.5, max(0, until - time.monotonic())))
                             if jobs.pending_dispatch():
-                                job = jobs.claim("colab:" + worker_id, versions, lane)
+                                job = jobs.claim("colab:" + worker_id, versions)
                     finally:
                         _worker_wait_slots.release()
                 presence_recorded = _note_worker(workers.seen_claim, worker_id, worker_label, job, versions)

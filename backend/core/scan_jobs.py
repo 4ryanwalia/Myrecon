@@ -140,10 +140,6 @@ class Busy(Exception):
     pass
 
 
-class LaneBusy(Exception):
-    """This owner already has a twin-lane scan running."""
-
-
 class LostLease(Exception):
     pass
 
@@ -185,15 +181,7 @@ def get(job_id):
     return _job_store.get(f"{ROOT}/{job_id}")
 
 
-# Lanes: "twin" jobs come from the Spotify Audio Twin page. They run first on
-# every executor, and the dedicated twin worker (Colab slot 3) claims only them.
-LANES = ("twin",)
-# Guest owners are keyed by IP, and mobile carriers put many people behind one
-# address, so a few concurrent twin scans per owner are allowed, not one.
-LANE_ACTIVE_PER_OWNER = 3
-
-
-def reserve(job_id, username, scope, deep, owner, uid, guest_receipt_path=None, lane=None):
+def reserve(job_id, username, scope, deep, owner, uid, guest_receipt_path=None):
     now = time.time()
 
     def change(current):
@@ -207,20 +195,12 @@ def reserve(job_id, username, scope, deep, owner, uid, guest_receipt_path=None, 
                      for j in current.values())
         if active >= config.SCAN_JOB_LIMIT or len(current) >= 256:
             raise Busy()
-        # Twin-lane scans are free and unlimited, so a cap of LANE_ACTIVE_PER_OWNER per owner
-        # keeps a single visitor from filling the shared queue.
-        if lane in LANES and sum(isinstance(j, dict) and j.get("lane") == lane
-                                 and j.get("owner") == owner and j.get("status") not in TERMINAL
-                                 for j in current.values()) >= LANE_ACTIVE_PER_OWNER:
-            raise LaneBusy()
         current[job_id] = {"id": job_id, "username": username, "scope": scope,
                            "deep": deep, "owner": owner, "uid": uid,
                            "guest_receipt_path": guest_receipt_path,
                            "created": now, "updated": now, "status": "admitting",
                            "fingerprint": engine_fingerprint(scope, deep),
                            "checked": 0, "names": [], "refs": [], "attempts": 0}
-        if lane in LANES:
-            current[job_id]["lane"] = lane
         return current
 
     job = _job_store.transaction(ROOT, change)[job_id]
@@ -257,12 +237,8 @@ def _lease(job, token):
         raise LostLease()
 
 
-def claim(executor, versions=None, lane=None):
-    """Colab gets first chance; Render alone also performs finalization.
-
-    Twin-lane jobs sort ahead of other work everywhere. A worker that claims
-    with lane="twin" takes only twin jobs, so that lane always has capacity.
-    """
+def claim(executor, versions=None):
+    """Colab gets first chance; Render alone also performs finalization."""
     now = time.time()
     token = secrets.token_hex(24)
     selected = {}
@@ -350,16 +326,13 @@ def claim(executor, versions=None, lane=None):
         def priority(job):
             finalizable = job.get("status") == "raw_done" or (
                 job.get("status") == "finalizing" and job.get("expires", 0) <= now)
-            return (0 if is_render and finalizable else 1,
-                    0 if job.get("lane") == "twin" else 1, job["created"])
+            return (0 if is_render and finalizable else 1, job["created"])
 
         for job in sorted(entries, key=priority):
             status = job["status"]
             expired = status in ("scanning", "finalizing") and job.get("expires", 0) <= now
             finalize = status == "raw_done" or (expired and status == "finalizing")
             if finalize and not is_render:
-                continue
-            if lane is not None and job.get("lane") != lane:
                 continue
             if not finalize and status != "queued" and not (expired and status == "scanning"):
                 continue

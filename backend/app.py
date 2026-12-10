@@ -329,7 +329,7 @@ def _scope(body: dict) -> str:
     return scope
 
 
-def _admit_scan(scope: str, cached: bool, job_id=None, free=False):
+def _admit_scan(scope: str, cached: bool, job_id=None):
     """
     Decide whether this scan may run, charging the allowance it uses.
 
@@ -344,9 +344,6 @@ def _admit_scan(scope: str, cached: bool, job_id=None, free=False):
         if scope in ("full", "extended"):
             # The Extended tier retains its signed-in credit requirement.
             raise SignInRequired()
-        if free and scope == "standard":
-            # Audio Twin lane: Quick only, never counted against the guest day.
-            return None, None
         if job_id:
             plans.consume_guest_scan(_client_ip(), job_id=job_id)
         else:
@@ -395,17 +392,6 @@ def _card_key(result: dict) -> tuple:
 GUEST_VISIBLE_CARDS = 5
 
 
-def scan_lane(body, scope, deep):
-    """The Spotify Audio Twin page's own lane: Quick scans only (owner's
-    choice, 3 Dec 2026: free, unlimited and every card shown on that page)."""
-    if body.get("source") == "audio_twin" and scope == "standard" and not deep:
-        return "twin"
-    return None
-
-
-def guest_card_limit(lane):
-    """How many guest cards are shown in full; None means all of them."""
-    return None if lane == "twin" else GUEST_VISIBLE_CARDS
 
 # Visible guest slots go to the strongest evidence first. A "low" card is a
 # 200 page with nothing account-specific on it, which on sites that answer
@@ -509,12 +495,12 @@ def _guest_quick_event(event: dict, seen: set, visible: list, limit=GUEST_VISIBL
     return event if kind == "heartbeat" else None
 
 
-def _standard_response(tool, data, user=None, lane=None):
+def _standard_response(tool, data, user=None):
     """Never mutate the full cached report when projecting it for a guest."""
     if user:
         return data
     if tool == "username":
-        return _guest_quick_preview(data, limit=guest_card_limit(lane))
+        return _guest_quick_preview(data, limit=GUEST_VISIBLE_CARDS)
     return guest_reports.standard(tool, data)
 
 
@@ -689,21 +675,20 @@ def _register_routes(app: Flask) -> None:
         username = validation.username(body.get("username", ""))
         deep = validation.boolean(body.get("deep"))
         scope = _scope(body)
-        lane = scan_lane(body, scope, deep)
-        limit = guest_card_limit(lane)
+        limit = GUEST_VISIBLE_CARDS
         key = (_cache_key("username_" + scope, username) if scope in ("full", "extended")
                else _cache_key("username", username, deep))
         cached_hit = _cache.get(key) if config.CACHE_ENABLED else None
         # Admitted before the response starts, so a refusal is a real
         # 401/402/429 the page can act on, not an error halfway down a stream.
-        uid, charged = _admit_scan(scope, cached_hit is not None, free=bool(lane))
+        uid, charged = _admit_scan(scope, cached_hit is not None)
         guest = uid is None
 
         def generate():
             from core import plans
             guest_seen, guest_visible = set(), []
             if cached_hit is not None:
-                shown = _standard_response("username", cached_hit, uid, lane)
+                shown = _standard_response("username", cached_hit, uid)
                 yield json.dumps({"type": "complete", "data": shown,
                                   "history_id": _remember(uid, cached_hit)}) + "\n"
                 return
