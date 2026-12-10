@@ -224,7 +224,14 @@ function swapBrand(text, v) {
   return text
     .replace(/(?<![\w$.])MyRecon(?![\w$])/g, v.brand)
     .replace(/(?<![\w$.])MYRECON(?![\w$])/g, v.brandUpper)
-    .replace(/%20MyRecon(?![\w$])/g, `%20${v.brand}`);
+    .replace(/%20MyRecon(?![\w$])/g, `%20${v.brand}`)
+    // The old name was spelled out for "My Recon" searches; the new one needs no gloss.
+    .replace(new RegExp(`${v.brand} \\(My Recon\\)`, 'g'), v.brand)
+    .replace(/"alternateName":\s*"My Recon"/g, `"alternateName":"${v.brand} App"`)
+    .replace(/\bMy Recon\b/g, v.brand)
+    // Header logo: "MyRecon <small>OSINT</small>" would read "MyOSINT OSINT".
+    .replace(new RegExp(`${v.brand}(\\s*)<small>OSINT<\\/small>`, 'g'), v.brand)
+    .replace(new RegExp(`${v.brand} OSINT: home`, 'g'), `${v.brand}: home`);
 }
 
 main();

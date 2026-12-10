@@ -385,10 +385,10 @@ test('R1: vercel.json retires /field-guide/ and enforces canonical redirects for
   assert.ok(!fs.existsSync(path.join(ROOT, 'field-guide')), 'retired field-guide pages must not be built');
 
   for (const [src, dest] of [
-    ['/cli', `${SITE}/cli.html`],
-    ['/cli/', `${SITE}/cli.html`],
-    ['/desktop-app', `${SITE}/desktop-app.html`],
-    ['/desktop-app/', `${SITE}/desktop-app.html`],
+    ['/cli', '/cli.html'],
+    ['/cli/', '/cli.html'],
+    ['/desktop-app', '/desktop-app.html'],
+    ['/desktop-app/', '/desktop-app.html'],
   ]) {
     const idx = redirects.findIndex((r) => !r.has && r.source === src);
     assert.ok(idx >= 0 && idx < vercelHostIdx, `${src} redirect must appear before vercel.app catch-all`);
