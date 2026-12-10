@@ -20,6 +20,19 @@
 <p>LimeLeads secured the server within 24 hours of Diachenko's warning in September 2019, and the company itself eventually shut down and went defunct. Yet dead companies do not kill leaked databases. Copies of the LimeLeads dump kept circulating, getting resold, and getting merged into larger broker lists for years.</p>
 <p>In fact, it took <strong>seven full years</strong> for the leaked dataset to surface publicly enough to be added to Have I Been Pwned on 22 September 2026. That massive delay is a harsh reminder that "old" corporate contact data stays useful for a surprisingly long time, especially for people who keep the same phone number or stay at the same company.</p>
 
+<h2 id="prevention">What could have prevented it</h2>
+<p>This case is unusually clear, because the cause is documented: an Elasticsearch server on the public internet with no password, indexed by Shodan from at least 27 July 2019 until LimeLeads closed it in September 2019. The fixes below follow from that. Points about what LimeLeads itself could have done are MyRecon's analysis.</p>
+<h3>1. The lock was already free</h3>
+<p>On 20 May 2019, about two months before this server was seen exposed, Elastic announced that core security features, including TLS encryption, user authentication and role-based access control, were free in the default download from versions 6.8.0 and 7.1.0. Before that, many small teams skipped security because it sat in a paid tier. By July 2019 that reason was gone. Nobody has said which version LimeLeads ran. If it was older, the free fix was an upgrade to 6.8.0 or later and then turning authentication on. Either way, by the time Shodan saw this server, protecting it no longer cost money.</p>
+<h3>2. Never put a database straight on the internet</h3>
+<p>Even with a password, a database holding a sales list has no reason to accept connections from anywhere in the world. Keeping it on a private network, reachable only by the company's own application servers, means a scanner like Shodan never sees it at all.</p>
+<h3>3. Search for yourself the way attackers do</h3>
+<p>The server sat in Shodan's results for weeks before a researcher reported it. A company can run the same search on its own IP addresses every day. If its database appears on a public scanner, it learns that the same day, not seven weeks later from a stranger.</p>
+<h3>4. Data outlives the company</h3>
+<p>LimeLeads shut down, but the dump was offered for sale in January 2020 and only reached HIBP in September 2026. When a data business closes, deleting or securely handing over its databases is part of closing. Otherwise the records keep working for scammers long after the company is gone.</p>
+<h3>You cannot reset a password at a company you never joined</h3>
+<p>Most people in this file never signed up for LimeLeads. Their work details were collected to be sold. That makes a lead broker's security everyone's problem, because you cannot change your password at a company you never knew held your data. The only real protection is fewer brokers holding less, which is why opting out still matters.</p>
+
 <h2 id="for-you">Are you in it, and what to do next</h2>
 <p>Run your work email (including any job email you used around 2019) through the lookup tool above. Because most people in LimeLeads never signed up for it, checking your address is the only way you will ever know you were inside.</p>
 <ul>
@@ -34,4 +47,5 @@
 <li><a href="https://haveibeenpwned.com/Breach/LimeLeads">Have I Been Pwned: LimeLeads Data Breach</a></li>
 <li><a href="https://www.zdnet.com/article/49-million-records-from-marketing-firm-limeleads-exposed-online-now-for-sale/">ZDNet: 49 million records from marketing firm LimeLeads exposed online, now for sale</a></li>
 <li><a href="https://securityaffairs.com/96634/data-breach/limeleads-data-breach.html">Security Affairs: 49 million records from LimeLeads exposed online</a></li>
+<li><a href="https://www.elastic.co/blog/security-for-elasticsearch-is-now-free">Elastic: Security for Elasticsearch is now free (20 May 2019)</a>. Supports: TLS, authentication and role-based access control free in the default distribution from versions 6.8.0 and 7.1.0. Read 11 December 2026.</li>
 </ul>

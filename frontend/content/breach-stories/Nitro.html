@@ -21,6 +21,19 @@
 <p>Nitro Software's initial response is a textbook case of corporate damage control aging badly. In an October 2020 filing with the Australian Stock Exchange (ASX), the company described the breach as a "low impact" incident affecting a limited database and reassured the public that customer document contents were not accessed. Security researchers and journalists at BleepingComputer quickly verified the leaked 14GB database when it went public in January 2021, confirming that 77 million accounts (including thousands of major corporate domains) were very real.</p>
 <p>Because Have I Been Pwned received the data from dehashed.com on 19 January 2021 rather than from a neat company notification list, millions of people who created a one-off Nitro account years earlier to convert a single resume had no idea their data was circulating until they checked a breach lookup tool.</p>
 
+<h2 id="prevention">What could have prevented it</h2>
+<p>Nitro has not published how attackers reached its cloud database in September 2020. What is documented is what was stored and how the company described the incident, and our suggestions below come from those two things.</p>
+<h3>1. Do not keep document titles you do not need</h3>
+<p>The leak included the titles of documents people had converted. A PDF converter needs a file only while it works on it. Keeping a long-term, named list of every file a user converted turns a simple tool into a diary of job offers, legal papers and layoffs. Deleting that history after a short period, or never storing titles at all, would have kept that list out of the dump.</p>
+<h3>2. Bcrypt helped, so it matters</h3>
+<p>Nitro hashed passwords with bcrypt, one of the slow algorithms OWASP recommends for password storage. That is why the story can say a reasonable password had a real chance. For any service, this one choice is the difference between a leak of hashes and a leak of working logins.</p>
+<h3>3. Put the converter's storage on a timer</h3>
+<p>The attackers also claimed 1TB of corporate documents. Whatever the path was, a database that grows with every conversion grows the prize too. Auto-deleting stored records for accounts that have been idle for a year or two would have shrunk a 77 million row table to the people still using the product.</p>
+<h3>4. Describe a breach by what you can prove</h3>
+<p>Nitro told the ASX in October 2020 that the incident was low impact. Three months later, 77 million records were free online. An early statement can say what is known and what is still being investigated, without a reassuring label that later proves wrong. The second announcement then confirms the first instead of contradicting it.</p>
+<h3>One minute of use, years of data</h3>
+<p>Free and one-time tools feel low risk because the user only stayed for a minute. But that minute created an account, an email record and a file title that lived on for years. Short-lived use should mean short-lived data, and that rule protects users better than any single security product.</p>
+
 <h2 id="for-you">Are you in it, and what to do next</h2>
 <p>Check your personal and work email addresses in the lookup tool above. Even if you barely remember using Nitro, one-time document converter accounts are notorious for sitting forgotten in old databases.</p>
 <ul>
@@ -35,4 +48,5 @@
 <li><a href="https://haveibeenpwned.com/Breach/Nitro">Have I Been Pwned: Nitro Data Breach</a></li>
 <li><a href="https://www.bleepingcomputer.com/news/security/70-million-nitro-pdf-user-records-allegedly-stolen-in-data-breach/">BleepingComputer: 70 million Nitro PDF user records allegedly stolen in data breach</a></li>
 <li><a href="https://www.bleepingcomputer.com/news/security/hacker-leaks-full-database-of-77-million-nitro-pdf-user-records/">BleepingComputer: Hacker leaks full database of 77 million Nitro PDF user records</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP: Password Storage Cheat Sheet</a>. Supports: a unique salt for each password; slow algorithms such as Argon2id, bcrypt or PBKDF2; fast hashes are not suitable for passwords. Read 11 December 2026.</li>
 </ul>

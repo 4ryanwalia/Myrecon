@@ -22,6 +22,7 @@ from a listed source. Two to six points, short labels:
 <h2 id="how">How it happened</h2>
 <h2 id="motive">Why it happened</h2>
 <h2 id="outcome">What happened next</h2>
+<h2 id="prevention">What could have prevented it</h2>  (optional)
 <h2 id="for-you">What it means for you</h2>
 <h2 id="story-sources">Sources</h2>
 <ul><li><a href="https://...">Publisher: title</a>. Supports: ... Read 1 December 2026.</li></ul>
@@ -40,3 +41,7 @@ missing, or if the text contains an en or em dash.
   through this breach, not with a generic explainer that would fit any page.
 - Length follows the facts: about 500 words when little is public, up to about
   1,200 when the record supports it.
+- The optional `#prevention` section is analysis, not reporting. It says so,
+  never names an entry point the company has not confirmed, and ties each fix
+  to a documented fact of this breach plus a cited standard (OWASP, CISA, NIST,
+  RFC). Generic advice that would fit any breach does not belong in it.

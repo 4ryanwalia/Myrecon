@@ -19,6 +19,19 @@
 <p>PlayCyberGames responded with the digital equivalent of pulling the blinds shut and pretending nobody was home. According to Have I Been Pwned, the company ignored multiple attempts to privately disclose the breach.</p>
 <p>No warning went up, no forced password resets were sent, and 3.7 million players were never told by the company that their credentials were loose. On August 31, 2023, Have I Been Pwned loaded the records so players could finally find out for themselves.</p>
 
+<h2 id="prevention">What could have prevented it</h2>
+<p>How intruders got into PlayCyberGames is unknown, and the company never said. Two parts of this story are documented, though: how the passwords were stored, and how the company handled the warning. Both point to fixes we think are clear, even without knowing the way in.</p>
+<h3>1. Store passwords with a slow algorithm and a real salt</h3>
+<p>The passwords were MD5 hashes with the same salt on every row. OWASP's Password Storage Cheat Sheet says a unique salt must be added to each password, and recommends slow algorithms such as Argon2id, bcrypt or PBKDF2 over fast hashes. With bcrypt and a salt per player, an attacker has to crack accounts one at a time at a far slower pace. With MD5 and one shared salt, they crack everyone together.</p>
+<h3>2. Upgrade old hashes at the next login</h3>
+<p>A site stuck with MD5 does not need players to do anything. When a player next signs in, the server briefly has the typed password, so it can store a bcrypt hash and delete the MD5 one. After a few months only inactive accounts remain on the old hash, and those can be made to reset.</p>
+<h3>3. Make it easy to be warned</h3>
+<p>HIBP says it tried to reach PlayCyberGames several times without a reply. RFC 9116, published in April 2022, defines a small security.txt file that tells researchers who to contact about a security problem. It costs nothing to publish, and a working contact turns an outsider's warning into a fix instead of a silent leak.</p>
+<h3>4. Assume the password is reused</h3>
+<p>The story explains that the real prize was credential stuffing against Steam, Discord, Twitch and email. A small gaming tool cannot stop that on its own, but it can tell players after a breach to change that password everywhere they used it, which this company never did.</p>
+<h3>A salt column that salted nothing</h3>
+<p>The salt column shows that someone knew salting mattered without knowing why. A salt protects people only when it is different for each person. Security features that look right in a database diagram but stop nothing in practice are common, and the only way to catch them is to ask what each one actually prevents.</p>
+
 <h2 id="for-you">Are you in it, and what to do next</h2>
 <p>Run your email through the lookup tool above to see if your PlayCyberGames account made the list. Because the hashes were trivial to crack, assume the plaintext password you used there is now public.</p>
 <ul>
@@ -31,4 +44,5 @@
 <h2 id="story-sources">Sources</h2>
 <ul>
 <li><a href="https://haveibeenpwned.com/Breach/PlayCyberGames">Have I Been Pwned: PlayCyberGames Data Breach</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP: Password Storage Cheat Sheet</a>. Supports: a unique salt for each password; slow algorithms such as Argon2id, bcrypt or PBKDF2; fast hashes are not suitable for passwords. Read 11 December 2026.</li><li><a href="https://www.rfc-editor.org/rfc/rfc9116">IETF: RFC 9116, security.txt (April 2022)</a>. Supports: a file under /.well-known/ that tells researchers how to report a vulnerability. Read 11 December 2026.</li>
 </ul>

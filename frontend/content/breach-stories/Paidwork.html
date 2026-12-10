@@ -17,6 +17,19 @@
 <h2 id="outcome">What happened after the hack</h2>
 <p>The worst part was the four-month silence gap. Data was advertised in late March 2026, yet HIBP did not receive and catalog the 23.2 million records until July 19. For four months, private buyers could quietly test bank details and run scams while users had no idea. No major regulatory fine or detailed public breakdown from Paidwork followed.</p>
 
+<h2 id="prevention">What could have prevented it</h2>
+<p>Paidwork has not published how the attackers got in, so this section does not guess at the entry point. It is our analysis of what the leaked fields reveal about how the data was stored.</p>
+<h3>1. Split identity, interests and money</h3>
+<p>One dump held 14 kinds of data, from hobbies and education to bank account numbers and payout history. Those serve different jobs. Survey matching needs interests. Fraud checks need device details. Payouts need bank details. When each lives in its own system with its own access list, a breach of one does not hand over the complete identity kit described above.</p>
+<h3>2. Hold bank numbers only where a payout needs them</h3>
+<p>A platform can pay out through a payment provider that stores the bank details and keep only a reference to them. Where it must keep the number itself, it can encrypt that column with a key held apart from the main database, so a copied table shows scrambled values instead of account numbers.</p>
+<h3>3. Bcrypt was the right call, so finish the job</h3>
+<p>Paidwork hashed passwords with bcrypt, which OWASP lists among the slow algorithms suited to passwords. That bought real time. The remaining gap is weak passwords, which no hash can rescue. NIST's password guidance says a service must compare each new password against a blocklist of common, expected or already leaked passwords. Doing that at sign-up stops "password123" before it is ever stored.</p>
+<h3>4. Treat a sale listing as the alarm</h3>
+<p>The data was advertised in March 2026 and reached HIBP in July 2026. A sale listing is a warning even before it is confirmed. A platform can force password resets, watch for unusual changes to payout details and tell users to expect phishing. Four quiet months gave buyers the head start.</p>
+<h3>Anti-fraud data, fraud kit</h3>
+<p>Reward and gig apps collect so much because fraud is their daily problem: bots, fake accounts and duplicate payouts. The irony is that the data gathered to stop fraud becomes the best fraud kit once it leaks. A platform that pays people should ask of every field it collects: would we still store this if we knew it would be public next year?</p>
+
 <h2 id="for-you">Are you in it, and what to do next</h2>
 <p>Even if you only tried Paidwork for one afternoon, check your email in the lookup tool above. If it appears, move in this order:</p>
 <ul>
@@ -29,4 +42,6 @@
 <h2 id="story-sources">Sources</h2>
 <ul>
 <li><a href="https://haveibeenpwned.com/Breach/Paidwork">Have I Been Pwned: Paidwork Data Breach</a> (23,272,765 accounts, 14 exposed data classes, bcrypt password details, and July 19, 2026 catalog date).</li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP: Password Storage Cheat Sheet</a>. Supports: a unique salt for each password; slow algorithms such as Argon2id, bcrypt or PBKDF2; fast hashes are not suitable for passwords. Read 11 December 2026.</li>
+<li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B: Digital Identity Guidelines, Authentication</a>. Supports: comparing new passwords against a blocklist of commonly used, expected or compromised values. Read 11 December 2026.</li>
 </ul>

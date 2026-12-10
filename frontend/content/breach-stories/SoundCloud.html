@@ -17,6 +17,19 @@
 <h2 id="outcome">What happened after the hack</h2>
 <p>While sealing the breach, SoundCloud cranked up firewall rules, multi-factor checks, and network restrictions. That emergency lockdown caused temporary web glitches and strict VPN blocks that briefly locked out legitimate listeners. HIBP cataloged all 29.8 million accounts on January 27, 2026, while privacy attorneys began scrutinizing the fallout.</p>
 
+<h2 id="prevention">What could have prevented it</h2>
+<p>SoundCloud said the attackers got into an ancillary service dashboard, a side tool linked to account data, and did not say how. What follows is our own reading of what would have limited the damage; it does not claim to know the exact flaw.</p>
+<h3>1. Treat internal tools like the front door</h3>
+<p>Companies guard the main login hard and forget the dashboards staff use for support or analytics. Those tools often see more than any user can, such as private emails sitting next to public usernames. Every internal dashboard should sit behind the same strong sign-in as production systems. For a tool that can see millions of private emails, that means a hardware key or passkey, which CISA ranks above codes and push prompts because there is nothing for a phisher to capture.</p>
+<h3>2. Show staff only what the job needs</h3>
+<p>A support agent fixing one account needs that one account. They do not need a screen that can list millions of email addresses. Limiting each dashboard role to one record at a time, and masking emails unless a ticket is open, turns a stolen staff login into a small leak instead of a 29.8 million row export.</p>
+<h3>3. Alarm on the shape of the theft</h3>
+<p>Mapping emails onto about 20% of all users means an enormous number of lookups in a short time. Real staff do not look up millions of profiles in a week. A simple ceiling, such as an alert after a few thousand lookups per account per day, would flag that pattern early.</p>
+<h3>4. Plan the lockdown before you need it</h3>
+<p>When SoundCloud tightened firewall rules, MFA checks and network limits, real listeners were briefly locked out and VPN users were blocked. Emergency controls work better when they are rehearsed in advance, with a list of what will break and a message ready for users.</p>
+<h3>The bridge was the asset</h3>
+<p>Most of this data was public on its own. A username, an avatar and a follower count sit on every profile. The private part was the link between a stage name and a real inbox. For a creator platform that link is one of the most valuable things it holds, and it deserves the care given to passwords, because once it leaks an anonymous account can never be anonymous again.</p>
+
 <h2 id="for-you">Are you in it, and what to do next</h2>
 <p>Check the email tied to your SoundCloud account (including old middle-school emails) in the lookup tool above. If you get a hit:</p>
 <ul>
@@ -30,4 +43,5 @@
 <ul>
 <li><a href="https://haveibeenpwned.com/Breach/SoundCloud">Have I Been Pwned: SoundCloud Data Breach</a> (29,815,722 unique emails, exposed profile fields, December 2025 breach date, and January 27, 2026 catalog date).</li>
 <li><a href="https://hackread.com/shinyhunters-leak-soundcloud-crunchbase-betterment-data/">Hackread: ShinyHunters Leak Alleged Data of Millions From SoundCloud, Crunchbase and Betterment</a> (January 2026 dark web leak release and extortion campaign).</li>
+<li><a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf">CISA: Implementing Phishing-Resistant MFA (October 2022)</a>. Supports: phishing-resistant MFA such as FIDO/WebAuthn as the gold standard; push bombing and text-message interception against weaker MFA. Read 11 December 2026.</li>
 </ul>

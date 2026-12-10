@@ -49,7 +49,7 @@ const EDITORIAL_DIR = path.join(ROOT, "content", "breaches");
 // keeps using breachStory(). Every fact in a story must cite a source listed in
 // its own Sources section. See content/breach-stories/README.md.
 const STORY_DIR = path.join(ROOT, "content", "breach-stories");
-const STORY_IDS = new Set(["story", "how", "motive", "outcome", "for-you", "story-sources"]);
+const STORY_IDS = new Set(["story", "how", "motive", "outcome", "prevention", "for-you", "story-sources"]);
 
 const SITE = "https://www.myrecon.xyz";
 const SOURCE = "https://haveibeenpwned.com/api/v3/breaches";
@@ -635,7 +635,7 @@ function article(b, editorial, siblings, tale = readStory(b.Name)) {
   const indexable = Boolean(tale) || takeWords(editorial) >= MIN_TAKE_WORDS;
   const storyParagraphs = values => values.map(value => `<p>${esc(value)}</p>`).join('\n');
   const storySections = tale
-    ? [['story', 'What happened'], ['how', 'How'], ['motive', 'Why'], ['outcome', 'What happened next']]
+    ? [['story', 'What happened'], ['how', 'How'], ['motive', 'Why'], ['outcome', 'What happened next'], ['prevention', 'Prevention']]
       .filter(([id]) => tale.html.includes(`<h2 id="${id}">`))
     : [['story', 'The story'], ['how', 'How it happened'], ['motive', 'The motive'], ['outcome', 'The outcome']];
   const storyLinks = storySections.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('');
