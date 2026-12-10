@@ -1,0 +1,230 @@
+/*
+ * Build-time site variant. Does nothing unless SITE_VARIANT is set, so the
+ * original MyRecon project (myrecon.xyz) builds exactly what it always has.
+ *
+ * SITE_VARIANT=myosint turns the built tree into the MyOSINT site at
+ * www.myosintapp.com:
+ *   1. content sections keep only the pages Google had indexed
+ *      (content/gsc-index-status.json) plus each section's hub page; product,
+ *      tool, pricing and legal pages are always kept;
+ *   2. links to removed pages are dropped (list items and cards removed,
+ *      inline links unwrapped to plain text);
+ *   3. sitemaps, feeds and llms-style text files lose entries for removed pages;
+ *   4. the domain and the visible brand name are swapped.
+ * Internal identifiers stay as they are: window.MyRecon*, MYRECON_*, myrecon.*
+ * storage keys, myrecon.onrender.com, the Firebase project, the Play package id
+ * (com.Myrecon.osint) and the GitHub repo (4ryanwalia/Myrecon).
+ *
+ * Runs after build-site.js and before optimize-assets.js.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const VARIANT = (process.env.SITE_VARIANT || '').trim().toLowerCase();
+
+const VARIANTS = {
+  myosint: { host: 'www.myosintapp.com', apex: 'myosintapp.com', brand: 'MyOSINT', brandUpper: 'MYOSINT' },
+};
+
+// Sections whose pages are kept only when indexed. Everything else is kept.
+const PRUNED_SECTIONS = ['blog', 'breaches', 'guides', 'videos', 'vs', 'find', 'templates', 'privacy', 'research'];
+// Root pages that only make sense under the old name.
+const DROPPED_ROOT_PAGES = ['is-myrecon-legit.html'];
+const SKIP_DIRS = new Set(['.git', '.vercel', 'node_modules', 'scripts', 'tests', 'content']);
+const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.mjs', '.css', '.md', '.webmanifest', '.svg']);
+const REWRITES = [
+  [/^\/pricing$/, '/pricing.html'], [/^\/features$/, '/features.html'], [/^\/badge$/, '/badge.html'],
+  [/^\/compare$/, '/compare.html'], [/^\/username-checker$/, '/username-checker.html'],
+  [/^\/enterprise-osint-api$/, '/enterprise-osint-api.html'], [/^\/privacy-audit$/, '/privacy-audit.html'],
+  [/^\/footprint$/, '/assets/footprint/index.html'],
+];
+
+function walk(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith('.') && entry.name !== '.well-known') continue;
+    if (SKIP_DIRS.has(entry.name) && dir === ROOT) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, out);
+    else out.push(full);
+  }
+  return out;
+}
+
+const rel = file => '/' + path.relative(ROOT, file).split(path.sep).join('/');
+
+/** Map a site path (no host) to the file that serves it, or null. */
+function fileForPath(urlPath, exists) {
+  let p = decodeURI(urlPath.split('#')[0].split('?')[0]);
+  if (!p.startsWith('/')) return null;
+  for (const [re, target] of REWRITES) if (re.test(p)) return target;
+  if (p.endsWith('/')) return p + 'index.html';
+  if (p.endsWith('.html')) return p;
+  if (path.posix.extname(p)) return p;
+  if (exists(p + '.html')) return p + '.html';
+  if (exists(p + '/index.html')) return p + '/index.html';
+  return p + '.html';
+}
+
+function main() {
+  if (!VARIANT) return;
+  const v = VARIANTS[VARIANT];
+  if (!v) throw new Error(`Unknown SITE_VARIANT "${VARIANT}"`);
+
+  const files = walk(ROOT);
+  const all = new Set(files.map(rel));
+  const exists = p => all.has(p);
+
+  // 1. Decide which HTML pages stay.
+  const status = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/gsc-index-status.json'), 'utf8'));
+  const keep = new Set();
+  for (const p of status.indexed) {
+    const f = fileForPath(p, exists);
+    if (f) keep.add(f);
+  }
+  const removed = new Set();
+  for (const f of all) {
+    if (!f.endsWith('.html')) continue;
+    const parts = f.split('/');
+    const section = parts.length > 2 ? parts[1] : '';
+    if (parts.length === 2 && DROPPED_ROOT_PAGES.includes(parts[1])) { removed.add(f); continue; }
+    if (!PRUNED_SECTIONS.includes(section)) continue;
+    if (f.endsWith('/index.html') && parts.length === 3) continue; // section hub
+    if (!keep.has(f)) removed.add(f);
+  }
+  for (const f of removed) {
+    fs.rmSync(path.join(ROOT, f.slice(1)), { force: true });
+    all.delete(f);
+    // A public markdown twin of a removed page goes too.
+    const md = f.replace(/\.html$/, '.md');
+    if (all.has(md)) { fs.rmSync(path.join(ROOT, md.slice(1)), { force: true }); all.delete(md); }
+  }
+
+  const OLD_HOST = /^https?:\/\/(?:www\.)?myrecon\.xyz(?=\/|$)/i;
+  const isRemovedUrl = href => {
+    if (!href) return false;
+    let p = href.trim();
+    if (OLD_HOST.test(p)) p = p.replace(OLD_HOST, '') || '/';
+    else if (/^[a-z][a-z0-9+.-]*:/i.test(p) || p.startsWith('//')) return false;
+    if (!p.startsWith('/')) return false; // relative links are rare in generated pages; leave them
+    const f = fileForPath(p, exists);
+    return Boolean(f && removed.has(f));
+  };
+
+  // 2-4. Rewrite every remaining text file.
+  const stats = { links: 0, files: 0 };
+  for (const f of [...all]) {
+    const ext = path.extname(f).toLowerCase();
+    if (!TEXT_EXT.has(ext)) continue;
+    if (f.startsWith('/assets/vendor/') || f.startsWith('/assets/optimized/')) continue;
+    const full = path.join(ROOT, f.slice(1));
+    let text = fs.readFileSync(full, 'utf8');
+    const before = text;
+
+    if (ext === '.html') text = pruneHtmlLinks(text, isRemovedUrl, stats);
+    if (ext === '.xml') text = pruneXml(text, isRemovedUrl);
+    if (ext === '.js' || ext === '.mjs') {
+      // Links inside script templates: keep the words, drop the dead link.
+      text = text.replace(/<a\b[^>]*?\bhref=(["'])([^"'$`]*)\1[^>]*>((?:(?!<\/a>)[^`])*)<\/a>/g,
+        (m, q, href, inner) => (isRemovedUrl(href) ? (stats.links++, inner) : m));
+    }
+    if (ext === '.json' && f.startsWith('/assets/data/')) {
+      // Breach and case-file records keep their data; a write-up link to a
+      // removed page becomes null, which the app already treats as "no write-up".
+      const data = JSON.parse(text);
+      const clean = node => {
+        if (Array.isArray(node)) return node.forEach(clean);
+        if (!node || typeof node !== 'object') return;
+        for (const [k, val] of Object.entries(node)) {
+          if (typeof val === 'string' && /^(https?:\/\/(www\.)?myrecon\.xyz)?\/[a-z]/i.test(val) && isRemovedUrl(val)) { node[k] = null; stats.links++; }
+          else clean(val);
+        }
+      };
+      clean(data);
+      const indent = /^\{\n(\s+)/.exec(text);
+      text = JSON.stringify(data, null, indent ? indent[1] : undefined) + (text.endsWith('\n') ? '\n' : '');
+    }
+    if (ext === '.txt' || ext === '.md') {
+      text = text.split('\n').filter(line => {
+        const urls = line.match(/https?:\/\/(?:www\.)?myrecon\.xyz[^\s)<>"']*/gi) || [];
+        return !urls.some(isRemovedUrl);
+      }).join('\n');
+    }
+
+    text = swapDomain(text, v);
+    text = swapBrand(text, v);
+    if (text !== before) { fs.writeFileSync(full, text, 'utf8'); stats.files++; }
+  }
+
+  // Drop child sitemaps that ended up empty, and their index entries.
+  const indexPath = path.join(ROOT, 'sitemap-index.xml');
+  if (fs.existsSync(indexPath)) {
+    let idx = fs.readFileSync(indexPath, 'utf8');
+    idx = idx.replace(/\s*<sitemap>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/sitemap>/g, (block, loc) => {
+      const file = path.join(ROOT, new URL(loc).pathname.slice(1));
+      if (!fs.existsSync(file)) return '';
+      const body = fs.readFileSync(file, 'utf8');
+      if (/<urlset/.test(body) && !/<url>/.test(body)) { fs.rmSync(file); return ''; }
+      return block;
+    });
+    fs.writeFileSync(indexPath, idx, 'utf8');
+  }
+
+  console.log(`site-variant ${VARIANT}: removed ${removed.size} pages, dropped ${stats.links} links, rewrote ${stats.files} files`);
+}
+
+function pruneHtmlLinks(html, isRemovedUrl, stats) {
+  const A = String.raw`<a\b[^>]*?\bhref=(["'])([^"']*)\1[^>]*>((?:(?!<\/a>)[\s\S])*)<\/a>`;
+  // A list item that is only the link.
+  html = html.replace(new RegExp(String.raw`<li\b[^>]*>\s*` + A + String.raw`\s*<\/li>`, 'g'), (m, q, href) => {
+    if (!isRemovedUrl(href)) return m;
+    stats.links++;
+    return '';
+  });
+  // A list item that starts with the link (link + short description).
+  html = html.replace(new RegExp(String.raw`<li\b[^>]*>\s*` + A + String.raw`((?:(?!<\/?li\b|<a\b)[\s\S])*)<\/li>`, 'g'), (m, q, href) => {
+    if (!isRemovedUrl(href)) return m;
+    stats.links++;
+    return '';
+  });
+  // Card-style links (block content inside), removed with the anchor; inline links unwrapped.
+  html = html.replace(new RegExp(A, 'g'), (m, q, href, inner) => {
+    if (!isRemovedUrl(href)) return m;
+    stats.links++;
+    if (/<(?:h[1-6]|p|div|img|picture|span class="[^"]*card)\b/i.test(inner) || /class=["'][^"']*card/i.test(m.slice(0, m.indexOf('>')))) return '';
+    return inner;
+  });
+  // <link rel="alternate"/"prev"/"next"> pointing at removed pages.
+  html = html.replace(/<link\b[^>]*\bhref=(["'])([^"']*)\1[^>]*>\s*/g, (m, q, href) => (
+    /\brel=["'](?:prev|next|alternate)["']/i.test(m) && isRemovedUrl(href) ? '' : m));
+  return html;
+}
+
+function pruneXml(xml, isRemovedUrl) {
+  const drop = (block, re) => {
+    const m = block.match(re);
+    return m && isRemovedUrl(m[1].trim()) ? '' : block;
+  };
+  xml = xml.replace(/\s*<url>[\s\S]*?<\/url>/g, b => drop(b, /<loc>([^<]+)<\/loc>/));
+  xml = xml.replace(/\s*<item>[\s\S]*?<\/item>/g, b => drop(b, /<link>([^<]+)<\/link>/));
+  xml = xml.replace(/\s*<entry>[\s\S]*?<\/entry>/g, b => drop(b, /<link\b[^>]*href="([^"]+)"/));
+  return xml;
+}
+
+function swapDomain(text, v) {
+  return text
+    .replace(/https?:\/\/(?:www\.)?myrecon\.xyz(?![\w-])/gi, `https://${v.host}`)
+    .replace(/(?<![\w@.-])www\.myrecon\.xyz(?![\w-])/gi, v.host)
+    .replace(/(?<![\w.-])myrecon\.xyz(?![\w-])/gi, v.apex)
+    .replace(/(%3D|%2F%2F)myrecon\.xyz(?![\w-])/gi, `$1${v.apex}`);
+}
+
+function swapBrand(text, v) {
+  // Visible name only: not window.MyRecon*, MyReconAnalytics, MYRECON_* or $MyRecon.
+  return text
+    .replace(/(?<![\w$.])MyRecon(?![\w$])/g, v.brand)
+    .replace(/(?<![\w$.])MYRECON(?![\w$])/g, v.brandUpper)
+    .replace(/%20MyRecon(?![\w$])/g, `%20${v.brand}`);
+}
+
+main();

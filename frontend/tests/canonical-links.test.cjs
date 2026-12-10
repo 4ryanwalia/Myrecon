@@ -82,8 +82,8 @@ test('every public guide extension alias redirects directly to its sitemap URL',
     const rule = localRules.get(alias);
     const withoutSlash = localRules.get(alias.slice(0, -1));
     assert.ok(rule.permanent && withoutSlash?.permanent, alias);
-    assert.equal(rule.destination, new URL(withoutSlash.destination, site).href, alias);
-    assert.ok(guides.includes(new URL(rule.destination).pathname), alias);
+    assert.equal(new URL(rule.destination, site).href, new URL(withoutSlash.destination, site).href, alias);
+    assert.ok(guides.includes(new URL(rule.destination, site).pathname), alias);
   }
   assert.equal(localRules.has('/guides/this-guide-does-not-exist/'), false);
 });
@@ -95,7 +95,7 @@ test('public pages accept only their published trailing-slash form', () => {
   assert.equal(slashRules.length, 2);
   const patterns = slashRules.map(rule => {
     assert.equal(rule.permanent, true);
-    assert.equal(rule.destination, 'https://www.myrecon.xyz/:page');
+    assert.equal(rule.destination, '/:page');
     return new RegExp('^/' + rule.source.slice('/:page'.length) + '$');
   });
   for (const page of pages) {
@@ -110,9 +110,9 @@ test('public pages accept only their published trailing-slash form', () => {
     assert.ok(patterns.every(pattern => !pattern.test(route)), route);
   }
   const rootIndex = config.redirects.find(rule => rule.source === '/index.html/');
-  assert.equal(rootIndex.destination, 'https://www.myrecon.xyz/');
+  assert.equal(rootIndex.destination, '/');
   const directoryIndex = config.redirects.find(rule => rule.source.endsWith(')/index.html/'));
-  assert.equal(directoryIndex.destination, 'https://www.myrecon.xyz/:hub/');
+  assert.equal(directoryIndex.destination, '/:hub/');
   const hubs = new RegExp('^/' + directoryIndex.source.slice('/:hub'.length) + '$');
   for (const page of pages.filter(page => page !== '/' && page.endsWith('/'))) {
     assert.equal(hubs.exec(page + 'index.html/')?.[1], page.slice(1, -1), page);
@@ -141,7 +141,7 @@ test('public short links take both slash forms directly to the canonical host', 
     for (const source of [alias, `${alias}/`]) {
       const index = config.redirects.findIndex(rule => rule.source === source);
       assert.ok(index >= 0 && index < hostRedirect, source);
-      assert.deepEqual(config.redirects[index], { source, destination: `${site}${canonical}`, permanent: true });
+      assert.deepEqual(config.redirects[index], { source, destination: canonical, permanent: true });
       assert.ok(!config.rewrites.some(rule => rule.source === source), source);
     }
   }
@@ -158,7 +158,7 @@ test('clean lookup and comparison routes receive direct HTML-slash redirects', (
     const source = `${page}.html/`;
     const index = config.redirects.findIndex(rule => rule.source === source && !rule.has && !rule.missing);
     assert.ok(index >= 0 && index < genericSlashRule, source);
-    assert.deepEqual(config.redirects[index], { source, destination: `${site}${page}`, permanent: true });
+    assert.deepEqual(config.redirects[index], { source, destination: page, permanent: true });
   }
 });
 
@@ -178,6 +178,6 @@ test('shared compare cards have one public route outside the sitemap', () => {
   for (const source of aliases) {
     const index = config.redirects.findIndex(rule => rule.source === source);
     assert.ok(index >= 0 && index < slashRedirect, source);
-    assert.deepEqual(config.redirects[index], { source, destination: `${site}${canonical}`, permanent: true });
+    assert.deepEqual(config.redirects[index], { source, destination: canonical, permanent: true });
   }
 });
