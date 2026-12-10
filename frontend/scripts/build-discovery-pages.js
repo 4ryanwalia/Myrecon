@@ -183,13 +183,13 @@ function dailyBenchmarkSection() {
     .filter(([key]) => run.tools[key])
     .map(([key, label]) => {
       const t = run.tools[key];
-      return `<tr><th scope="row">${label}</th><td>${t.TP}</td><td>${t.TN}</td><td>${t.FP}</td><td>${t.FN}</td><td>${t.unknown}</td><td>${t.coverage_percent}%</td></tr>`;
+      return `<tr><th scope="row">${label}</th><td>${t.TP}</td><td>${t.TN}</td><td>${t.FP}</td><td>${t.FN}</td><td>${t.unknown}</td><td>${t.unscored}</td><td>${t.coverage_percent}%</td></tr>`;
     }).join('');
   const m = run.tools.myrecon;
   return `<section id="daily-benchmark"><h2>How often does a username checker get it wrong?</h2>
-    <p>On MyRecon's daily control set it made ${m.FP} false positives and ${m.FN} misses in ${m.total} checks on ${when}. That set is small on purpose: ${run.username_count} fixed usernames, 5 real and 5 made up, on ${run.platforms.join(', ').replace(/, ([^,]*)$/, ' and $1')}. It is not a score for all 560+ platforms, where login walls and blocks leave more checks unknown.</p>
-    <div class="discovery-table-wrap"><table><caption>Public-controls benchmark, run ${when} (${run.network_environment}); real and made-up handles checked against official API answers</caption><thead><tr><th scope="col">Engine</th><th scope="col">Real found</th><th scope="col">Made-up rejected</th><th scope="col">False positives</th><th scope="col">Misses</th><th scope="col">Unknown</th><th scope="col">Decided</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p>The run repeats every day on a schedule, and this table is rebuilt from the latest result each time the site is published. The reference shares some official API evidence with MyRecon's engine, so read it as a regression check, not an independent audit. <a href="/data/benchmarks.json">Raw results for every run</a> · <a href="/blog/username-search-benchmark-research.html">method and history</a></p>
+    <p>On ${when}, ${m.scored} of ${m.total} MyRecon checks had both a definitive tool result and a definitive API result. Of those scored checks, ${m.FP} were false positives and ${m.FN} were misses. The sample covers ${run.username_count} fixed usernames, 5 longstanding public handles and 5 synthetic controls, on ${run.platforms.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Coverage and error rates for the full platform catalogue can differ.</p>
+    <div class="discovery-table-wrap"><table><caption>Public-controls benchmark, run ${when} (${run.network_environment}); real and made-up handles checked against official API answers</caption><thead><tr><th scope="col">Engine</th><th scope="col">Real found</th><th scope="col">Made-up rejected</th><th scope="col">False positives</th><th scope="col">Misses</th><th scope="col">Tool unknown</th><th scope="col">API unknown</th><th scope="col">Scored coverage</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>The benchmark is scheduled daily. When the API reference is unknown, the row counts under API unknown and cannot be scored. Tool unknown counts undecided checks with a usable API reference. The reference shares some API evidence with MyRecon’s engine. Use the table to check how these controls behaved in this run. <a href="/data/benchmarks.json">Raw results for every run</a> · <a href="/blog/username-search-benchmark-research.html">method and history</a></p>
   </section>`;
 }
 
