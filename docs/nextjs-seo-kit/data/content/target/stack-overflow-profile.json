@@ -1,64 +1,121 @@
 {
   "kind": "target",
+  "status": "published",
   "slug": "stack-overflow-profile",
-  "status": "redirected",
-  "title": "Stack Overflow profile Search by Username | MyRecon",
-  "description": "Look up a public Stack Overflow profile by username. Check the official source, spot ambiguous matches and understand what MyRecon can verify.",
-  "h1": "Find a public Stack Overflow profile by username",
-  "focus_keyword": "stack overflow profile username lookup",
-  "intro": "Search for a public Stack Overflow profile using an exact username, then review the candidate at its official source. This guide covers public profile lookup, verification steps and the limits of a matching handle.",
+  "title": "Stack Overflow User and Profile Finder | MyRecon",
+  "description": "Find a Stack Overflow profile from a user ID, public post or display name. Verify the right site and profile using an actual API example.",
+  "h1": "Find a Stack Overflow profile by user ID or name",
+  "focus_keyword": "Stack Overflow profile finder",
+  "intro": "Open stackoverflow.com/users/ID when you have the numeric ID. If you only have a display name, use the Users directory and confirm the account through a question or answer you recognize. A display name can appear on several profiles.",
   "sections": [
     {
-      "heading": "What a public Stack Overflow profile can show",
-      "body": "Use the official page to confirm the account type, current handle, and information the owner chose to publish. The Stack Overflow profile is a distinct public page type; confirm that the resolved URL actually belongs to that page rather than a similarly named post, group, or search result. A username result is a starting point for a self-audit or authorized review, not a complete record of the person behind an account."
+      "heading": "Recover the user ID from a question or answer",
+      "body": "Open the original Stack Overflow question or answer. Look for its author link and follow it. If it leads to a profile, record the number after /users/ along with the hostname. That pair lets you return to the same profile. If a page gives you only an unlinked author label, preserve the original contribution URL and leave the profile unresolved.\n\nIf you only remember a display name, search in the public Users directory. When several cards share the name, look for a post you recognize. If you own the account, a saved login or an original notification can help. The displayed name and photo may change. The original post's author link or an existing profile URL gives you a stronger check.",
+      "link": {
+        "href": "https://stackoverflow.com/users",
+        "label": "Open the Stack Overflow Users directory"
+      }
     },
     {
-      "heading": "Coverage and limits for Stack Overflow",
-      "body": "The checked-in MyRecon standard catalogue does not list a direct Stack Overflow check. Use Stack Overflow's official search or profile pages manually and treat MyRecon results on other sites as unrelated leads, not confirmation of a Stack Overflow account. A missing or blocked result cannot establish that no account exists. Do not work around login walls, access controls, rate limits, or service restrictions to force a response."
+      "heading": "A verified Stack Overflow user ID example",
+      "body": "On December 10, 2026, opening stackoverflow.com/users/22656 took us to stackoverflow.com/users/22656/jon-skeet. The Stack Exchange API request for that ID with site=stackoverflow returned one user with user_id 22656, account_id 11683 and a link to that same Stack Overflow page.\n\nThe name at the end of the link is readable. Use the number after /users/ for a lookup. The API also exposes an account_id. Keep these fields separate so you can repeat the same lookup with the IDs endpoint.",
+      "table": {
+        "caption": "Identifiers observed in the December 10 example",
+        "headers": [
+          "Field or input",
+          "Observed value",
+          "How to use it"
+        ],
+        "rows": [
+          [
+            "Site parameter",
+            "stackoverflow",
+            "Selects the Stack Overflow site for the API request."
+          ],
+          [
+            "user_id",
+            "22656",
+            "Use this value in the site-specific /users/{ids} endpoint."
+          ],
+          [
+            "account_id",
+            "11683",
+            "Identifies the associated Stack Exchange network account."
+          ],
+          [
+            "link",
+            "stackoverflow.com/users/22656/jon-skeet",
+            "Open the returned profile on the site you checked."
+          ]
+        ]
+      },
+      "link": {
+        "href": "https://api.stackexchange.com/2.3/users/22656?site=stackoverflow",
+        "label": "Open the official API response for the example"
+      }
     },
     {
-      "heading": "Verify a candidate before you rely on it",
-      "body": "Open the canonical Stack Overflow page, note the URL and observation date, and compare one or more independent details that are voluntarily public. A reused or renamed handle, a similarly named profile, a redirect, or a stale search snippet can create a false lead on Stack Overflow. Open the official destination and compare independent public context before attributing it to anyone. Keep uncertain and unavailable outcomes marked as unknown."
+      "heading": "Verify which Stack Exchange site a result came from",
+      "body": "Stack Overflow and Meta Stack Overflow are separate sites. The API applies the site parameter to requests against site-specific user records. In our example, the API request with site=meta.stackoverflow returned a link on meta.stackoverflow.com. That record had the same two ID values as the Stack Overflow example, which illustrates why the hostname still belongs in your notes.\n\nWhen you save a citation, include the full profile address, the public post you checked and the date you opened them. If somebody sends you a bare number, ask which site it came from before assigning it to a profile.",
+      "link": {
+        "href": "https://api.stackexchange.com/docs/users-by-ids",
+        "label": "Read the official documentation for user IDs"
+      }
+    },
+    {
+      "heading": "What to do when a display-name search is ambiguous",
+      "body": "The public users API endpoint accepts inname, a substring filter on display names. Treat each result as a candidate. A returned result can contain the query inside a longer name. Open the profile and compare it with a contribution you already had reason to associate with that account.\n\nFor your own public footprint, start with one question or answer you remember. Record the profile URL, the contribution URL and the detail you want to review. After changing your own public settings, reopen the exact profile and post while signed out to see what visitors can read.",
+      "link": {
+        "href": "https://api.stackexchange.com/docs/users",
+        "label": "Read the official display-name filter documentation"
+      }
     }
   ],
   "sources": [
-    "https://stackoverflow.com/",
-    "https://www.myrecon.xyz/"
+    "https://api.stackexchange.com/docs",
+    "https://api.stackexchange.com/docs/users-by-ids",
+    "https://api.stackexchange.com/docs/types/user",
+    "https://api.stackexchange.com/docs/users",
+    "https://stackoverflow.com/users/22656",
+    "https://api.stackexchange.com/2.3/users/22656?site=stackoverflow",
+    "https://api.stackexchange.com/2.3/users/22656?site=meta.stackoverflow"
   ],
-  "reviewed_at": "2026-09-27",
-  "modified_at": "2026-09-30",
-  "reviewer": "Codex editorial pass",
-  "cta": {
-    "label": "Search a public username with MyRecon",
-    "href": "/"
-  },
   "faq": [
     {
-      "question": "Can a Stack Overflow username match prove who owns it?",
-      "answer": "No. Handles can be shared, changed, or reassigned. Open the public profile and look for independent, voluntarily published context before making an attribution; if evidence is inconclusive, leave the match unresolved."
+      "question": "Can two Stack Overflow profiles have the same display name?",
+      "answer": "Treat a display-name search as a list of candidates. Confirm the profile from the numeric user ID or the author link on an original public post."
     },
     {
-      "question": "Does this find private Stack Overflow profiles?",
-      "answer": "No. This workflow is limited to supported checks and information available on public pages. Private accounts, login-only material, blocked requests, and hidden membership data are not exposed by a username lookup."
+      "question": "Which number goes into the Stack Overflow Users API?",
+      "answer": "Use the site-specific user_id in /users/{ids} and set site=stackoverflow. The account_id field identifies the associated network account."
     },
     {
-      "question": "What should I do if a Stack Overflow result is unavailable?",
-      "answer": "Record the check as unavailable or unknown, then use Stack Overflow's official search directly if appropriate. A timeout, redirect, or access block is not proof that the profile is absent."
+      "question": "Can I open a Stack Overflow profile with only the number?",
+      "answer": "Yes. The December 10 example opened from /users/22656 and resolved to the full profile address."
     }
   ],
   "platform": {
     "name": "Stack Overflow",
     "official_url": "https://stackoverflow.com/",
-    "public_lookup": "The checked-in MyRecon standard catalogue does not list a direct Stack Overflow check. Use Stack Overflow's official search or profile pages manually and treat MyRecon results on other sites as unrelated leads, not confirmation of a Stack Overflow account.",
-    "limitations": "Coverage depends on the current Stack Overflow interface and supported public checks. Private settings, authentication, rate limits, or technical failures can prevent verification; a missing result is not proof of absence.",
-    "privacy_overview": "A public Stack Overflow profile can show only the fields its owner and the service make visible, such as a chosen name, image, biography, posts, or outbound links. Private areas and access-controlled content are outside a public lookup.",
-    "false_positive_note": "A reused or renamed handle, a similarly named profile, a redirect, or a stale search snippet can create a false lead on Stack Overflow. Open the official destination and compare independent public context before attributing it to anyone."
+    "public_lookup": "Find the site and user ID from the public profile URL or a public post's author link.",
+    "limitations": "Display-name filters can return more than one result. Check the API site and public profile link.",
+    "privacy_overview": "Review only profiles and contributions that the service places on public pages.",
+    "false_positive_note": "Matching display names are weak evidence. Compare the numeric ID, hostname and an original contribution."
   },
   "manual_steps": [
-    "Open https://stackoverflow.com/ and use its own public profile search or the exact handle URL when the service documents one. Search only a username you own or are authorized to review; this guide does not cover private-account discovery.",
-    "Open the candidate profile page and confirm the destination is a current Stack Overflow account, not a generic error, unrelated result, or search-engine snippet. Save the canonical URL and the date if you need a reproducible self-audit.",
-    "Compare a separate, voluntarily public clue such as a self-linked site or matching biography before drawing a conclusion. A handle alone can be shared or reassigned, and blocked checks should stay unknown rather than being recorded as a negative."
+    "Copy the user ID and hostname from a profile address or a public post’s author link.",
+    "Open the profile or request its record with the official site-specific Users API.",
+    "If you start from a display name, confirm the candidate using an original public post or your own account records."
   ],
+  "cta": {
+    "label": "Browse other platform Finder guides",
+    "href": "/find/"
+  },
+  "method": "On December 10, 2026, we checked the user address and public API records for ID 22656 on Stack Overflow and Meta Stack Overflow. The field descriptions come from the Stack Exchange API documentation.",
+  "reviewed_at": "2026-12-10",
+  "modified_at": "2026-12-10",
+  "reviewer": "MyRecon editorial",
   "scan_trigger": "username",
-  "redirect_to": "/find/"
+  "editorial_review": true,
+  "published_at": "2026-12-10"
 }

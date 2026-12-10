@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  var analyticsPage = new URL(window.location.href);
+  var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+  gtag('config', 'G-3L8YYC6NKF', {
+    page_location: analyticsPage.origin + analyticsPage.pathname + (function (kept) { analyticsPage.searchParams.forEach(function (value, key) { if (/^(utm_(source|medium|campaign|content|term)|gclid)$/.test(key) && /^[A-Za-z0-9_.-]{1,100}$/.test(value) && !kept.has(key)) kept.set(key, value); }); kept = kept.toString(); return kept ? '?' + kept : ''; })(new URLSearchParams()),
+    page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+  });
+</script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stack Overflow User and Profile Finder | MyRecon</title><meta name="description" content="Find a Stack Overflow profile from a user ID, public post or display name. Verify the right site and profile using an actual API example.">
+  <meta name="robots" content="index, follow"><meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/find/stack-overflow-profile">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Stack Overflow User and Profile Finder | MyRecon"><meta property="og:description" content="Find a Stack Overflow profile from a user ID, public post or display name. Verify the right site and profile using an actual API example.">
+  <meta property="og:url" content="https://www.myrecon.xyz/find/stack-overflow-profile"><meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stack Overflow User and Profile Finder | MyRecon">
+  <meta name="twitter:description" content="Find a Stack Overflow profile from a user ID, public post or display name. Verify the right site and profile using an actual API example."><meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9"><link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="stylesheet" href="/assets/css/editorial.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=329234f64c"><link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Find a Stack Overflow profile by user ID or name","headline":"Stack Overflow User and Profile Finder | MyRecon","description":"Find a Stack Overflow profile from a user ID, public post or display name. Verify the right site and profile using an actual API example.","url":"https://www.myrecon.xyz/find/stack-overflow-profile","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png","datePublished":"2026-12-10","dateModified":"2026-12-10","inLanguage":"en","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".seo-intro"]},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"mainEntityOfPage":"https://www.myrecon.xyz/find/stack-overflow-profile"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Platform lookups","item":"https://www.myrecon.xyz/find/"},{"@type":"ListItem","position":3,"name":"Find a Stack Overflow profile by user ID or name","item":"https://www.myrecon.xyz/find/stack-overflow-profile"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can two Stack Overflow profiles have the same display name?","acceptedAnswer":{"@type":"Answer","text":"Treat a display-name search as a list of candidates. Confirm the profile from the numeric user ID or the author link on an original public post."}},{"@type":"Question","name":"Which number goes into the Stack Overflow Users API?","acceptedAnswer":{"@type":"Answer","text":"Use the site-specific user_id in /users/{ids} and set site=stackoverflow. The account_id field identifies the associated network account."}},{"@type":"Question","name":"Can I open a Stack Overflow profile with only the number?","acceptedAnswer":{"@type":"Answer","text":"Yes. The December 10 example opened from /users/22656 and resolved to the full profile address."}}]}</script>
+  <style>
+    .seo-page{max-width:900px;padding-top:42px;padding-bottom:56px}.seo-breadcrumb{font-size:.9rem;margin-bottom:18px;color:var(--text-dim)}
+    .seo-page h1{line-height:1.14;margin:0 0 16px}.seo-page .seo-intro{font-size:1.1rem;line-height:1.7;max-width:72ch}
+    .seo-section{margin:34px 0}.seo-section h2{margin:0 0 12px}.seo-section p,.seo-section li{line-height:1.75}.seo-section li{margin:8px 0}
+    .seo-cta{margin:32px 0;padding:24px;border:1px solid var(--border,#394252);border-radius:14px;background:var(--surface,#101722)}
+    .seo-cta h2{margin:0 0 8px}.seo-cta-top{margin:16px 0 14px;padding:4px 18px 14px}.seo-cta-top>p{margin-top:8px;font-size:.9rem;color:var(--text-dim)}.seo-faq{margin-top:42px}.seo-faq details{padding:14px 0;border-bottom:1px solid var(--border,#394252)}
+    .seo-faq summary{font-weight:700;cursor:pointer}.seo-faq details p{margin-top:10px;line-height:1.7}.seo-sources{font-size:.92rem}
+    .seo-table-wrap{overflow-x:auto}.seo-table-wrap table{width:100%;border-collapse:collapse}.seo-table-wrap th,.seo-table-wrap td{padding:10px;border:1px solid var(--border,#394252);text-align:left;vertical-align:top}
+    .seo-link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.seo-link-grid a{display:block;padding:14px;border:1px solid var(--border,#394252);border-radius:10px}
+    .seo-library-link{margin-top:32px}.seo-library-link a{margin-right:12px}
+    .seo-guide-figure{margin:28px 0 34px}.seo-guide-figure img{display:block;width:100%;height:auto;border-radius:12px}.seo-guide-figure figcaption{margin-top:9px;color:var(--text-dim);font-size:.88rem;line-height:1.5}
+  </style>
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<script src="/assets/js/editorial-shell.js" defer></script><link rel="stylesheet" href="/assets/css/android-promo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav editorial-nav"><div class="container nav-inner">
+    <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/guides/">Guides</a><a href="/find/">Find profiles</a><a href="/privacy/">Privacy</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a></nav>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+    <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+  </div></header>
+  <!-- app-promo-layout:start --><div class="promo-layout"><main id="main" class="container prose seo-page">
+    <nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/find/">Platform lookups</a> <span aria-hidden="true">/</span> <span aria-current="page">Find a Stack Overflow profile by user ID or name</span></nav>
+    <article><span class="kicker">Platform lookups</span><h1>Find a Stack Overflow profile by user ID or name</h1><p class="seo-intro">Open stackoverflow.com/users/ID when you have the numeric ID. If you only have a display name, use the Users directory and confirm the account through a question or answer you recognize. A display name can appear on several profiles.</p><p class="seo-sources">MyRecon editorial · Updated 2026-12-10</p>
+
+    <section class="seo-section"><h2 id="check-it-manually">Check it manually</h2><ol><li>Copy the user ID and hostname from a profile address or a public post’s author link.</li><li>Open the profile or request its record with the official site-specific Users API.</li><li>If you start from a display name, confirm the candidate using an original public post or your own account records.</li></ol>
+      </section>
+    <section class="seo-section" id="section-1">
+      <h2 id="recover-the-user-id-from-a-question-or">Recover the user ID from a question or answer</h2>
+      <p>Open the original Stack Overflow question or answer. Look for its author link and follow it. If it leads to a profile, record the number after /users/ along with the hostname. That pair lets you return to the same profile. If a page gives you only an unlinked author label, preserve the original contribution URL and leave the profile unresolved.</p>
+      <p>If you only remember a display name, search in the public Users directory. When several cards share the name, look for a post you recognize. If you own the account, a saved login or an original notification can help. The displayed name and photo may change. The original post&#39;s author link or an existing profile URL gives you a stronger check.</p>
+      <p><a href="https://stackoverflow.com/users">Open the Stack Overflow Users directory</a></p>
+    </section>
+    <section class="seo-section" id="section-2">
+      <h2 id="a-verified-stack-overflow-user-id-example">A verified Stack Overflow user ID example</h2>
+      <p>On December 10, 2026, opening stackoverflow.com/users/22656 took us to stackoverflow.com/users/22656/jon-skeet. The Stack Exchange API request for that ID with site=stackoverflow returned one user with user_id 22656, account_id 11683 and a link to that same Stack Overflow page.</p>
+      <p>The name at the end of the link is readable. Use the number after /users/ for a lookup. The API also exposes an account_id. Keep these fields separate so you can repeat the same lookup with the IDs endpoint.</p>
+      <div class="editorial-table-wrap"><table><caption>Identifiers observed in the December 10 example</caption><thead><tr><th scope="col">Field or input</th><th scope="col">Observed value</th><th scope="col">How to use it</th></tr></thead><tbody><tr><td>Site parameter</td><td>stackoverflow</td><td>Selects the Stack Overflow site for the API request.</td></tr><tr><td>user_id</td><td>22656</td><td>Use this value in the site-specific /users/{ids} endpoint.</td></tr><tr><td>account_id</td><td>11683</td><td>Identifies the associated Stack Exchange network account.</td></tr><tr><td>link</td><td>stackoverflow.com/users/22656/jon-skeet</td><td>Open the returned profile on the site you checked.</td></tr></tbody></table></div>
+      <p><a href="https://api.stackexchange.com/2.3/users/22656?site=stackoverflow">Open the official API response for the example</a></p>
+    </section>
+    <section class="seo-section" id="section-3">
+      <h2 id="verify-which-stack-exchange-site-a-result-came">Verify which Stack Exchange site a result came from</h2>
+      <p>Stack Overflow and Meta Stack Overflow are separate sites. The API applies the site parameter to requests against site-specific user records. In our example, the API request with site=meta.stackoverflow returned a link on meta.stackoverflow.com. That record had the same two ID values as the Stack Overflow example, which illustrates why the hostname still belongs in your notes.</p>
+      <p>When you save a citation, include the full profile address, the public post you checked and the date you opened them. If somebody sends you a bare number, ask which site it came from before assigning it to a profile.</p>
+      <p><a href="https://api.stackexchange.com/docs/users-by-ids">Read the official documentation for user IDs</a></p>
+    </section>
+    <section class="seo-section" id="section-4">
+      <h2 id="what-to-do-when-a-display-name-search">What to do when a display-name search is ambiguous</h2>
+      <p>The public users API endpoint accepts inname, a substring filter on display names. Treat each result as a candidate. A returned result can contain the query inside a longer name. Open the profile and compare it with a contribution you already had reason to associate with that account.</p>
+      <p>For your own public footprint, start with one question or answer you remember. Record the profile URL, the contribution URL and the detail you want to review. After changing your own public settings, reopen the exact profile and post while signed out to see what visitors can read.</p>
+      <p><a href="https://api.stackexchange.com/docs/users">Read the official display-name filter documentation</a></p>
+    </section>
+
+      <section class="seo-cta"><h2 id="check-a-public-username">Check a public username</h2><p>Free with no sign-up: 100 sites, up to two full result cards plus Instagram when available. Verify each candidate at its source.</p><username-search-input sample="octocat"></username-search-input></section>
+      <section class="seo-faq"><h2 id="frequently-asked-questions">Frequently asked questions</h2><details><summary>Can two Stack Overflow profiles have the same display name?</summary><p>Treat a display-name search as a list of candidates. Confirm the profile from the numeric user ID or the author link on an original public post.</p></details><details><summary>Which number goes into the Stack Overflow Users API?</summary><p>Use the site-specific user_id in /users/{ids} and set site=stackoverflow. The account_id field identifies the associated network account.</p></details><details><summary>Can I open a Stack Overflow profile with only the number?</summary><p>Yes. The December 10 example opened from /users/22656 and resolved to the full profile address.</p></details></section>
+      <nav class="seo-library-link" aria-label="Related libraries"><a href="/find/devto-author">Find a DEV author and their published articles</a><a href="/find/discord-user">Discord Users: Names, IDs &amp; Verification Limits</a><a href="/find/github-profile">Find GitHub profiles by name or username</a><a href="/username-checker.html">Username checker</a><a href="/find/">Platform lookups</a><a href="/guides/">OSINT guides</a><a href="/privacy/">Privacy guides</a><a href="/vs/">Tool comparisons</a><a href="/pricing">Pricing</a><a href="/about.html#editorial-method">Editorial method and corrections</a></nav>
+      <section class="seo-section seo-sources"><h2 id="sources-and-method">Sources and method</h2><p>On December 10, 2026, we checked the user address and public API records for ID 22656 on Stack Overflow and Meta Stack Overflow. The field descriptions come from the Stack Exchange API documentation.</p><ul><li><a href="https://api.stackexchange.com/docs" target="_blank" rel="noopener noreferrer">https://api.stackexchange.com/docs</a></li><li><a href="https://api.stackexchange.com/docs/users-by-ids" target="_blank" rel="noopener noreferrer">https://api.stackexchange.com/docs/users-by-ids</a></li><li><a href="https://api.stackexchange.com/docs/types/user" target="_blank" rel="noopener noreferrer">https://api.stackexchange.com/docs/types/user</a></li><li><a href="https://api.stackexchange.com/docs/users" target="_blank" rel="noopener noreferrer">https://api.stackexchange.com/docs/users</a></li><li><a href="https://stackoverflow.com/users/22656" target="_blank" rel="noopener noreferrer">https://stackoverflow.com/users/22656</a></li><li><a href="https://api.stackexchange.com/2.3/users/22656?site=stackoverflow" target="_blank" rel="noopener noreferrer">https://api.stackexchange.com/2.3/users/22656?site=stackoverflow</a></li><li><a href="https://api.stackexchange.com/2.3/users/22656?site=meta.stackoverflow" target="_blank" rel="noopener noreferrer">https://api.stackexchange.com/2.3/users/22656?site=meta.stackoverflow</a></li></ul></section>
+    </article>
+<p class="content-app-context" data-content-app-context>Explore public username leads on Android. <a href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_find">Get it on Google Play</a>.</p>
+</main><div class="promo-rail"><aside class="android-promo" aria-label="MyRecon for Android"><div class="promo-art" aria-hidden="true"><span class="promo-art-orbit"></span><svg viewBox="0 0 180 140" fill="none"><rect x="57" y="7" width="70" height="126" rx="15" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M81 17h22M84 122h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="91" cy="65" r="22" stroke="currentColor" stroke-width="2"/><circle cx="91" cy="65" r="10" stroke="currentColor" stroke-width="2"/><path d="m107 81 13 13M91 36v8M62 65h8M112 65h8M91 86v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="promo-art-tag">USERNAME SEARCH ON ANDROID</span></div><div class="promo-copy"><span class="android-promo-label">MYRECON FOR ANDROID</span><span class="promo-offer">Available on Google Play</span><h2>From reading.<br>To discovering.</h2><p>Try username search on your Android phone. Review public profile leads and open their sources to verify them.</p><ul class="promo-features"><li>Username search</li><li>Public profile leads</li><li>Breach checks</li></ul><a class="android-promo-link" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_research">Get it on Google Play <span aria-hidden="true">↗</span></a><small>Android 11+ · Contains ads<br>Deep Search unlock requirements are shown in the app.<br>Use for your own accounts or authorized research.</small></div></aside></div></div><!-- app-promo-layout:end -->
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/username-search-input.js?v=195d5d992f" defer></script>
+<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
+</body></html>

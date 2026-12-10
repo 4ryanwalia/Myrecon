@@ -1,64 +1,118 @@
 {
   "kind": "target",
+  "status": "published",
   "slug": "devto-author",
-  "status": "redirected",
-  "title": "DEV Community author page Search by Username | MyRecon",
-  "description": "Look up a public DEV Community author page by username. Check the official source, spot ambiguous matches and understand what MyRecon can verify.",
-  "h1": "Find a public DEV Community author page by username",
-  "focus_keyword": "devto author username lookup",
-  "intro": "Search for a public DEV Community author page using an exact username, then review the candidate at its official source. This guide covers public profile lookup, verification steps and the limits of a matching handle.",
+  "title": "DEV Author Finder and Article Lookup | MyRecon",
+  "description": "Find a DEV author by exact handle, recover links to their published articles and interpret empty article lists with a verified Forem API example.",
+  "h1": "Find a DEV author and their published articles",
+  "focus_keyword": "DEV author finder",
+  "intro": "Open dev.to/HANDLE with the exact username to check the public profile. If your goal is to recover something you wrote, start from an old article link or filter the public articles API by username. A profile check and an article search answer different questions.",
   "sections": [
     {
-      "heading": "What a public DEV Community author page can show",
-      "body": "Use the official page to confirm the account type, current handle, and information the owner chose to publish. The DEV Community author page is a distinct public page type; confirm that the resolved URL actually belongs to that page rather than a similarly named post, group, or search result. A username result is a starting point for a self-audit or authorized review, not a complete record of the person behind an account."
+      "heading": "Choose the official DEV page for what you know",
+      "body": "If you know a handle, open that profile on DEV. If you have a full article URL, open it first and follow its byline. The visible author link is stronger evidence than a name in an old search snippet. An article can have an organization in its URL or on its page, so check the account linked from the byline before assigning authorship.\n\nThe user API looks up an account. The published articles API lists items under a filter. A profile with an empty articles response can still exist. If you are looking for your own old draft, sign into the account and check your own dashboard. The public article list shows material that DEV exposes to visitors.",
+      "table": {
+        "caption": "Choose a DEV source by the clue you already have",
+        "headers": [
+          "Starting point",
+          "Where to look",
+          "What to verify"
+        ],
+        "rows": [
+          [
+            "Exact handle",
+            "dev.to/HANDLE",
+            "Compare the profile address and displayed handle."
+          ],
+          [
+            "Saved article link",
+            "Open the article and follow its byline",
+            "Check who DEV credits and whether the post is under an organization."
+          ],
+          [
+            "One known author, several old posts",
+            "Public articles API with username=HANDLE",
+            "Compare each item's user and path."
+          ],
+          [
+            "An old draft or private note",
+            "Your own signed-in DEV dashboard",
+            "Check your own saved drafts and sign-in records."
+          ]
+        ]
+      },
+      "link": {
+        "href": "https://dev.to/ben",
+        "label": "Open the profile used in the Forem documentation"
+      }
     },
     {
-      "heading": "Coverage and limits for DEV Community",
-      "body": "The checked-in MyRecon standard catalogue does not list a direct DEV Community check. Use DEV Community's official search or profile pages manually and treat MyRecon results on other sites as unrelated leads, not confirmation of a DEV Community account. A missing or blocked result cannot establish that no account exists. Do not work around login walls, access controls, rate limits, or service restrictions to force a response."
+      "heading": "What the public author and article requests returned",
+      "body": "On December 10, 2026, we tested the handle ben from Forem's API documentation. The public profile loaded. The users endpoint returned username ben and numeric user ID 1. A separate request for three published articles returned three items whose user.username field was ben. The first three showed publication dates of December 7, November 30, and November 23, 2026, in that order.\n\nRepeat the article request with per_page=3 to keep it small. Those are dated observations, so a later run can include newer items. Check the response's published_timestamp and path rather than copying this list. Compare the article byline with the returned user field if you need to cite the author.",
+      "link": {
+        "href": "https://dev.to/api/articles?username=ben&per_page=3",
+        "label": "Open the public three-article example"
+      }
     },
     {
-      "heading": "Verify a candidate before you rely on it",
-      "body": "Open the canonical DEV Community page, note the URL and observation date, and compare one or more independent details that are voluntarily public. A reused or renamed handle, a similarly named author page, a redirect, or a stale search snippet can create a false lead on DEV Community. Open the official destination and compare independent public context before attributing it to anyone. Keep uncertain and unavailable outcomes marked as unknown."
+      "heading": "Interpret an empty list, a missing profile or a block",
+      "body": "A successful articles response with an empty array says the request returned no published articles under that filter. Check the user endpoint separately before drawing a conclusion about the profile. Forem documents a 404 for a missing user resource. A blocked call, a rate limit or an unreadable response leaves that check unresolved.\n\nIf you are recovering an account you own, look for old DEV notification emails or original article links. Open the exact URL and review the current author link. A repeated display name, photo or bio by itself gives weak evidence. Keep the source URL and your reason to recognize the account in your private notes.",
+      "link": {
+        "href": "https://developers.forem.com/api/v0",
+        "label": "Read Forem’s users and published articles documentation"
+      }
+    },
+    {
+      "heading": "Review recent DEV articles in Footprint",
+      "body": "Choose DEV in MyRecon Footprint and enter an old handle you used. The tool checks the profile and a bounded list of public articles. Footprint retrieves up to 30 DEV articles. Its year filter applies to GitHub and Hacker News, so use the author page or the documented articles API pagination to look for older DEV posts. Follow the author page or review your own dashboard when you need more history.\n\nFor a cleanup check, pick one published article or one detail on your public profile that you want to review. Check it signed out, make the change through DEV, then revisit the same source. Record exactly what the public page displayed on each visit.",
+      "link": {
+        "href": "/footprint",
+        "label": "Open the DEV option in MyRecon Footprint"
+      }
     }
   ],
   "sources": [
-    "https://dev.to/",
-    "https://www.myrecon.xyz/"
+    "https://developers.forem.com/api/v0",
+    "https://dev.to/ben",
+    "https://dev.to/api/users/by_username?url=ben",
+    "https://dev.to/api/articles?username=ben&per_page=3"
   ],
-  "reviewed_at": "2026-09-27",
-  "modified_at": "2026-09-30",
-  "reviewer": "Codex editorial pass",
-  "cta": {
-    "label": "Search a public username with MyRecon",
-    "href": "/"
-  },
   "faq": [
     {
-      "question": "Can a DEV Community username match prove who owns it?",
-      "answer": "No. Handles can be shared, changed, or reassigned. Open the public author page and look for independent, voluntarily published context before making an attribution; if evidence is inconclusive, leave the match unresolved."
+      "question": "Can I find an author by their DEV numeric user ID?",
+      "answer": "Yes. Forem documents a users endpoint for a numeric user ID and a separate by-username form. Comparing the returned username with the public profile is useful when both are available."
     },
     {
-      "question": "Does this find private DEV Community profiles?",
-      "answer": "No. This workflow is limited to supported checks and information available on public pages. Private accounts, login-only material, blocked requests, and hidden membership data are not exposed by a username lookup."
+      "question": "Does an empty DEV article list mean the account is gone?",
+      "answer": "The article list shows what that request returned. Check the profile or the user endpoint separately for the account record."
     },
     {
-      "question": "What should I do if a DEV Community result is unavailable?",
-      "answer": "Record the check as unavailable or unknown, then use DEV Community's official search directly if appropriate. A timeout, redirect, or access block is not proof that the profile is absent."
+      "question": "Can I find my unpublished DEV drafts this way?",
+      "answer": "Use your own signed-in DEV dashboard for drafts. The public articles endpoint returns published material."
     }
   ],
   "platform": {
     "name": "DEV Community",
     "official_url": "https://dev.to/",
-    "public_lookup": "The checked-in MyRecon standard catalogue does not list a direct DEV Community check. Use DEV Community's official search or profile pages manually and treat MyRecon results on other sites as unrelated leads, not confirmation of a DEV Community account.",
-    "limitations": "Coverage depends on the current DEV Community interface and supported public checks. Private settings, authentication, rate limits, or technical failures can prevent verification; a missing result is not proof of absence.",
-    "privacy_overview": "A public DEV Community author page can show only the fields its owner and the service make visible, such as a chosen name, image, biography, posts, or outbound links. Private areas and access-controlled content are outside a public lookup.",
-    "false_positive_note": "A reused or renamed handle, a similarly named author page, a redirect, or a stale search snippet can create a false lead on DEV Community. Open the official destination and compare independent public context before attributing it to anyone."
+    "public_lookup": "Use the exact profile handle or the documented Forem user endpoint.",
+    "limitations": "The articles endpoint returns published results. Empty article results alone cannot determine profile existence.",
+    "privacy_overview": "The account page, public articles and signed-in drafts serve different audiences.",
+    "false_positive_note": "Check the original byline and profile URL before attributing an article."
   },
   "manual_steps": [
-    "Open https://dev.to/ and use its own public profile search or the exact handle URL when the service documents one. Search only a username you own or are authorized to review; this guide does not cover private-account discovery.",
-    "Open the candidate author page page and confirm the destination is a current DEV Community account, not a generic error, unrelated result, or search-engine snippet. Save the canonical URL and the date if you need a reproducible self-audit.",
-    "Compare a separate, voluntarily public clue such as a self-linked site or matching biography before drawing a conclusion. A handle alone can be shared or reassigned, and blocked checks should stay unknown rather than being recorded as a negative."
+    "Open dev.to/HANDLE and compare the reported account with the handle you intended to check.",
+    "If you already have a public post, open it and follow the author link.",
+    "Check the official user record separately from the published article list and keep restricted or failed checks unresolved."
   ],
+  "cta": {
+    "label": "Check an old DEV handle in Footprint",
+    "href": "/footprint"
+  },
+  "method": "On December 10, 2026, we checked Forem’s documentation example ben against the official profile, user endpoint and three-item published articles response. The DEV workflow in Footprint was checked against its implementation.",
+  "reviewed_at": "2026-12-10",
+  "modified_at": "2026-12-10",
+  "reviewer": "MyRecon editorial",
   "scan_trigger": "username",
-  "redirect_to": "/find/"
+  "editorial_review": true,
+  "published_at": "2026-12-10"
 }
