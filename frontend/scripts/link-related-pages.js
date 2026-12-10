@@ -9,9 +9,9 @@
  * Google already trusts does.
  *
  * How:
- *  - Pages: every URL in the last sitemap.xml (the site's own list of
- *    indexable pages). Sources: those listed as indexed in
- *    content/gsc-index-status.json. Targets: the rest.
+ *  - Pages: the current rendered pages eligible for the sitemap. Sources:
+ *    those listed as indexed in content/gsc-index-status.json. Targets: the
+ *    rest, including new pages in their first build.
  *  - Each target gets up to TARGET_LINKS sources, picked by TF-IDF cosine
  *    similarity of the page text, so links stay on topic. A source carries
  *    at most SOURCE_CAP added links, and never one it already has in its
@@ -25,6 +25,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { collectEntries, fileForUrl, htmlRewrites } = require('./build-sitemap');
 
 const ROOT = path.resolve(__dirname, '..');
 const START = '<!-- related-pages:start -->';
@@ -41,12 +42,6 @@ const NOT_SOURCES = new Set(['/']); // index.html is restored after the build.
 const STOP = new Set(('the and for are but not you your with this that from have has was were will can its into about more what when which who how than then them they their there these those also only just over such each other some most many much any all our out use used using may one two new get see open check page pages myrecon free').split(' '));
 
 function read(file) { return fs.readFileSync(file, 'utf8'); }
-
-function fileFor(urlPath) {
-  const { fileForUrl, htmlRewrites } = require('./build-sitemap');
-  const rewrites = fileFor.rewrites || (fileFor.rewrites = htmlRewrites(JSON.parse(read(path.join(ROOT, 'vercel.json'))), ROOT));
-  return rewrites.get(urlPath) || fileForUrl(urlPath, ROOT);
-}
 
 const norm = p => p.replace(/index\.html$/, '').replace(/\.html$/, '');
 
@@ -76,11 +71,8 @@ function terms(text) {
   return text.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w));
 }
 
-function pageInfo(urlPath) {
-  const file = fileFor(urlPath);
-  if (!file) return null;
+function pageInfo(urlPath, file) {
   const html = read(file);
-  if (/<meta name="robots" content="[^"]*noindex/i.test(html)) return null;
   const pick = re => decode(((html.match(re) || [])[1] || '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
   const title = pick(/<title>([^<]*)/i).replace(/\s*\|\s*MyRecon.*$/i, '');
   const h1 = pick(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || title;
@@ -152,13 +144,14 @@ function summary(description) {
   return `${text.slice(0, 157).replace(/\s+\S*$/, '')}...`;
 }
 
-function plan() {
-  const sitemap = read(path.join(ROOT, 'sitemap.xml'));
-  const urls = [...sitemap.matchAll(/<loc>https:\/\/www\.myrecon\.xyz([^<]*)<\/loc>/g)].map(m => m[1]);
-  const status = JSON.parse(read(path.join(ROOT, 'content/gsc-index-status.json')));
+function plan(root = ROOT) {
+  const config = JSON.parse(read(path.join(root, 'vercel.json')));
+  const rewrites = htmlRewrites(config, root);
+  const { entries } = collectEntries({ root, gitDateFor: () => '' });
+  const status = JSON.parse(read(path.join(root, 'content/gsc-index-status.json')));
   const indexed = new Set(status.indexed.map(norm));
-  const keywords = JSON.parse(read(path.join(ROOT, 'content/keyword-map.json'))).pages;
-  const pages = urls.map(pageInfo).filter(Boolean);
+  const keywords = JSON.parse(read(path.join(root, 'content/keyword-map.json'))).pages;
+  const pages = entries.map(({ url }) => pageInfo(url, fileForUrl(url, root) || rewrites.get(url)));
   vectors(pages);
   const sources = pages.filter(p => indexed.has(norm(p.urlPath)) && !NOT_SOURCES.has(p.urlPath));
   const targets = pages.filter(p => !indexed.has(norm(p.urlPath)) && !NOT_TARGETS.has(p.urlPath));

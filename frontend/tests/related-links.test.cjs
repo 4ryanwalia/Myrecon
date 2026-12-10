@@ -4,6 +4,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -35,6 +36,32 @@ test('injection is idempotent and lands inside main', () => {
   assert.ok(once.includes('A &amp; B'));
   assert.strictEqual(stripBlock(once), html);
   assert.strictEqual(inject(once, []), html);
+});
+
+test('newly rendered pages get discovery links before the sitemap is written', t => {
+  const temp = fs.realpathSync(os.tmpdir());
+  const root = fs.mkdtempSync(path.join(temp, 'myrecon-related-'));
+  t.after(() => {
+    if (path.dirname(fs.realpathSync(root)) !== temp) throw new Error('Unexpected fixture path');
+    fs.rmSync(root, { recursive: true });
+  });
+  fs.mkdirSync(path.join(root, 'content'));
+  const write = (file, content) => fs.writeFileSync(path.join(root, file), content);
+  write('vercel.json', '{"redirects":[],"rewrites":[]}');
+  write('content/gsc-index-status.json', '{"indexed":["/orchard.html"]}');
+  write('content/keyword-map.json', '{"pages":{}}');
+  write('sitemap.xml', '<urlset><url><loc>https://www.myrecon.xyz/orchard.html</loc></url><url><loc>https://www.myrecon.xyz/retired.html</loc></url></urlset>');
+  const page = (file, title, robots = 'index, follow') => write(file,
+    `<title>${title}</title><meta content="${robots}" name="robots"><link rel="canonical" href="https://www.myrecon.xyz/${file}"><main><h1>${title}</h1></main>`);
+  page('orchard.html', 'Orchard apple tree grafting');
+  page('new.html', 'Orchard apple tree grafting reference');
+  page('retired.html', 'Orchard apple tree grafting archive', 'noindex, follow');
+  page('music.html', 'Classical guitar recital repertoire');
+  page('cooking.html', 'Pasta sauce tomato preparation');
+  const { targets, load } = plan(root);
+  assert.ok(targets.some(target => target.urlPath === '/new.html'));
+  assert.ok(!targets.some(target => target.urlPath === '/retired.html'));
+  assert.deepStrictEqual(load.get('/orchard.html').map(link => link.href), ['/new.html']);
 });
 
 test('every unindexed page except hubs gets at least two topical links', () => {
