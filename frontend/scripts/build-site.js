@@ -85,6 +85,9 @@ require('./build-home-changelog').buildHomeChangelog(ROOT);
 require('./enhance-article-promotion');
 require('./install-app-nudge').run();
 require('./enrich-story-experience');
+// After every generator and enhancer, before links are canonicalized and
+// headings get ids: in-content links from indexed pages to the rest.
+require('./link-related-pages').run();
 require('./canonicalize-links').canonicalizeLinks(ROOT);
 // Last, so headings added by the enhancers above get an id too.
 require('./anchor-headings').run();
