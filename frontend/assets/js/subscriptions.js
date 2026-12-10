@@ -17,7 +17,7 @@
     intl: {
       monthly: {
         price: "$3.99", period: "/ month", anchor: "", discount: "", credits: "10 Extended scans per paid month",
-        caption: "Billed in US dollars through PayPal", charge: "Pro continues at $3.99/mo.",
+        caption: "Billed monthly through PayPal", charge: "Pro continues at $3.99/mo.",
         summary: "US$3.99/month", zero: "$0",
       },
       yearly: {
