@@ -32,7 +32,9 @@ jobs:
       - name: Install benchmark dependencies
         run: pip install requests pytest -r backend/tools/requirements-benchmark.txt
       - name: Check scoring and evidence rules
-        run: python -m pytest backend/tests/test_daily_benchmark.py -q
+        # The standalone benchmark only needs the username engine. Its unit
+        # tests do not use the application suite's email-network fixture.
+        run: python -m pytest --noconftest backend/tests/test_daily_benchmark.py -q
       - name: Run ten public controls
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
