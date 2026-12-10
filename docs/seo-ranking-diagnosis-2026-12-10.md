@@ -25,7 +25,7 @@ off-topic or tiny:
 
 | Query | Impr. | Pos. | Page Google showed | Note |
 |---|---|---|---|---|
-| sherlock.xyz alternatives | 160 | 7.9 | /vs/sherlock (139), Sherlock alternatives post (21) | sherlock.xyz is a different, unrelated product. 0 clicks is expected; not worth chasing |
+| sherlock.xyz alternatives | 160 | 7.9 | /vs/sherlock (139), Sherlock alternatives post (21) | The query names a .xyz domain, not the Sherlock Project. 0 clicks from 160 impressions says searchers want something else; not worth chasing |
 | "secured consumer services" linkedin | 158 | 7.7 | /breaches/case-files/vtech-2015.html | Off-topic company name match, 0 clicks |
 | osint app for android | 11 | 7.0 | /blog/best-osint-apps-for-android.html (pos 12.2 over all Android queries) | Real, small, nearest win |
 | user recon | 9 | 8.0 | | Brand-adjacent |
@@ -79,14 +79,17 @@ query each). Where those targets actually rank:
 
 2. **Authority, not word count, is the gap.** The sites above us for
    "username search" are small, often newer single-tool sites. What they have
-   that we lack is links: our Search Console shows 8 linking sites. Content
+   that we lack is links: Search Console's Links report showed 8 linking sites on
+   8 Dec 2026. Content
    upgrades on 10 Dec cannot move a page from position 60 to the top 10 on
    their own.
 
 3. **The site is broad but thin per topic.** About 300 sitemap URLs across usernames,
    breaches, Instagram, Discord, WHOIS, DNS, EXIF, privacy, footprint, Audio
-   Twin and comparisons. After the November core update, Google rewards sites
-   that are clearly about one thing. 148 of 511 known URLs are indexed.
+   Twin and comparisons, and 148 of 511 known URLs indexed (Pages report,
+   10 Dec 2026). Hypothesis, not proven: since the November core update, a
+   site this spread out may read to Google as less focused than the
+   single-tool sites above us.
 
 4. **Several targets are not winnable by any small site.** "find my old
    accounts" goes to Google's own help pages, "digital footprint checker" to
@@ -121,13 +124,31 @@ query each). Where those targets actually rank:
 5. **Do not chase** background-check, "find my old accounts" and
    "digital footprint checker" head terms.
 
-## 5. Topics we will not target
+## 5. The topics requested on 10 Dec, and where each one lives
+
+No new pages were added. Section 3 is the reason: 23 pages already split the
+username queries, and another page per phrasing would add competitors, not
+rankings. The 729 queries Search Console reported over 90 days include no
+"accounts linked to my email" searches, so there is no evidence yet that a
+new URL for it would be found.
+
+| Topic | Page that already covers it |
+|---|---|
+| Deep Search by email or username | /deep-search.html |
+| Find an Instagram username | /find/instagram-account |
+| Your breached accounts | /reverse-email-lookup.html and /guides/check-email-data-breach.html |
+| Find your own accounts | /blog/find-your-own-old-accounts.html and /footprint |
+| What is online about you | /digital-footprint-checker.html |
+| Your own or an employee's background check | No page. MyRecon does not run background checks; licensed screening companies hold those records and the top 10 |
+
+## 6. Topics we will not target
 
 Pages about finding an ex's, partner's or girlfriend's accounts, uncovering a
 friend's or partner's secrets, or digging into someone else's background are
 not built. They help people stalk others, and they are the same kind of page
-that Google's spam policies, AdSense and Play policy act against: the earlier
-AdSense rejections came from low-value pages of this shape. Acceptable related
+that Google's spam policies, AdSense and Play policy act against. A batch of
+new pages built to catch query variants would also repeat the pattern behind
+the 17 Nov AdSense rejection (about 75 name-swapped pages). Acceptable related
 topics are about the reader themself: checking whether someone is
 impersonating you, finding your own exposed accounts, and locking down an
 account after a breach.
