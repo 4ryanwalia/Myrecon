@@ -152,6 +152,28 @@
 </section>
 
 <section>
+<h2 id="daily-benchmark">Daily ten-username benchmark</h2>
+<p>A scheduled job checks the same ten usernames on GitHub, GitLab and Hacker News every day at 03:17 UTC, giving 30 username and platform checks per run. Five are long-standing public handles and five are random control names that should not exist on any of the three platforms. The reference answer for each check comes from the platform's official API; failed, blocked or malformed responses are excluded rather than guessed.</p>
+<p>Between <time datetime="2026-09-29">29 September</time> and <time datetime="2026-12-07">7 December 2026</time> the job recorded 68 runs. One pattern holds across them: a plain HTTP 200 status check could not give a definite answer for 1,064 of 2,040 checks, which is why the studies above treat status codes as a weak signal. The reference shares some API evidence with MyRecon's own engine, so this is a regression check that catches breakage, not an independent accuracy audit. <a href="/data/benchmarks.json">Open the benchmark JSON</a>, which lists every run with its tool versions, timings and method notes.</p>
+</section>
+
+<section>
+<h2 id="whatsmyname-replay">WhatsMyName frozen rule replay</h2>
+<p>The WhatsMyName project was archived on <time datetime="2026-11-09">9 November 2026</time>. On 27 November MyRecon replayed each of its 690 active site rules once against the live site, using the rule's own known handle and a random control handle, and classified each response with the rule's own found and missing conditions.</p>
+<p>291 rules (42.2%) still behaved as written, finding the known handle and not the control. For 269 rules neither request could be classified, and 79 found the known handle but could not classify the control. A small number failed with connection errors or timeouts. <a href="/downloads/whatsmyname-rule-replay-2026-11-27.csv">Download the 690-row CSV</a> or read what the result means in <a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a>.</p>
+</section>
+
+<section>
+<h2 id="what-the-data-cannot-show">What these datasets cannot show</h2>
+<ul>
+<li>Who owns an account. Every study measures whether a profile exists, never the person behind it.</li>
+<li>Accuracy on platforms outside the sample. Each study names its platforms; results do not carry over to other sites.</li>
+<li>Later tool versions. Tools and sites both change, so a result describes the recorded versions and dates only.</li>
+<li>Results from other networks. The daily benchmark runs on GitHub's cloud servers, and sites often treat those differently from home connections.</li>
+</ul>
+</section>
+
+<section>
 <h2 id="using-the-evidence">How to use the results in an article or report</h2>
 <ul>
 <li>Link the specific study and its pinned file. Give observation dates, tool versions and the platforms sampled when quoting a result.</li>

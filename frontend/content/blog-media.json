@@ -44,6 +44,12 @@
         "q": "What should you record when an OSINT tool times out or hits a login wall?",
         "a": "Record the exact URL, timestamp, and response state as inconclusive. A blocked request does not prove an account is absent or deleted."
       }
+    ],
+    "stepDetails": [
+      "Write the question as one sentence before you open any tool, for example \"Is this handle on other platforms?\" or \"When was this domain registered?\". The wording decides the data source: handles point to profile checks, past versions of a page point to web archives, a photo points to metadata and reverse image search, and links between sites point to DNS and registration records. If the question needs several of these, split it into several questions and answer them one at a time.",
+      "Pick one tool per question and check what it actually covers before you trust it. Look for the list of sites or sources it checks, whether it runs in your browser or needs an install, and what it does when a site blocks it. A short list of tools you understand well beats a directory of hundreds. Our ranked list explains how we chose and ordered the tools, including where we placed MyRecon and why.",
+      "Every result is a pointer to a page, so open that page yourself. Check the exact address, that the profile or record matches what the tool claimed, and when it was last active. A link that loads a login screen or an error has not confirmed anything. Save the address and the date you looked, because public pages change and a later reader needs to know what you saw.",
+      "Write down what you could not check as carefully as what you found. Note blocked sites, timeouts, pages behind a login and any guess you made to connect two accounts. These notes stop a weak lead from turning into a confident claim later, and they tell you which checks to repeat. An evidence log template makes this quick, with one row per finding and a column for its limits."
     ]
   },
   "best-username-search-tools": {
@@ -90,7 +96,21 @@
       {
         "q": "Can a username checker tell if a handle is available to register?",
         "a": "Not reliably. Reserved names, suspended accounts, and deactivated handles often return unavailable during signup even when no public profile page loads."
+      },
+      {
+        "q": "How many sites should a username search tool check?",
+        "a": "Coverage matters less than how the tool handles each site. A list of thousands of sites helps only if the tool can tell a real profile from an error page on each one. Check the tool's site list against the platforms your question involves, then test those platforms with a handle you control."
+      },
+      {
+        "q": "Is a browser username checker or a command-line tool better?",
+        "a": "Browser checkers need no setup and work on a phone, but they run from the service's servers, which some sites block. Command-line tools such as Sherlock and Maigret run from your own connection and show every request, but need Python and occasional updates. Many people run a browser checker first and use a local tool to recheck unclear results."
       }
+    ],
+    "stepDetails": [
+      "Test any username tool on a handle you own before you rely on it. You already know which platforms that handle exists on, so you can see at once what the tool found, what it missed and what it reported wrongly. Use a second handle you know is unused as a control: a tool that reports many profiles for a name nobody registered is matching error pages, not accounts.",
+      "A result count tells you very little. Open the profile links the tool returned and check each one lands on a real profile with the exact handle, not a search page, a signup form or a \"user not found\" page that still loads normally. Note how many of the reported matches survive this check. That share is a better measure of the tool than the total it advertises.",
+      "Some sites block automated checks, ask visitors to sign in, or answer slowly. A careful tool reports these as unknown instead of found or not found. Treat unknown as a reason to check by hand, not as proof the account does not exist. If a tool never shows any unknowns, it is probably hiding them inside its found or not-found lists.",
+      "Once you trust the results, compare the practical side: whether it runs in the browser or needs Python, how many sites it checks, whether you can export results, how it handles rate limits and what the free tier allows. Pick the tool that fits how often you search and what you do with the results afterwards, not the one with the largest site count."
     ]
   },
   "social-media-osint-tools": {
@@ -138,6 +158,12 @@
         "q": "How do you verify whether two social profiles belong to the same owner?",
         "a": "Look for explicit cross-links published by the owner, such as a verified website linking to both profiles, consistent domain ownership, or official organization directories."
       }
+    ],
+    "stepDetails": [
+      "Start by writing down the exact claim or account you are reviewing and why you are allowed to review it, such as your own accounts, your organisation's brand or a public figure's published statement. A clear scope stops the research drifting into people who are not part of the question, and it tells you which platforms matter and which can be skipped.",
+      "Different tasks need different tools. Profile discovery tools check whether a handle exists on many sites. Search engines with operators find mentions of a name or handle in posts, articles and comments. Image tools check where a photo appeared before and what metadata it carries. Running the right tool for each task gives cleaner results than one broad scan.",
+      "For every finding, save the full address, the date and time you saw it, and whether you saw it signed out or through an account. Take a screenshot if the page could change. Posts get edited and deleted, and a finding without this context is hard to check again or to explain to someone else.",
+      "A matching handle, the same profile photo or a similar bio can all be copied. Before you treat two accounts as the same person, look for a link the owner published themselves, such as a website listing both accounts, or other independent evidence. If you cannot find one, record the connection as possible rather than confirmed."
     ]
   },
   "free-osint-tools-for-beginners": {
@@ -185,6 +211,12 @@
         "q": "How should beginners format a basic OSINT evidence note?",
         "a": "Record the exact query, tool used, UTC date, live destination URL, what was directly visible, and any platforms that blocked or timed out."
       }
+    ],
+    "stepDetails": [
+      "The safest first exercise is one where you already know the answer. Use your own username, email or website and ask a small question such as \"Which platforms show my old handle?\". Because you know the truth, every result teaches you something about how the method behaves, including its mistakes.",
+      "Choose a single method for the first run: a search engine with a site: operator, a browser-based checker, or a documented open-source tool you install locally. Read its instructions and limits first, including how many requests it sends and whether a site's terms allow automated checks. One method understood well is more useful than five run blindly.",
+      "Open each result and compare it with what you know about your own accounts. Note which results were correct, which pointed to someone else with the same name, and which were errors. This comparison is the real lesson: it shows you how often a method gets it wrong before you use it on anything that matters.",
+      "Finish by writing three short lists: what the method confirmed, what it could not check, and what you would do differently next time. Keep the notes with the date and tool version. Over a few exercises these notes become your own guide to which tools you can trust for which questions."
     ]
   },
   "sherlock-vs-maigret-vs-myrecon": {
@@ -211,7 +243,7 @@
     ],
     "uploadDate": "2026-10-07T21:52:06.376Z",
     "overview": [
-      "Sherlock, Maigret, and MyRecon solve the same starting problem—checking where a handle appears across public websites—through very different architectures. Sherlock and Maigret run locally from Python in your terminal with configurable site lists, whereas MyRecon runs directly in the browser or Android app with zero environment setup.",
+      "Sherlock, Maigret, and MyRecon solve the same starting problem: checking where a handle appears across public websites, through very different architectures. Sherlock and Maigret run locally from Python in your terminal with configurable site lists, whereas MyRecon runs directly in the browser or Android app with zero environment setup.",
       "Comparing them fairly requires holding the test handles, platform subset, and capture window constant, because residential IPs, cloud egress IPs, and per-site rate limits produce different inconclusive rates."
     ],
     "pitfalls": [
@@ -232,6 +264,12 @@
         "q": "Why do Sherlock, Maigret, and MyRecon sometimes disagree on the same handle?",
         "a": "Each tool uses different signature rules, timeouts, and network egress paths. Platforms that throttle cloud IPs or alter HTML templates can return found on one tool and unknown on another."
       }
+    ],
+    "stepDetails": [
+      "A fair comparison uses the same handles on every tool. Pick a few handles whose accounts you can confirm, such as your own, plus one handle you know is unused as a control. Limit the comparison to platforms all the tools claim to support, otherwise you are comparing site lists rather than accuracy.",
+      "Write down each tool's version, the date, your network, and any settings such as timeouts or proxy use. Command-line tools like Sherlock and Maigret run from your own connection, while a browser service runs from its servers, and sites treat those differently. Without these notes nobody can repeat your test or explain a difference.",
+      "Open every profile each tool reports and mark it as confirmed, wrong or unknown. Count unknowns separately: a tool that turns blocks into \"not found\" looks cleaner but is less honest. The control handle shows false positives directly, because any profile reported for an unused name is an error.",
+      "One small test describes how the tools behaved on those handles on that day. It cannot prove one tool is more accurate everywhere, because sites change their pages and blocking rules often. Report what you measured, with its date and limits, and repeat it before relying on old results."
     ]
   },
   "osint-tools-for-journalists": {
@@ -279,6 +317,12 @@
         "q": "Should newsrooms disclose limitations of public-source checks?",
         "a": "Yes. Explicitly stating when a profile is unverified, login-gated, or based on public records helps readers distinguish confirmed reporting from open questions."
       }
+    ],
+    "stepDetails": [
+      "Turn the story into a precise claim, for example \"This photo shows the flood in this town on this date\" or \"This account belongs to this official\". Then list the public evidence that would support or contradict it. A precise claim tells you what to look for and makes it obvious when the evidence does not reach the conclusion.",
+      "Look for the earliest and most original version of the material. Use search operators to find first mentions, web archives such as the Wayback Machine to see earlier versions of a page, and reverse image search to find where a photo appeared before. Copies and reposts lose the details you need, such as the uploader, the original caption and the date.",
+      "Compare the date the material was published with the date of the event it is said to show. Check weather, signs, clothing, language and landmarks against the claimed place and time. Old photos and videos are often reshared during new events, so content that looks right can still describe something else.",
+      "Keep a record of each source address, when you checked it, and what it does and does not show. In the story, state only what that evidence supports, and say what could not be verified. Readers and editors can then see where facts end and judgement begins."
     ]
   },
   "instagram-username-search": {
@@ -325,7 +369,25 @@
       {
         "q": "Does checking a public Instagram username notify the account owner?",
         "a": "Viewing a standard public profile URL or running a public handle check does not send a profile-view notification. Viewing Instagram Stories while signed in does reveal your account to the poster."
+      },
+      {
+        "q": "What characters can an Instagram username contain?",
+        "a": "Letters, numbers, full stops and underscores, with no spaces, up to 30 characters. Usernames are not case sensitive, so capital letters in a profile link still lead to the same account."
+      },
+      {
+        "q": "Can I find an Instagram account from a display name?",
+        "a": "Only partly. Instagram search matches display names as well as usernames, but many accounts share a name and anyone can set any display name. Treat a name match as a starting point and confirm the account through its username, bio links and posts."
+      },
+      {
+        "q": "Does Instagram tell someone when I look up their username?",
+        "a": "No. Instagram does not notify people when you search for their username or open their profile. Stories are the exception: the owner can see the list of accounts that viewed each story, so viewing a story while signed in is visible to them."
       }
+    ],
+    "stepDetails": [
+      "Instagram usernames can contain letters, numbers, full stops and underscores, and one changed character points to a different account. Copy the handle exactly as it appears in the profile address, not the display name shown in bold, which anyone can set to anything and which many accounts share.",
+      "Open the profile through the Instagram app or by visiting instagram.com followed by the handle, and check the address bar really shows instagram.com. Look for the handle at the top of the profile and compare it character by character. Lookalike accounts often swap one letter or add an underscore.",
+      "Write down what you saw: a public profile, a private profile, a page asking you to log in, or a page saying the account is not available. Instagram shows the same message for accounts that are deleted, deactivated or restricted, so do not guess which one it is. Note the date, because handles can be changed and reused.",
+      "A matching handle shows a profile exists, not who runs it. Look for proof the owner published, such as the account linked from their own website or from another account they already control. For your own accounts, compare with your account settings. Without that link, treat the match as a lead only."
     ]
   },
   "instagram-osint-public-profile-guide": {
@@ -373,6 +435,12 @@
         "q": "How should you log an inconclusive Instagram profile check?",
         "a": "Note the exact handle checked, the UTC date, the observed response (such as private account, login wall, or unavailable page), and avoid speculating on ownership."
       }
+    ],
+    "stepDetails": [
+      "Decide what public question you are answering before you open the profile, such as whether a business account is genuine or whether an account is impersonating you. Keep the review to what the account shows publicly to anyone, and to purposes you are allowed to pursue, such as protecting yourself or your organisation.",
+      "For each observation, save the profile address, the date and time, and whether you were signed out or viewing as a follower the owner approved. Note the follower and post counts and the bio links as they appeared then. Screenshots help, because Instagram profiles change often and old versions are not archived reliably.",
+      "Write down what the profile actually shows and keep your conclusions in a separate column. A link in the bio to a company website supports a public connection to that company. A similar name, profile photo or posting style does not, because all of them can be copied by impersonators or fan accounts.",
+      "Private posts, stories shared only with close friends, and direct messages are outside public research, and so are tricks to get around those settings. If a question can only be answered by seeing private content, record it as unresolved. Leaving it open is more accurate than filling the gap with a guess."
     ]
   },
   "reverse-username-search": {
@@ -409,7 +477,7 @@
     ],
     "pitfalls": [
       "Running a common first name or short dictionary word as a handle and assuming hundreds of unrelated profiles belong to one person.",
-      "Expecting a reverse username lookup to reveal private email addresses, phone numbers, or home addresses—public handle checks only surface public profile URLs.",
+      "Expecting a reverse username lookup to reveal private email addresses, phone numbers, or home addresses. Public handle checks only surface public profile URLs.",
       "Skipping variations such as underscores, trailing digits, or legacy handles when auditing your own old accounts."
     ],
     "faq": [
@@ -471,7 +539,21 @@
       {
         "q": "How often should you recheck a brand or personal handle across social sites?",
         "a": "Quarterly checks or checks after major product launches help catch dormant forgotten accounts and lookalike impersonation early."
+      },
+      {
+        "q": "Should I use the same username on every platform?",
+        "a": "One handle makes you easier to find, which helps a public brand but also links all your accounts for anyone searching. Many people keep one handle for public work and different handles for personal or hobby accounts. A username search shows how connected your accounts already are."
+      },
+      {
+        "q": "Why does a username checker show a profile I never created?",
+        "a": "Usually someone else registered the same handle, which is common for short or popular names. Less often, the site returns a normal page for missing accounts and the checker misreads it. Open the profile: if the photos, posts and links are not yours, it belongs to someone else."
       }
+    ],
+    "stepDetails": [
+      "Write out every handle you have used, including old ones, variations with numbers or underscores, and gaming or forum names. Use handles you control or are authorised to review rather than guessing names from someone's personal details. A complete list matters more than a long list of tools.",
+      "Run each handle through a username checker that reports the profile address for every site it finds. Keep those addresses in one place, such as a spreadsheet, with the date. A browser search for the handle in quotes can find forums and comment sections that profile checkers do not cover.",
+      "Open each reported profile. Mark it as yours, someone else's or unclear, and treat login walls, blocks and timeouts as unknown rather than not found. Sites that answer every request with a normal page can make a checker report accounts that do not exist, so the source page is the only reliable check.",
+      "Whether a profile exists, who owns it, and whether you can register the name are three separate questions. A checker answers only the first. Ownership needs your own account records or links the owner published, and registration can only be confirmed by trying to sign up on the platform itself."
     ]
   },
   "digital-footprint-checker": {
@@ -518,7 +600,25 @@
       {
         "q": "Does a digital footprint checker find private accounts or hidden databases?",
         "a": "No. Public footprint checkers inspect open web profiles and documented breach disclosures; they cannot access private accounts or non-public databases."
+      },
+      {
+        "q": "How often should I run a digital footprint check?",
+        "a": "Once a year suits most people, plus after events that change what is public about you: a new job, a move, a breach notification, or a post that reached far more people than expected. Keep the previous results so you can see what changed."
+      },
+      {
+        "q": "What should I fix first after a footprint check?",
+        "a": "Start with anything that helps someone reach you or take over an account: your home address, your phone number, and accounts that still use a password you reused elsewhere. Old profiles that only show an old photo or bio can wait."
+      },
+      {
+        "q": "Is a footprint check the same as a breach check?",
+        "a": "No. A footprint check looks for public profiles and pages that mention your handles or details. A breach check looks for your email address in leaked databases. They answer different questions, so a full review uses both: one shows what anyone can see, the other shows what has already leaked."
       }
+    ],
+    "stepDetails": [
+      "Begin with what you can prove: your current and old usernames, email addresses you have used, and accounts you can still sign in to or that appear in your password manager or old emails. These records let you tell your own accounts apart from strangers with similar names when the checker reports its results.",
+      "Open each public page the check finds and read it as a stranger would. Note anything that reaches more people than you intended, such as a phone number, home town, workplace, date of birth or photos of your home. Rank these by risk, putting anything that reveals where you live or how to reset your passwords first.",
+      "For each confirmed account, choose one action: secure it with a new password and two-factor authentication, edit what it shows, make it private, or close it. Use the platform's own settings or deletion page rather than third-party removal services where you can. For accounts you cannot access, most platforms offer a recovery or support route.",
+      "After making changes, open the original page again, signed out, to confirm what is now visible. Search engines and archive sites can keep old copies for some time, so a page that has changed may still appear in results. A checker that no longer finds an account is a good sign, not proof that every copy is gone."
     ]
   },
   "instagram-stalking-and-privacy": {
@@ -549,7 +649,7 @@
       "This guide focuses on actionable protection: documenting specific unwanted messages or comments safely, using Instagram official block, restrict, and reporting controls, and reducing public personal details in your bio, tags, and linked accounts."
     ],
     "pitfalls": [
-      "Installing third-party apps that promise to show profile stalkers or secret viewers—these apps cannot access Instagram view logs and frequently steal account credentials.",
+      "Installing third-party apps that promise to show profile stalkers or secret viewers. These apps cannot access Instagram view logs and frequently steal account credentials.",
       "Engaging with or trying to dox an anonymous account based on a guessed username match, which risks targeting an unrelated bystander.",
       "Leaving public tags, location stickers, or cross-posted handles visible across other platforms while locking down only Instagram."
     ],
@@ -566,6 +666,12 @@
         "q": "Which Instagram settings reduce unwanted contact fastest?",
         "a": "Switch to a private account, limit message requests and story replies to followers, require manual approval for photo tags, remove location tags from current posts, and block or restrict offending accounts."
       }
+    ],
+    "stepDetails": [
+      "Write down what is actually happening: repeated messages, comments, tags, new accounts contacting you after you block one, or people mentioning things you only posted on Instagram. Specific behaviour is what Instagram's reporting tools and, if needed, the police can act on. A username alone does not tell you who is behind an account or why they are contacting you.",
+      "If it is safe to do so, keep screenshots of messages and comments with the date, the account handle and its profile address. Store them somewhere private. Keep the record to the unwanted contact itself rather than investigating the person's friends or family, which can make the situation worse and may not be lawful.",
+      "Instagram lets you block accounts, restrict them so their comments are hidden from others, limit who can message, tag or mention you, and report accounts and messages. Menu names change, so check the current options in Instagram's settings and Help Center. Blocking stops that account, but a person can create another, which is why the other controls matter too.",
+      "Check what your profile shows to people who do not follow you, review old posts for location tags and identifying details, and turn on two-factor authentication. No app or website can show you who viewed your Instagram profile; services that promise this are usually scams after your password or payment."
     ]
   }
 }

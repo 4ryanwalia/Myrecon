@@ -1350,6 +1350,21 @@ const watchBody = `<main id="main" class="container prose discovery-page watch-p
   </section>
 
   <section>
+    <h2 id="seven-tools">The seven tools in the web app</h2>
+    <p>The video shows the main search. The homepage tool has seven tabs, and each one answers a different kind of question:</p>
+    <ul>
+      <li><strong>Username:</strong> checks a handle, or a pasted profile link, across a large list of platforms and adds the avatar and bio to each match so you can compare them. See the <a href="/username-checker.html">username checker</a> for what the results mean.</li>
+      <li><strong>Email:</strong> free and without sign-in. It shows reported breaches for an address and, unless you untick the option, which of more than 60 tested services have an account linked to it. The <a href="/reverse-email-lookup.html">reverse email lookup</a> page explains the limits.</li>
+      <li><strong>Deep Search:</strong> takes a name, handle or exact email and looks across public profiles, indexed mentions and Google reviews. Guests can start a search; viewing the findings needs a signed-in account on an eligible plan.</li>
+      <li><strong>Domain:</strong> registration details from WHOIS and RDAP, DNS records, SPF and DMARC protection, subdomains and the location of the server. The <a href="/whois-lookup.html">WHOIS lookup</a> page covers how to read the dates.</li>
+      <li><strong>DNS:</strong> A, AAAA, MX, NS, TXT, CNAME, SOA and CAA records fetched over DNS-over-HTTPS, plus an email spoofing check. See the <a href="/dns-lookup.html">DNS lookup</a> page for how to read each answer.</li>
+      <li><strong>IP:</strong> approximate location, the network and ASN that own the address, hosting flags and reverse DNS.</li>
+      <li><strong>Password:</strong> checks a password against credentials recovered from breach dumps. The password is hashed in your browser and only the first five characters of the hash are sent, so the password itself never leaves your device.</li>
+    </ul>
+    <p>Most people start with the Username or Email tab on their own details. The domain, DNS and IP tabs are mainly for checking a suspicious link or website, and the <a href="/link-checker.html">link checker</a> combines several of those checks for a single address.</p>
+  </section>
+
+  <section>
     <h2>Try MyRecon after watching</h2>
     <p>Jump directly into the free OSINT investigation workspace:</p>
     <ul>
@@ -1369,7 +1384,7 @@ const watchBody = `<main id="main" class="container prose discovery-page watch-p
   <section>
     <h2>Consent-based self-audits and privacy ethics</h2>
     <p>MyRecon is designed to help you understand and reduce your own public exposure or conduct authorized security reviews. A matching handle is a lead to verify, not proof of identity. Review our <a href="/terms.html">terms of use</a> and <a href="/privacy.html">privacy policy</a>.</p>
-    <p>Updated October 20, 2026. <a href="/pricing">Current plans and limits</a>.</p>
+    <p>Updated December 10, 2026. <a href="/pricing">Current plans and limits</a>.</p>
   </section>
 </main>`;
 
@@ -1382,7 +1397,7 @@ buildDiscoveryPage({
   crumbLabel: 'Product walkthrough',
   questions: watchQuestions,
   bodyHtml: watchBody,
-  modifiedAt: '2026-10-20',
+  modifiedAt: '2026-12-10',
   videoObject: {
     '@type': 'VideoObject',
     '@id': `${site}/watch.html#video`,

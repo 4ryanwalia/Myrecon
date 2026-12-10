@@ -85,6 +85,16 @@
           <li><strong>Make changes at the source.</strong> Save any files you want to keep before closing an account. If you keep it, review recovery details and remove public links you no longer need. Open the public page while signed out to verify what others can see.</li>
         </ol>
         <p>If you are choosing a new name, Handle tryout compares public use across the platforms you select. Confirm registration availability on each platform. For the next step with an account you already own, see <a href="/blog/after-finding-an-old-account.html">how to secure or close an old account</a>.</p>
+        <h2 id="footprint-sources">Where the results come from, and what stays private</h2>
+        <p>Find my forgotten internet asks GitHub, DEV and Hacker News directly from your browser, using each site's public API, without cookies and without telling the site which page sent you. The handle you type for this tool does not pass through MyRecon's servers. Handle tryout works differently: the names go to MyRecon's server, which checks the platforms you selected and returns one result per platform.</p>
+        <p>The scrapbook is saved in your browser's local storage on this device. It is not uploaded or synced, so it will not appear on your phone if you saved it on a laptop, and clearing this site's data in your browser deletes it.</p>
+        <h2 id="footprint-empty-results">Why a search can come back empty</h2>
+        <ul>
+          <li><strong>GitHub's limits.</strong> GitHub allows about 60 API requests an hour from one network without signing in, and fewer for search. After several searches in a row, GitHub may refuse further requests for a while; try again later rather than reading the gap as no account.</li>
+          <li><strong>Renamed handles.</strong> After a GitHub rename, the old name can be registered by someone else. An old handle can therefore lead to a stranger's profile, which is why the walkthrough asks you to compare each result with a project or email you remember.</li>
+          <li><strong>What each site lists.</strong> DEV returns published articles only, not drafts or comments. Hacker News results are stories the handle submitted, taken from its public search index, not comments. GitHub lists repositories the handle owns. Each site returns at most 30 items, and deleted accounts and removed posts do not appear on any of them.</li>
+          <li><strong>The year filter.</strong> On GitHub and Hacker News, adding a year keeps only repositories or stories created that year; DEV ignores it. If you are unsure of the year, leave it empty and sort through the dates instead.</li>
+        </ul>
       </article>
     </main>
   </div><script type="module" src="/assets/footprint/desk.mjs"></script>

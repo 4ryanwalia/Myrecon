@@ -108,6 +108,19 @@
 </table>
 </div>
 </section>
+<section><h2 id="opening-the-files">Opening the files in Excel, Google Sheets or LibreOffice</h2>
+<p>Both CSV templates are UTF-8 text with one header row, so they open in any spreadsheet. In Google Sheets use File, Import, Upload and keep the separator on automatic. In Excel, use Data, From Text/CSV rather than double-clicking the file, and set the file origin to UTF-8 so names with accents or non-Latin scripts are not garbled. LibreOffice Calc asks for the character set when it opens a CSV: choose UTF-8 and a comma separator.</p>
+<p>Dates use the ISO 8601 format (<code>2026-11-15</code>, and UTC times ending in <code>Z</code>), so they sort correctly even as plain text. If your spreadsheet rewrites them in a local format, or drops the leading zero from a phone number or ID, set those columns to Text before pasting data in. The report template is Markdown: it opens in any text editor, previews in editors such as VS Code or Obsidian, and converts to a Word file with <code>pandoc report.md -o report.docx</code>.</p>
+</section>
+<section><h2 id="adapting-the-templates">Adapting the templates to your own work</h2>
+<p>Add new columns at the end instead of renaming or removing the existing ones. Item IDs such as E1 and E2 then still match between the evidence log and the report, and logs from different cases stay comparable. If you need a different confidence scale, define it at the top of the report so readers know what each level means.</p>
+<p>For a team, keep one evidence log per case and fill in the analyst column on every row, so it is clear who captured what. Store the captured files in a folder that only the case team can change, and give each delivered report a version number rather than editing a version someone has already received. For a personal audit, the follow-up date column is the one to keep current: it is what turns a one-off check into a habit.</p>
+</section>
+<section><h2 id="templates-faq">Questions about the templates</h2>
+<p><strong>Can I use them for paid client work?</strong> Yes. Each file carries the licence line "free to use, copy and adapt", which covers client work, training courses and internal procedures.</p>
+<p><strong>Do the templates send anything to MyRecon?</strong> No. They are plain files that you download once and fill in on your own device. Nothing you type into them is uploaded.</p>
+<p><strong>Can I import results from a MyRecon scan?</strong> Copy the profile address, the date and the result for each row by hand. Rows marked unknown in a scan belong in the log as unresolved checks, not as accounts that do not exist.</p>
+</section>
 <section><h2 id="evidence-integrity-and-note-handling">Keeping captures verifiable and private</h2>
 <p>Record every observation with a UTC timestamp, exact source URL, and SHA-256 file hash computed locally (<code>sha256sum</code> on Linux/macOS or <code>Get-FileHash</code> in PowerShell) so saved screenshots or exports remain verifiable over time. Keep <em>not mine</em> and <em>unresolved</em> rows separated from confirmed accounts rather than deleting inconclusive checks.</p>
 <p>All templates and plain-text worksheets run locally on your own device and never upload completed notes to MyRecon. Keep passwords, recovery codes, and government ID numbers out of your spreadsheets, and review <a href="/guides/public-profile-evidence-logging">public-profile evidence logging</a> and <a href="/guides/protect-researcher-notes">protecting researcher notes</a> before archiving files.</p>
