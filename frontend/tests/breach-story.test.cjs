@@ -100,6 +100,18 @@ test('full breach story retains the ending and admits an unknown motive', () => 
   assert.ok(story.how.some(s => s.includes('unauthorised access')));
   assert.deepEqual(story.motive, []);
 });
+test('breach story navigation links only to sections present in the article', () => {
+  const record = { Name: 'ExampleCo', Title: 'ExampleCo', BreachDate: '2026-01-01', PwnCount: 100 };
+  const html = article(record, '', [record], {
+    html: '<h2 id="story">What happened</h2><h2 id="outcome">Outcome</h2><h2 id="story-sources">Sources</h2>',
+    timeline: [],
+  });
+  const navigation = html.match(/<nav class="bx-story-nav"[^>]*>(.*?)<\/nav>/)[1];
+  const fragments = [...navigation.matchAll(/href="#([^"]+)"/g)].map(([, fragment]) => fragment);
+  assert.deepEqual(fragments, ['story', 'outcome', 'bxEmail']);
+  for (const fragment of fragments) assert.ok(html.includes(`id="${fragment}"`));
+});
+
 test('hypothetical extortion risk is not an incident motive', () => {
   const story = caseStory({ body: '<p>The company was breached.</p><h2>Protect yourself</h2><p>Medical detail in circulation invites extortion against people.</p>', vector: 'Unknown' });
   assert.deepEqual(story.motive, []);

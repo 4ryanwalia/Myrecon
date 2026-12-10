@@ -634,6 +634,11 @@ function article(b, editorial, siblings, tale = readStory(b.Name)) {
   const archiveUpdate = archiveUpdates.get(b.Name);
   const indexable = Boolean(tale) || takeWords(editorial) >= MIN_TAKE_WORDS;
   const storyParagraphs = values => values.map(value => `<p>${esc(value)}</p>`).join('\n');
+  const storySections = tale
+    ? [['story', 'What happened'], ['how', 'How'], ['motive', 'Why'], ['outcome', 'What happened next']]
+      .filter(([id]) => tale.html.includes(`<h2 id="${id}">`))
+    : [['story', 'The story'], ['how', 'How it happened'], ['motive', 'The motive'], ['outcome', 'The outcome']];
+  const storyLinks = storySections.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('');
   const sev = severity(b);
   const url = `${SITE}/breaches/${slug(b.Name)}.html`;
   const recordUrl = `https://haveibeenpwned.com/Breach/${encodeURIComponent(b.Name)}`;
@@ -756,7 +761,7 @@ function article(b, editorial, siblings, tale = readStory(b.Name)) {
 
       <!-- Above the fold on purpose. Someone arriving from "was my email in
            the X breach" wants the answer, not a link to it further down. -->
-      <nav class="bx-story-nav" aria-label="In this story">${tale ? `<a href="#story">What happened</a><a href="#how">How</a><a href="#motive">Why</a><a href="#outcome">What happened next</a>` : `<a href="#story">The story</a><a href="#how">How it happened</a><a href="#motive">The motive</a><a href="#outcome">The outcome</a>`}${b.IsSensitive ? "" : `<a href="#bxEmail">Were you part of it?</a>`}</nav>
+      <nav class="bx-story-nav" aria-label="In this story">${storyLinks}${b.IsSensitive ? "" : `<a href="#bxEmail">Were you part of it?</a>`}</nav>
       <!-- Sensitive entries (HIBP IsSensitive: adult sites, political
            correspondence, health-adjacent data) get no lookup. A form that
            answers for any typed address would tell a stranger whether someone
