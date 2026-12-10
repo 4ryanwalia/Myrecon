@@ -1,64 +1,125 @@
 {
   "kind": "target",
   "slug": "hacker-news-profile",
-  "status": "redirected",
-  "title": "Hacker News profile Search by Username | MyRecon",
-  "description": "Look up a public Hacker News profile by username. Check the official source, spot ambiguous matches and understand what MyRecon can verify.",
-  "h1": "Find a public Hacker News profile by username",
-  "focus_keyword": "hacker news profile username lookup",
-  "intro": "Search for a public Hacker News profile using an exact username, then review the candidate at its official source. This guide covers public profile lookup, verification steps and the limits of a matching handle.",
+  "status": "published",
+  "title": "Hacker News Profile Finder by Username | MyRecon",
+  "description": "Find a public Hacker News profile from an exact handle. Compare the profile, submitted stories and comments with a verified example.",
+  "h1": "Find a Hacker News profile by username",
+  "focus_keyword": "Hacker News profile finder",
+  "intro": "Replace the handle in news.ycombinator.com/user?id=jl with the exact Hacker News username. Keep its capitalization. Use the profile's submissions and comments links to review public activity. If the username is one you used before, check it against an old item link or a saved account record before treating it as yours.",
   "sections": [
     {
-      "heading": "What a public Hacker News profile can show",
-      "body": "Use the official page to confirm the account type, current handle, and information the owner chose to publish. The Hacker News profile is a distinct public page type; confirm that the resolved URL actually belongs to that page rather than a similarly named post, group, or search result. A username result is a starting point for a self-audit or authorized review, not a complete record of the person behind an account."
+      "heading": "Open the profile, stories, or comments",
+      "body": "Hacker News has separate pages for the user record, submitted links, and comment threads. Start with the profile if all you have is a handle. A saved story or comment can give you the handle in its author link. Follow the author link from the original item when you already know which public contribution you are looking for.\n\nThe submissions list is useful when you remember a link you posted. The comments list is useful when you remember answering a thread. Open the individual item when the date or wording matters. Check whether the username on that item matches the profile. A link you posted can point to someone else's article, so its destination alone says little about who owns the account.",
+      "table": {
+        "caption": "Official pages for the documented example handle jl",
+        "headers": [
+          "What you want to verify",
+          "Hacker News page",
+          "What to read"
+        ],
+        "rows": [
+          [
+            "Public profile",
+            "news.ycombinator.com/user?id=jl",
+            "The handle and public account details."
+          ],
+          [
+            "Submitted stories",
+            "news.ycombinator.com/submitted?id=jl",
+            "Story titles and their links."
+          ],
+          [
+            "Public comments",
+            "news.ycombinator.com/threads?id=jl",
+            "Comment text and the thread it appears in."
+          ],
+          [
+            "API user record",
+            "hacker-news.firebaseio.com/v0/user/jl.json",
+            "The exact id and available public fields."
+          ]
+        ]
+      },
+      "link": {
+        "href": "https://news.ycombinator.com/user?id=jl",
+        "label": "Open the official example profile"
+      }
     },
     {
-      "heading": "Coverage and limits for Hacker News",
-      "body": "The checked-in MyRecon standard catalogue lists Hacker News. This is a username-level check, not a guarantee that every request will resolve: service changes, rate limits, privacy controls, or temporary blocks can leave a result unknown. A missing or blocked result cannot establish that no account exists. Do not work around login walls, access controls, rate limits, or service restrictions to force a response."
+      "heading": "Why HTTP 200 can still return no user",
+      "body": "Hacker News documents case-sensitive usernames in its public user API. Its user endpoint covers accounts with public comments or story submissions. On December 10, 2026, we checked two spellings from the same documented example. Both requests returned HTTP 200. The lowercase jl returned an object with id jl and a created value corresponding to March 15, 2007 in UTC. The uppercase JL returned JSON null.\n\nRead the response body before marking an API check. An object whose id exactly matches the requested handle supports a public profile match. A JSON null means the API returned no public user record for that exact request. An error, an unreadable body, or an object missing the requested id leaves the check unresolved. If you're checking an old account of your own, use your own account records to verify access even if the public API returns nothing.",
+      "link": {
+        "href": "https://github.com/HackerNews/API#users",
+        "label": "Read the official user API documentation"
+      }
     },
     {
-      "heading": "Verify a candidate before you rely on it",
-      "body": "Open the canonical Hacker News page, note the URL and observation date, and compare one or more independent details that are voluntarily public. A reused or renamed handle, a similarly named profile, a redirect, or a stale search snippet can create a false lead on Hacker News. Open the official destination and compare independent public context before attributing it to anyone. Keep uncertain and unavailable outcomes marked as unknown."
+      "heading": "Check what your own old account exposes",
+      "body": "Start from one username you remember using. Open the profile while signed out in an ordinary browser window. Review any self-description and click one submission or comment you recognize. Use an original bookmark when you have it. Write down the URL, the date you checked it, and what you actually saw.\n\nDecide what you want to change. A profile bio and a public comment are separate records. Changing text on your profile may leave an old contribution visible at its own address. Revisit the exact item in a signed-out window after making any change through the service. Record the outcome only after you can see it. If the item is unavailable, keep that in your notes so you can distinguish an unavailable source from a change you verified.",
+      "link": {
+        "href": "/footprint",
+        "label": "Review an old handle with MyRecon Footprint"
+      }
+    },
+    {
+      "heading": "Read the Hacker News results in the public benchmark",
+      "body": "The MyRecon run on December 10, 2026 checked ten fixed handles against Hacker News. The official API returned matching public user objects for three controls and no public user record for seven. MyRecon returned the same verdicts on those ten observations. You can download the raw run and filter its checks to Hacker News to reproduce the counts.\n\nThis is a fixed sample from one run. It does not estimate an error rate for Hacker News as a whole. The reference API and MyRecon share some source evidence, so agreement shows consistency with the reference for these requests. It cannot establish the identity behind a profile or tell you what a blocked check would have returned. If you reproduce the experiment, record the exact spelling, response class and date alongside the result.",
+      "link": {
+        "href": "/data/benchmarks.json",
+        "label": "Download the public benchmark and source verdicts"
+      }
     }
   ],
   "sources": [
-    "https://news.ycombinator.com/",
-    "https://www.myrecon.xyz/"
+    "https://github.com/HackerNews/API#users",
+    "https://news.ycombinator.com/user?id=jl",
+    "https://news.ycombinator.com/submitted?id=jl",
+    "https://news.ycombinator.com/threads?id=jl",
+    "https://hacker-news.firebaseio.com/v0/user/jl.json",
+    "https://hacker-news.firebaseio.com/v0/user/JL.json",
+    "https://www.myrecon.xyz/data/benchmarks.json"
   ],
-  "reviewed_at": "2026-09-27",
-  "modified_at": "2026-09-30",
-  "reviewer": "Codex editorial pass",
+  "reviewed_at": "2026-12-10",
+  "modified_at": "2026-12-10",
+  "reviewer": "MyRecon editorial",
   "cta": {
-    "label": "Search a public username with MyRecon",
-    "href": "/"
+    "label": "Review an old handle in MyRecon Footprint",
+    "href": "/footprint"
   },
   "faq": [
     {
-      "question": "Can a Hacker News username match prove who owns it?",
-      "answer": "No. Handles can be shared, changed, or reassigned. Open the public profile and look for independent, voluntarily published context before making an attribution; if evidence is inconclusive, leave the match unresolved."
+      "question": "Can I find a Hacker News profile by display name?",
+      "answer": "The public user page and official user API use an exact account handle. If you have a saved public story or comment, follow its author link to find the handle."
     },
     {
-      "question": "Does this find private Hacker News profiles?",
-      "answer": "No. This workflow is limited to supported checks and information available on public pages. Private accounts, login-only material, blocked requests, and hidden membership data are not exposed by a username lookup."
+      "question": "Does capitalization matter for a Hacker News username?",
+      "answer": "Yes for the official user API. In the documented sample we checked, jl returned a user object and JL returned null."
     },
     {
-      "question": "What should I do if a Hacker News result is unavailable?",
-      "answer": "Record the check as unavailable or unknown, then use Hacker News's official search directly if appropriate. A timeout, redirect, or access block is not proof that the profile is absent."
+      "question": "What does null mean on the Hacker News user API?",
+      "answer": "The API returned no public user record for that exact handle. Hacker News documents that its API exposes users with public activity."
+    },
+    {
+      "question": "Can I use a matching username to confirm a person's identity?",
+      "answer": "A matching handle supports an account lead. To verify your own account, check a saved login, original contribution, or account record that you control."
     }
   ],
   "platform": {
     "name": "Hacker News",
     "official_url": "https://news.ycombinator.com/",
-    "public_lookup": "The checked-in MyRecon standard catalogue lists Hacker News. This is a username-level check, not a guarantee that every request will resolve: service changes, rate limits, privacy controls, or temporary blocks can leave a result unknown.",
-    "limitations": "Coverage depends on the current Hacker News interface and supported public checks. Private settings, authentication, rate limits, or technical failures can prevent verification; a missing result is not proof of absence.",
-    "privacy_overview": "A public Hacker News profile can show only the fields its owner and the service make visible, such as a chosen name, image, biography, posts, or outbound links. Private areas and access-controlled content are outside a public lookup.",
-    "false_positive_note": "A reused or renamed handle, a similarly named profile, a redirect, or a stale search snippet can create a false lead on Hacker News. Open the official destination and compare independent public context before attributing it to anyone."
+    "public_lookup": "The public user page accepts an exact handle in its id parameter. Stories and comments each have a separate public list.",
+    "limitations": "The official user API covers accounts with public activity. A failure leaves the result unresolved.",
+    "privacy_overview": "The publicly available fields include handle, creation time, karma, optional biography and public contribution IDs.",
+    "false_positive_note": "The same string on different services can belong to different people. Verify each profile at its source."
   },
   "manual_steps": [
-    "Open https://news.ycombinator.com/ and use its own public profile search or the exact handle URL when the service documents one. Search only a username you own or are authorized to review; this guide does not cover private-account discovery.",
-    "Open the candidate profile page and confirm the destination is a current Hacker News account, not a generic error, unrelated result, or search-engine snippet. Save the canonical URL and the date if you need a reproducible self-audit.",
-    "Compare a separate, voluntarily public clue such as a self-linked site or matching biography before drawing a conclusion. A handle alone can be shared or reassigned, and blocked checks should stay unknown rather than being recorded as a negative."
+    "For a handle you own or are authorized to check, replace jl in the example profile address with the exact spelling, then open the resulting public page.",
+    "Open the submissions or comments list depending on what you remember posting. Check the author shown on the original item and record the item URL if it matters for your own audit.",
+    "If you also check the API, read its body and compare the returned id with what you requested. Keep errors and timeouts unresolved."
   ],
   "scan_trigger": "username",
-  "redirect_to": "/find/"
+  "editorial_review": true,
+  "method": "On December 10, 2026, we checked the official profile, submissions and comments pages for the API documentation’s example account. We fetched the official API for jl and JL, and counted the Hacker News reference and MyRecon verdicts in the December 10 public control run.",
+  "published_at": "2026-12-10"
 }
