@@ -546,19 +546,6 @@ function logoFor(b) {
 // go live as record-derived pages, the "low value content" AdSense rejected
 // (fifth notice, 2026-11-17). They still build for visitors, but noindex.
 const MIN_TAKE_WORDS = 250;
-// Owner's request, 10 Dec 2026: pages Google never indexed and never showed
-// stop asking to be indexed. Rule: live more than four weeks, zero Search
-// Console impressions in the 90 days to 7 Dec, and absent from the indexed
-// list in the Page indexing report. They still build, stay linked from the
-// archive and keep their story; they are just noindex, follow and out of the
-// sitemap. Pages newer than four weeks were left alone to rank. Re-check
-// against Search Console before adding or removing a slug.
-const NOINDEX_NO_IMPRESSIONS = new Set([
-  "addi", "advanceautoparts", "canadiantire", "castlerat", "doublecounter",
-  "harvard", "mckesson", "neogen", "notsocradar", "pdl", "prosper",
-  "sberspasibo", "suno", "synthientcredentialstuffingthreatdata",
-  "synthientstealerlogthreatdata", "tokopedia", "wattpad", "youhack",
-]);
 function takeWords(editorial) {
   return editorial ? String(editorial).replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length : 0;
 }
@@ -645,7 +632,7 @@ function storyTimeline(points) {
 function article(b, editorial, siblings, tale = readStory(b.Name)) {
   const story = breachStory(b, editorial);
   const archiveUpdate = archiveUpdates.get(b.Name);
-  const indexable = (Boolean(tale) || takeWords(editorial) >= MIN_TAKE_WORDS) && !NOINDEX_NO_IMPRESSIONS.has(slug(b.Name));
+  const indexable = Boolean(tale) || takeWords(editorial) >= MIN_TAKE_WORDS;
   const storyParagraphs = values => values.map(value => `<p>${esc(value)}</p>`).join('\n');
   const sev = severity(b);
   const url = `${SITE}/breaches/${slug(b.Name)}.html`;
@@ -1205,4 +1192,4 @@ if (require.main === module) main().catch((err) => {
   process.exit(process.env.MYRECON_REQUIRE_FRESH_BREACHES === "1" || !fs.existsSync(path.join(OUT_DIR, "index.html")) ? 1 : 0);
 });
 
-module.exports = { article, earlierArchiveEntries, index, select, readStory, sanitiseStory, storyTimeline, MIN_TAKE_WORDS, NOINDEX_NO_IMPRESSIONS };
+module.exports = { article, earlierArchiveEntries, index, select, readStory, sanitiseStory, storyTimeline, MIN_TAKE_WORDS };
