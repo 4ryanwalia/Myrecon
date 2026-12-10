@@ -32,3 +32,17 @@ test('domain age bands', () => {
   assert.equal(lc.ageFlag('2010-01-01', now).level, 'ok');
   assert.equal(lc.ageFlag('', now), null);
 });
+test('brand-owned CDN domains are not called fakes', () => {
+  for (const u of ['https://s3.amazonaws.com/x', 'https://lh3.googleusercontent.com/x', 'https://dl.dropboxusercontent.com/x', 'https://www.paypalobjects.com/x', 'https://media.discordapp.net/x', 'https://cdn.akamai.steamstatic.com/x']) {
+    assert.ok(!levels(u).includes('bad'), u);
+  }
+});
+test('free hosting is a warning, and brand lures on it are flagged', () => {
+  const g = lc.analyze('https://google.github.io/styleguide/');
+  assert.equal(g.domain, 'google.github.io');
+  assert.equal(g.shared, 'github.io');
+  assert.equal(g.verdict.level, 'warn');
+  assert.equal(lc.analyze('https://evil.pages.dev/').verdict.level, 'warn');
+  assert.equal(lc.analyze('https://paypal-login.netlify.app/').verdict.level, 'bad');
+  assert.equal(lc.analyze('https://paypa1.web.app/').verdict.level, 'bad');
+});

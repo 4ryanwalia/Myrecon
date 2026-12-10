@@ -27,12 +27,24 @@
     sbi: ['onlinesbi.sbi', 'sbi.co.in'], hdfc: ['hdfcbank.com'], icici: ['icicibank.com'], paytm: ['paytm.com'], spotify: ['spotify.com'],
     roblox: ['roblox.com'], epicgames: ['epicgames.com'], adobe: ['adobe.com'], yahoo: ['yahoo.com'], tiktok: ['tiktok.com'], x: [],
   };
+  // Brands' own file, CDN and API domains, which never match the brand label exactly.
+  const OFFICIAL = new Set(['amazonaws.com', 'amazon-adsystem.com', 'googleusercontent.com', 'googleapis.com', 'googlevideo.com', 'googletagmanager.com', 'googlesyndication.com', 'googleadservices.com', 'googlemail.com', 'dropboxusercontent.com', 'dropboxstatic.com', 'paypalobjects.com', 'discordapp.net', 'steamstatic.com', 'steamusercontent.com', 'microsoftonline.com', 'microsoftstore.com', 'facebookmail.com', 'icloud-content.com', 'appleid.apple.com', 'netflixdnstest1.com', 'spotifycdn.com', 'tiktokcdn.com', 'yahoodns.net', 'adobelogin.com', 'adobestock.com', 'coinbase-api.com']);
+  // Free hosting where anyone can publish a site under the platform's domain.
+  // The site is the label just before the suffix, and WHOIS describes the
+  // platform, not the site, so the age check is skipped for these.
+  const SHARED_HOSTS = ['github.io', 'pages.dev', 'workers.dev', 'netlify.app', 'vercel.app', 'web.app', 'firebaseapp.com', 'herokuapp.com', 'onrender.com', 'glitch.me', 'repl.co', 'azurewebsites.net', 'blogspot.com', 'wixsite.com', 'weebly.com', 'square.site', 'godaddysites.com', 'surge.sh', 'ngrok.io', 'ngrok-free.app', 'fly.dev', 'webflow.io', 'framer.website', 'carrd.co', 'gitbook.io', 'notion.site'];
   const LOOKALIKE = [['0', 'o'], ['1', 'l'], ['3', 'e'], ['5', 's'], ['rn', 'm'], ['vv', 'w']];
   const RISKY_FILES = /\.(exe|scr|msi|bat|cmd|com|pif|vbs|js|jse|wsf|hta|ps1|jar|apk|dmg|pkg|iso|img|zip|rar|7z)$/i;
   const REDIRECT_KEYS = /^(url|u|redirect|redirect_uri|redirect_url|return|returnurl|return_to|next|goto|target|dest|destination|continue|out|link|r)$/i;
   const LURE_WORDS = /(login|log-in|signin|sign-in|verify|verification|account|update|secure|security|wallet|unlock|suspended|confirm|billing|payment|support)/i;
 
+  function sharedHost(host) {
+    return SHARED_HOSTS.find((suffix) => host.endsWith('.' + suffix)) || '';
+  }
+
   function registrable(host) {
+    const shared = sharedHost(host);
+    if (shared) return host.slice(0, -(shared.length + 1)).split('.').pop() + '.' + shared;
     const labels = host.split('.');
     if (labels.length <= 2) return host;
     const lastTwo = labels.slice(-2).join('.');
@@ -85,6 +97,8 @@
     const host = url.hostname.replace(/\.$/, '').toLowerCase();
     const domain = isIp(host) ? host : registrable(host);
     const sub = host === domain ? '' : host.slice(0, -(domain.length + 1));
+    const shared = isIp(host) ? '' : sharedHost(host);
+    const official = OFFICIAL.has(domain);
 
     if (url.username || url.password || /@/.test(p.input.replace(/^[a-z][a-z\d+.-]*:\/\//i, '').split(/[/?#]/)[0])) {
       add('bad', 'Text before an @ hides the real site', 'Browsers ignore everything before the @ in the address. This link really opens ' + host + '.');
@@ -99,16 +113,22 @@
     if (url.protocol === 'http:') add('warn', 'The connection is not encrypted', 'The link uses http, not https, so anything you type on the page could be read on the way.');
     if (url.port && !['80', '443'].includes(url.port)) add('warn', 'The link uses an unusual port (' + url.port + ')', 'Normal websites do not need a port number in the address.');
 
-    if (!isIp(host)) {
+    if (shared) {
+      add('warn', 'The site is on a free hosting service', domain + ' is hosted on ' + shared + ', where anyone can publish a page in minutes. Companies do use these services, so check that their own website links to this address.');
+    }
+    if (!isIp(host) && !official) {
       const domainLabel = domain.split('.')[0];
       const inDomain = brandIn(domainLabel);
-      if (inDomain && !(BRANDS[inDomain.brand] || []).includes(domain) && inDomain.exact) {
+      if (inDomain && shared) {
+        if (inDomain.disguised || LURE_WORDS.test(domainLabel)) add('bad', 'A free-hosting site imitates ' + inDomain.brand, domain + ' uses the name ' + inDomain.brand + ' with a login or security word or swapped characters. Official sign-in pages do not live on free hosting.');
+        else add('warn', 'A free-hosting site uses the name ' + inDomain.brand, 'Some companies publish documentation on ' + shared + ', but so does anyone else. Only trust it if ' + inDomain.brand + '\'s own website links here.');
+      } else if (inDomain && !(BRANDS[inDomain.brand] || []).includes(domain) && inDomain.exact) {
         add('warn', 'Check that ' + domain + ' is ' + inDomain.brand + '\'s own country site', 'Big companies run sites under many country endings, but criminals also register the same name under other endings. Compare it with the address on the company\'s main site.');
       } else if (inDomain && !(BRANDS[inDomain.brand] || []).includes(domain)) {
         add('bad', inDomain.disguised ? 'The domain imitates ' + inDomain.brand + ' with swapped characters' : 'The domain uses the name ' + inDomain.brand + ' but is not its official site',
           'The site that opens is ' + domain + '. Type the company\'s address yourself instead of following this link.');
       }
-      const inSub = sub && brandIn(sub);
+      const inSub = sub && !shared && brandIn(sub);
       if (inSub && !(BRANDS[inSub.brand] || []).includes(domain)) {
         add('bad', 'A brand name sits in front of a different domain', 'The address starts with "' + sub + '", but the site that opens is ' + domain + '. Only the part just before the ending decides who runs the site.');
       }
@@ -130,7 +150,7 @@
     }
     if (url.href.length > 200) add('info', 'The link is unusually long', 'Long links are often tracking links, but they can also hide the important part. Check the domain: ' + domain + '.');
 
-    return { error: null, flags, verdict: verdict(flags), host, domain, url: url.href };
+    return { error: null, flags, verdict: verdict(flags), host, domain, url: url.href, shared };
   }
 
   function verdict(flags) {
@@ -173,7 +193,7 @@
     const v = verdict(all);
     const enc = encodeURIComponent(r.url || '');
     const rep = r.url ? '<h3>Check its reputation</h3><p>These open in a new tab and send the link to that service.</p><ul>'
-      + '<li><a href="https://www.virustotal.com/gui/search/' + enc + '" target="_blank" rel="noopener noreferrer">Scan it on VirusTotal</a> (results from about 70 security vendors)</li>'
+      + '<li><a href="https://www.virustotal.com/gui/search/' + encodeURIComponent(enc) + '" target="_blank" rel="noopener noreferrer">Scan it on VirusTotal</a> (results from about 70 security vendors)</li>'
       + '<li><a href="https://transparencyreport.google.com/safe-browsing/search?url=' + enc + '" target="_blank" rel="noopener noreferrer">Google Safe Browsing site status</a></li>'
       + '<li><a href="https://urlhaus.abuse.ch/browse.php?search=' + encodeURIComponent(r.host) + '" target="_blank" rel="noopener noreferrer">Search URLhaus for known malware links</a></li>'
       + '<li><a href="/whois-lookup.html">Full WHOIS record</a> and <a href="/dns-lookup.html">DNS records</a> for ' + esc(r.domain) + '</li></ul>' : '';
@@ -191,8 +211,12 @@
     const r = analyze(value);
     render(r, null, r.domain && !/^\d|^\[/.test(r.domain) ? 'Checking when ' + r.domain + ' was registered...' : '');
     if (r.error || !r.domain || /^\d|^\[/.test(r.domain)) return;
+    if (r.shared) { render(r, null, 'The registration date was not checked: ' + r.shared + ' belongs to the hosting service, so its age says nothing about this site.'); return; }
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 20000) : null;
     try {
-      const res = await fetch(apiBase + '/api/whois', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ domain: r.domain }), credentials: 'omit' });
+      const res = await fetch(apiBase + '/api/whois', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ domain: r.domain }), credentials: 'omit', signal: controller ? controller.signal : undefined });
+      if (timer) clearTimeout(timer);
       if (mine !== seq) return;
       if (res.status === 429) { render(r, null, 'Too many lookups right now, so the registration date was skipped. Try again in a minute.'); return; }
       const data = res.ok ? await res.json() : null;
@@ -201,6 +225,7 @@
       const age = rec && ageFlag(rec.created);
       render(r, age, age ? '' : 'The registry did not return a registration date for ' + r.domain + '.');
     } catch {
+      if (timer) clearTimeout(timer);
       if (mine === seq) render(r, null, 'The registration date could not be checked right now. The address checks above still apply.');
     }
   }
