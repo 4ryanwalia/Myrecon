@@ -139,7 +139,8 @@ function fit(source, target) {
 
 function anchorText(h1) {
   const text = h1.replace(/^MyRecon(?:'s)?\s+(?!vs\b)/i, '').replace(/\s+by MyRecon$/i, '');
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  // Capitalise only what the prefix strip left lower case; keep "eBay".
+  return text === h1 ? text : text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 function summary(description) {

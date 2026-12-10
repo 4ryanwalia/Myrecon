@@ -89,3 +89,30 @@ Only earn links that a real reader would click. Paid links, link exchanges and P
 11. **Reddit:** answer real questions in r/OSINT, r/privacy, r/Scams and r/OnlineDating (for the date guide) only where a page genuinely answers them. Read each subreddit's self-promotion rules first.
 12. **Journalist requests** (Qwoted, Featured.com, Help a B2B Writer): answer data-breach and online-safety queries as the founder. Quotes in news articles are the strongest links you can get for free.
 13. **Guest articles:** write your own (Dev.to's rules forbid AI-written posts) about the WhatsMyName replay data or the username benchmark, which are original data that other sites cite.
+
+## 9. Second pass (same day): why 170 sitemap pages are not indexed, and the fix
+
+**Measured on all 302 sitemap pages against the Search Console lists (report dated 7 Dec):**
+
+| Signal | Indexed (123) | Crawled, not indexed (137) | Not reported yet (42) |
+|---|---|---|---|
+| Median words in main content | 1,741 | 1,456 | 979 |
+| Median inbound links (all, incl. footer) | 6 | 9 | 6 |
+| Median 5-word overlap with the closest page | 0.17 | 0.06 | 0.10 |
+| **Median in-content links from indexed pages** | **3** | **1** | **1** |
+
+Length, footer links and duplication do **not** separate indexed from unindexed pages. The basics are clean: canonicals match the URL on every page, titles and H1s are unique, no page under 300 words, no orphans, no redirect hops, robots.txt allows everything public, no blocking headers, and Google's own live test renders the content (checked on /reverse-username-lookup.html). URL Inspection shows Google picks each page as its own canonical, so it is not folding sibling pages together. Last crawls were 5-6 Dec, before the 8 Dec upgrades.
+
+The one measurable gap is in-content links from pages Google already indexes: 54 unindexed pages had none. Many unindexed pages had impressions before ~24 Nov, so the core update's sitewide judgment is still the main cause; links help, they do not override it.
+
+**What shipped:** `scripts/link-related-pages.js` adds a "Related pages" block at the end of each indexed page's article. Up to 6 links per page, picked by text similarity, with breach pages kept on breach, password and email topics. 168 of 170 unindexed pages now get 2-3 such links (the breach hub is already linked from every breach page). The first link to a page uses its primary search query from `content/keyword-map.json` (39 pages; the GSC-backed ones use their own top query). No titles were changed.
+
+**Maintenance:**
+- `content/gsc-index-status.json` is a snapshot of the indexed list. Refresh it from a new Search Console export only on purpose: pages that became indexed turn into link sources and stop receiving links. Refresh roughly monthly.
+- New pages become link targets on the second build, because the planner reads the previous `sitemap.xml`.
+- `tests/related-links.test.cjs` checks: no two pages share a keyword-map query, every unindexed page except the hubs gets two or more links, and blocks sit inside `<main>`.
+
+**Search Console steps after deploy (in order):**
+1. Sitemaps: the separate `sitemap.xml` entry shows "Couldn't fetch" since 6 Dec (the live file is valid). Resubmit `sitemap-index.xml`, and remove or resubmit the `sitemap.xml` entry.
+2. Request indexing for about 10 pages a day, highest 90-day impressions first: /blog/instagram-osint-public-profile-guide.html, /username-checker.html, /blog/best-free-osint-tools-for-investigators.html, /blog/account-deletion-vs-deactivation.html, /videos/reverse-username-search.html, /free-osint-tool.html, /vs/sherlock, /blog/instagram-username-search.html, /find/github-profile, /blog/delete-old-online-accounts.html; then /about.html, /reverse-username-lookup.html, /blog/instagram-privacy-self-audit.html, /guides/search-usernames-across-social-platforms, /blog/best-data-breach-checkers.html, /app.html, /blog/best-osint-apps-for-android.html, /blog/best-username-search-tools.html, /developers.html, /blog/best-sherlock-alternatives.html.
+3. Re-export the Pages report after 3-4 weeks and compare with the table above.
