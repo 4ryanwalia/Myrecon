@@ -3027,11 +3027,6 @@
   ],
   "headers": [
     {
-      "source": "/(.*)",
-      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|myrecon-jet\\.vercel\\.app" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
-    },
-    {
       "source": "/",
       "headers": [
         {
@@ -3315,6 +3310,11 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|myrecon-jet\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ],
   "rewrites": [
