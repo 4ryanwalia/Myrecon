@@ -286,11 +286,13 @@ def checkout(uid, key, email=""):
         intent["trial_days"] = TRIAL_DAYS
     store.store.set("web/subscription_attempts/" + binding, intent)
     if provider == "paypal":
+        site_base, brand = paypal.site()
+        pricing = site_base + "/pricing"
         result = paypal._call("POST", "/v1/billing/subscriptions", request_id=binding, json={
             "plan_id": plan_id, "custom_id": binding,
-            "application_context": {"brand_name": "MyRecon", "shipping_preference": "NO_SHIPPING",
-                                    "user_action": "SUBSCRIBE_NOW", "return_url": BASE_URL + "?subscription=return",
-                                    "cancel_url": BASE_URL + "?subscription=cancel"}})
+            "application_context": {"brand_name": brand, "shipping_preference": "NO_SHIPPING",
+                                    "user_action": "SUBSCRIBE_NOW", "return_url": pricing + "?subscription=return",
+                                    "cancel_url": pricing + "?subscription=cancel"}})
     else:
         payload = {"plan_id": plan_id, "total_count": RAZORPAY_TOTAL_COUNT[CATALOG[key]["interval"]], "quantity": 1,
                    "customer_notify": True, "notes": {"binding": binding}}

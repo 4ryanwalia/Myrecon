@@ -25,6 +25,30 @@ _fx_cache = {"until": 0, "rates": {}}
 RETURN_URL = "https://www.myrecon.xyz/pricing.html?paypal=return"
 CANCEL_URL = "https://www.myrecon.xyz/pricing.html?paypal=cancel"
 
+# Two sites share this backend: the original myrecon.xyz and myosintapp.com
+# (the MyOSINT build of the same frontend). A buyer returns to the site they
+# started on. Only these exact origins are honoured; anything else, or no
+# request at all, keeps the original site.
+_SITES = {
+    "https://www.myrecon.xyz": ("https://www.myrecon.xyz", "MyRecon"),
+    "https://myrecon.xyz": ("https://www.myrecon.xyz", "MyRecon"),
+    "https://www.myosintapp.com": ("https://www.myosintapp.com", "MyOSINT"),
+    "https://myosintapp.com": ("https://www.myosintapp.com", "MyOSINT"),
+}
+
+
+def site():
+    """(base URL, brand name) of the site that sent the current request."""
+    try:
+        from flask import has_request_context, request
+        if has_request_context():
+            origin = (request.headers.get("Origin") or "").strip().rstrip("/").lower()
+            if origin in _SITES:
+                return _SITES[origin]
+    except Exception:  # noqa: BLE001 - outside Flask (CLI, tests) keep the default
+        pass
+    return _SITES["https://www.myrecon.xyz"]
+
 
 class PayPalError(Exception):
     pass
@@ -176,13 +200,15 @@ def checkout(uid, currency="USD", quote=None):
     else:
         amount = _quote_amount(uid, currency, quote)
     binding = uuid.uuid4().hex
+    base, brand = site()
     order = _call("POST", "/v2/checkout/orders", request_id=binding, json={
         "intent": "CAPTURE",
         "purchase_units": [{"reference_id": "extended", "custom_id": binding,
-                            "description": "MyRecon Extended Scan Pack: 10 Extended credits",
+                            "description": f"{brand} Extended Scan Pack: 10 Extended credits",
                             "amount": {"currency_code": currency, "value": amount}}],
         "payment_source": {"paypal": {"experience_context": {
-            "return_url": RETURN_URL, "cancel_url": CANCEL_URL,
+            "return_url": base + "/pricing.html?paypal=return",
+            "cancel_url": base + "/pricing.html?paypal=cancel",
             "user_action": "PAY_NOW", "shipping_preference": "NO_SHIPPING"}}},
     })
     order_id = _id(order.get("id"))
