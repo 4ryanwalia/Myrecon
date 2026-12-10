@@ -130,8 +130,6 @@ test('public short links take both slash forms directly to the canonical host', 
     '/teamwork': '/contact.html',
     '/exif-viewer': '/exif-viewer.html',
     '/email-header-analyzer': '/email-header-analyzer.html',
-    '/spotify-audio-twin-finder': '/spotify-audio-twin-finder.html',
-    '/twin': '/spotify-audio-twin-finder.html',
   };
   const sitemap = fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8');
   const hostRedirect = config.redirects.findIndex(rule => rule.has?.some(condition => condition.type === 'host'));
@@ -144,6 +142,18 @@ test('public short links take both slash forms directly to the canonical host', 
       assert.deepEqual(config.redirects[index], { source, destination: canonical, permanent: true });
       assert.ok(!config.rewrites.some(rule => rule.source === source), source);
     }
+  }
+});
+
+test('retired Spotify Audio Twin routes (11 Dec 2026) go straight to the homepage', () => {
+  const posts = ['match-codes', 'not-showing', 'privacy', 'vs-blend'];
+  const sources = ['/twin', '/twin/', '/spotify-audio-twin-finder', '/spotify-audio-twin-finder/', '/spotify-audio-twin-finder.html',
+    ...posts.flatMap(p => [`/blog/spotify-audio-twin-${p}.html`, `/blog/spotify-audio-twin-${p}`])];
+  const sitemap = fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8');
+  assert.ok(!sitemap.includes('spotify-audio-twin'));
+  for (const source of sources) {
+    const rule = config.redirects.find(r => r.source === source);
+    assert.deepEqual(rule, { source, destination: '/', permanent: true });
   }
 });
 

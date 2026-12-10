@@ -68,7 +68,7 @@ test('every unindexed page except hubs gets at least two topical links', () => {
   const { targets, load } = plan();
   const thin = targets.filter(t => t.linkedFrom < 2).map(t => t.urlPath);
   // The breach hub is already linked from every breach page's body.
-  const allowed = new Set(['/breaches/', '/blog/spotify-audio-twin-not-showing.html']);
+  const allowed = new Set(['/breaches/']);
   assert.deepStrictEqual(thin.filter(p => !allowed.has(p)), []);
   for (const [source, links] of load) {
     assert.ok(links.length <= 6, `${source} carries ${links.length} added links`);
