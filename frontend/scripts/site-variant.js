@@ -151,6 +151,11 @@ function main() {
       }).join('\n');
     }
 
+    // Breach pages credit each source-notes update with a commit link to the
+    // MyRecon repository. The new site keeps the date, not the old-brand link.
+    if (ext === '.html') {
+      text = text.replace(/\s*·\s*<a href="https:\/\/github\.com\/4ryanwalia\/Myrecon\/commit\/[0-9a-f]+"[^>]*>View the update<\/a>/g, '');
+    }
     text = swapDomain(text, v);
     text = swapBrand(text, v);
     if (text !== before) { fs.writeFileSync(full, text, 'utf8'); stats.files++; }
