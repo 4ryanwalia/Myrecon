@@ -29,9 +29,7 @@ const ALLOWED_ROOT_FILES = new Set([
 const VERIFY_ONLY = new Set(['index.html']);
 const META_TAG = `<meta name="google-adsense-account" content="${PUB_ID}">`;
 // Promotional or thin pages inside otherwise editorial folders.
-const EXCLUDED = new Set([
-  'guides/myrecon-black-friday-sale-2026.html',
-]);
+const EXCLUDED = new Set([]);
 
 function shouldHaveAdSense(relPath) {
   const norm = relPath.replace(/\\/g, '/');

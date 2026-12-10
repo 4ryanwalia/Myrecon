@@ -16,13 +16,13 @@
   const COPY = {
     intl: {
       monthly: {
-        price: "$3.99", period: "/ month", anchor: "$4.99", discount: "20% OFF", credits: "10 Extended scans per paid month",
-        caption: "Cyber Monday deal (was $4.99/mo)", charge: "Pro continues at $3.99/mo (Cyber Monday rate).",
+        price: "$3.99", period: "/ month", anchor: "", discount: "", credits: "10 Extended scans per paid month",
+        caption: "Billed in US dollars through PayPal", charge: "Pro continues at $3.99/mo.",
         summary: "US$3.99/month", zero: "$0",
       },
       yearly: {
-        price: "$19.99", period: "/ year", anchor: "$39.99", discount: "50% OFF", credits: "120 Extended scans per paid year",
-        caption: "$1.67/month equivalent · $19.99/yr (was $39.99)", charge: "Pro continues at $19.99/yr (Cyber Monday rate).",
+        price: "$19.99", period: "/ year", anchor: "$47.88", discount: "58% OFF", credits: "120 Extended scans per paid year",
+        caption: "$1.67/month equivalent · $19.99/yr vs $47.88 paying monthly", charge: "Pro continues at $19.99/yr.",
         summary: "US$19.99/year", zero: "$0",
       },
     },
@@ -148,10 +148,7 @@
     setText("#pricingHeading", trial ? "Follow more public leads. Try Pro free." : "Follow more public leads with Pro.");
     setText("#pricingIntroCopy", trial ? `Explore Deep Search and 3,000+ platforms for 7 days. Cancel before trial ends to pay ${copy.zero}.` : "Choose your billing period for Deep Search, unlimited Standard scans and Extended scan credits.");
     const inIndia = region() === "in";
-    if ($("#bfCopy")) $("#bfCopy").innerHTML = inIndia
-      ? "<strong>Limited-time drop:</strong> Pro Annually <s>₹3,588</s> <strong>₹1,999/yr</strong> (44% off) &middot; Monthly <strong>₹299/mo</strong>"
-      : "<strong>Limited-time drop:</strong> Pro Monthly <s>$4.99</s> <strong>$3.99/mo</strong> &middot; Annually <s>$39.99</s> <strong>$19.99/yr</strong> (50% off)";
-    setText("#yearlyBadge", inIndia ? "44% OFF" : "50% OFF");
+    setText("#yearlyBadge", inIndia ? "44% OFF" : "58% OFF");
     setText("#freePrice", copy.zero);
     setText("#pricingReassurance", inIndia
       ? "Payment authorization required. Review the price and first charge date at checkout. Razorpay may require a refundable payment-method authorization."
@@ -320,17 +317,6 @@
 
   document.addEventListener("DOMContentLoaded", async () => {
     if (!$("#startBasic")) return;
-    $("#bfTryNow")?.addEventListener("click", (e) => {
-      e.preventDefault();
-      const card = $('[data-plan-card="basic"]');
-      if (card) {
-        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        card.classList.remove("bf-highlight");
-        void card.offsetWidth;
-        card.classList.add("bf-highlight");
-      }
-      $("[data-subscribe]:not([hidden]):not(:disabled)")?.focus({ preventScroll: true });
-    });
     $("#regionSwitch")?.addEventListener("click", () => {
       if (busy) return;
       explicitRegion = region() === "in" ? "intl" : "in";

@@ -214,7 +214,6 @@ test('R2: sitemaps are complete, consistent, non-duplicate, and contain zero noi
 
   // Required new & upgraded routes in sitemap.xml
   const requiredInSitemap = [
-    `${SITE}/guides/myrecon-black-friday-sale-2026`,
     `${SITE}/videos/`,
     `${SITE}/upcoming-osint-tools-2027.html`,
     `${SITE}/badge.html`,
@@ -237,6 +236,8 @@ test('R2: sitemaps are complete, consistent, non-duplicate, and contain zero noi
   const excludedFromSitemap = [
     `${SITE}/compare`,
     `${SITE}/badge`,
+    // The Black Friday / Cyber Monday sale pages were removed after the sale ended.
+    `${SITE}/guides/myrecon-black-friday-sale-2026`,
     `${SITE}/guides/myrecon-black-friday-sale-2026.html`,
   ];
   for (const url of excludedFromSitemap) {

@@ -35,7 +35,7 @@ const SOURCE_CAP = 6;
 // HTML sitemap, prices and dated promotions.
 const NOT_TARGETS = new Set([
   '/privacy.html', '/terms.html', '/cookies.html', '/refunds.html', '/contact.html',
-  '/directory.html', '/pricing', '/guides/myrecon-black-friday-sale-2026',
+  '/directory.html', '/pricing',
 ]);
 const NOT_SOURCES = new Set(['/']); // index.html is restored after the build.
 const STOP = new Set(('the and for are but not you your with this that from have has was were will can its into about more what when which who how than then them they their there these those also only just over such each other some most many much any all our out use used using may one two new get see open check page pages myrecon free').split(' '));
