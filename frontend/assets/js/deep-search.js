@@ -296,14 +296,92 @@
       const rating = typeof row.rating === "number" && row.rating >= 1 && row.rating <= 5 ? `★ ${row.rating} / 5` : "";
       return `<article class="ds-evidence ds-google-review"><span class="ds-chip">Free preview · Google review</span><h3>${googleLink(row.maps_url, title || "Reviewed place")}</h3>${row.address ? `<p class="hint">${esc(row.address)}</p>` : ""}<p class="hint">${esc([rating, row.date_label || row.date].filter(Boolean).join(" · "))}</p><p class="ds-google-text">${esc(row.text || "Rating only; no review text returned.")}</p><p>${googleLink(row.source_url || row.maps_url, "View public source")}</p></article>`;
     }
-    return `<article class="ds-evidence ds-result-card"><span class="ds-chip">Free preview · Public result</span><h3>${link(row.url, title || "Public result")}</h3><p>${esc(row.bio || row.description || row.detail || row.snippet || row.evidence || "This public result was returned by the source.")}</p><p class="hint">${esc(row.source || row.platform || "Public source")} · Review the source before linking identities.</p><p>${link(row.url, "Open public source")}</p></article>`;
+    if (preview.kind === "email_profile" || (row.platform === "Google" && googleHref(row.url))) return googleCard(row, true);
+    return brandCard({ platform: row.platform || "Public result", url: row.url, subtitle: title,
+      status: "Free preview", quote: row.bio || row.description || row.detail || row.snippet || row.evidence,
+      pills: [pill(row.source || row.platform || "Public source")] });
+  }
+  // Only Google Maps pages on google.com pass; anything else renders as text.
+  function googleHref(url) {
+    const href = safeUrl(url);
+    if (!href) return "";
+    const u = new URL(href);
+    return u.protocol === "https:" && !u.port && ["google.com", "www.google.com", "maps.google.com"].includes(u.hostname) && u.pathname.startsWith("/maps/") ? href : "";
   }
   function googleLink(url, label) {
+    const href = googleHref(url);
+    return href ? link(href, label) : esc(label);
+  }
+
+  /* App-style cards (ported from the Android app's Deep Search, 2026-12-11):
+     a brand band, a ringed logo, a status pill, the quote and one full-width
+     "Open on X" button. Colours are the app's PlatformBrand values, constants
+     only, so nothing from a response ever reaches a style attribute. */
+  const BRAND_COLORS = {
+    instagram: ["#F58529", "#DD2A7B", "#8134AF"], x: ["#14171A", "#3A3F45"], pinterest: ["#E60023", "#B8001C"],
+    facebook: ["#1877F2", "#0D5BC6"], youtube: ["#FF0000", "#C40000"], tiktok: ["#25F4EE", "#000000", "#FE2C55"],
+    reddit: ["#FF4500", "#D93A00"], github: ["#24292F", "#57606A"], linkedin: ["#0A66C2", "#084E96"],
+    twitch: ["#9146FF", "#6A2FD1"], spotify: ["#1DB954", "#168D40"], soundcloud: ["#FF7700", "#FF3300"],
+    discord: ["#5865F2", "#3F4BD1"], telegram: ["#2AABEE", "#1E8BC3"], threads: ["#101010", "#404040"],
+    tumblr: ["#36465D", "#243142"], medium: ["#121212", "#3D3D3D"], vimeo: ["#1AB7EA", "#138FB8"],
+    steam: ["#1B2838", "#2A475E"], mastodon: ["#6364FF", "#563ACC"], bluesky: ["#0085FF", "#0060D0"],
+    quora: ["#B92B27", "#8F1F1C"], google: ["#4285F4", "#34A853"], hackernews: ["#FF6600", "#E05A00"],
+    dev: ["#0A0A0A", "#3D3D3D"], keybase: ["#FF6F21", "#33A0FF"], wikidata: ["#990000", "#339966"],
+    orcid: ["#A6CE39", "#7FA12A"], gitlab: ["#FC6D26", "#E24329"], stackoverflow: ["#F48024", "#BCBBBB"],
+    wordpress: ["#21759B", "#135A7A"], gravatar: ["#1E8CBE", "#0F6A94"], snapchat: ["#FFFC00", "#F5D800"],
+    patreon: ["#FF424D", "#D9333D"], behance: ["#1769FF", "#0050D8"], dribbble: ["#EA4C89", "#C32361"],
+  };
+  const BRAND_ALIASES = { twitter: "x", "hacker news": "hackernews", ycombinator: "hackernews", "dev.to": "dev",
+    bsky: "bluesky", youtu: "youtube", "stack overflow": "stackoverflow", "news.ycombinator.com": "hackernews" };
+  function brandKey(platform, url) {
+    const known = (k) => BRAND_COLORS[k] ? k : BRAND_COLORS[BRAND_ALIASES[k]] ? BRAND_ALIASES[k] : "";
+    const p = String(platform || "").toLowerCase().trim();
+    const byName = known(p) || known(p.split(/[\s·(]/)[0]);
+    if (byName) return byName;
     const href = safeUrl(url);
-    if (!href) return esc(label);
-    const u = new URL(href);
-    return u.protocol === "https:" && !u.port && ["google.com", "www.google.com", "maps.google.com"].includes(u.hostname) && u.pathname.startsWith("/maps/")
-      ? link(href, label) : esc(label);
+    if (!href) return "";
+    const host = new URL(href).hostname.replace(/^www\./, "");
+    return known(host) || known(host.split(".").slice(-2, -1)[0] || "");
+  }
+  const luminance = (hex) => { const n = parseInt(hex.slice(1), 16); return (0.2126 * (n >> 16 & 255) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255; };
+  function brandStyle(key) {
+    const c = BRAND_COLORS[key];
+    if (!c) return "";
+    const average = c.reduce((sum, hex) => sum + luminance(hex), 0) / c.length;
+    // Near-black brands (X, GitHub, Threads) would vanish in dark mode, so
+    // their accent follows the text colour, as in the app.
+    const accent = luminance(c[0]) < 0.2 ? "var(--text)" : c[0];
+    return ` style="--brand-grad:linear-gradient(90deg,${c.join(",")});--brand-accent:${accent};--brand-on:${average > 0.6 ? "#111214" : "#fff"}"`;
+  }
+  const pill = (text, tone = "") => text ? `<span class="ds-pill${tone ? ` is-${tone}` : ""}">${esc(text)}</span>` : "";
+  function brandCard({ platform, url, subtitle = "", status = "Found", quote = "", pills = [], extra = "", action = "" }) {
+    const href = safeUrl(url), key = brandKey(platform, href);
+    const host = href ? new URL(href).hostname.replace(/^www\./, "") : "";
+    const shortUrl = href ? href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : "";
+    const name = platform || host || "Public source";
+    const face = host
+      ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&amp;sz=64" alt="${esc(name)} logo" width="32" height="32" loading="lazy" referrerpolicy="no-referrer">`
+      : `<span aria-hidden="true">${esc(name.slice(0, 1).toUpperCase())}</span>`;
+    const text = String(quote || "").trim();
+    return `<article class="ds-evidence ds-brand-card"${brandStyle(key)}><div class="ds-brand-band" aria-hidden="true"></div>` +
+      `<div class="ds-brand-head"><span class="ds-brand-avatar">${face}</span><div class="ds-brand-meta"><div class="ds-brand-title"><h3>${esc(name)}</h3>${pill(status, "ok")}</div>` +
+      `${subtitle ? `<p class="ds-brand-sub">${esc(subtitle)}</p>` : ""}${shortUrl ? `<p class="ds-brand-url">${esc(shortUrl)}</p>` : ""}</div></div>` +
+      `${text ? `<blockquote class="ds-brand-quote">“${esc(text.length > 400 ? text.slice(0, 400) + "…" : text)}”</blockquote>` : ""}` +
+      `${pills.filter(Boolean).length ? `<div class="ds-pills">${pills.join("")}</div>` : ""}${extra}` +
+      `${href ? `<a class="ds-brand-open" href="${esc(href)}" target="_blank" rel="noopener noreferrer nofollow">${esc(action || `Open on ${name}`)} <span aria-hidden="true">↗</span></a>` : ""}</article>`;
+  }
+  // "What we found": one tile per public account, so the next step is a click.
+  function foundTiles(rows) {
+    const seen = new Set(), tiles = [];
+    for (const row of rows) {
+      const href = safeUrl(row.url), key = (row.platform || "").toLowerCase();
+      if (!href || seen.has(key)) continue;
+      seen.add(key);
+      const host = new URL(href).hostname.replace(/^www\./, "");
+      tiles.push(`<a class="ds-found-tile" href="${esc(href)}" target="_blank" rel="noopener noreferrer nofollow"${brandStyle(brandKey(row.platform, href))}><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span><strong>${esc(row.platform || host)}</strong><small>${esc(row.label || host)}</small></span><b>Open →</b></a>`);
+      if (tiles.length === 6) break;
+    }
+    return tiles.length ? `<section class="ds-found"><h2 class="ds-found-title">What we found</h2><div class="ds-found-grid">${tiles.join("")}</div></section>` : "";
   }
   function googlePhotoUrl(url) {
     const href = safeUrl(url);
@@ -333,31 +411,56 @@
     const sourceUrl = photos[0]?.source_url || (profile.fields?.ID ? `https://www.google.com/maps/contrib/${profile.fields.ID}/photos` : "");
     return `<section class="ds-google-photos-block"><h4>${esc(label)}</h4><p class="hint">${esc(reason)}</p>${items ? `<ul class="ds-google-photos">${items}</ul>` : `<p class="hint">No public photo records were returned. This does not establish that the contributor has never shared a photo.</p>`}${sourceUrl ? `<p>${googleLink(sourceUrl, "View all public photos on Google Maps")}</p>` : ""}</section>`;
   }
+  function reviewRow(review) {
+    const rating = typeof review.rating === "number" && Number.isFinite(review.rating) && review.rating >= 1 && review.rating <= 5 ? review.rating : null;
+    const date = [...new Set([review.date_label, review.date].filter(Boolean))].join(" · ");
+    return `<li class="ds-google-review"><h4>${googleLink(review.maps_url, review.name || "Reviewed place")}</h4>${review.address ? `<p class="hint">${esc(review.address)}</p>` : ""}<div class="ds-links">${rating !== null ? `<span class="ds-google-rating" aria-label="${rating} out of 5 stars">★ ${rating} / 5</span>` : ""}${date ? `<span class="hint">${esc(date)}</span>` : ""}</div>${review.text ? `<p class="ds-google-text">${esc(review.text)}</p>` : `<p class="hint">Rating only; no review text returned.</p>`}${review.owner_reply ? `<div class="ds-google-reply"><strong>Reply from the owner</strong>${review.owner_reply_date ? `<span class="hint"> · ${esc(review.owner_reply_date)}</span>` : ""}<p class="ds-google-text">${esc(review.owner_reply)}</p></div>` : ""}<p>${googleLink(review.source_url, "View public source")}</p></li>`;
+  }
+  // The Google Maps contributor card, built like the app's (2026-12-10): one
+  // clear action. Google stopped letting other sites load a contributor's
+  // review list (Dec 2026), so the button opens their reviews on Google Maps.
+  function googleCard(profile, preview = false) {
+    const id = String(profile.fields?.ID || profile.review_coverage?.contributor_id || "");
+    const reviewsUrl = googleHref(/^\d{15,25}$/.test(id) ? `https://www.google.com/maps/contrib/${id}/reviews` : profile.url);
+    const avatar = googlePhotoUrl(profile.avatar_url);
+    const reviews = Array.isArray(profile.reviews) ? profile.reviews : [];
+    const reported = count(profile.stats?.Reviews ?? profile.review_coverage?.total_reported);
+    const total = reported || reviews.length;
+    const name = profile.display_name || "Google profile";
+    const face = avatar
+      ? `<img src="${esc(avatar)}" alt="" width="58" height="58" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+      : `<span class="ds-google-g" aria-hidden="true">G</span>`;
+    const pills = [pill("Account found", "ok"), total ? pill(`${total} review${total === 1 ? "" : "s"}`, "blue") : "", preview ? pill("Free preview") : ""].join("");
+    const list = reviews.length ? `<ul class="ds-google-reviews">${reviews.slice(0, 2).map(reviewRow).join("")}</ul>` +
+      (reviews.length > 2 ? `<details class="ds-connection-details"><summary>Show ${reviews.length - 2} more reviews</summary><ul class="ds-google-reviews">${reviews.slice(2).map(reviewRow).join("")}</ul></details>` : "") : "";
+    const photos = (Array.isArray(profile.photos) ? profile.photos : []).some((photo) => googlePhotoUrl(photo?.image_url)) ? googlePhotos(profile) : "";
+    const stats = Object.entries(profile.stats || {}).filter(([, value]) => count(value) !== null).map(([key, value]) => `<span class="ds-chip">${esc(key)}: ${value}</span>`).join(" ");
+    const coverage = profile.review_coverage || {};
+    const how = [
+      id ? `<p class="hint">Google ID: <span class="mono">${esc(id)}</span></p>` : "",
+      `<p class="hint">${esc(profile.evidence || "Returned by the exact-email Google lookup. Review the original source before linking identities.")}</p>`,
+      stats ? `<div class="ds-links">${stats}</div>` : "",
+      !reviews.length ? `<p class="hint">Google no longer lets other sites load a contributor's review list, so the reviews open on Google Maps.${coverage.reason ? ` ${esc(coverage.reason)}` : ""}</p>` : "",
+      `<p class="hint">Source: ${esc(profile.review_source || coverage.source || profile.source || "Google public contributions")}</p>`,
+    ].join("");
+    return `<article class="ds-evidence ds-google-card"><div class="ds-google-band" aria-hidden="true"></div>` +
+      `<div class="ds-brand-head"><span class="ds-google-avatar">${face}</span><div class="ds-brand-meta"><h3>${esc(name)}</h3><p class="ds-brand-sub">Google Maps contributor</p><div class="ds-pills">${pills}</div></div></div>` +
+      (window.MyReconMatchChoices?.controls(profile.url) || "") + list + photos +
+      (reviewsUrl ? `<a class="ds-google-open" href="${esc(reviewsUrl)}" target="_blank" rel="noopener noreferrer nofollow">See their reviews on Google Maps <span aria-hidden="true">↗</span></a>` : "") +
+      `<details class="ds-connection-details ds-how"><summary>How we found this</summary>${how}</details></article>`;
+  }
   function googleProfiles(data, live) {
     const lookup = data.google_public_profiles || {};
     const profiles = Array.isArray(lookup.profiles) ? lookup.profiles : [];
     const sources = Array.isArray(lookup.sources) ? lookup.sources : [];
     const status = lookup.status || (live ? "pending" : "unavailable"), [label, message] = googleState(status);
-    const cards = profiles.map((profile) => {
-      const reviews = Array.isArray(profile.reviews) ? profile.reviews : [], coverage = profile.review_coverage || {};
-      const reported = count(coverage.total_reported), limited = coverage.limited !== false || coverage.status === "partial";
-      const coverageReason = ["no_match", "not_found"].includes(coverage.status)
-        ? "The configured source returned no public reviews for this contributor."
-        : coverage.reason || googleState(coverage.status)[1];
-      const coverageLabel = `${reviews.length} reviews returned${reported !== null ? ` · ${reported} reported by source` : ""}`;
-      const reviewRows = reviews.map((review) => {
-        const rating = typeof review.rating === "number" && Number.isFinite(review.rating) && review.rating >= 1 && review.rating <= 5 ? review.rating : null;
-        const date = [...new Set([review.date_label, review.date].filter(Boolean))].join(" · ");
-        return `<li class="ds-google-review"><h4>${googleLink(review.maps_url, review.name || "Reviewed place")}</h4>${review.address ? `<p class="hint">${esc(review.address)}</p>` : ""}<div class="ds-links">${rating !== null ? `<span class="ds-google-rating" aria-label="${rating} out of 5 stars">★ ${rating} / 5</span>` : ""}${date ? `<span class="hint">${esc(date)}</span>` : ""}</div>${review.text ? `<p class="ds-google-text">${esc(review.text)}</p>` : `<p class="hint">Rating only; no review text returned.</p>`}${review.owner_reply ? `<div class="ds-google-reply"><strong>Reply from the owner</strong>${review.owner_reply_date ? `<span class="hint"> · ${esc(review.owner_reply_date)}</span>` : ""}<p class="ds-google-text">${esc(review.owner_reply)}</p></div>` : ""}<p>${googleLink(review.source_url, "View public source")}</p></li>`;
-      }).join("");
-      const stats = Object.entries(profile.stats || {}).filter(([, value]) => count(value) !== null).map(([key, value]) => `<span class="ds-chip">${esc(key)} reported: ${value}</span>`).join(" ");
-      return `<article class="ds-evidence ds-google-profile"><h3>${googleLink(profile.url, profile.display_name || "Google contributor profile")}</h3>${window.MyReconMatchChoices?.controls(profile.url) || ""}<p class="hint">${esc(profile.evidence || "Returned by the exact-email Google lookup. Review the original source before linking identities.")}</p>${stats ? `<div class="ds-links">${stats}</div>` : ""}<div class="ds-google-coverage"><strong>${esc(coverageLabel)}</strong><p>${esc(coverageReason)}</p>${limited ? `<p class="hint">Partial collection. Returned reviews may be capped, filtered or unavailable; they are not a complete activity history.</p>` : ""}</div>${reviews.length ? `<ul class="ds-google-reviews">${reviewRows}</ul>` : `<p class="hint">No public review records were returned. This does not establish that the contributor has never reviewed a place.</p>`}${googlePhotos(profile)}${count(profile.stats?.Answers) ? `<p class="hint">${esc(`${profile.stats.Answers} answers reported. Google does not return answer text with the public profile, so only the count is shown.`)}</p>` : ""}<p class="hint">${esc(profile.review_source || coverage.source || profile.source || "Google public contributions")}</p></article>`;
-    }).join("");
     const checks = sources.length ? `<div class="ds-source-checks">${sources.map((source) => {
       const [sourceLabel, sourceMessage] = googleSourceState(source.status, source.name);
       return `<div><span>${esc(source.name || source.provider || "Google source")}</span><span class="ds-chip">${esc(sourceLabel)}</span></div><p class="hint">${esc(sourceMessage)}</p>`;
     }).join("")}</div>` : "";
-    return block("Google Maps contributor, reviews & photos", "Exact-email public Google research. Only public contributor data, reviews and photos returned by the source are shown.", `<p class="ds-google-status" role="status"><span class="ds-chip">${esc(label)}</span> ${esc(message)}</p>${cards}${checks}`);
+    if (profiles.length) return block("Google Maps reviews", "The public Google Maps profile behind this exact email.",
+      profiles.map((profile) => googleCard(profile)).join("") + (checks ? `<details class="ds-connection-details"><summary>Source status</summary>${checks}</details>` : ""));
+    return block("Google Maps reviews", "Exact-email public Google research. Only public contributor data returned by the source is shown.", `<p class="ds-google-status" role="status"><span class="ds-chip">${esc(label)}</span> ${esc(message)}</p>${checks}`);
   }
   function render(data, live = false) {
     if (isLocked(data)) { saveGuestReport(data, live); renderLocked(data, live); return; }
@@ -368,16 +471,25 @@
     const google = data.google_public_profiles || {}, googleRows = Array.isArray(google.profiles) ? google.profiles : [];
     const reviewCount = googleRows.reduce((n, profile) => n + (Array.isArray(profile.reviews) ? profile.reviews.length : 0), 0);
     const photoCount = googleRows.reduce((n, profile) => n + (Array.isArray(profile.photos) ? profile.photos.filter((photo) => googlePhotoUrl(photo?.image_url)).length : 0), 0);
-    const summary = emailMode ? `${googleRows.length} public Google profiles · ${reviewCount} reviews${photoCount ? ` · ${photoCount} photos` : ""} returned${live ? " so far" : ""}` : `${activity.length} public accounts · ${accounts.length + people.length} name candidates · ${pages} indexed pages`;
+    const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+    const reportedReviews = googleRows.reduce((n, profile) => n + (count(profile.stats?.Reviews ?? profile.review_coverage?.total_reported) || 0), 0);
+    const summary = emailMode ? [plural(googleRows.length, "Google profile"), Math.max(reviewCount, reportedReviews) ? plural(Math.max(reviewCount, reportedReviews), "review") : "", photoCount ? plural(photoCount, "photo") : ""].filter(Boolean).join(" · ") + ` found${live ? " so far" : ""}` : `${plural(activity.length, "public account")} · ${plural(accounts.length + people.length, "name candidate")} · ${plural(pages, "indexed page")}`;
     const out = [`<div class="ds-summary"><div><span class="ds-chip">${emailMode ? "Email" : data.mode === "name" ? "Name" : "Handle"} search${live ? " · live" : ""}</span><h2>${esc(data.subject)}</h2>${data.context ? `<p>Context: ${esc(data.context)}</p>` : ""}</div><p>${esc(summary)}</p></div>`];
+    if (!emailMode && activity.length) out.push(foundTiles(activity.map((a) => ({ platform: a.platform, url: a.url, label: a.handle ? `@${a.handle}` : a.display_name }))));
     if (emailMode || data.google_public_profiles) out.push(googleProfiles(data, live));
     if (people.length) out.push(block("Public figure records", "Wikidata candidates. Check each record's description before making a connection.", people.map((p) =>
       `<article class="ds-evidence"><h3>${link(p.url, p.name)}</h3>${window.MyReconMatchChoices?.controls(p.url) || ""}<p>${esc(p.description)}</p><div class="ds-links">${Object.entries(p.facts || {}).map(([k, v]) => `<span class="ds-chip">${esc(k)}: ${esc(v)}</span>`).join(" ")}</div><div class="ds-links">${(p.links || []).map((l) => link(l.url, l.label)).join(" ")}</div><p class="hint">${esc(p.source)} · candidate</p></article>`).join("")));
     if (accounts.length) out.push(block("Name matches", "Records carrying this name. A shared name does not confirm identity.", accounts.map((a) =>
-      `<article class="ds-evidence"><h3>${link(a.url, a.platform + " · " + (a.handle || data.subject))}</h3>${window.MyReconMatchChoices?.controls(a.url) || ""}<p>${esc(a.detail)}</p><p class="hint">${esc(a.source)} · candidate</p></article>`).join("")));
+      brandCard({ platform: a.platform, url: a.url, subtitle: a.handle || data.subject, status: "Candidate", quote: a.detail,
+        pills: [pill(a.source)], extra: window.MyReconMatchChoices?.controls(a.url) || "" })).join("")));
     if (activity.length) out.push(block("Public accounts & recent activity", "Each account was returned by its platform. Accounts using the same handle may belong to different people.", activity.map((a) => {
       const posts = a.posts || [];
-      return `<article class="ds-evidence"><h3>${link(a.url, a.platform + " · " + a.handle)}</h3>${window.MyReconMatchChoices?.controls(a.url) || ""}${a.display_name ? `<p><strong>${esc(a.display_name)}</strong></p>` : ""}<p>${esc(a.bio || "")}</p><div class="ds-links">${Object.entries(a.stats || {}).filter(([, v]) => v != null).map(([k, v]) => `<span class="ds-chip">${esc(k)}: ${esc(v)}</span>`).join(" ")}${a.since ? `<span class="ds-chip">Since ${esc(a.since)}</span>` : ""}</div><p class="hint">Source: ${esc(a.source)}</p>${posts.length ? `<ul class="ds-posts">${posts.map((p) => `<li><p>${esc(p.text)}</p><span class="hint">${esc([p.context, p.date].filter(Boolean).join(" · "))}</span> ${link(p.url, "View source")}</li>`).join("")}</ul>` : ""}${a.activity_available === false ? `<p class="hint">The account responded, but its recent activity could not be checked.</p>` : !posts.length ? `<p class="hint">No recent public posts were returned by this source.</p>` : ""}</article>`;
+      const extra = (window.MyReconMatchChoices?.controls(a.url) || "") +
+        (posts.length ? `<ul class="ds-posts">${posts.map((p) => `<li><p>${esc(p.text)}</p><span class="hint">${esc([p.context, p.date].filter(Boolean).join(" · "))}</span> ${link(p.url, "View source")}</li>`).join("")}</ul>` : "") +
+        (a.activity_available === false ? `<p class="hint">The account responded, but its recent activity could not be checked.</p>` : !posts.length ? `<p class="hint">No recent public posts were returned by this source.</p>` : "") +
+        `<p class="hint">Source: ${esc(a.source)}</p>`;
+      return brandCard({ platform: a.platform, url: a.url, subtitle: [a.display_name, a.handle ? `@${a.handle}` : ""].filter(Boolean).join(" · "),
+        quote: a.bio, extra, pills: [...Object.entries(a.stats || {}).filter(([, v]) => v != null).map(([k, v]) => pill(`${k}: ${v}`)), a.since ? pill(`Since ${a.since}`) : ""] });
     }).join("")));
     if (!emailMode) out.push(linkedProfiles(data, live));
     if (data.owner_links?.length) out.push(block("Links declared by account owners", "These links were published on the source profile. They are owner statements, not independently confirmed identities.", data.owner_links.map((l) =>
@@ -390,7 +502,9 @@
       const domain = Object.keys(brands).find(d => host === d || host.endsWith("." + d));
       const platform = brands[domain] || host;
       const kind = h.profile ? "profile" : platform === "Instagram" && url.pathname.startsWith("/p/") ? "post" : platform === "Instagram" && url.pathname.startsWith("/reel/") ? "reel" : platform === "Reddit" && url.pathname.includes("/comments/") ? "discussion" : "page";
-      return `<article class="ds-evidence ds-result-card"><div class="ds-result-heading"><img class="ds-platform-logo" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&amp;sz=64" alt="${esc(platform)} logo" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><div><span class="hint">${esc(platform)} · ${kind}</span><h3>${esc(h.title || host)}</h3></div></div><p>${esc(h.snippet || "Open the original page to read this result.")}</p><p class="hint">Search preview · ${esc(host)}</p><div class="ds-result-action">${link(h.url, `Open ${platform} ${kind}`)}</div>${window.MyReconMatchChoices?.controls(h.url) || ""}${h.matches_context ? `<span class="ds-chip">Matches context</span>` : ""}</article>`;
+      return brandCard({ platform, url: h.url, subtitle: h.title || host, status: kind.charAt(0).toUpperCase() + kind.slice(1),
+        quote: h.snippet || "Open the original page to read this result.", action: `Open ${platform} ${kind}`,
+        pills: [pill("Search preview"), h.matches_context ? pill("Matches context", "ok") : ""], extra: window.MyReconMatchChoices?.controls(h.url) || "" });
     }).join("")));
     if (!live) {
       if (!emailMode && !activity.length && !accounts.length && !people.length && !pages && !data.connections?.length) out.push(`<div class="ds-panel"><p>No public results were returned. Review source availability or try again later; this does not prove that no account or record exists.</p></div>`);
