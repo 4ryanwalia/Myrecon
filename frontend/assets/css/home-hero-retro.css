@@ -124,3 +124,19 @@
 @media (max-width: 380px) {
   .home-page .hero-copy h1 .hero-h1-kicker { font-size: .66rem; margin-bottom: 12px; }
 }
+
+/* Skip layout for offscreen homepage sections on narrow screens. Reserve
+   their typical mobile heights, then remember each actual rendered height. */
+@media screen and (max-width: 767px) {
+  .home-page main > section.section {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--section-content-height, 490px);
+  }
+  .home-page :is(#example-investigation, #username-search-guide) {
+    --section-content-height: 930px;
+  }
+  .home-page #benchmarks { --section-content-height: 620px; }
+  .home-page #changelog { --section-content-height: 570px; }
+  .home-page #compare-username-tools { --section-content-height: 690px; }
+  .home-page #faq { --section-content-height: 420px; }
+}
