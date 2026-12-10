@@ -48,7 +48,7 @@
 <h2>Platform-specific search recipes for login-walled social networks</h2>
 <p>When a platform returns a login gate during an automated sweep, targeted search queries often reveal whether a public profile or bio snippet is indexed in search results:</p>
 <ul>
-  <li><strong>Instagram public profiles and mentions:</strong> Run <code>site:instagram.com "exacthandle"</code> and <code>site:instagram.com inurl:exacthandle</code>. Remember that Google Dorking cannot unlock private Instagram posts or hidden follower lists; it only shows pages Instagram permits search engines to index. See our <a href="/find/instagram-account">Instagram username lookup guide</a> and <a href="/field-guide/instagram-privacy-check-by-username.html">Instagram privacy self-audit</a>.</li>
+  <li><strong>Instagram public profiles and mentions:</strong> Run <code>site:instagram.com "exacthandle"</code> and <code>site:instagram.com inurl:exacthandle</code>. Remember that Google Dorking cannot unlock private Instagram posts or hidden follower lists; it only shows pages Instagram permits search engines to index. See our <a href="/find/instagram-account">Instagram username lookup guide</a> and <a href="/blog/instagram-privacy-self-audit.html">Instagram privacy self-audit</a>.</li>
   <li><strong>GitHub commits, bios, and gists:</strong> Run <code>site:github.com "exacthandle"</code> alongside <code>site:gist.github.com "exacthandle"</code> to catch public code snippets and documentation profiles. See our <a href="/find/github-profile">GitHub profile lookup guide</a>.</li>
   <li><strong>Reddit user pages and archived mentions:</strong> Run <code>site:reddit.com/user/ "exacthandle"</code> to find profile pages, then <code>site:reddit.com "u/exacthandle"</code> to spot third-party mentions even if the user later deleted posts.</li>
   <li><strong>Cross-platform discovery without one target site:</strong> Run <code>"exacthandle" (bio OR profile OR portfolio OR github OR instagram)</code> to surface link-in-bio hubs, speaker pages, and developer portfolios across the open web.</li>
@@ -58,7 +58,7 @@
 <ol>
   <li><strong>Run a baseline handle sweep:</strong> Enter your primary and legacy handles into the <a href="/username-checker.html">MyRecon username checker</a> to capture live public profile URLs across supported platforms.</li>
   <li><strong>Run a clean exclusion dork:</strong> Search <code>"yourhandle" -site:yourmaindomain.com</code> in a signed-out browser window to spot old forum posts, speaker bios, and scraper directories that do not appear in standard username checkers.</li>
-  <li><strong>Open every live URL before acting:</strong> Search snippets frequently stitch unrelated lines together with ellipses. Always click through to the live destination page and log the UTC date. See <a href="/field-guide/what-search-snippets-can-leave-out.html">what search snippets can leave out</a>.</li>
+  <li><strong>Open every live URL before acting:</strong> Search snippets frequently stitch unrelated lines together with ellipses. Always click through to the live destination page and log the UTC date. See <a href="/guides/search-operators-osint.html">what search snippets can leave out</a>.</li>
   <li><strong>Prioritize cleanup:</strong> Close or lock down confirmed dormant accounts using official platform settings, then follow our <a href="/blog/delete-old-online-accounts.html">guide to deleting old online accounts safely</a>.</li>
 </ol>
 

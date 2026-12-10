@@ -116,6 +116,11 @@ function buildDiscoveryPage({ title, description, keywords, url, outFileName, cr
     html = html.replace(/<\/body>/i, '  <script src="/assets/js/email-header-analyzer.js" defer></script>\n</body>');
   }
 
+  if (/id="link-form"/.test(bodyHtml) && !/link-checker\.js/i.test(html)) {
+    // env.js carries the production API base (Render) for the WHOIS date check.
+    html = html.replace(/<\/body>/i, '  <script src="/assets/js/env.js"></script>\n  <script src="/assets/js/link-checker.js" defer></script>\n</body>');
+  }
+
   if (/id="exif-form"/.test(bodyHtml) && !/exif-viewer\.js/i.test(html)) {
     html = html.replace(/<\/body>/i, '  <script src="/assets/js/exif-viewer.js" defer></script>\n</body>');
   }
@@ -136,7 +141,7 @@ function buildDiscoveryPage({ title, description, keywords, url, outFileName, cr
     html = html.replace('</head>', `<link rel="stylesheet" href="/assets/css/audio-twin.css?v=${twinVersion('assets/css/audio-twin.css')}">\n</head>`);
   }
 
-  if (/id="(?:header-analyzer-form|exif-form)"/.test(bodyHtml) && !/\/assets\/css\/tools\.css/.test(html)) {
+  if (/id="(?:header-analyzer-form|exif-form|link-form)"/.test(bodyHtml) && !/\/assets\/css\/tools\.css/.test(html)) {
     html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/tools.css">\n</head>');
   }
 
@@ -241,6 +246,8 @@ const osintBody = `<main id="main" class="container prose discovery-page">
     <p>Copy the full headers from your mail app and paste them into the <a href="/email-header-analyzer.html">email header analyzer</a>. It reads the SPF, DKIM and DMARC results your provider recorded and lays out the delivery path, all in your browser.</p>
     <h3 id="photo-metadata">Does a photo I shared reveal where I live?</h3>
     <p>Use the <a href="/exif-viewer.html">photo metadata viewer and remover</a> to check a JPEG, PNG or WebP for details such as GPS coordinates, dates and device information. Create a new copy in your browser and check it for supported private metadata before sharing it. The photo file stays on your device.</p>
+    <h3 id="suspicious-link">Someone sent me a link. Is it safe to open?</h3>
+    <p>Paste it into the <a href="/link-checker.html">suspicious link checker</a> before you tap it. It shows which domain really opens, flags lookalike brand names, shorteners and hidden redirects, and reads how recently the domain was registered. It never opens the link, and it gives you one-click reputation checks on VirusTotal and Google Safe Browsing.</p>
   </section>
   <section>
     <h2>What is an OSINT tool and how does it work?</h2>
@@ -289,7 +296,7 @@ const osintBody = `<main id="main" class="container prose discovery-page">
       <li><a href="/osint-cheat-sheet.html">OSINT cheat sheet &amp; Google dork generator</a></li>
       <li><a href="/deep-search.html">Deep Search: public activity &amp; mentions</a></li>
       <li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools for investigators</a></li>
-      <li><a href="/field-guide/">OSINT field guide: worked examples &amp; evidence checks</a></li>
+      <li><a href="/guides/questions-answered.html">OSINT and privacy questions answered</a></li>
       <li><a href="/osint-glossary.html">OSINT glossary</a></li>
       <li><a href="/blog/best-username-search-tools.html">Best OSINT username search tools compared</a></li>
       <li><a href="/find/github-profile">GitHub user search and profile lookup guide</a></li>
@@ -937,6 +944,103 @@ buildDiscoveryPage({
     name: 'MyRecon EXIF viewer and remover',
     url: `${site}/exif-viewer.html`,
     applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+});
+
+// 11b. Suspicious link checker (added 2026-12-10). Owner asked to target the
+// "VirusTotal" and "is this link safe" searches. assets/js/link-checker.js
+// reads the address in the browser and sends only the domain to our own
+// /api/whois for the registration date. It never claims to scan a site for
+// malware: reputation is left to VirusTotal, Google Safe Browsing and URLhaus,
+// which the visitor opens by choice. The registrable domain is approximated,
+// not computed from the Public Suffix List, and the page says so.
+const linkQuestions = [
+  ['How can I tell if a link is safe before clicking it?', 'Look at the domain just before the ending, such as the example in example.com/login. Paste the link here to see whether that domain imitates a brand, hides behind a shortener or an @ sign, or was registered in the last few weeks, then check its reputation on VirusTotal or Google Safe Browsing.'],
+  ['Is this a VirusTotal alternative?', 'It does a different job. VirusTotal asks about 70 security vendors whether they already know a link is bad. This checker reads the address itself for tricks that work even before any vendor has seen the link, and it links to VirusTotal so you can do both.'],
+  ['Does the link checker open the website?', 'No. The page never visits the link. It reads the text of the address in your browser and asks our WHOIS service only for the domain name, so the full link with any personal tokens stays on your device.'],
+  ['What should I do if I already clicked a phishing link?', 'If you typed a password, change it on the real site and turn on two-factor authentication. If you entered card or bank details, call your bank. If a file downloaded, do not open it and run a security scan. Then report the message to the service it imitated.'],
+  ['Why does a new domain count as a warning sign?', 'Criminals register fresh domains for each campaign and abandon them once they are blocked, so many phishing links point to domains only days old. An established company usually has an address that is years old.'],
+];
+
+const linkBody = `<main id="main" class="container prose discovery-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">Link checker</span></nav>
+  <h1>Is this link safe? Free suspicious link checker</h1>
+  <p class="sub">Paste a link from a text, email or DM. The checker shows where it really goes, whether the domain imitates a brand or was registered days ago, and where to check its reputation. It never opens the link.</p>
+  <form id="link-form" class="tool-form" autocomplete="off">
+    <label for="link-input">Link to check</label>
+    <input id="link-input" name="link" type="text" inputmode="url" spellcheck="false" placeholder="https://example.com/login">
+    <div class="tool-form__actions"><button class="btn" type="submit">Check link</button> <button class="btn btn-ghost" type="button" id="link-sample" data-sample="https://paypal.com.account-verify.example/login?next=https://paypa1.example/">Try a phishing example</button></div>
+  </form>
+  <p class="discovery-note">The full link stays in your browser. Only the domain name is sent to MyRecon's WHOIS service to read its registration date.</p>
+  <div id="link-result" aria-live="polite"></div>
+
+  <section>
+    <h2>What the link checker looks for</h2>
+    <ul>
+      <li><strong>The real destination.</strong> Only the part just before the ending decides who runs a site. In <code>paypal.com.account-verify.example</code> the site is <code>account-verify.example</code>, not PayPal.</li>
+      <li><strong>Text before an @ sign.</strong> In <code>https://google.com@other.example</code> the browser ignores everything before the @ and opens other.example. The address standard marks this user-information form as deprecated for exactly this reason.</li>
+      <li><strong>Lookalike names.</strong> Swapped characters such as paypa1 for paypal or rn for m, and letters from other alphabets that look Latin but are not.</li>
+      <li><strong>Hidden destinations.</strong> Link shorteners and redirect parameters such as <code>?next=</code> or <code>?url=</code> that bounce you from a trusted site to another one.</li>
+      <li><strong>Domain age.</strong> A domain registered in the last 30 days that asks you to sign in or pay is a strong warning sign.</li>
+      <li><strong>Risky downloads and raw IP addresses.</strong> Links that end in .exe, .apk or .zip, and addresses made only of numbers.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Link checker or VirusTotal: which do you need?</h2>
+    <p>Use both. <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a> and <a href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener noreferrer">Google Safe Browsing</a> tell you whether security vendors already know a link is bad. A phishing link sent an hour ago often has no reputation yet, while its tricks are visible in the address itself. This page reads the address first, then gives you one-click reputation checks for the same link.</p>
+    <p>Neither approach can promise a site is safe. A clean result means no known problem and no visible trick, so still type the address of your bank or account provider yourself instead of following a link that asks you to sign in.</p>
+  </section>
+
+  <section>
+    <h2>How to see a link without opening it</h2>
+    <ul>
+      <li><strong>On a computer:</strong> hover over the link and read the address your browser shows at the bottom of the window, or right-click and copy it.</li>
+      <li><strong>On a phone:</strong> press and hold the link, then choose to copy it. Do not tap it.</li>
+      <li><strong>In an email:</strong> the display name and the visible text can say anything. Our <a href="/email-header-analyzer.html">email header analyzer</a> shows whether the message really came from the domain it claims.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>If you already clicked</h2>
+    <p>Opening a page is usually less dangerous than what you do on it. If you typed a password, change it on the real site and turn on <a href="/guides/two-factor-authentication.html">two-factor authentication</a>. If you entered payment details, contact your bank. Read <a href="/guides/how-to-spot-phishing.html">how to spot phishing</a> for the signs in the message itself, and <a href="/guides/account-hacked-what-to-do.html">what to do after an account is hacked</a> if someone has already signed in.</p>
+  </section>
+
+  <section>
+    <h2>Link safety questions</h2>
+    <div class="faq">${linkQuestions.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+  </section>
+
+  <section>
+    <h2>How the checks work and their limits</h2>
+    <p>The domain owner is estimated from the last two parts of the address, or the last three under common country endings such as co.uk. It does not use the full Public Suffix List, so a few hosting services can be reported by their parent domain. The brand list covers widely imitated services, not every company. Registration dates come from the domain's public WHOIS or RDAP record, and some registries do not publish one.</p>
+    <h3>Sources</h3>
+    <ul>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc3986#section-3.2.1" target="_blank" rel="noopener noreferrer">RFC 3986 section 3.2.1, User Information</a> (the user:password@ form is deprecated).</li>
+      <li><a href="https://www.unicode.org/reports/tr39/" target="_blank" rel="noopener noreferrer">Unicode Technical Standard 39, Security Mechanisms</a> (confusable characters in domain names).</li>
+      <li><a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" target="_blank" rel="noopener noreferrer">FTC: How to recognize and avoid phishing scams</a>.</li>
+    </ul>
+    <p>Updated <time datetime="2026-12-10">10 December 2026</time>. Read our <a href="/about.html#editorial-method">editorial method</a>.</p>
+  </section>
+</main>`;
+
+buildDiscoveryPage({
+  title: 'Is This Link Safe? Free Phishing Link Checker | MyRecon',
+  description: 'Free link checker. Paste a suspicious link to see where it really goes, lookalike brand tricks and domain age, plus VirusTotal and Safe Browsing checks.',
+  url: `${site}/link-checker.html`,
+  outFileName: 'link-checker.html',
+  modifiedAt: '2026-12-10',
+  crumbLabel: 'Link checker',
+  questions: linkQuestions,
+  bodyHtml: linkBody,
+  webApplication: {
+    '@type': 'WebApplication',
+    name: 'MyRecon suspicious link checker',
+    url: `${site}/link-checker.html`,
+    applicationCategory: 'SecurityApplication',
     operatingSystem: 'Any',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

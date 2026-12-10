@@ -192,7 +192,7 @@ test('unchanged sitemap rebuild preserves the child and index artifacts', t => {
   write(root, 'index.html', page('/'));
   const options = { root, environment: {}, today, gitDateFor: () => '' };
   buildSitemap(options);
-  const targets = ['sitemap.xml', 'sitemap-index.xml', 'sitemap_index.xml', 'sitemap-core.xml', 'sitemap-blog.xml', 'sitemap-breaches.xml', 'sitemap-field-guide.xml', 'sitemap-find.xml', 'sitemap-guides.xml', 'sitemap-privacy.xml', 'sitemap-videos.xml', 'sitemap-vs.xml'].map(name => path.join(root, name));
+  const targets = ['sitemap.xml', 'sitemap-index.xml', 'sitemap_index.xml', 'sitemap-core.xml', 'sitemap-blog.xml', 'sitemap-breaches.xml', 'sitemap-find.xml', 'sitemap-guides.xml', 'sitemap-privacy.xml', 'sitemap-videos.xml', 'sitemap-vs.xml'].map(name => path.join(root, name));
   for (const target of targets) fs.utimesSync(target, new Date('2020-01-01'), new Date('2020-01-01'));
   const stamps = targets.map(target => fs.statSync(target).mtimeMs);
   buildSitemap(options);
@@ -348,7 +348,6 @@ test('llm.txt matches llms.txt, vercel.json allows indexing them, and new pages 
   for (const route of [
     '/cli.html',
     '/desktop-app.html',
-    '/field-guide/',
     '/blog/subdomain-discovery-and-wayback-osint.html',
     '/blog/cross-platform-identity-correlation.html',
     '/blog/geolocation-and-photo-gps-osint.html',

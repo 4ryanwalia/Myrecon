@@ -12,7 +12,6 @@ const CHILD_SITEMAPS = [
   'sitemap-core.xml',
   'sitemap-blog.xml',
   'sitemap-breaches.xml',
-  'sitemap-field-guide.xml',
   'sitemap-find.xml',
   'sitemap-guides.xml',
   'sitemap-privacy.xml',
@@ -175,7 +174,8 @@ test('R2: sitemaps are complete, consistent, non-duplicate, and contain zero noi
 
   const mainLocs = extractLocs(sitemapXml);
   assert.equal(mainLocs.length, new Set(mainLocs).size, 'sitemap.xml must not contain duplicate <loc> entries');
-  assert.ok(mainLocs.length >= 310, `expected >= 310 indexable URLs in sitemap.xml, got ${mainLocs.length}`);
+  // 10 Dec 2026: 64 field-guide pages retired and 18 never-indexed breach pages set to noindex, so the floor dropped.
+  assert.ok(mainLocs.length >= 295, `expected >= 295 indexable URLs in sitemap.xml, got ${mainLocs.length}`);
 
   const childLocsInIndex = extractLocs(indexXml);
   const childUnion = [];
@@ -222,8 +222,6 @@ test('R2: sitemaps are complete, consistent, non-duplicate, and contain zero noi
     `${SITE}/`,
     `${SITE}/cli.html`,
     `${SITE}/desktop-app.html`,
-    `${SITE}/field-guide/`,
-    `${SITE}/field-guide/display-name-versus-username.html`,
     `${SITE}/dns-lookup.html`,
     `${SITE}/whois-lookup.html`,
     `${SITE}/blog/subdomain-discovery-and-wayback-osint.html`,
@@ -262,7 +260,6 @@ test('R2: llms.txt and llm.txt are identical at root, truthful, comprehensive, a
   for (const expectedLink of [
     `${SITE}/cli.html`,
     `${SITE}/desktop-app.html`,
-    `${SITE}/field-guide/`,
     `${SITE}/blog/subdomain-discovery-and-wayback-osint.html`,
     `${SITE}/blog/cross-platform-identity-correlation.html`,
     `${SITE}/blog/geolocation-and-photo-gps-osint.html`,
@@ -371,7 +368,7 @@ test('R2: robots.txt permits Google and AI crawlers in one unified rule group', 
   assert.ok(robots.includes(`Sitemap: ${SITE}/sitemap-index.xml`));
 });
 
-test('R1: vercel.json enforces canonical redirects for /field-guide/, /cli, and /desktop-app', () => {
+test('R1: vercel.json retires /field-guide/ and enforces canonical redirects for /cli and /desktop-app', () => {
   const vercelConfig = JSON.parse(read('vercel.json'));
   const redirects = vercelConfig.redirects || [];
   const vercelHostIdx = redirects.findIndex((r) =>
@@ -379,47 +376,12 @@ test('R1: vercel.json enforces canonical redirects for /field-guide/, /cli, and 
   );
   assert.ok(vercelHostIdx >= 0);
 
-  // /field-guide apex host, directory index, and trailing-slash strip
-  const apexHub = redirects.find(
-    (r) => r.source.startsWith('/:hub(') && r.has?.some((c) => c.type === 'host' && c.value === 'myrecon.xyz')
-  );
-  assert.ok(apexHub, 'missing apex /:hub(...) host redirect');
-  const apexHubRe = new RegExp('^/' + apexHub.source.slice('/:hub'.length) + '$');
-  assert.equal(apexHubRe.exec('/field-guide/')?.[1], 'field-guide');
-
-  const slashRules = redirects.filter((r) => /^\/:page\(.+\)\/$/.test(r.source));
-  assert.ok(slashRules.length >= 1);
-  const matchedSlash = slashRules.some((r) =>
-    new RegExp('^/' + r.source.slice('/:page'.length) + '$').test('/field-guide/display-name-versus-username.html/')
-  );
-  assert.ok(matchedSlash, 'field-guide/*.html/ must redirect to strip trailing slash');
-
-  const fieldGuideNoSlash = redirects.find((r) => !r.has && r.source === '/field-guide');
-  assert.ok(fieldGuideNoSlash?.permanent && fieldGuideNoSlash.destination.endsWith('/field-guide/'));
-
-  const fieldGuideIndex = redirects.find((rule) => !rule.has && rule.source === '/field-guide/index.html');
-  assert.ok(fieldGuideIndex?.permanent, 'missing permanent redirect for /field-guide/index.html');
-  assert.ok(
-    fieldGuideIndex.destination === '/field-guide/' || fieldGuideIndex.destination === `${SITE}/field-guide/`,
-    `unexpected destination for /field-guide/index.html: ${fieldGuideIndex.destination}`
-  );
-
-  const exactIndexSlash = redirects.find((rule) => !rule.has && rule.source === '/field-guide/index.html/');
-  const hubIndexSlash = redirects.find(
-    (rule) =>
-      !rule.has &&
-      rule.source.startsWith('/:hub(') &&
-      rule.source.endsWith(')/index.html/') &&
-      new RegExp('^/' + rule.source.slice('/:hub'.length) + '$').exec('/field-guide/index.html/')?.[1] === 'field-guide'
-  );
-  const indexSlashRule = exactIndexSlash || hubIndexSlash;
-  assert.ok(indexSlashRule?.permanent, 'missing permanent redirect for /field-guide/index.html/');
-  assert.ok(
-    indexSlashRule.destination === '/field-guide/' ||
-      indexSlashRule.destination === `${SITE}/field-guide/` ||
-      indexSlashRule.destination === `${SITE}/:hub/`,
-    `unexpected destination for /field-guide/index.html/: ${indexSlashRule.destination}`
-  );
+  // The field guide was retired on 10 Dec 2026: its hub and every entry 308 to a guide.
+  for (const src of ['/field-guide', '/field-guide/', '/field-guide/index.html']) {
+    const rule = redirects.find((r) => !r.has && r.source === src);
+    assert.ok(rule?.permanent && rule.destination === '/guides/', `${src} must redirect to /guides/`);
+  }
+  assert.ok(!fs.existsSync(path.join(ROOT, 'field-guide')), 'retired field-guide pages must not be built');
 
   for (const [src, dest] of [
     ['/cli', `${SITE}/cli.html`],
@@ -509,51 +471,7 @@ test('R1: MyRecon brand signals are primary with zero sitewide BugSnaps footer o
   }
 });
 
-test('R3: field-guide (all 65 pages), dns-lookup, and whois-lookup meet substantive content and metadata bars', () => {
-  const fgDir = path.join(ROOT, 'field-guide');
-  const fgFiles = fs.readdirSync(fgDir).filter((f) => f.endsWith('.html')).sort();
-  assert.equal(fgFiles.length, 65, `expected 65 field-guide HTML files, found ${fgFiles.length}`);
-
-  const indexHtml = fs.readFileSync(path.join(fgDir, 'index.html'), 'utf8');
-
-  for (const name of fgFiles) {
-    const rel = `field-guide/${name}`;
-    const html = fs.readFileSync(path.join(fgDir, name), 'utf8');
-    assert.equal(isNoindex(html), false, `${rel} must be indexable`);
-
-    const words = wordCount(html);
-    assert.ok(words >= 300, `${rel} main content has only ${words} words (< 300)`);
-
-    const title = extractTitle(html);
-    assert.ok(title.length >= 40 && title.length <= 60, `${rel} title length ${title.length} outside [40, 60]`);
-
-    const desc = extractDescription(html);
-    assert.ok(desc.length >= 110 && desc.length <= 160, `${rel} description length ${desc.length} outside [110, 160]`);
-
-    const expectedCanon = name === 'index.html' ? `${SITE}/field-guide/` : `${SITE}/field-guide/${name}`;
-    assert.equal(extractCanonical(html), expectedCanon, `${rel} canonical mismatch`);
-
-    assert.ok(/<meta\b[^>]*property=["']og:title["']/i.test(html), `${rel} missing og:title`);
-    assert.ok(/<meta\b[^>]*name=["']twitter:card["']/i.test(html), `${rel} missing twitter:card`);
-    assert.ok(/<header\b[^>]*class=["'][^"']*\bnav\b/i.test(html), `${rel} missing <header class="nav">`);
-    assert.ok(/<main\b[^>]*id=["']main["']/i.test(html), `${rel} missing <main id="main">`);
-    assert.ok(/aria-label=["']Breadcrumb["']/i.test(html), `${rel} missing visible Breadcrumb nav`);
-
-    const nodes = extractJsonLdNodes(html);
-    assert.ok(nodes.some((n) => n['@type'] === 'BreadcrumbList'), `${rel} missing BreadcrumbList JSON-LD`);
-    assert.ok(
-      nodes.some((n) => n['@type'] === (name === 'index.html' ? 'CollectionPage' : 'Article')),
-      `${rel} missing Article/CollectionPage JSON-LD`
-    );
-
-    if (name !== 'index.html') {
-      assert.ok(
-        indexHtml.includes(`/field-guide/${name}`),
-        `field-guide/index.html must link to /field-guide/${name}`
-      );
-    }
-  }
-
+test('R3: dns-lookup and whois-lookup meet substantive content and metadata bars', () => {
   for (const toolPage of ['dns-lookup.html', 'whois-lookup.html']) {
     const html = read(toolPage);
     const words = wordCount(html);
@@ -561,12 +479,10 @@ test('R3: field-guide (all 65 pages), dns-lookup, and whois-lookup meet substant
   }
 
   const guidesHub = read('guides/index.html');
-  assert.ok(guidesHub.includes('/field-guide/'), '/guides/index.html must link to /field-guide/');
   assert.ok(guidesHub.includes('/cli.html'), '/guides/index.html must link to /cli.html');
   assert.ok(guidesHub.includes('/desktop-app.html'), '/guides/index.html must link to /desktop-app.html');
 
   const directoryHtml = read('directory.html');
-  assert.ok(directoryHtml.includes('/field-guide/'), 'directory.html must include /field-guide/');
   assert.ok(directoryHtml.includes('/cli.html'), 'directory.html must include /cli.html');
   assert.ok(directoryHtml.includes('/desktop-app.html'), 'directory.html must include /desktop-app.html');
 });
@@ -719,7 +635,7 @@ test(
   'R1/AC4 live-site probe: checks inferred production origin https://www.myrecon.xyz for crawl status and pre-deploy blockers',
   { skip: process.env.LIVE_SEO_CHECK !== '1' },
   async () => {
-    const probes = ['/', '/robots.txt', '/sitemap.xml', '/llms.txt', '/llm.txt', '/field-guide', '/cli'];
+    const probes = ['/', '/robots.txt', '/sitemap.xml', '/llms.txt', '/llm.txt', '/cli'];
     const summary = {};
     for (const p of probes) {
       const res = await fetch(`${SITE}${p}`, { redirect: 'manual' });

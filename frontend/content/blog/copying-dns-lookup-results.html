@@ -35,6 +35,6 @@
 <h3>Why does “Copy all records” ignore the active table filter in MyRecon DNS Lookup?</h3>
 <p>The filter buttons narrow the visual table so you can read one record type quickly, while “Copy all records” preserves the entire lookup snapshot with the queried hostname on line one so nothing critical (like MX or TXT records) is silently dropped during a handoff.</p>
 <h3>Should I query the apex domain and www separately before moving a website?</h3>
-<p>Yes. The apex domain and <code>www</code> subdomain are distinct DNS nodes and frequently use different record types or point to different targets. See our field note on <a href="/field-guide/why-the-apex-and-www-can-differ.html">why apex and www DNS records differ</a>.</p>
+<p>Yes. The apex domain and <code>www</code> subdomain are distinct DNS nodes and frequently use different record types or point to different targets. See our field note on <a href="/guides/dns-records-explained.html">why apex and www DNS records differ</a>.</p>
 <h3>How should I format a single DNS record in a ticket or chat handoff?</h3>
 <p>Always include four fields on one line: the exact queried hostname, the record type, the full record value, and the observed TTL plus UTC timestamp—for example, <code>www.example.org | CNAME | cname.vercel-dns.com | TTL 300s (2026-12-05 UTC)</code>.</p>

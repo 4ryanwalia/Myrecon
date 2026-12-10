@@ -13,13 +13,13 @@ const footerHash = crypto.createHash("sha256").update(fs.readFileSync(path.join(
 const GROUPS = [
   ["Tools", [
     ["Username search", "/#tool"], ["Reverse email lookup", "/reverse-email-lookup.html"],
-    ["Reverse username lookup", "/reverse-username-lookup.html"], ["Username checker", "/username-checker.html"], ["Discord ID lookup", "/discord-id-lookup.html"],
+    ["Reverse username lookup", "/reverse-username-lookup.html"], ["Username checker", "/username-checker.html"], ["Discord ID lookup", "/discord-id-lookup.html"], ["Link checker", "/link-checker.html"],
     ["Digital footprint checker", "/digital-footprint-checker.html"], ["Free OSINT tools", "/free-osint-tool.html"],
     ["Deep Search", "/deep-search.html"], ["Footprint tools", "/footprint"], ["All features", "/features.html"], ["Android app", "/app.html"],
     ["Python CLI", "/cli.html"], ["Desktop app", "/desktop-app.html"], ["Plans", "/pricing.html"], ["API", "/developers.html"],
   ]],
   ["Explore", [
-    ["OSINT guides", "/guides/"], ["OSINT field guide", "/field-guide/"], ["OSINT glossary", "/osint-glossary.html"], ["Blog", "/blog/"], ["Breach archive", "/breaches/"], ["Breach case files", "/breaches/case-files/"],
+    ["OSINT guides", "/guides/"], ["Questions answered", "/guides/questions-answered.html"], ["OSINT glossary", "/osint-glossary.html"], ["Blog", "/blog/"], ["Breach archive", "/breaches/"], ["Breach case files", "/breaches/case-files/"],
     ["Platform lookups", "/find/"], ["Instagram username lookup", "/find/instagram-account"], ["GitHub profile lookup", "/find/github-profile"], ["Discord user lookup", "/find/discord-user"], ["Privacy guides", "/privacy/"], ["Free templates", "/templates/"],
   ]],
   ["Compare", [

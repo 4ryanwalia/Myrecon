@@ -52,7 +52,6 @@ const scripts = [
   'build-case-files.js',
   'build-data-api.js',
   'build-seo-pages.js',
-  'build-field-guide.js',
   'build-blog.js',
   'enhance-content-pages.js',
   'build-discovery-pages.js',

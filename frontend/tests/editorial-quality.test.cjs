@@ -61,7 +61,7 @@ test('internal page links resolve after consolidation', () => {
 // all, so this measures the rendered text itself: the share of a page's
 // five-word phrases that also appear on another indexed page.
 test('no two indexed article pages are near-duplicates of each other', () => {
-  const dirs = ['guides', 'vs', 'find', 'privacy', 'blog', 'breaches', 'breaches/case-files', 'templates', 'field-guide'];
+  const dirs = ['guides', 'vs', 'find', 'privacy', 'blog', 'breaches', 'breaches/case-files', 'templates'];
   const shingles = new Map();
   for (const dir of dirs) {
     const full = path.join(root, dir);

@@ -322,12 +322,12 @@ function renderPage(record, siblings = []) {
   const topSample = instagramLookup ? "instagram" : "octocat";
   const topCtaNote = instagramLookup
     ? "Check your handle across 100 public sites with no sign-in. Preview up to 5 matches and open Instagram separately to confirm what it shows."
-    : "Free with no sign-up: 100 sites, up to 5 results shown in full.";
+    : "Free with no sign-up: 100 sites, up to two full result cards plus Instagram when available.";
   // The top box has no heading on purpose: article-story-design.js puts its
   // photo before the article's first <h2>, and a heading here pulled the photo
   // above the input (measured live: input at y=873 on a 1366x768 screen).
   const seoCtaTop = `<section class="seo-cta seo-cta-top"${topCtaAnchor} aria-label="Search a username"><username-search-input sample="${topSample}"></username-search-input><p>${topCtaNote}</p></section>`;
-  const seoCta = `<section class="seo-cta"><h2>Check a public username</h2><p>Free with no sign-up: 100 sites, up to 5 results shown in full. Verify each candidate at its source.</p><username-search-input sample="octocat"></username-search-input></section>`;
+  const seoCta = `<section class="seo-cta"><h2>Check a public username</h2><p>Free with no sign-up: 100 sites, up to two full result cards plus Instagram when available. Verify each candidate at its source.</p><username-search-input sample="octocat"></username-search-input></section>`;
   return `<!doctype html>
 <html lang="en" data-theme="light">
 <head>

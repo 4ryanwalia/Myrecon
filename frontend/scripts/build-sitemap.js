@@ -54,14 +54,12 @@ const SECTIONS = [
   { test: (u) => u.startsWith("/guides/"), changefreq: "monthly", priority: "0.8" },
   { test: (u) => u === "/blog/", changefreq: "weekly", priority: "0.9" },
   { test: (u) => u.startsWith("/blog/"), changefreq: "monthly", priority: "0.8" },
-  { test: (u) => u === "/field-guide/", changefreq: "weekly", priority: "0.9" },
-  { test: (u) => u.startsWith("/field-guide/"), changefreq: "monthly", priority: "0.8" },
   { test: (u) => u === "/videos/", changefreq: "weekly", priority: "0.8" },
   { test: (u) => u.startsWith("/videos/"), changefreq: "monthly", priority: "0.7" },
   { test: (u) => u === "/research/" || u.startsWith("/research/"), changefreq: "monthly", priority: "0.8" },
   { test: (u) => u === "/services.html" || u === "/app.html" || u === "/deep-search.html" || u === "/osint-cheat-sheet.html" || u === "/badge.html", changefreq: "monthly", priority: "0.9" },
   { test: (u) => u === "/pricing" || u === "/features" || u === "/privacy-audit" || u === "/enterprise-osint-api", changefreq: "monthly", priority: "0.9" },
-  { test: (u) => ["/username-checker.html", "/footprint", "/digital-footprint-checker.html", "/reverse-username-lookup.html", "/free-osint-tool.html", "/watch.html", "/discord-id-lookup.html", "/email-header-analyzer.html", "/exif-viewer.html", "/spotify-audio-twin-finder.html"].includes(u), changefreq: "monthly", priority: "0.8" },
+  { test: (u) => ["/username-checker.html", "/footprint", "/digital-footprint-checker.html", "/reverse-username-lookup.html", "/free-osint-tool.html", "/watch.html", "/discord-id-lookup.html", "/email-header-analyzer.html", "/exif-viewer.html", "/link-checker.html", "/spotify-audio-twin-finder.html"].includes(u), changefreq: "monthly", priority: "0.8" },
   // The three explainer pages. High-intent search targets ("is X legit",
   // "X vs Y"), so they sit above About and below the tool pages. Without an
   // entry here they would fall through to the 0.3 catch-all, which is where
@@ -331,7 +329,7 @@ function buildSitemap(options = {}) {
 
   // Section sitemaps share the aggregate inventory. Keep their URLs stable for
   // existing submissions and let crawlers fetch each section independently.
-  const sections = ['blog', 'breaches', 'field-guide', 'find', 'guides', 'privacy', 'videos', 'vs'];
+  const sections = ['blog', 'breaches', 'find', 'guides', 'privacy', 'videos', 'vs'];
   const children = [
     ['sitemap-core.xml', entries.filter(entry => !sections.some(section => entry.url.startsWith(`/${section}/`)))],
     ...sections.map(section => [

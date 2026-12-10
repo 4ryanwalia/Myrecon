@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (kept) { analyticsPage.searchParams.forEach(function (value, key) { if (/^(utm_(source|medium|campaign|content|term)|gclid)$/.test(key) && /^[A-Za-z0-9_.-]{1,100}$/.test(value) && !kept.has(key)) kept.set(key, value); }); kept = kept.toString(); return kept ? '?' + kept : ''; })(new URLSearchParams()),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Is This Link Safe? Free Phishing Link Checker | MyRecon</title>
+  <meta name="description" content="Free link checker. Paste a suspicious link to see where it really goes, lookalike brand tricks and domain age, plus VirusTotal and Safe Browsing checks.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/link-checker.html">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Is This Link Safe? Free Phishing Link Checker | MyRecon">
+  <meta property="og:description" content="Free link checker. Paste a suspicious link to see where it really goes, lookalike brand tricks and domain age, plus VirusTotal and Safe Browsing checks.">
+  <meta property="og:url" content="https://www.myrecon.xyz/link-checker.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Is This Link Safe? Free Phishing Link Checker | MyRecon">
+  <meta name="twitter:description" content="Free link checker. Paste a suspicious link to see where it really goes, lookalike brand tricks and domain age, plus VirusTotal and Safe Browsing checks.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=329234f64c">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+  <link rel="stylesheet" href="/assets/css/android-promo.css">
+  <link rel="stylesheet" href="/assets/css/discovery.css?v=8797d159bb">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.myrecon.xyz/link-checker.html#page","url":"https://www.myrecon.xyz/link-checker.html","name":"Is This Link Safe? Free Phishing Link Checker | MyRecon","description":"Free link checker. Paste a suspicious link to see where it really goes, lookalike brand tricks and domain age, plus VirusTotal and Safe Browsing checks.","dateModified":"2026-12-10","inLanguage":"en","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"reviewedBy":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Link checker","item":"https://www.myrecon.xyz/link-checker.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I tell if a link is safe before clicking it?","acceptedAnswer":{"@type":"Answer","text":"Look at the domain just before the ending, such as the example in example.com/login. Paste the link here to see whether that domain imitates a brand, hides behind a shortener or an @ sign, or was registered in the last few weeks, then check its reputation on VirusTotal or Google Safe Browsing."}},{"@type":"Question","name":"Is this a VirusTotal alternative?","acceptedAnswer":{"@type":"Answer","text":"It does a different job. VirusTotal asks about 70 security vendors whether they already know a link is bad. This checker reads the address itself for tricks that work even before any vendor has seen the link, and it links to VirusTotal so you can do both."}},{"@type":"Question","name":"Does the link checker open the website?","acceptedAnswer":{"@type":"Answer","text":"No. The page never visits the link. It reads the text of the address in your browser and asks our WHOIS service only for the domain name, so the full link with any personal tokens stays on your device."}},{"@type":"Question","name":"What should I do if I already clicked a phishing link?","acceptedAnswer":{"@type":"Answer","text":"If you typed a password, change it on the real site and turn on two-factor authentication. If you entered card or bank details, call your bank. If a file downloaded, do not open it and run a security scan. Then report the message to the service it imitated."}},{"@type":"Question","name":"Why does a new domain count as a warning sign?","acceptedAnswer":{"@type":"Answer","text":"Criminals register fresh domains for each campaign and abandon them once they are blocked, so many phishing links point to domains only days old. An established company usually has an address that is years old."}}]},{"@type":"WebApplication","name":"MyRecon suspicious link checker","url":"https://www.myrecon.xyz/link-checker.html","applicationCategory":"SecurityApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+<link rel="stylesheet" href="/assets/css/tools.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/blog/">Blog</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <!-- app-promo-layout:start --><div class="promo-layout"><main id="main" class="container prose discovery-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">Link checker</span></nav>
+  <h1>Is this link safe? Free suspicious link checker</h1>
+  <p class="sub">Paste a link from a text, email or DM. The checker shows where it really goes, whether the domain imitates a brand or was registered days ago, and where to check its reputation. It never opens the link.</p>
+  <form id="link-form" class="tool-form" autocomplete="off">
+    <label for="link-input">Link to check</label>
+    <input id="link-input" name="link" type="text" inputmode="url" spellcheck="false" placeholder="https://example.com/login">
+    <div class="tool-form__actions"><button class="btn" type="submit">Check link</button> <button class="btn btn-ghost" type="button" id="link-sample" data-sample="https://paypal.com.account-verify.example/login?next=https://paypa1.example/">Try a phishing example</button></div>
+  </form>
+  <p class="discovery-note">The full link stays in your browser. Only the domain name is sent to MyRecon's WHOIS service to read its registration date.</p>
+  <div id="link-result" aria-live="polite"></div>
+
+  <section>
+    <h2 id="what-the-link-checker-looks-for">What the link checker looks for</h2>
+    <ul>
+      <li><strong>The real destination.</strong> Only the part just before the ending decides who runs a site. In <code>paypal.com.account-verify.example</code> the site is <code>account-verify.example</code>, not PayPal.</li>
+      <li><strong>Text before an @ sign.</strong> In <code>https://google.com@other.example</code> the browser ignores everything before the @ and opens other.example. The address standard marks this user-information form as deprecated for exactly this reason.</li>
+      <li><strong>Lookalike names.</strong> Swapped characters such as paypa1 for paypal or rn for m, and letters from other alphabets that look Latin but are not.</li>
+      <li><strong>Hidden destinations.</strong> Link shorteners and redirect parameters such as <code>?next=</code> or <code>?url=</code> that bounce you from a trusted site to another one.</li>
+      <li><strong>Domain age.</strong> A domain registered in the last 30 days that asks you to sign in or pay is a strong warning sign.</li>
+      <li><strong>Risky downloads and raw IP addresses.</strong> Links that end in .exe, .apk or .zip, and addresses made only of numbers.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="link-checker-or-virustotal-which-do-you-need">Link checker or VirusTotal: which do you need?</h2>
+    <p>Use both. <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a> and <a href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener noreferrer">Google Safe Browsing</a> tell you whether security vendors already know a link is bad. A phishing link sent an hour ago often has no reputation yet, while its tricks are visible in the address itself. This page reads the address first, then gives you one-click reputation checks for the same link.</p>
+    <p>Neither approach can promise a site is safe. A clean result means no known problem and no visible trick, so still type the address of your bank or account provider yourself instead of following a link that asks you to sign in.</p>
+  </section>
+
+  <section>
+    <h2 id="how-to-see-a-link-without-opening-it">How to see a link without opening it</h2>
+    <ul>
+      <li><strong>On a computer:</strong> hover over the link and read the address your browser shows at the bottom of the window, or right-click and copy it.</li>
+      <li><strong>On a phone:</strong> press and hold the link, then choose to copy it. Do not tap it.</li>
+      <li><strong>In an email:</strong> the display name and the visible text can say anything. Our <a href="/email-header-analyzer.html">email header analyzer</a> shows whether the message really came from the domain it claims.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="if-you-already-clicked">If you already clicked</h2>
+    <p>Opening a page is usually less dangerous than what you do on it. If you typed a password, change it on the real site and turn on <a href="/guides/two-factor-authentication.html">two-factor authentication</a>. If you entered payment details, contact your bank. Read <a href="/guides/how-to-spot-phishing.html">how to spot phishing</a> for the signs in the message itself, and <a href="/guides/account-hacked-what-to-do.html">what to do after an account is hacked</a> if someone has already signed in.</p>
+  </section>
+
+  <section>
+    <h2 id="link-safety-questions">Link safety questions</h2>
+    <div class="faq"><details><summary>How can I tell if a link is safe before clicking it?</summary><p>Look at the domain just before the ending, such as the example in example.com/login. Paste the link here to see whether that domain imitates a brand, hides behind a shortener or an @ sign, or was registered in the last few weeks, then check its reputation on VirusTotal or Google Safe Browsing.</p></details><details><summary>Is this a VirusTotal alternative?</summary><p>It does a different job. VirusTotal asks about 70 security vendors whether they already know a link is bad. This checker reads the address itself for tricks that work even before any vendor has seen the link, and it links to VirusTotal so you can do both.</p></details><details><summary>Does the link checker open the website?</summary><p>No. The page never visits the link. It reads the text of the address in your browser and asks our WHOIS service only for the domain name, so the full link with any personal tokens stays on your device.</p></details><details><summary>What should I do if I already clicked a phishing link?</summary><p>If you typed a password, change it on the real site and turn on two-factor authentication. If you entered card or bank details, call your bank. If a file downloaded, do not open it and run a security scan. Then report the message to the service it imitated.</p></details><details><summary>Why does a new domain count as a warning sign?</summary><p>Criminals register fresh domains for each campaign and abandon them once they are blocked, so many phishing links point to domains only days old. An established company usually has an address that is years old.</p></details></div>
+  </section>
+
+  <section>
+    <h2 id="how-the-checks-work-and-their-limits">How the checks work and their limits</h2>
+    <p>The domain owner is estimated from the last two parts of the address, or the last three under common country endings such as co.uk. It does not use the full Public Suffix List, so a few hosting services can be reported by their parent domain. The brand list covers widely imitated services, not every company. Registration dates come from the domain's public WHOIS or RDAP record, and some registries do not publish one.</p>
+    <h3>Sources</h3>
+    <ul>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc3986#section-3.2.1" target="_blank" rel="noopener noreferrer">RFC 3986 section 3.2.1, User Information</a> (the user:password@ form is deprecated).</li>
+      <li><a href="https://www.unicode.org/reports/tr39/" target="_blank" rel="noopener noreferrer">Unicode Technical Standard 39, Security Mechanisms</a> (confusable characters in domain names).</li>
+      <li><a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" target="_blank" rel="noopener noreferrer">FTC: How to recognize and avoid phishing scams</a>.</li>
+    </ul>
+    <p>Updated <time datetime="2026-12-10">10 December 2026</time>. Read our <a href="/about.html#editorial-method">editorial method</a>.</p>
+  </section>
+</main><div class="promo-rail"><aside class="android-promo" aria-label="MyRecon for Android"><div class="promo-art" aria-hidden="true"><span class="promo-art-orbit"></span><svg viewBox="0 0 180 140" fill="none"><rect x="57" y="7" width="70" height="126" rx="15" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M81 17h22M84 122h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="91" cy="65" r="22" stroke="currentColor" stroke-width="2"/><circle cx="91" cy="65" r="10" stroke="currentColor" stroke-width="2"/><path d="m107 81 13 13M91 36v8M62 65h8M112 65h8M91 86v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="promo-art-tag">EXPLORE YOUR FOOTPRINT</span></div><div class="promo-copy"><span class="android-promo-label">MYRECON FOR ANDROID</span><span class="promo-offer">Available on Google Play</span><h2>Your next discovery.<br>On your phone.</h2><p>Take MyRecon with you. Search public usernames, explore breach stories and check your digital footprint on Android.</p><ul class="promo-features"><li>Deep Search</li><li>Username search</li><li>Breach stories</li></ul><a class="android-promo-link" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_general">Get it on Google Play <span aria-hidden="true">↗</span></a><small>Android 11+ · Contains ads<br>Deep Search unlock requirements are shown in the app.</small></div></aside></div></div><!-- app-promo-layout:end -->
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/consent.js"></script>
+  <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
+  <script src="/assets/js/env.js"></script>
+  <script src="/assets/js/link-checker.js" defer></script>
+<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
+</body>
+</html>
