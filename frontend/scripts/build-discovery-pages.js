@@ -1351,7 +1351,7 @@ const watchBody = `<main id="main" class="container prose discovery-page watch-p
 
   <section>
     <h2 id="seven-tools">The seven tools in the web app</h2>
-    <p>The video shows the main search. The homepage tool has seven tabs, and each one answers a different kind of question:</p>
+    <p>Beyond the walkthrough, the homepage tool has seven tabs, and each one answers a different kind of question:</p>
     <ul>
       <li><strong>Username:</strong> checks a handle, or a pasted profile link, across a large list of platforms and adds the avatar and bio to each match so you can compare them. See the <a href="/username-checker.html">username checker</a> for what the results mean.</li>
       <li><strong>Email:</strong> free and without sign-in. It shows reported breaches for an address and, unless you untick the option, which of more than 60 tested services have an account linked to it. The <a href="/reverse-email-lookup.html">reverse email lookup</a> page explains the limits.</li>
