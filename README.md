@@ -12,6 +12,7 @@
 - [Free email breach lookup](https://www.myosintapp.com/reverse-email-lookup.html) for reported exposure and source coverage for an address you control.
 - [Digital footprint checker](https://www.myosintapp.com/digital-footprint-checker.html) for a personal audit and cleanup checklist.
 - [Research datasets](https://www.myosintapp.com/research/) for dated results, methods, and downloadable evidence.
+- [MyOSINT updates from Aryan Walia on X](https://x.com/4ryanwalia).
 
 [Quick start](#quick-start) · [CLI commands](#cli-command-reference) · [JSON output](#json-output-and-automation) · [Offline demo](#try-the-verdict-demo) · [Web app](https://www.myosintapp.com/) · [Android app](https://www.myosintapp.com/app.html) · [Contribute](CONTRIBUTING.md)
 
