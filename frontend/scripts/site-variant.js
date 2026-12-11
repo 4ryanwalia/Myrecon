@@ -39,6 +39,7 @@ const CITED_RESEARCH_PAGES = [
   '/blog/username-search-benchmark-research.html',
   '/blog/username-search-controlled-study-2026.html',
   '/blog/instagram-osint-public-profile-guide.html',
+  '/guides/verify-an-osint-finding.html',
 ];
 const RESEARCH_DATASETS = [
   { article: 'username-search-benchmark-research', id: 'dataset', section: 'http-status', links: ['november-controls', 'http-200-username-evidence'] },
