@@ -2,10 +2,10 @@
 {
   "title": "Breach Date vs Disclosure Date: Read the Timeline | MyRecon",
   "headline": "Why a new breach alert can describe an old incident",
-  "description": "Understand breach dates, disclosure dates and catalogue additions. Read a new breach alert without mistaking an older incident for a new intrusion.",
+  "description": "Why did you get an alert for an old breach? Compare the incident, disclosure and catalogue dates using Adobe’s 2013 breach and a sample notification.",
   "category": "Breach evidence and account checks",
   "datePublished": "2026-10-25",
-  "dateModified": "2026-11-28",
+  "dateModified": "2026-12-12",
   "keywords": [
     "breach date vs disclosure date",
     "old data breach new notification",
@@ -16,19 +16,26 @@
 <p class="lead">A breach alert received today can refer to an incident from years ago. Before deciding what happened, separate the date of access, the date the organisation disclosed it, the date a breach catalogue added the record and the date you received an alert. Each answers a different question.</p>
 
 <h2>Four dates, four meanings</h2>
-<p>Treat every breach timeline as four distinct timestamps so an old database dump added to a tracker today is never mistaken for a fresh intrusion.</p>
 <table><thead><tr><th>Date</th><th>What it tells you</th><th>What it cannot prove</th></tr></thead><tbody><tr><td>Breach date</td><td>When the recorded incident occurred, sometimes approximately</td><td>The day your individual record was accessed</td></tr><tr><td>Disclosure date</td><td>When the organisation or source announced the incident</td><td>That access started on that day</td></tr><tr><td>Catalogue addition</td><td>When a provider added the incident to its searchable collection</td><td>That the organisation suffered another incident</td></tr><tr><td>Your notification</td><td>When you were informed or a monitor found a change</td><td>That your account was used by somebody else</td></tr></tbody></table>
 
-<h2>Why statutory notification clocks still leave long gaps</h2>
-<p>Regulators enforce strict reporting deadlines, yet those clocks normally start when an organisation becomes aware of a breach, not when an attacker first gained access. Forensic scoping, law-enforcement holds, and third-party vendor chains regularly add weeks or months between intrusion and customer letters.</p>
+<h2>Why an old breach can trigger a new alert</h2>
+<p>The company may have discovered the incident long after it happened. A breach catalogue may then receive the records later, or update a listing when it learns more. A monitoring service may also report older matches the first time you check an address. Look for words such as “added”, “updated” or “first seen” before you put a date on the incident.</p>
+
+<h2>How the dates differ in Adobe’s 2013 breach</h2>
+<p>Adobe published its <a href="https://blog.adobe.com/en/publish/2013/10/03/important-customer-security-announcement">customer security announcement on 3 October 2013</a>. At the time, Adobe said it had recently discovered the attacks. That date tells us when Adobe shared the news. The announcement gives no precise time for access to any one customer’s record.</p>
+<p>The <a href="https://haveibeenpwned.com/Breach/Adobe">Have I Been Pwned entry for Adobe</a> lists October 2013 as the breach month and 4 December 2013 as the day it added the record. A reader seeing that addition in December would be learning about the October incident. The December date alone gives no reason to conclude that a second incident occurred.</p>
+
+<h2>How to read a new alert about a password you changed</h2>
+<p>In a fictional example, Riley receives a breach alert on 11 December 2026 about April Store. The details give four different dates.</p>
 <ul>
-  <li><strong>EU GDPR Article 33 &amp; UK GDPR:</strong> Controllers must notify the supervisory authority within 72 hours of becoming aware of a reportable breach, as outlined by the <a href="https://commission.europa.eu/law/law-topic/data-protection_en" target="_blank" rel="noopener noreferrer">European Commission data protection framework</a> and the <a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/" target="_blank" rel="noopener noreferrer">UK ICO personal data breach guide</a> (checked 28 Nov 2026).</li>
-  <li><strong>India CERT-In Directions (28 April 2022):</strong> Covered entities must report listed cyber incidents to CERT-In within 6 hours of noticing or being brought to notice of them under the <a href="https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf" target="_blank" rel="noopener noreferrer">CERT-In Section 70B Directions</a> (checked 28 Nov 2026).</li>
-  <li><strong>US state breach portals:</strong> Public registries such as the <a href="https://oag.ca.gov/privacy/databreach/list" target="_blank" rel="noopener noreferrer">California Attorney General data breach list</a> (checked 28 Nov 2026) publish sample notices showing both the discovered breach dates and the public filing date, letting you verify whether an alert is genuinely new.</li>
+  <li><strong>14 March 2022</strong> — The store dates the incident to this day.</li>
+  <li><strong>3 December 2026</strong> — The store discloses the incident and explains which customers it is contacting.</li>
+  <li><strong>10 December 2026</strong> — A breach catalogue adds the record.</li>
+  <li><strong>11 December 2026</strong> — Riley’s monitoring service sends an alert.</li>
 </ul>
+<p>Riley changed the store password in 2023. If the incident ended in March 2022, the later password falls outside that period. Riley still needs to check whether the old password is in use anywhere else, and to follow the store’s current instructions. If the store gives only an approximate date, Riley asks support about the affected period.</p>
 
 <h2>Read an alert in order</h2>
-<p>Follow a five-step verification sequence whenever a new breach alert arrives so you confirm the source and date before changing account settings.</p>
 <ol>
   <li>Open the organisation's official notice independently of any link inside the alert message, or check a state regulator filing.</li>
   <li>Identify the incident period, when the organisation discovered it, and whether the breach date is marked as approximate.</li>
@@ -36,13 +43,11 @@
   <li>Compare the breach name and incident date with earlier notices or your password-manager history before treating it as a second incident.</li>
   <li>Write down the action you took, the date you rotated credentials, and when you will recheck it.</li>
 </ol>
-<p>An illustrative example: a company reports a 2022 incident in 2026 and a catalogue adds the record a week later. A daily update should include that newly added record even though the underlying incident is old. Changing its breach date to 2026 would make the timeline less accurate.</p>
 
 <h2>How MyRecon labels the record</h2>
-<p>The <a href="/developers.html">public breach API</a> keeps <code>breach_date</code> and <code>added_date</code> separate. The latest-record feed sorts by addition date, while an incident archive can sort by breach date. The feed's <code>generated</code> value describes the publication of that JSON response; it is not the date every incident happened.</p>
-<p>These distinctions follow the <a href="https://haveibeenpwned.com/API/v3#BreachModel" target="_blank" rel="noopener noreferrer">Have I Been Pwned breach model</a> (checked 28 Nov 2026). Provider coverage is limited to records it has received and published. A daily refresh cannot discover an incident that no source has disclosed.</p>
+<p>In the <a href="/developers.html">public breach API</a>, <code>breach_date</code> describes the incident and <code>added_date</code> records when the catalogue added it. Our latest-record feed sorts by addition date. The <code>generated</code> value tells you when we published that JSON response.</p>
+<p>The <a href="https://haveibeenpwned.com/API/v3#BreachModel">Have I Been Pwned breach model</a> also distinguishes the date a record was last modified. Changes to a listing can reflect a correction or additional data about the same incident. Look for the original announcement to establish the disclosure date.</p>
 
-<h2>Turn the timeline into a practical decision</h2>
-<p>Match your remediation to the actual age of the exposure and the fields listed. For an old password exposure, check your password manager to see whether that password was already replaced after the breach date or is still reused elsewhere; rotate any reused credential immediately and enable MFA per <a href="https://www.cisa.gov/secure-our-world/turn-mfa" target="_blank" rel="noopener noreferrer">CISA MFA guidance</a> (checked 28 Nov 2026).</p>
-<p>For a personal-detail exposure (date of birth, address, or phone number), remember that static identifiers do not expire: audit which accounts use those details for recovery or phone verification. Keep uncertainty visible: an alert records known exposure, while unfamiliar sign-ins require a separate account review. Do not label every alert as a current account takeover.</p>
-<p>Continue with <a href="/guides/read-a-breach-notification.html">reading a breach notification</a>, <a href="/guides/check-email-data-breach.html">checking your email</a>, the <a href="/breaches/">breach archive</a>, or our <a href="/about.html#editorial-method">editorial method</a>. External sources checked <time datetime="2026-11-28">28 Nov 2026</time>.</p>
+<h2>What to do when the incident is old</h2>
+<p>Start by <a href="/guides/read-a-breach-notification.html">verifying the notice</a> through the company’s official app or website. If you received only an alert from a catalogue, <a href="/guides/check-email-data-breach.html">check the email result</a> and ask which data the company can confirm for you. Check recent account activity separately if you see an unfamiliar login or password reset.</p>
+<p>A reused password still matters years later. Replace it everywhere you still use it and enable two-factor authentication. For a phone number, address or date of birth, review your account recovery options and be wary of requests from callers who know those details. Keep a dated note of what you confirmed and changed so the next alert is easier to assess.</p>

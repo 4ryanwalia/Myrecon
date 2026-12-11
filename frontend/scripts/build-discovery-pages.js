@@ -390,7 +390,7 @@ ${octocatSampleSection()}
       <li><strong>Enter a known username or profile link.</strong> Use a handle you own or have permission to review in the <a href="/#tool=username">reverse username tool</a>.</li>
       <li><strong>Choose your scan scope:</strong> Start with a Quick scan (100 top platforms) or sign in for a Standard scan covering 560+ platforms.</li>
       <li><strong>Read each result label.</strong> Open candidate links and keep blocked, unavailable or ambiguous sources unresolved.</li>
-      <li><strong>Verify leads at the source:</strong> Click the reported profile URLs to confirm account activity, creation dates, and public profile bios. Read our guide on <a href="/guides/verify-osint-account-matches.html">verifying OSINT account matches</a>.</li>
+      <li><strong>Verify leads at the source.</strong> Open each public profile and check the links and dates against independent evidence. See <a href="/guides/verify-osint-account-matches">how to verify an account match</a>.</li>
     </ol>
   </section>
   <section>
@@ -410,7 +410,7 @@ ${octocatSampleSection()}
       <li><strong>Cross-linked bios:</strong> one profile links to the other, or both link to the same personal site or verified handle.</li>
       <li><strong>Copied images and similar display names:</strong> record these as clues and look for a source that verifies the connection.</li>
     </ul>
-    <p>See <a href="/guides/verify-osint-account-matches.html">how to verify OSINT account matches</a> for the full review checklist.</p>
+    <p>See <a href="/guides/verify-osint-account-matches">how to verify OSINT account matches</a> for the full review checklist.</p>
   </section>
   <section>
     <h2 id="old-profile-link-after-rename">What happens to my old profile link after I change my username?</h2>
@@ -430,7 +430,7 @@ ${octocatSampleSection()}
       <li><a href="/deep-search.html">Deep Search: public comments and mentions</a></li>
       <li><a href="/username-sweep-vs-deep-search.html">Username Sweep vs Deep Search workflow comparison</a></li>
       <li><a href="/blog/best-username-search-tools.html">Best username search tools: evidence and workflow</a></li>
-      <li><a href="/guides/verify-osint-account-matches.html">How to verify OSINT account matches</a></li>
+      <li><a href="/guides/verify-osint-account-matches">How to verify OSINT account matches</a></li>
       <li><a href="/vs/sherlock">MyRecon vs Sherlock comparison</a></li>
       <li><a href="/blog/best-data-breach-checkers.html">Data breach checkers compared</a></li>
       <li><a href="/guides/people-search-apps-what-they-find.html">What people-search apps actually find</a></li>

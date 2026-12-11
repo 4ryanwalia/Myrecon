@@ -15,7 +15,8 @@ test('MyOSINT publishes its own articles and curated pages without a Search Cons
   const origin = 'https://www.myosintapp.com';
   const retained = '/blog/after-finding-an-old-account.html';
   const excluded = '/blog/unselected-article-1.html';
-  const guide = '/blog/verify-ai-deep-search-results.html';
+  const guide = '/blog/what-to-do-after-data-breach.html';
+  const emailCheck = '/guides/check-email-data-breach.html';
 
   const file = route => path.join(root, route);
   const write = (route, content) => {
@@ -34,14 +35,14 @@ test('MyOSINT publishes its own articles and curated pages without a Search Cons
   write('/assets/css/blog.css', '');
   write('/content/blog-media.json', '{}');
   write('/llms.txt', '<!-- BEGIN GENERATED BLOG LINKS -->\n<!-- END GENERATED BLOG LINKS -->\n');
-  write('/deep-search.html', '<!doctype html><html><head><title>Deep Search</title>' +
-    '<link rel="canonical" href="' + legacyOrigin + '/deep-search.html"></head>' +
-    '<body><h2 id="dsHelp">Read a result</h2></body></html>');
+  write(emailCheck, '<!doctype html><html><head><title>Check my email</title>' +
+    '<link rel="canonical" href="' + legacyOrigin + emailCheck + '"></head>' +
+    '<body><h2 id="security-actions">What to do next</h2></body></html>');
   writeArticle(retained, 'Shared account article');
   for (let i = 1; i <= 7; i++) {
     writeArticle('/blog/unselected-article-' + i + '.html', 'Unselected article ' + i);
   }
-  writeArticle(guide, 'Verify a Deep Search result', { siteVariant: 'myosint' });
+  writeArticle(guide, 'What to do after a breach', { siteVariant: 'myosint' });
 
   const build = variant => {
     for (const script of ['build-blog', 'build-llms', 'build-sitemap', 'site-variant']) {
@@ -55,7 +56,7 @@ test('MyOSINT publishes its own articles and curated pages without a Search Cons
   build('');
   assert.ok(fs.existsSync(file(excluded)));
   assert.ok(!fs.existsSync(file(guide)));
-  for (const route of [...discoveryFiles, '/blog/index.html', '/deep-search.html']) {
+  for (const route of [...discoveryFiles, '/blog/index.html', emailCheck]) {
     assert.ok(!read(route).includes(guide), route);
   }
 
@@ -67,7 +68,10 @@ test('MyOSINT publishes its own articles and curated pages without a Search Cons
     assert.ok(read(route).includes(origin + guide), route);
     assert.ok(!read(route).includes(excluded), route);
   }
-  for (const route of ['/blog/index.html', '/deep-search.html']) {
+  for (const route of ['/sitemap.xml', '/sitemap-guides.xml', '/llms.txt', '/llm.txt']) {
+    assert.ok(read(route).includes(origin + emailCheck), route);
+  }
+  for (const route of ['/blog/index.html', emailCheck]) {
     assert.ok(read(route).includes('href="' + guide + '"'), route);
     assert.ok(!read(route).includes(excluded), route);
   }

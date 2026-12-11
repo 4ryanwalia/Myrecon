@@ -7,6 +7,10 @@ const contextualLinks = {
     heading: 'confirm-that-the-account-is-yours',
     paragraph: 'Still making your list? <a href="/blog/find-forgotten-accounts-you-own.html">Find accounts you forgot about</a> and confirm ownership before you change anything.',
   },
+  '/blog/find-your-own-old-accounts.html': {
+    heading: 'records-first',
+    paragraph: 'For a wider search that includes shops, apps and subscriptions, see <a href="/blog/find-forgotten-accounts-you-own.html">how to find old accounts linked to your email</a>.',
+  },
   '/digital-footprint-checker.html': {
     heading: 'run-a-footprint-check-in-four-passes',
     paragraph: 'To find public mentions of a name or handle you use, try <a href="/deep-search.html">Deep Search for posts and references</a>. Open each original page to see what it actually says about you. If you find an old address, number, or account reference, follow the guide to <a href="/blog/remove-old-personal-info-from-search.html">removing personal information from search</a>.',
@@ -17,7 +21,19 @@ const contextualLinks = {
   },
   '/breaches/index.html': {
     heading: 'breachFaqHeading',
-    paragraph: 'For your own email address, see <a href="/blog/data-breach-alerts-monitoring.html">where to get breach alerts</a>. If an alert already arrived, check <a href="/blog/verify-data-breach-notice.html">whether the notice is genuine</a> and <a href="/blog/what-to-do-after-data-breach.html">what to do about each type of exposed data</a>.',
+    paragraph: 'You can <a href="/guides/check-email-data-breach.html">check your email for a breach</a> or <a href="/blog/data-breach-alerts-monitoring.html">set up alerts</a>. If you received a notice, <a href="/guides/read-a-breach-notification.html">check whether it is genuine</a> and <a href="/blog/what-to-do-after-data-breach.html">choose your next steps by the data exposed</a>.',
+  },
+  '/guides/check-email-data-breach.html': {
+    heading: 'security-actions',
+    paragraph: 'For a checklist specific to passwords, payment details or identity records, see <a href="/blog/what-to-do-after-data-breach.html">what to do after a data breach</a>.',
+  },
+  '/guides/read-a-breach-notification.html': {
+    heading: 'what-to-do-in-order',
+    paragraph: 'Once you verify the notice, use the <a href="/blog/what-to-do-after-data-breach.html">breach response guide</a> to prioritize the accounts and records at risk.',
+  },
+  '/blog/breach-date-vs-disclosure-date.html': {
+    heading: 'what-to-do-when-the-incident-is-old',
+    paragraph: 'If the company confirms your information was involved, <a href="/blog/what-to-do-after-data-breach.html">check which protections still matter for the data exposed</a>.',
   },
   '/dns-lookup.html': {
     heading: 'dns-verification-steps',
@@ -31,13 +47,12 @@ const contextualLinks = {
     heading: 'why-an-address-is-not-a-person',
     paragraph: 'Reading an unexpected security alert? See what an <a href="/blog/ip-address-login-alert.html">IP address in a login alert</a> can tell you and which account changes to check.',
   },
-  '/deep-search.html': {
-    heading: 'dsHelp',
-    paragraph: 'See an example of <a href="/blog/verify-ai-deep-search-results.html">checking AI Deep Search results against original public sources</a> with dates and an evidence log.',
-  },
 };
 
 function addEditorialLinks(html, file) {
+  if (file === '/index.html' || file === '/free-osint-tool.html') {
+    return html.replaceAll('href="/blog/find-your-own-old-accounts.html"', 'href="/blog/find-forgotten-accounts-you-own.html"');
+  }
   const link = contextualLinks[file];
   if (!link) return html;
   const heading = new RegExp('<h2\\b[^>]*\\bid="' + link.heading + '"[^>]*>[\\s\\S]*?<\\/h2>');

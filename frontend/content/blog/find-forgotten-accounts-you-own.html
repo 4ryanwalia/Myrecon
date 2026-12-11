@@ -1,65 +1,55 @@
 <!--
 {
-  "title": "How to Find Old Accounts You Forgot About | MyRecon",
+  "title": "Find Old Accounts by Email or Username | MyRecon",
   "headline": "How to find old accounts you forgot about",
-  "description": "Recover a list of old accounts using your inbox, password manager, connected apps and public usernames. Confirm which accounts actually belong to you.",
+  "description": "Find accounts linked to your email or an old username. Search your inbox, saved logins and connected apps, then see how to confirm which accounts are yours.",
   "category": "Digital footprint",
   "datePublished": "2026-12-11",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-12",
   "siteVariant": "myosint"
 }
 -->
-<p class="lead">Start with the evidence you control. Search every inbox you used for signups, inspect the saved logins on your devices, and review the apps connected to your main sign-in providers. Then check old public usernames for accounts the private evidence missed. In a worked example below, a list of 11 results turns into five confirmed accounts and two leads worth following.</p>
+<p class="lead">Start with the inbox you used when you signed up. Search for confirmations, check saved logins and review apps connected to Google or Apple. If you remember a username, you can also look for public profiles. Count an account as yours once you can open its settings and recognise the details inside.</p>
+<p><a class="btn" href="/footprint">Search a username in Footprint</a></p>
 
-<h2>Define what you're trying to find</h2>
-<p>“Find my old accounts” can mean recover a specific account, see your public social footprint, or build a list so you can close what you no longer use. Those goals start together and end differently. For recovery, one old invoice might be enough to work with a provider. For a public footprint audit, you want to see how a profile appears while signed out. For a cleanup, you need enough proof of ownership to make a safe decision. Write down which task is yours before reopening nine forgotten message boards.</p>
-<p>Break your digital life into time periods. An old school mailbox may cover one set of services, your first personal address another, and an email relay a third. For each period, record the address or account provider you personally used, the platforms you remember, and any handles you can confirm were yours. Keep the inventory locally or somewhere only you can access. A spreadsheet of email addresses and login services is sensitive even when it doesn't contain a single password.</p>
+<h2 id="search-your-own-mail-for-proof-of-signups">How do I find all accounts linked to my email?</h2>
+<p>No single lookup can list every service you joined. A shop may keep your account private, a signup email may be gone, and an app may know you by a forwarding address. Start a private list with one row per possible account. Record the service, the address or username you used, what you found and what you still need to check.</p>
+<p>Search each mailbox you still control, including archived mail. Try <strong>“verify your email”</strong>, <strong>“welcome to”</strong> and <strong>“your subscription”</strong> one at a time. If you use Gmail, you can narrow the search with <a href="https://support.google.com/mail/answer/7190?hl=en">Gmail’s search operators</a>.</p>
+<ul>
+  <li><code>subject:"confirm your account"</code> finds messages with that phrase in the subject. Check which address received the message and whether a later email says you finished signing up.</li>
+  <li><code>older_than:1y {subject:invoice subject:renewal}</code> finds older billing emails. Look for a subscription name or member ID you recognise. A one-off receipt could be from a guest checkout.</li>
+  <li><code>from:me "oldhandle"</code> can turn up a profile link you sent to a friend or a message you wrote to support. Replace <code>oldhandle</code> with a username you used.</li>
+</ul>
+<p>Open the service’s current app or type its known address directly. An old email can help you remember a site even if the link in it has expired. If all you find is an unexpected verification request, leave it unconfirmed. Someone else may have mistyped their address.</p>
 
-<h2>Search your own mail for proof of signups</h2>
-<p>Search each accessible mailbox with several kinds of words. Begin with phrases such as “verify your email,” “confirm your account,” “welcome,” and “your registration.” Then try “renewal,” “security alert,” “password reset,” or an old username. Include archived and sent messages where your mail application allows it. Product newsletters, forwarded invoices, and receipts from guest purchases can show up near useful messages. The individual message is evidence you have to read, not an entry you should import blindly.</p>
-<p>A signup confirmation addressed to a specific email with a timestamp adds stronger evidence than a promotional newsletter. A newsletter could be something you joined without creating an account. A receipt may identify a one-time guest order. An email saying “someone requested a password reset” may mean someone entered your address in a form. Mark those leads as tentative. You can still retain the merchant name and month without assuming an account is open.</p>
-<p>If a message includes a link, open the current official site or app independently. A ten-year-old app may have changed company, renamed its domain, or stopped operating. An old login URL exists as evidence of history. It does not need to become your next click. For a service with a new name, verify the change from an official announcement or support page before entering credentials anywhere.</p>
+<h2 id="review-saved-passwords-without-exposing-them">Check saved logins, even if you lost the inbox</h2>
+<p>Open your password manager and check the browser profiles you used on your own devices. Look up the old email address or username and review the sites with saved passwords or passkeys. You only need the site and sign-in name. Leave passwords and recovery codes in the vault.</p>
+<p>Two saved entries can lead to one account. A photo service might have saved logins for both its main site and its upload page. Compare the account details before combining them.</p>
+<p>If the mailbox is gone, check whether you’re still signed in to the personal account on your phone. Look in its settings for the email and username you used. For an account you recognise but can’t open, use the service’s official recovery option for lost email access.</p>
 
-<h2>Review saved passwords without exposing them</h2>
-<p>Open the password manager you already use. Check entries in each browser profile and on older devices only if you have authorized access. Write down service names, recognized hostnames, and login identifiers where needed. Avoid exporting the password vault for this task. A list of sites and email addresses is all your inventory needs. If a device was shared, skip other people's saved entries.</p>
-<p>Look out for the same service under multiple subdomains. An entry for a store and another for its account portal may use the same login. Conversely, two accounts at the same service may use two different email addresses. Decide whether to combine results only after checking the username, contact address or provider account. A web browser can faithfully save a password for a site you visited once in 2016. That is good memory and uncertain evidence of a current account.</p>
-<p>Think about sign-in methods other than a password. You might have used a passkey, email link, or “Sign in with” button. A provider's connected apps list can show an authorization with no matching password manager entry. If the local password list is empty, move to your account settings before assuming you never signed up.</p>
+<h2 id="check-which-apps-still-use-your-sign-in-providers">Review connected apps and hidden email addresses</h2>
+<p>An app can be missing from your password manager because you used a sign-in button. Check each Google or Apple account you used at the time.</p>
+<ul>
+  <li><strong>Google.</strong> Review your <a href="https://support.google.com/accounts/answer/13533235?hl=en">linked apps</a> and choose <strong>Sign in with Google</strong>. Open an entry to check how you connected it. An app with permission to read your calendar may use a different login.</li>
+  <li><strong>Apple.</strong> On an iPhone or iPad, open Settings, tap your name, then choose <strong>Sign in with Apple</strong>. Select the app. If you used <a href="https://support.apple.com/en-us/105078">Hide My Email</a>, look for the forwarding address Apple created. That address may explain why searching for your usual email missed the account.</li>
+</ul>
+<p>Keep the connection in place while you check your access. Removing a Google sign-in link can stop automatic sign-in while leaving your data with the app. If a sign-in screen asks you to create a new profile, pause and check which provider and address you originally used.</p>
 
-<h2>Check which apps still use your sign-in providers</h2>
-<p>Review the third-party account or connected apps list in each sign-in provider you control. Look for app names you recognize and the scope of any access you granted. Some entries reflect basic login and others may have permission to read selected account data. Record the service and which provider you used. Google documents where to review <a href="https://support.google.com/accounts/answer/13533235">third-party connections</a> in your account.</p>
-<p>If you're cleaning up, verify that you can still access the service before removing a connection. Revoking a connection controls future access through that provider. The service may keep a separate account and any data it already stored. Check its own account settings for deletion or deactivation. If you want to retain the service but stop using a sign-in provider, follow its supported steps to change sign-in methods before disconnecting anything.</p>
-<p>Take care with inbox relay addresses. For example, you might have logged in with an Apple account and used a relay the service stored as its contact address. Review your sign-in details on the provider side so you know which address belongs with which account. Keep the relay alive while you recover or close the service. Turning off forwarding first can make verification mail hard to receive.</p>
+<h2 id="search-only-public-handles-you-know-you-used">Can I find an old account with just a username?</h2>
+<p>Yes, if the account left a public profile or project under that name. In <a href="/footprint">Footprint</a>, open <strong>Forgotten internet</strong> and enter your old handle. Choose GitHub, DEV or Hacker News, or leave all three selected. Leave the year blank on your first search and select <strong>Find public traces</strong>.</p>
+<p>Choose <strong>Open evidence</strong> on a result. Compare the original page with a project you made or a link you saved. A familiar username can belong to someone else, especially after a rename. If the handle is your only clue, leave the profile alone. If the search comes back empty, check <strong>Source checks</strong> for an unavailable site. Private accounts and removed posts can also leave gaps.</p>
 
-<h2>Search only public handles you know you used</h2>
-<p>Run a known old handle through the <a href="/username-checker.html">MyRecon username checker</a> or use the official app's public profile search. If your goal is to check how much you expose, inspect your confirmed profiles while signed out and use the <a href="/footprint">digital footprint self-check</a> to track what you can change. A common handle may belong to someone different on another service. Never request a reset on a lead you cannot connect to your own records.</p>
-<p>Compare a public result to material you created. An old bookmark saved in your own browser, a confirmation message you received, or a link from another account you own can be useful. A match on avatar, display name, or favorite sport is weak. Those details can be copied or shared by unrelated people. If the evidence is weak, mark the result unresolved and leave it alone. The purpose of a personal inventory is to give you control over your accounts, not control over anyone else's.</p>
-<p>Check exact spellings and known variants. Handles can acquire underscores or numbers when you reuse them across services. Search engines can ignore punctuation and fold together queries you intended to be different. Checking the platform from inside its own app may narrow it down. A missing result can mean the profile is private, renamed, removed, or poorly indexed. It closes one search avenue. Other evidence may still tell you which account to recover.</p>
-
-<h2>Walk through an eleven-item inventory</h2>
-<p>Alex, a fictional example, remembers three emails and two old handles. They find 11 entries across their own mail, password manager, connected app settings, and public search. Each row below is an example of a different decision. Some rows contain several raw results, which is why the inventory shrinks after review.</p>
+<h2 id="worked-example">Which accounts did Alex actually find?</h2>
+<p>In this fictional example, Alex is retiring an email address. Two saved logins point to a photo site, and a project link in sent mail brings back an old username. Here’s how Alex checks each lead.</p>
 <table>
-<thead><tr><th scope="col">Evidence Alex collected</th><th scope="col">Raw results</th><th scope="col">What stays in the inventory</th></tr></thead>
-<tbody>
-<tr><td>Two saved entries and one signup receipt for the same photo site</td><td>3</td><td>One confirmed account</td></tr>
-<tr><td>Connected app authorization and a store settings page showing the same address</td><td>2</td><td>One confirmed account</td></tr>
-<tr><td>A forum profile linking to a personal site Alex still controls</td><td>1</td><td>One confirmed account</td></tr>
-<tr><td>Current security settings for two old game accounts</td><td>2</td><td>Two confirmed accounts</td></tr>
-<tr><td>A receipt that doesn't say whether checkout was as a guest</td><td>1</td><td>One unresolved lead</td></tr>
-<tr><td>A newsletter that could have come from a public signup box</td><td>1</td><td>One unresolved lead</td></tr>
-<tr><td>Same public handle on an unrelated creator's account</td><td>1</td><td>Discarded</td></tr>
-</tbody>
+  <caption>Alex’s account list after checking the original services</caption>
+  <thead><tr><th scope="col">Service</th><th scope="col">What Alex checked</th><th scope="col">Decision</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Photo site</th><td>Both saved logins open the same account settings. Alex recognises the private albums and sees the old email address.</td><td><strong>Confirmed.</strong> Count it once and change the email.</td></tr>
+    <tr><th scope="row">Drawing app</th><td>Sign in with Google opens Alex’s old sketches. The account settings show the same Google address.</td><td><strong>Confirmed.</strong> Save the sketches before closing the account.</td></tr>
+    <tr><th scope="row">GitHub</th><td>Footprint finds the project from sent mail. Alex signs in and checks the username and verified email in settings.</td><td><strong>Confirmed.</strong> Update recovery details.</td></tr>
+    <tr><th scope="row">Bookshop</th><td>An order receipt has a delivery date, but no membership details. Alex may have checked out as a guest.</td><td><strong>Lead.</strong> Look for a separate signup confirmation.</td></tr>
+    <tr><th scope="row">DEV</th><td>A public profile shares the GitHub username. Alex finds no connection to the articles or any saved login.</td><td><strong>Lead.</strong> Leave the profile untouched.</td></tr>
+  </tbody>
 </table>
-<p>Alex can now work on five accounts without bothering the unrelated creator or treating a guest purchase like a login. The two leads get a time limit. If a quick search of their own records fails, Alex can ask the provider about their own account through official support or move on. The example is made up. The improvement comes from deduplication and ownership checks.</p>
-
-<h2>Choose which accounts to keep and what to do with the rest</h2>
-<ol>
-<li><strong>Protect.</strong> For an account you still need, use a unique password or passkey, review recovery details, and enable stronger sign-in options if available.</li>
-<li><strong>Download.</strong> Export photos, purchases, writing, or records you need through the provider's own export feature. Confirm you can actually open the export.</li>
-<li><strong>Close.</strong> Use the service's own process and record any pending period. Check subscriptions or content you may lose first.</li>
-<li><strong>Recheck.</strong> View the public profile while signed out after the provider says your change is complete. Save the confirmation privately if you need it.</li>
-</ol>
-<p>Read the <a href="/blog/after-finding-an-old-account.html">old-account cleanup guide</a> for more detail on what to keep and what to check after a change. Removing a public profile usually starts at the service that publishes it. Search results can lag behind after the source changes. If the service is gone, save the status you can establish and stop sharing copies of the old profile yourself.</p>
-
-<h2>Keep a future inventory small</h2>
-<p>Pick four columns you can maintain: service, sign-in method, state, and last verified date. Add a short note for unusual cases such as a relay or old single sign-on connection. Keep passwords in the password manager. Set a reminder to review accounts after a major change like leaving school, changing email providers, or retiring a phone. Each review is easier when you can distinguish a login you tested from a result you saw once.</p>
-<p>No lookup can return a complete list of every account you have ever held. You can still make meaningful progress by starting with evidence you own and verifying each public lead. The inventory earns its keep the next time you need to recover a service and know exactly which address to use.</p>
+<p>Alex has <strong>three confirmed accounts and two unresolved leads</strong>. Before retiring the mailbox, Alex can change the addresses on the accounts worth keeping and test that the new sign-ins work. For each confirmed account, follow the steps to <a href="/blog/after-finding-an-old-account.html">secure or delete an old account</a>, including checking subscriptions and saving files you want to keep.</p>

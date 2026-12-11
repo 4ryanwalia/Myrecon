@@ -2,77 +2,86 @@
   "kind": "guide",
   "slug": "verify-osint-account-matches",
   "status": "published",
-  "title": "How to Verify OSINT Account Matches | MyRecon",
-  "description": "Verify username leads with original URLs, independent public links, conflicts and an illustrative decision log. Keep unresolved matches explicit.",
-  "h1": "Verify OSINT Account Matches",
-  "focus_keyword": "verify osint account matches",
-  "intro": "A username match answers whether a page may exist under a handle. It does not answer who controls the page. Use this decision process to distinguish a candidate, a corroborated public link and a claim you cannot support. It works for self-audits and research with a defined authorization.",
+  "title": "How to Verify Deep Search Account Matches | MyRecon",
+  "description": "Check a Deep Search result against its original source. Follow two account matches, spot copied claims and record what would confirm or rule out each one.",
+  "h1": "How to verify a Deep Search result",
+  "focus_keyword": "verify OSINT account matches",
+  "intro": "Two people can use the same username on different sites. To verify a Deep Search result, open the original page, check who published it and look for a link to that exact account from a source you already trust. If the only connection is a matching handle, leave the match open.",
   "sections": [
     {
-      "heading": "Start with a known reference",
-      "body": "Write the claim you are checking before opening results, and use a reference controlled by that project such as its official website account-links page.\n\nA search snippet, scraped directory, or another username checker is not an independent reference if it repeats the same source. For your own old account, saved signup emails and a recognized login provide private confirmation without publishing those records."
+      "heading": "Decide what you need to verify",
+      "body": "Suppose you are writing a contributor’s guide. You want to link to the Python project’s source code and its official video channel. You have a GitHub organization named python and a video channel with the same handle. Each needs its own check. A correct link to the code tells you nothing about who runs the channel.\n\nIn Deep Search, open the result card or choose View source on a post. Check the final address after any redirect. A mention of a project in someone else’s post establishes that the writer mentioned it. Check the byline before crediting the project with the post.",
+      "link": {
+        "href": "/deep-search.html",
+        "label": "Open Deep Search and see the two example matches"
+      }
     },
     {
-      "heading": "Check that the result is actually a profile",
-      "body": "Open the exact candidate URL and verify the current handle, page type, and final destination. A platform may return a login page, generic application shell, or soft error with a successful HTTP status, so a username in the URL alone is never sufficient.\n\nA user page can also redirect to an organization or a renamed account. In MyRecon, keep found, not found, and unknown distinct; a blocked or timed-out check cannot be promoted to confirmed."
+      "heading": "Check the plausible match against the project’s own site",
+      "body": "Start at the Python Developer’s Guide. Under Key resources, follow Source code and then Browse online. On 12 December 2026 that link led to github.com/python/cpython. The first part of the path identifies the GitHub organization and the second names the repository. Select the organization name to check that you reach github.com/python.\n\nYou can now cite the repository as the one the project recommends. A fork can contain the very same code under a different owner. If the result leads to a fork under another account, exclude that result from the contributor’s guide. Neither observation tells you who wrote a particular comment.",
+      "link": {
+        "href": "https://devguide.python.org/#key-resources",
+        "label": "Follow the source code link in the Python Developer’s Guide"
+      }
     },
     {
-      "heading": "Rank evidence by independence",
-      "body": "An official website linking directly to an account is stronger evidence for a public association than a similar display name. Two profiles using the same avatar are not necessarily two independent clues because images are easily copied.\n\nA reciprocal link can help, though compromised accounts can also publish misleading links. Record each source, explain why it is independent, and stop short of establishing legal identity."
-    },
-    {
-      "heading": "Use a decision log rather than a numerical confidence score",
-      "body": "Make columns for claim, candidate URL, observation, supporting source, conflicting evidence, and conclusion (candidate only, public association corroborated, conflicting evidence, or unable to verify). Do not turn an unvalidated percentage into evidence.\n\nWhen details conflict, write the conflict directly: for example, the official project links to a different handle or the candidate advertises an unrelated organization. Absence of a backlink is not by itself a disproof.",
-      "download": {
-        "href": "/assets/downloads/account-match-decision-log.csv",
-        "label": "Download the blank register with one illustrative example (CSV)"
-      },
+      "heading": "Decide what would settle the second match",
+      "body": "For this exercise, imagine a video channel called @python. Its logo looks familiar and it reposts every release announcement. The channel links to python.org. That tells you which site the channel recommends. Anyone can add that link. Look for a reference in the other direction.",
       "table": {
-        "caption": "Decision rules for a reviewer",
+        "caption": "Evidence needed before including each link in the contributor’s guide",
         "headers": [
-          "Evidence available",
-          "Conclusion",
-          "Follow-up"
+          "Candidate",
+          "What confirms the claim",
+          "What rules it out"
         ],
         "rows": [
           [
-            "Matching handle or copied avatar only",
-            "Candidate only",
-            "Look for an independent official link"
+            "GitHub repository · supported",
+            "The official guide’s source link opens python/cpython.",
+            "A different owner in the final path identifies a different repository, even if the files match."
           ],
           [
-            "Official project page links to exact profile",
-            "Public association corroborated",
-            "Record source URL, date and current-control limit"
-          ],
-          [
-            "Official link points to a different profile",
-            "Conflicting evidence",
-            "Preserve both sources; avoid merging identities"
-          ],
-          [
-            "Login wall, challenge or timeout",
-            "Unable to verify",
-            "Record access context; do not infer absence"
+            "Video channel · unresolved",
+            "A project page identifies that exact channel URL as its official video channel.",
+            "The channel describes itself as an independent fan archive, or the project explicitly disclaims that channel."
           ]
         ]
       }
     },
     {
-      "heading": "Worked example: a reused handle",
-      "body": "Illustrative case: a project website links to github.com/example-studio, while a social profile named example_studio uses a similar avatar with no project link. The GitHub association is supported by the project source, while the social profile stays a candidate.\n\nAdd a follow-up only if your research purpose requires it; do not infer a shared person, email address, or location. Record the observation date because links and handles can change."
+      "heading": "Recognize an inconclusive result",
+      "body": "A missing backlink leaves the channel unresolved. The project might use multiple channels. A sign-in screen, a timeout or an Unavailable label in Sources & limits also leaves a gap. Skip the channel in the public guide until you can support the claim.\n\nEven a page that loads can be misleading. In the 1 November 2026 GitLab comparison, both test pages returned HTTP 200. GitLab’s account data showed a profile for F01 and no account for F10. This comparison tested whether a profile existed. Who controlled it was a separate question.",
+      "link": {
+        "href": "/research/#http-status-demo",
+        "label": "Compare the two recorded GitLab responses"
+      }
     },
     {
-      "heading": "Write a report another reviewer can challenge",
-      "body": "Include the claim, original URLs, observation time, positive evidence, conflicts, and unavailable sources, and separate signed-out observations from authorized logins.\n\nLeave irrelevant personal details out. If a page cannot be reproduced later, keep the dated observation rather than editing history; a defensible result may stay unresolved."
+      "heading": "How to verify AI Deep Search results",
+      "body": "When an AI summary attributes a claim to a project, ask for the original URL, page title, date and the passage supporting each claim. Open the source yourself. Write down what it says in your own words and mark any extra conclusion the summary drew. If the cited page is missing, leave the claim unverified until you find the original or a correction from its publisher.\n\nSuppose a summary says the project runs the video channel. It cites a directory, a newsletter and a discussion post. The newsletter quotes the directory, which copied the channel’s own bio. The post shares the newsletter. All three lead back to one self-description. A project announcement linking directly to the channel would give you evidence from the other side.\n\nCheck the dates as well. If an old snippet says workshops run on Fridays and the organizer’s current schedule lists Thursdays, use the current schedule for upcoming workshops. Cite the older page separately if you need to describe what was advertised at the time."
+    },
+    {
+      "heading": "Keep a dated record of each decision",
+      "body": "Save one row per claim with the candidate URL, original source, time checked, exact observation, conflicts and decision. If the source shows a publication date, include it in the evidence field. The time you opened a page answers a different question.\n\nA sample record reads “Checked 12 December 2026. The Python Developer’s Guide links to github.com/python/cpython under Source code. Include this repository. Leave the video channel out pending a project reference.” Add the source URL so another reader can repeat the check. Keep private addresses, sign-in details and unrelated personal information out of the record.",
+      "download": {
+        "href": "/assets/downloads/account-match-decision-log.csv",
+        "label": "Download the account match decision log with a sample row (CSV)"
+      }
+    },
+    {
+      "heading": "How can I find an old friend’s public profile?",
+      "body": "Start with a public project you remember sharing, such as a student magazine. If a familiar byline links to a portfolio, compare the profile it lists with an independent public source, such as an event organizer’s speaker page that credits the same work and links to that profile. Two copies of the same biography add little evidence.\n\nIf the sources agree and your friend welcomes messages, use a contact option they share for that purpose. A brief note like “Hi, we worked on the spring magazine together. Would you like to catch up?” gives them room to choose. If the match is uncertain, the profile is private or they don’t respond, stop there."
     }
   ],
   "sources": [
-    "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/about-your-profile",
-    "/#benchmarks"
+    "https://devguide.python.org/#key-resources",
+    "https://github.com/python",
+    "https://github.com/python/cpython",
+    "https://www.myrecon.xyz/research/#http-status-demo"
   ],
-  "reviewed_at": "2026-10-03",
-  "modified_at": "2026-11-27",
+  "published_at": "2026-11-27",
+  "reviewed_at": "2026-12-12",
+  "modified_at": "2026-12-12",
   "reviewer": "MyRecon editorial",
   "cta": {
     "label": "Search a public username with MyRecon",
@@ -80,24 +89,28 @@
   },
   "faq": [
     {
-      "question": "Does the same avatar prove two accounts are linked?",
-      "answer": "No. Images can be copied. Look for independent, source-controlled links and record conflicts."
+      "question": "Can two people have the same username?",
+      "answer": "Yes. Different platforms can assign the same handle to different people. A platform may also reuse a name after someone changes it, so check dates on older links."
     },
     {
-      "question": "What should I do with a blocked profile?",
-      "answer": "Record unable to verify, including the blocked source and date. Do not treat a block as proof of existence or absence."
+      "question": "Does a matching avatar confirm a profile?",
+      "answer": "Anyone can copy a public image. Look for the exact profile URL on an independently maintained page connected to the work you are verifying."
     },
     {
-      "question": "Can public links verify a legal identity?",
-      "answer": "They can support a public association. Legal identity and current account control require a separate verification process."
+      "question": "What if the original link opens a login page?",
+      "answer": "Record the URL, date and access limit. Leave the match unresolved and respect the platform’s privacy settings."
+    },
+    {
+      "question": "Does an official link identify the person behind an account?",
+      "answer": "An official link can establish a public association with an organization. A team may share the account, and its operators can change over time."
     }
   ],
   "takeaways": [
-    "Start with a known reference",
-    "Check that the result is actually a profile",
-    "Rank evidence by independence"
+    "Open the original result and check whether the account wrote a post or simply appeared in it.",
+    "Check which way a link points. Anyone can link to a project, but the project chooses which profiles it lists.",
+    "Record what you could verify on the date you checked. Leave a copied or inaccessible claim unresolved."
   ],
-  "method": "Worked examples are illustrative unless explicitly labeled as observed. Product limits were checked against the release source; linked provider instructions describe external workflows, not a claim that every account flow was tested.",
+  "method": "The Python links were checked directly on 12 December 2026. The video channel, workshop schedule and magazine examples are fictional. The GitLab observations come from the recorded username study.",
   "diagram_steps": [
     "Open candidate",
     "Check independent link",
