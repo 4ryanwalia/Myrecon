@@ -5,7 +5,7 @@
  * SITE_VARIANT=myosint turns the built tree into the MyOSINT site at
  * www.myosintapp.com:
  *   1. content sections keep only the pages Google had indexed
- *      (content/gsc-index-status.json) plus each section's hub page; product,
+ *      (content/gsc-index-status.json) plus cited research and each section's hub page; product,
  *      tool, pricing and legal pages are always kept;
  *   2. links to removed pages are dropped (list items and cards removed,
  *      inline links unwrapped to plain text);
@@ -34,6 +34,12 @@ const DROPPED_ROOT_PAGES = ['is-myrecon-legit.html'];
 const SKIP_DIRS = new Set(['.git', '.vercel', 'node_modules', 'scripts', 'tests', 'content']);
 const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.mjs', '.css', '.md', '.webmanifest', '.svg']);
 const MOBILE_PAGES = new Set(['/assets/footprint/index.html', '/badge.html', '/exif-viewer.html']);
+// Public studies referenced by pinned evidence, reviewers and software citations.
+const CITED_RESEARCH_PAGES = [
+  '/blog/username-search-benchmark-research.html',
+  '/blog/username-search-controlled-study-2026.html',
+  '/blog/instagram-osint-public-profile-guide.html',
+];
 const RESEARCH_DATASETS = [
   { article: 'username-search-benchmark-research', id: 'dataset', section: 'http-status', links: ['november-controls', 'http-200-username-evidence'] },
   { article: 'username-search-benchmark-research', id: 'repeated-tool-checks', section: 'repeatability', links: ['repeated-tool-checks'] },
@@ -83,7 +89,7 @@ function main() {
 
   // 1. Decide which HTML pages stay.
   const status = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/gsc-index-status.json'), 'utf8'));
-  const keep = new Set();
+  const keep = new Set(CITED_RESEARCH_PAGES);
   for (const p of status.indexed) {
     const f = fileForPath(p, exists);
     if (f) keep.add(f);

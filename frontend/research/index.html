@@ -133,6 +133,18 @@
 <section>
 <h2 id="http-status">HTTP status and username lookup verdicts</h2>
 <p>A status code tells you how the server handled the request. In this study, one GitLab fixture returned HTTP 200 in 20 runs while the official API returned no account. The 20 disagreements came from that one fixture.</p>
+<h3 id="http-status-demo">Compare two recorded HTTP 200 responses</h3>
+<p>In the first recorded GitLab run on 1 November 2026, both web requests returned HTTP 200. Guess which fixture had an account, then open each result to compare with the platform API. This example uses saved observations and makes no live profile requests.</p>
+<details>
+  <summary><strong>GitLab F01</strong> · HTTP 200</summary>
+  <p>The official API found an account. The HTTP-only verdict and the API reference agreed.</p>
+</details>
+<details>
+  <summary><strong>GitLab F10</strong> · HTTP 200</summary>
+  <p>The official API returned no account. The HTTP-only verdict incorrectly reported <code>found</code> in all 20 observations of this fixture.</p>
+</details>
+<p>To reproduce the comparison, filter the <a href="/assets/downloads/username-http-status-controls-november-2026.csv" download>600-row CSV</a> to GitLab and fixtures <code>F01</code> and <code>F10</code>. Compare <code>http_status_verdict</code> with <code>official_api_reference_verdict</code>. The official API is a reference for profile existence in this study. Matching handles alone cannot establish identity.</p>
+<p><a href="/#tool">Try the live checker with a username you own</a>.</p>
 <p><a href="/blog/username-search-benchmark-research.html#november-controls">Read the findings and counting procedure</a> or <a href="https://raw.githubusercontent.com/4ryanwalia/Myrecon/d14c3fc08c2714c3959ce3288c31506d508ce0f5/frontend/assets/downloads/username-http-status-controls-november-2026.csv">open the CSV pinned to its publication commit</a>.</p>
 <p><strong>Suggested citation</strong><br>MyRecon. (2026, November 22). <cite><a href="/blog/username-search-benchmark-research.html#november-controls">HTTP status and username lookup verdicts across GitHub, GitLab and Hacker News</a></cite> [Data set].</p>
 </section>

@@ -1,6 +1,6 @@
-# MyRecon — Open-Source OSINT Tool & Python CLI
+# MyOSINT — Web Toolkit & Python CLI
 
-**Search public usernames, check email breach exposure, and investigate domains, DNS and IP addresses from your terminal.** MyRecon is an MIT-licensed open-source intelligence (OSINT) toolkit for digital-footprint self-audits and authorized security research, with a Python CLI, web interface and Flask API.
+**Search public usernames, check email breach exposure, and investigate domains, DNS and IP addresses from your terminal.** MyOSINT is an MIT-licensed open-source intelligence (OSINT) toolkit for digital-footprint self-audits and authorized security research, with a Python CLI, web interface and Flask API.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)](pyproject.toml)
@@ -91,11 +91,11 @@ python myrecon.py username yourhandle --all --color never
 
 Lookup commands support `--json`, `--quiet` / `-q`, and `--color auto|always|never`. Keep reports out of public repositories: public-source results can still contain personal information. A successful command does not mean every source returned a conclusive result; inspect the verdicts and evidence inside the report.
 
-## Get MyRecon for Android
+## Get MyOSINT for Android
 
 **See where your username appears publicly online, right from your phone.**
 
-[![Get it on Google Play](https://img.shields.io/badge/Google_Play-Download_MyRecon-34A853?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.Myrecon.osint)
+[![Get it on Google Play](https://img.shields.io/badge/Google_Play-Download_MyOSINT-34A853?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.Myrecon.osint)
 
 - Explore public username matches and open profiles to verify them at the source.
 - Check email breach exposure and passwords against known leaks.
@@ -103,7 +103,7 @@ Lookup commands support `--json`, `--quiet` / `-q`, and `--color auto|always|nev
 
 Start with a username you own. Matching usernames are leads, not proof of identity; unavailable sources can leave results incomplete.
 
-Requires Android 11 or newer. Contains ads. [See the app details](https://www.myrecon.xyz/app.html).
+Requires Android 11 or newer. Contains ads. [See the app details](https://www.myosintapp.com/app.html).
 
 The Android app is maintained separately from this repository's web app, Python CLI and API.
 
@@ -125,9 +125,9 @@ MyRecon brings public username signals, supported breach exposure checks, and do
 
 ## Guides and measured benchmarks
 
-The [MyRecon research library](https://www.myrecon.xyz/research/) brings together the findings, sample sizes, fixed downloads and suggested citations for each study.
+The [MyOSINT research library](https://www.myosintapp.com/research/) brings together the findings, sample sizes, fixed downloads and suggested citations for each study.
 
-The [three-platform username check results](https://www.myrecon.xyz/blog/username-search-benchmark-research.html#november-controls) include a [CSV of 600 repeated observations](https://www.myrecon.xyz/assets/downloads/username-http-status-controls-november-2026.csv) and instructions for reproducing the counts. The separate [35-control study across eight platforms](https://www.myrecon.xyz/blog/username-search-controlled-study-2026.html) publishes tool versions, individual verdicts and downloadable evidence. For a single worked example, compare [two Instagram pages that both returned HTTP 200](https://www.myrecon.xyz/blog/instagram-osint-public-profile-guide.html#two-instagram-pages).
+The [three-platform username check results](https://www.myosintapp.com/blog/username-search-benchmark-research.html#november-controls) include a [CSV of 600 repeated observations](https://www.myosintapp.com/assets/downloads/username-http-status-controls-november-2026.csv) and instructions for reproducing the counts. The separate [35-control study across eight platforms](https://www.myosintapp.com/blog/username-search-controlled-study-2026.html) publishes tool versions, individual verdicts and downloadable evidence. For a single worked example, compare [two Instagram pages that both returned HTTP 200](https://www.myosintapp.com/blog/instagram-osint-public-profile-guide.html#two-instagram-pages).
 
 Use the [repository citation file](CITATION.cff) for the software or cite the
 specific dataset when referencing a measured finding.
@@ -137,9 +137,9 @@ for source-pinned reproduction, raw first-party evidence, known limitations and
 a worksheet for your own tests. The kit is published by the MyRecon developer;
 it is not an independent review.
 
-[Username OSINT guide](https://www.myrecon.xyz/guides/username-osint-search.html) · [Platform profile lookups](https://www.myrecon.xyz/find/) · [Privacy guides](https://www.myrecon.xyz/privacy/) · [OSINT tool comparisons](https://www.myrecon.xyz/vs/)
+[Username OSINT guide](https://www.myosintapp.com/guides/username-osint-search.html) · [Platform profile lookups](https://www.myosintapp.com/find/) · [Privacy guides](https://www.myosintapp.com/privacy/) · [OSINT tool comparisons](https://www.myosintapp.com/vs/)
 
-The [homepage benchmark chart](https://www.myrecon.xyz/#benchmarks) compares the full catalogues and the addresses shared by all three tools in the recorded single-handle study. A separate [daily evidence file](https://www.myrecon.xyz/data/benchmarks.json) contains observations for ten fixed usernames across GitHub, GitLab and Hacker News. Each run records versions, verdicts, coverage and unknown outcomes. The reference and MyRecon share some API evidence, which limits conclusions about accuracy. [Reproduce the named-tool benchmark](docs/NAMED-TOOL-BENCHMARKS.md).
+The [homepage benchmark chart](https://www.myosintapp.com/#benchmarks) compares the full catalogues and the addresses shared by all three tools in the recorded single-handle study. A separate [daily evidence file](https://www.myosintapp.com/data/benchmarks.json) contains observations for ten fixed usernames across GitHub, GitLab and Hacker News. Each run records versions, verdicts, coverage and unknown outcomes. The reference and MyRecon share some API evidence, which limits conclusions about accuracy. [Reproduce the named-tool benchmark](docs/NAMED-TOOL-BENCHMARKS.md).
 
 ## Try the verdict demo
 
@@ -165,9 +165,9 @@ No dependencies, account, API key, or network needed. Four **synthetic examples*
 | Password exposure check | Yes | Yes | Hashes locally and sends only a 5-character SHA-1 prefix to Pwned Passwords (`myrecon password`). |
 | Full-name and reverse-image web search | Yes | Yes | Requires Google Programmable Search credentials. |
 
-**Open-source software and hosted access are different.** This repository is MIT-licensed. Hosted web features have their own guest, signed-in and paid limits, and the CLI, website and Android app do not have identical coverage. See the [current web plans](https://www.myrecon.xyz/pricing) and [Android details](https://www.myrecon.xyz/app.html) for current availability.
+**Open-source software and hosted access are different.** This repository is MIT-licensed. Hosted web features have their own guest, signed-in and paid limits, and the CLI, website and Android app do not have identical coverage. See the [current web plans](https://www.myosintapp.com/pricing) and [Android details](https://www.myosintapp.com/app.html) for current availability.
 
-The [Android app](https://www.myrecon.xyz/app.html) is maintained separately; its source is not in this repository.
+The [Android app](https://www.myosintapp.com/app.html) is maintained separately; its source is not in this repository.
 
 ## How username verdicts work
 
@@ -177,7 +177,7 @@ The [Android app](https://www.myrecon.xyz/app.html) is maintained separately; it
 | `not_found` | The platform returned negative evidence, such as a 404/410, a missing-user message, or the same page as a known missing-user control. |
 | `unknown` | The platform blocked the request or did not provide enough evidence. This includes challenges, login walls, timeouts, and ambiguous redirects. |
 
-Network conditions and platform behaviour change. Treat results as leads and verify important findings at the source. See [how to verify an OSINT finding](https://www.myrecon.xyz/guides/verify-an-osint-finding.html).
+Network conditions and platform behaviour change. Treat results as leads and verify important findings at the source. See [how to verify an OSINT finding](https://www.myosintapp.com/guides/verify-an-osint-finding.html).
 
 ## Run the website locally
 
@@ -204,7 +204,7 @@ curl -X POST http://localhost:5000/api/dns -H "Content-Type: application/json" -
 
 Selected routes include `POST /api/username`, `POST /api/username/stream`, `POST /api/email`, `POST /api/domain`, `POST /api/dns`, `POST /api/whois`, `POST /api/ip`, and `GET /api/health`. Streaming routes send newline-delimited JSON progress and completion events. See [`backend/app.py`](backend/app.py) for the complete route list, including account and plan endpoints.
 
-For public incident metadata and case-file links, use the [free data breach API documentation](https://www.myrecon.xyz/developers.html) and [OpenAPI description](https://www.myrecon.xyz/data/v1/openapi.json). These public feeds require no key and include the source attribution and reuse terms.
+For public incident metadata and case-file links, use the [free data breach API documentation](https://www.myosintapp.com/developers.html) and [OpenAPI description](https://www.myosintapp.com/data/v1/openapi.json). These public feeds require no key and include the source attribution and reuse terms.
 
 ## Project layout
 
@@ -217,7 +217,7 @@ For public incident metadata and case-file links, use the [free data breach API 
 | [`cli/`](cli/) | CLI commands and terminal output. |
 | [`backend/tests/`](backend/tests/) | Backend tests. |
 
-The web frontend is deployed from Vercel using [`frontend/vercel.json`](frontend/vercel.json); the API has a Render blueprint at [`backend/render.yaml`](backend/render.yaml). The site also publishes [Breach Files](https://www.myrecon.xyz/breaches/) and [practical guides](https://www.myrecon.xyz/guides/).
+The web frontend is deployed from Vercel using [`frontend/vercel.json`](frontend/vercel.json); the API has a Render blueprint at [`backend/render.yaml`](backend/render.yaml). The site also publishes [Breach Files](https://www.myosintapp.com/breaches/) and [practical guides](https://www.myosintapp.com/guides/).
 
 ## Configuration and tests
 
