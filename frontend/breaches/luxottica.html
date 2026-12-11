@@ -105,7 +105,7 @@
 
       <!-- Above the fold on purpose. Someone arriving from "was my email in
            the X breach" wants the answer, not a link to it further down. -->
-      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">What happened</a><a href="#how">How</a><a href="#motive">Why</a><a href="#outcome">What happened next</a><a href="#bxEmail">Were you part of it?</a></nav>
+      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">What happened</a><a href="#how">How</a><a href="#motive">Why</a><a href="#outcome">What happened next</a><a href="#prevention">Prevention</a><a href="#bxEmail">Were you part of it?</a></nav>
       <!-- Sensitive entries (HIBP IsSensitive: adult sites, political
            correspondence, health-adjacent data) get no lookup. A form that
            answers for any typed address would tell a stranger whether someone
@@ -146,6 +146,19 @@
 <p>Luxottica admitted it first spotted the stolen data through dark-web monitoring back in November 2022, when it went up for sale. Yet the company only confirmed the incident publicly in May 2023 after security researcher Andrea Draghetti (of D3Lab) analyzed the free leak and BleepingComputer came knocking for comment.</p>
 <p>In its corporate statement, Luxottica emphasized that no passwords, payment cards, financial accounts, or Social Security numbers were exposed, noted it had alerted the FBI and Italian authorities, and added the wonderfully vague phrase that it was "considering other notification obligations." Two years after the theft, Have I Been Pwned stepped in and loaded all 77 million email addresses on May 19, 2023, so customers could finally check for themselves.</p>
 
+<h2 id="prevention">What could have prevented it</h2>
+<p>Luxottica says the theft happened on 16 March 2021 at a third-party contractor, and neither company has published how the attacker got in. So this section is our own reading, built only from the documented facts.</p>
+<h3>1. A vendor's storage is your storage</h3>
+<p>Customers trusted Ray-Ban, Oakley, LensCrafters and Sunglass Hut, not an unnamed contractor. When a vendor holds tens of millions of customer records, the brand needs the same security proof from that vendor as from its own systems: strong sign-in, access logs, regular reviews and a contract right to check them. The contractor held records for several brands at once, so one gap there reached all of them.</p>
+<h3>2. Give vendors less</h3>
+<p>The data included names, birth dates, home addresses and phone numbers. A contractor sending marketing email needs an email address, not a date of birth. Sharing only the fields each job needs, and taking them back when the job ends, limits what any one vendor can lose.</p>
+<h3>3. A sale listing should start the clock</h3>
+<p>Luxottica says it spotted the data for sale in November 2022, but it confirmed the incident publicly only in May 2023, after the free leak and questions from reporters. Those six months were a chance to warn customers about calls and messages quoting their real details. Waiting until data is free means warning people after the scammers already have it.</p>
+<h3>4. Treat permanent data as permanent risk</h3>
+<p>You can change a password. You cannot change a birthday. When a company holds data that never changes, a breach has no expiry date, so the bar for storing that data at all should be higher.</p>
+<h3>One parent, many shop doors</h3>
+<p>Most shoppers in this leak had never heard the name Luxottica. That is the hidden cost of large brand families: one parent company and its vendors hold data from many shops at once, and one weak link exposes all of them. The question to ask any brand is not only how it protects your data, but who else it hands it to.</p>
+
 <h2 id="for-you">Are you in it, and what to do next</h2>
 <p>Search your email address in the lookup tool above, even if you swear you have never heard of Luxottica before. If you see a hit, protect yourself against the exact permanent info leaked here:</p>
 <ul>
@@ -160,6 +173,7 @@
 <li><a href="https://haveibeenpwned.com/Breach/Luxottica" target="_blank" rel="noopener">Have I Been Pwned: Luxottica Data Breach</a></li>
 <li><a href="https://www.bleepingcomputer.com/news/security/luxottica-confirms-2021-data-breach-after-data-of-70m-leaked-online/" target="_blank" rel="noopener">BleepingComputer: Luxottica confirms 2021 data breach after data of 70M leaked online</a></li>
 <li><a href="https://www.scworld.com/news/luxottica-confirms-2021-third-party-breach-impacting-70m-customers" target="_blank" rel="noopener">SC Media: Luxottica confirms 2021 third-party breach impacting 70M customers</a></li>
+
 </ul>
       </section>
       <section class="bx-editorial">
@@ -235,7 +249,7 @@ all five.</p>
       <p class="bx-method">Description quoted from Have I Been Pwned (CC BY 4.0). Severity and advice are computed from the record; "MyRecon's take" is editorial opinion. The HIBP catalogue date does not establish when the data first became public. <a href="/breaches/#method">How these pages are made</a>.</p>
 
       <p style="margin-top:28px"><a class="btn btn-ghost" href="/breaches/">← All breaches</a></p>
-    <!-- related-pages:start --><aside class="related-pages" aria-label="Related pages" style="margin-top:32px"><h2 id="related-pages">Related pages</h2><ul class="related-guides"><li><a href="/breaches/hottopic.html">Hot Topic</a>. HIBP records the Hot Topic breach on 19 October 2024 and lists 56,904,909 email addresses.</li><li><a href="/breaches/dominosindia.html">Domino's India</a>. HIBP records the Domino's India breach on 24 March 2021 and lists 22,527,655 email addresses.</li><li><a href="/breaches/railyatri.html">RailYatri</a>. HIBP records the RailYatri breach on 26 December 2022 and lists 23,209,732 email addresses.</li><li><a href="/guides/india-data-breaches.html">Data Breaches in India: What Leaked, and What to Do</a>. Ten Indian breaches side by side: Domino's, RailYatri, Angel One, Hathway, Star Health and more.</li></ul></aside><!-- related-pages:end --></article>
+    <!-- related-pages:start --><aside class="related-pages" aria-label="Related pages" style="margin-top:32px"><h2 id="related-pages">Related pages</h2><ul class="related-guides"><li><a href="/breaches/dominosindia.html">Domino's India</a>. HIBP records the Domino's India breach on 24 March 2021 and lists 22,527,655 email addresses.</li><li><a href="/breaches/hottopic.html">Hot Topic</a>. HIBP records the Hot Topic breach on 19 October 2024 and lists 56,904,909 email addresses.</li><li><a href="/breaches/mckesson.html">McKesson</a>. HIBP records the McKesson breach on 21 August 2026 and lists 6,404,340 email addresses.</li><li><a href="/breaches/prosper.html">Prosper</a>. HIBP records the Prosper breach on 1 September 2025 and lists 17,605,276 email addresses.</li><li><a href="/breaches/tokopedia.html">Tokopedia</a>. HIBP records the Tokopedia breach on 17 April 2020 and lists 71,443,698 email addresses.</li><li><a href="/breaches/advanceautoparts.html">Advance Auto Parts</a>. HIBP records the Advance Auto Parts breach on 5 June 2024 and lists 79,243,727 email addresses.</li></ul></aside><!-- related-pages:end --></article>
   </main>
   <footer class="site-footer">
   <div class="site-footer__panel">

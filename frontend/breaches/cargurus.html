@@ -105,7 +105,7 @@
 
       <!-- Above the fold on purpose. Someone arriving from "was my email in
            the X breach" wants the answer, not a link to it further down. -->
-      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">What happened</a><a href="#how">How</a><a href="#motive">Why</a><a href="#outcome">What happened next</a><a href="#bxEmail">Were you part of it?</a></nav>
+      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">What happened</a><a href="#how">How</a><a href="#motive">Why</a><a href="#outcome">What happened next</a><a href="#prevention">Prevention</a><a href="#bxEmail">Were you part of it?</a></nav>
       <!-- Sensitive entries (HIBP IsSensitive: adult sites, political
            correspondence, health-adjacent data) get no lookup. A form that
            answers for any typed address would tell a stranger whether someone
@@ -143,6 +143,19 @@
 <h2 id="outcome">What happened after the hack</h2>
 <p>This one moved fast. Breached around February 14, 2026, the 6.1GB archive was public and indexed on Have I Been Pwned by February 22, just eight days later. HIBP noted that roughly 70% of those email addresses had already surfaced in older, unrelated leaks. CarGurus kept its platform running without interruption and notified affected dealer partners directly.</p>
 
+<h2 id="prevention">What could have prevented it</h2>
+<p>CarGurus has not said how the attackers got in, so nobody can name the one lock that would have held. What we can do is take the public facts and ask which defences would have changed the outcome. This is MyRecon's analysis, not the finding of an investigation.</p>
+<h3>1. Make the help desk hard to fool</h3>
+<p>The story above notes that ShinyHunters was calling IT help desks in early 2026, although that is not confirmed as the CarGurus entry point. A CISA and FBI advisory about a similar crew describes the same move: talk help desk staff into resetting a password or moving an MFA token to the caller. The fix is a rule that no reset happens on a phone call alone. The caller is rung back on a number already on file, or a manager confirms in a separate channel. It feels slow on a busy Monday. Explaining a 6.1GB leak is slower.</p>
+<h3>2. Use MFA that a phone call cannot pass along</h3>
+<p>CISA calls phishing-resistant MFA, such as FIDO security keys and passkeys, the gold standard, and warns that push prompts and text-message codes can be phished, spammed or intercepted. A security key only answers the real login page, so there is no code a caller can coax out of an employee.</p>
+<h3>3. Keep loan data away from everything else</h3>
+<p>The most harmful files were auto finance pre-qualification applications with approved or denied outcomes. That is intent data: it tells a scammer who is about to borrow money. A marketplace needs that record while the application is live, not forever. Storing it in its own system, with its own access list and a deletion date, means a breach of general account data does not carry loan outcomes with it.</p>
+<h3>4. Watch for one login pulling far too much</h3>
+<p>Taking 6.1GB is not one quick request. An alert when any single login downloads far more than its normal daily amount gives a team a chance to cut the session while the download is still running.</p>
+<h3>The real loss was the loan files</h3>
+<p>CarGurus said its dealer feeds, APIs and CRM stayed untouched, and that may well be true. But the test of a breach is not whether the website stayed up. It is whether the data that hurts people most was kept small, separate and short-lived. Here the loan outcomes were the real loss, and keeping them was a design choice, not bad luck.</p>
+
 <h2 id="for-you">Are you in it, and what to do next</h2>
 <p>Check your email in the lookup tool above to see if your car-shopping history landed in the February 2026 leak. If it did, take these steps:</p>
 <ul>
@@ -156,6 +169,7 @@
 <ul>
 <li><a href="https://haveibeenpwned.com/Breach/CarGurus" target="_blank" rel="noopener">Have I Been Pwned: CarGurus Data Breach</a> (12,461,887 accounts, exposed data classes including finance pre-qualification data, and February 22, 2026 catalog date).</li>
 <li><a href="https://www.securityweek.com/" target="_blank" rel="noopener">SecurityWeek</a> and <a href="https://techcrunch.com/" target="_blank" rel="noopener">TechCrunch</a> (reporting on the 6.1GB ShinyHunters leak, extortion ultimatum, and CarGurus containment statements).</li>
+<li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a" target="_blank" rel="noopener">CISA and FBI: advisory AA23-320A</a>. Supports: attackers convincing IT help desk staff to reset passwords or transfer MFA tokens; the recommendation to enforce phishing-resistant MFA. Read 11 December 2026.</li><li><a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf" target="_blank" rel="noopener">CISA: Implementing Phishing-Resistant MFA (October 2022)</a>. Supports: phishing-resistant MFA such as FIDO/WebAuthn as the gold standard; push bombing and text-message interception against weaker MFA. Read 11 December 2026.</li>
 </ul>
       </section>
       <section class="bx-editorial">
@@ -231,7 +245,7 @@ number in the message, however well the message knows you.</p>
       <p class="bx-method">Description quoted from Have I Been Pwned (CC BY 4.0). Severity and advice are computed from the record; "MyRecon's take" is editorial opinion. The HIBP catalogue date does not establish when the data first became public. <a href="/breaches/#method">How these pages are made</a>.</p>
 
       <p style="margin-top:28px"><a class="btn btn-ghost" href="/breaches/">← All breaches</a></p>
-    </article>
+    <!-- related-pages:start --><aside class="related-pages" aria-label="Related pages" style="margin-top:32px"><h2 id="related-pages">Related pages</h2><ul class="related-guides"><li><a href="/breaches/addi.html">Addi</a>. HIBP records the Addi breach on 25 March 2026 and lists 34,532,941 email addresses.</li><li><a href="/breaches/harvard.html">Harvard</a>. HIBP records the Harvard breach on 18 November 2025 and lists 850,537 email addresses.</li><li><a href="/breaches/bromcom.html">Bromcom</a>. HIBP records the Bromcom breach on 6 September 2026 and lists 355,051 email addresses.</li></ul></aside><!-- related-pages:end --></article>
   </main>
   <footer class="site-footer">
   <div class="site-footer__panel">
