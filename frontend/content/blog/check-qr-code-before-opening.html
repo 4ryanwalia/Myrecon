@@ -1,0 +1,61 @@
+<!--
+{
+  "title": "How to Check a QR Code Before Opening It | MyRecon",
+  "headline": "How to check a QR code before opening it",
+  "description": "Preview a QR code on your phone, check its destination, and know when to use an official app instead. Includes a five-case URL lab.",
+  "category": "Link safety",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "siteVariant": "myosint"
+}
+-->
+<p class="lead">Preview what a QR code contains before you open anything. For a public web link, read the hostname and compare it with a route you already trust. For payment, login, Wi-Fi, event tickets, or account setup, first work out what the code is asking your device to do. A square of pixels can hold a menu or a request to spend money. The square itself is remarkably unhelpful about which.</p>
+
+<h2>Preview the code without following it</h2>
+<p>Use the built-in camera or code recognition on a supported phone if it gives you a preview. Keep your finger off the resulting banner while you read. Camera apps and settings differ. Some show the full link, others show just a title and a truncated domain. If the device won't show enough detail, look for another way to complete your task, such as a printed address you independently recognize, the official app, or a staffed checkout.</p>
+<p>Never treat the label printed next to a code as information your phone checked. A parking meter can say “City Parking” next to a sticker somebody placed there later. A real merchant might also put a replacement sticker on a damaged sign. The sticker is a cue to confirm the destination, not a proof of fraud. When there's money involved, independently open the authentic provider and see whether the official process includes the meter number and location in front of you. The U.S. FTC documents real cases of unfamiliar QR stickers on parking meters. <a href="https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information">FTC QR code guidance</a></p>
+<p>For a code in a message you did not expect, handle the message first. If it says a parcel cannot be delivered, check the carrier account or the tracking page you already have. If it says your mailbox is full or your password is expiring, open your email provider normally. You can confirm almost every routine request while leaving the unfamiliar code alone.</p>
+
+<h2>Distinguish the code's format from the requested action</h2>
+<p>A decoder can show a URL, plain text, a contact card, a Wi-Fi setup, or a link opening an application. Codes used to set up multi-factor authentication or sign in on a second device may carry credentials or short-lived secrets. A legitimate registration ticket can also carry a value intended for one person. Treat those as private. Keep them out of chat, public screenshots and web tools. Move through the setup inside the service that generated the code.</p>
+<p>For a public link, you can paste the URL into the <a href="/link-checker.html">MyRecon link checker</a> and use its hostname and address breakdown. The checker parses the pasted public URL and may look up information about its domain. It does not open the target page or certify the destination as safe. A QR public URL with a query parameter could contain a personal value. If the code came from a ticket, an invitation, or an account action, use the service directly and skip that copy step.</p>
+<p>When a code opens what looks like a standard app, read which app your operating system proposes and what the action is. If the code leads to installing an app, independently locate it in your device's official store and confirm the publisher. Use the installed app for payment or sign-in prompts. An install page can look official even if the install route and publisher differ from what you use normally.</p>
+
+<h2>Practice reading five example URLs</h2>
+<p>These five invented URLs use reserved example domains. You can reproduce the hostname column with a browser's built-in URL parser, which processes the address string without requesting a page. No live destinations or QR labels were measured. If you want to practice, read each line by itself and name the site a browser would contact first.</p>
+<table>
+<thead><tr><th scope="col">Decoded text</th><th scope="col">Initial hostname</th><th scope="col">What to check next</th></tr></thead>
+<tbody>
+<tr><td><code>https://menu.example.com/lunch</code></td><td><code>menu.example.com</code></td><td>Confirm the restaurant actually uses this site</td></tr>
+<tr><td><code>https://example.net/menu.example.com/lunch</code></td><td><code>example.net</code></td><td>The familiar name is in the path</td></tr>
+<tr><td><code>https://example.com.example.org/pay</code></td><td><code>example.com.example.org</code></td><td>Read the domain from the right; the registrable example domain is <code>example.org</code></td></tr>
+<tr><td><code>http://menu.example.com/lunch</code></td><td><code>menu.example.com</code></td><td>The scheme offers no HTTPS protection by itself</td></tr>
+<tr><td><code>https://example.net/go?venue=menu.example.com</code></td><td><code>example.net</code></td><td>The query text does not make the address a direct visit to the venue</td></tr>
+</tbody>
+</table>
+<p>Start with the scheme and the hostname. Everything after the hostname is useful context, but the right-looking part may be a path or a parameter. In real addresses, a domain ending can be more than one label, as in some national domains. If you cannot identify the expected site exactly, use a saved bookmark or the merchant's published route. A padlock or HTTPS indication helps protect your connection to the displayed hostname. It does not identify the party you intended to pay.</p>
+<p>Even a correct hostname in the preview can redirect. A menu provider might redirect to a page hosted somewhere else when a restaurant changes systems. If you choose to open a link you can independently place in context, read the final address before typing anything. If a familiar shortener or redirect obscures the destination, call the venue using its official listing or ask staff. For an unexpected message, use the service directly instead of actively trying to expand its link.</p>
+
+<h2>Work through a parking meter decision</h2>
+<p>Suppose a sign lists Zone 42 and has a glossy QR sticker with the text “pay in 60 seconds.” The preview shows an unfamiliar domain. There is also a municipal logo, which you already expected to see on city equipment. You don't know who placed the sticker. You do know that you're about to pay and the link hasn't earned that trust.</p>
+<ol>
+<li>Read the posted zone number and any official instructions that are part of the fixture.</li>
+<li>Open the provider you already use, or find the municipality's published parking instructions independently.</li>
+<li>Verify the zone and the amount in that channel. If details differ or you cannot confirm the provider, use a meter, move the vehicle or ask staff about the approved payment option.</li>
+<li>If there is clear evidence of tampering, report the location and meter number through the municipality's official channel.</li>
+</ol>
+<p>Take the payment choice out of the countdown. The story may turn out to be an approved sign that was poorly designed. The workflow still protects you and gets you a receipt tied to a zone you recognize.</p>
+
+<h2>When the QR code appears in a message from work or school</h2>
+<p>Unexpected requests for a new sign-in, identity check or second-factor reset should go through your regular help desk. Find their contact details in your normal portal. Ask if the action is part of a scheduled change and how to start it from the account settings. A good support team can tell you the official route without needing to see the secret from the QR code.</p>
+<p>A code displayed on a computer screen can be legitimate during sign-in. Check that you initiated the request, are using the correct website on that computer, and understand which device is about to gain access. If somebody sends you a code to “help you fix” an account you did not open, stop. Scanning the code can approve their session rather than yours. Keep account setup codes within the provider's documented workflow.</p>
+
+<h2>Respond based on what happened</h2>
+<p>If you only saw a camera preview, close it and choose another route. If you opened a page but entered nothing, close the tab. Review whether you granted permissions, downloaded anything or opened a new app. If you did, remove unintended changes according to the platform's support guidance and consider updating the device. If you entered an account password or code, sign in from the official service, change that password, review recent sessions and use the provider's account recovery if you cannot get in.</p>
+<p>If you paid or gave payment details, contact your bank or payment provider quickly through a trusted number or app. Save the time, payment amount and merchant name you can verify. If a form asks for evidence, document the address privately without posting screenshots of codes that contain sensitive values. For business or school accounts, contact the security team so they can decide whether an organization-wide response is needed.</p>
+
+<h2>Choose a simpler route when the situation requires it</h2>
+<p>The widely useful habit is to keep the expected action in view. A menu should offer a menu. A parking payment should show the zone and who receives the money. An unexpected account reset should have a matching instruction inside the account you open yourself. The more sensitive the action, the stronger the need for an independent route. A minute of checking is cheap compared with trying to remember later which of three identical squares asked for your card.</p>
+
+<h2>For organizers, publish a usable alternative</h2>
+<p>If you run a club, print a short, memorable public address next to each code and identify who operates the form. Include the same instructions on your own website so visitors can start from there. If you collect money, state which organization receives it and how people can confirm the amount. Inspect signs after events and replace damaged copies through an agreed procedure. Providing a route that people can use from their own devices also helps visitors whose cameras struggle to read small print. You improve security and save yourself the job of explaining a square of pixels to a room full of people.</p>

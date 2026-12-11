@@ -25,6 +25,7 @@ try { ({ writeIfChangedSafe } = require('./safe-fs.js')); } catch {
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.myrecon.xyz';
+const SITE_VARIANT = (process.env.SITE_VARIANT || '').trim().toLowerCase();
 const START = '<!-- BEGIN GENERATED BLOG LINKS -->';
 const END = '<!-- END GENERATED BLOG LINKS -->';
 const DIRECTORY = '<!-- GENERATED PAGE DIRECTORY -->';
@@ -71,6 +72,7 @@ function publicBlogArticles(root = ROOT) {
     const match = raw.match(/^\s*<!--\s*(\{[\s\S]*?\})\s*-->/);
     if (!match) throw new Error(`${filename}: missing article metadata for llms.txt`);
     const meta = JSON.parse(match[1]);
+    if (meta.siteVariant && meta.siteVariant !== SITE_VARIANT) continue;
     const file = path.join(root, 'blog', filename);
     if (!fs.existsSync(file)) throw new Error(`${filename}: build the blog before llms.txt`);
     const html = fs.readFileSync(file, 'utf8');

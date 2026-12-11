@@ -1,0 +1,57 @@
+<!--
+{
+  "title": "What an IP Address in a Login Alert Means | MyRecon",
+  "headline": "What an IP address in a login alert means",
+  "description": "Learn what an IP address can tell you about a login, why the city can be wrong, and how to handle a session you do not recognize.",
+  "category": "Account security",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "siteVariant": "myosint"
+}
+-->
+<p class="lead">An IP address in a login alert tells you which network address a service saw for the event. It can help explain a session you recognize. It cannot identify the person at the keyboard or prove where a phone was. Start by opening the service yourself, then compare the time, device, activity, and sign-in outcome before deciding what to do.</p>
+
+<h2>Start at the service that recorded the event</h2>
+<p>Suppose an email says your account was opened in a city you have never visited. It offers a button to “freeze account now.” Open the service through its app or your own bookmark and find the account activity page. You want a trusted record of the event, including whether it was a successful sign-in, a blocked attempt, a routine refresh, or something the provider has not classified. If the event isn't in the account, check what notifications the provider says it sends and use official support if you still have a question.</p>
+<p>Record the event time with its time zone before comparing anything. At 00:15 UTC on Tuesday, a user in parts of the Americas was still on Monday. Similarly, you can receive an email long after the event it describes. Compare the actual event time with your activity, bearing in mind that devices can perform background operations after you close a screen. Look for a device name or browser family as an independent clue.</p>
+<p>Prioritize a confirmed, successful session you do not recognize. Sign out of it or of all sessions where appropriate, secure the account, and use the service's recovery steps if needed. A blocked attempt is still useful information. It means the provider recorded and blocked that attempt, which is different from having an active session inside your account. You can still review recovery and second-factor settings.</p>
+
+<h2>What the address actually belongs to</h2>
+<p>A public IP address is used for routing across networks. Your home router might expose one public address for several devices. A mobile provider may share a public address across many subscribers. A corporate network or VPN may use a gateway in a different city. Some browsers, operating systems or privacy services relay certain traffic. The logged IP is typically the public address visible to the service on that network path. It is not a permanent account ID, device serial number, or mailing address.</p>
+<p>When you are looking at an IP report, read network registration and estimated location as different things. Registration data can identify the organization responsible for a block of addresses or an associated network. Estimates from IP location databases use observations, published information, or commercial data to associate that network with a place. The registered organization, the city displayed beside the login, and your physical device may all be in different places.</p>
+<p>Provider infrastructure can change without the user changing anything. Mobile networks can route traffic centrally. A VPN exit can change after a reconnect. A shared network can put many people on one outside address. Addresses are reassigned over time, so a lookup made today can also describe a different allocation from the one an older event used. An unfamiliar city is a clue to compare with your activity, not a reason to accuse a person in that city.</p>
+
+<h2>Check whether it is a public address</h2>
+<table>
+<thead><tr><th scope="col">Address or range</th><th scope="col">Type</th><th scope="col">What to do with it</th></tr></thead>
+<tbody>
+<tr><td><code>192.168.1.20</code></td><td>Private IPv4</td><td>Can describe a local device or internal path. A public lookup cannot tie it to a subscriber or city.</td></tr>
+<tr><td><code>10.12.0.7</code></td><td>Private IPv4</td><td>May be used in a local or organization network. Ask the system that recorded it what its log field means.</td></tr>
+<tr><td><code>100.64.0.13</code></td><td>Shared address space</td><td>May appear inside provider infrastructure. Do not treat it as the address of one subscriber.</td></tr>
+<tr><td><code>198.51.100.25</code></td><td>Documentation IPv4</td><td>An example or redacted value, so look for the real event in the provider's account view.</td></tr>
+<tr><td><code>2001:db8::20</code></td><td>Documentation IPv6</td><td>An example IPv6 address with the same limitations as an IPv4 example.</td></tr>
+</tbody>
+</table>
+<p>The table is an original classification drill using reserved or nonpublic ranges, not examples of intrusion traffic. IANA lists these special purposes in the <a href="https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml">IPv4 registry</a> and <a href="https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml">IPv6 registry</a>. A service may redact an address in an email or notification so that you need to open activity to see the detail. A browser can also display a literal IPv6 address with brackets when it is part of a URL. Brackets are URL punctuation around the address.</p>
+
+<h2>Read the app's network clues without overinterpreting them</h2>
+<p>For a public address you are allowed to share, use the <a href="/#tool=ip">MyRecon IP lookup</a> to review network and location information. Compare what you see with your known network, such as whether you were on work Wi-Fi, mobile data, or a VPN at the event time. Keep private work, customer or school logs in the approved systems. Those logs can contain more than an IP address. You can research the meaning of a field using documentation examples without uploading the event.</p>
+<p>IP lookup can associate an address with an autonomous system number (ASN) or the organization that operates the network. Several brands can use a single provider. A reverse DNS lookup can show a hostname assigned to the address through a PTR record. It may indicate a naming convention, a general use, or nothing. The organization controlling that reverse record supplies the name. A hostname with a city in it can still be misleading, and no PTR record is a normal result for many addresses. The <a href="/guides/ip-geolocation-reverse-dns.html">IP location and reverse DNS guide</a> covers the technical details.</p>
+<p>Do not compare a private phone address to the service's public log and expect a match. Use your device's account history and your knowledge of the network you used at the time. If the provider says “same session” or lets you see which session is current, that evidence is closer to the event than a city guess from a third party. An IP lookup is most useful when it supports an explanation you can check elsewhere.</p>
+
+<h2>Walk through four invented sign-in events</h2>
+<h3>Known device and time, unexpected city</h3>
+<p>You signed in from your phone at 19:20 using mobile data. The account activity says your phone signed in at 19:21 and shows a different city. The device, time and activity align. A mobile network exit or location database is a plausible explanation. Save the observation if you want to compare later and check that the account lists the device you expected. The interesting evidence is the event match, not whether the pin lands on the right café.</p>
+<h3>Unknown device and recovery details changed</h3>
+<p>You see a successful login from a new browser, and the recovery email has been changed. Act on the security change while you still have access. Use the recovery flow, reset authentication details, review sessions and look for changes such as mailbox forwarding, connected apps, or payment methods. If it is a school or work account, report through the help desk. You need the event ID and time. You do not need to learn which apartment was at the center of an estimate.</p>
+<h3>Unexpected login attempt was blocked</h3>
+<p>The account history says login blocked and shows no new active session. Confirm stronger sign-in is enabled, review any repeated alerts, and check whether you used the same password elsewhere. If you receive prompts asking you to approve access, decline ones you did not initiate. If alerts keep coming, use the official account provider's guidance. Treat a failed login as evidence about that event. Continue watching for the signs of a session change.</p>
+<h3>Message arrived, account activity has no event</h3>
+<p>Save the message privately if you need to report it. Open the provider through your usual sign-in route and ask support how to validate that type of alert. If the message includes a phone number or link and insists that you contact it immediately, avoid that route. It helps to know how to find security events before the first fake one arrives.</p>
+
+<h2>Keep the details that help a support team</h2>
+<p>A short note can include the account, timestamp and time zone, device or browser listed, whether the attempt succeeded, and whether you observed an account change. Record actions you took and when. Use the provider's own reporting mechanism and keep the note private. Avoid posting full logs in a public forum, especially if they contain other people's data, your recovery information, or unique session identifiers.</p>
+<p>Some providers have different activity views for current sessions, security alerts and account changes. Look in each location before concluding that a message was false or unrelated. Google explains how to <a href="https://support.google.com/accounts/answer/6294825">recover and secure a compromised Google account</a>. For another service, use that service's own guidance. The more direct evidence you have of a change you did not make, the faster you can decide to secure the account. You can always investigate the network context after you've restored control.</p>
+
+<h2>Compare repeated alerts across a week</h2>
+<p>If you see a pattern, use dates and independent event fields to distinguish recurring behavior from a new incident. For example, an account may report a new network each time you switch between home Wi-Fi and mobile data, always associated with the same recognized device. The stable device and the pattern help explain those network changes. A later successful session from a browser you have never used belongs in its own row even if its estimated city matches yours. Similar locations are weak reassurance and different locations are weak evidence of account compromise on their own. Keep the decisions tied to the actual account events.</p>

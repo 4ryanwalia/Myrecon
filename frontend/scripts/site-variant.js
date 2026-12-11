@@ -4,9 +4,9 @@
  *
  * SITE_VARIANT=myosint turns the built tree into the MyOSINT site at
  * www.myosintapp.com:
- *   1. content sections keep only the pages Google had indexed
- *      (content/gsc-index-status.json) plus cited research and each section's hub page; product,
- *      tool, pricing and legal pages are always kept;
+ *   1. shared editorial sections publish the MyOSINT collection and section
+ *      hubs. Blog articles written for MyOSINT publish through their siteVariant
+ *      metadata. Product, tool, pricing and legal pages are always kept;
  *   2. links to removed pages are dropped (list items and cards removed,
  *      inline links unwrapped to plain text);
  *   3. sitemaps, feeds and llms-style text files lose entries for removed pages;
@@ -19,6 +19,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { addEditorialLinks } = require('./site-variants/myosint/editorial-links');
 
 const ROOT = path.resolve(__dirname, '..');
 const VARIANT = (process.env.SITE_VARIANT || '').trim().toLowerCase();
@@ -27,20 +28,13 @@ const VARIANTS = {
   myosint: { host: 'www.myosintapp.com', apex: 'myosintapp.com', brand: 'MyOSINT', brandUpper: 'MYOSINT' },
 };
 
-// Sections whose pages are kept only when indexed. Everything else is kept.
+// Sections with a curated MyOSINT collection. Everything else is kept.
 const PRUNED_SECTIONS = ['blog', 'breaches', 'guides', 'videos', 'vs', 'find', 'templates', 'privacy', 'research'];
 // Root pages that only make sense under the old name.
 const DROPPED_ROOT_PAGES = ['is-myrecon-legit.html'];
 const SKIP_DIRS = new Set(['.git', '.vercel', 'node_modules', 'scripts', 'tests', 'content']);
 const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.mjs', '.css', '.md', '.webmanifest', '.svg']);
 const MOBILE_PAGES = new Set(['/assets/footprint/index.html', '/badge.html', '/exif-viewer.html']);
-// Public studies referenced by pinned evidence, reviewers and software citations.
-const CITED_RESEARCH_PAGES = [
-  '/blog/username-search-benchmark-research.html',
-  '/blog/username-search-controlled-study-2026.html',
-  '/blog/instagram-osint-public-profile-guide.html',
-  '/guides/verify-an-osint-finding.html',
-];
 const RESEARCH_DATASETS = [
   { article: 'username-search-benchmark-research', id: 'dataset', section: 'http-status', links: ['november-controls', 'http-200-username-evidence'] },
   { article: 'username-search-benchmark-research', id: 'repeated-tool-checks', section: 'repeatability', links: ['repeated-tool-checks'] },
@@ -88,12 +82,13 @@ function main() {
   const all = new Set(files.map(rel));
   const exists = p => all.has(p);
 
-  // 1. Decide which HTML pages stay.
-  const status = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/gsc-index-status.json'), 'utf8'));
-  const keep = new Set(CITED_RESEARCH_PAGES);
-  for (const p of status.indexed) {
-    const f = fileForPath(p, exists);
-    if (f) keep.add(f);
+  // 1. Decide which HTML pages stay independently of search indexing reports.
+  const variantAssets = path.join(__dirname, 'site-variants', VARIANT);
+  const collection = JSON.parse(fs.readFileSync(path.join(variantAssets, 'published-pages.json'), 'utf8'));
+  const keep = new Set(collection.map(route => fileForPath(route, exists)));
+  const { readArticles } = require('./build-blog');
+  for (const article of readArticles()) {
+    if (article.siteVariant === VARIANT) keep.add(`/blog/${article.slug}.html`);
   }
   const removed = new Set();
   for (const f of all) {
@@ -136,7 +131,9 @@ function main() {
     const before = text;
 
     if (ext === '.html') {
+      if (VARIANT === 'myosint') text = addEditorialLinks(text, f);
       text = pruneHtmlLinks(text, isRemovedUrl, stats);
+      if (f === '/blog/index.html') text = pruneBlogIndex(text, isRemovedUrl);
       if (MOBILE_PAGES.has(f)) {
         text = text.replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-mobile.css">\n</head>');
       }
@@ -194,7 +191,6 @@ function main() {
     if (text !== before) { fs.writeFileSync(full, text, 'utf8'); stats.files++; }
   }
 
-  const variantAssets = path.join(__dirname, 'site-variants', VARIANT);
   for (const filename of ['myosint-social-2026-12.png', 'og-image-2026-12.png']) {
     fs.copyFileSync(path.join(variantAssets, 'social.png'), path.join(ROOT, 'assets/img', filename));
   }
@@ -390,6 +386,23 @@ function pruneXml(xml, isRemovedUrl) {
   xml = xml.replace(/\s*<item>[\s\S]*?<\/item>/g, b => drop(b, /<link>([^<]+)<\/link>/));
   xml = xml.replace(/\s*<entry>[\s\S]*?<\/entry>/g, b => drop(b, /<link\b[^>]*href="([^"]+)"/));
   return xml;
+}
+
+function pruneBlogIndex(html, isRemovedUrl) {
+  html = html.replace(/(<script type="application\/ld\+json">)(\{"@context":"https:\/\/schema\.org","@type":"ItemList",[^\n]+)(<\/script>)/g,
+    (match, open, data, close) => {
+      const list = JSON.parse(data);
+      list.itemListElement = list.itemListElement
+        .filter(item => !isRemovedUrl(item.url))
+        .map((item, index) => ({ ...item, position: index + 1 }));
+      return open + JSON.stringify(list).replace(/</g, '\\u003c') + close;
+    });
+  const emptyTopics = new Set();
+  html = html.replace(/<section class="blog-category" aria-labelledby="([^"]+)"><h2[^>]*>[^<]*<\/h2><div class="guide-grid">\s*<\/div><\/section>/g, (match, id) => {
+    emptyTopics.add(id);
+    return '';
+  });
+  return html.replace(/<a href="#(topic-[^"]+)">[^<]*<\/a>/g, (match, id) => emptyTopics.has(id) ? '' : match);
 }
 
 function swapDomain(text, v) {

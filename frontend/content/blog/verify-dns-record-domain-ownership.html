@@ -1,0 +1,62 @@
+<!--
+{
+  "title": "How to Verify a DNS Record and Domain Ownership | MyRecon",
+  "headline": "How to verify a DNS record and domain ownership",
+  "description": "Find a missing TXT verification record, compare DNS answers correctly, and understand how DNSSEC and domain ownership checks differ.",
+  "category": "Domain checks",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "siteVariant": "myosint"
+}
+-->
+<p class="lead">To verify a DNS record, ask DNS for the exact name and record type a service gave you, then compare the answer with the expected value. To verify domain ownership, finish the challenge in that service's official account. This walkthrough uses a fictional site migration to show what to check when a verification dashboard says pending but the website works.</p>
+
+<h2>Decide which kind of verification you need</h2>
+<p>“Is my DNS verified?” could describe three different checks. A publisher may need to confirm that a TXT or CNAME record appears in a public DNS response. A service such as Search Console needs to confirm that a challenge value connects your account to the domain. A DNSSEC validator needs to check whether DNS answers are authenticated through a chain of signatures. Each check has a different result and each can succeed or fail independently.</p>
+<table>
+<thead><tr><th scope="col">Task</th><th scope="col">Evidence to look for</th><th scope="col">What you can conclude</th></tr></thead>
+<tbody>
+<tr><td>Check a published record</td><td>Expected value at the exact DNS name and type</td><td>The queried source returned that record</td></tr>
+<tr><td>Prove control to a service</td><td>Successful challenge in the service's own dashboard</td><td>The service accepted evidence of control</td></tr>
+<tr><td>Validate with DNSSEC</td><td>A validating resolver authenticates the relevant data</td><td>The answer passed that resolver's DNSSEC validation</td></tr>
+<tr><td>Evaluate whether a web page is safe</td><td>Expected destination, context, and independent confirmation</td><td>You have evidence about the destination and what it asks you to do</td></tr>
+</tbody>
+</table>
+<p>One green check cannot do the work of all four rows. A signed DNS record can point to a website serving harmful content. A working secure website can also use unsigned DNS. A domain ownership token signals control over the method specified by the verifier. Anybody with permission to create the required record can attempt the challenge, so manage that permission carefully.</p>
+
+<h2>Write down the name, type, and value</h2>
+<p>Imagine a volunteer club is launching a site at <code>example.org</code>. This is a reserved example domain used here to illustrate the process. The club's publishing service asks for a TXT record for <code>_platform-verify.example.org</code> with the value <code>example-check-demo-42</code>. Take a note of each field before opening the DNS editor. The name says where the record appears, the type says how the record is interpreted, and the value holds the challenge. Editing the site's home page is a different operation entirely.</p>
+<p>Some DNS dashboards ask for a full name. Others append the zone automatically and expect only the label <code>_platform-verify</code>. Many use <code>@</code> for the zone apex when instructions say to add a record at <code>example.org</code>. If the edit preview shows <code>_platform-verify.example.org.example.org</code>, stop and correct how the name is entered. This is a common error because both forms can look plausible while you're filling in a tiny input field.</p>
+<p>Use the exact type the service requested. TXT stores text. A CNAME maps a name to another name and usually cannot coexist with other record types at that same owner name. Follow the provider's instructions about replacing an old record only when the provider says it is safe to do so. A zone can legitimately contain several TXT records. Add the requested challenge without erasing unrelated email or service verification records.</p>
+
+<h2>Find where the domain is actually hosted</h2>
+<p>Your domain registrar, website host, and DNS operator may be three different organizations. The server that accepts an edit is only relevant if it is the one answering for the active zone. Look up the domain's nameservers using the <a href="/dns-lookup.html">MyRecon DNS lookup</a> and compare them with the DNS provider's instructions. Query tools can display public DNS answers without knowing either your account credentials or the identity of your registrar.</p>
+<p>During a migration, check that the expected authoritative nameservers are delegated. Editing a record at the old provider after you switched delegations typically has no effect on new lookups. If you still depend on both providers while migrating, compare which one serves the relevant zone and read their documented migration steps. Keep a copy of the existing zone and an approved rollback plan if you are responsible for changing a production domain. A verification token is a small edit. The nameserver switch that makes it visible may affect every service on the domain.</p>
+
+<h2>Query the name the verifier will ask for</h2>
+<p>Enter the exact record name into the lookup tool and select TXT if that's the requested type. Compare the returned strings with the expected value. Some tools display quotation marks around a TXT string because that is how the record is written for humans. Check the content the tool decoded. If you see several separate answers, find the specific matching value among them. A screenshot showing just “TXT exists” misses the point when the verifier expects a particular token.</p>
+<p>When your dashboard says pending, compare what the active provider serves with what a public recursive resolver currently returns. If you have an interface for querying an authoritative server, use your own domain and compare the two answers there. A simpler starting point is to compare the DNS provider's published-record view against two public resolvers. Google publishes troubleshooting steps for stale, missing and DNSSEC-related results. <a href="https://developers.google.com/speed/public-dns/docs/troubleshooting/domains">Google Public DNS troubleshooting</a></p>
+<p>Think of DNS caches as copies with expiration dates. An old answer may be served for the remaining time on its TTL. A prior negative answer can also be cached. Lowering a TTL after an answer was already cached generally does not shorten the timer already running somewhere else. If the official provider shows the correct record and a recursive resolver still shows an earlier state, record the observation and let the relevant cache expire. Repeatedly deleting and recreating the record can make the history harder to interpret.</p>
+
+<h2>Troubleshoot the answer you actually got</h2>
+<table>
+<thead><tr><th scope="col">Observation</th><th scope="col">First check</th><th scope="col">Example explanation</th></tr></thead>
+<tbody>
+<tr><td><code>NXDOMAIN</code></td><td>The exact query name and zone</td><td>The record was published under a mistyped name</td></tr>
+<tr><td><code>NOERROR</code> without the expected answer</td><td>Record type, name, and whether the response follows an alias</td><td>The name exists, but that type of record was never added</td></tr>
+<tr><td>Old value at one resolver, new value at another</td><td>TTL, delegated provider and time since the edit</td><td>A cache still holds an earlier answer</td></tr>
+<tr><td><code>SERVFAIL</code></td><td>Check provider status, delegation and signature validation separately</td><td>The resolver could not produce a valid response</td></tr>
+<tr><td>Exact record visible and dashboard still pending</td><td>Challenge account, scope and current token</td><td>The token belongs to a different login or property</td></tr>
+</tbody>
+</table>
+<p>In the club's case, the new DNS provider listed a TXT record at <code>example.org</code> itself. The requested name was <code>_platform-verify.example.org</code>. Moving the one challenge to the correct label gave the verifier a chance to find it. The club left its other records alone. That ten-second review beat the alternative plan of touching everything and hoping. Most debugging starts by giving a boring field its full name.</p>
+
+<h2>Read DNSSEC separately from the challenge</h2>
+<p>DNSSEC shows whether covered DNS data can be verified using signatures and trusted delegation. A validating resolver can report whether it authenticated an answer. With Google's documented DNS JSON interface, for example, the <code>AD</code> field describes whether the data was authenticated. Check how your resolver exposes that result. Receiving an <code>A</code> record or seeing <code>RRSIG</code> text is weaker evidence than a validator actually accepting the result. <a href="https://developers.google.com/speed/public-dns/docs/doh/json">Google Public DNS JSON reference</a></p>
+<p>If a specific setup is meant to be signed and validators return errors, check with the DNS operator and registrar about the signing status and parent DS records. DNS providers handle signing and key changes in different ways. Keep that investigation separate from the TXT challenge. Publishing a new verification string won't repair a broken chain and changing DNSSEC settings will not fix the wrong TXT name.</p>
+
+<h2>Confirm the final state with the service</h2>
+<p>After a public lookup returns the expected record, reopen the official verification screen and retry. Check that it names the intended property. Search Console, for example, distinguishes a Domain property from a URL-prefix property and may periodically check that your proof remains in place. Keep a persistent record if the service requires it. Document who maintains the record and why it exists so it doesn't get deleted as an apparent duplicate during the next migration. <a href="https://support.google.com/webmasters/answer/9008080">Search Console ownership verification</a></p>
+<p>Write a short handoff note. Include the hostname, record type, which DNS account manages the zone, the date it was last checked, and whether the service dashboard accepted it. Keep any account-specific information out of public screenshots. If you're also investigating a suspicious link, handle that as a separate check on the actual destination with the <a href="/link-checker.html">link checker</a>. Owning the domain you intended, authenticating an answer, and deciding whether to trust a page are three decisions you can make with the right evidence in front of you.</p>
+<h2>Record a before and after for a planned transfer</h2>
+<p>If your team is transferring a zone, document the current publicly returned verification records before the change and test the same names after it. For example, list the expected record type and challenge label for both the root property and a separate service subdomain. Assign one person to check each service's verification screen after the public answers stabilize. If a token belongs to a former contractor or an account you no longer control, resolve access through the service's ownership and permissions screen. Keeping an orphaned token just because it looks official can leave the wrong question unanswered. Confirm who should retain access before removing proof that an active owner depends on.</p>

@@ -35,6 +35,7 @@ const ROOT = path.join(__dirname, "..");
 const SOURCE = path.join(ROOT, "content", "blog");
 const OUT = path.join(ROOT, "blog");
 const SITE = "https://www.myrecon.xyz";
+const SITE_VARIANT = (process.env.SITE_VARIANT || '').trim().toLowerCase();
 const MEDIA = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/blog-media.json'), 'utf8'));
 const PHOTO_ALT = {
   'research-workspace': 'Illustrative research desk with a laptop, phone, camera and notebook.',
@@ -108,7 +109,7 @@ function readArticles() {
   if (!fs.existsSync(SOURCE)) return [];
   return fs.readdirSync(SOURCE)
     .filter((file) => file.endsWith(".html"))
-    .map((file) => {
+    .flatMap((file) => {
       const slug = file.replace(/\.html$/, "");
       const raw = fs.readFileSync(path.join(SOURCE, file), "utf8");
       const match = raw.match(/^\s*<!--\s*(\{[\s\S]*?\})\s*-->/);
@@ -116,6 +117,7 @@ function readArticles() {
       let meta;
       try { meta = JSON.parse(match[1]); }
       catch (error) { throw new Error(`${file}: invalid metadata JSON (${error.message})`); }
+      if (meta.siteVariant && meta.siteVariant !== SITE_VARIANT) return [];
       const body = raw.slice(match[0].length).trim();
       validateArticle(meta, body, file);
       if (MEDIA[slug]) {

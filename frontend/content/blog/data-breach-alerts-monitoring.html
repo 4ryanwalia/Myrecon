@@ -1,0 +1,61 @@
+<!--
+{
+  "title": "Data Breach Alerts: Where to Sign Up | MyRecon",
+  "headline": "Where to get data breach alerts and what they cover",
+  "description": "Set up breach alerts for your own email addresses. Compare personal alerts, service notices and public feeds with a 69-record catalogue analysis.",
+  "category": "Breach response",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "siteVariant": "myosint"
+}
+-->
+<p class="lead">Use three sources for different jobs. Enable alerts for an email address you control, keep security notices working on important accounts, and pick one public incident feed for context. A public feed can tell you there was an incident while a service notice can tell you what happened to your account. If the two arrive months apart, they can both be doing their jobs.</p>
+
+<h2>Pick an alert based on the decision you need to make</h2>
+<table>
+<thead><tr><th scope="col">Question</th><th scope="col">First place to look</th><th scope="col">What you learn</th></tr></thead>
+<tbody>
+<tr><td>Does the address I use for signing in appear in a known breach?</td><td>A personal alert tied to an address you control</td><td>Whether the provider found that address in an incident it covers</td></tr>
+<tr><td>Did a service reset my sessions or ask me to change a password?</td><td>The service's official account page or incident notice</td><td>Service-specific actions and any confirmed effect on your account</td></tr>
+<tr><td>Which incidents were recently added to a public catalogue?</td><td>A dated incident feed or changelog</td><td>What the feed learned, added or updated</td></tr>
+<tr><td>Why are different headlines giving different dates?</td><td>The provider's incident record and original disclosure</td><td>Which date means intrusion, discovery, disclosure or catalogue entry</td></tr>
+</tbody>
+</table>
+<p>Set alerts up before an incident. The best time to confirm a recovery address is when you are already signed in with a working second factor. Do this for your primary mailbox before setting up alerts for older inboxes. Losing the primary mailbox may cut off password resets for dozens of other services. A beautiful collection of breach newsletters cannot substitute for access to that mailbox.</p>
+
+<h2>Start with one alert for your own address</h2>
+<p>Open <a href="https://haveibeenpwned.com/notifyme">Have I Been Pwned notifications</a> independently, enter an address you control, and complete the verification step it sends. Mozilla offers another interface for checking and monitoring an email address, with its setup and account requirements documented in <a href="https://support.mozilla.org/en-US/kb/get-started-firefox-monitor">Mozilla Monitor support</a>. Check each service's documentation as you choose. Mozilla Monitor uses Have I Been Pwned breach data, so two notifications based on the same record can be two presentations of one discovery. One service is sufficient to start.</p>
+<p>Use address ownership as your boundary. A family account you co-manage may have more than one person who can read its mail. Discuss who should receive notifications and who can make changes. For separate addresses, send each person to the official signup page to manage their own subscription. Never send a password or a recovery code to an alert provider to look for it in a breach.</p>
+<p>Use your real sign-in address as recorded on each service. If you signed up for a shopping account through a relay address, the merchant may have stored only the relay. A search for your primary address cannot tell you whether that relay was exposed. Check the account or relay settings you control. Decide whether an alert for the relay can reach you and whether it is worth keeping the alias active for notifications. Keep only a list of where an alias is used. You can track that without writing down any passwords.</p>
+
+<h2>Add a direct channel for accounts with consequences</h2>
+<p>Open the official security settings for your email provider, payment accounts and any account that handles work, school or medical information. Find the security inbox, notification preferences or account activity view. Confirm that alerts land where you'll actually see them. If your recovery email is an account you plan to close, fix that now. A breach alert arriving at an abandoned mailbox is filing paperwork on a remote island.</p>
+<p>Some service notices are general announcements. Some specify what account information was involved. Read for actionable details, including whether the provider reset sessions, rotated a key, or recommends a password change. If a notice includes a link, sign into the official app or navigate from a saved URL to confirm the situation. A fake notification can copy a real incident's name and timing. Its URL may be the only field the sender needed to change.</p>
+<p>For important services, know how to reach a human or official help form without using the details supplied in the message. Save names and locations of official support pages. An account known only as “the app with the blue icon” is much harder to secure while you're looking at three other apps with blue icons.</p>
+
+<h2>Use public feeds for context and follow-up</h2>
+<p>Browse the <a href="/breaches/">MyRecon breach archive</a> for affected data categories and related incident records. A public feed is useful when you want to make sense of a headline or understand why a particular kind of phishing might follow an incident. It cannot tell you whether your email was among the affected records, and repeated headlines do not automatically imply separate incidents.</p>
+<p>A primary disclosure from the affected organization can put the affected system and dates in context. A notice from a national cybersecurity authority may offer broader advice about a class of attacks. If you follow both, keep track of the scope. A patch warning applies to a particular product and version, for example. A public breach record applies to an incident the feed covers. A personal notice concerns a record matched to your account or address. The three can relate to the same week without making the same claim.</p>
+<p>Schedule a feed review that matches your needs. For a personal account, reviewing one trusted feed weekly may be useful context. For urgent account events, let verified notifications come to you. A public feed subscription is more manageable when you can explain one action it would cause you to take. “Read every security headline before breakfast” tends to become “mark all as read before coffee.”</p>
+
+<h2>What 69 catalogue records show about alert timing</h2>
+<p>We compared <code>breach_date</code> and the UTC calendar date of <code>added_date</code> across the 69 distinct incident records in the MyRecon JSON catalogue downloaded on December 11, 2026. The file identified its generation date as December 10, 2026. We used one record per incident <code>name</code> and counted whole calendar days. The sample is the set of records in that file, including historical incidents. It does not sample all breaches or record when anyone received a notification.</p>
+<table>
+<thead><tr><th scope="col">Incident date to source catalogue entry</th><th scope="col">Records</th><th scope="col">How to read it</th></tr></thead>
+<tbody>
+<tr><td>0 to 30 calendar days</td><td>27</td><td>The entry was added within about a month</td></tr>
+<tr><td>31 to 365 calendar days</td><td>31</td><td>At least a month elapsed between the two recorded dates</td></tr>
+<tr><td>366 or more calendar days</td><td>11</td><td>The date difference exceeded one year</td></tr>
+</tbody>
+</table>
+<p>The median gap was <strong>48 calendar days</strong>. Twenty-two of the 69 incident records listed passwords as one of the exposed categories. That last number counts incidents with a password classification in this file. It does not mean 22 passwords, 22 accounts, or that passwords appeared in 22 percent of breaches. If your personal alert mentions a password, review the named account and any reuse before spending time on a headline with a bigger affected-account count.</p>
+<p>To reproduce the timing calculation, download <a href="/data/v1/breaches.json">the catalogue JSON</a>, record its generation date, count unique incident names and subtract the incident date from the first 10 characters of <code>added_date</code> parsed as a date. Sort the resulting day counts and take the middle observation for an odd sample size. The live feed updates, so a future download can give different figures. The underlying breach classifications and dates come from <a href="https://haveibeenpwned.com/">Have I Been Pwned</a> and are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Our groupings and interpretation are calculations from that snapshot.</p>
+
+<h2>Decide what to do when an alert arrives</h2>
+<p>First confirm the alert independently and write down the service, the address affected and the data categories listed. Open the service's security settings and read any current advice there. If credentials are involved, change the affected password, review account recovery and sign-in activity, and replace the same password anywhere else you used it. Prioritize the email account and any account that can move money or reset access elsewhere.</p>
+<p>For a notice listing email or phone numbers only, look for targeted follow-up. Someone may know you used the service and use that to make a fake support message sound convincing. Treat contact information in a message as a claim. Verify the official support route independently. Check financial or identity incidents through the appropriate official provider or authority where you live. Timing and available remedies vary.</p>
+<p>If a service offers secure alerts for account changes, turn them on. Then decide how you want to record the event. A short note such as “April store, relay address, no password listed, removed old saved card, monitored for impersonation” gives you enough history to recognize the next message. Keep it in an account you control. Incident details do not belong in a public spreadsheet or the replies under an announcement.</p>
+
+<h2>Test your setup without waiting for an incident</h2>
+<p>In a quiet moment, run a ten-minute drill. Find your alert confirmation message and confirm you recognize who sent it. Locate the account security screen from your own bookmark. Check that any recovery number still belongs to you and that you can get to your password manager without relying on a second device you no longer have. Finally, practice the first sentence you would use with support: “I received a breach notice claiming to be from your service. Can you tell me whether there is a notice in my account?”</p>
+<p>Change one thing after the drill if something is unclear. Perhaps two services send alerts to an unused inbox, or a recovery method relies on a broken phone. Fix the path from receiving an alert to taking action. That path is the part you control, even if the catalogue is years behind the original incident.</p>
