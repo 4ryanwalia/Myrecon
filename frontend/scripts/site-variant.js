@@ -179,7 +179,17 @@ function main() {
     }
     text = swapDomain(text, v);
     text = swapBrand(text, v);
-    if (VARIANT === 'myosint' && ext === '.html') text = applyMyosintIdentity(text, f);
+    if (VARIANT === 'myosint') {
+      if (ext === '.html') text = applyMyosintIdentity(applyMyosintIcons(text), f);
+      if (f === '/site.webmanifest') {
+        const manifest = JSON.parse(text);
+        manifest.icons = [
+          { src: '/assets/img/logo.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+          { ...myosintIcon, purpose: 'any' },
+        ];
+        text = JSON.stringify(manifest, null, 2) + '\n';
+      }
+    }
     text = text.replaceAll('/assets/img/og-image-2026-12.png', '/assets/img/myosint-social-2026-12.png');
     if (text !== before) { fs.writeFileSync(full, text, 'utf8'); stats.files++; }
   }
@@ -189,6 +199,7 @@ function main() {
     fs.copyFileSync(path.join(variantAssets, 'social.png'), path.join(ROOT, 'assets/img', filename));
   }
   fs.copyFileSync(path.join(variantAssets, 'mobile.css'), path.join(ROOT, 'assets/css/myosint-mobile.css'));
+  fs.copyFileSync(path.join(variantAssets, 'favicon.ico'), path.join(ROOT, 'favicon.ico'));
 
   // Drop child sitemaps that ended up empty, and their index entries.
   const indexPath = path.join(ROOT, 'sitemap-index.xml');
@@ -208,6 +219,7 @@ function main() {
 }
 
 const myosintHomepage = 'https://www.myosintapp.com/';
+const myosintIcon = { src: '/assets/img/brand-logo-192.png', sizes: '192x192', type: 'image/png' };
 const myosintAliases = ['MyOSINT App', 'My OSINT App'];
 const myosintIdentity = {
   '/index.html': {
@@ -226,6 +238,20 @@ const myosintIdentity = {
     introduction: 'MyOSINTApp.com is the official website for MyOSINT, a public-source OSINT toolkit operated by Aryan Walia. MyOSINT builds on the original <a href="https://www.myrecon.xyz/">MyRecon website</a> and its open-source project. The <a href="/app.html">Android app</a> is published by the same developer.',
   },
 };
+
+function applyMyosintIcons(html) {
+  const { src, sizes, type } = myosintIcon;
+  let addedFavicon = false;
+  return html.replace(/<link\b[^>]*\bhref="(?:\/assets\/img\/favicon\.svg|\/favicon\.ico)(?:\?[^"]*)?"[^>]*>/g, (tag) => {
+    if (tag.includes('rel="apple-touch-icon"')) {
+      return `<link rel="apple-touch-icon" sizes="${sizes}" href="${src}">`;
+    }
+    if (!tag.includes('rel="icon"')) return tag;
+    if (addedFavicon) return '';
+    addedFavicon = true;
+    return `<link rel="icon" type="${type}" sizes="${sizes}" href="${src}">`;
+  });
+}
 
 function applyMyosintIdentity(html, page) {
   const identity = myosintIdentity[page];
@@ -252,6 +278,7 @@ function applyMyosintIdentity(html, page) {
         } else if (type === 'MobileApplication') {
           node.name = 'MyOSINT for Android';
           node.alternateName = 'MyRecon';
+          node.image = new URL(myosintIcon.src, myosintHomepage).href;
         } else if (type === 'WebPage' || type === 'AboutPage') {
           node.name = identity.title;
           node.description = identity.description;
