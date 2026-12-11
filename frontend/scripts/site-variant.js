@@ -172,6 +172,7 @@ function main() {
     }
     text = swapDomain(text, v);
     text = swapBrand(text, v);
+    if (VARIANT === 'myosint' && ext === '.html') text = applyMyosintIdentity(text, f);
     text = text.replaceAll('/assets/img/og-image-2026-12.png', '/assets/img/myosint-social-2026-12.png');
     if (text !== before) { fs.writeFileSync(full, text, 'utf8'); stats.files++; }
   }
@@ -197,6 +198,64 @@ function main() {
   }
 
   console.log(`site-variant ${VARIANT}: removed ${removed.size} pages, dropped ${stats.links} links, rewrote ${stats.files} files`);
+}
+
+const myosintHomepage = 'https://www.myosintapp.com/';
+const myosintAliases = ['MyOSINT App', 'My OSINT App'];
+const myosintIdentity = {
+  '/index.html': {
+    title: 'MyOSINT | Official Website and Username Search',
+    description: 'MyOSINTApp.com is the official website for MyOSINT. Search public usernames, check email breaches and explore your digital footprint on the web or Android.',
+    introduction: 'MyOSINTApp.com is the official website for MyOSINT. Search public usernames across 560+ supported platforms, check email breaches, domains and IPs, or <a href="/app.html">get the MyOSINT Android app</a>.',
+  },
+  '/app.html': {
+    title: 'MyOSINT App for Android | Official Download',
+    description: 'Get the official MyOSINT Android app from Google Play. Search public usernames and check breach exposure on Android 11 or newer.',
+    introduction: 'MyOSINT is an Android app for public username search, digital footprint checks and breach alerts. The <a href="/">official MyOSINT website</a> is MyOSINTApp.com. On Google Play, look for the app published by Aryan Walia under the package com.Myrecon.osint.',
+  },
+  '/about.html': {
+    title: 'About MyOSINT | Official Website and Publisher',
+    description: 'MyOSINTApp.com is the official MyOSINT website, operated by Aryan Walia. Learn how the web toolkit and Android app relate to the original MyRecon project.',
+    introduction: 'MyOSINTApp.com is the official website for MyOSINT, a public-source OSINT toolkit operated by Aryan Walia. MyOSINT builds on the original <a href="https://www.myrecon.xyz/">MyRecon website</a> and its open-source project. The <a href="/app.html">Android app</a> is published by the same developer.',
+  },
+};
+
+function applyMyosintIdentity(html, page) {
+  const identity = myosintIdentity[page];
+  if (!identity) return html;
+
+  return html
+    .replace(/<title>[^<]*<\/title>/, `<title>${identity.title}</title>`)
+    .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g,
+      `$1${identity.description}"`)
+    .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*"/g,
+      `$1${identity.title}"`)
+    .replace(/(<p\b[^>]*\bdata-site-identity[^>]*>)[\s\S]*?<\/p>/,
+      `$1${identity.introduction}</p>`)
+    .replace(/(<script\b[^>]*\btype="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (full, open, value, close) => {
+      const data = JSON.parse(value);
+      let changed = false;
+      for (const node of data['@graph'] || [data]) {
+        const type = node['@type'];
+        if (type === 'WebSite') {
+          node.alternateName = [...myosintAliases, 'myosintapp.com'];
+        } else if (type === 'Organization') {
+          node.alternateName = [...myosintAliases, 'MyRecon'];
+          node.sameAs = ['https://www.myrecon.xyz/about.html'];
+        } else if (type === 'MobileApplication') {
+          node.name = 'MyOSINT for Android';
+          node.alternateName = 'MyRecon';
+        } else if (type === 'WebPage' || type === 'AboutPage') {
+          node.name = identity.title;
+          node.description = identity.description;
+          if (type === 'AboutPage') node.publisher = { '@id': `${myosintHomepage}#organization` };
+        } else {
+          continue;
+        }
+        changed = true;
+      }
+      return changed ? `${open}${JSON.stringify(data).replaceAll('<', '\\u003c')}${close}` : full;
+    });
 }
 
 function relocateResearchDatasets(removed) {

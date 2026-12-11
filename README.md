@@ -4,17 +4,16 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)](pyproject.toml)
-[![Try MyRecon](https://img.shields.io/badge/Web-Try_MyRecon-252525)](https://www.myrecon.xyz/)
+[![Try MyOSINT](https://img.shields.io/badge/Web-Try_MyOSINT-252525)](https://www.myosintapp.com/)
 
-**Use MyRecon in your browser**
+**[MyOSINTApp.com](https://www.myosintapp.com/) is the official MyOSINT website.** It hosts the browser toolkit developed from MyRecon and links to the [MyOSINT Android app](https://www.myosintapp.com/app.html). This repository contains the MyRecon CLI and web source code.
 
-- [Username checker](https://www.myrecon.xyz/username-checker.html) for public profiles that use a handle you own.
-- [Free email breach lookup](https://www.myrecon.xyz/reverse-email-lookup.html) for reported exposure and source coverage for an address you control.
-- [Digital footprint checker](https://www.myrecon.xyz/digital-footprint-checker.html) for a personal audit and cleanup checklist.
-- [Spotify Audio Twin finder](https://www.myrecon.xyz/spotify-audio-twin-finder.html) creates a shareable match code from the artists on a Wrapped card. Both listeners choose whether to participate.
-- [Research datasets](https://www.myrecon.xyz/research/) for dated results, methods, and downloadable evidence.
+- [Username checker](https://www.myosintapp.com/username-checker.html) for public profiles that use a handle you own.
+- [Free email breach lookup](https://www.myosintapp.com/reverse-email-lookup.html) for reported exposure and source coverage for an address you control.
+- [Digital footprint checker](https://www.myosintapp.com/digital-footprint-checker.html) for a personal audit and cleanup checklist.
+- [Research datasets](https://www.myosintapp.com/research/) for dated results, methods, and downloadable evidence.
 
-[Quick start](#quick-start) · [CLI commands](#cli-command-reference) · [JSON output](#json-output-and-automation) · [Offline demo](#try-the-verdict-demo) · [Web app](https://www.myrecon.xyz/) · [Android app](https://play.google.com/store/apps/details?id=com.Myrecon.osint) · [Contribute](CONTRIBUTING.md)
+[Quick start](#quick-start) · [CLI commands](#cli-command-reference) · [JSON output](#json-output-and-automation) · [Offline demo](#try-the-verdict-demo) · [Web app](https://www.myosintapp.com/) · [Android app](https://www.myosintapp.com/app.html) · [Contribute](CONTRIBUTING.md)
 
 ## Quick start
 
