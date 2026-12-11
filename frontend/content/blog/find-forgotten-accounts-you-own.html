@@ -22,6 +22,14 @@
 </ul>
 <p>Open the service’s current app or type its known address directly. An old email can help you remember a site even if the link in it has expired. If all you find is an unexpected verification request, leave it unconfirmed. Someone else may have mistyped their address.</p>
 
+<aside class="fieldkit">
+  <h3>Outlook and connected apps</h3>
+  <p>Search all folders in Outlook. Try each <a href="https://support.microsoft.com/en-us/outlook/getstarted/how-to-search-in-outlook">subject search</a> separately.</p>
+  <ul><li><code>subject:"verify your email"</code> finds verification requests.</li>
+  <li><code>subject:"your subscription"</code> can reveal recurring plans.</li></ul>
+  <p>Used a sign-in button? Review <a href="https://myaccount.google.com/connections">Google connections</a> or open <a href="https://account.apple.com/">Apple Account settings</a> and choose Sign-In and Security, then Sign in with Apple.</p>
+</aside>
+
 <h2 id="review-saved-passwords-without-exposing-them">Check saved logins, even if you lost the inbox</h2>
 <p>Open your password manager and check the browser profiles you used on your own devices. Look up the old email address or username and review the sites with saved passwords or passkeys. You only need the site and sign-in name. Leave passwords and recovery codes in the vault.</p>
 <p>Two saved entries can lead to one account. A photo service might have saved logins for both its main site and its upload page. Compare the account details before combining them.</p>
@@ -39,6 +47,14 @@
 <p>Yes, if the account left a public profile or project under that name. In <a href="/footprint">Footprint</a>, open <strong>Forgotten internet</strong> and enter your old handle. Choose GitHub, DEV or Hacker News, or leave all three selected. Leave the year blank on your first search and select <strong>Find public traces</strong>.</p>
 <p>Choose <strong>Open evidence</strong> on a result. Compare the original page with a project you made or a link you saved. A familiar username can belong to someone else, especially after a rename. If the handle is your only clue, leave the profile alone. If the search comes back empty, check <strong>Source checks</strong> for an unavailable site. Private accounts and removed posts can also leave gaps.</p>
 
+<div class="fieldkit">
+  <p><strong>1. Start with a handle you used.</strong> In this controlled Footprint example, Sam leaves the year blank. The profiles and dates are fictional.</p>
+  <img loading="lazy" src="/assets/img/guides/account-recovery-start.png" alt="Footprint search for alexpier across all three communities with the year blank" width="612" height="326">
+  <p><strong>2. Open the evidence.</strong> Sam recognises the Coastline project from sent mail. The garden notes link to another author’s portfolio. The shared handle led to a false match.</p>
+  <img loading="lazy" src="/assets/img/guides/account-recovery-results.png" alt="Two Footprint hits for alexpier, a GitHub profile from 2019 and a DEV profile from 2021" width="612" height="442">
+  <p><strong>3. Recover only your own account.</strong> Sam checks the saved project URL and uses <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/updating-your-github-access-credentials">GitHub’s recovery instructions</a>. For an old social login, use the <a href="/blog/find-your-own-old-accounts.html#records-first">platform recovery links</a>.</p>
+</div>
+
 <h2 id="worked-example">Which accounts did Alex actually find?</h2>
 <p>In this fictional example, Alex is retiring an email address. Two saved logins point to a photo site, and a project link in sent mail brings back an old username. Here’s how Alex checks each lead.</p>
 <table>
@@ -53,3 +69,11 @@
   </tbody>
 </table>
 <p>Alex has <strong>three confirmed accounts and two unresolved leads</strong>. Before retiring the mailbox, Alex can change the addresses on the accounts worth keeping and test that the new sign-ins work. For each confirmed account, follow the steps to <a href="/blog/after-finding-an-old-account.html">secure or delete an old account</a>, including checking subscriptions and saving files you want to keep.</p>
+
+<section class="fieldkit" id="cleanup-list" hidden>
+  <h2>Track your own cleanup</h2>
+  <p>Use service names only. This list stays on the page and clears on reload. Print a copy before leaving if you need one.</p>
+  <div data-services></div>
+  <div class="kit-actions"><button type="button" data-add>Add a service</button><button type="button" data-print>Print my list</button></div>
+  <p role="status" data-summary></p>
+</section>

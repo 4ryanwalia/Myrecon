@@ -73,6 +73,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Was my email in a data breach?","description":"Check your email for known breaches. See a sample match, learn which data a company can confirm for you and understand what an empty result means.","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/"},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"datePublished":"2026-07-12","mainEntityOfPage":"https://www.myrecon.xyz/guides/check-email-data-breach.html","dateModified":"2026-12-12","editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"}}</script>
   <script type="application/ld+json">{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MyRecon", "item": "https://www.myrecon.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.myrecon.xyz/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Check If Your Email Was in a Data Breach", "item": "https://www.myrecon.xyz/guides/check-email-data-breach.html"}], "@context": "https://schema.org"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is MyRecon’s email breach check free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can see returned email findings without signing in or paying. The check does not spend your username scan allowance. Provider limits still apply."}},{"@type":"Question","name":"Does a match mean someone can read my inbox?","acceptedAnswer":{"@type":"Answer","text":"A breach match reports historical exposure. Check your email provider’s recent sign-ins, forwarding rules and recovery settings for signs of current access."}},{"@type":"Question","name":"Why is there a match for a service I’ve never used?","acceptedAnswer":{"@type":"Answer","text":"A company you know may have used another provider, or the source may describe a collection compiled from multiple incidents. Check the original disclosure and your own records before assuming you had an account there."}}]}</script>
+<script src="/assets/js/username-search-input.js" defer></script>
+<link rel="stylesheet" href="/assets/css/guide-tools.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -91,14 +93,17 @@
   <h1>Was my email in a data breach?</h1>
   <p class="meta">Updated <time datetime="2026-12-12">12 December 2026</time> · MyRecon editorial</p>
   <p class="lead">Check the email address you used to sign up. A match tells you which incident a source links to that address. To find out what data of yours was exposed, compare the result with the company’s notice for your account.</p>
-  <p><a class="btn btn-primary" href="/reverse-email-lookup.html">Check my email</a></p>
-  <p>For a breach-only check, clear <strong>Check linked accounts</strong> before you submit. The lookup sends your address to the sources needed for the checks you select. <a href="/privacy.html">How we handle your data</a></p>
+  <div class="fieldkit" id="email-check">
+    <p>Check an address you control. MyRecon sends it to breach sources for the lookup. Additional account checks are off unless you select them. <a href="/privacy.html">How we handle your data</a></p>
+    <username-search-input tool="email" breach-first><a href="/#tool=email&amp;linked=0">Check my email</a></username-search-input>
+  </div>
+  <p>Looking for registrations instead? Use the <a href="/reverse-email-lookup.html">full reverse email lookup</a>.</p>
 
   <span id="how-to-check-if-your-email-was-compromised"></span>
   <h2 id="email-walkthrough">How to check your email</h2>
   <ol>
     <li>Enter an address you control in the email lookup. Use the exact alias from your receipt or welcome email, including any plus tag. You only need the address.</li>
-    <li>Choose <strong>Look up this email</strong>. If you left linked accounts selected, read those results separately. A service appearing in the account list can mean something different from a breach match.</li>
+    <li>Choose <strong>Check my email</strong> to open the results in the main tool. If you opted into linked accounts, read those results separately. A service appearing in the account list can mean something different from a breach match.</li>
     <li>Read the breach verdict together with the number of sources that completed the check. Find the incident name and date if available. Jump to <a href="#interpret-results">a sample match</a> or <a href="#no-breach-found">an empty result</a>.</li>
   </ol>
 
@@ -114,11 +119,21 @@
     <li><strong>The incident’s data types.</strong> The list describes information found across the incident. For example, only customers who requested delivery might have provided a phone number. Riley’s phone exposure is still an open question.</li>
     <li><strong>The individual notice.</strong> Riley opens the store app independently. A notice addressed to Riley confirms the email address and an older password hash, a value derived from a password. It says nothing about phone numbers. Riley records the two confirmed fields, asks support about the phone number and replaces the old password anywhere it is still in use.</li>
   </ol>
+  <div class="kit-table kit-stack" tabindex="0" role="region" aria-label="Compare Riley’s notice with the incident">
+    <table><caption>April Store · fictional example</caption>
+      <thead><tr><th scope="col">Field</th><th scope="col">In incident</th><th scope="col">Riley’s notice</th><th scope="col">What Riley knows</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Email</th><td data-label="In incident">Yes</td><td data-label="Riley’s notice">Confirmed</td><td data-label="What Riley knows">This address was involved.</td></tr>
+        <tr><th scope="row">Password hash</th><td data-label="In incident">Yes</td><td data-label="Riley’s notice">Confirmed</td><td data-label="What Riley knows">The notice concerns an older password. It gives no evidence of a current sign-in.</td></tr>
+        <tr><th scope="row">Phone</th><td data-label="In incident">Yes</td><td data-label="Riley’s notice">Unmentioned</td><td data-label="What Riley knows">Unknown. Ask support whether the number was in Riley’s record.</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p>The <a href="/breaches/">breach archive</a> gives public details about incidents. For your own record, ask the service which fields apply to you and which it is still investigating. If a message sent you here, <a href="/guides/read-a-breach-notification.html">verify the breach notice</a> before following its instructions.</p>
 
   <h2 id="no-breach-found">What does “no breach found” mean?</h2>
   <p><strong>No match in checked sources</strong> means the completed checks returned no match for this address at that time. A recent incident may still be under investigation. A provider may restrict some records, and an older account might use a different alias. A verified notice about your account still matters even with an empty result.</p>
-  <p><strong>Breach check incomplete</strong> means some sources could not answer. <strong>Breach check unavailable</strong> means none of the attempted checks completed. You can <a href="/#tool=email">retry the email check</a> later. When one source finds a match and another fails, review the match now and note the gap in coverage.</p>
+  <p><strong>Breach check incomplete</strong> means some sources could not answer. <strong>Breach check unavailable</strong> means none of the attempted checks completed. You can <a href="#email-check">retry the email check</a> later. When one source finds a match and another fails, review the match now and note the gap in coverage.</p>
 
   <h2 id="observed-demo">A real check with zero findings and incomplete coverage</h2>
   <p>On 1 November 2026 we ran the browser lookup while signed out, with linked-account checks off and an address on an <a href="https://www.iana.org/help/example-domains">IANA example domain</a>. Only one of three attempted checks completed.</p>

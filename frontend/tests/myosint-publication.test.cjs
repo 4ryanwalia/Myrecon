@@ -76,3 +76,45 @@ test('MyOSINT publishes its own articles and curated pages without a Search Cons
     assert.ok(!read(route).includes(excluded), route);
   }
 });
+
+test('the ranked AI article and its variants keep the same single-hop tutorial destination', () => {
+  const { redirects } = require('../vercel.json');
+  const { addEditorialLinks } = require('../scripts/site-variants/myosint/editorial-links');
+  const target = '/guides/verify-osint-account-matches';
+  const blog = '/blog/verify-ai-deep-search-results';
+  for (const ext of ['', '.html', '.md']) {
+    const rule = redirects.find(r => !r.has && r.source === blog + ext);
+    assert.equal(rule.destination, target);
+    assert.equal(rule.permanent, true);
+  }
+  assert.ok(!redirects.some(r => !r.has && r.source === target));
+  const template = fs.readFileSync(path.join(__dirname, '..', target + '.html'), 'utf8');
+  const page = addEditorialLinks(template, target + '.html');
+  assert.match(page, /<h1>How to verify a Deep Search result<\/h1>/);
+  assert.match(page, /href="#how-to-verify-ai-deep-search-results"/);
+  assert.match(page, /Use a source ledger in five columns/);
+  assert.match(page, /account-match-decision-log\.csv/);
+  assert.match(page, /id="shared-usernames"/);
+  assert.equal(page.match(/id="how-to-verify-ai-deep-search-results"/g).length, 1);
+});
+
+test('legacy guide redirects are permanent and never redirect the MyOSINT host to itself', () => {
+  const { redirects } = require('../vercel.json');
+  const routes = redirects.filter(r => r.has?.[0].value.includes('myrecon-jet') && r.destination.startsWith('https://www.myosintapp.com/'));
+  assert.ok(routes.length >= 9);
+  for (const r of routes) {
+    const host = new RegExp('^(?:' + r.has[0].value + ')$');
+    for (const old of ['www.myrecon.xyz', 'myrecon.xyz', 'myrecon-jet.vercel.app']) assert.match(old, host);
+    for (const current of ['www.myosintapp.com', 'myosintapp.com']) assert.doesNotMatch(current, host);
+    assert.equal(r.permanent, true);
+    assert.ok(!redirects.some(next => !next.has && next.source === new URL(r.destination).pathname));
+  }
+});
+
+test('breach guide opts into the narrower lookup and explains missing coverage', () => {
+  const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  assert.match(read('guides/check-email-data-breach.html'), /<username-search-input tool="email" breach-first>/);
+  assert.match(read('assets/js/app.js'), /!breached .*?breach-check-no-results-meaning\.html/);
+  assert.match(read('content/blog/what-to-do-after-data-breach.html'), /id="response-list"/);
+  assert.match(read('content/blog/find-forgotten-accounts-you-own.html'), /id="cleanup-list"/);
+});

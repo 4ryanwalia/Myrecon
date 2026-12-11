@@ -1,0 +1,54 @@
+/* Scoped to the editorial guides. Inherit both site themes. */
+.fieldkit,.kit-pair>div,.kit-dates {border:1px solid var(--border,#8796a8);border-radius:16px;padding:clamp(14px,3vw,24px);margin:1.25rem 0;background:var(--surface,transparent);overflow-wrap:anywhere}
+.fieldkit h2:first-child,.fieldkit h3:first-child,.kit-pair p:first-child {margin-top:0}
+.fieldkit img {display:block;max-width:100%;height:auto;border-radius:10px;margin:1rem auto}
+.fieldkit [hidden],.fieldkit[hidden],#guide-print {display:none!important}
+.fieldkit fieldset {border:0;padding:0;min-width:0;margin:1rem 0}
+.fieldkit legend {font-weight:bold}
+.fieldkit label {display:flex;align-items:baseline;gap:10px;padding:.5rem 0;cursor:pointer}
+.fieldkit input[type=checkbox] {width:17px;height:17px;flex:none;accent-color:var(--accent-2,#127265)}
+.kit-tasks label {border-top:1px solid var(--border,#8796a8)}
+.kit-row,.kit-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:1rem}
+.fieldkit button,.kit-row input,.kit-row select,button.kit-copy {font:inherit;color:inherit;background:var(--surface,#fff);border:1px solid currentColor;padding:.6em .85em;border-radius:9px;max-width:100%;min-width:0}
+.kit-row input {flex:1 1 180px}
+.fieldkit button,button.kit-copy {cursor:pointer;font-weight:650}
+button.kit-copy {margin:.25em .6em;font-size:.84rem;padding:.3em .7em}
+.fieldkit button:hover,button.kit-copy:hover {text-decoration:underline}
+.kit-pair,.kit-dates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:1rem 0}
+.kit-pair>div {margin:0;border-top:4px solid #229b86}
+.kit-pair>div:last-child {border-top-color:#cf882e}
+.kit-dates {grid-template-columns:repeat(4,minmax(0,1fr))}
+.kit-dates div {padding:.5rem;border-top:3px solid #229b86}
+.kit-dates time {display:block;font-weight:bold}
+.kit-table {overflow-x:auto;margin:1.2em 0}
+.kit-table table {width:100%;border-collapse:collapse}
+.kit-table th,.kit-table td {padding:.7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--border,#8796a8)}
+.kit-table th {font-weight:700}
+@media(max-width:640px){
+  .kit-pair,.kit-dates {grid-template-columns:1fr}
+  .kit-dates div {border-top:0;border-left:3px solid #229b86;padding:0 1rem}
+  .kit-table table {min-width:490px}
+  .kit-row input {flex-basis:100%}
+}
+@media print {
+  body:has(>#guide-print)>:not(#guide-print) {display:none!important}
+  body>#guide-print {display:block!important;color:black;background:white;border:none}
+  #guide-print label,#guide-print .kit-row {break-inside:avoid}
+  .kit-copy {display:none!important}
+}
+.kit-demo {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;line-height:1.55}
+.kit-demo p {margin:1em 0}
+#example-report summary {cursor:pointer}
+@media(max-width:760px){.kit-demo {display:block;margin-top:1rem}}
+
+.fieldkit .kit-heading {font-size:1.25rem;margin-top:0}
+#how-to-verify-ai-deep-search-results,#shared-usernames,.fieldkit {scroll-margin-top:85px}
+@media(max-width:640px) {
+  .kit-table.kit-stack table,.kit-stack tbody,.kit-stack tr,.kit-stack td,.kit-stack th {display:block;min-width:0;width:100%;box-sizing:border-box}
+  .kit-stack thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .kit-stack tbody tr {border:1px solid var(--border,#8796a8);border-radius:12px;margin:.8rem 0;padding:.8rem}
+  .kit-stack tbody :is(td,th) {padding:.4rem 0;overflow-wrap:anywhere}
+  .kit-stack tbody :is(td,th):first-child {font-weight:700}
+  .kit-stack tbody :is(td,th):last-child {border:0}
+  .kit-stack [data-label]::before {content:attr(data-label);display:block;font-size:.8rem;font-weight:600;opacity:.8}
+}

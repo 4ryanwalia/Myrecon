@@ -5,7 +5,7 @@
   "description": "Set up breach alerts for your own email addresses. Compare personal alerts, service notices and public feeds with a 69-record catalogue analysis.",
   "category": "Breach response",
   "datePublished": "2026-12-11",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-12",
   "siteVariant": "myosint"
 }
 -->
@@ -52,6 +52,7 @@
 <p>To reproduce the timing calculation, download <a href="/data/v1/breaches.json">the catalogue JSON</a>, record its generation date, count unique incident names and subtract the incident date from the first 10 characters of <code>added_date</code> parsed as a date. Sort the resulting day counts and take the middle observation for an odd sample size. The live feed updates, so a future download can give different figures. The underlying breach classifications and dates come from <a href="https://haveibeenpwned.com/">Have I Been Pwned</a> and are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Our groupings and interpretation are calculations from that snapshot.</p>
 
 <h2>Decide what to do when an alert arrives</h2>
+<p>If the date looks years out of place, <a href="/blog/breach-date-vs-disclosure-date.html">compare the incident, disclosure, catalogue and alert dates</a>. You can also <a href="/guides/check-email-data-breach.html">check your own email</a> and compare the result with the company notice.</p>
 <p>First confirm the alert independently and write down the service, the address affected and the data categories listed. Open the service's security settings and read any current advice there. If credentials are involved, change the affected password, review account recovery and sign-in activity, and replace the same password anywhere else you used it. Prioritize the email account and any account that can move money or reset access elsewhere.</p>
 <p>For a notice listing email or phone numbers only, look for targeted follow-up. Someone may know you used the service and use that to make a fake support message sound convincing. Treat contact information in a message as a claim. Verify the official support route independently. Check financial or identity incidents through the appropriate official provider or authority where you live. Timing and available remedies vary.</p>
 <p>If a service offers secure alerts for account changes, turn them on. Then decide how you want to record the event. A short note such as “April store, relay address, no password listed, removed old saved card, monitored for impersonation” gives you enough history to recognize the next message. Keep it in an account you control. Incident details do not belong in a public spreadsheet or the replies under an announcement.</p>

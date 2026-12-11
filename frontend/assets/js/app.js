@@ -1263,6 +1263,7 @@
       </h3>
       <p>${esc(outcome.coverage)}${outcome.partial ? " · coverage incomplete" : ""}.</p>
       <p>${esc(outcome.detail)}</p>
+      ${!breached ? '<p><a href="/blog/breach-check-no-results-meaning.html">What does an empty or incomplete breach check mean?</a></p>' : ""}
       ${s.sensitive_policy ? `<p class="hint">${esc(s.sensitive_policy)} <a href="https://haveibeenpwned.com/NotifyMe" target="_blank" rel="noopener">Open the notification service</a>.</p>` : ""}
       ${outcome.partial ? `<p>Exposure score unavailable until all attempted sources respond.</p>` : ""}
       <ul class="source-coverage">${outcome.sources.map((source) => `<li><strong>${esc(source.name)}</strong>: ${esc(source.status === "ok" && source.checked !== false ? "checked" : source.status.replace(/_/g, " "))}${source.error ? ", " + esc(source.error) : ""}</li>`).join("")}</ul>

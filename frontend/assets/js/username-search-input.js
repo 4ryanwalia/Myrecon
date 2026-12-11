@@ -8,6 +8,7 @@
     connectedCallback() {
       if (this.shadowRoot) return;
       const email = this.getAttribute("tool") === "email";
+      const breachFirst = email && this.hasAttribute("breach-first");
       const sample = !email && /^[A-Za-z0-9._-]{2,40}$/.test(this.getAttribute("sample") || "") ? this.getAttribute("sample") : "";
       const root = this.attachShadow({ mode: "open" });
       root.innerHTML = `
@@ -28,8 +29,8 @@
         <form aria-label="Look up an email address">
           <label for="seo-email">Email address</label>
           <div class="row"><input id="seo-email" name="email" type="email" autocomplete="off" spellcheck="false" maxlength="320" placeholder="name@example.com" required>
-          <button type="submit">Look up this email</button></div>
-          <label class="opt"><input type="checkbox" name="linked" checked> <span>Check linked accounts on 60+ tested services (sends address to checked services; uncheck for breach-only lookup).</span></label>
+          <button type="submit">${breachFirst ? "Check my email" : "Look up this email"}</button></div>
+          <label class="opt"><input type="checkbox" name="linked" ${breachFirst ? "" : "checked"}> <span>${breachFirst ? "Also check linked accounts (optional). This sends the address to each additional service checked." : "Check linked accounts on 60+ tested services (sends address to checked services; uncheck for breach-only lookup)."}</span></label>
           <p>Free, no sign-in. Check addresses you own or are authorized to review.</p>
         </form>` : `
         <form aria-label="Search a public username">
