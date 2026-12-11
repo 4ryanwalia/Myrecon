@@ -217,6 +217,7 @@ function main() {
 const myosintHomepage = 'https://www.myosintapp.com/';
 const myosintIcon = { src: '/assets/img/brand-logo-192.png', sizes: '192x192', type: 'image/png' };
 const myosintAliases = ['MyOSINT App', 'My OSINT App'];
+const androidStoreName = 'OSINT: Deep Username Search';
 const myosintIdentity = {
   '/index.html': {
     title: 'MyOSINT | Official Website and Username Search',
@@ -226,7 +227,7 @@ const myosintIdentity = {
   '/app.html': {
     title: 'MyOSINT App for Android | Official Download',
     description: 'Get the official MyOSINT Android app from Google Play. Search public usernames and check breach exposure on Android 11 or newer.',
-    introduction: 'MyOSINT is an Android app for public username search, digital footprint checks and breach alerts. The <a href="/">official MyOSINT website</a> is MyOSINTApp.com. On Google Play, look for the app published by Aryan Walia under the package com.Myrecon.osint.',
+    introduction: `MyOSINT for Android is listed on Google Play as <a href="https://play.google.com/store/apps/details?id=com.Myrecon.osint">${androidStoreName}</a>, published by Aryan Walia. The app checks public usernames and breach exposure. Its official website is <a href="/">MyOSINTApp.com</a>.`,
   },
   '/about.html': {
     title: 'About MyOSINT | Official Website and Publisher',
@@ -273,7 +274,7 @@ function applyMyosintIdentity(html, page) {
           node.sameAs = ['https://www.myrecon.xyz/about.html'];
         } else if (type === 'MobileApplication') {
           node.name = 'MyOSINT for Android';
-          node.alternateName = 'MyRecon';
+          node.alternateName = [androidStoreName, 'MyRecon'];
           node.image = new URL(myosintIcon.src, myosintHomepage).href;
         } else if (type === 'WebPage' || type === 'AboutPage') {
           node.name = identity.title;
