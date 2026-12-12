@@ -16,6 +16,7 @@ const editorialDates = {
   '/free-osint-tool.html': '2026-12-12',
   '/guides/username-osint-search.html': '2026-12-12',
   '/link-checker.html': '2026-12-12',
+  '/research/': '2026-12-12',
   '/reverse-username-lookup.html': '2026-12-12',
   '/username-checker.html': '2026-12-12',
   '/username-sweep-vs-deep-search.html': '2026-12-12',
@@ -79,7 +80,6 @@ const contextualLinks = {
 const fieldLinks = {
   '/guides/index.html': 'Choose a practical guide to <a href="/field/verification.html">checking AI citations</a>, <a href="/field/privacy.html">removing old public links</a> or <a href="/field/fraud.html">verifying a suspicious message</a>.',
   '/directory.html': 'Explore the <a href="/research/us-internet-crime.html">US internet crime dataset</a> and our field guides to <a href="/field/verification.html">fact-checking</a>, <a href="/field/privacy.html">privacy</a> and <a href="/field/fraud.html">identity theft</a>.',
-  '/research/index.html': 'Compare 2024 and 2025 <a href="/research/us-internet-crime.html">internet crime reports and losses by state</a>. Download 612 paired observations, follow the FBI sources and reproduce the calculations. For a study of citations, see <a href="/research/counting-external-links.html">what changes when you count the links on 328 pages four ways</a>.',
   '/privacy/index.html': 'For a photo, document, payment or calendar that people can still see, start with the <a href="/field/privacy.html">app-by-app privacy guides</a>.',
   '/blog/data-breach-alerts-monitoring.html': 'If a notice mentions a new account, see <a href="/field/credit-card-opened-in-my-name.html">how to check a credit card opened in your name</a>.',
   '/blog/remove-old-personal-info-from-search.html': 'In California, <a href="/field/california-drop-request-status.html">check what your DROP request status means</a>. For a Street View image, <a href="/field/blur-your-home-google-street-view.html">review home blurring before you request it</a>.',
@@ -93,9 +93,6 @@ function addEditorialLinks(html, file) {
   if (fieldLinks[file]) {
     const anchor = file.endsWith('/index.html') || file === '/directory.html' ? /<\/h1>/ : /<\/h2>/;
     html = html.replace(anchor, tag => tag + '<p>' + fieldLinks[file] + '</p>');
-  }
-  if (file === '/research/index.html') {
-    html = html.replaceAll(/Username Search Research and Datasets/gi, 'US Internet Crime Data and Username Search Research');
   }
   if (file === '/link-checker.html') {
     html = html.replace('<h2 id="if-you-already-clicked">', '<p>Checking a spam link from a message? A genuine website can appear in a misleading text. Use the <a href="/field/fraud.html">US scam verification guides</a> to confirm the request with the organization separately.</p><h2 id="if-you-already-clicked">');

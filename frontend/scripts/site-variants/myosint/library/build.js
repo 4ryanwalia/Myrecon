@@ -10,6 +10,7 @@ const { origin, date, atlas, esc, slug, link, links, groupUrl, labels } = requir
 const { researchPages, dataFiles, dataset } = require('./research');
 const { fieldPages } = require('./field');
 const { sample, inventory, review, study } = require('./outbound');
+const { records, enrichStudy, citationLinks, updateCatalog } = require('./catalog');
 
 const logo = '/assets/img/brand-logo-192.png';
 const cover = origin + '/assets/img/myosint-social-2026-12.png';
@@ -52,6 +53,7 @@ function render(page) {
     applicationCategory:'UtilitiesApplication',operatingSystem:'Any',isAccessibleForFree:true,
     offers:{'@type':'Offer',price:0,priceCurrency:'USD'},
   });
+  enrichStudy(graph,page);
   const schema = JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c');
   const anchored = body.replace(/<h2>([^<]+)<\/h2>/g, (_,h) => `<h2 id="${slug(h)}">${h}</h2>`);
   const markup = `<!doctype html>
@@ -93,7 +95,7 @@ function render(page) {
     <h1>${esc(title)}</h1>
     <p class="answer">${esc(intro)}</p>
     <p class="credit">${link('/about.html','MyOSINT')} <span>·</span> <time datetime="${date}">December 12, 2026</time> <span>·</span> ${link(md,'Markdown')}</p>
-    ${anchored}
+    ${anchored}${citationLinks(page.path)}
     ${page.path.startsWith('/research/') ? '<h2 id="sources">Sources</h2>'+links(sources) : ''}
     <p class="note">Prepared with AI assistance. Check the linked sources for revisions. ${link('/contact.html','Send a correction')}.</p>
   </article>
@@ -106,6 +108,12 @@ function render(page) {
   const article = doc.querySelector('article');
   for (const e of article.querySelectorAll('.credit,[hidden],[aria-hidden],small,noscript')) e.remove();
   for (const e of Array.from(article.querySelectorAll('a'))) e.setAttribute('href', new URL(e.getAttribute('href'),url).href);
+  const markdown = `[Original page](${url}) · MyOSINT · ${date}\n\n${markdownBody(doc,article)}`;
+  const html = updateGoogleTag(markup, page.path).replace('<meta charset="utf-8">','').replace('<head>','<head>\n<meta charset="utf-8">');
+  return {html,markdown};
+}
+
+function markdownBody(doc,article) {
   for (const c of Array.from(article.querySelectorAll('caption'))) {
     const p = doc.createElement('p');
     p.textContent = c.textContent;
@@ -118,9 +126,22 @@ function render(page) {
     cell.innerHTML = e.innerHTML;
     e.parentNode.replaceChild(cell,e);
   }
-  const markdown = `[Original page](${url}) · MyOSINT · ${date}\n\n${down.turndown(article)}\n`;
-  const html = updateGoogleTag(markup, page.path).replace('<meta charset="utf-8">','').replace('<head>','<head>\n<meta charset="utf-8">');
-  return {html,markdown};
+  return down.turndown(article)+'\n';
+}
+
+function catalogMarkdown(html) {
+  const doc = createDocument(html);
+  const main = doc.querySelector('main#main');
+  for (const e of main.querySelectorAll('nav, .kicker, script, style, template, form, [hidden], [aria-hidden="true"]')) e.remove();
+  const source = doc.createElement('p');
+  source.innerHTML = link(origin+'/research/','Original page');
+  const heading = main.querySelector('h1');
+  heading.parentNode.insertBefore(source, heading.nextSibling);
+  for (const e of main.querySelectorAll('a[href], img[src]')) {
+    const attr = e.nodeName === 'A' ? 'href' : 'src';
+    e.setAttribute(attr,new URL(e.getAttribute(attr),origin+'/research/').href);
+  }
+  return markdownBody(doc,main);
 }
 
 function publish(root) {
@@ -131,6 +152,10 @@ function publish(root) {
     fs.writeFileSync(file(route),body);
   };
   const xml = read('/sitemap.xml');
+  const catalogHtml = updateCatalog(read('/research/index.html'));
+  write('/research/index.html',catalogHtml);
+  write('/research/index.md',catalogMarkdown(catalogHtml));
+  for (const [route,content] of Object.entries(records())) write(route,content);
   const routes = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
   const titles = new Map();
   for (const route of routes) {
@@ -170,9 +195,6 @@ function publish(root) {
   }
   for (const name of ['sitemap-index.xml','sitemap_index.xml']) write(name,index);
   write('sitemap.xml',xml.replace('</urlset>',asUrls(pages.filter(p=>!routes.includes(p.path)))+'\n</urlset>'));
-  const hub = '/research/index.md';
-  write(hub,read(hub).replace('# Username search research and datasets', '# US Internet Crime Data and Username Search Research\n\n[Compare US internet crime reports and losses by state](' + origin + atlas + ') with source tables, data downloads and methods.'));
-  if (!read(hub).includes(origin+study)) write(hub,read(hub)+'\n\n[How repeated links change the count]('+origin+study+') · [328-page inventory CSV]('+origin+sample+'.csv)\n');
   const entries = pages.map(p=>`- [${p.title}](${origin}${p.path}) · [Markdown](${origin}${p.path.replace(/\.html$/,'.md')})`).join('\n');
   const nav = `## US data and field guides\n\n[2024–2025 IC3 comparison CSV](${origin}${dataset}.csv) · [JSON](${origin}${dataset}.json)\n\n${entries}\n`;
   const discovery = read('llms.txt').split('## US data and field guides')[0].trimEnd()+'\n\n'+nav;
@@ -180,4 +202,4 @@ function publish(root) {
   console.log('[library] '+pages.length+' public articles, directories and research pages');
 }
 if (require.main === module && process.env.SITE_VARIANT?.trim().toLowerCase() === 'myosint') publish(path.resolve(__dirname,'../../../..'));
-module.exports = { publish, render };
+module.exports = { publish, render, catalogMarkdown };

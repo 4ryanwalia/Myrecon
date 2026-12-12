@@ -128,6 +128,11 @@ MyRecon brings public username signals, supported breach exposure checks, and do
 
 The [MyOSINT research library](https://www.myosintapp.com/research/) brings together the findings, sample sizes, fixed downloads and suggested citations for each study.
 
+Two December 2026 releases include BibTeX and RIS citations. Both provide the inputs and code needed to reproduce the published counts.
+
+- [US internet crime by state](https://www.myosintapp.com/research/us-internet-crime.html) compares 12 FBI IC3 categories across 50 states and Washington, DC. Complaints and reported losses moved in opposite directions in 163 of 612 comparisons between 2024 and 2025. Download the [paired observations](https://www.myosintapp.com/data/us-ic3-2024-2025.csv) or inspect the [versioned input tables](https://github.com/4ryanwalia/Myrecon/blob/6f84b3d07c9ed8d009548586a4ee83b36ba6c456/frontend/scripts/site-variants/myosint/library/ic3.json).
+- [How external link counts change](https://www.myosintapp.com/research/counting-external-links.html) compares 1,908 link occurrences on 328 pages with 776 distinct URLs. See the [page counts](https://www.myosintapp.com/data/link-inventory-2026-12-12.csv) or [compare counting rules on your own list](https://www.myosintapp.com/field/check-website-for-spam-links.html) without visiting the destinations.
+
 The [three-platform username check results](https://www.myosintapp.com/blog/username-search-benchmark-research.html#november-controls) include a [CSV of 600 repeated observations](https://www.myosintapp.com/assets/downloads/username-http-status-controls-november-2026.csv) and instructions for reproducing the counts. The separate [35-control study across eight platforms](https://www.myosintapp.com/blog/username-search-controlled-study-2026.html) publishes tool versions, individual verdicts and downloadable evidence. For a single worked example, compare [two Instagram pages that both returned HTTP 200](https://www.myosintapp.com/blog/instagram-osint-public-profile-guide.html#two-instagram-pages).
 
 Use the [repository citation file](CITATION.cff) for the software or cite the

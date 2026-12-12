@@ -12,6 +12,49 @@ const pages = [...fieldPages(titles),...researchPages()];
 const { inventory, study, review } = require(library+'outbound');
 const { summarize } = require('../assets/js/link-list');
 
+test('the research catalog, datasets and downloadable references agree', () => {
+  const { work, records, catalog, updateCatalog } = require(library+'catalog');
+  const { catalogMarkdown } = require(library+'build');
+  const input = require('node:fs').readFileSync(require.resolve('../research/index.html'),'utf8')
+    .replaceAll('www.myrecon.xyz','www.myosintapp.com').replaceAll('MyRecon','MyOSINT');
+  const html = updateCatalog(input);
+  assert.equal(updateCatalog(html),html);
+  const doc = createDocument(html);
+  assert.equal(doc.querySelectorAll('main h1').length,1);
+  assert.equal(doc.querySelectorAll('main tbody tr').length,5);
+  const nodes = doc => Array.from(doc.querySelectorAll('script[type="application/ld+json"]')).flatMap(el=>{
+    const graph = JSON.parse(el.textContent);
+    return graph['@graph'] || [graph];
+  });
+  const collection = nodes(doc).find(n=>n['@type']==='CollectionPage');
+  const directory = nodes(doc).find(n=>n['@id']===catalog);
+  assert.equal(collection.name,doc.querySelector('main h1').textContent);
+  assert.equal(collection.dateModified,'2026-12-12');
+  assert.equal(directory.dataset.length,5);
+  const md = catalogMarkdown(html);
+  assert.match(md,/\| Question \| Sample \| Download \|/);
+  assert.ok(md.includes(origin+'/research/#http-status') && md.includes('600 observations'));
+  const files = records();
+  assert.equal(Object.keys(files).length,4);
+  for(const item of work) {
+    assert.ok(md.includes(item.question) && md.includes(origin+item.path));
+    const result = render(pages.find(p=>p.path===item.path));
+    const node = nodes(createDocument(result.html)).find(n=>n['@type']==='Dataset');
+    assert.equal(node.includedInDataCatalog['@id'],catalog);
+    assert.ok(directory.dataset.some(rel=>rel['@id']===node['@id']));
+    assert.equal(node.identifier,node['@id']);
+    assert.ok(node.isBasedOn.some(url=>url.includes(item.sha)));
+    for (const ext of ['bib','ris']) {
+      const file = item.file+'.'+ext;
+      assert.ok(md.includes(origin+file) && result.markdown.includes(origin+file));
+      assert.ok(result.html.includes('href="'+file+'" download'));
+      for (const field of [item.id, item.title, 'MyOSINT', origin+item.path, item.sha.slice(0,8)]) {
+        assert.ok(files[file].includes(field));
+      }
+    }
+  }
+});
+
 test('the dated inventory preserves page counts and the distinction between paths and full URLs', () => {
   const rows = inventory.slice(1,-1);
   assert.equal(rows.length,328);
