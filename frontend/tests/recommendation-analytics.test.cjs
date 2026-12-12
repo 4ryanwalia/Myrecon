@@ -273,3 +273,19 @@ test('delegated clicks classify only known destinations and avoid duplicate offe
     'app_nudge_click', 'android_app_click', 'research_download_click', 'research_download_click']);
   assert.doesNotMatch(JSON.stringify(a.events), /secret|private|evil|token=|\.zip|play\.google/);
 });
+
+test('US research and guide clicks use fixed labels with consent', () => {
+  const guide = load('https://www.myosintapp.com/field/unpaid-toll-text.html');
+  guide.click('/link-checker.html');
+  assert.equal(guide.events.length,0);
+  guide.consent('granted');
+  guide.click('/link-checker.html?x=private');
+  assert.equal(guide.events[0][2].destination, 'link_checker');
+  const study = load('https://www.myosintapp.com/research/us-internet-crime.html');
+  study.consent('granted');
+  study.click('/data/us-ic3-2024-2025.csv');
+  study.click('/data/us-ic3-2024-2025.json');
+  study.click('/data/another.csv');
+  assert.deepEqual(study.events.map(e=>e[2].dataset), ['us_ic3','us_ic3_json']);
+  assert.doesNotMatch(JSON.stringify(guide.events), /private/);
+});

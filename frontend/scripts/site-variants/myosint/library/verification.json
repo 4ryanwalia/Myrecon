@@ -1,0 +1,1048 @@
+[
+  {
+    "slug": "verify-ai-research-citations",
+    "title": "How to check whether an AI research citation is real",
+    "description": "Check a DOI against the journal, trace a scrambled reference by title and author, and decide what to do when a real paper has the wrong citation.",
+    "answer": "Resolve the DOI, compare the title and authors with the publisher’s record, then look for the paper independently by title. If those searches point to different works, keep the reference out of your bibliography until you can resolve the mismatch.",
+    "queries": [
+      "how do I verify AI generated references",
+      "how to check if a DOI is real",
+      "ChatGPT citation goes to a different article",
+      "how to find a study when the DOI is wrong",
+      "is this research paper made up"
+    ],
+    "sections": [
+      {
+        "heading": "Keep the reference exactly as supplied",
+        "body": "Preserve the citation from the answer before editing it. Circle the parts that identify the work, especially the title, first author and journal. A confident answer to a follow-up question adds no independent evidence.\n\nWalters and Wilder examined 636 references in 84 AI-generated papers in a 2023 study. They found both invented references and mistakes in references to genuine publications. The distinction matters when you’re trying to recover a source. Their experiment covered particular model versions and prompts. Its rates cannot tell you the odds that today’s citation is wrong."
+      },
+      {
+        "heading": "Run two searches that can disagree",
+        "body": "For the first pass, enter the DOI after doi.org/ and note the publication you reach. Copy its title, author list, journal and article number from the publisher. Check for stray punctuation copied from the end of a sentence if the link fails.\n\nFor the second pass, omit the DOI. Put the reference into Crossref’s Simple Text Query, choosing the option to list possible matches. If you get nothing, try a distinctive phrase from the title and the first author in a library catalog. Conference papers, books and local reports may require a different catalog. A failed search alone cannot establish fabrication."
+      },
+      {
+        "heading": "Make the repair visible",
+        "body": "Record which field you changed, what evidence justified the correction and which passage supports your sentence. If you find a different paper that makes a similar point, cite it as a new source and rewrite the sentence around what you actually read.\n\nFor a quick second opinion, give a colleague only the title, author and year. Ask them to return the publisher record they find. If their result differs from yours, compare the methods sections before treating the records as interchangeable."
+      }
+    ],
+    "example": {
+      "heading": "Worked example with a fictional citation",
+      "body": "A report cites a paper on library privacy by Reed. Its DOI opens a paper on museum attendance by Lin. The library catalog lists Reed’s exact title in a conference volume without a DOI. You retrieve the volume and confirm Reed studied only two branches. Cite the conference paper for those two branches and remove the claim about national policy."
+    },
+    "table": {
+      "caption": "How to classify the reference",
+      "headers": [
+        "What you found",
+        "Working label",
+        "Next action"
+      ],
+      "rows": [
+        [
+          "Title and authors match. Issue dates differ.",
+          "Possible date difference",
+          "Check online and issue publication dates."
+        ],
+        [
+          "The DOI opens another work.",
+          "Identifier mismatch",
+          "Search by title without the DOI."
+        ],
+        [
+          "A catalog confirms the book. You cannot read the chapter.",
+          "Work located",
+          "Hold the chapter claim."
+        ],
+        [
+          "No trace after both searches",
+          "Unresolved",
+          "Omit the reference and record where you looked."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Walters and Wilder, Scientific Reports (2023) — errors in generated bibliographies",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980/"
+      },
+      {
+        "label": "Crossref guide to matching references with Simple Text Query",
+        "url": "https://www.crossref.org/documentation/retrieve-metadata/simple-text-query/"
+      }
+    ],
+    "related": [
+      "/guides/verify-osint-account-matches",
+      "/guides/protect-researcher-notes"
+    ]
+  },
+  {
+    "slug": "check-article-retraction-or-correction",
+    "title": "How to check if a paper was retracted or corrected",
+    "description": "Follow a paper to its publisher notice, identify the exact table or claim affected, and repair an AI research summary that used an older copy.",
+    "answer": "Open the journal’s current article page, check its update notices and follow any correction or retraction to the full text. Match the notice to the article DOI. Then inspect every sentence in your summary that depends on the affected result.",
+    "queries": [
+      "how do I check whether a paper has been retracted",
+      "how to find an erratum for a journal article",
+      "what does expression of concern mean on PubMed",
+      "how to update citations after a paper correction",
+      "can I trust an AI answer based on a retracted study"
+    ],
+    "sections": [
+      {
+        "heading": "Start from the journal even if you have the PDF",
+        "body": "A saved PDF can keep the same title, page numbers and results after the publisher issues a warning. Visit the article landing page using the DOI. Look near the title, abstract and article history for an update banner. If the publisher displays Crossmark, open it to check the recorded status. Publishers vary in how they participate, so a missing button settles nothing.\n\nFor a paper indexed in PubMed, inspect links between the original record and any associated errata, expressions of concern or retraction notices. The National Library of Medicine explains how it records these relationships. Follow the link back to the journal and compare the title and identifier. A related commentary can criticize a study without changing its publication status."
+      },
+      {
+        "heading": "Identify the smallest claim the change touches",
+        "body": "Write down the notice date and its exact scope. If a table changed, locate the revised cell, check its units and recalculate any number you derived from it. A correction to an author’s affiliation may leave the result intact. A change to a sample exclusion can affect methods, totals and conclusions across the paper."
+      },
+      {
+        "heading": "Check what traveled downstream",
+        "body": "Search your own material for the old number, a rounded version and any ranking that used it. Review the headline, chart labels and downloadable data alongside the text. If the work was retracted, remove it as support for the finding. When reporting the history of the retraction itself, link the original article and notice together and make the status explicit.\n\nWhen you share the correction, give the old value, revised value and notice date together. Include any conclusion you withdrew. A reader who saved your earlier chart should be able to decide immediately whether to replace it."
+      }
+    ],
+    "example": {
+      "heading": "Fictional correction with a hidden second error",
+      "body": "A research digest says 90 of 120 libraries adopted a program, or 75%. An erratum removes 20 duplicate records, including 18 adopters. The revised figure is 72 of 100, or 72%. A headline saying “three in four” now needs attention too. Updating just the denominator would have pushed the estimate in the wrong direction."
+    },
+    "table": {
+      "caption": "Record the effect of an editorial notice",
+      "headers": [
+        "Notice",
+        "Question to answer",
+        "Editorial action"
+      ],
+      "rows": [
+        [
+          "Correction",
+          "Which values changed?",
+          "Revise every dependent calculation."
+        ],
+        [
+          "Expression of concern",
+          "What is under review?",
+          "Flag uncertainty and seek other evidence."
+        ],
+        [
+          "Retraction",
+          "Did our argument depend on this paper?",
+          "Withdraw that support and explain any revision."
+        ],
+        [
+          "No notice located",
+          "When and where did we check?",
+          "Date the check and keep evaluating the methods."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "National Library of Medicine guidance on linked notices in PubMed",
+        "url": "https://www.nlm.nih.gov/bsd/policy/errata.html"
+      },
+      {
+        "label": "Crossref guidance on article versions and publisher updates",
+        "url": "https://www.crossref.org/documentation/principles-practices/best-practices/versioning/"
+      }
+    ],
+    "related": [
+      "/guides/protect-researcher-notes",
+      "/templates/osint-investigation-report-template.html"
+    ]
+  },
+  {
+    "slug": "find-published-version-of-preprint",
+    "title": "How to find the published version of a preprint",
+    "description": "Match a preprint to the journal paper, compare the actual samples and keep one study from counting twice in a Deep Search report.",
+    "answer": "Start with the preprint’s version history and publication link. Follow the journal DOI and compare the authors, data collection dates and results. A changed title can hide the same study, and a similar title can describe a different analysis.",
+    "queries": [
+      "how to find out if a preprint was published",
+      "can I cite a preprint after journal publication",
+      "why does one study have two DOIs",
+      "are a preprint and a journal article separate studies",
+      "how to compare an arXiv paper to the published version"
+    ],
+    "sections": [
+      {
+        "heading": "Look for a declared relationship first",
+        "body": "Open the repository record for the version cited in the AI answer. Save its version number, posting date and identifier. Look for a journal reference, a later revision or a publication link. Crossref’s guidance describes how repositories can connect a preprint to an accepted manuscript or published article using a relationship called isPreprintOf. An empty field leaves the question open.\n\nIf there’s no link, search a distinctive phrase from the abstract together with the lead author’s surname. Search again using the dataset name and the last author. You may find a renamed article, a conference paper or a later study that reuses the dataset. Check what each record actually claims about its relationship to the earlier work."
+      },
+      {
+        "heading": "Compare the methods before merging records",
+        "body": "Lay the methods sections side by side. Look for specific details such as the survey dates, recruitment source, number of records retained and definition of the main outcome. Then compare the actual result cited by Deep Search. A later paper might remove a subgroup, correct a coding error or replace a preliminary estimate. Copy enough of the table heading to preserve its meaning."
+      },
+      {
+        "heading": "Choose the version that answers your question",
+        "body": "For a summary of current findings, read the final article and subsequent updates before using its result. For a history of what researchers announced in March, cite the March preprint with its version date. When two articles ask different questions of the same participants, disclose that overlap before describing the body of evidence.\n\nWhen citing both versions for comparison, point to a specific table in each. Renumbered tables can conceal a change in the outcome definition. A reader should be able to check the exact difference without rereading both papers."
+      }
+    ],
+    "example": {
+      "heading": "Fictional review of a public library study",
+      "body": "A March preprint describes 48 branches testing a privacy screen. An August journal article with a new title reports results for 44 branches. The journal link on the repository and the methods appendix explain that four branches never installed the screen. Record one project with two versions. Adding them together would turn 48 participating branches into 92."
+    },
+    "table": {
+      "caption": "Decide how to count the evidence",
+      "headers": [
+        "Observation",
+        "What to compare",
+        "Treatment in your review"
+      ],
+      "rows": [
+        [
+          "Different titles, linked versions",
+          "Sample and main result",
+          "Count the project once."
+        ],
+        [
+          "Same dataset, distinct outcomes",
+          "Questions and participants",
+          "Describe both analyses and their overlap."
+        ],
+        [
+          "Similar titles, new recruitment",
+          "Locations and dates",
+          "Check whether there is a new sample."
+        ],
+        [
+          "Publication link missing",
+          "Repository history and journal record",
+          "Leave the relationship open."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Crossref documentation on preprint and publication relationships",
+        "url": "https://www.crossref.org/education/content-registration/content-type-markup-guide/posted-content-includes-preprints/"
+      },
+      {
+        "label": "Crossref guidance on publication versions and updates",
+        "url": "https://www.crossref.org/documentation/principles-practices/best-practices/versioning/"
+      }
+    ],
+    "related": [
+      "/blog/username-search-controlled-study-2026.html",
+      "/guides/verify-osint-account-matches"
+    ]
+  },
+  {
+    "slug": "verify-quote-from-ai-search",
+    "title": "How to verify a quote from AI search or a viral screenshot",
+    "description": "Find the recording or transcript behind a quote, check what a clipped passage leaves out and choose between a direct quote and a paraphrase.",
+    "answer": "Locate the original recording, transcript or written statement. Check the speaker, listen through the question and answer, and compare the exact words with the claim. Drop the quotation marks if you can verify only the general idea.",
+    "queries": [
+      "how to verify a quote from a screenshot",
+      "where did this AI generated quote come from",
+      "how to tell if a quote was taken out of context",
+      "how do I fact check a video transcript",
+      "can I quote a paraphrase from AI search"
+    ],
+    "sections": [
+      {
+        "heading": "Find a distinctive stretch of words",
+        "body": "Copy a short phrase with an unusual combination of words. Search for it in quotation marks with the event title or host organization. If nothing matches, remove the punctuation, try a shorter phrase and check the organizer’s archive for a full recording, meeting transcript or prepared statement. A quote graphic and its reposts can all trace back to a single unattributed caption.\n\nKeep the source type visible as you work. Prepared remarks document what an organization planned to say. A recording documents what someone said at the event. Minutes can document a decision even when they summarize the discussion. Choose the record that can answer your question."
+      },
+      {
+        "heading": "Listen across the cut",
+        "body": "Find the complete exchange and start playback before the apparent quote. Whose voice is it? Is the speaker reading a proposal, answering a hypothetical or repeating a claim to challenge it? Replay the next sentence too. A short condition or change of subject can reverse the meaning of a cleanly transcribed clip.\n\nAFP’s fact-checking guidance emphasizes access to the original statement. Use automatic captions to find the right minute, then listen for negations, numbers, units and names. If the recording is indistinct, check an official transcript and document any disagreement."
+      },
+      {
+        "heading": "Give the next reader a precise location",
+        "body": "Include the event, date, speaker’s role, recording link and a time range that captures the qualification. With a written source, give the section and paragraph instead. If only a summary survives, attribute that summary to its publisher and say the wording remains unconfirmed.\n\nIf the event took place in another language, credit the translation you used. Keep the original time range. When the meaning hinges on a single word, seek a fluent reading of the full exchange before quoting it."
+      }
+    ],
+    "example": {
+      "heading": "Fictional clip from a city meeting",
+      "body": "A caption reads “The archive will close in June.” The recording begins with a council member asking what would happen without a grant. The reply is “The archive will close in June if funding ends.” The meeting record contains no vote. A defensible summary says officials discussed a possible June closure contingent on funding."
+    },
+    "table": {
+      "caption": "Choose wording that fits the record",
+      "headers": [
+        "Available material",
+        "What it preserves",
+        "How to attribute it"
+      ],
+      "rows": [
+        [
+          "Full recording",
+          "Words and delivery",
+          "Quote with a time range."
+        ],
+        [
+          "Draft remarks",
+          "Intended wording",
+          "Identify them as prepared remarks."
+        ],
+        [
+          "Approved minutes",
+          "Summary or formal action",
+          "Paraphrase the recorded decision."
+        ],
+        [
+          "Unattributed image",
+          "A circulating version",
+          "Withhold the attribution."
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "AFP Fact-Checking Stylebook on verifying public statements",
+        "url": "https://factcheck.afp.com/afp-fact-checking-stylebook"
+      },
+      {
+        "label": "Library of Congress guide to citing primary sources",
+        "url": "https://www.loc.gov/programs/teachers/getting-started-with-primary-sources/citing/"
+      }
+    ],
+    "related": [
+      "/blog/osint-tools-for-journalists.html",
+      "/templates/osint-investigation-report-template.html"
+    ]
+  },
+  {
+    "slug": "spot-circular-reporting-ai-search",
+    "title": "How to spot circular reporting in AI search results",
+    "description": "Trace repeated claims to the first document or interview. Use a source map to see when several articles share one piece of evidence.",
+    "answer": "Follow each citation back to the material its author used. Group articles that depend on the same release, interview or dataset. Count separate observations for each claim, even when the search result lists many publishers.",
+    "queries": [
+      "how do I know if two sources are independent",
+      "how to spot circular reporting in AI answers",
+      "why do all news sites repeat the same statistic",
+      "how can I trace an article to its original source",
+      "how many independent sources support a claim"
+    ],
+    "sections": [
+      {
+        "heading": "Start with one sentence, then leave the page",
+        "body": "Take the sentence that would change your conclusion if it were wrong. Copy the exact figure or distinctive phrase into a separate search. Compare bylines, wire-service credits, linked reports and phrases such as “according to a company statement.” Looking beyond the page you’re evaluating is a technique known as lateral reading. Stanford researchers have studied how fact-checkers use it.\n\nA shared typo or unusual rounding choice can help you find related articles. Treat that as a clue. Open the links or attribution notes before grouping them. Different newsrooms sometimes calculate the same number independently from the same public table."
+      },
+      {
+        "heading": "Draw one arrow per dependency",
+        "body": "On paper, write each article title on the left. Draw an arrow to the release, meeting, study or interview it cites. Follow that chain until you reach a record someone actually created or inspected. If article A cites B and B points right back to A, mark the loop. If several stories point to one release, label the release as the common origin.\n\nKeep two questions separate. Did another analyst independently reproduce the calculation? Did anyone collect a different set of observations? A second calculation can catch a math error while leaving a gap in the underlying data untouched."
+      },
+      {
+        "heading": "Report independence claim by claim",
+        "body": "A reporter may repeat an attendance total from the organizer while independently confirming the venue opened. Keep that story in both rows of your notes, with a different role in each. When all the counts trace to the organizer, attribute the number to the organizer and say what outside reporting confirmed.\n\nA sourcing note can be short. “Three outlets reported the estimate. Each credited the festival office. We confirmed that the event went ahead but found no independent count of attendance.”"
+      }
+    ],
+    "example": {
+      "heading": "Fictional case of five stories about one turnout figure",
+      "body": "Two local papers publish a wire report. A newsletter links one paper. A trade site quotes the organizer’s release, which the wire service also used. A fifth story includes a reporter’s photo of the event and repeats the release’s estimate of 800 attendees. The photo helps establish that an event occurred. All five counts have one origin."
+    },
+    "table": {
+      "caption": "Trace a repeated claim",
+      "headers": [
+        "Link in the chain",
+        "Evidence available",
+        "What it contributes"
+      ],
+      "rows": [
+        [
+          "Syndicated article",
+          "Same wire credit",
+          "Another copy of the report"
+        ],
+        [
+          "Independent spreadsheet calculation",
+          "Same attendance file",
+          "A check on arithmetic"
+        ],
+        [
+          "Venue turnstile log",
+          "Separate counting process",
+          "A second measure after checking reentry rules"
+        ],
+        [
+          "Two sites cite each other",
+          "No underlying record found",
+          "An unresolved loop"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Stanford University on lateral reading and evaluating online sources",
+        "url": "https://news.stanford.edu/stories/2020/10/judging-fact-fiction-online"
+      },
+      {
+        "label": "AFP’s verification approach and independent sourcing",
+        "url": "https://factcheck.afp.com/How-we-work"
+      }
+    ],
+    "related": [
+      "/blog/osint-tools-for-journalists.html",
+      "/guides/verify-an-osint-finding.html"
+    ]
+  },
+  {
+    "slug": "verify-archived-web-page-date",
+    "title": "What can an archived webpage prove about a date?",
+    "description": "Use dated captures to narrow when a page changed, separate a PDF from its parent page and explain gaps without guessing at a publication date.",
+    "answer": "An archived copy can show that specific wording appeared in a captured version of a page. To estimate when it changed, compare complete captures on either side of the change. Check dates on linked documents separately.",
+    "queries": [
+      "does a Wayback Machine date mean a page was published then",
+      "how can I tell when a webpage changed",
+      "how to verify the date of an archived website",
+      "why do archived links show a different date",
+      "what does a missing archive snapshot mean"
+    ],
+    "sections": [
+      {
+        "heading": "Read three dates before quoting a page",
+        "body": "A result can carry an article date, an archive capture time and an event date. Copy each into a separate field, including any time zone displayed by the archive. A meeting notice posted April 2, captured April 4 and advertising an April 20 meeting supports different claims about each day.\n\nOpen the capture and inspect what actually loaded. A redirect, a generic welcome screen or an empty widget may have the right web address while preserving none of the passage you need. Record that limitation before comparing versions."
+      },
+      {
+        "heading": "Narrow a change to an interval",
+        "body": "Find the latest complete copy with the earlier wording and the first later copy with the new wording. Compare the same section, language and edition. Save both replay links along with the original URL. If the text is missing in an intervening capture, keep the wider interval. There may have been several edits inside it.\n\nFor a claim about the first announcement, look for an independently dated bulletin or meeting record. The earliest capture you found gives you a date by which the words were present. It leaves open the possibility that they appeared much earlier."
+      },
+      {
+        "heading": "Check each linked file on its own timeline",
+        "body": "The Library of Congress explains that its replay service can supply the nearest available resource if an exact date is missing. After opening a PDF or image, check the new replay timestamp and the date printed inside the document. If the file was captured months later, describe the earlier page’s link text separately from the later file’s contents.\n\nBefore filing a report, reopen each replay link in a new window. Confirm that the archive lands on the same date and passage. A link to the archive calendar alone leaves the next reader to guess which version you examined."
+      }
+    ],
+    "example": {
+      "heading": "Fictional audit of a grant deadline",
+      "body": "The May 2 capture of a US arts fund lists June 1 as its deadline. A May 8 capture shows a blank calendar. On May 13 the complete notice says June 15. An application PDF opens to a June capture. You can document the two deadlines and the 11-day gap between observations. May 8 remains an unknown."
+    },
+    "table": {
+      "caption": "A timeline for checking a change",
+      "headers": [
+        "Capture",
+        "What loaded",
+        "Conclusion allowed"
+      ],
+      "rows": [
+        [
+          "May 2",
+          "Complete notice with June 1",
+          "Earlier deadline visible"
+        ],
+        [
+          "May 8",
+          "Calendar frame only",
+          "No usable observation"
+        ],
+        [
+          "May 13",
+          "Complete notice with June 15",
+          "Revised deadline visible"
+        ],
+        [
+          "June 4",
+          "Application file linked from the notice",
+          "File contents observed in June"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Library of Congress guide to archive searches and replay dates",
+        "url": "https://www.loc.gov/programs/web-archiving/for-researchers/searching-the-web-archive/"
+      },
+      {
+        "label": "Library of Congress overview of web archive gaps and access",
+        "url": "https://www.loc.gov/programs/web-archiving/for-researchers/"
+      }
+    ],
+    "related": [
+      "/blog/breach-date-vs-disclosure-date.html",
+      "/guides/public-profile-evidence-logging"
+    ]
+  },
+  {
+    "slug": "google-snippet-different-from-page",
+    "title": "Why does a Google snippet differ from the page it cites?",
+    "description": "Trace a search preview to the right page and edition. Find out why a quote can disappear and what to cite when the preview and source disagree.",
+    "answer": "Google can select different preview text for different queries and may use the page’s description. Check the actual destination, edition and surrounding paragraph before using a snippet as evidence in a Deep Search report.",
+    "queries": [
+      "why is the Google snippet different from the website",
+      "why can’t I find the quote when I open a search result",
+      "can I cite a Google search snippet",
+      "why do two searches show different descriptions for one URL",
+      "how to check a search preview against the original page"
+    ],
+    "sections": [
+      {
+        "heading": "Reproduce the search result you saw",
+        "body": "Write down the exact search terms, date and visible result URL. Distinguish an ordinary result description from an AI-generated overview, an advertisement or a quoted passage inside a separate answer. Google’s documentation on snippets applies to result previews. A statement that an AI system has assembled from several links needs a separate check of each source.\n\nOpen the result and compare the final address with the address you recorded. A publisher may direct you to a new edition or a country-specific page. Check the language, selected region, year and page title before deciding the wording disappeared."
+      },
+      {
+        "heading": "Look for the smallest useful phrase",
+        "body": "Search within the page for a distinctive noun and a number separately. Expand public FAQ panels and inspect table headings or captions. A preview can draw from a description that never appears in the visible article. If the result contains an ellipsis, read the surrounding passages before joining pieces of text into a single thought.\n\nTry a second search emphasizing a different part of the same page. Two descriptions can both fit the source. Check whether each passage concerns the same product, audience and time period. A newer date at the top of the article by itself cannot tell you which words changed."
+      },
+      {
+        "heading": "Decide which statement belongs in your report",
+        "body": "For a claim about current terms, cite the relevant current passage or leave the claim unresolved. For a study of search presentation, document the preview, query and observation date. Crop personal details from screenshots. A preview that you cannot reproduce deserves a clear label in your notes.\n\nIf you share your findings with a publisher, give the exact search phrase, final destination, date and disputed text. Include the nearby sentence on the live page. This lets the editor distinguish an ambiguous description from an outdated offer."
+      }
+    ],
+    "example": {
+      "heading": "Fictional example from a conference listing",
+      "body": "A preview says “registration is free” beside a US conference name. The linked page lists a $75 ticket. Searching the page for “registration” reveals that the free offer covers the online workshop. A report can now describe both prices and attach each one to its event."
+    },
+    "table": {
+      "caption": "Separate the preview from the underlying claim",
+      "headers": [
+        "What you saw",
+        "Check next",
+        "What to record"
+      ],
+      "rows": [
+        [
+          "Two previews for one URL",
+          "Both queries and passages",
+          "Scope of each description"
+        ],
+        [
+          "Different destination",
+          "Region or edition on arrival",
+          "Final URL and page title"
+        ],
+        [
+          "Words split by an ellipsis",
+          "Original clauses and qualifiers",
+          "Full meaning in context"
+        ],
+        [
+          "No matching passage",
+          "Publisher’s other dated material",
+          "Preview observed, claim unresolved"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Google Search Central documentation on how snippets are chosen",
+        "url": "https://developers.google.com/search/docs/appearance/snippet"
+      },
+      {
+        "label": "Google Search Central answers about search result appearance",
+        "url": "https://developers.google.com/search/help/site-appearance-faq?hl=en"
+      }
+    ],
+    "related": [
+      "/guides/remove-personal-info-from-search.html",
+      "/guides/verify-osint-account-matches"
+    ]
+  },
+  {
+    "slug": "score-ai-answer-citation-coverage",
+    "title": "How much of an AI answer do its citations actually cover?",
+    "description": "Try a four-claim citation audit. Count supported statements and useful citations separately so a well-linked paragraph can’t hide an unsupported conclusion.",
+    "answer": "Split the answer into factual claims. Count how many the cited passages fully support, then count how many individual citations contribute evidence. Report both fractions and identify the most consequential gap.",
+    "queries": [
+      "how to measure AI citation accuracy",
+      "how to evaluate citation coverage in a Deep Search report",
+      "does a link at the end of a paragraph support every sentence",
+      "what is citation precision vs recall for AI search",
+      "how to audit an AI answer for unsupported claims"
+    ],
+    "sections": [
+      {
+        "heading": "Decide what counts before opening any links",
+        "body": "A sentence can claim that a program launched in May, reached 20 states and cut costs in half. Those facts could each be true or false independently. Give them separate rows. Keep qualifications such as “among pilot sites” attached to their original statement. Set aside opinions and recommendations unless they also make a factual claim.\n\nThis manual exercise takes its cue from research by Liu, Zhang and Liang on verifiability and by Gao and colleagues on generated citations. It uses a small worksheet you can reproduce by hand. Its scores are specific to the answer and your choice of claims."
+      },
+      {
+        "heading": "Read once for coverage and again for relevance",
+        "body": "For coverage, read all the citations attached to a claim together. Count it once if those passages support the complete wording. Keep partial, unavailable, contradictory and uncited claims in the denominator. Write a reason beside every gap.\n\nFor relevance, count each citation occurrence in the text, including repeated uses of a link in different places. Credit an occurrence if it supplies evidence for at least part of the claim it accompanies. A study can accurately document the pilot date while offering nothing about national rollout. A link used only as decoration earns no credit."
+      },
+      {
+        "heading": "Make the unresolved claim the headline of your review",
+        "body": "A high fraction can conceal an unsupported recommendation. Identify the claim most likely to affect the reader’s decision and check it separately. A source can also be wrong, so investigate its reliability even when your citation audit finds a perfect match.\n\nFor a two-person review, have each reader mark the same claims independently. Discuss disagreements by pointing to the smallest decisive passage. Keep the original ratings when a disagreement reveals that the claim itself has two plausible meanings."
+      }
+    ],
+    "example": {
+      "heading": "A fictional four-claim audit",
+      "body": "An AI answer says a pilot opened in May, served 12 branches, cut wait times by 30% and expanded statewide. The first two citations are program records. The third is a library homepage. The fourth claim has no citation. Coverage is 2 of 4 and relevant citations are 2 of 3. Drop the wait-time and expansion claims before sharing."
+    },
+    "table": {
+      "caption": "A hand check of the pilot answer",
+      "headers": [
+        "Claim",
+        "Cited material",
+        "Full support?"
+      ],
+      "rows": [
+        [
+          "Opened in May",
+          "Dated opening announcement",
+          "Yes"
+        ],
+        [
+          "Served 12 branches",
+          "Roster of participating branches",
+          "Yes"
+        ],
+        [
+          "Cut wait times by 30%",
+          "Homepage with opening hours",
+          "No measurement"
+        ],
+        [
+          "Expanded statewide",
+          "None supplied",
+          "No evidence cited"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Liu, Zhang and Liang (2023), Evaluating Verifiability in Generative Search Engines",
+        "url": "https://aclanthology.org/2023.findings-emnlp.467/"
+      },
+      {
+        "label": "Gao and colleagues (2023), Enabling Large Language Models to Generate Text with Citations",
+        "url": "https://aclanthology.org/2023.emnlp-main.398/"
+      }
+    ],
+    "related": [
+      "/guides/verify-osint-account-matches",
+      "/blog/username-search-benchmark-research.html"
+    ]
+  },
+  {
+    "slug": "reproduce-ai-deep-research-report",
+    "title": "Why did the same Deep Search prompt give different results?",
+    "description": "Repeat a research question, compare sources and findings, and isolate the change that matters. Includes a simple overlap calculation for two runs.",
+    "answer": "Compare the documents returned by each run before comparing the wording. Keep the question, date range and inclusion rules fixed. Then check whether a changed source, a new edition or a different interpretation explains the disagreement.",
+    "queries": [
+      "why does the same Deep Search prompt give different answers",
+      "how to reproduce an AI research report",
+      "how to compare citations between AI search runs",
+      "what should I record in a research search log",
+      "how to measure source overlap between two searches"
+    ],
+    "sections": [
+      {
+        "heading": "Turn the prompt into a repeatable question",
+        "body": "Replace floating dates like “last year” with fixed dates. State the geography, eligible document types and decision rule. For example, count a library pilot only if the public announcement confirms that a branch opened the service during the specified period. Save that instruction along with the original wording.\n\nRecord the search service, visible mode or version, date and time, filters and any supplied files. If a setting is hidden, mark it unknown. This adapts an idea from PRISMA-S, a reporting guideline for literature searches, to a small comparison. A chat log alone would be insufficient documentation for a systematic review."
+      },
+      {
+        "heading": "Calculate how much evidence the runs share",
+        "body": "Make a list of distinct documents for each run. Merge duplicate links to the same edition. Keep materially different revisions separate. Count the documents present in both lists, then divide by the number of distinct documents across the two lists combined. This is the Jaccard similarity. When both lists are empty, report that neither returned evidence.\n\nFor important claims, make a second comparison using only the shared documents. If the answers still disagree, locate the passage each interpretation depends on. Look for a different definition of “open,” a change in units or an inference about timing."
+      },
+      {
+        "heading": "Explain what moved without guessing why",
+        "body": "Separate what you can observe from what the service did internally. A changed source list establishes a difference in the output. It cannot tell you whether an index changed, a publisher revised its page or the system selected different evidence. Record a possible explanation only when you can point to an observable change.\n\nFor the next run, add one change at a time. You might hold the dates fixed and broaden the document types to include meeting minutes. Label that run as an expanded search so its extra sources have a clear explanation."
+      }
+    ],
+    "example": {
+      "heading": "Fictional comparison across two runs",
+      "body": "On Monday the answer cites a board agenda, grant notice and branch bulletin. Tuesday’s answer cites the grant notice, branch bulletin and an opening-day report. Two documents overlap out of four distinct documents, or 50%. Tuesday’s report supplies direct evidence of opening. The agenda establishes that the project was discussed."
+    },
+    "table": {
+      "caption": "A compact comparison log",
+      "headers": [
+        "Record",
+        "First run",
+        "Repeat run"
+      ],
+      "rows": [
+        [
+          "Inclusion rule",
+          "Service opened by June 30",
+          "Same cutoff and rule"
+        ],
+        [
+          "Distinct sources",
+          "Agenda, grant, bulletin",
+          "Grant, bulletin, report"
+        ],
+        [
+          "Opening evidence",
+          "Scheduled for June",
+          "Reported open June 28"
+        ],
+        [
+          "Decision",
+          "Opening unconfirmed",
+          "Include with report citation"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Rethlefsen and colleagues, PRISMA-S guidance on reporting literature searches",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7839230/"
+      },
+      {
+        "label": "Gao and colleagues on reproducibility and evaluation of generated citations",
+        "url": "https://aclanthology.org/2023.emnlp-main.398/"
+      }
+    ],
+    "related": [
+      "/guides/protect-researcher-notes",
+      "/templates/osint-investigation-report-template.html"
+    ]
+  },
+  {
+    "slug": "cite-changing-dashboard-data",
+    "title": "How to cite a live dashboard when the numbers change",
+    "description": "Save the filter settings, data release and calculation behind a changing chart. Use a citation that lets another researcher find the same figure.",
+    "answer": "Use the publisher’s suggested citation and the most specific permanent link available. Add the data release, dates covered, filters, units and access date. Preserve a permitted export so readers can distinguish a later revision from a calculation error.",
+    "queries": [
+      "how do I cite a dashboard that keeps updating",
+      "how to reference filtered government data",
+      "how to cite a subset of a dataset",
+      "why does the same data dashboard show different numbers now",
+      "how to make an interactive chart citation reproducible"
+    ],
+    "sections": [
+      {
+        "heading": "Test what the link remembers",
+        "body": "Copy the dashboard’s public share link and open it in a fresh browser window. Compare the selected geography, period, category, unit and total with your original view. Some links reopen a national overview even after you have selected a state. Record the settings in plain English so a reader can rebuild the view without depending on the link.\n\nUSGS guidance describes documenting the query when a dynamic subset lacks its own persistent identifier. FORCE11’s data citation principles also emphasize identifying the precise portion and version of the data used. A link to a chart landing page often leaves both details implicit."
+      },
+      {
+        "heading": "Keep three different dates",
+        "body": "Record when the events occurred, when the agency released or revised the data and when you viewed the chart. If the page shows only the last refresh, use that label. A report about April events can change in July if records arrive late. Mark a rolling window with its actual start and end dates.\n\nSave the public aggregate export if the publisher allows it. Compare the total with the visible chart and check whether the export includes hidden categories, blanks or suppressed values. Preserve the original alongside your working copy. Share only material you have permission to redistribute."
+      },
+      {
+        "heading": "Use a citation a colleague can test",
+        "body": "Write the agency, dataset title, release identifier, specific view and date accessed. Add a short methods sentence whenever you calculate a figure yourself. Include the numerator, denominator, rounding rule and any excluded categories. If the publisher revises the series, retain the original citation and date your update.\n\nOne practical test is to give someone your citation without the screenshot. If they can reproduce the April total and explain the difference after the July revision, the note preserves the evidence that matters."
+      }
+    ],
+    "example": {
+      "heading": "Fictional dashboard citation for a research memo",
+      "body": "“City Library Service, Help Desk Activity, July 8 release. East district, April 1–30, completed requests, accessed July 10.” Add the source link and the calculation. The export showed 180 completed requests out of 240 received, or 75%. A later release adds 12 completed requests to the same April cohort. Retain both release dates to explain the change to 80%."
+    },
+    "table": {
+      "caption": "Check the export against the chart",
+      "headers": [
+        "Detail",
+        "Record in the memo",
+        "Check on repeat visit"
+      ],
+      "rows": [
+        [
+          "Period",
+          "April 1–30 by request date",
+          "Same event date field"
+        ],
+        [
+          "Subset",
+          "East district only",
+          "Filter survived the shared link"
+        ],
+        [
+          "Unit",
+          "Requests, including repeat users",
+          "No switch to unique users"
+        ],
+        [
+          "Release",
+          "July 8, accessed July 10",
+          "Revision date and any backfill"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "US Geological Survey data citation guidance for changing datasets and subsets",
+        "url": "https://www.usgs.gov/data-management/data-citation-frequently-asked-questions"
+      },
+      {
+        "label": "FORCE11 Joint Declaration of Data Citation Principles",
+        "url": "https://force11.org/info/joint-declaration-of-data-citation-principles-final/"
+      }
+    ],
+    "related": [
+      "/templates/osint-investigation-report-template.html",
+      "/guides/protect-researcher-notes"
+    ]
+  },
+  {
+    "slug": "fact-check-percent-increase",
+    "title": "Percent or percentage points? How to check a growth claim",
+    "description": "Recalculate an increase from raw counts and rates, spot the wrong baseline and explain why a rising percentage can accompany a falling count.",
+    "answer": "Subtract the earlier percentage from the later one to get percentage points. To find relative growth, divide that difference by the earlier percentage and multiply by 100. Check the underlying counts before drawing a conclusion.",
+    "queries": [
+      "how to fact check a percentage increase",
+      "what is the difference between percent and percentage points",
+      "how can the count fall while the rate rises",
+      "how do you calculate percentage growth from zero",
+      "is 10 percent to 15 percent a 5 percent increase"
+    ],
+    "sections": [
+      {
+        "heading": "Rebuild the two rates from the source",
+        "body": "Find the underlying table and copy the number of events and the total eligible for each period. Label both totals. A change from all support tickets to resolved tickets can alter the answer even when the two columns have identical headings. Check whether a month covers the entire period and whether the source changed its definition halfway through.\n\nFor a rate of 10% rising to 15%, the gap is 5 percentage points. Divide 5 by the starting value of 10 and multiply by 100 to get a 50% relative increase. The US Bureau of Labor Statistics uses the earlier value as the baseline in its guide to calculating percentage changes."
+      },
+      {
+        "heading": "Check which direction the sentence describes",
+        "body": "The reverse trip from 15% to 10% is a drop of 5 percentage points and a relative decline of about 33.3%. A useful test is to multiply the starting rate by the implied growth factor. A 50% increase multiplies by 1.5. Starting at 10%, you get 15% back.\n\nIf the initial value is zero, the relative calculation requires division by zero. Share the actual change in counts or percentage points. If the table rounds very small rates to zero, look for underlying values before calling the baseline zero."
+      },
+      {
+        "heading": "Write the smallest accurate headline",
+        "body": "Use the original endpoints when the distinction matters. Include the number of observations if the base changed substantially. Calculate before rounding and round only the final figure. A shift in the mix of users can change a rate without telling you why individual behavior changed.\n\nFor a year of monthly data, compare the first and last relevant values directly. Adding monthly percentage changes can distort the result because each month starts from a different base. Specify the two months you actually compared."
+      }
+    ],
+    "example": {
+      "heading": "Fictional audit of privacy requests",
+      "body": "A help desk handled 40 privacy requests among 400 tickets in May and 30 among 200 in June. The share rose from 10% to 15%, a 50% relative increase. Yet the desk handled ten fewer privacy requests. A headline saying requests grew by half would misstate the workload."
+    },
+    "table": {
+      "caption": "Three descriptions of the same two months",
+      "headers": [
+        "Question",
+        "Calculation",
+        "Result"
+      ],
+      "rows": [
+        [
+          "How did the count change?",
+          "30 minus 40",
+          "10 fewer requests"
+        ],
+        [
+          "How did the share change?",
+          "15% minus 10%",
+          "Up 5 percentage points"
+        ],
+        [
+          "How fast did the share grow?",
+          "5 divided by 10, times 100",
+          "Up 50%"
+        ],
+        [
+          "How did request volume change in relative terms?",
+          "−10 divided by 40, times 100",
+          "Down 25%"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "US Bureau of Labor Statistics guide to calculating percent changes",
+        "url": "https://www.bls.gov/cpi/factsheets/calculating-percent-changes.htm"
+      },
+      {
+        "label": "Office for National Statistics on percentages and percentage points",
+        "url": "https://service-manual.ons.gov.uk/content/numbers/percentages"
+      }
+    ],
+    "related": [
+      "/blog/username-search-benchmark-research.html",
+      "/blog/username-search-controlled-study-2026.html"
+    ]
+  },
+  {
+    "slug": "check-census-estimate-comparisons",
+    "title": "Can you compare two Census estimates? A guide to ACS data",
+    "description": "Check years, margins of error and measurement units before citing a county ranking or a trend from the American Community Survey.",
+    "answer": "Compare American Community Survey estimates of the same measure and period length. For changes over time, choose periods that do not overlap. Use the Census Bureau’s statistical testing tool with both estimates and their margins of error.",
+    "queries": [
+      "can I compare two ACS five year estimates",
+      "how to check if Census estimates are statistically different",
+      "can I compare one year and five year ACS data",
+      "does the ACS margin of error affect county rankings",
+      "how to verify a US Census statistic in an AI report"
+    ],
+    "sections": [
+      {
+        "heading": "Recover the exact table behind the number",
+        "body": "A sentence about “internet access in the county” could refer to households with a subscription, people living in connected households or access to a particular service. Locate the Census Bureau table code and row label. Copy the population the table covers, sometimes called the universe. Note whether you are reading a count or a percentage. Save the estimate and the margin of error from that same row.\n\nCheck the geography too. A city and a county can share a name while describing different areas. Record the geographic identifier and look for boundary changes when comparing years."
+      },
+      {
+        "heading": "Read all the years in the heading",
+        "body": "An ACS five-year figure describes a period. Label a 2019–2023 estimate with all five years. A second figure for 2020–2024 shares four of those years. The Census Bureau discourages direct comparisons of overlapping periods. A comparison of 2014–2018 with 2019–2023 avoids that particular problem. You still need to check question wording and geography.\n\nWhen comparing places, choose the same period for both. If the smaller area lacks a one-year estimate, use the matching five-year series for both places."
+      },
+      {
+        "heading": "Check the difference as well as the order",
+        "body": "Follow the Census Bureau tool’s instructions for the kind of comparison you are making. Enter each estimate with its corresponding margin of error in matching units. Record the confidence level and tool result. When the test cannot distinguish two estimates, describe the uncertainty. Declaring a tie or naming a definitive leader would go beyond that result.\n\nIf the original table omits the margins, retrieve them from the matching ACS release. Resist borrowing a margin from a neighboring county or an earlier survey period. The margin belongs to the specific estimate you are reporting."
+      }
+    ],
+    "example": {
+      "heading": "Fictional check of a county leaderboard",
+      "body": "A summary ranks West County above East County for broadband subscriptions. West shows 83% with a margin of 4 percentage points. East shows 81% with a margin of 3 points. The summary copied West’s one-year figure and East’s five-year figure. Fetch comparable estimates and their margins before testing the two-point gap."
+    },
+    "table": {
+      "caption": "A handoff checklist for an ACS comparison",
+      "headers": [
+        "Field",
+        "Record for both values",
+        "Reason to pause"
+      ],
+      "rows": [
+        [
+          "Source",
+          "Table code, row, universe",
+          "Households compared with residents"
+        ],
+        [
+          "Time",
+          "Full period and series length",
+          "Four shared years in a trend"
+        ],
+        [
+          "Location",
+          "Area name and geographic identifier",
+          "County compared with city"
+        ],
+        [
+          "Uncertainty",
+          "Estimate and matching margin",
+          "Margin missing or wrong unit"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "US Census Bureau guidance on multiyear ACS estimates",
+        "url": "https://www.census.gov/help/topics/faq.what-are-some-general-guidelines-for-using-the-acs.html"
+      },
+      {
+        "label": "US Census Bureau statistical testing tool for ACS data",
+        "url": "https://www.census.gov/programs-surveys/acs/guidance/statistical-testing-tool.html"
+      }
+    ],
+    "related": [
+      "/blog/osint-tools-for-journalists.html",
+      "/templates/osint-investigation-report-template.html"
+    ]
+  },
+  {
+    "slug": "check-if-survey-represents-americans",
+    "title": "Does this survey really represent Americans?",
+    "description": "Check who could answer an online survey, what the question asked and which respondents made it into a statistic quoted in an AI report.",
+    "answer": "Read the recruitment method, exact question and response base. A survey of app users may describe those respondents well while leaving a national claim unsupported. Match your wording to the population the study was designed to represent.",
+    "queries": [
+      "how to tell if a US survey is representative",
+      "can an online poll represent all Americans",
+      "how to verify survey results quoted by AI",
+      "what is a survey question base",
+      "how to find the original poll question behind a headline"
+    ],
+    "sections": [
+      {
+        "heading": "Follow the invitation back to its audience",
+        "body": "Find the methods appendix and look for how someone became eligible to answer. A link sent to newsletter subscribers reaches readers who already chose that publication. A panel recruited from a probability sample of addresses starts from a different group. Both surveys can happen online. The delivery method alone tells you little about the recruitment process.\n\nPew Research Center compared probability-based and opt-in online samples against benchmarks for US adults in 2023. Its study found differences in accuracy across the methods tested. For a new survey, look for evidence about that specific sample, including who was excluded and what adjustments the researchers made."
+      },
+      {
+        "heading": "Read the complete question and the one before it",
+        "body": "Look for a questionnaire or topline document. Save the exact time frame, response options and any qualifying question. Asking whether someone has ever changed a setting differs from asking whether they changed it in the last month. Pew’s guide to questionnaire design explains how phrasing and order can influence responses.\n\nLook directly above the result for phrases such as “among those aware of the feature.” That line can shrink the group from every respondent to a small subset. Check the unweighted count for that item and whether the percentage itself was weighted."
+      },
+      {
+        "heading": "Put the missing noun back in the claim",
+        "body": "Write a sentence naming who answered, how they were recruited, what they reported and when. Leave out a national estimate if you cannot establish a basis for one. A large response count can give a useful view of customers while leaving people who never use the product entirely unobserved.\n\nFor a trend, compare the questionnaires across both waves. A new answer choice or a switch from asking every respondent to screening for feature awareness can move a percentage even if the people surveyed behave exactly as before."
+      }
+    ],
+    "example": {
+      "heading": "Fictional privacy poll sent to app users",
+      "body": "A US newsletter receives 1,000 responses. Only 300 respondents remember seeing a new privacy setting. Of those, 180 report trying it. An AI summary says 60% of Americans tried the feature. The 60% describes respondents who recalled the setting. The 180 affirmative answers account for 18% of the full group, and the others may never have been asked."
+    },
+    "table": {
+      "caption": "Recover the population behind a percentage",
+      "headers": [
+        "Stage",
+        "People counted",
+        "Wording the evidence allows"
+      ],
+      "rows": [
+        [
+          "Invitation",
+          "Newsletter readers",
+          "Readers invited"
+        ],
+        [
+          "Completed survey",
+          "1,000 volunteers",
+          "Respondents"
+        ],
+        [
+          "Recalled the setting",
+          "300 respondents",
+          "People asked the follow-up"
+        ],
+        [
+          "Reported trying it",
+          "180 of 300",
+          "60% of those who recalled it"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Pew Research Center comparison of two online sampling methods",
+        "url": "https://www.pewresearch.org/methods/2023/09/07/comparing-two-types-of-online-survey-samples/"
+      },
+      {
+        "label": "Pew Research Center guidance on question wording and order",
+        "url": "https://www.pewresearch.org/writing-survey-questions/"
+      }
+    ],
+    "related": [
+      "/blog/osint-tools-for-journalists.html",
+      "/guides/protect-researcher-notes"
+    ]
+  },
+  {
+    "slug": "combine-percentages-different-sample-sizes",
+    "title": "How to combine percentages from different sample sizes",
+    "description": "Check whether a benchmark gives every test or every service equal weight. Rebuild a combined percentage using the original counts.",
+    "answer": "For an overall success rate across separate groups of tests, add the successes and divide by the total number of eligible tests. Averaging the group percentages directly gives each group equal influence even when one ran many more tests.",
+    "queries": [
+      "can you average percentages with different sample sizes",
+      "how to calculate overall accuracy across datasets",
+      "weighted average vs simple average for benchmark scores",
+      "how to combine two success rates",
+      "why does a benchmark average differ from the totals"
+    ],
+    "sections": [
+      {
+        "heading": "Choose the unit that should count once",
+        "body": "Imagine evaluating a search product across ten services. If you want the share of successful tests, give each eligible test one vote. If you want to describe average performance across the ten services, give each service one vote. These questions can produce very different figures from exactly the same spreadsheet.\n\nBefore calculating, define success. In a citation benchmark, a working link might still lead to an irrelevant passage. A rate based on pages opening and a rate based on passages supporting claims answer different questions. Keep them separate even if both columns are labeled “accuracy.”"
+      },
+      {
+        "heading": "Reconstruct the total from raw counts",
+        "body": "For each group, copy the exact success count and the number of eligible trials. Check that rows do not overlap. If the same trial appears once under a service name and again under a product family, choose one breakdown. Keep retries and exclusions visible so you can explain how a trial entered the denominator.\n\nIf you have only rates and sample sizes, multiply each rate as a decimal by its sample size. Add the resulting amounts and divide by the sum of sample sizes. This is a weighted mean using group sizes as weights. Published rates may be rounded, so label a reconstructed result as approximate."
+      },
+      {
+        "heading": "State what remains unknown",
+        "body": "A table with two percentages and no underlying sizes lets you calculate the equal-group mean. It leaves the pooled success rate unresolved. Ask for the counts or show how the result varies under explicit assumptions. A group with no eligible trials has an undefined rate. Flag it separately instead of assigning it zero.\n\nIf the two methods reverse a product ranking, publish both results alongside the number of trials per service. That makes the influence of a large group visible and gives readers a way to judge which comparison fits their work."
+      }
+    ],
+    "example": {
+      "heading": "Fictional benchmark of citation checks",
+      "body": "Service A supplies evidence for 9 of 10 claims. Service B supplies evidence for 45 of 90. The two service rates are 90% and 50%, averaging 70% when each service counts equally. Across all 100 claims, only 54 have support. A reader asking about the full set of claims needs the 54% figure."
+    },
+    "table": {
+      "caption": "Two legitimate summaries of one test",
+      "headers": [
+        "Unit",
+        "Calculation",
+        "Interpretation"
+      ],
+      "rows": [
+        [
+          "Service A",
+          "9 divided by 10",
+          "90% supported"
+        ],
+        [
+          "Service B",
+          "45 divided by 90",
+          "50% supported"
+        ],
+        [
+          "Equal weight per service",
+          "Average of 90% and 50%",
+          "70% average service rate"
+        ],
+        [
+          "Equal weight per claim",
+          "54 divided by 100",
+          "54% across tested claims"
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "National Institute of Standards and Technology reference for the weighted mean (PDF)",
+        "url": "https://www.itl.nist.gov/div898/software/dataplot/refman2/ch2/weigmean.pdf#page=1"
+      }
+    ],
+    "related": [
+      "/blog/username-search-controlled-study-2026.html",
+      "/blog/username-search-benchmark-research.html"
+    ]
+  }
+]

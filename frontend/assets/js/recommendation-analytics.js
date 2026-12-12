@@ -179,7 +179,7 @@
     ['/username-checker.html', 'username'], ['/reverse-username-lookup.html', 'reverse_username'],
     ['/digital-footprint-checker.html', 'footprint_checker'], ['/footprint', 'footprint'],
     ['/email-breach-checker.html', 'email'], ['/reverse-email-lookup.html', 'email'],
-    ['/deep-search.html', 'deepsearch'],
+    ['/deep-search.html', 'deepsearch'], ['/link-checker.html', 'link_checker'],
   ]);
   document.addEventListener('click', event => {
     const link = event?.target?.closest?.('a[href]');
@@ -201,11 +201,13 @@
     const path = dest.pathname;
     if (path === '/app.html') return send('android_app_click', { destination: 'app_page' });
     if (path === '/pricing' && page.pathname !== '/pricing') return send('pricing_link_click', {});
-    if (/^\/(?:guides|blog)\//.test(page.pathname)) {
+    if (/^\/(?:guides|blog|field|research)\//.test(page.pathname)) {
       const tool = path === '/' && /^#(?:tool(?:$|=)|deep-search$)/.test(dest.hash) ? 'home' : toolPages.get(path);
       if (tool) return send('guide_to_tool', { destination: tool });
     }
-    const dataset = path === '/data/username-benchmark.json' ? 'benchmark'
+    const dataset = path === '/data/us-ic3-2024-2025.csv' ? 'us_ic3'
+      : path === '/data/us-ic3-2024-2025.json' ? 'us_ic3_json'
+      : path === '/data/username-benchmark.json' ? 'benchmark'
       : /^\/assets\/downloads\/username-controls-2026-11-01\/(?:checks\.csv|study\.json|evidence\.zip|controls\.json|SHA256SUMS\.txt)$/.test(path) ? 'controls'
       : path === '/assets/downloads/username-tool-repeatability-november-2026.csv' ? 'repeatability'
       : path === '/assets/downloads/username-http-status-controls-november-2026.csv' ? 'http_status' : null;

@@ -1,0 +1,114 @@
+/* MyOSINT research and field guides */
+:root {
+  color-scheme: dark;
+  --bg:#101113; --surface:#191a1e; --ink:#f6f6f6; --body:#d5d6da; --dim:#aaadb6;
+  --line:#373940; --accent:#ffb0be; --tint:#381e27; --button:#790322;
+  --mono:"JetBrains Mono",monospace;
+}
+@media (prefers-color-scheme:light) {
+  :root { color-scheme:light; --bg:#fff; --surface:#f7f7f8; --ink:#191920; --body:#353740; --dim:#5e616c;
+    --line:#d7d8dd; --accent:#800426; --tint:#ffedf1; }
+}
+* { box-sizing:border-box }
+body { background:var(--bg); color:var(--body); margin:0; font:1.04rem/1.75 Inter,system-ui,sans-serif; overflow-wrap:anywhere }
+a { color:var(--accent); text-underline-offset:.19em; text-decoration-thickness:1px }
+a:hover { color:var(--ink) }
+a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+.skip { position:absolute; top:-6rem; left:1rem; background:var(--surface); padding:10px }
+.skip:focus { top:1rem; z-index:10 }
+header { border-bottom:1px solid var(--line) }
+header nav,footer nav,main { width:min(100% - 2.5rem,65rem); margin-inline:auto }
+nav { display:flex; align-items:center; gap:1rem 1.45rem; flex-wrap:wrap; font-size:.9rem }
+header nav { min-height:4.25rem; font-weight:550; gap:1.4rem }
+header a, nav[aria-label="Breadcrumb"] a,footer a { color:var(--body); text-decoration:none }
+header a:hover, nav[aria-label="Breadcrumb"] a:hover,footer a:hover { text-decoration:underline }
+.brand { margin-right:auto; display:flex; align-items:center; gap:.45rem; font-size:1.2rem; font-weight:800; letter-spacing:-.045em; color:var(--ink) }
+.brand img { border-radius:8px }
+.plans { border-radius:7px; border:1px solid var(--line); padding:4px 12px }
+nav[aria-label="Breadcrumb"] { font-size:.82rem; color:var(--dim); gap:.65rem; margin:1.65rem 0 2.6rem }
+main { width:min(100% - 2.5rem,56rem); margin-bottom:5rem }
+article>p, article>h1, article>h2, article>ul:not(.places,.directory),article>ol,article>section:not(.panel),article>aside,article>nav,article>figure,article>small, .action { max-width:46rem; margin-inline:auto; display:block }
+h1,h2 { color:var(--ink); font-weight:720; line-height:1.16; text-wrap:balance; letter-spacing:-.035em }
+h1 { margin:.75rem 0 1.1rem; font-size:clamp(2.1rem,5.4vw,3.35rem); letter-spacing:-.052em }
+h2 { margin:2.65rem 0 1rem; font-size:clamp(1.38rem,3.5vw,1.8rem) }
+small, figcaption { font:600 .78rem/1.55 var(--mono); color:var(--accent); letter-spacing:.075em; text-transform:uppercase }
+.answer { font-size:clamp(1.1rem,2.5vw,1.26rem); line-height:1.58; color:var(--body); margin-bottom:1.3rem }
+article>.credit { display:flex; flex-wrap:wrap; gap:.25rem .65rem; align-items:center; font-size:.84rem; color:var(--dim); padding-bottom:1.55rem; margin-bottom:2rem; border-bottom:1px solid var(--line) }
+.credit a { color:inherit }
+.note { color:var(--dim); font-size:.91rem; margin-block:1.5rem }
+code { font:normal .94em var(--mono); color:var(--ink) }
+ul,ol { padding-left:1.35rem }
+li { margin-block:.5rem; padding-left:.2rem }
+li::marker { color:var(--accent) }
+.panel,.action,figure { margin-block:2rem; background:var(--surface); padding:clamp(1.1rem,3vw,1.75rem); border:1px solid var(--line); border-radius:12px }
+.panel { border-left:3px solid var(--accent) }
+.panel h2 { margin:.55rem 0 .8rem; font-size:1.4rem }
+.panel p:last-child,.action p { margin-bottom:0 }
+.action { display:flex; gap:1.2rem; align-items:center; justify-content:space-between; font-size:.95rem }
+.action p { margin-top:.35rem }
+.action a { flex:none; padding:.65rem 1rem; text-decoration:none; background:var(--button); color:white; border-radius:8px; font-weight:650 }
+.action a:hover { background:#990c31 }
+.scroll { overflow:auto; margin:1.85rem auto .75rem; border:1px solid var(--line); border-radius:12px; scrollbar-color:var(--dim) var(--surface) }
+table { border-spacing:0; width:100%; font-size:.91rem; line-height:1.55; text-align:left }
+caption { text-align:left; font-weight:650; color:var(--ink); font-size:1rem; padding:1rem; background:var(--surface) }
+th,td { padding:.9rem; vertical-align:top; border-top:1px solid var(--line) }
+th { font-weight:600; color:var(--ink) }
+thead th { background:var(--surface); font-size:.82rem }
+.case-table { table-layout:fixed }
+.numbers { font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; font-size:.85rem }
+.numbers th,.numbers td { padding:.85rem .7rem }
+.numbers th:first-child { text-align:left; position:sticky; left:0; border-right:1px solid var(--line); background:var(--bg); width:8.5rem; min-width:7.8rem; white-space:normal; line-height:1.35 }
+.numbers thead th { vertical-align:bottom; white-space:normal }
+.numbers tbody tr:hover { background:var(--surface) }
+button { cursor:pointer; padding:0; background:none; color:inherit; border:0; font:inherit; text-align:inherit }
+button::after { content:" ↕"; color:var(--accent) }
+[aria-sort=ascending] button::after { content:" ↑" }
+[aria-sort=descending] button::after { content:" ↓" }
+article>.files,article>.jump { display:flex; flex-wrap:wrap; gap:.65rem; margin-block:1.35rem }
+.files a { color:var(--ink); background:var(--surface); border:1px solid var(--line); text-decoration:none; padding:.4rem .8rem; border-radius:6px; font-weight:550 }
+.files a:hover { border-color:var(--accent) }
+.places,.directory { list-style:none; display:grid; gap:0 1.5rem; grid-template-columns:repeat(2,minmax(0,1fr)); padding:0; margin:1.25rem auto 2rem; max-width:46rem }
+.places { grid-template-columns:repeat(3,minmax(0,1fr)); font-size:.96rem }
+.places li,.directory li { border-top:1px solid var(--line); margin:0; padding:0 }
+.places a,.directory a { display:flex; justify-content:space-between; gap:.8rem; padding:.55rem 0; text-decoration:none }
+.places a:hover,.directory a:hover { text-decoration:underline }
+.directory a { color:var(--ink); font-weight:650; line-height:1.4; padding-top:1rem }
+.directory a span { color:var(--accent) }
+.directory p { font-size:.92rem; color:var(--body); line-height:1.55; margin:0 0 1.2rem }
+.bar { display:grid; grid-template-columns:minmax(8rem,1.4fr) 2fr 2rem; align-items:center; gap:1rem; line-height:1.35; font-size:.88rem; margin:.95rem 0 }
+.track { background:var(--line); height:.5rem; border-radius:.5rem }
+.track span { display:block; background:var(--accent); height:100%; border-radius:inherit }
+.inputs { display:grid; grid-template-columns:1fr 1fr; gap:1rem; font-size:.91rem; align-items:end }
+.inputs label { min-width:0 }
+.inputs input { display:block; width:100%; font:inherit; font-size:1rem; margin-top:.4rem; background:var(--bg); color:var(--ink); border-radius:6px; padding:.5rem; border:1px solid var(--dim) }
+output { display:block; margin-top:1rem; font-weight:650; color:var(--accent) }
+[hidden] { display:none!important }
+footer { border-top:1px solid var(--line); padding:1rem 0 2.5rem }
+footer nav { margin-top:1rem; gap:.6rem 1.25rem; font-size:.87rem }
+@media(max-width:640px) {
+  body { font-size:1rem; line-height:1.65 }
+  header nav { gap:.85rem; font-size:.82rem }
+  .brand { font-size:1.04rem; gap:.3rem }
+  .brand img { width:26px; height:26px }
+  .plans { padding:2px 6px }
+  nav[aria-label="Breadcrumb"] { margin:1.2rem 0 2rem }
+  .action { flex-direction:column; align-items:start }
+  .directory { grid-template-columns:1fr }
+  .places { grid-template-columns:1fr 1fr; font-size:.88rem; gap:0 .8rem }
+  .bar { gap:.55rem; grid-template-columns:1.6fr 1fr 1.3rem }
+  .case-table { font-size:.84rem; line-height:1.4 }
+  .case-table th,.case-table td { padding:.65rem .45rem; hyphens:auto }
+  .numbers { font-size:.8rem }
+  .numbers th:first-child { min-width:6.7rem }
+  .numbers th,.numbers td { padding:.65rem .45rem }
+}
+@media print {
+  :root { color-scheme:light; --bg:white; --ink:black; --body:black; --surface:white; --accent:#590016; --dim:#333 }
+  header,footer,.action,.jump,.files,.skip { display:none!important }
+  main { width:100%; margin:auto }
+  .scroll { overflow:visible }
+  .numbers { font-size:7pt; white-space:normal }
+  .numbers th,.numbers td,.numbers th:first-child { padding:4px; min-width:0; position:static }
+  .numbers thead th { font-size:7pt }
+  tr { break-inside:avoid }
+}

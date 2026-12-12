@@ -28,10 +28,11 @@ const pages = {
       .replace('Updated 23 November 2026.', 'Updated 12 December 2026.'),
   },
   '/reverse-username-lookup.html': {
-    title: 'Reverse Username Lookup by Handle or Profile URL | MyOSINT',
-    description: 'Paste a profile URL or username you use to review public profile leads. Quick checks cover 100 sites as a guest. A free account unlocks 560+ sites.',
-    heading: 'Reverse username lookup by handle or profile URL',
-    edit: html => html.replace(/<p><a href="\/videos\/reverse-username-search.html">[^<]+<\/a>\.<\/p>/,
+    title: 'Free Reverse Username Search by Handle or Profile URL | MyOSINT',
+    description: 'Check your username or profile URL for free. Search 100 sites as a guest, see two full result cards and learn how to verify which profiles belong to you.',
+    heading: 'Free reverse username search',
+    intro: 'Enter a username you use or paste your public profile link. A guest search checks 100 sites and shows two full result cards. With a free account you can check 560+ sites. Confirm each match against your own records.',
+    edit: html => html.replace('<section id="sample-result">', '<section id="sample-result"><h2 id="review-your-own-results">Which profiles belong on my cleanup list?</h2><p>Imagine the same handle appears twice. An old photo account matches a signup receipt you saved, while a forum page lists a different author. Put the photo account on your list once you confirm access. Leave the forum page out. A third site that could not be checked belongs in a separate recheck list.</p><p>Use the <a href="/templates/digital-footprint-audit-template.html">free audit worksheet</a> to record the profile URL, evidence and next step. If the account is yours, <a href="/field/privacy.html">check which old links and shared items are still public</a>.</p>').replace(/<p><a href="\/videos\/reverse-username-search.html">[^<]+<\/a>\.<\/p>/,
       '<p>Changed your handle? <a href="#old-profile-link-after-rename">Check what happened to the old address</a> before treating a result as yours.</p>'),
   },
   '/footprint': {

@@ -75,7 +75,33 @@ const contextualLinks = {
   },
 };
 
+const fieldLinks = {
+  '/guides/index.html': 'Choose a practical guide to <a href="/field/verification.html">checking AI citations</a>, <a href="/field/privacy.html">removing old public links</a> or <a href="/field/fraud.html">verifying a suspicious message</a>.',
+  '/directory.html': 'Explore the <a href="/research/us-internet-crime.html">US internet crime dataset</a> and our field guides to <a href="/field/verification.html">fact-checking</a>, <a href="/field/privacy.html">privacy</a> and <a href="/field/fraud.html">identity theft</a>.',
+  '/research/index.html': 'Compare 2024 and 2025 <a href="/research/us-internet-crime.html">internet crime reports and losses by state</a>. Download 612 paired observations, follow the FBI sources and reproduce the calculations.',
+  '/privacy/index.html': 'For a photo, document, payment or calendar that people can still see, start with the <a href="/field/privacy.html">app-by-app privacy guides</a>.',
+  '/blog/data-breach-alerts-monitoring.html': 'If a notice mentions a new account, see <a href="/field/credit-card-opened-in-my-name.html">how to check a credit card opened in your name</a>.',
+  '/blog/remove-old-personal-info-from-search.html': 'In California, <a href="/field/california-drop-request-status.html">check what your DROP request status means</a>. For a Street View image, <a href="/field/blur-your-home-google-street-view.html">review home blurring before you request it</a>.',
+  '/blog/what-to-do-after-data-breach.html': 'If a message claims your data was used, <a href="/field/fraud.html">check the message independently</a>. For research, <a href="/research/personal-data-breach-by-state.html">compare personal data breach reports by state</a>.',
+  '/deep-search.html': 'Reviewing an AI answer? <a href="/field/score-ai-answer-citation-coverage.html">Measure how many claims its citations support</a> or <a href="/field/reproduce-ai-deep-research-report.html">compare two runs of the same prompt</a>.',
+  '/guides/verify-osint-account-matches.html': 'For research claims, <a href="/field/verify-ai-research-citations.html">check whether a citation is real</a> and <a href="/field/spot-circular-reporting-ai-search.html">test whether multiple sources repeat one story</a>.',
+  '/guides/how-to-spot-phishing.html': 'Check an <a href="/field/unpaid-toll-text.html">unpaid toll text</a>, a <a href="/field/usps-address-text.html">USPS address message</a> or a <a href="/field/bank-fraud-alert-call.html">bank fraud alert</a> through an independent channel.',
+};
+
 function addEditorialLinks(html, file) {
+  if (fieldLinks[file]) {
+    const anchor = file.endsWith('/index.html') || file === '/directory.html' ? /<\/h1>/ : /<\/h2>/;
+    html = html.replace(anchor, tag => tag + '<p>' + fieldLinks[file] + '</p>');
+  }
+  if (file === '/research/index.html') {
+    html = html.replaceAll(/Username Search Research and Datasets/gi, 'US Internet Crime Data and Username Search Research');
+  }
+  if (file === '/link-checker.html') {
+    html = html.replace('<h2 id="if-you-already-clicked">', '<p>Checking a spam link from a message? A genuine website can appear in a misleading text. Use the <a href="/field/fraud.html">US scam verification guides</a> to confirm the request with the organization separately.</p><h2 id="if-you-already-clicked">');
+  }
+  if (file === '/index.html') {
+    html = html.replace('<p><a href="/research/">Browse', '<p>Explore <a href="/research/us-internet-crime.html">US internet crime by state</a> or use the <a href="/field/verification.html">AI fact-checking guides</a> to review a source.</p><p><a href="/research/">Browse');
+  }
   const route = file === '/assets/footprint/index.html' ? '/footprint' : file;
   if (editorialDates[route]) html = improveLanding(html, route, editorialDates[route]);
   if (file === '/index.html') {
