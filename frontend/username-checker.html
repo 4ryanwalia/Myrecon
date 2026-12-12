@@ -11,7 +11,7 @@
     var analyticsPage = new URL(window.location.href);
     var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
     gtag('config', 'G-3L8YYC6NKF', {
-      page_location: analyticsPage.origin + analyticsPage.pathname + (function (kept) { analyticsPage.searchParams.forEach(function (value, key) { if (/^(utm_(source|medium|campaign|content|term)|gclid)$/.test(key) && /^[A-Za-z0-9_.-]{1,100}$/.test(value) && !kept.has(key)) kept.set(key, value); }); kept = kept.toString(); return kept ? '?' + kept : ''; })(new URLSearchParams()),
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
       page_referrer: analyticsReferrer,
     send_page_view: !(
         analyticsPage.searchParams.get('mr_benchmark') === '1' ||
@@ -148,8 +148,8 @@
   </section>
 
   <section id="daily-benchmark"><h2 id="how-often-does-a-username-checker-get-it">How often does a username checker get it wrong?</h2>
-    <p>On 10 December 2026, 30 of 30 MyRecon checks had both a definitive tool result and a definitive API result. Of those scored checks, 0 were false positives and 0 were misses. The sample covers 10 fixed usernames, 5 longstanding public handles and 5 synthetic controls, on GitHub, GitLab and Hacker News. Coverage and error rates for the full platform catalogue can differ.</p>
-    <div class="discovery-table-wrap"><table><caption>Public-controls benchmark, run 10 December 2026 (GitHub Actions); fixed handles checked against official API answers</caption><thead><tr><th scope="col">Engine</th><th scope="col">Found as expected</th><th scope="col">Absent as expected</th><th scope="col">False positives</th><th scope="col">Misses</th><th scope="col">Tool unknown</th><th scope="col">API unknown</th><th scope="col">Scored coverage</th></tr></thead><tbody><tr><th scope="row">MyRecon</th><td>11</td><td>19</td><td>0</td><td>0</td><td>0</td><td>0</td><td>100%</td></tr><tr><th scope="row">Sherlock (bundled rules)</th><td>10</td><td>15</td><td>0</td><td>0</td><td>5</td><td>0</td><td>83.33%</td></tr><tr><th scope="row">Maigret (bundled rules)</th><td>11</td><td>19</td><td>0</td><td>0</td><td>0</td><td>0</td><td>100%</td></tr><tr><th scope="row">HTTP 200 only (no rules)</th><td>10</td><td>5</td><td>5</td><td>0</td><td>10</td><td>0</td><td>66.67%</td></tr></tbody></table></div>
+    <p>On 11 December 2026, 30 of 30 MyRecon checks had both a definitive tool result and a definitive API result. Of those scored checks, 0 were false positives and 0 were misses. The sample covers 10 fixed usernames, 5 longstanding public handles and 5 synthetic controls, on GitHub, GitLab and Hacker News. Coverage and error rates for the full platform catalogue can differ.</p>
+    <div class="discovery-table-wrap"><table><caption>Public-controls benchmark, run 11 December 2026 (GitHub Actions); fixed handles checked against official API answers</caption><thead><tr><th scope="col">Engine</th><th scope="col">Found as expected</th><th scope="col">Absent as expected</th><th scope="col">False positives</th><th scope="col">Misses</th><th scope="col">Tool unknown</th><th scope="col">API unknown</th><th scope="col">Scored coverage</th></tr></thead><tbody><tr><th scope="row">MyRecon</th><td>11</td><td>19</td><td>0</td><td>0</td><td>0</td><td>0</td><td>100%</td></tr><tr><th scope="row">Sherlock (bundled rules)</th><td>11</td><td>18</td><td>1</td><td>0</td><td>0</td><td>0</td><td>100%</td></tr><tr><th scope="row">Maigret (bundled rules)</th><td>6</td><td>14</td><td>0</td><td>0</td><td>10</td><td>0</td><td>66.67%</td></tr><tr><th scope="row">HTTP 200 only (no rules)</th><td>11</td><td>5</td><td>4</td><td>0</td><td>10</td><td>0</td><td>66.67%</td></tr></tbody></table></div>
     <p>The benchmark is scheduled daily. When the API reference is unknown, the row counts under API unknown and cannot be scored. Tool unknown counts undecided checks with a usable API reference. The reference shares some API evidence with MyRecon’s engine. Use the table to check how these controls behaved in this run. <a href="/data/benchmarks.json">Raw results for every run</a> · <a href="/blog/username-search-benchmark-research.html">method and history</a></p>
   </section>
   <section><h2 id="what-a-username-search-can-leave-unresolved">What a username search can leave unresolved</h2>
@@ -202,7 +202,7 @@
   <script src="/assets/js/editorial-shell.js" defer></script>
   <script src="/assets/js/consent.js"></script>
   <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
-  <script src="/assets/js/username-search-input.js?v=195d5d992f" defer></script>
-<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
+  <script src="/assets/js/username-search-input.js?v=c27555a0b9" defer></script>
+<script src="/assets/js/app-nudge.js?v=c899f7bb38" defer></script>
 </body>
 </html>

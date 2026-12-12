@@ -11,7 +11,7 @@
     var analyticsPage = new URL(window.location.href);
     var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
     gtag('config', 'G-3L8YYC6NKF', {
-      page_location: analyticsPage.origin + analyticsPage.pathname + (function (kept) { analyticsPage.searchParams.forEach(function (value, key) { if (/^(utm_(source|medium|campaign|content|term)|gclid)$/.test(key) && /^[A-Za-z0-9_.-]{1,100}$/.test(value) && !kept.has(key)) kept.set(key, value); }); kept = kept.toString(); return kept ? '?' + kept : ''; })(new URLSearchParams()),
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
       page_referrer: analyticsReferrer,
     send_page_view: !(
         analyticsPage.searchParams.get('mr_benchmark') === '1' ||
@@ -27,14 +27,14 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Breach Date vs Disclosure Date: Read the Timeline | MyRecon</title>
+  <title>Why Did I Get an Alert for an Old Breach? | MyRecon</title>
   <meta name="description" content="Why did you get an alert for an old breach? Compare the incident, disclosure and catalogue dates using Adobe’s 2013 breach and a sample notification.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#f7f7f4">
   <link rel="canonical" href="https://www.myrecon.xyz/blog/breach-date-vs-disclosure-date.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="MyRecon">
-  <meta property="og:title" content="Breach Date vs Disclosure Date: Read the Timeline | MyRecon">
+  <meta property="og:title" content="Why Did I Get an Alert for an Old Breach? | MyRecon">
   <meta property="og:description" content="Why did you get an alert for an old breach? Compare the incident, disclosure and catalogue dates using Adobe’s 2013 breach and a sample notification.">
   <meta property="og:url" content="https://www.myrecon.xyz/blog/breach-date-vs-disclosure-date.html">
   <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
@@ -42,7 +42,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="MyRecon: public-source research and online privacy">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Breach Date vs Disclosure Date: Read the Timeline | MyRecon">
+  <meta name="twitter:title" content="Why Did I Get an Alert for an Old Breach? | MyRecon">
   <meta name="twitter:description" content="Why did you get an alert for an old breach? Compare the incident, disclosure and catalogue dates using Adobe’s 2013 breach and a sample notification.">
   <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
@@ -93,6 +93,13 @@
 
 <figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#four-dates-four-meanings">Four dates, four meanings</a></li><li><a href="#why-an-old-breach-can-trigger-a-new-alert">Why an old breach can trigger a new alert</a></li><li><a href="#how-the-dates-differ-in-adobe-s-2013-breach">How the dates differ in Adobe’s 2013 breach</a></li><li><a href="#how-to-read-a-new-alert-about-a-password-you-changed">How to read a new alert about a password you changed</a></li><li><a href="#read-an-alert-in-order">Read an alert in order</a></li><li><a href="#how-myrecon-labels-the-record">How MyRecon labels the record</a></li><li><a href="#what-to-do-when-the-incident-is-old">What to do when the incident is old</a></li></ul></nav>
 <h2 id="four-dates-four-meanings">Four dates, four meanings</h2>
+<p>Follow Riley’s fictional April Store alert from the original incident to the day the message arrives.</p>
+<div class="kit-dates" role="group" aria-label="April Store example timeline">
+  <div><time datetime="2022-03-14">14 Mar 2022</time>Incident</div>
+  <div><time datetime="2026-12-03">3 Dec 2026</time>Public disclosure</div>
+  <div><time datetime="2026-12-10">10 Dec 2026</time>Catalogue entry</div>
+  <div><time datetime="2026-12-11">11 Dec 2026</time>Riley’s alert</div>
+</div>
 <div class="blog-table-wrap" tabindex="0" role="region" aria-label="Scrollable comparison table"><table><thead><tr><th>Date</th><th>What it tells you</th><th>What it cannot prove</th></tr></thead><tbody><tr><td>Breach date</td><td>When the recorded incident occurred, sometimes approximately</td><td>The day your individual record was accessed</td></tr><tr><td>Disclosure date</td><td>When the organisation or source announced the incident</td><td>That access started on that day</td></tr><tr><td>Catalogue addition</td><td>When a provider added the incident to its searchable collection</td><td>That the organisation suffered another incident</td></tr><tr><td>Your notification</td><td>When you were informed or a monitor found a change</td><td>That your account was used by somebody else</td></tr></tbody></table></div>
 
 <h2 id="why-an-old-breach-can-trigger-a-new-alert">Why an old breach can trigger a new alert</h2>
@@ -133,7 +140,7 @@
       </div>
       <aside class="blog-related" aria-label="Related articles"><h2 id="continue-your-research">Continue your research</h2><ul><li><a href="/blog/breach-check-no-results-meaning.html">No breach found: what the result does and does not mean</a></li><li><a href="/blog/ahold-delhaize-october-2026-cyber-incident.html">Ahold Delhaize October 2026 cyber incident: disruption versus data theft</a></li><li><a href="/blog/genesys-october-2026-security-incident.html">Genesys October 2026 incident: what was accessed and what was not</a></li></ul></aside>
       <p><a href="/#tool">Try the MyRecon OSINT tool</a> · <a href="/username-checker.html">Username checker</a> · <a href="/blog/">More from the MyRecon blog</a> · <a href="/guides/">Browse all guides</a></p>
-    <!-- related-pages:start --><aside class="related-pages" aria-label="Related pages" style="margin-top:32px"><h2 id="related-pages">Related pages</h2><ul class="related-guides"><li><a href="/blog/irhythm-october-2026-data-breach-notice.html">I received an iRhythm breach letter. What should I check?</a> Use iRhythm's official notice to verify a letter, review insurance statements for unfamiliar claims, and keep the follow-up in one private record.</li><li><a href="/blog/password-still-breached-after-change.html">Why does my password still say breached after I changed it?</a> Find out why an email breach record or saved-password warning can remain after a reset, and how to verify your new login and review account activity.</li><li><a href="/breaches/">Every breach worth understanding</a>. Browse 69 data breach records with sourced dates, reported exposure and next steps.</li><li><a href="/blog/best-data-breach-checkers.html">Best free data breach checkers for email and passwords</a>. Compare free email breach checks with no sign-up, ongoing breach alerts, and password manager warnings.</li><li><a href="/blog/someone-used-my-email-to-create-an-account.html">Someone used my email to create an account. What should I do?</a> Got a sign-up or verification email you didn't request?</li><li><a href="/blog/username-search-benchmark-research.html">Username search benchmark: findings, evidence and limitations</a>. See how Sherlock and Maigret results varied across 22 runs on GitHub, GitLab and Hacker News.</li></ul></aside><!-- related-pages:end --></article>
+    <!-- related-pages:start --><aside class="related-pages" aria-label="Related pages" style="margin-top:32px"><h2 id="related-pages">Related pages</h2><ul class="related-guides"><li><a href="/blog/irhythm-october-2026-data-breach-notice.html">I received an iRhythm breach letter. What should I check?</a> Use iRhythm's official notice to verify a letter, review insurance statements for unfamiliar claims, and keep the follow-up in one private record.</li><li><a href="/blog/password-still-breached-after-change.html">Why does my password still say breached after I changed it?</a> Find out why an email breach record or saved-password warning can remain after a reset, and how to verify your new login and review account activity.</li><li><a href="/breaches/">Every breach worth understanding</a>. Browse 69 data breach records with sourced dates, reported exposure and next steps.</li><li><a href="/blog/best-data-breach-checkers.html">Best free data breach checkers for email and passwords</a>. Compare free email breach checks with no sign-up, ongoing breach alerts, and password manager warnings.</li><li><a href="/blog/someone-used-my-email-to-create-an-account.html">Someone used my email to create an account. What should I do?</a> Got a sign-up or verification email you didn't request?</li><li><a href="/breaches/case-files/">How the breaches that mattered actually happened</a>. In-depth case files on the data breaches that mattered: how the attackers actually got in, what was taken, what it cost, and what changed afterwards.</li></ul></aside><!-- related-pages:end --></article>
   </main>
 
   <footer class="site-footer">

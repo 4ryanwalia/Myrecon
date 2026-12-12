@@ -11,7 +11,7 @@
     var analyticsPage = new URL(window.location.href);
     var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
     gtag('config', 'G-3L8YYC6NKF', {
-      page_location: analyticsPage.origin + analyticsPage.pathname + (function (kept) { analyticsPage.searchParams.forEach(function (value, key) { if (/^(utm_(source|medium|campaign|content|term)|gclid)$/.test(key) && /^[A-Za-z0-9_.-]{1,100}$/.test(value) && !kept.has(key)) kept.set(key, value); }); kept = kept.toString(); return kept ? '?' + kept : ''; })(new URLSearchParams()),
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
       page_referrer: analyticsReferrer,
     send_page_view: !(
         analyticsPage.searchParams.get('mr_benchmark') === '1' ||
@@ -88,8 +88,8 @@
   <p class="discovery-note">Guest Quick covers 100 supported platforms and shows up to two full result cards plus Instagram when available. A free account includes five Standard searches a day across 560+ supported platforms. <a href="/pricing">See current plans.</a></p>
   <p><a href="/videos/reverse-username-search.html">Watch the 32-second walkthrough</a>.</p>
   <section id="sample-result"><h2 id="what-does-a-reverse-username-result-look-like">What does a reverse username result look like?</h2>
-    <p>On 10 December 2026, MyRecon checked the public handle <code>octocat</code> on 3 platforms. The official APIs confirmed public profiles on GitHub and Hacker News. The reference check found no matching profile on GitLab.</p>
-    <div class="discovery-table-wrap" tabindex="0" role="region" aria-label="Recorded reverse lookup and API results"><table><caption>Reverse lookup for octocat, 10 December 2026, compared with each platform's official API</caption><thead><tr><th scope="col">Platform</th><th scope="col">MyRecon verdict</th><th scope="col">Official API verdict</th><th scope="col">Reference source</th></tr></thead><tbody><tr><th scope="row">GitHub</th><td>Found</td><td>Found</td><td><code>api.github.com/users/octocat</code></td></tr><tr><th scope="row">GitLab</th><td>Not found</td><td>Not found</td><td><code>gitlab.com/api/v4/users?username=octocat</code></td></tr><tr><th scope="row">Hacker News</th><td>Found</td><td>Found</td><td><code>hacker-news.firebaseio.com/v0/user/octocat.json</code></td></tr></tbody></table></div>
+    <p>On 11 December 2026, MyRecon checked the public handle <code>octocat</code> on 3 platforms. The official APIs confirmed public profiles on GitHub and Hacker News. The reference check found no matching profile on GitLab.</p>
+    <div class="discovery-table-wrap" tabindex="0" role="region" aria-label="Recorded reverse lookup and API results"><table><caption>Reverse lookup for octocat, 11 December 2026, compared with each platform's official API</caption><thead><tr><th scope="col">Platform</th><th scope="col">MyRecon verdict</th><th scope="col">Official API verdict</th><th scope="col">Reference source</th></tr></thead><tbody><tr><th scope="row">GitHub</th><td>Found</td><td>Found</td><td><code>api.github.com/users/octocat</code></td></tr><tr><th scope="row">GitLab</th><td>Not found</td><td>Not found</td><td><code>gitlab.com/api/v4/users?username=octocat</code></td></tr><tr><th scope="row">Hacker News</th><td>Found</td><td>Found</td><td><code>hacker-news.firebaseio.com/v0/user/octocat.json</code></td></tr></tbody></table></div>
     <p>The checks measured whether a profile existed at each source. The test did not check who controlled any profile, so the results leave account ownership and links between profiles unresolved. <a href="/data/benchmarks.json">Download the dated checks</a> or see the <a href="/username-checker.html#daily-benchmark">full daily benchmark</a>.</p>
   </section>
   <section>
@@ -103,7 +103,7 @@
       <li><strong>Enter a known username or profile link.</strong> Use a handle you own or have permission to review in the <a href="/#tool=username">reverse username tool</a>.</li>
       <li><strong>Choose your scan scope:</strong> Start with a Quick scan (100 top platforms) or sign in for a Standard scan covering 560+ platforms.</li>
       <li><strong>Read each result label.</strong> Open candidate links and keep blocked, unavailable or ambiguous sources unresolved.</li>
-      <li><strong>Verify leads at the source:</strong> Click the reported profile URLs to confirm account activity, creation dates, and public profile bios. Read our guide on <a href="/guides/verify-osint-account-matches">verifying OSINT account matches</a>.</li>
+      <li><strong>Verify leads at the source.</strong> Open each public profile and check the links and dates against independent evidence. See <a href="/guides/verify-osint-account-matches">how to verify an account match</a>.</li>
     </ol>
   </section>
   <section>
@@ -203,7 +203,7 @@
   <script src="/assets/js/editorial-shell.js" defer></script>
   <script src="/assets/js/consent.js"></script>
   <script src="/assets/js/fx.js?v=418d0bce30" defer></script>
-  <script src="/assets/js/username-search-input.js?v=195d5d992f" defer></script>
-<script src="/assets/js/app-nudge.js?v=544d2d5337" defer></script>
+  <script src="/assets/js/username-search-input.js?v=c27555a0b9" defer></script>
+<script src="/assets/js/app-nudge.js?v=c899f7bb38" defer></script>
 </body>
 </html>
