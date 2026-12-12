@@ -6,6 +6,60 @@ const path = require('node:path');
 const { publicUrl, renderedChangedUrls } = require('./indexnow');
 const { normalizePublisherLogo } = require('./publisher-logo');
 
+test('MyOSINT detects only public changes and verifies the deployed key before notifying', () => {
+  const { spawnSync } = require('node:child_process');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'myosint-indexnow-'));
+  const before = path.join(root, 'before');
+  const after = path.join(root, 'after');
+  const host = 'https://www.myosintapp.com';
+  // Exercise the CLI with a mock transport. No test sends real URLs.
+  function run(rejectKey = false) {
+    return spawnSync(process.execPath, ['-e', `
+      global.fetch = async (url, options) => {
+        if (options.method === 'POST') {
+          const body = JSON.parse(options.body);
+          console.log(JSON.stringify([body.host, body.urlList]));
+          return new Response('', {status:200});
+        }
+        console.log('proof',url);
+        const key = new URL(url).pathname.slice(1,-4);
+        return new Response(process.env.INVALID_KEY === '1' ? 'invalid' : key);
+      };
+      require('node:module').runMain();
+    `, require.resolve('./indexnow'), '--rendered-changes', before, after], {
+      encoding: 'utf8',
+      env: { ...process.env, INDEXNOW_SITE: 'myosintapp', INVALID_KEY: rejectKey ? '1' : '0' },
+    });
+  }
+  try {
+    for (const dir of [before, after]) {
+      fs.mkdirSync(dir);
+      const publish = dir === after ? 'new' : 'removed';
+      fs.writeFileSync(path.join(dir,'sitemap.xml'), ['same','changed',publish].map(name=>'<url><loc>'+host+'/'+name+'</loc></url>').join(''));
+      for (const name of ['same','changed',publish,'unlisted']) {
+        const body = name === 'same' ? 'same' : publish;
+        fs.writeFileSync(path.join(dir, name+'.html'), '<title>Page</title><link rel="canonical" href="'+host+'/'+name+'">'+body);
+      }
+    }
+    const result = run();
+    assert.equal(result.status, 0, result.stderr);
+    const lines = result.stdout.trim().split(/\r?\n/);
+    assert.ok(lines[0].startsWith('proof '+host+'/'));
+    assert.deepEqual(JSON.parse(lines[1]), ['www.myosintapp.com', ['changed','new','removed'].map(slug=>host+'/'+slug)]);
+    const mismatch = run(true);
+    assert.equal(mismatch.status, 1);
+    assert.match(mismatch.stderr, /key mismatch/);
+    assert.doesNotMatch(mismatch.stdout, /submitted/);
+    fs.writeFileSync(path.join(before,'sitemap.xml'), '<url><loc>https://www.myrecon.xyz/</loc></url>');
+    const wrongSite = run();
+    assert.equal(wrongSite.status, 1);
+    assert.match(wrongSite.stderr, /Expected a www.myosintapp.com sitemap/);
+    assert.equal(wrongSite.stdout, '');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('uses clean canonical URLs and directory roots', () => {
   assert.equal(publicUrl('frontend/find/github-profile.html', '<title>GitHub</title><link href="https://www.myrecon.xyz/find/github-profile" rel="canonical">'), 'https://www.myrecon.xyz/find/github-profile');
   assert.equal(publicUrl('frontend/guides/index.html', '<title>Guides</title>'), 'https://www.myrecon.xyz/guides/');

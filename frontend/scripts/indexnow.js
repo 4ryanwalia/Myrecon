@@ -29,7 +29,9 @@ const path = require("path");
 const { execFileSync } = require("node:child_process");
 const { normalizeDiscoveryHtml } = require("./normalize-discovery-html");
 
-const HOST = "www.myrecon.xyz";
+const project = process.env.INDEXNOW_SITE || "myrecon";
+if (!["myrecon", "myosintapp"].includes(project)) throw new Error("Unknown IndexNow project");
+const HOST = project === "myosintapp" ? "www.myosintapp.com" : "www.myrecon.xyz";
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 
 /** Must match the filename of the key file served from the site root. */
@@ -123,6 +125,19 @@ function renderedHtml(root) {
 
 /** Find public URLs whose rendered HTML or redirect changed between two builds. */
 function renderedChangedUrls(beforeRoot, afterRoot) {
+  // Avoid cross-site submissions if CI accidentally builds the default site
+  // for a MyOSINT job. Also exclude HTML outside its public sitemaps.
+  const published = new Set();
+  if (project === "myosintapp") {
+    for (const dir of [beforeRoot, afterRoot]) {
+      const xml = fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8");
+      const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim());
+      if (!urls.length || !urls.every(url => url.startsWith(`https://${HOST}/`))) {
+        throw new Error(`Expected a ${HOST} sitemap in ${dir}`);
+      }
+      urls.forEach(url => published.add(url));
+    }
+  }
   const before = renderedHtml(path.resolve(beforeRoot));
   const after = renderedHtml(path.resolve(afterRoot));
   const configs = [beforeRoot, afterRoot].map(root => {
@@ -135,7 +150,7 @@ function renderedChangedUrls(beforeRoot, afterRoot) {
     for (const html of [before.get(file), after.get(file)]) {
       if (!html) continue;
       const url = publicUrl(`frontend/${file}`, html);
-      if (url) urls.add(url);
+      if (url && (!published.size || published.has(url))) urls.add(url);
     }
   }
   return [...urls].sort();
@@ -175,6 +190,10 @@ async function main() {
   };
 
   try {
+    if (project === "myosintapp") {
+      const proof = await fetch(body.keyLocation, { redirect: "error", signal: AbortSignal.timeout(15000) });
+      if (!proof.ok || (await proof.text()).trim() !== KEY) throw new Error("Live IndexNow key mismatch");
+    }
     const res = await fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json; charset=utf-8" },
@@ -184,7 +203,7 @@ async function main() {
 
     // 200 accepted, 202 accepted but key still being validated. Both fine.
     if (res.status === 200 || res.status === 202) {
-      console.log(`[indexnow] submitted ${batch.length} URL(s), HTTP ${res.status}`);
+      console.log(`[indexnow] ${HOST} submitted ${batch.length} URL(s), HTTP ${res.status}`);
     } else {
       // 403 means the key file did not verify, 422 means a URL did not belong
       // to the host. Both are worth seeing in the log rather than swallowing.

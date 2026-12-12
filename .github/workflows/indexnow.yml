@@ -17,12 +17,24 @@ on:
 
 permissions:
   contents: read
-  deployments: read
+  statuses: read
 
 jobs:
   notify:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: myrecon
+            variant: ""
+          - project: myosintapp
+            variant: myosint
+    env:
+      SITE_VARIANT: ${{ matrix.variant }}
+      INDEXNOW_SITE: ${{ matrix.project }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
@@ -32,23 +44,20 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Wait for this commit's successful production deployment
+      # Vercel publishes a commit status for both sites. The deployments
+      # list can have just one project, under "Production – <project>".
+      - name: Wait for the matching Vercel project on main
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           for attempt in {1..40}; do
-            mapfile -t ids < <(gh api "repos/$GITHUB_REPOSITORY/deployments?sha=$GITHUB_SHA&per_page=100" --jq '.[] | select((.environment | ascii_downcase) == "production") | .id')
-            for id in "${ids[@]}"; do
-              state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state')
-              if [[ "$state" == "success" ]]; then
-                echo "Production deployment succeeded for $GITHUB_SHA."
-                exit 0
-              fi
-              if [[ "$state" == "failure" || "$state" == "error" ]]; then
-                echo "Production deployment failed. Skipping crawler notification."
-                exit 1
-              fi
-            done
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" |
+              jq -r --arg project "$INDEXNOW_SITE" '.statuses[] |
+                select(.context == ("Vercel – " + $project)) | .state')
+            case "$state" in
+              success) echo "$INDEXNOW_SITE deployed $GITHUB_SHA"; exit 0 ;;
+              failure|error) echo "$INDEXNOW_SITE deployment failed"; exit 1 ;;
+            esac
             sleep 15
           done
           echo "Production deployment was not confirmed. Skipping crawler notification."
@@ -61,12 +70,17 @@ jobs:
         run: |
           before_dir="$RUNNER_TEMP/myrecon-before-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git worktree add --detach "$before_dir" "$BEFORE"
-          pushd "$before_dir/frontend"
-          npm ci --no-audit --no-fund
-          node scripts/build-site.js
-          popd
-          pushd frontend
-          npm ci --no-audit --no-fund
-          node scripts/build-site.js
-          popd
+          for dir in "$before_dir/frontend" "$GITHUB_WORKSPACE/frontend"; do
+            (
+              cd "$dir"
+              npm ci --no-audit --no-fund
+              node scripts/build-site.js
+              if [[ "$SITE_VARIANT" == "myosint" ]]; then
+                node scripts/site-variant.js
+                if [[ -f scripts/site-variants/myosint/library/build.js ]]; then
+                  node scripts/site-variants/myosint/library/build.js
+                fi
+              fi
+            )
+          done
           node frontend/scripts/indexnow.js --rendered-changes "$before_dir/frontend" "$GITHUB_WORKSPACE/frontend"
