@@ -1039,7 +1039,7 @@ def _register_routes(app: Flask) -> None:
     @app.route("/api/plans")
     def api_plans():
         """Public: tiers, limits, and whether sign-in and payments are live."""
-        from core import buymeacoffee, plans, razorpay, store, subscriptions
+        from core import plans, razorpay, store, subscriptions
         return responses.ok({
             # Only ever true on a local development server; see config.py.
             "dev_test_account": config.DEV_TEST_ACCOUNT,
@@ -1054,12 +1054,9 @@ def _register_routes(app: Flask) -> None:
             "accounts_enabled": store.persistent(),
             "payments_enabled": False,  # Retired one-time Razorpay checkout.
             "subscriptions": subscriptions.offers(),
-            "international_payments": {"enabled": buymeacoffee.enabled(),
-                                       "provider": "buymeacoffee", "amount": 399,
-                                       "currency": "USD", "plan": "extended"},
-            "paypal_payments": {"enabled": False, "amount": 399,
-                                "currency": "USD", "plan": "extended",
-                                "environment": config.PAYPAL_ENV},
+            # Keep the capability keys for older clients. No pack offers.
+            "international_payments": {"enabled": False},
+            "paypal_payments": {"enabled": False, "environment": config.PAYPAL_ENV},
             "razorpay_key_id": config.RAZORPAY_KEY_ID if razorpay.enabled() else None,
             "limits": {
                 "standard_platforms": plans.STANDARD_PLATFORMS,
@@ -1139,35 +1136,29 @@ def _register_routes(app: Flask) -> None:
     def api_billing_order():
         if request.method == "OPTIONS":
             return ("", 204)
-        return responses.error("Choose a Basic subscription on the pricing page.", status=410)
+        return responses.error("One-time sales have ended. See Pro subscriptions on the pricing page.", status=410)
 
     @app.route("/api/billing/paypal/quotes", methods=["GET", "OPTIONS"])
-    def api_paypal_quotes():
+    @app.route("/api/billing/paypal/order", methods=["POST", "OPTIONS"])
+    @app.route("/api/billing/buymeacoffee/checkout", methods=["POST", "OPTIONS"])
+    def api_retired_pack():
         if request.method == "OPTIONS":
             return ("", 204)
-        from core import paypal
-        user = _require_user()
-        if not paypal.enabled():
-            return responses.error("PayPal checkout is unavailable.", status=503,
-                                   code="payments_unavailable")
-        response, status = responses.ok(paypal.quotes(user["sub"]))
-        response.headers["Cache-Control"] = "no-store"
-        return response, status
+        _require_user()
+        return responses.error("One-time sales have ended. See Pro subscriptions on the pricing page.",
+                               status=410, code="pack_retired")
 
-    @app.route("/api/billing/paypal/order", methods=["POST", "OPTIONS"])
     @app.route("/api/billing/paypal/capture", methods=["POST", "OPTIONS"])
-    def api_paypal_checkout():
+    def api_paypal_capture():
         if request.method == "OPTIONS":
             return ("", 204)
         from core import paypal, plans
         user = _require_user()
-        if not paypal.configured() or (request.path.endswith("/order") and not paypal.enabled()):
+        if not paypal.configured():
             return responses.error("PayPal checkout is unavailable.", status=503,
                                    code="payments_unavailable")
         body = _json_body()
         try:
-            if request.path.endswith("/order"):
-                return responses.error("Choose a Basic subscription on the pricing page.", status=410)
             result = paypal.settle(body.get("order_id"), uid=user["sub"], capture=True)
             return responses.ok({**result, "account": plans.get_account(user["sub"])})
         except ValueError as exc:
@@ -1189,19 +1180,6 @@ def _register_routes(app: Flask) -> None:
         except paypal.PayPalError:
             return responses.error("PayPal confirmation unavailable. Retry later.", status=502)
 
-    @app.route("/api/billing/buymeacoffee/checkout", methods=["POST", "OPTIONS"])
-    def api_bmc_checkout():
-        if request.method == "OPTIONS":
-            return ("", 204)
-        from core import buymeacoffee
-        user = _require_user()
-        if not buymeacoffee.enabled():
-            return responses.error("International payments are not open yet.", status=503,
-                                   code="payments_unavailable")
-        if _json_body().get("plan") != "extended":
-            raise validation.ValidationError("Unknown plan.")
-        return responses.ok(buymeacoffee.checkout(user["sub"]))
-
     @app.route("/api/billing/buymeacoffee/status", methods=["POST", "OPTIONS"])
     def api_bmc_status():
         if request.method == "OPTIONS":
@@ -1216,15 +1194,15 @@ def _register_routes(app: Flask) -> None:
         except ValueError as exc:
             raise validation.ValidationError(str(exc)) from exc
         if result is None:
-            return responses.error("Checkout not found. Start international checkout again.",
+            return responses.error("Payment record not found. If you paid, contact support with your receipt.",
                                    status=404, code="checkout_not_found")
         return responses.ok(result)
 
     @app.route("/api/billing/buymeacoffee/webhook", methods=["POST"])
     def api_bmc_webhook():
         from core import buymeacoffee
-        if not buymeacoffee.enabled():
-            return responses.error("International payments are not open yet.", status=503,
+        if not buymeacoffee.webhook_configured():
+            return responses.error("Payment confirmation is unavailable.", status=503,
                                    code="payments_unavailable")
         if request.content_length and request.content_length > config.MAX_BODY_BYTES:
             raise PayloadTooLarge()
@@ -1253,7 +1231,7 @@ def _register_routes(app: Flask) -> None:
         order = razorpay.fetch_order(order_id)
         notes = order.get("notes") or {}
         uid, plan_id = notes.get("uid"), notes.get("plan")
-        sold_plans = plans.PLANS | plans.LEGACY_PLANS
+        sold_plans = plans.LEGACY_PACKS | plans.LEGACY_PLANS
         if order.get("status") != "paid" or plan_id not in sold_plans or not uid:
             return False
         if expect_uid is not None and uid != expect_uid:

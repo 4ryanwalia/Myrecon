@@ -129,6 +129,12 @@
     // so a screen reader announced the same thing open or closed.
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-controls", "navLinks");
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !links.classList.contains("open")) return;
+      links.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+      btn.focus();
+    });
     btn.addEventListener("click", () => {
       const open = links.classList.toggle("open");
       btn.setAttribute("aria-expanded", String(open));
@@ -1992,9 +1998,10 @@
     // Never trim a secret, leading and trailing spaces are part of a password.
     let value = tool.secret ? input.value : input.value.trim();
     if (startedTool === "username") {
+      if (!value) { input.focus(); toast("Enter a username or profile link.", "err"); return; }
       const parsed = window.MyReconProfileInput.parse(value);
       profilePreview(parsed);
-      if (parsed.error) { toast(parsed.error, "err"); return; }
+      if (parsed.error) { input.focus(); toast(parsed.error, "err"); return; }
       value = parsed.handle;
     }
     if (!value) { input.focus(); toast("Enter something to investigate.", "err"); return; }
@@ -2024,6 +2031,7 @@
           <div class="progress"><i></i></div>
         </div>`;
       try {
+        window.MyReconAnalytics?.scanStart?.("password");
         const count = await pwnedCount(value);
         if (requestId !== activeRequestId) return;
         renderPassword(count, value);
@@ -2065,9 +2073,11 @@
           }
           if (!signedIn()) throw new GateError("Sign in before running this scan.", "sign_in_required", null, body.scope);
         }
+        window.MyReconAnalytics?.scanStart?.("username", body.deep ? body.scope : "quick", signedIn());
         await runUsernameStream(value, body, requestId);
       } else {
         setLoading(startedTool);
+        window.MyReconAnalytics?.scanStart?.(startedTool);
         const data = await api(tool.endpoint, body);
         if (requestId !== activeRequestId) return;
         lastResult = { tool: startedTool, query: value, data };
@@ -2131,8 +2141,17 @@
     return !!(st && st.user);
   }
 
+  // Only Quick is free to all users regardless of their account.
+  function updateSearchLabel() {
+    const button = $("#runBtn");
+    if (!button?.dataset?.quickLabel) return;
+    button.textContent = activeTool === "username" && currentScope() === "standard"
+      ? button.dataset.quickLabel : "Search";
+  }
+
   // One line under the picker that says what the chosen size will cost.
   async function refreshScopeNote(reload) {
+    updateSearchLabel();
     const note = $("#scopeNote");
     if (!note) return;
     const A = window.MyReconAccount;
@@ -2162,9 +2181,12 @@
       const lead = `${EXTENDED_LABEL} platforms, about 5 minutes. `;
       note.textContent = lead + (acct && acct.extended_scans_left > 0
         ? `${acct.extended_scans_left} Extended scans left. `
+          + (acct.subscription_scans_left > 0
+            ? `${acct.subscription_scans_left} subscription credits expire at the end of this period. ` : "")
           + (acct.extended_legacy_scans_left > 0
-            ? `${acct.extended_legacy_scans_left} from a previous pass expire ${new Date(acct.extended_legacy_until).toLocaleDateString()}; pack credits never expire.`
-            : "Pack credits never expire.")
+            ? `${acct.extended_legacy_scans_left} from a previous pass expire ${new Date(acct.extended_legacy_until).toLocaleDateString()}. ` : "")
+          + (acct.extended_pack_scans_left > 0
+            ? `${acct.extended_pack_scans_left} previously purchased credits never expire.` : "")
         : "Pro includes 10 Extended scans per paid month or 120 per paid year.");
       return;
     }
@@ -2890,6 +2912,7 @@
     clearTimeout(profileTimer); pendingProfileUrl = null;
     $("#profileInputPreview")?.remove();
     activeTool = name;
+    updateSearchLabel();
     lastResult = null;
     lastExposure = null;
     $$(".tab").forEach((t) => {
@@ -2900,13 +2923,15 @@
     $("#toolPanel")?.setAttribute("aria-labelledby", `tab-${name}`);
     const tool = TOOLS[name];
     const q = $("#queryInput");
-    q.placeholder = tool.placeholder;
+    const usernameIntro = name === "username" && runBtn?.dataset?.quickLabel;
+    q.placeholder = usernameIntro ? "Username or profile link" : tool.placeholder;
     q.value = "";
     q.type = tool.secret ? "password" : "text";
-    q.setAttribute("aria-label", tool.secret ? "Password to check" : "Search target");
+    q.setAttribute("aria-label", tool.secret ? "Password to check" : usernameIntro ? "Username or profile link" : tool.label + " search target");
     setReveal(false);
     $("#revealBtn").hidden = !tool.secret;
-    $("#panelSub").textContent = tool.sub;
+    $("#panelSub").textContent = usernameIntro
+      ? "Check public profiles. A matching username alone cannot confirm identity." : tool.sub;
     $("#deepWrap").style.display = tool.deep ? "" : "none";
     $("#emailOptions")?.toggleAttribute("hidden", name !== "email");
     const intents = $(".lookup-intents");

@@ -145,7 +145,7 @@ FIREBASE_WEB_APP_ID = os.environ.get(
     "FIREBASE_WEB_APP_ID", "1:549280929178:web:cadd9e52ec56f410945623"
 )
 GUEST_SCANS_PER_DAY = _get_int("GUEST_SCANS_PER_DAY", 5)
-# Free accounts get five username scans per day; paid packs unlock unlimited standard scans.
+# Free accounts get five username scans per day; Pro and prior packs include unlimited standard scans.
 # Concurrent 560-platform sweeps per worker. Each one holds 24 sockets; more
 # than this on a 512 MB instance starves every other lookup.
 FULL_SCAN_SLOTS = _get_int("FULL_SCAN_SLOTS", 1)
@@ -178,14 +178,12 @@ SWEEP_CONCURRENCY = max(1, min(16, _get_int("SWEEP_CONCURRENCY", 8)))
 SWEEP_FULL_DEADLINE_SECONDS = max(30, _get_int("SWEEP_FULL_DEADLINE_SECONDS", 300))
 SWEEP_EXTENDED_DEADLINE_SECONDS = max(60, _get_int("SWEEP_EXTENDED_DEADLINE_SECONDS", 1800))
 
-# Razorpay (Extended scan packs). Key id is public; the two secrets are not.
+# Razorpay (subscriptions and historical orders). Key id is public; the two secrets are not.
 RAZORPAY_KEY_ID = os.environ.get("RAZORPAY_KEY_ID", "")
 RAZORPAY_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "")
 RAZORPAY_WEBHOOK_SECRET = os.environ.get("RAZORPAY_WEBHOOK_SECRET", "")
 
-# International pack checkout. The Shop item must cost USD 3.99 and ask for
-# the activation code shown after MyRecon sign-in. Secrets stay server-side.
-BUYMEACOFFEE_SHOP_URL = os.environ.get("BUYMEACOFFEE_SHOP_URL", "").strip()
+# Retain the original item ID and webhook secret only for legacy settlement.
 BUYMEACOFFEE_ITEM_ID = os.environ.get("BUYMEACOFFEE_ITEM_ID", "").strip()
 BUYMEACOFFEE_WEBHOOK_SECRET = os.environ.get("BUYMEACOFFEE_WEBHOOK_SECRET", "")
 

@@ -229,7 +229,7 @@ Core CLI lookups need no API key. Optional integrations and hosted account featu
 | `GOOGLE_API_KEY`, `GOOGLE_CX_ID` | Full-name and reverse-image web search. |
 | `GITHUB_TOKEN` | Higher GitHub API rate limit for public-source lookups. |
 | `FIREBASE_SERVICE_ACCOUNT`, Firebase web configuration | Sign-in and persistent web account state. |
-| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Extended scan pack checkout and webhook handling. |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Pro subscriptions and settlement of existing orders. |
 | `API_BASE_URL` | API origin for the hosted frontend build. |
 
 Keep credentials out of source control. To run the backend test suite:

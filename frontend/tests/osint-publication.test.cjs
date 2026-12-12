@@ -5,6 +5,12 @@ const path = require('node:path');
 const { validateArticle, articleContent, readArticles } = require('../scripts/build-blog');
 const root = path.resolve(__dirname, '..');
 const site = 'https://www.myrecon.xyz';
+// Two of the original twelve articles were consolidated. Keep checking the
+// original entry points, the canonical replacements and all twelve videos.
+const consolidated = {
+  'top-10-osint-tools': '/blog/best-free-osint-tools-for-investigators.html',
+  'reverse-username-search': '/reverse-username-lookup.html',
+};
 
 test('article metadata cannot advertise invisible answers or tools', () => {
   const meta = { title: 'Example', headline: 'Example', description: 'Example', category: 'Example', datePublished: '2026-10-08', dateModified: '2026-10-08' };
@@ -25,10 +31,23 @@ test('section links resolve when headings repeat or already have IDs', () => {
 
 test('reviewed articles are published with matching canonical, FAQ and date data', () => {
   const articles = readArticles().filter(article => article.datePublished === '2026-10-08');
-  assert.equal(articles.length, 12, 'expected the twelve distinct reviewed articles');
+  const original = Object.keys(require('../content/blog-media.json')).sort();
+  assert.equal(original.length, 12);
+  assert.deepEqual([...articles.map(a => a.slug), ...Object.keys(consolidated)].sort(), original);
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   const hub = fs.readFileSync(path.join(root, 'blog/index.html'), 'utf8');
   const titles = new Set();
+  for (const [slug, destination] of Object.entries(consolidated)) {
+    const source = '/blog/' + slug + '.html';
+    const rule = require('../vercel.json').redirects.find(r => r.source === source && !r.has);
+    assert.equal(rule?.permanent, true, source);
+    assert.equal(rule.destination, destination);
+    assert.ok(!sitemap.includes('<loc>' + site + source + '</loc>'));
+    assert.ok(sitemap.includes('<loc>' + site + destination + '</loc>'));
+    const replacement = fs.readFileSync(path.join(root, destination), 'utf8');
+    assert.equal([...replacement.matchAll(/<h1\b/g)].length, 1);
+    assert.ok(replacement.includes('rel="canonical" href="' + site + destination + '"'));
+  }
   for (const article of articles) {
     const html = fs.readFileSync(path.join(root, 'blog', `${article.slug}.html`), 'utf8');
     assert.equal([...html.matchAll(/<h1\b/g)].length, 1, article.slug);
@@ -51,14 +70,19 @@ test('reviewed articles are published with matching canonical, FAQ and date data
   }
 });
 
-test('top ten editorial ordering and publisher disclosure are visible and consistent', () => {
-  const html = fs.readFileSync(path.join(root, 'blog/top-10-osint-tools.html'), 'utf8');
+test('the current editorial list matches visible ordering and discloses the publisher', () => {
+  const html = fs.readFileSync(path.join(root, consolidated['top-10-osint-tools']), 'utf8');
   const list = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1])).find(value => value['@type'] === 'ItemList');
-  assert.equal(list.numberOfItems, 10);
-  assert.equal(list.itemListElement[2].item.name, 'MyRecon');
+  assert.equal(list.numberOfItems, 5);
+  assert.deepEqual(list.itemListElement.map(x => x.item.name),
+    ['Sherlock', 'MyRecon', 'Maigret', 'SpiderFoot', 'Have I Been Pwned']);
+  for (const [i, entry] of list.itemListElement.entries()) {
+    assert.equal(entry.position, i + 1);
+    assert.ok(html.includes(String(i + 1) + '. ' + entry.item.name));
+  }
   assert.match(html, /publisher|publish.*MyRecon/i);
   assert.match(html, /not an independent|not.*performance ranking|not.*benchmark/i);
-  assert.ok(html.indexOf('3. MyRecon') !== -1 || /<h[23][^>]*>3[.)].*?MyRecon/.test(html));
+  assert.match(html, /Publisher disclosure:<\/strong> MyRecon publishes this list and ranks itself second/);
 });
 
 test('new article media matches visible content and appears in the sitemap', () => {
@@ -69,11 +93,16 @@ test('new article media matches visible content and appears in the sitemap', () 
   // Guide illustrations also publish image entries; article media must be among them.
   assert.ok([...sitemap.matchAll(/<image:image>/g)].length >= Object.keys(media).length);
   for (const [slug, item] of Object.entries(media)) {
-    const article = fs.readFileSync(path.join(root, 'blog', `${slug}.html`), 'utf8');
+    const article = fs.readFileSync(consolidated[slug] ? path.join(root, consolidated[slug]) : path.join(root, 'blog', `${slug}.html`), 'utf8');
     assert.ok(!article.includes('<video ') && !article.includes('VideoObject'));
-    assert.ok(article.includes(`/videos/${slug}.html`));
+    // The archived top-ten video links forward to a new five-tool edition.
+    // The current list must not advertise that earlier ranking as its own.
+    if (slug === 'top-10-osint-tools') {
+      assert.ok(fs.readFileSync(path.join(root, 'videos/index.html'), 'utf8').includes('/videos/top-10-osint-tools.html'));
+    } else assert.ok(article.includes(`/videos/${slug}.html`));
     const html = fs.readFileSync(path.join(root, 'videos', `${slug}.html`), 'utf8');
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => { const data = JSON.parse(match[1]); return data['@graph'] || [data]; });
+    if (consolidated[slug]) assert.ok(html.includes('href="' + consolidated[slug] + '">Read the full guide'));
     const video = schemas.find(value => value['@type'] === 'VideoObject');
     assert.equal(video.name, item.title);
     assert.equal(video.contentUrl, `${site}/assets/media/blog/${slug}.mp4`);

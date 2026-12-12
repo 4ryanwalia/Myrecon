@@ -17,24 +17,24 @@
     intl: {
       monthly: {
         price: "$3.99", period: "/ month", anchor: "", discount: "", credits: "10 Extended scans per paid month",
-        caption: "Billed monthly through PayPal", charge: "Pro continues at $3.99/mo.",
+        caption: "Or US$19.99/year (about US$1.67/month)", charge: "Pro continues at $3.99/mo.",
         summary: "US$3.99/month", zero: "$0",
       },
       yearly: {
         price: "$19.99", period: "/ year", anchor: "$47.88", discount: "58% OFF", credits: "120 Extended scans per paid year",
-        caption: "$1.67/month equivalent · $19.99/yr vs $47.88 paying monthly", charge: "Pro continues at $19.99/yr.",
+        caption: "About US$1.67/month · US$19.99 billed annually", charge: "Pro continues at $19.99/yr.",
         summary: "US$19.99/year", zero: "$0",
       },
     },
     in: {
       monthly: {
         price: "₹299", period: "/ month", anchor: "", discount: "", credits: "10 Extended scans per paid month",
-        caption: "Billed in INR · UPI, cards and netbanking", charge: "Pro continues at ₹299/mo.",
+        caption: "Or ₹1,999/year (about ₹167/month)", charge: "Pro continues at ₹299/mo.",
         summary: "₹299/month", zero: "₹0",
       },
       yearly: {
         price: "₹1,999", period: "/ year", anchor: "₹3,588", discount: "44% OFF", credits: "120 Extended scans per paid year",
-        caption: "₹167/month equivalent · ₹1,999/yr vs ₹3,588 paying monthly", charge: "Pro continues at ₹1,999/yr.",
+        caption: "About ₹167/month · ₹1,999 billed annually", charge: "Pro continues at ₹1,999/yr.",
         summary: "₹1,999/year", zero: "₹0",
       },
     },
@@ -118,15 +118,21 @@
 
   function render() {
     const offer = offers.find((o) => o.id === selected());
-    const trial = subscription?.trial_eligible !== false;
-    $("#basicTerms").textContent = trial
+    const active = Boolean(subscription?.active);
+    const trial = !active && subscription?.trial_eligible !== false;
+    $("#basicTerms").textContent = active ? "You already have Pro access. Check your next charge or cancellation status in Manage Pro." : trial
       ? `7 days free, then ${labels[selected()]} automatically until cancelled. Cancel before the first charge to pay no subscription fee. One trial per account. Your exact first charge date is shown by the payment provider.`
       : `${labels[selected()]} starting today, automatically renewing until cancelled. Your account has already used its free trial.`;
-    $("#basicAllowance").textContent = `${selected().endsWith("yearly") ? "120 Extended scans per paid year" : "10 Extended scans per paid month"}; 3 during your free trial. Unused subscription scans expire at the end of their period.`;
+    $("#basicAllowance").textContent = active ? "" : `${selected().endsWith("yearly") ? "120 Extended scans per paid year" : "10 Extended scans per paid month"}. ${trial ? "3 during your free trial. " : ""}Unused subscription scans expire at the end of their period.`;
+    $("#startBasic").hidden = active;
+    if ($(".subscription-consent")) $(".subscription-consent").hidden = active;
     $("#startBasic").disabled = busy || checkoutConflict() || !A?.enabled || !offer?.enabled || !$("#basicConsent").checked;
     $("#startBasic").textContent = busy ? "Please wait…" : trial ? "Start 7-day free trial" : "Subscribe to Pro";
     $("#basicPlan").disabled = busy;
-    if ($("#checkoutManage")) $("#checkoutManage").hidden = !checkoutConflict();
+    if ($("#checkoutManage")) {
+      $("#checkoutManage").hidden = !checkoutConflict();
+      $("#checkoutManage").textContent = active ? "Manage Pro" : "Manage existing checkout";
+    }
     if ($("#checkoutNotice")) {
       const notice = replacementNotice();
       $("#checkoutNotice").textContent = notice;
@@ -145,8 +151,8 @@
       button.setAttribute("aria-pressed", String(button.dataset.billing === period));
     });
     const setText = (id, text) => { if ($(id)) $(id).textContent = text; };
-    setText("#pricingHeading", trial ? "Follow more public leads. Try Pro free." : "Follow more public leads with Pro.");
-    setText("#pricingIntroCopy", trial ? `Explore Deep Search and 3,000+ platforms for 7 days. Cancel before trial ends to pay ${copy.zero}.` : "Choose your billing period for Deep Search, unlimited Standard scans and Extended scan credits.");
+    setText("#pricingHeading", subscription?.active ? "Your Pro subscription" : "Compare Free and Pro");
+    setText("#pricingIntroCopy", active ? "Review your current access and manage renewal below." : trial ? "Try 3 Extended scans over 7 days. Cancel before the trial ends to avoid the first charge." : "Choose your billing period for Deep Search, unlimited Standard scans and Extended scan credits.");
     const inIndia = region() === "in";
     setText("#yearlyBadge", inIndia ? "44% OFF" : "58% OFF");
     setText("#freePrice", copy.zero);
@@ -162,17 +168,19 @@
     setText("#timelineCharge", copy.charge);
     if ($("#trialTimeline")) $("#trialTimeline").hidden = !trial;
     if ($("#trialPill")) $("#trialPill").hidden = !trial;
-    document.querySelectorAll("[data-provider-cta]").forEach((el) => { el.textContent = trial ? "Try Pro free for 7 days" : "Subscribe"; });
-    setText("#trialSummary", trial ? `7 days free, then ${copy.summary}. Auto-renews until cancelled. New subscribers only.` : "Your free trial has been used. Billing starts today and renews automatically until cancelled. Cancel anytime from this page.");
-    setText("#checkoutHeading", trial ? "Start your 7-day free trial" : "Subscribe to Pro");
-    setText("#checkoutProvider", `${isRazorpay(selected()) ? "Razorpay" : "PayPal"} · ${labels[selected()]}`);
+    if ($(".trial-guide")) $(".trial-guide").hidden = !trial;
+    document.querySelectorAll("[data-provider-cta]").forEach((el) => { el.textContent = active ? "Review subscription" : trial ? "Try Pro free for 7 days" : "Subscribe"; });
+    setText("#trialSummary", trial ? `7 days free, then ${copy.summary}. Auto-renews until cancelled. New subscribers only.` : subscription?.active ? "Manage your current plan and renewal below." : `Billing starts today at ${copy.summary} and renews automatically until cancelled.`);
+    setText("#checkoutHeading", active ? "Your Pro subscription" : trial ? "Start your 7-day free trial" : "Subscribe to Pro");
+    const reviewedPlan = active ? subscription.plan : selected();
+    setText("#checkoutProvider", `${isRazorpay(reviewedPlan) ? "Razorpay" : "PayPal"} · ${labels[reviewedPlan] || "Pro"}`);
     const shown = provider();
     if ($(".provider-buttons")) $(".provider-buttons").dataset.region = region();
     document.querySelectorAll("[data-subscribe]").forEach((button) => {
       const key = providerKey(button.dataset.subscribe);
       button.hidden = button.dataset.subscribe !== shown;
       button.disabled = busy || !A?.enabled || !offers.find((o) => o.id === key)?.enabled;
-      button.title = `${trial ? "Start your free trial" : "Subscribe"}: ${labels[key]}`;
+      button.title = active ? "Review your existing subscription" : `${trial ? "Start your free trial" : "Subscribe"}: ${labels[key]}`;
     });
     setText("#regionSwitchLead", region() === "in" ? "Paying from outside India?" : "Paying from India?");
     setText("#regionSwitch", region() === "in" ? "Pay in USD with PayPal" : "Pay in INR with Razorpay");
@@ -207,7 +215,6 @@
   const PENDING_SUB_KEY = "mr_pending_sub_id";
   const TRACKED_SUBS_KEY = "mr_tracked_sub_ids";
   const trackedSubsMemory = new Set();
-  const returnedFromCheckout = new URLSearchParams(location.search).get("subscription") === "return";
   function readStore(key) { try { return localStorage.getItem(key); } catch { return null; } }
   function writeStore(key, val) { try { if (val == null) localStorage.removeItem(key); else localStorage.setItem(key, val); } catch {} }
   function trackedSubs() {
@@ -219,15 +226,19 @@
     return out;
   }
   function maybeTrackSubscription(sub) {
-    if (!sub?.active || !sub?.id) return;
+    // A return parameter alone can be reloaded on any existing account.
+    // Only count an active, provider-confirmed checkout started in this browser.
+    if (!sub?.active || !sub?.id || !["active", "authenticated"].includes(sub.status)) return;
     const pendingId = readStore(PENDING_SUB_KEY);
-    if (!returnedFromCheckout && pendingId !== sub.id) return;
+    if (pendingId !== sub.id) return;
+    const phase = sub.period === "trial" ? "trial" : /^paid:\d+$/.test(sub.period) ? "paid" : null;
+    if (!phase) return;
     const seen = trackedSubs();
     if (seen.has(sub.id)) {
       if (pendingId === sub.id) writeStore(PENDING_SUB_KEY, null);
       return;
     }
-    if (window.MyReconAnalytics?.subscriptionConversion?.(sub.plan, sub.id)) {
+    if (window.MyReconAnalytics?.subscriptionConversion?.(sub.plan, phase)) {
       trackedSubsMemory.add(sub.id);
       seen.add(sub.id);
       writeStore(TRACKED_SUBS_KEY, JSON.stringify([...seen].slice(-20)));
@@ -260,6 +271,8 @@
   async function start() {
     if (busy || !$("#basicConsent").checked) return;
     if (checkoutConflict()) { say(conflictMessage()); return; }
+    // Capture what was accepted before a sign-in callback can change the terms.
+    const offeredTrial = subscription?.trial_eligible !== false;
     busy = true; render();
     say("Checking your account and existing checkout…");
     let progressTimer;
@@ -269,7 +282,6 @@
       if (!uid) return;
       // Sign-in may reveal that this account has already used its trial.
       // Reconfirm the displayed terms before creating a billable contract.
-      const offeredTrial = subscription?.trial_eligible !== false;
       await refresh(false);
       if (A.state().user?.uid !== uid) return;
       if (checkoutConflict()) { say(conflictMessage()); return; }
@@ -341,7 +353,7 @@
       render();
       if (checkoutConflict()) say(conflictMessage());
       $("#subscriptionDialog").showModal();
-      window.MyReconAnalytics?.subscriptionStep?.("checkout_review", selected());
+      if (!checkoutConflict()) window.MyReconAnalytics?.subscriptionStep?.("checkout_review", selected());
     }));
     $("#checkoutManage")?.addEventListener("click", () => {
       $("#subscriptionDialog").close();
@@ -380,9 +392,13 @@
       busy = true; render();
       cancelStatus.textContent = "Cancelling…";
       try {
+        const wasActive = subscription?.active;
         const result = await api("/cancel", { subscription_id: id });
         if (A.state().user?.uid !== uid) return;
         subscription = result.subscription;
+        if (wasActive && subscription?.id === id && subscription.status === "cancelled") {
+          window.MyReconAnalytics?.subscriptionCancelled?.(subscription.plan);
+        }
         cancelStatus.textContent = "Subscription cancelled. Automatic renewal is off.";
         await A.refreshAccount();
       } catch (e) {
@@ -442,6 +458,8 @@
     if (new URLSearchParams(location.search).has("subscription")) say(userId ? "Check your subscription status below. Returning from checkout alone does not confirm authorization." : "Sign in to the same account to confirm your subscription.");
     render();
     // Sent once sign-in state is known, so signed_in is truthful.
-    window.MyReconAnalytics?.trialOfferView?.("pricing_page", !!userId, subscription?.trial_eligible);
+    if (!checkoutConflict() && subscription?.trial_eligible !== false) {
+      window.MyReconAnalytics?.trialOfferView?.("pricing_page", !!userId, subscription?.trial_eligible);
+    }
   });
 })();

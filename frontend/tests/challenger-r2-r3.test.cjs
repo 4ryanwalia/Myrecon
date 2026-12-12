@@ -377,6 +377,7 @@ test("username-search-input.js tool=email defaults linked checked and respects u
   class FakeHTMLElement {
     constructor() { this.attrs = { tool: "email" }; this.shadowRoot = null; }
     getAttribute(k) { return this.attrs[k] ?? null; }
+    hasAttribute(k) { return Object.hasOwn(this.attrs, k); }
     attachShadow() {
       const submitHandlers = [];
       const linkedCheckbox = { get checked() { return formState.linkedChecked; } };

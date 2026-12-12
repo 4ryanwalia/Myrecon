@@ -93,10 +93,7 @@
 
   function track(name) {
     try {
-      // Same rule as recommendation-analytics.js: benchmark runs are not visitors.
-      var a = window.MyReconAnalytics;
-      if (a && typeof a.isBenchmark === "function" && a.isBenchmark()) return;
-      if (typeof window.gtag === "function") window.gtag("event", name, { nudge_platform: platform });
+      window.MyReconAnalytics?.appNudge?.(name, platform);
     } catch (e) { /* optional */ }
   }
 

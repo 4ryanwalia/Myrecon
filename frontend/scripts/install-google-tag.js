@@ -16,12 +16,16 @@ const PAGE_VIEW = `send_page_view: !(
           }
         })()
       )`;
-// GA4 reads campaign tags from page_location, so stripping the query sent every
-// tagged visit (our own links, and AI apps that add utm_source but no referrer)
-// to "direct". Only campaign keys with short, plain values survive; search
-// inputs and anything else in the query never leave the page.
-const OLD_PAGE_LOCATION = 'page_location: analyticsPage.origin + analyticsPage.pathname,';
-const PAGE_LOCATION = "page_location: analyticsPage.origin + analyticsPage.pathname + (function (kept) { analyticsPage.searchParams.forEach(function (value, key) { if (/^(utm_(source|medium|campaign|content|term)|gclid)$/.test(key) && /^[A-Za-z0-9_.-]{1,100}$/.test(value) && !kept.has(key)) kept.set(key, value); }); kept = kept.toString(); return kept ? '?' + kept : ''; })(new URLSearchParams()),";
+// Arbitrary strings can contain lookup terms, even when they match a
+// "safe characters" pattern. Only registered campaign labels are public.
+const OLD_PAGE_LOCATION = /page_location: analyticsPage\.origin \+ analyticsPage\.pathname(?: \+ \(function \((?:kept|allowed)\)[^\r\n]+)?,(?=\s*page_referrer:)/;
+const CAMPAIGNS = {
+  utm_source: ['android_app', 'chatgpt.com', 'chatgpt', 'gemini', 'claude', 'perplexity', 'github',
+    'alternativeto', 'producthunt', 'indiehackers', 'youtube', 'linkedin', 'reddit', 'x'],
+  utm_medium: ['app', 'referral', 'social', 'organic', 'directory', 'video'],
+  utm_campaign: ['breach_story', 'myosint_launch', 'research', 'privacy_checklist'],
+};
+const PAGE_LOCATION = 'page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })(' + JSON.stringify(CAMPAIGNS) + '),';
 const TAG = `${ATTRIBUTION}
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=${TAG_ID}"></script>
@@ -50,7 +54,7 @@ function updateGoogleTag(html, file) {
   const insertion = head.index + head[0].length;
   const loaders = (html.match(/googletagmanager\.com\/gtag\/js\?id=/g) || []).length;
   const configs = (html.match(/gtag\(['"]config['"]/g) || []).length;
-  if (!loaders && !configs) return html.slice(0, insertion) + '\n' + TAG + html.slice(insertion);
+  if (!loaders && !configs) return updateGoogleTag(html.slice(0, insertion) + '\n' + TAG + html.slice(insertion), file);
   if (loaders !== 1 || configs !== 1 || !html.includes(`id=${TAG_ID}`) || !html.includes(`'${TAG_ID}'`)) {
     throw new Error(`Unexpected or duplicate Google tag in ${file}`);
   }
@@ -61,6 +65,8 @@ function updateGoogleTag(html, file) {
   if (!next.includes('send_page_view:')) {
     next = next.replace('page_referrer: analyticsReferrer', `page_referrer: analyticsReferrer,\n    ${PAGE_VIEW}`);
   }
+  // The address of a 404 is arbitrary visitor input.
+  if (file === '404.html') next = next.replace(PAGE_LOCATION, "page_location: analyticsPage.origin + '/404.html',");
   return next;
 }
 

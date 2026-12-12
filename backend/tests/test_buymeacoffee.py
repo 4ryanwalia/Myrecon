@@ -2,6 +2,7 @@
 import hashlib
 import hmac
 import json
+import secrets
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -20,7 +21,6 @@ def setup(monkeypatch):
     monkeypatch.setattr(store, "persistent", lambda: True)
     monkeypatch.setattr(config, "DEV_TEST_ACCOUNT", True)
     monkeypatch.setattr(config, "RATE_LIMIT_ENABLED", False)
-    monkeypatch.setattr(config, "BUYMEACOFFEE_SHOP_URL", "https://buymeacoffee.com/myrecon/e/12345")
     monkeypatch.setattr(config, "BUYMEACOFFEE_ITEM_ID", "12345")
     monkeypatch.setattr(config, "BUYMEACOFFEE_WEBHOOK_SECRET", "test-signing-secret")
 
@@ -28,6 +28,15 @@ def setup(monkeypatch):
 @pytest.fixture
 def client():
     return app_module.app.test_client()
+
+
+def prior_checkout(uid):
+    """Emulate an activation code issued before pack sales ended."""
+    code = "MR-" + secrets.token_hex(16)
+    now = int(time.time())
+    expires = now + 7 * 86400
+    store.store.set(bmc._path(code), {"uid": uid, "created": now, "expires": expires})
+    return {"activation_code": code, "expires_at": expires}
 
 
 def event(code, purchase=123):
@@ -55,12 +64,20 @@ def test_checkout_requires_signin(client, monkeypatch):
     assert client.post("/api/billing/buymeacoffee/checkout", json={"plan": "extended"}).status_code == 401
 
 
-def test_checkout_price_and_code_are_server_owned(client):
+@pytest.mark.parametrize("plan", ["extended", "monthly", None])
+def test_sales_retired_even_with_live_webhook_configuration(client, plan):
     result = client.post("/api/billing/buymeacoffee/checkout",
-                         json={"plan": "extended", "amount": 1, "uid": "attacker"})
-    assert result.status_code == 200
-    data = result.get_json()
-    assert data["amount"] == 399 and data["currency"] == "USD"
+                         json={"plan": plan, "amount": 1, "uid": "attacker"})
+    assert result.status_code == 410 and result.get_json()["code"] == "pack_retired"
+    assert "activation_code" not in result.get_json() and "url" not in result.get_json()
+    assert not store.store.get("web/bmc_checkouts")
+    info = client.get("/api/plans").get_json()
+    assert info["international_payments"] == {"enabled": False}
+    assert all(offer["id"] != "extended" for offer in info["plans"] + info["subscriptions"])
+
+
+def test_legacy_code_and_payment_still_grant_access(client):
+    data = prior_checkout("dev-test-user")
     assert plans.get_account("dev-test-user")["tier"] == "free"
     assert send(client, event(data["activation_code"])).get_json()["applied"] is True
     acct = plans.get_account("dev-test-user")
@@ -72,13 +89,13 @@ def test_checkout_price_and_code_are_server_owned(client):
 
 
 def test_status_requires_signin(client, monkeypatch):
-    code = bmc.checkout("dev-test-user")["activation_code"]
+    code = prior_checkout("dev-test-user")["activation_code"]
     monkeypatch.setattr(config, "DEV_TEST_ACCOUNT", False)
     assert status(client, code).status_code == 401
 
 
 def test_status_is_pending_for_owner_and_does_not_expose_identity(client):
-    checkout = bmc.checkout("dev-test-user")
+    checkout = prior_checkout("dev-test-user")
     response = status(client, "  " + checkout["activation_code"] + "  ")
     assert response.status_code == 200
     assert response.get_json() == {"status": "ok", "payment_status": "pending",
@@ -96,7 +113,7 @@ def test_status_rejects_non_object_body(client):
 
 
 def test_status_hides_other_users_and_unknown_codes(client):
-    other_code = bmc.checkout("other")["activation_code"]
+    other_code = prior_checkout("other")["activation_code"]
     other = status(client, other_code)
     unknown = status(client, "MR-" + "0" * 32)
     assert other.status_code == unknown.status_code == 404
@@ -107,7 +124,7 @@ def test_status_hides_other_users_and_unknown_codes(client):
 
 
 def test_status_reads_existing_checkout_when_sales_are_disabled(client, monkeypatch):
-    code = bmc.checkout("dev-test-user")["activation_code"]
+    code = prior_checkout("dev-test-user")["activation_code"]
     monkeypatch.setattr(config, "BUYMEACOFFEE_WEBHOOK_SECRET", "")
     assert status(client, code).get_json()["payment_status"] == "pending"
 
@@ -115,7 +132,7 @@ def test_status_reads_existing_checkout_when_sales_are_disabled(client, monkeypa
 def test_status_expires_without_granting_a_pack(client, monkeypatch):
     now = int(time.time())
     monkeypatch.setattr(bmc.time, "time", lambda: now)
-    checkout = bmc.checkout("dev-test-user")
+    checkout = prior_checkout("dev-test-user")
     monkeypatch.setattr(bmc.time, "time", lambda: checkout["expires_at"] + 1)
     assert status(client, checkout["activation_code"]).get_json() == {
         "status": "ok", "payment_status": "expired", "expires_at": checkout["expires_at"]}
@@ -123,7 +140,7 @@ def test_status_expires_without_granting_a_pack(client, monkeypatch):
 
 
 def test_test_webhook_cannot_confirm_checkout(client):
-    code = bmc.checkout("dev-test-user")["activation_code"]
+    code = prior_checkout("dev-test-user")["activation_code"]
     payload = event(code)
     payload["live_mode"] = False
     assert send(client, payload).get_json()["applied"] is False
@@ -134,10 +151,10 @@ def test_test_webhook_cannot_confirm_checkout(client):
 def test_paid_account_and_modified_retry_do_not_confirm_new_checkout(client, monkeypatch):
     now = int(time.time())
     monkeypatch.setattr(bmc.time, "time", lambda: now)
-    first = bmc.checkout("dev-test-user")["activation_code"]
+    first = prior_checkout("dev-test-user")["activation_code"]
     payload = event(first)
     assert send(client, payload).get_json()["applied"] is True
-    second = bmc.checkout("dev-test-user")["activation_code"]
+    second = prior_checkout("dev-test-user")["activation_code"]
     assert status(client, second).get_json()["payment_status"] == "pending"
     payload["data"]["extras"][0]["question_answers"] = [second]
     assert send(client, payload).get_json()["applied"] is False
@@ -146,28 +163,20 @@ def test_paid_account_and_modified_retry_do_not_confirm_new_checkout(client, mon
     assert plans.get_account("dev-test-user")["extended_pack_scans_left"] == 10
 
 
-def test_other_plans_not_sold(client):
-    assert client.post("/api/billing/buymeacoffee/checkout", json={"plan": "monthly"}).status_code == 422
-
-
 @pytest.mark.parametrize("setting,value", [
     ("BUYMEACOFFEE_WEBHOOK_SECRET", ""), ("BUYMEACOFFEE_ITEM_ID", ""),
-    ("BUYMEACOFFEE_SHOP_URL", "https://evil.example/myrecon/e/12345"),
-    ("BUYMEACOFFEE_SHOP_URL", "https://buymeacoffee.com/myrecon/e/999"),
-    ("BUYMEACOFFEE_SHOP_URL", "http://buymeacoffee.com/myrecon/e/12345"),
-    ("BUYMEACOFFEE_SHOP_URL", "https://user:pass@buymeacoffee.com/myrecon/e/12345"),
+    ("BUYMEACOFFEE_ITEM_ID", "0"), ("BUYMEACOFFEE_ITEM_ID", "bad"),
 ])
-def test_missing_or_invalid_config_disables_checkout(client, monkeypatch, setting, value):
+def test_missing_or_invalid_config_disables_webhook(client, monkeypatch, setting, value):
     monkeypatch.setattr(config, setting, value)
-    assert bmc.enabled() is False
-    assert client.get("/api/plans").get_json()["international_payments"]["enabled"] is False
-    assert client.post("/api/billing/buymeacoffee/checkout", json={"plan": "extended"}).status_code == 503
+    assert bmc.webhook_configured() is False
+    assert send(client, event("unused")).status_code == 503
 
 
 def test_persistent_store_required(client, monkeypatch):
     monkeypatch.setattr(store, "persistent", lambda: False)
-    assert bmc.enabled() is False
-    assert client.post("/api/billing/buymeacoffee/checkout", json={"plan": "extended"}).status_code == 503
+    assert bmc.webhook_configured() is False
+    assert send(client, event("unused")).status_code == 503
 
 
 def test_secret_not_public(client):
@@ -176,7 +185,7 @@ def test_secret_not_public(client):
 
 @pytest.mark.parametrize("sig", ["", "bad", "0" * 64])
 def test_forged_signatures_do_not_grant(client, sig):
-    code = bmc.checkout("u")["activation_code"]
+    code = prior_checkout("u")["activation_code"]
     data = event(code)
     assert send(client, data, sig).status_code == 400
     assert plans.get_account("u")["tier"] == "free"
@@ -195,7 +204,7 @@ def test_forged_signatures_do_not_grant(client, sig):
     ("data.created_at", 0),
 ])
 def test_ineligible_purchase_does_not_grant(client, field, value):
-    code = bmc.checkout("u")["activation_code"]
+    code = prior_checkout("u")["activation_code"]
     payload = event(code)
     prefix, _, key = field.partition(".")
     if prefix == "data":
@@ -210,7 +219,7 @@ def test_ineligible_purchase_does_not_grant(client, field, value):
 
 
 def test_retries_and_updates_add_only_one_pack(client):
-    code = bmc.checkout("u")["activation_code"]
+    code = prior_checkout("u")["activation_code"]
     payload = event(code)
     assert send(client, payload).get_json()["applied"] is True
     payload.update(type="extra_purchase.updated", event_id=100, attempt=2)
@@ -223,22 +232,22 @@ def test_retries_and_updates_add_only_one_pack(client):
 
 
 def test_concurrent_retries_are_safe():
-    payload = event(bmc.checkout("u")["activation_code"])
+    payload = event(prior_checkout("u")["activation_code"])
     with ThreadPoolExecutor(max_workers=8) as pool:
         assert all(pool.map(bmc.settle, [payload] * 16))
     assert plans.get_account("u")["extended_pack_scans_left"] == 10
 
 
 def test_same_purchase_cannot_move_to_another_account(client):
-    first = event(bmc.checkout("u")["activation_code"])
-    second = event(bmc.checkout("other")["activation_code"])
+    first = event(prior_checkout("u")["activation_code"])
+    second = event(prior_checkout("other")["activation_code"])
     assert send(client, first).get_json()["applied"] is True
     assert send(client, second).get_json()["applied"] is False
     assert plans.get_account("other")["tier"] == "free"
 
 
 def test_storage_failure_retries_without_lost_or_duplicate_credits(client, monkeypatch):
-    code = bmc.checkout("u")["activation_code"]
+    code = prior_checkout("u")["activation_code"]
     payload = event(code)
     original = store.store.transaction
     failed = [False]
@@ -258,7 +267,7 @@ def test_storage_failure_retries_without_lost_or_duplicate_credits(client, monke
 
 
 def test_checkout_marker_failure_recovers_on_retry_and_preserves_record(client, monkeypatch):
-    code = bmc.checkout("dev-test-user")["activation_code"]
+    code = prior_checkout("dev-test-user")["activation_code"]
     path = bmc._path(code)
     record = store.store.get(path)
     record["existing_field"] = "preserve"
@@ -284,7 +293,7 @@ def test_checkout_marker_failure_recovers_on_retry_and_preserves_record(client, 
 
 
 def test_failed_grant_does_not_mark_checkout_applied(client, monkeypatch):
-    code = bmc.checkout("dev-test-user")["activation_code"]
+    code = prior_checkout("dev-test-user")["activation_code"]
     monkeypatch.setattr(plans, "grant_pass", lambda *args: False)
     assert send(client, event(code)).get_json()["applied"] is False
     assert status(client, code).get_json()["payment_status"] == "pending"
@@ -292,7 +301,7 @@ def test_failed_grant_does_not_mark_checkout_applied(client, monkeypatch):
 
 
 def test_legacy_purchase_retry_confirms_status_without_duplicate_grant(client):
-    code = bmc.checkout("dev-test-user")["activation_code"]
+    code = prior_checkout("dev-test-user")["activation_code"]
     ref = "buymeacoffee:123"
     assert plans.grant_pass("dev-test-user", "extended", ref) is True
     old_owner = {"uid": "dev-test-user", "ref": ref, "existing_field": "preserve"}
@@ -308,7 +317,7 @@ def test_legacy_purchase_retry_confirms_status_without_duplicate_grant(client):
 @pytest.mark.parametrize("field,value", [("uid", "other"), ("ref", "buymeacoffee:999"),
                                          ("plan", "weekly")])
 def test_retry_requires_exact_successful_grant_ledger(client, monkeypatch, field, value):
-    code = bmc.checkout("dev-test-user")["activation_code"]
+    code = prior_checkout("dev-test-user")["activation_code"]
     ref = "buymeacoffee:123"
     ref_key = hashlib.sha256(ref.encode()).hexdigest()[:40]
     ledger = {"uid": "dev-test-user", "ref": ref, "plan": "extended"}
@@ -322,7 +331,7 @@ def test_retry_requires_exact_successful_grant_ledger(client, monkeypatch, field
 def test_expired_code_rejects_new_purchase_but_accepts_delayed_delivery(client, monkeypatch):
     now = int(time.time())
     monkeypatch.setattr(bmc.time, "time", lambda: now)
-    code = bmc.checkout("u")["activation_code"]
+    code = prior_checkout("u")["activation_code"]
     payload = event(code)
     monkeypatch.setattr(bmc.time, "time", lambda: now + 8 * 86400)
     assert bmc.payment_status("u", code)["payment_status"] == "expired"

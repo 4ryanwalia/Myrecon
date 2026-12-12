@@ -93,3 +93,14 @@
   .rank-screen li { opacity: 1; transform: none; }
   .rank-card, .rank-card:hover { transition: none; transform: none; }
 }
+
+/* The counts remain readable even when the native meter is unavailable. */
+.study-chart { margin: 22px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.study-chart figcaption { color: var(--text); font-weight: 600; margin-bottom: 12px; }
+.study-chart > div { display: grid; grid-template-columns: 7em minmax(0, 1fr) 6em; align-items: center; gap: 10px; font-size: .92rem; padding: 4px 0; }
+.study-chart meter { width: 100%; height: 1.2em; }
+.study-chart strong { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 440px) {
+  .study-chart > div { grid-template-columns: 1fr auto; gap: 2px 8px; }
+  .study-chart meter { grid-column: 1 / -1; grid-row: 2; }
+}

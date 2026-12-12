@@ -27,7 +27,10 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SITE = 'https://www.myrecon.xyz';
+const myosint = /<loc>https:\/\/www\.myosintapp\.com\//.test(read('sitemap.xml'));
+const SITE = myosint ? 'https://www.myosintapp.com' : 'https://www.myrecon.xyz';
+const brand = myosint ? 'MyOSINT' : 'MyRecon';
+const brandPattern = new RegExp(brand, 'i');
 const { fileForUrl, htmlRewrites } = require('./build-sitemap');
 const config = JSON.parse(read('vercel.json'));
 const rewrites = htmlRewrites(config, ROOT);
@@ -85,10 +88,10 @@ function mainHtml(html) {
 const STOP = new Set('a an and the of for to in on by with your you how what is are vs from at or our its it be can do does this that &'.split(' '));
 function tokens(title) {
   return decode(title).toLowerCase()
-    .replace(/\|\s*myrecon\s*$/i, '')
+    .replace(/\|\s*(?:myrecon|myosint)\s*$/i, '')
     .replace(/[^a-z0-9+ ]/g, ' ')
     .split(/\s+/)
-    .filter(t => t && !STOP.has(t) && t !== 'myrecon')
+    .filter(t => t && !STOP.has(t) && t !== brand.toLowerCase())
     .map(t => t.replace(/(ings|ing|es|s)$/, '') || t);
 }
 
@@ -259,12 +262,12 @@ function crawlBudget(pages, redirects) {
 function entitySalience(pages) {
   const KEY = /^(\/|\/username-checker(\.html)?|\/about(\.html)?|\/reverse-username-lookup(\.html)?|\/digital-footprint-checker(\.html)?|\/free-osint-tool(\.html)?|\/features(\.html)?|\/is-myrecon-legit(\.html)?)$/;
   const rows = pages.filter(p => KEY.test(p.loc.replace(SITE, '') || '/')).map(p => {
-    const mentions = (p.text.match(/\bMyRecon\b/g) || []).length;
+    const mentions = (p.text.match(new RegExp('\\b' + brand + '\\b', 'g')) || []).length;
     return {
       url: p.loc.replace(SITE, '') || '/',
-      inTitle: /myrecon/i.test(p.title),
-      inH1: /myrecon/i.test(p.h1),
-      inFirstParagraph: /myrecon/i.test(p.firstP),
+      inTitle: brandPattern.test(p.title),
+      inH1: brandPattern.test(p.h1),
+      inFirstParagraph: brandPattern.test(p.firstP),
       mentionsPer1000Words: +(mentions / Math.max(p.words, 1) * 1000).toFixed(1),
       orgOrAppSchema: ['Organization', 'SoftwareApplication', 'WebApplication', 'MobileApplication'].filter(t => p.types.has(t)),
     };
@@ -343,7 +346,7 @@ function reputationAbuse(pages) {
     for (const blk of authorBlocks) {
       const name = (blk.match(/"name"\s*:\s*"([^"]+)"/) || [, ''])[1];
       if (!name) continue;
-      if (/myrecon/i.test(name)) continue;
+      if (brandPattern.test(name)) continue;
       if (new RegExp(`"(@id|url)"\\s*:\\s*"${SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/`, 'i').test(blk)) continue;
       outside.push(name);
     }
@@ -436,7 +439,7 @@ function main() {
   L(`  Pages with exactly one inbound link: ${k.singleInbound.length}`);
 
   const e = report.entitySalience;
-  L(`\n== Entity salience (MyRecon) ==`);
+  L(`\n== Entity salience (${brand}) ==`);
   for (const r of e.keyPages) L(`  ${r.url.padEnd(34)} title:${r.inTitle ? 'y' : 'N'} h1:${r.inH1 ? 'y' : 'N'} first-para:${r.inFirstParagraph ? 'y' : 'N'} per-1000w:${r.mentionsPer1000Words} schema:${r.orgOrAppSchema.join('/') || 'NONE'}`);
   L(`  Homepage sameAs links: ${e.homepageSameAs.length ? e.homepageSameAs.join(', ') : 'NONE'}`);
 

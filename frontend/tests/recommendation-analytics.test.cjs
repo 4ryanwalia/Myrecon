@@ -6,14 +6,21 @@ const { updateGoogleTag, normalizeAnalyticsBootstrap } = require('../scripts/ins
 const source = fs.readFileSync(require('node:path').join(__dirname, '../assets/js/recommendation-analytics.js'), 'utf8');
 function load(url = 'https://www.myrecon.xyz/', referrer = '', storage = new Map(), broken = false, reload = false) {
   const configs = [], events = [], callbacks = [];
-  const window = { gtag: (...args) => (args[0] === 'config' ? configs : events).push(args) };
+  const window = { dataLayer: [], gtag: (...args) => (args[0] === 'config' ? configs : events).push(args) };
   vm.runInNewContext(source, { window, URL, Date, location: new URL(url),
     performance: { getEntriesByType: () => [{type: reload ? 'reload' : 'navigate'}] },
-    document: { referrer, readyState: 'loading', addEventListener: (_, cb) => callbacks.push(cb) },
+    document: { referrer, readyState: 'loading', title: 'Public title',
+      querySelector: () => ({ href: new URL(url).pathname }),
+      addEventListener: (name, cb) => { if (name === 'click') window.click = cb; else callbacks.push(cb); } },
     sessionStorage: { getItem(k) { if (broken) throw Error(); return storage.get(k); },
       setItem(k, v) { if (broken) throw Error(); storage.set(k, v); } } });
   callbacks.forEach(cb => cb());
-  return { api: window.MyReconAnalytics, configs, events, storage };
+  return { api: window.MyReconAnalytics, configs, events, storage, window,
+    consent: value => window.dataLayer.push(['consent', 'update', { analytics_storage: value }]),
+    click(href, offer, nudge = false) {
+      const link = { href, hasAttribute: () => !!offer, getAttribute: () => offer, classList: { contains: () => nudge } };
+      window.click({ target: { closest: () => link } });
+    } };
 }
 test('referral survives internal navigation; reports contain only bounded metadata', () => {
   const a = load('https://www.myrecon.xyz/?q=secret@example.com', 'https://chatgpt.com/c/private');
@@ -114,11 +121,14 @@ test('the inline pageview guard works before deferred attribution is available',
   // GA4 attributes campaigns from page_location, so tags must survive; inputs must not.
   const tagged = pageView('/?q=private@example.com&utm_source=android_app&utm_medium=app&utm_campaign=breach_story&gclid=Cj0K_abc-1.2', () => null);
   assert.equal(tagged.page_location,
-    'https://www.myrecon.xyz/?utm_source=android_app&utm_medium=app&utm_campaign=breach_story&gclid=Cj0K_abc-1.2');
+    'https://www.myrecon.xyz/?utm_source=android_app&utm_medium=app&utm_campaign=breach_story');
   const ai = pageView('/blog/x.html?utm_source=chatgpt.com', () => null);
   assert.equal(ai.page_location, 'https://www.myrecon.xyz/blog/x.html?utm_source=chatgpt.com');
   const hostile = pageView('/?utm_source=private@example.com&utm_term=a%20b&utm_content=' + 'x'.repeat(101) + '&UTM_SOURCE=x&utm_id=1', () => null);
   assert.equal(hostile.page_location, 'https://www.myrecon.xyz/');
+  const plain = pageView('/?utm_source=private&utm_term=secret&utm_content=query&utm_campaign=person&utm_medium=private&gclid=private', () => null);
+  assert.equal(plain.page_location, 'https://www.myrecon.xyz/');
+  assert.match(updateGoogleTag('<head></head>', '404.html'), /page_location: analyticsPage.origin \+ '\/404.html'/);
 });
 
 test('generated pages and existing pages share one campaign-preserving location line', () => {
@@ -183,21 +193,83 @@ test('subscription funnel accepts bounded steps and plans and suppresses benchma
   assert.equal(b.events.length, 0);
 });
 
-test('configures Google Ads tag AW-815111814 and fires bounded subscription conversion', () => {
-  const a = load('https://www.myrecon.xyz/pricing?subscription=return');
-  assert.deepEqual(JSON.parse(JSON.stringify(a.configs)), [['config', 'AW-815111814']]);
-  assert.equal(a.api.subscriptionConversion('monthly', 'I-BW4222222222'), true);
-  assert.equal(a.api.subscriptionConversion('yearly', 'private@example.com'), false);
-  assert.equal(a.api.subscriptionConversion('free', 'I-BW4222222222'), false);
+test('Ads and GA4 receive only the confirmed plan, safe page and amount, never IDs', () => {
+  const a = load('https://www.myosintapp.com/pricing?subscription=return&token=private', 'https://example.org/private');
+  assert.equal(a.configs.length, 1);
+  assert.equal(a.configs[0][1], 'AW-815111814');
+  assert.equal(a.configs[0][2].send_page_view, false);
+  assert.equal(a.api.subscriptionConversion('monthly', 'paid'), true);
+  assert.equal(a.api.subscriptionConversion('yearly', 'I-BW4222222222'), false);
+  assert.equal(a.api.subscriptionConversion('free', 'trial'), false);
+  assert.equal(a.api.subscriptionConversion('constructor', 'trial'), false);
+  assert.equal(a.events.length, 2);
   assert.deepEqual(JSON.parse(JSON.stringify(a.events[0])), ['event', 'conversion', {
-    send_to: 'AW-815111814/keomCMi5pb4dEIa91oQD',
-    value: 3.99,
-    currency: 'USD',
-    transaction_id: 'I-BW4222222222',
+    send_to: 'AW-815111814/keomCMi5pb4dEIa91oQD', value: 3.99, currency: 'USD',
+    page_location: 'https://www.myosintapp.com/pricing', page_referrer: 'https://example.org', page_title: 'Public title',
   }]);
   assert.equal(a.events[1][1], 'subscription_confirmed');
+  assert.equal(a.events[1][2].subscription_phase, undefined);
+  a.consent('granted');
+  assert.equal(a.api.subscriptionConversion('inr_yearly', 'trial'), true);
+  assert.equal(a.events[2][2].value, 0);
+  assert.equal(a.events[3][2].currency, 'INR');
+  assert.equal(a.events[3][2].subscription_phase, 'trial');
+  assert.doesNotMatch(JSON.stringify([a.events, a.configs]), /private|token=|I-BW|transaction_id|subscription=return/);
   const b = load('https://www.myrecon.xyz/pricing?mr_benchmark=1');
+  b.consent('granted');
   assert.equal(b.configs.length, 0);
-  assert.equal(b.api.subscriptionConversion('monthly', 'I-BW4222222222'), false);
+  assert.equal(b.api.subscriptionConversion('monthly', 'paid'), false);
   assert.equal(b.events.length, 0);
+});
+
+test('new actions require affirmative Analytics consent and stop immediately on withdrawal', () => {
+  const a = load('https://www.myosintapp.com/?q=secret#private');
+  function actions() {
+    a.api.signUpStart();
+    a.api.scanStart('username', 'quick', false);
+    a.api.scanStart('username', 'private', 'secret');
+    a.api.scanStart('private', 'quick', true);
+    a.api.subscriptionCancelled('monthly');
+    a.api.subscriptionCancelled('private');
+    a.click('/app.html');
+  }
+  actions();
+  a.window.dataLayer.push(['consent', 'update', { ad_storage: 'granted' }]);
+  actions();
+  assert.equal(a.events.length, 0);
+  a.consent('granted');
+  actions();
+  assert.deepEqual(a.events.map(e => e[1]), ['sign_up_start','scan_start','scan_start','subscription_cancelled','android_app_click']);
+  assert.equal(a.events[1][2].signed_in, 'no');
+  assert.equal(a.events[2][2].signed_in, 'unknown');
+  assert.equal(a.events[2][2].scan_scope, 'not_applicable');
+  a.consent('denied');
+  actions();
+  a.api.signUp(true);
+  a.api.scanComplete('username', 'quick', false);
+  assert.equal(a.api.subscriptionConversion('yearly', 'paid'), false);
+  assert.equal(a.events.length, 5);
+  assert.doesNotMatch(JSON.stringify(a.events), /private|secret/);
+});
+
+test('delegated clicks classify only known destinations and avoid duplicate offer and Play events', () => {
+  const a = load('https://www.myosintapp.com/guides/check.html?token=secret');
+  a.consent('granted');
+  a.click('https://evil.test/username-checker.html');
+  a.click('https://play.google.com/store/apps/details?id=secret');
+  a.click('/#tool=username&q=private');
+  a.click('/username-checker.html?email=private');
+  a.click('/pricing', 'gate_extended');
+  a.click('/pricing#plans');
+  const play = 'https://play.google.com/store/apps/details?id=com.Myrecon.osint&referrer=secret';
+  a.click(play, null, true);
+  a.api.appNudge('app_nudge_click', 'desktop');
+  a.api.appNudge('private', 'desktop');
+  a.click(play);
+  a.click('/data/username-benchmark.json');
+  a.click('/assets/downloads/username-controls-2026-11-01/evidence.zip');
+  a.click('/assets/downloads/username-controls-2026-11-01/private.csv');
+  assert.deepEqual(a.events.map(e => e[1]), ['guide_to_tool', 'guide_to_tool', 'trial_offer_click', 'pricing_link_click',
+    'app_nudge_click', 'android_app_click', 'research_download_click', 'research_download_click']);
+  assert.doesNotMatch(JSON.stringify(a.events), /secret|private|evil|token=|\.zip|play\.google/);
 });

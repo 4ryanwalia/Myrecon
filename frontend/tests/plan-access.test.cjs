@@ -48,6 +48,10 @@ test("extended balances show permanent pack credits and legacy expiry separately
   assert.match(pack.note.textContent, /10 Extended scans left/);
   assert.match(pack.note.textContent, /never expire/);
   assert.doesNotMatch(pack.note.textContent, /1970|Invalid Date/);
+  const recurring = app({ user: { uid: "u" }, account: { extended_scans_left: 3, subscription_scans_left: 3 } }, "extended");
+  await recurring.api.refreshScopeNote(false);
+  assert.match(recurring.note.textContent, /subscription credits expire at the end/);
+  assert.doesNotMatch(recurring.note.textContent, /never expire/);
   const legacy = app({ user: { uid: "u" }, account: { extended_scans_left: 12,
     extended_legacy_scans_left: 2, extended_legacy_until: Date.now() + 86400000 } }, "extended");
   await legacy.api.refreshScopeNote(false);
@@ -68,7 +72,7 @@ test("account summary shows free standard scans alongside extended pack balance"
   assert.match(elements["#acctUsage"].textContent, /Unlimited standard.*paid plan/);
   assert.match(elements["#acctUsage"].textContent, /10 Extended pack scans left, no expiry/);
   context.renderAccount({ user: { uid: "u" }, account: { standard_scans_unlimited: true, extended_scans_left: 0 } });
-  assert.equal(elements["#acctPlan"].textContent, "Extended Scan Pack");
+  assert.equal(elements["#acctPlan"].textContent, "Previously purchased access");
   assert.match(elements["#acctUsage"].textContent, /Unlimited standard/);
   context.renderAccount({ user: { uid: "u" }, account: { standard_scans_unlimited: false,
     standard_scans_left: 3, standard_resets_at: Date.now() + 86400000, extended_scans_left: 0 } });

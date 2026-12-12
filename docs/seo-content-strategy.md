@@ -1,0 +1,39 @@
+# Editorial decisions for MyOSINT
+
+12 December 2026 • Scope covers the MyOSINT edition. The [keyword map](seo-keyword-map.md) assigns ownership to existing pages. The [link review](seo-internal-linking.md) records how people reach them.
+
+## What to strengthen
+
+| Reader need | Primary page | Next step and distinction | Work in this revision |
+|---|---|---|---|
+| Review what I have shared | `/digital-footprint-checker.html` | Collect leads, then use `/templates/digital-footprint-audit-template.html` for a private record. The cleanup verification article concerns changes already made. | Reconnected the existing spreadsheet and example. Replaced an unlinked reference to a pruned checklist. |
+| Find forgotten accounts | `/footprint` | Review public projects under an old name. People with only their sign-up records need `/blog/find-forgotten-accounts-you-own.html`. Ownership and account closure have separate guides. | Added purpose-specific previews and clarified the first task. Kept the interactive tools. |
+| Understand my username | `/username-checker.html` | Check a handle. Use reverse lookup for a saved address, the reuse article for privacy and the availability article for registration questions. | Separated opening copy and linked result interpretation. Removed a reference to a walkthrough absent from this edition. |
+| Interpret an email warning | `/guides/check-email-data-breach.html` | Distinguish no record, an unavailable source, an old disclosure and a confirmed notice. The response guide and notification tutorial cover the last two decisions. | Routed breach articles back to the existing narrow check. Kept the existing record examples, date explanations and source limitations. |
+| Learn what a tool can establish | `/free-osint-tool.html` | Pick a task before choosing a tool. Keep the glossary for definitions, the beginner guide for practice and the homepage for a first search. | Clarified access wording. Added a photo privacy entry point and restored a working comparison path. |
+| Choose a product | `/blog/best-free-osint-tools-for-investigators.html` | A publisher's task-based selection has a different purpose from the pricing page or Android download. | Removed the future-year claim and unsupported universal response time. Made the publisher's inclusion and ordering explicit. No new competitor ratings. |
+| Cite a result | `/research/` | Use a frozen dataset and date. The rolling JSON and historical articles answer different questions. | Added charts and explanations to both research articles. Preserved the original signed-off files byte for byte. |
+
+## Evidence and corrections
+
+The production evidence bundle exposed a concrete problem on 12 December. The [original checksum manifest](https://www.myosintapp.com/assets/downloads/username-controls-2026-11-01/SHA256SUMS.txt) was unchanged, but the site branding pass rewrote text inside `study.json`, `controls.json` and `README.md`. Each returned HTTP 200 and failed SHA-256 verification. The CSV and ZIP still matched. The build now exempts the historical bundle, and the MyOSINT publication fixture checks all five digests after both builds. Recheck the five public responses after release, including cached responses. Preserve original project identifiers in historical observations.
+
+| Publication and source | Recount from frozen evidence | Interpretation for editors |
+|---|---|---|
+| [HTTP status study](https://www.myosintapp.com/blog/username-search-benchmark-research.html#november-controls) · `frontend/assets/downloads/username-http-status-controls-november-2026.csv` | 20 runs, 10 fixtures per service. Inconclusive counts were 6/200 on GitHub, 120/200 on GitLab and 200/200 on Hacker News. The reference returned a profile in 65 of those 326 cases. | The simple status check can miss known profiles. Keep those 326 outcomes separate from confirmed absences. Do not treat 600 repeated checks as 600 independent people. |
+| [Repeatability](https://www.myosintapp.com/blog/username-search-benchmark-research.html#repeated-tool-checks) · `frontend/assets/downloads/username-tool-repeatability-november-2026.csv` | 22 runs on three services, 660 paired rows. The 154 recorded Hacker News disagreements involved seven fixtures repeated 22 times each. | Name the recorded configuration and observation window. A repeated disagreement gives no current performance ranking. |
+| [Controlled study](https://www.myosintapp.com/blog/username-search-controlled-study-2026.html#results) · `frontend/assets/downloads/username-controls-2026-11-01/checks.csv` | 35 controls across eight developer and community services. Scored totals were 24, 15 and 24 out of 35 for MyOSINT, Sherlock and Maigret. Eleven references per tool were unresolved. A further nine Sherlock predictions were unscored. | A bar represents scored coverage. The false-positive denominators are 18, 11 and 18. No catalogue-wide accuracy or identity claim follows. Shared references limit independence. |
+
+The original single-handle case, daily series, HTTP status baseline, repeated reports and eight-platform study retain separate denominators. The two new native HTML charts provide text equivalents, keep the full tables and require no script or image request. Source dates and study windows remain distinct from the 12 December editorial revision. Nothing here records a fresh account search. Use [the research catalogue](https://www.myosintapp.com/research/) for publisher citations and pinned files.
+
+## Backlog after release
+
+- **Strengthen first** — compare search terms reaching the checker, reverse lookup and project archive. A visitor with a renamed link should land on the saved-address explanation. The checker should answer availability caveats. Check task handoffs before rewriting successful copy.
+- **Review time-sensitive claims** — keep the price guide's November snapshot dated. Recheck vendor pages before changing historical limits, availability, archive status or app names. Show source, access date, limits and publisher interest beside any new comparison. Independent reviews of the products in existing roundups were outside this edit. No new “best”, Namechk or Have I Been Pwned comparison is justified by the tiny query sample.
+- **Use existing assets first** — the printable worksheet, spreadsheet, account-decision log, breach-response checklist, glossary and method catalogue already have independent uses. A second tracker or generic glossary would compete with those resources. A privacy questionnaire would need a clear data-handling design. A yearly report needs enough comparable, verified periods, an explicit sample and a documented release revision.
+- **Handle overlaps by user outcome** — evaluate the old social-account article and broader sign-up guide for competing impressions. Keep both while the recovery workflows differ. Keep the benchmark and control study separate. A missing task, evidence gap and sustained query demand should drive any new article.
+- **Choose evidence over volume** — open with a direct answer and a worked, non-identifying example. Include what remains uncertain, a useful next step, author or publisher, source links and dates. Check visible and machine-readable answers together. Never update a dataset release date to reflect a layout edit.
+
+## Maintenance checks
+
+In `frontend` run `node --test tests/myosint-publication.test.cjs`. Build with `SITE_VARIANT=myosint` in an isolated copy. Check both research pages in HTML and Markdown, including the counts, timestamps, links and checksum files. The source of the MyOSINT article edits is `scripts/site-variants/myosint/research.js`. `landing-pages.js` owns the seven tool and guide editions. `editorial-links.js` owns revision dates and related recommendations. The underlying study downloads should remain identical across both site variants.

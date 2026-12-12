@@ -32,6 +32,8 @@ test('MyOSINT publishes its own articles and curated pages without a Search Cons
     write('/content' + route, '<!-- ' + JSON.stringify(meta) + ' -->\n<h2>Source evidence</h2><p>Open the original.</p>');
   };
 
+  const archive = '/assets/downloads/username-controls-2026-11-01/';
+  fs.cpSync(path.join(__dirname, '..', archive), file(archive), { recursive: true });
   write('/assets/css/blog.css', '');
   write('/content/blog-media.json', '{}');
   write('/llms.txt', '<!-- BEGIN GENERATED BLOG LINKS -->\n<!-- END GENERATED BLOG LINKS -->\n');
@@ -61,6 +63,11 @@ test('MyOSINT publishes its own articles and curated pages without a Search Cons
   }
 
   build('myosint');
+  for (const line of read(archive + 'SHA256SUMS.txt').trim().split(/\r?\n/)) {
+    const [expected, filename] = line.split(/\s+/);
+    const bytes = fs.readFileSync(file(archive + filename));
+    assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'), expected, filename);
+  }
   assert.ok(fs.existsSync(file(retained)));
   assert.ok(!fs.existsSync(file(excluded)));
   assert.ok(read(guide).includes('rel="canonical" href="' + origin + guide + '"'));
@@ -117,4 +124,67 @@ test('breach guide opts into the narrower lookup and explains missing coverage',
   assert.match(read('assets/js/app.js'), /!breached .*?breach-check-no-results-meaning\.html/);
   assert.match(read('content/blog/what-to-do-after-data-breach.html'), /id="response-list"/);
   assert.match(read('content/blog/find-forgotten-accounts-you-own.html'), /id="cleanup-list"/);
+});
+
+test('research charts retain the dated samples and report the unresolved checks', () => {
+  const { editArticle } = require('../scripts/site-variants/myosint/research');
+  const { editorialDates } = require('../scripts/site-variants/myosint/editorial-links');
+  const root = path.resolve(__dirname, '..');
+  const source = slug => {
+    const raw = fs.readFileSync(path.join(root, 'content/blog', slug + '.html'), 'utf8');
+    const [, metadata, body] = raw.match(/^\s*<!--\s*(\{[\s\S]+?\})\s*-->([\s\S]+)$/);
+    const meta = JSON.parse(metadata);
+    const before = structuredClone(meta);
+    const html = editArticle(slug, meta, body.trim(), editorialDates['/blog/' + slug + '.html']);
+    assert.equal(meta.datePublished, before.datePublished);
+    assert.equal(meta.dateModified, '2026-12-12');
+    assert.equal(html.split('class="lead"').length, 2);
+    assert.deepEqual([meta.dataset].flat().map(d => d.dateModified), [before.dataset].flat().map(d => d.dateModified));
+    return html;
+  };
+  const controls = source('username-search-controlled-study-2026');
+  const benchmark = source('username-search-benchmark-research');
+  assert.ok(!controls.includes('All raw payloads'));
+  assert.match(controls, /unscored_reference/);
+  assert.match(controls, /#cite-study-data/);
+  assert.match(benchmark, /research\/#repeatability/);
+  const values = html => [...html.matchAll(/<meter min="0" max="(\d+)" value="(\d+)"/g)].map(m => m.slice(1).map(Number));
+  const downloads = path.join(root, 'assets/downloads');
+  const study = JSON.parse(fs.readFileSync(path.join(downloads, 'username-controls-2026-11-01/study.json'), 'utf8'));
+  assert.deepEqual(values(controls), ['myrecon', 'sherlock', 'maigret'].map(tool => [
+    study.checks.length,
+    study.checks.filter(row => !['unresolved_prediction','unscored_reference'].includes(row[tool].outcome)).length,
+  ]));
+  const csv = fs.readFileSync(path.join(downloads, 'username-http-status-controls-november-2026.csv'), 'utf8');
+  const rows = csv.trim().split(/\r?\n/).slice(1).map(line => line.split(','));
+  assert.deepEqual(values(benchmark), ['GitHub', 'GitLab', 'Hacker News'].map(platform => {
+    const group = rows.filter(r => r[1] === platform);
+    return [group.length, group.filter(r => r[4] === 'unknown').length];
+  }));
+  const omissions = rows.filter(r => r[4] === 'unknown' && r[5] === 'found').length;
+  assert.ok(benchmark.includes('include ' + omissions + ' observations'));
+});
+
+test('privacy pages keep working inputs and send readers to the relevant next step', () => {
+  const { addEditorialLinks, articleNavigation } = require('../scripts/site-variants/myosint/editorial-links');
+  const page = route => addEditorialLinks(fs.readFileSync(path.join(__dirname, '..', route), 'utf8'), route);
+  const footprints = page('/digital-footprint-checker.html');
+  assert.match(footprints, /username-search-input tool="email"/);
+  assert.match(footprints, /href="\/templates\/digital-footprint-audit-template.html"/);
+  assert.ok(!footprints.includes('/guides/digital-footprint-audit-checklist"'));
+  const guide = page('/guides/username-osint-search.html');
+  assert.match(guide, /href="\/blog\/username-search-controlled-study-2026.html#results"/);
+  assert.ok(!guide.includes('a strong hint that they belong to the same individual'));
+  const comparison = page('/username-sweep-vs-deep-search.html');
+  assert.ok(!comparison.includes('FAQPage'));
+  assert.match(comparison, /"@type":"WebPage"/);
+  const reverse = page('/reverse-username-lookup.html');
+  assert.ok(!reverse.includes('Watch the 32-second walkthrough'));
+  assert.match(reverse, /<username-search-input/);
+  const article = { category: 'Breach checks' };
+  const related = { category: 'Breach response' };
+  const nav = articleNavigation(article, [{ category: 'Photo privacy' }, related]);
+  assert.deepEqual(nav.related, [related]);
+  assert.match(nav.next, /check-email-data-breach/);
+  assert.match(articleNavigation({ category: 'Research' }, []).next, /href="\/research\//);
 });

@@ -118,7 +118,12 @@ function readArticles() {
       try { meta = JSON.parse(match[1]); }
       catch (error) { throw new Error(`${file}: invalid metadata JSON (${error.message})`); }
       if (meta.siteVariant && meta.siteVariant !== SITE_VARIANT) return [];
-      const body = raw.slice(match[0].length).trim();
+      let body = raw.slice(match[0].length).trim();
+      if (SITE_VARIANT === 'myosint') {
+        const { editArticle } = require('./site-variants/myosint/research');
+        const { editorialDates } = require('./site-variants/myosint/editorial-links');
+        body = editArticle(slug, meta, body, editorialDates[`/blog/${slug}.html`]);
+      }
       validateArticle(meta, body, file);
       if (MEDIA[slug]) {
         const media = MEDIA[slug];
@@ -273,10 +278,13 @@ function articlePage(article, articles = []) {
   const explainer = article.media ? `<section class="blog-explainer" aria-labelledby="videoHeading"><span class="kicker">Watch the workflow</span><h2 id="videoHeading">${esc(article.media.title)}</h2><p>${esc(article.media.description)}</p><a href="/videos/${article.slug}.html"><img src="/assets/media/blog/${article.slug}-poster.jpg" alt="Watch: ${esc(article.media.title)}" width="1280" height="720" loading="lazy"></a><p><a href="/videos/${article.slug}.html">Watch the 32-second explainer with captions and transcript</a></p></section>` : '';
   const selfIdx = Math.max(0, articles.findIndex(item => item.slug === article.slug));
   const rotatedAll = Array.from({ length: Math.max(0, articles.length - 1) }, (_, i) => articles[(selfIdx + 1 + i) % articles.length]);
-  const related = [
+  const candidates = [
     ...rotatedAll.filter(item => item.category === article.category),
     ...rotatedAll.filter(item => item.category !== article.category),
-  ].slice(0, 3);
+  ];
+  const { related, next } = SITE_VARIANT === 'myosint'
+    ? require('./site-variants/myosint/editorial-links').articleNavigation(article, candidates)
+    : { related: candidates.slice(0, 3), next: '<a href="/#tool">Try the MyRecon OSINT tool</a> · <a href="/username-checker.html">Username checker</a> · <a href="/blog/">More from the MyRecon blog</a> · <a href="/guides/">Browse all guides</a>' };
   return `${shellHead({ title: article.title, description: article.description, url: article.url, article })}
   <main id="main" class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb" style="font-size:.88rem;margin:16px 0 20px;color:var(--text-dim)">
@@ -295,7 +303,7 @@ function articlePage(article, articles = []) {
         <p><strong>Use these checks for your own accounts or work you are authorised to do.</strong> MyRecon reports public-source results; a matching handle is not proof that two accounts belong to the same person. See our <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
       </div>
       ${related.length ? `<aside class="blog-related" aria-label="Related articles"><h2>Continue your research</h2><ul>${related.map(item => `<li><a href="/blog/${item.slug}.html">${esc(item.headline)}</a></li>`).join('')}</ul></aside>` : ''}
-      <p><a href="/#tool">Try the MyRecon OSINT tool</a> · <a href="/username-checker.html">Username checker</a> · <a href="/blog/">More from the MyRecon blog</a> · <a href="/guides/">Browse all guides</a></p>
+      <p>${next}</p>
     </article>
   </main>
 ${shellFoot()}`;

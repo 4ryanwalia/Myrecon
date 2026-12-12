@@ -1,4 +1,4 @@
-"""Signed Shop purchases, bound to a signed-in account by an activation code.
+"""Legacy signed Shop purchases, bound to a signed-in account by an activation code.
 
 Schema: https://cdn.buymeacoffee.com/assets/integrations/bmc-webhooks-openapi.json
 No redirect, customer email, or browser payment claim can grant a pack.
@@ -6,42 +6,24 @@ No redirect, customer email, or browser payment claim can grant a pack.
 import hashlib
 import hmac
 import re
-import secrets
 import time
 from decimal import Decimal, InvalidOperation
-from urllib.parse import urlsplit
 
 import config
 from core import plans, store
 
 PRICE = Decimal("3.99")
 _CODE = re.compile(r"MR-[0-9a-f]{32}")
-_LIFETIME = 7 * 86400
 
 
-def enabled():
-    try:
-        url = urlsplit(config.BUYMEACOFFEE_SHOP_URL)
-        item_id = int(config.BUYMEACOFFEE_ITEM_ID)
-        return bool(store.persistent() and config.BUYMEACOFFEE_WEBHOOK_SECRET
-                    and item_id > 0 and url.scheme == "https"
-                    and url.hostname in ("buymeacoffee.com", "www.buymeacoffee.com")
-                    and not url.username and not url.password and url.port in (None, 443)
-                    and re.fullmatch(r"/[^/]+/e/" + str(item_id) + r"/?", url.path))
-    except ValueError:
-        return False
+def webhook_configured():
+    """Accept outstanding payment confirmations independently of a storefront URL."""
+    return bool(store.persistent() and config.BUYMEACOFFEE_WEBHOOK_SECRET
+                and re.fullmatch(r"[1-9][0-9]*", config.BUYMEACOFFEE_ITEM_ID))
 
 
 def _path(code):
     return "web/bmc_checkouts/" + hashlib.sha256(code.encode()).hexdigest()
-
-
-def checkout(uid):
-    code = "MR-" + secrets.token_hex(16)
-    now = int(time.time())
-    store.store.set(_path(code), {"uid": uid, "created": now, "expires": now + _LIFETIME})
-    return {"url": config.BUYMEACOFFEE_SHOP_URL, "activation_code": code,
-            "amount": 399, "currency": "USD", "expires_at": now + _LIFETIME}
 
 
 def payment_status(uid, code):
@@ -76,7 +58,7 @@ def settle(event):
 
     The global transaction pins each purchase to one UID before granting it.
     Per-user atomic markers in grant_pass prevent duplicate credits on retries.
-    A code can be used again by its owner for a separate paid pack.
+    Each distinct historical payment is counted even when codes were reused.
     """
     if not isinstance(event, dict) or event.get("live_mode") is not True:
         return False

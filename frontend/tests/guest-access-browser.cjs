@@ -137,13 +137,17 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator('input[name="scope"][value="full"]').isChecked(), true);
       assert.equal(await page.locator('.gate').count(), 0);
       await page.goto(base + '/pricing.html');
-      const guest = page.locator('[data-plan-card="guest"]');
-      assert.equal(await guest.locator('h3').textContent(), 'Guest login');
+      // Pricing now has two plan cards. The Quick explanation and free account
+      // card are distinct so a guest can start without a Google login.
+      const guest = page.locator('#choose-the-coverage-you-need + p');
+      assert.equal(await guest.isVisible(), true);
+      assert.equal(await page.locator('.pricing-faq a[href="/#tool"]').count(), 1);
       const copy = await guest.textContent();
       assert.match(copy, /no sign-up/i);
       assert.match(copy, /Quick/i);
       assert.match(copy, /100 platforms/i);
       assert.doesNotMatch(copy, /500\+|sweep|first 100 platform verdicts/i);
+      assert.match(copy, /sign in to run Standard scans across 560\+ platforms/i);
       assert.equal(await guest.locator('[data-signin], button').count(), 0);
       assert.equal(await page.locator('[data-plan-card="free"] [data-signin]').isVisible(), true);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `pricing overflow at ${width}`);

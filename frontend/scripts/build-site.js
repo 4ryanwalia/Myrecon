@@ -95,7 +95,9 @@ require('./build-public-markdown').buildPublicMarkdown(ROOT);
 require('./build-llms').buildLlms(ROOT);
 
 const changed = changedHtmlPaths(before, publicHtmlHashes());
-const date = changed.length ? latestFrontendCommitDate() : '';
+// The MyOSINT collection always differs from the tracked, unbranded HTML.
+// Use per-page source and editorial dates instead of dating it on every build.
+const date = changed.length && process.env.SITE_VARIANT !== 'myosint' ? latestFrontendCommitDate() : '';
 const sitemapEnvironment = { ...process.env };
 if (changed.length && date) {
   sitemapEnvironment.MYRECON_SITEMAP_CHANGED_FILES = JSON.stringify(changed);

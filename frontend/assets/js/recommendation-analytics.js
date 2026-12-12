@@ -25,6 +25,31 @@
   const TRIAL_SURFACES = new Set(['gate_standard_limit', 'gate_extended', 'extended_nudge', 'scope_link', 'pricing_page']);
   const trialViews = new Set();
   const page = new URL(location.href);
+  // Never report a request path from a 404, a live search URL or a title
+  // that briefly includes a search while the user prints their report.
+  const canonical = document.querySelector?.('link[rel="canonical"]')?.href;
+  const publicPage = {
+    page_location: page.origin + (canonical ? new URL(canonical, page).pathname : '/404.html'),
+    page_referrer: '',
+    page_title: document.title || '',
+  };
+  try { publicPage.page_referrer = new URL(document.referrer).origin; } catch {}
+  // Preserve the existing event set. Additional measurements require a
+  // positive Analytics update, never an ad consent or a regional default.
+  // Recheck on each action so withdrawal takes effect without a reload.
+  function analyticsConsent() {
+    if (window['ga-disable-G-3L8YYC6NKF']) return false;
+    const queue = window.dataLayer;
+    for (let i = (queue?.length || 0) - 1; i >= 0; i--) {
+      const cmd = queue[i];
+      if (cmd?.[0] !== 'consent' || !cmd[2]?.analytics_storage) continue;
+      return cmd[1] === 'update' && cmd[2].analytics_storage === 'granted';
+    }
+    return null;
+  }
+  function canSend() {
+    return !isBenchmark() && analyticsConsent() !== false && typeof window.gtag === 'function';
+  }
   let referral = null;
   let testUntil = 0;
   function read(key) { try { return sessionStorage.getItem(key); } catch { return null; } }
@@ -63,12 +88,15 @@
   }
   function send(name, fields) {
     try {
-      if (isBenchmark() || typeof window.gtag !== 'function') return false;
-      window.gtag('event', name, { ...context(), ...fields,
-        page_location: page.origin + page.pathname });
+      if (!canSend()) return false;
+      window.gtag('event', name, { send_to: 'G-3L8YYC6NKF', ...context(), ...fields, ...publicPage });
       return true;
     } catch { return false; }
   }
+  function optedInEvent(name, fields) {
+    return analyticsConsent() === true && send(name, fields);
+  }
+  const scopeName = scope => ['quick', 'standard', 'full', 'extended'].includes(scope) ? scope : 'not_applicable';
   const ADS_ID = 'AW-815111814';
   const ADS_SUBSCRIPTION_SEND_TO = 'AW-815111814/keomCMi5pb4dEIa91oQD';
   const PLAN_VALUES = {
@@ -77,12 +105,12 @@
     inr_monthly: { value: 299, currency: 'INR' },
     inr_yearly: { value: 1999, currency: 'INR' },
   };
-  const SUBSCRIPTION_ID_RE = /^(?:I-[A-Z0-9]{6,32}|sub_[A-Za-z0-9]{6,32})$/;
+  const isPlan = plan => typeof plan === 'string' && Object.prototype.hasOwnProperty.call(PLAN_VALUES, plan);
   let adsConfigured = false;
   function configureAds() {
     try {
-      if (adsConfigured || isBenchmark() || typeof window.gtag !== 'function') return false;
-      window.gtag('config', ADS_ID);
+      if (adsConfigured || !canSend()) return false;
+      window.gtag('config', ADS_ID, { ...publicPage, send_page_view: false });
       adsConfigured = true;
       return true;
     } catch { return false; }
@@ -91,29 +119,34 @@
     isBenchmark,
     subscriptionStep(step, plan) {
       if (!['billing_select', 'checkout_review', 'checkout_submit', 'provider_handoff'].includes(step)
-          || !['monthly', 'yearly', 'inr_monthly', 'inr_yearly'].includes(plan)) return;
+          || !isPlan(plan)) return;
       send('subscription_' + step, { subscription_plan: plan, pricing_version: 'trial_clarity_v1' });
     },
-    subscriptionConversion(plan, subscriptionId) {
-      const price = PLAN_VALUES[plan];
-      if (!price || !SUBSCRIPTION_ID_RE.test(String(subscriptionId || ''))) return false;
+    subscriptionConversion(plan, phase) {
+      if (!isPlan(plan) || !['trial', 'paid'].includes(phase)) return false;
       try {
-        if (isBenchmark() || typeof window.gtag !== 'function') return false;
+        if (!canSend()) return false;
         configureAds();
-        window.gtag('event', 'conversion', {
-          send_to: ADS_SUBSCRIPTION_SEND_TO,
-          value: price.value,
-          currency: price.currency,
-          transaction_id: subscriptionId,
-        });
-        send('subscription_confirmed', {
-          subscription_plan: plan,
-          value: price.value,
-          currency: price.currency,
-          transaction_id: subscriptionId,
-        });
+        const price = PLAN_VALUES[plan];
+        const amount = { value: phase === 'trial' ? 0 : price.value, currency: price.currency };
+        window.gtag('event', 'conversion', { send_to: ADS_SUBSCRIPTION_SEND_TO, ...amount, ...publicPage });
+        send('subscription_confirmed', { subscription_plan: plan, ...amount,
+          ...(analyticsConsent() === true ? { subscription_phase: phase } : {}) });
         return true;
       } catch { return false; }
+    },
+    subscriptionCancelled(plan) {
+      if (isPlan(plan)) optedInEvent('subscription_cancelled', { subscription_plan: plan });
+    },
+    signUpStart() { optedInEvent('sign_up_start', { method: 'Google' }); },
+    scanStart(tool, scope, signedIn) {
+      if (!TOOLS.has(tool)) return;
+      optedInEvent('scan_start', { scan_tool: tool, scan_scope: scopeName(scope),
+        signed_in: typeof signedIn === 'boolean' ? (signedIn ? 'yes' : 'no') : 'unknown' });
+    },
+    appNudge(name, platform) {
+      if (['app_nudge_view', 'app_nudge_click', 'app_nudge_dismiss'].includes(name)
+          && ['android', 'desktop'].includes(platform)) send(name, { nudge_platform: platform });
     },
     toolCtaSubmit(tool, surface) {
       if (!['homepage_tool', 'landing_form'].includes(surface)) return;
@@ -123,7 +156,7 @@
     scanComplete(tool, scope, partial) {
       if (!TOOLS.has(tool)) return;
       send('scan_complete', { scan_tool: tool,
-        scan_scope: ['quick', 'standard', 'full', 'extended'].includes(scope) ? scope : 'not_applicable',
+        scan_scope: scopeName(scope),
         scan_outcome: partial ? 'partial' : 'complete' });
     },
     signUp(isNewUser) { if (isNewUser === true) send('sign_up', { method: 'Google' }); },
@@ -140,14 +173,44 @@
       return send('trial_offer_click', { offer_surface: surface });
     }
   });
-  // Offer links carry data-trial-offer="<surface>"; one listener covers markup
-  // that is re-rendered after every scan.
-  try {
-    document.addEventListener('click', (event) => {
-      const link = event?.target?.closest?.('[data-trial-offer]');
-      if (link) window.MyReconAnalytics.trialOfferClick(link.getAttribute('data-trial-offer'));
-    }, true);
-  } catch {}
+  // Delegation covers dynamically rendered links. Classify the destination
+  // locally and never transmit href, link text, query strings or query hashes.
+  const toolPages = new Map([
+    ['/username-checker.html', 'username'], ['/reverse-username-lookup.html', 'reverse_username'],
+    ['/digital-footprint-checker.html', 'footprint_checker'], ['/footprint', 'footprint'],
+    ['/email-breach-checker.html', 'email'], ['/reverse-email-lookup.html', 'email'],
+    ['/deep-search.html', 'deepsearch'],
+  ]);
+  document.addEventListener('click', event => {
+    const link = event?.target?.closest?.('a[href]');
+    if (!link) return;
+    if (link.hasAttribute('data-trial-offer')) {
+      window.MyReconAnalytics.trialOfferClick(link.getAttribute('data-trial-offer'));
+      return;
+    }
+    if (analyticsConsent() !== true) return;
+    let dest;
+    try { dest = new URL(link.href, page); } catch { return; }
+    if (dest.origin === 'https://play.google.com' && dest.pathname === '/store/apps/details'
+        && dest.searchParams.get('id') === 'com.Myrecon.osint') {
+      // The floating Play card already sends app_nudge_click.
+      if (!link.classList.contains('app-nudge-cta')) send('android_app_click', { destination: 'play' });
+      return;
+    }
+    if (dest.origin !== page.origin) return;
+    const path = dest.pathname;
+    if (path === '/app.html') return send('android_app_click', { destination: 'app_page' });
+    if (path === '/pricing' && page.pathname !== '/pricing') return send('pricing_link_click', {});
+    if (/^\/(?:guides|blog)\//.test(page.pathname)) {
+      const tool = path === '/' && /^#(?:tool(?:$|=)|deep-search$)/.test(dest.hash) ? 'home' : toolPages.get(path);
+      if (tool) return send('guide_to_tool', { destination: tool });
+    }
+    const dataset = path === '/data/username-benchmark.json' ? 'benchmark'
+      : /^\/assets\/downloads\/username-controls-2026-11-01\/(?:checks\.csv|study\.json|evidence\.zip|controls\.json|SHA256SUMS\.txt)$/.test(path) ? 'controls'
+      : path === '/assets/downloads/username-tool-repeatability-november-2026.csv' ? 'repeatability'
+      : path === '/assets/downloads/username-http-status-controls-november-2026.csv' ? 'http_status' : null;
+    if (dataset) send('research_download_click', { dataset });
+  }, true);
   if (referral) write(KEY, JSON.stringify(referral));
   function visit() {
     configureAds();

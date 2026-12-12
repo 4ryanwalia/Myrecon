@@ -1,38 +1,3 @@
-/* Payment steps stay readable in either theme and on small screens. */
-.international-checkout { margin-bottom: 20px; scroll-margin-top: 90px; }
-.checkout-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
-.checkout-header h2 { font-size: 1.2rem; }
-.checkout-header p { margin-top: 8px; color: var(--text-dim); line-height: 1.6; }
-.checkout-price { font-size: 1.6rem; white-space: nowrap; }
-.checkout-price span { display: block; margin-top: 4px; font-size: .8rem; font-weight: 400; color: var(--text-dim); }
-.checkout-steps { list-style: none; counter-reset: checkout; display: grid; gap: 24px; margin-top: 24px; }
-.checkout-steps > li { counter-increment: checkout; position: relative; padding-left: 44px; min-width: 0; }
-.checkout-steps > li::before { content: counter(checkout); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 50%; font-weight: 700; color: var(--text-dim); }
-.checkout-steps h3 { font-size: 1rem; }
-.checkout-steps p { margin: 8px 0 12px; line-height: 1.6; color: var(--text-dim); }
-.checkout-steps .hint { font-size: .82rem; }
-.checkout-steps label { display: block; margin-top: 16px; }
-.checkout-code-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
-.checkout-code-row input { min-width: 0; flex: 1 1 280px; width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: var(--surface-2); font-family: var(--mono); font-size: .8rem; }
-.checkout-steps .btn { min-height: 44px; text-align: center; justify-content: center; }
-.international-checkout[data-payment="applied"] #paymentStatus { color: var(--ok); font-weight: 600; }
-.international-checkout a[aria-disabled="true"] { opacity: .6; cursor: default; }
-.signin-recovery { margin: 12px 0 20px; }
-.signin-recovery p { margin-bottom: 12px; line-height: 1.6; }
-/* Keep the provider's recognizable colors in both site themes. */
-.plan .btn[data-buy-paypal] { background: #ffc439; color: #003087; border-color: #ffc439; font-weight: 750; }
-.plan .btn[data-buy-paypal]:hover:not(:disabled) { background: #f2ba36; border-color: #f2ba36; color: #003087; }
-.plan .btn[data-buy-paypal]:focus-visible { outline: 3px solid #0070e0; outline-offset: 4px; }
-.plan .btn[data-buy-paypal]:disabled { background: #ffc439; color: #003087; opacity: .55; cursor: not-allowed; }
-/* Match PayPal's standard gold checkout button: "Pay with" + the PayPal wordmark. */
-.plan .paypal-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px; border-radius: 6px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 1.05rem; font-weight: 500; letter-spacing: 0; box-shadow: none; }
-.plan .paypal-btn .paypal-btn__label { color: #003087; line-height: 1; }
-.plan .paypal-btn .paypal-btn__logo { display: block; height: 24px; width: auto; }
-.paypal-currency { display: grid; gap: 6px; margin: 12px 0; }
-.paypal-currency[hidden] { display: none; }
-.paypal-currency label { font-size: .9rem; font-weight: 650; }
-.paypal-currency select { width: 100%; min-height: 44px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: var(--surface); font: inherit; }
-.paypal-currency .hint { margin: 0; line-height: 1.4; }
 .plans { align-items: stretch; }
 .plan { padding: 24px; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
 .plan.featured {
@@ -40,23 +5,8 @@
   box-shadow: var(--shadow-sm);
 }
 .plan ul { margin: 6px 0 10px; }
-.plan .hint[id$="Status"] {
-  margin: -4px 0 6px;
-  padding-bottom: 8px;
-  border-bottom: 1px dashed var(--border);
-  line-height: 1.45;
-}
-.plan .hint#indianStatus {
-  border-bottom: 0;
-  padding-bottom: 0;
-  margin-bottom: 0;
-}
-@media (max-width: 600px) {
-  .checkout-steps > li { padding-left: 38px; }
-  .checkout-code-row .btn, .checkout-steps > li > .btn { width: 100%; }
-  .checkout-code-row input { font-size: .7rem; }
-}
-.paypal-currency[hidden], #retryPayPalCurrencies[hidden] { display: none; }
+/* Do not offer checkout consent when reviewing an active subscription. */
+.subscription-dialog .subscription-consent[hidden], #startBasic[hidden], .trial-guide[hidden] { display: none; }
 /* Compact Free / Pro comparison. Keep feature rows at their natural height. */
 .pricing-page { max-width: 1040px; padding-top: 14px; padding-bottom: 36px; }
 .pricing-intro { text-align: center; margin: 8px 0 14px; }
@@ -336,12 +286,10 @@
 #cancelSubscriptionStatus:not(:empty) { margin: 12px 0; }
 .dialog-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text); font-size: 1.5rem; cursor: pointer; }
 #checkoutStatus { margin: 12px 0 0; }
-.pack-alternative { margin: 20px 0; padding: 16px 20px; }
-.pack-alternative summary, .pricing-details summary { cursor: pointer; font-size: .85rem; line-height: 1.6; }
-.pack-alternative summary span { color: var(--text-dim); }
-.pack-content { padding-top: 18px; display: grid; gap: 12px; }
-.pack-content h2 { font-size: 1.1rem; }
-.pack-content p { line-height: 1.6; }
+.pricing-details summary { cursor: pointer; font-size: .85rem; line-height: 1.6; }
+#priorPayment input { max-width: 100%; width: 24rem; font: inherit; padding: .5rem; }
+#priorPayment > * { margin-top: .5rem; }
+#payNote:empty { display: none; }
 .pricing-details { margin: 16px 0; }
 .pricing-details > p { margin-top: 12px; }
 .billing-switch button:focus-visible, .provider-btn:focus-visible, .dialog-close:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
@@ -632,9 +580,9 @@ body.pricing-monochrome {
 
 .pricing-monochrome .plans-v2 .price { display: flex; flex-wrap: wrap; align-items: baseline; margin-top: 16px; font-size: 2.65rem; font-weight: 650; letter-spacing: -.045em; line-height: 1.05; color: #fff; }
 .pricing-monochrome .plans-v2 .price small { margin-left: 6px; font-size: .86rem; font-weight: 500; letter-spacing: 0; color: #ffffff99; }
-.pricing-monochrome .plans-v2 .price-anchor { align-self: center; margin-right: 8px; font-size: 1.1rem; font-weight: 500; color: #ffffff6e; text-decoration: line-through; }
+.pricing-monochrome .plans-v2 .price-anchor { align-self: center; margin-right: 8px; font-size: 1.1rem; font-weight: 500; color: #ffffffb3; text-decoration: line-through; }
 .pricing-monochrome .plans-v2 .price-discount { margin-left: 10px; }
-.pricing-monochrome .plans-v2 .price-caption { min-height: 1.1em; margin-top: 5px; font-size: .74rem; color: #ffffff8c; }
+.pricing-monochrome .plans-v2 .price-caption { min-height: 1.1em; margin-top: 5px; font-size: .8rem; color: #ffffffcf; }
 
 /* One pill per card, like a single clear call to action. */
 .pricing-monochrome .plans-v2 .plan-actions { margin-top: 16px; }
@@ -670,7 +618,7 @@ body.pricing-monochrome {
 .pricing-monochrome .plans-v2 .provider-buttons[data-region="intl"] .via-razorpay,
 .pricing-monochrome .plans-v2 .provider-buttons[data-region="in"] .via-paypal { display: none; }
 .pricing-monochrome .plans-v2 .region-switch { margin-top: 3px; font-size: .72rem; color: #ffffff80; }
-.pricing-monochrome .plans-v2 .region-switch .link-btn { color: #fff; }
+.pricing-monochrome .plans-v2 .region-switch .link-btn { color: #fff; min-height: 26px; }
 
 /* What's included. */
 .pricing-monochrome .plans-v2 .plan-includes { display: flex; align-items: center; gap: 7px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid #ffffff1f; font-size: .84rem; font-weight: 650; color: #fff; }
@@ -691,6 +639,13 @@ body.pricing-monochrome {
 
 @media (max-width: 640px) {
   .pricing-monochrome .plans-v2 { grid-template-columns: 1fr; gap: 14px; }
+  .pricing-monochrome .billing-switch button { min-height: 44px; padding: 5px 2px; }
+  .pricing-monochrome .plans-v2 .region-switch .link-btn { min-height: 44px; }
+  .pricing-monochrome .plans-v2 .plan-footnote, .pricing-monochrome .plans-v2 .region-switch { font-size: .82rem; color: #ffffffbf; }
+  .pricing-monochrome .plans-v2 .price-caption { font-size: .86rem; }
+  .pricing-monochrome .plans-v2 .price { row-gap: 6px; }
+  .pricing-monochrome .plans-v2 .price-discount { margin-left: 0; }
+  .pricing-monochrome .subscription-dialog { max-height: 90dvh; overflow-y: auto; }
   .pricing-monochrome .plans-v2 .plan { padding: 18px 16px 16px; }
   .pricing-monochrome .plans-v2 .plan-top h2 { font-size: 1.5rem; }
   .pricing-monochrome .plans-v2 .price { margin-top: 12px; font-size: 2.3rem; }

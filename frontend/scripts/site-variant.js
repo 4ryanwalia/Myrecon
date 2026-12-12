@@ -19,7 +19,12 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { addEditorialLinks } = require('./site-variants/myosint/editorial-links');
+const { addEditorialLinks, editorialDates } = require('./site-variants/myosint/editorial-links');
+
+// Keep published research evidence byte-for-byte reproducible across brands.
+const historicalData = new Set(['/data/benchmarks.json', '/data/username-benchmark.json',
+  '/data/benchmark-evidence/recorded-inputs.json']);
+const revisions = { '/': '2026-12-12', '/pricing': '2026-12-12', ...editorialDates };
 
 const ROOT = path.resolve(__dirname, '..');
 const VARIANT = (process.env.SITE_VARIANT || '').trim().toLowerCase();
@@ -125,6 +130,7 @@ function main() {
   for (const f of [...all]) {
     const ext = path.extname(f).toLowerCase();
     if (!TEXT_EXT.has(ext)) continue;
+    if (historicalData.has(f) || f.startsWith('/assets/downloads/username-controls-2026-11-01/')) continue;
     if (f.startsWith('/assets/vendor/') || f.startsWith('/assets/optimized/')) continue;
     const full = path.join(ROOT, f.slice(1));
     let text = fs.readFileSync(full, 'utf8');
@@ -132,13 +138,28 @@ function main() {
 
     if (ext === '.html') {
       if (VARIANT === 'myosint') text = addEditorialLinks(text, f);
+      // Secret inputs deliberately reject tool hashes. Point to the actual tab.
+      text = text.replaceAll('href="/#tool=password"', 'href="/#tab-password"');
       text = pruneHtmlLinks(text, isRemovedUrl, stats);
       if (f === '/blog/index.html') text = pruneBlogIndex(text, isRemovedUrl);
+      // Reserve the above-the-fold form while the custom element upgrades.
+      if (text.includes('<username-search-input ')) {
+        text = text.replace('</head>', '<style>username-search-input:not(:defined){display:block;min-height:11rem}' +
+          '@media(max-width:540px){username-search-input:not(:defined){min-height:15rem}' +
+          'username-search-input[tool="email"]:not(:defined){min-height:17rem}}</style>\n</head>');
+      }
       if (MOBILE_PAGES.has(f)) {
         text = text.replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-mobile.css">\n</head>');
       }
     }
     if (ext === '.xml') text = pruneXml(text, isRemovedUrl);
+    if (f.startsWith('/sitemap') && ext === '.xml') {
+      text = text.replace(/(<url>\s*<loc>([^<]+)<\/loc>)(?:<lastmod>([^<]+)<\/lastmod>)?/g,
+        (entry, location, url, previous) => {
+          const revised = revisions[new URL(url).pathname];
+          return revised && (!previous || revised > previous) ? location + '<lastmod>' + revised + '</lastmod>' : entry;
+        });
+    }
     if (ext === '.js' || ext === '.mjs') {
       // Links inside script templates: keep the words, drop the dead link.
       text = text.replace(/<a\b[^>]*?\bhref=(["'])([^"'$`]*)\1[^>]*>((?:(?!<\/a>)[^`])*)<\/a>/g,
@@ -194,6 +215,7 @@ function main() {
   for (const filename of ['myosint-social-2026-12.png', 'og-image-2026-12.png']) {
     fs.copyFileSync(path.join(variantAssets, 'social.png'), path.join(ROOT, 'assets/img', filename));
   }
+  fs.copyFileSync(path.join(variantAssets, 'home.css'), path.join(ROOT, 'assets/css/myosint-home.css'));
   fs.copyFileSync(path.join(variantAssets, 'mobile.css'), path.join(ROOT, 'assets/css/myosint-mobile.css'));
   fs.copyFileSync(path.join(variantAssets, 'favicon.ico'), path.join(ROOT, 'favicon.ico'));
 
@@ -206,7 +228,9 @@ function main() {
       if (!fs.existsSync(file)) return '';
       const body = fs.readFileSync(file, 'utf8');
       if (/<urlset/.test(body) && !/<url>/.test(body)) { fs.rmSync(file); return ''; }
-      return block;
+      const latest = [...body.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]).sort().at(-1);
+      const clean = block.replace(/<lastmod>[^<]+<\/lastmod>/, '');
+      return latest ? clean.replace('</loc>', '</loc><lastmod>' + latest + '</lastmod>') : clean;
     });
     fs.writeFileSync(indexPath, idx, 'utf8');
   }
@@ -220,9 +244,9 @@ const myosintAliases = ['MyOSINT App', 'My OSINT App'];
 const androidStoreName = 'OSINT: Deep Username Search';
 const myosintIdentity = {
   '/index.html': {
-    title: 'MyOSINT | Official Website and Username Search',
-    description: 'MyOSINTApp.com is the official website for MyOSINT. Search public usernames, check email breaches and explore your digital footprint on the web or Android.',
-    introduction: 'MyOSINTApp.com is the official website for MyOSINT. Search public usernames across 560+ supported platforms, check email breaches, domains and IPs, or <a href="/app.html">get the MyOSINT Android app</a>.',
+    title: 'Free OSINT Tools & Username Search | MyOSINT',
+    description: 'Search usernames across 100 platforms without signing up or 560+ with a free account. Check email breaches and review your digital footprint with MyOSINT.',
+    introduction: 'Search your username or check your email for breaches. Try 100 platforms without signing up, or search 560+ with a free account.',
   },
   '/app.html': {
     title: 'MyOSINT App for Android | Official Download',
@@ -254,12 +278,36 @@ function applyMyosintIdentity(html, page) {
   const identity = myosintIdentity[page];
   if (!identity) return html;
 
+  if (page === '/index.html') {
+    html = html
+      .replace(/<h1 class="hero-rotating-title"[\s\S]*?(?=<p class="lead" data-site-identity>)/,
+        '<p class="eyebrow">Free OSINT tools</p>\n' +
+        '          <h1 data-ink-exclude>Discover your <span>digital footprint.</span></h1>\n          ')
+      .replace('home-hero-retro.css', 'myosint-home.css')
+      .replace('<link rel="stylesheet" href="/assets/css/fonts.css">',
+        '<link rel="preload" href="/assets/fonts/jetbrainsmono-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2" as="font" type="font/woff2" crossorigin>\n$&')
+      .replace(/\s*<script data-pointer-effect data-src="[^"]*hero-handwriting[^"]*"><\/script>/, '')
+      .replace("if (!matchMedia('(hover: none) and (pointer: coarse)').matches)",
+        "if (!matchMedia('(hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce)').matches)")
+      .replaceAll('MyOSINT: investigate any digital footprint', 'MyOSINT username search and public footprint tools')
+      .replace('aria-label="Search target" placeholder="Enter a target…"',
+        'aria-label="Username or profile link" placeholder="Username or profile link" aria-describedby="panelSub"')
+      .replace('id="runBtn" type="button">Investigate', 'id="runBtn" type="button" data-quick-label="Search free">Search free')
+      .replace('id="panelSub"></div>', 'id="panelSub">Check public profiles. A matching username alone cannot confirm identity.</div>')
+      .replace('id="scopeNote"></span>',
+        'id="scopeNote">Guests can run 5 free Quick scans a day across 100 platforms, with 2 result cards shown in full. No sign-up required.</span>')
+      .replace('A username checker for your public digital footprint', 'How to read a username match')
+      .replace('Explore a sample investigation', 'See a sample search')
+      .replace('Use the <a href="/free-osint-tool.html">free OSINT tools</a>',
+        'Use the <a href="/free-osint-tool.html">tool selection guide</a>');
+  }
+  const htmlTitle = identity.title.replaceAll('&', '&amp;');
   return html
-    .replace(/<title>[^<]*<\/title>/, `<title>${identity.title}</title>`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${htmlTitle}</title>`)
     .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g,
       `$1${identity.description}"`)
     .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*"/g,
-      `$1${identity.title}"`)
+      `$1${htmlTitle}"`)
     .replace(/(<p\b[^>]*\bdata-site-identity[^>]*>)[\s\S]*?<\/p>/,
       `$1${identity.introduction}</p>`)
     .replace(/(<script\b[^>]*\btype="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (full, open, value, close) => {
@@ -267,7 +315,12 @@ function applyMyosintIdentity(html, page) {
       let changed = false;
       for (const node of data['@graph'] || [data]) {
         const type = node['@type'];
-        if (type === 'WebSite') {
+        if (type === 'WebApplication' && page === '/index.html') {
+          node.description = identity.description;
+          node.featureList[0] = 'Quick username search across 100 platforms as a guest or Standard across 560+ with a free account';
+          node.offers.name = 'Free';
+          node.offers.url = new URL('/pricing', myosintHomepage).href;
+        } else if (type === 'WebSite') {
           node.alternateName = [...myosintAliases, 'myosintapp.com'];
         } else if (type === 'Organization') {
           node.alternateName = [...myosintAliases, 'MyRecon'];
@@ -279,6 +332,7 @@ function applyMyosintIdentity(html, page) {
         } else if (type === 'WebPage' || type === 'AboutPage') {
           node.name = identity.title;
           node.description = identity.description;
+          if (page === '/index.html') node.dateModified = revisions['/'];
           if (type === 'AboutPage') node.publisher = { '@id': `${myosintHomepage}#organization` };
         } else {
           continue;

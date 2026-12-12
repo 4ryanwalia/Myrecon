@@ -644,6 +644,7 @@
       // during a guest run must never turn that run into a private stream.
       const authHeaders = uid && A ? await A.authHeaders() : {};
       if (uid && accountState().user?.uid !== uid) throw new Error("Your account changed. Run a new search with your current account.");
+      window.MyReconAnalytics?.scanStart?.("deepsearch", null, !!uid);
       const res = await fetch(CFG.apiBase + "/api/investigate/stream", {
         method: "POST", headers: { "Content-Type": "application/json", ...authHeaders },
         body: JSON.stringify(requestBody || { query }), signal: controller.signal,

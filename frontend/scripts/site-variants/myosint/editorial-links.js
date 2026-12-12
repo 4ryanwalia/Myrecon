@@ -1,9 +1,24 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { improveLanding } = require('./landing-pages');
 const fragment = name => fs.readFileSync(path.join(__dirname, name + '.html'), 'utf8');
 const tutorial = '/guides/verify-osint-account-matches';
 const interactive = new Set(['/blog/find-forgotten-accounts-you-own.html', '/blog/what-to-do-after-data-breach.html']);
 const styled = new Set([...interactive, tutorial + '.html', '/blog/breach-check-no-results-meaning.html', '/blog/breach-date-vs-disclosure-date.html']);
+
+// Substantive revisions only. Use the same date for visible copy, schema and sitemap.
+const editorialDates = {
+  '/blog/best-free-osint-tools-for-investigators.html': '2026-12-12',
+  '/blog/username-search-benchmark-research.html': '2026-12-12',
+  '/blog/username-search-controlled-study-2026.html': '2026-12-12',
+  '/digital-footprint-checker.html': '2026-12-12',
+  '/footprint': '2026-12-12',
+  '/free-osint-tool.html': '2026-12-12',
+  '/guides/username-osint-search.html': '2026-12-12',
+  '/reverse-username-lookup.html': '2026-12-12',
+  '/username-checker.html': '2026-12-12',
+  '/username-sweep-vs-deep-search.html': '2026-12-12',
+};
 
 const contextualLinks = {
   '/blog/free-osint-tools-for-beginners.html': {
@@ -61,7 +76,9 @@ const contextualLinks = {
 };
 
 function addEditorialLinks(html, file) {
-  if (file === '/index.html' || file === '/free-osint-tool.html') {
+  const route = file === '/assets/footprint/index.html' ? '/footprint' : file;
+  if (editorialDates[route]) html = improveLanding(html, route, editorialDates[route]);
+  if (file === '/index.html') {
     return html.replaceAll('href="/blog/find-your-own-old-accounts.html"', 'href="/blog/find-forgotten-accounts-you-own.html"');
   }
   if (styled.has(file)) {
@@ -80,4 +97,32 @@ function addEditorialLinks(html, file) {
   return html.replace(heading, match => match + '\n<p>' + link.paragraph + '</p>');
 }
 
-module.exports = { addEditorialLinks };
+// Group existing editorial categories by the next question a reader could ask.
+// Never fill a related-article slot with an unrelated story to reach a quota.
+const paths = [
+  [['Link safety'], '/link-checker.html', 'Review a suspicious link'],
+  [['Breach checks', 'Breach evidence and account checks', 'Breach response', 'Recent breach and incident updates', 'Email security'], '/guides/check-email-data-breach.html', 'Check your email for known breaches'],
+  [['Account security', 'Account safety'], '/guides/see-devices-signed-in-to-your-account.html', 'Review devices signed in to your account'],
+  [['Online safety', 'Instagram safety'], '/guides/verify-osint-account-matches', 'Check what a profile match can establish'],
+  [['Account cleanup', 'Self-audit'], '/footprint', 'Review accounts tied to an old username'],
+  [['Digital footprint', 'Privacy Audit', 'Privacy', 'Personal Security', 'Account privacy'], '/digital-footprint-checker.html', 'Review your own digital footprint'],
+  [['Media & Geo OSINT', 'Photo privacy'], '/exif-viewer.html', 'Check a photo before sharing it'],
+  [['Domain checks', 'DNS lookup', 'Infrastructure OSINT'], '/dns-lookup.html', 'Review the DNS records for your domain'],
+  [['Research'], '/research/', 'Find dataset citations and pinned downloads'],
+  [['OSINT Methodology', 'Research workflows'], '/templates/osint-investigation-report-template.html', 'See how to document evidence and uncertainty'],
+  [['OSINT tools', 'OSINT Tools', 'OSINT beginners'], '/free-osint-tool.html', 'Choose a privacy tool by task'],
+  [['Username search', 'Tool comparisons', 'Social media search', 'Social OSINT', 'Instagram search', 'Social media OSINT', 'Public profiles'], '/username-checker.html', 'Review your own username'],
+];
+const byCategory = new Map(paths.flatMap(group => group[0].map(name => [name, group])));
+
+function articleNavigation(article, alternatives) {
+  const group = byCategory.get(article.category);
+  const [, href, label] = group || [[], '/guides/', 'Explore the guides'];
+  const relevant = alternatives.filter(item => item.category === article.category || (group && byCategory.get(item.category) === group));
+  return {
+    related: relevant.slice(0, 3),
+    next: `<a href="${href}">${label}</a>`,
+  };
+}
+
+module.exports = { addEditorialLinks, editorialDates, articleNavigation };

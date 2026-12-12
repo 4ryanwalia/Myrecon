@@ -11,6 +11,13 @@ test('pricing switches periods and providers, requires fresh consent, and fits r
   try {
     const page = await browser.newPage({viewport:{width:1366,height:900}});
     const errors = []; const creations = []; const cancellations = []; let currentSubscription = null;
+    await page.addInitScript(() => {
+      window.funnel = [];
+      window.MyReconAnalytics = {
+        trialOfferView: () => window.funnel.push('offer'),
+        subscriptionStep: step => window.funnel.push(step),
+      };
+    });
     // One checkout is shown per visitor; this flips between PayPal (intl) and Razorpay (in).
     const useRegion = async (region) => {
       if (await page.locator('.provider-buttons').getAttribute('data-region') !== region) await page.locator('#regionSwitch').click();
@@ -51,6 +58,8 @@ test('pricing switches periods and providers, requires fresh consent, and fits r
     assert.equal(await page.locator('[data-subscribe="razorpay"]').isVisible(), false);
     assert.match(await page.locator('[data-subscribe="paypal"]').innerText(), /Try Pro free for 7 days/);
     assert.equal(await page.locator('#proPrice').innerText(), '$3.99');
+    assert.deepEqual(await page.evaluate(()=>window.funnel), ['offer']);
+    assert.match(await page.locator('#proPriceCaption').innerText(), /US\$19\.99\/year .*US\$1\.67\/month/);
     assert.equal(await page.locator('.plans > section').count(),2);
     assert.equal(await page.locator('select').count(),0);
     assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(0, 0, 0)');
@@ -72,6 +81,7 @@ test('pricing switches periods and providers, requires fresh consent, and fits r
     assert.ok(await page.locator('.plan .provider-btn').first().evaluate(el=>el.getBoundingClientRect().height) >= 44);
     await page.locator('[data-billing="yearly"]').click();
     assert.equal(await page.locator('#proPrice').innerText(),'$19.99');
+    assert.match(await page.locator('#proPriceCaption').innerText(), /US\$1\.67\/month .*US\$19\.99 billed annually/);
     // Yearly saving is measured against 12 monthly payments (12 x $3.99 = $47.88).
     assert.equal(await page.locator('#proAnchor').innerText(),'$47.88');
     assert.equal(await page.locator('#proDiscount').innerText(),'58% OFF');
@@ -91,10 +101,12 @@ test('pricing switches periods and providers, requires fresh consent, and fits r
     assert.equal(await page.locator('#proPrice').innerText(), '₹1,999');
     assert.equal(await page.locator('#proAnchor').innerText(), '₹3,588');
     assert.equal(await page.locator('#yearlyBadge').innerText(), '44% OFF');
+    assert.match(await page.locator('#proPriceCaption').innerText(), /₹167\/month .*₹1,999 billed annually/);
     assert.match(await page.locator('#trialSummary').innerText(), /₹1,999\/year/);
     assert.equal(await page.locator('[data-subscribe="razorpay"]').isEnabled(),true);
     await page.locator('[data-subscribe="razorpay"]').click();
     assert.equal(await page.locator('#basicPlan').inputValue(),'inr_yearly');
+    assert.equal(await page.evaluate(()=>window.funnel.at(-1)), 'checkout_review');
     assert.match(await page.locator('#basicTerms').innerText(),/₹1,999\/year/);
     await page.keyboard.press('Escape');
     await useRegion('intl');
@@ -117,7 +129,7 @@ test('pricing switches periods and providers, requires fresh consent, and fits r
     await page.waitForFunction(()=>document.querySelector('#checkoutStatus').textContent.includes('Test checkout stopped'));
     assert.equal(creations[1].plan,'inr_monthly');
     await page.locator('#closeSubscription').click();
-    for (const width of [320,390,768,1366]) {
+    for (const width of [320,360,375,390,414,768,1024,1280,1366,1440,1920]) {
       await page.setViewportSize({width,height:900});
       for (const theme of ['light','dark']) {
         await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
@@ -158,6 +170,11 @@ test('pricing switches periods and providers, requires fresh consent, and fits r
     await page.reload();
     await page.locator('[data-subscribe="paypal"]').click();
     assert.match(await page.locator('#checkoutStatus').innerText(), /already have a Razorpay/);
+    assert.deepEqual(await page.evaluate(()=>window.funnel), [], 'Managing active access is outside the checkout funnel');
+    assert.match(await page.locator('#checkoutProvider').innerText(), /Razorpay .*₹299\/month/);
+    assert.doesNotMatch(await page.locator('#basicTerms').innerText(), /starting today/);
+    assert.equal(await page.locator('#startBasic').isVisible(), false);
+    assert.equal(await page.locator('#basicConsent').isVisible(), false);
     assert.equal(await page.locator('#startBasic').isDisabled(),true);
     await page.locator('#checkoutManage').click();
     assert.equal(await page.locator('#subscriptionDialog').isVisible(),false);

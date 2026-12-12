@@ -130,6 +130,7 @@
   function signIn() {
     if (devMode) return Promise.resolve();
     if (!enabled) return Promise.reject(new Error("Sign-in is not available yet."));
+    window.MyReconAnalytics?.signUpStart?.();
     if (mod && auth) {
       return mod.signInWithPopup(auth, provider()).then((cred) => {
         // Set now rather than waiting for onAuthStateChanged, so a scan the
@@ -156,6 +157,7 @@
   async function signInRedirect() {
     if (devMode) return;
     if (!enabled) throw new Error("Sign-in is not available yet.");
+    window.MyReconAnalytics?.signUpStart?.();
     if (!mod || !auth) await load();
     if (!mod || !auth) throw new Error("Sign-in could not load. Check your connection.");
     return mod.signInWithRedirect(auth, provider());

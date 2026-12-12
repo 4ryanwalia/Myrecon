@@ -2,10 +2,9 @@
 
 Guests retain their daily free allowance for Quick scans across 100 platforms.
 Free accounts get five standard/full username scans per UTC day, shared
-with quick scans. Accounts that bought the INR 99 pack get unlimited
-standard scans, even after all ten Extended credits have been used.
-The only new purchase is an Extended Scan Pack: INR 99 for ten 3,000+
-platform scans, with no expiry or renewal. Packs add credits at
+with quick scans. New paid access uses recurring Pro subscriptions.
+Previously granted packs retain unlimited standard scans after all Extended
+credits have been spent. Late, verified payments still add credits at
 /web/users/<uid>/extended/scans_left. Existing weekly/monthly passes keep
 their remaining Extended scans and original expiry in the legacy pro record.
 
@@ -13,8 +12,7 @@ Extended credits are spent transactionally when an uncached scan starts,
 and restored to the same allowance if its pipeline fails. A cached result
 requires a credit to be available but does not spend it. Paid order markers
 and credits are written in one transaction so verification and webhooks can
-arrive in either order without double grants. Only new order creation uses
-PLANS; settlement also accepts LEGACY_PLANS for previously created orders.
+arrive in either order without double grants. Only historical orders use the legacy catalogs.
 """
 
 import datetime as _dt
@@ -31,14 +29,12 @@ from modules.sweep import TOTAL as FULL_PLATFORMS  # noqa: E402
 from modules.sweep import EXTENDED_TOTAL as EXTENDED_PLATFORMS  # noqa: E402
 GUEST_SCANS_PER_DAY = config.GUEST_SCANS_PER_DAY
 FREE_STANDARD_SCANS_PER_DAY = 5
-PLANS = {
+# Historical settlement only. These are never public offers.
+LEGACY_PACKS = {
     "extended": {"id": "extended", "label": "Extended Scan Pack", "price_inr": 99,
                  "days": None, "full_scans": None, "extended_scans": 10,
                  "standard_scans_unlimited": True, "deep_search_enabled": True},
 }
-
-# Previously sold passes remain valid, including orders paid during rollout.
-# They cannot be purchased again through the order endpoint.
 LEGACY_PLANS = {
     "weekly": {"id": "weekly", "label": "Pro Weekly", "price_inr": 99,
                "days": 7, "full_scans": 10, "extended_scans": 2},
@@ -322,7 +318,7 @@ def grant_pass(uid: str, plan_id: str, payment_ref: str) -> bool:
     marked as processed before its scans were granted. Returns True when the
     pass is active for this order, including a retry after a successful grant.
     """
-    plan = (PLANS | LEGACY_PLANS)[plan_id]
+    plan = (LEGACY_PACKS | LEGACY_PLANS)[plan_id]
     ref_key = hashlib.sha256(payment_ref.encode()).hexdigest()[:40]
     payment_path = f"web/payments/{ref_key}"
     if store.get(payment_path) is not None:
@@ -341,7 +337,7 @@ def grant_pass(uid: str, plan_id: str, payment_ref: str) -> bool:
             return cur
 
         now = _now_ms()
-        if plan_id in PLANS:
+        if plan_id in LEGACY_PACKS:
             pack = cur.setdefault("extended", {})
             pack["scans_left"] = int(pack.get("scans_left", 0)) + plan["extended_scans"]
         else:

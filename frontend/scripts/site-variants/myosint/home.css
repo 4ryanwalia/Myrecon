@@ -1,0 +1,80 @@
+/* Bundled in place of the rotating headline stylesheet for MyOSINT. */
+.home-page .hero-copy .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  margin: 0 0 14px;
+  color: var(--text-dim);
+  font: 600 .76rem/1.4 var(--mono);
+  letter-spacing: .13em;
+}
+.home-page .hero-copy .eyebrow::before {
+  content: "";
+  width: .55em;
+  height: .55em;
+  background: #51cf97;
+  border-radius: 50%;
+}
+.home-page .hero-copy h1 {
+  margin: 0;
+  font: 600 clamp(2.15rem,4.4vw,4.4rem)/1.1 var(--mono);
+  letter-spacing: -.065em;
+}
+.home-page .hero-copy h1 span {
+  display: block;
+  color: #ef8fa9;
+}
+[data-theme="light"] .home-page .hero-copy h1 span { color: #820428; }
+.home-page .hero-copy .lead {
+  max-width: 58ch;
+  font-size: clamp(.95rem,1.2vw,1.1rem);
+  margin-block: 16px 8px;
+  line-height: 1.55;
+}
+.home-page .hero-copy .home-video-link { display: inline-flex; align-items: center; min-height: 36px; }
+.home-page .hero-tool :is(.tab,.btn,.input,.scope-opt,.example):focus-visible,
+.home-page .hero-tool .scope-opt:has(input:focus-visible) {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+.home-page .hero-tool #runBtn { background: #a00a38; color: #fff; min-height: 48px; }
+.home-page .hero-tool #runBtn:hover { background: #be1649; }
+.home-page .hero-tool #queryInput { font-size: 1rem; }
+.home-page #toolPanel { text-align: left; }
+/* Leave space for the example chips until the tool script binds the controls. */
+.home-page .hero-tool:has(#tab-username[aria-selected="true"]) #examples:empty {
+  display: block;
+  min-height: 48px;
+}
+@media (max-width: 700px) {
+  .home-page .hero { padding-top: 20px; }
+  .home-page .hero-grid { row-gap: 14px; }
+  .home-page .hero-copy .eyebrow { margin-bottom: 8px; }
+  .home-page .hero-copy h1 { font-size: clamp(1.7rem,8vw,2.85rem); }
+  .home-page .hero-copy .lead { margin: 12px auto 2px; font-size: .925rem; }
+  .home-page .hero-tool .tool-tabs { grid-template-columns: repeat(12,minmax(0,1fr)); }
+  .home-page .hero-tool .tab { grid-column: span 4; padding: 5px 0; font-size: .75rem; min-height: 44px; }
+  .home-page .hero-tool .tab:nth-child(n+4) { grid-column: span 3; }
+  .home-page .hero-tool .tab .tab-ico { display: none; }
+  .home-page .hero-tool .panel { padding: 14px 12px; }
+  .home-page .hero-tool .field-row { gap: 8px; }
+  .home-page .hero-tool .input { min-height: 48px; padding-block: 12px; }
+}
+@media (max-width: 360px) {
+  body.home-page .hero { padding-top: 12px; }
+  body.home-page .hero-grid { row-gap: 8px; }
+  .home-page .hero-copy .lead { font-size: .875rem; line-height: 1.42; margin-top: 8px; }
+  .home-page .hero-copy .home-video-link { min-height: 30px; margin-top: 0; }
+  .home-page .hero-tool .panel { padding-block: 10px; }
+  .home-page .hero-tool .tab { font-size: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page .hero *, .home-page .hero *::before, .home-page .hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .home-page .hero-copy h1 span { color: CanvasText; }
+  .home-page .hero-tool #runBtn { border: 1px solid ButtonText; }
+}
