@@ -1,5 +1,17 @@
 const { atlas, esc, paras, link, links, groupUrl, articleUrl, groups, labels, tool, directory, table } = require('./shared');
 
+const { reviewPage, review, study } = require('./outbound');
+const specificActions = {
+  'unexpected-password-reset-email': {
+    target:'/guides/see-devices-signed-in-to-your-account.html', action:'Review signed-in devices',
+    reason:'Open your account separately and check which sessions you recognize.',
+  },
+  'unexpected-shared-document-invitation': {
+    target:'/field/privacy.html', action:'Review sharing settings',
+    reason:'For files you own, check who still has access to the original link.',
+  },
+};
+
 const outlines = {
   verification: {
     title: 'How to fact-check AI answers and Deep Search citations',
@@ -19,7 +31,7 @@ const outlines = {
     title: 'How to verify a suspicious message or identity theft alert',
     description: 'Choose the message or account activity you saw. Get official US reporting links, a verification checklist and an example for each situation.',
     intro: 'Put the message aside. Check the claim through a channel you already use, such as a billing portal you bookmarked or the official number on a statement. Pick the situation that fits what happened.',
-    parts: [['Delivery, toll and job messages', 4], ['Calls and urgent requests', 7], ['Payments and transactions', 11], ['When someone uses your identity', 15]],
+    parts: [['Delivery, toll and job messages', 4], ['Calls and urgent requests', 7], ['Payments and transactions', 11], ['When someone uses your identity', 15], ['Unwanted texts, invitations and account messages', 18]],
     queries: ['how to verify a suspicious text message', 'what to do if someone uses my identity', 'where to report different types of scams in the US'],
   },
 };
@@ -61,7 +73,7 @@ function fieldPages(titles) {
             ${steps.join('\n')}${example}${extra}
             <h2 id="sources">Sources and further reading</h2>${links(item.sources)}
             <h2>Related questions</h2>${links([...list,...related])}`,
-          cta: { target, action, reason },
+          cta: specificActions[item.slug] || { target, action, reason },
         });
       }
       start = end;
@@ -71,8 +83,10 @@ function fieldPages(titles) {
       ? `<h2>Research the numbers</h2><p>${link(atlas, 'Compare reported losses across US states')} for 12 IC3 categories. These figures provide context for reporting and cannot tell you if a particular message is genuine.</p>`
       : key === 'verification' ? `<h2>Try it on a real source</h2><p>Use the ${link(atlas, 'two-year US crime report comparison')} to reproduce one calculation, or follow the ${link('/guides/verify-osint-account-matches','original Deep Search verification walkthrough')}.</p>`
       : `<h2>Track what changed</h2><p>${link('/templates/digital-footprint-audit-template.html','Download a digital footprint worksheet')} to record which links you checked and what remains visible.</p>`;
+    if (key === 'fraud') landing.body += `<h2>Checking your own website?</h2><p>If you run a site, ${link(review,'review a list of incoming or outgoing links')} to identify repeated placements and choose which pages to check manually.</p>`;
+    if (key === 'verification') landing.body += `<p>See how ${link(study, 'counting citations by URL, path or host')} changes the number of apparent sources on 328 real pages.</p>`;
     pages.push({ ...landing, cta: { target, action, reason } });
   }
-  return pages;
+  return [...pages,reviewPage()];
 }
 module.exports = { fieldPages };

@@ -2,7 +2,8 @@
 // warning signs it can see in the address itself (hidden destinations,
 // lookalike brand names, shorteners, raw IP hosts, risky downloads, redirect
 // parameters). The full link never leaves the page. Only the domain name is
-// sent, to MyRecon's own WHOIS endpoint, to read the registration date.
+// sent to the site's WHOIS endpoint to read the registration date. On
+// data-local-first pages, this happens only on explicit request.
 // Reputation lookups (VirusTotal, Google Safe Browsing, URLhaus) are links the
 // visitor chooses to open; nothing is sent to them automatically.
 // The registrable domain is approximated (last two labels, or three under a
@@ -180,6 +181,7 @@
   const input = doc.getElementById('link-input');
   const out = doc.getElementById('link-result');
   const sample = doc.getElementById('link-sample');
+  const localFirst = form.hasAttribute('data-local-first');
   const host = root.location.hostname;
   const configured = typeof root.MYRECON_API_BASE === 'string' ? root.MYRECON_API_BASE : '';
   const apiBase = configured || (/^(localhost|127\.0\.0\.1)$/.test(host) ? 'http://localhost:5000' : 'https://myrecon.onrender.com');
@@ -187,7 +189,7 @@
   const item = (f) => '<li class="hdr-flag hdr-' + (f.level === 'info' ? 'warn' : f.level) + '"><strong>' + esc(f.title) + '</strong><br>' + esc(f.detail) + '</li>';
   let seq = 0;
 
-  function render(r, ageItem, ageNote) {
+  function render(r, ageItem, ageNote, offerLookup = false) {
     if (r.error) { out.innerHTML = '<p class="hdr-flag hdr-warn" role="alert">' + esc(r.error) + '</p>'; return; }
     const all = ageItem ? r.flags.concat(ageItem) : r.flags;
     const v = verdict(all);
@@ -199,18 +201,30 @@
       + '<li><a href="/whois-lookup.html">Full WHOIS record</a> and <a href="/dns-lookup.html">DNS records</a> for ' + esc(r.domain) + '</li></ul>' : '';
     out.innerHTML = '<section class="hdr-report" aria-label="Link check result">'
       + '<p class="hdr-flag hdr-' + v.level + '"><strong>' + esc(v.text) + '</strong></p>'
-      + (r.host ? '<dl class="hdr-summary"><dt>Opens</dt><dd>' + esc(r.host) + '</dd><dt>Registered domain</dt><dd>' + esc(r.domain) + '</dd></dl>' : '')
+      + (r.host ? '<dl class="hdr-summary"><dt>' + (localFirst ? 'Starting host' : 'Opens') + '</dt><dd>' + esc(r.host) + '</dd><dt>' + (localFirst ? 'Estimated domain' : 'Registered domain') + '</dt><dd>' + esc(r.domain) + '</dd></dl>' : '')
       + '<h3>What we found</h3>'
       + (all.length ? '<ul class="hdr-flags">' + all.map(item).join('') + '</ul>' : '<p>No warning signs in the address.</p>')
       + (ageNote ? '<p class="discovery-note">' + esc(ageNote) + '</p>' : '')
-      + rep + '</section>';
+      + (offerLookup ? '<button type="button" class="btn btn-ghost" data-age>Check domain age for ' + esc(r.domain) + '</button>' : '')
+      + (localFirst && rep ? '<details><summary>External checks for public links</summary><p>VirusTotal and Google receive the address you entered. URLhaus receives the host. Keep reset links, invitations and account details private.</p>' + rep + '</details>' : rep)
+      + '</section>';
+    if (offerLookup) out.querySelector('[data-age]').addEventListener('click', () => check(input.value, r.domain));
   }
 
-  async function check(value) {
+  async function check(value, requestedDomain) {
     const mine = ++seq;
     const r = analyze(value);
-    render(r, null, r.domain && !/^\d|^\[/.test(r.domain) ? 'Checking when ' + r.domain + ' was registered...' : '');
-    if (r.error || !r.domain || /^\d|^\[/.test(r.domain)) return;
+    if (localFirst && (r.error || !r.domain || isIp(r.host) || r.shared || /(^|\.)(example|localhost|invalid|test)$/.test(r.host))) {
+      render(r, null, r.host ? 'No domain lookup was sent. A registration date would not establish the age of this page.' : '');
+      return;
+    }
+    if (localFirst && requestedDomain !== r.domain) {
+      render(r, null, 'The address check ran in this tab. The optional age check sends only ' + r.domain + ' to our registration service.', true);
+      return;
+    }
+    const skipLookup = r.error || !r.domain || (localFirst ? isIp(r.host) : /^\d|^\[/.test(r.domain));
+    render(r, null, skipLookup ? '' : 'Checking when ' + r.domain + ' was registered...');
+    if (skipLookup) return;
     if (r.shared) { render(r, null, 'The registration date was not checked: ' + r.shared + ' belongs to the hosting service, so its age says nothing about this site.'); return; }
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = controller ? setTimeout(() => controller.abort(), 20000) : null;
@@ -220,6 +234,7 @@
       if (mine !== seq) return;
       if (res.status === 429) { render(r, null, 'Too many lookups right now, so the registration date was skipped. Try again in a minute.'); return; }
       const data = res.ok ? await res.json() : null;
+      if (mine !== seq) return;
       const rec = data && data.cards && (data.cards.find((c) => c && c.kind === 'whois') || {}).data;
       if (rec && rec.found === false) { render(r, { level: 'bad', title: r.domain + ' is not registered', detail: 'A link to a domain that does not exist cannot be a real company page. It may be a typo or a trap that is not live yet.' }, ''); return; }
       const age = rec && ageFlag(rec.created);
@@ -231,5 +246,6 @@
   }
 
   form.addEventListener('submit', (e) => { e.preventDefault(); check(input.value); });
+  if (localFirst) input.addEventListener('input', () => { ++seq; out.textContent = ''; });
   if (sample) sample.addEventListener('click', () => { input.value = sample.dataset.sample; check(input.value); });
 })(typeof window !== 'undefined' ? window : globalThis);

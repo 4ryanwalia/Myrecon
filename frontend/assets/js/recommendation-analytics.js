@@ -180,6 +180,7 @@
     ['/digital-footprint-checker.html', 'footprint_checker'], ['/footprint', 'footprint'],
     ['/email-breach-checker.html', 'email'], ['/reverse-email-lookup.html', 'email'],
     ['/deep-search.html', 'deepsearch'], ['/link-checker.html', 'link_checker'],
+    ['/field/check-website-for-spam-links.html', 'link_list'],
   ]);
   document.addEventListener('click', event => {
     const link = event?.target?.closest?.('a[href]');
@@ -206,6 +207,7 @@
       if (tool) return send('guide_to_tool', { destination: tool });
     }
     const dataset = path === '/data/us-ic3-2024-2025.csv' ? 'us_ic3'
+      : path === '/data/link-inventory-2026-12-12.csv' ? 'link_inventory'
       : path === '/data/us-ic3-2024-2025.json' ? 'us_ic3_json'
       : path === '/data/username-benchmark.json' ? 'benchmark'
       : /^\/assets\/downloads\/username-controls-2026-11-01\/(?:checks\.csv|study\.json|evidence\.zip|controls\.json|SHA256SUMS\.txt)$/.test(path) ? 'controls'

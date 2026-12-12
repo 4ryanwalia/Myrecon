@@ -61,7 +61,7 @@ thead th { background:var(--surface); font-size:.82rem }
 .numbers thead th { vertical-align:bottom; white-space:normal }
 .numbers tbody tr:hover { background:var(--surface) }
 button { cursor:pointer; padding:0; background:none; color:inherit; border:0; font:inherit; text-align:inherit }
-button::after { content:" ↕"; color:var(--accent) }
+.sortable button::after { content:" ↕"; color:var(--accent) }
 [aria-sort=ascending] button::after { content:" ↑" }
 [aria-sort=descending] button::after { content:" ↓" }
 article>.files,article>.jump { display:flex; flex-wrap:wrap; gap:.65rem; margin-block:1.35rem }
@@ -82,6 +82,18 @@ article>.files,article>.jump { display:flex; flex-wrap:wrap; gap:.65rem; margin-
 .inputs label { min-width:0 }
 .inputs input { display:block; width:100%; font:inherit; font-size:1rem; margin-top:.4rem; background:var(--bg); color:var(--ink); border-radius:6px; padding:.5rem; border:1px solid var(--dim) }
 output { display:block; margin-top:1rem; font-weight:650; color:var(--accent) }
+.link-list { max-width:46rem; margin-inline:auto }
+.link-list textarea { display:block; resize:vertical; width:100%; padding:.8rem; font:1rem/1.55 var(--mono); color:var(--ink); background:var(--bg); border-radius:6px; border:1px solid var(--dim); margin-top:.45rem }
+.link-list textarea:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+.link-list .note { margin:.55rem 0 1rem }
+.list-controls { display:flex; flex-wrap:wrap; gap:.65rem }
+.list-controls button { color:var(--ink); padding:.65rem 1rem; font-size:.95rem; border:1px solid var(--line); border-radius:7px; font-weight:600; background:var(--bg) }
+.list-controls button:first-child { color:white; background:var(--button) }
+.list-controls button:hover { border-color:var(--accent) }
+.link-list output:empty { margin:0 }
+.link-list table { font-variant-numeric:tabular-nums; min-width:29rem }
+.link-list th:first-child { width:39% }
+@media print { .link-list { display:none } }
 [hidden] { display:none!important }
 footer { border-top:1px solid var(--line); padding:1rem 0 2.5rem }
 footer nav { margin-top:1rem; gap:.6rem 1.25rem; font-size:.87rem }

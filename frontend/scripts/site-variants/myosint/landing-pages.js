@@ -1,6 +1,31 @@
 // These are the MyOSINT editions of the shared landing pages. The form,
 // result components, access notes and all public fragment IDs stay in place.
+const linkFaq = [
+  ['Can a link spam checker tell me a site is safe?', 'No. This checker looks for warning signs in the address you paste. It cannot read the message, verify the sender or inspect the content of the site. Check important requests through an app or contact you already trust.'],
+  ['Does this checker follow shortened links?', 'No. The report can identify some shorteners and possible forwarding instructions. The final page remains unknown. For a delivery or billing message, open the provider’s app independently.'],
+  ['What happens to the address I paste?', 'The address check runs in this tab. Choosing a registration lookup sends the displayed domain to MyOSINT. Opening a third-party reputation check can share the full address with that service. Keep private links out of those services.'],
+  ['What if I already entered my password?', 'Go straight to the service through your usual app or bookmark. Change the affected password, review signed-in devices and turn on two-factor authentication. If you also shared payment details, contact your bank through its official channel.'],
+  ['Is a new domain proof of a scam?', 'No. A legitimate business can have a new domain and an old domain can change hands. The registration date describes a domain record. It cannot establish when a particular page appeared.'],
+];
+
 const pages = {
+  '/link-checker.html': {
+    title: 'Free Link Spam Checker | Is This Link Safe? | MyOSINT',
+    heading: 'Is this link safe? Free spam link checker',
+    description: 'Check a public link for warning signs without opening it. See the first host, spot possible redirects and choose whether to look up domain age.',
+    intro: 'Paste a public link from a text, email or direct message. MyOSINT reads the address in your browser and shows the first host. It never visits the page or follows redirects. A clean result cannot establish safety.',
+    edit: html => html
+      .replace('id="link-form"', 'id="link-form" data-local-first')
+      .replace('name="link"', 'aria-describedby="link-privacy" autocapitalize="none"')
+      .replace(/<p class="discovery-note">The full link[^<]+<\/p>/, '<p class="discovery-note" id="link-privacy">Keep reset links and personal invitations private. A domain age lookup is optional. External reputation checks can share the full address.</p><noscript>Enable JavaScript for the checker. You can still use the guide below.</noscript>')
+      .replace('<h2 id="what-the-link-checker-looks-for">', '<h2 id="choose-a-check">Which link are you checking?</h2><ul><li><strong>Text about a delivery or unpaid toll.</strong> Check the <a href="/field/usps-address-text.html">USPS message</a> or <a href="/field/unpaid-toll-text.html">toll notice</a> independently. You can also <a href="/field/report-spam-text-7726.html">report a spam text to 7726</a>.</li><li><strong>Private invitation or sign-in message.</strong> Leave the full link out of a public scanner. Review an <a href="/field/unexpected-password-reset-email.html">unexpected password reset</a> or <a href="/field/unexpected-shared-document-invitation.html">Google Drive invitation</a> in the service itself.</li><li><strong>Backlinks or links on your own website.</strong> Use the <a href="/field/check-website-for-spam-links.html">website link review tool</a> to group a whole column by host. See how <a href="/research/counting-external-links.html">repeated links changed our count across 328 pages</a>.</li></ul><h2 id="what-the-link-checker-looks-for">')
+      .replace('The real destination.</strong> Only the part just before the ending decides who runs a site.', 'The starting host.</strong> Check the complete hostname.')
+      .replace('Hidden destinations.</strong> Link shorteners and redirect parameters such as <code>?next=</code> or <code>?url=</code> that bounce you from a trusted site to another one.', 'Possible forwarding.</strong> A shortened address or a second URL in the query can point to a different site. The checker does not follow that route.')
+      .replace(/<p>Use both\. [\s\S]*?<\/p>\s*<p>Neither approach[\s\S]*?<\/p>/, '<p>This tool reads the address. External services such as VirusTotal and Google Safe Browsing provide separate reputation information. Use their checks only for public links you are comfortable sharing. A private link can contain an invitation or a one-time code.</p><p>For example, a text about a delayed order may contain a perfectly ordinary retail address. Even if the address looks familiar, check your order inside the app you normally use. The text may still be asking you to call an unrelated number.</p>')
+      .replace(/<div class="faq">[\s\S]*?<\/div>/, '<div class="faq">'+linkFaq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'</div>')
+      .replace('The domain owner is estimated','The domain name is estimated')
+      .replace('Updated <time datetime="2026-12-10">10 December 2026</time>.', 'Updated <time datetime="2026-12-12">12 December 2026</time>. See the <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">FTC guidance on suspicious messages</a>.'),
+  },
   '/free-osint-tool.html': {
     title: 'Free OSINT Tools by Task for a Privacy Audit | MyOSINT',
     description: 'Choose a free browser tool for your own privacy review. Compare public profile checks, email breach records, photo metadata and domain information.',
@@ -29,9 +54,9 @@ const pages = {
   },
   '/reverse-username-lookup.html': {
     title: 'Free Reverse Username Search by Handle or Profile URL | MyOSINT',
-    description: 'Check your username or profile URL for free. Search 100 sites as a guest, see two full result cards and learn how to verify which profiles belong to you.',
+    description: 'Search 100 sites as a guest and see up to two full results. Check your username or public profile URL for free and verify which accounts belong to you.',
     heading: 'Free reverse username search',
-    intro: 'Enter a username you use or paste your public profile link. A guest search checks 100 sites and shows two full result cards. With a free account you can check 560+ sites. Confirm each match against your own records.',
+    intro: 'Enter a username you use or paste your public profile link. A guest search checks 100 sites and shows up to two full result cards. With a free account you can check 560+ sites. Neither option requires a payment card or a Pro trial. Confirm each match against your own records.',
     edit: html => html.replace('<section id="sample-result">', '<section id="sample-result"><h2 id="review-your-own-results">Which profiles belong on my cleanup list?</h2><p>Imagine the same handle appears twice. An old photo account matches a signup receipt you saved, while a forum page lists a different author. Put the photo account on your list once you confirm access. Leave the forum page out. A third site that could not be checked belongs in a separate recheck list.</p><p>Use the <a href="/templates/digital-footprint-audit-template.html">free audit worksheet</a> to record the profile URL, evidence and next step. If the account is yours, <a href="/field/privacy.html">check which old links and shared items are still public</a>.</p>').replace(/<p><a href="\/videos\/reverse-username-search.html">[^<]+<\/a>\.<\/p>/,
       '<p>Changed your handle? <a href="#old-profile-link-after-rename">Check what happened to the old address</a> before treating a result as yours.</p>'),
   },
@@ -93,6 +118,10 @@ function improveLanding(html, route, date) {
   return edit(html).replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (full, open, json, close) => {
     const data = JSON.parse(json);
     for (const node of data['@graph'] || [data]) {
+      if (route === '/link-checker.html' && node['@type'] === 'FAQPage') {
+        node.mainEntity = linkFaq.map(([name,text])=>({'@type':'Question', name, acceptedAnswer:{'@type':'Answer',text}}));
+      }
+      if (route === '/link-checker.html' || route === '/reverse-username-lookup.html') delete node.reviewedBy;
       if (route === '/username-sweep-vs-deep-search.html' && node['@type'] === 'FAQPage') {
         node['@type'] = 'WebPage';
         delete node.mainEntity;

@@ -2,6 +2,7 @@ const { origin, atlas, slug, esc, paras, link, groupUrl, groups, table } = requi
 const data = require('./ic3.json');
 const notes = require('./state-notes.json');
 const topics = require('./category-notes.json');
+const { inventoryPage } = require('./outbound');
 
 const stateUrl = name => '/research/' + slug(name) + '-internet-crime.html';
 const topicUrl = name => '/research/' + slug(name) + '-by-state.html';
@@ -141,5 +142,5 @@ function typePage(category) {
     queries: [`${label} statistics by state`, `${label} losses 2025`, `${label} reports 2024 vs 2025`, `IC3 ${category} data by state`],
   };
 }
-const researchPages = () => [overview(), ...states.map(statePage), ...categories.map(typePage)];
+const researchPages = () => [overview(), ...states.map(statePage), ...categories.map(typePage), inventoryPage()];
 module.exports = { researchPages, dataFiles, counts, reports, categories, states, dataset };

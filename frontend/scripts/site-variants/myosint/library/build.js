@@ -9,6 +9,7 @@ const { updateGoogleTag } = require('../../../install-google-tag');
 const { origin, date, atlas, esc, slug, link, links, groupUrl, labels } = require('./shared');
 const { researchPages, dataFiles, dataset } = require('./research');
 const { fieldPages } = require('./field');
+const { sample, inventory, review, study } = require('./outbound');
 
 const logo = '/assets/img/brand-logo-192.png';
 const cover = origin + '/assets/img/myosint-social-2026-12.png';
@@ -39,6 +40,18 @@ function render(page) {
     isBasedOn:sources[0].url,
     distribution:['csv','json'].map(ext=>({'@type':'DataDownload',encodingFormat:ext==='csv'?'text/csv':'application/json',contentUrl:origin+dataset+'.'+ext})),
   });
+  if (page.path === study) graph.push({
+    '@type':'Dataset','@id':url+'#data',url,name:'External link counts on 328 MyOSINT pages',
+    description:intro,creator:publisher,datePublished:date,dateModified:date,
+    variableMeasured:['External anchors','URLs without fragments','Origin and path','Hostnames','Main region anchors','Main region hostnames'],
+    isAccessibleForFree:true,isBasedOn:sources[0].url,
+    distribution:[{'@type':'DataDownload',encodingFormat:'text/csv',contentUrl:origin+sample+'.csv'}],
+  });
+  if (page.path === review) graph.push({
+    '@type':'WebApplication','@id':url+'#app',name:'MyOSINT link list review',url,description,
+    applicationCategory:'UtilitiesApplication',operatingSystem:'Any',isAccessibleForFree:true,
+    offers:{'@type':'Offer',price:0,priceCurrency:'USD'},
+  });
   const schema = JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c');
   const anchored = body.replace(/<h2>([^<]+)<\/h2>/g, (_,h) => `<h2 id="${slug(h)}">${h}</h2>`);
   const markup = `<!doctype html>
@@ -67,7 +80,7 @@ function render(page) {
 <link rel="stylesheet" href="/assets/css/library.css">
 <script type="application/ld+json">${schema}</script>
 <script defer src="/assets/js/consent.js"></script>
-<script defer src="/assets/js/library.js"></script>
+<script defer src="/assets/js/library.js"></script>${page.script ? '\n<script defer src="'+esc(page.script)+'"></script>' : ''}
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -84,14 +97,14 @@ function render(page) {
     ${page.path.startsWith('/research/') ? '<h2 id="sources">Sources</h2>'+links(sources) : ''}
     <p class="note">Prepared with AI assistance. Check the linked sources for revisions. ${link('/contact.html','Send a correction')}.</p>
   </article>
-  ${cta ? `<aside class="action"><div><small>MyOSINT tools</small><p>${esc(cta.reason)}</p></div>${link(cta.target,cta.action+' →')}</aside>` : ''}
+  ${cta ? `<aside class="action"><div><small>${/^\/(field|guides)\//.test(cta.target) ? 'Further reading' : 'MyOSINT tools'}</small><p>${esc(cta.reason)}</p></div>${link(cta.target,cta.action+' →')}</aside>` : ''}
 </main>
 <footer><nav aria-label="Explore MyOSINT">${Object.keys(labels).map(k=>link(groupUrl(k),labels[k])).join(' ')} ${link(atlas,'US internet crime data')}</nav>
 <nav aria-label="Company">${link('/about.html','About')} ${link('/directory.html','Directory')} ${link('/privacy.html','Privacy')} ${link('/cookies.html#manage','Cookies')} ${link('/terms.html','Terms')}</nav></footer>
 </body></html>`;
   const doc = createDocument(markup);
   const article = doc.querySelector('article');
-  for (const e of article.querySelectorAll('.credit,[hidden],[aria-hidden],small')) e.remove();
+  for (const e of article.querySelectorAll('.credit,[hidden],[aria-hidden],small,noscript')) e.remove();
   for (const e of Array.from(article.querySelectorAll('a'))) e.setAttribute('href', new URL(e.getAttribute('href'),url).href);
   for (const c of Array.from(article.querySelectorAll('caption'))) {
     const p = doc.createElement('p');
@@ -133,6 +146,8 @@ function publish(root) {
   const available = new Set([...routes,...locations]);
   for (const [route,content] of Object.entries(dataFiles())) write(route,content);
   write(dataset+'-source.txt',fs.readFileSync(path.join(__dirname,'collect.py'),'utf8'));
+  write(sample+'.csv',inventory.map(row=>row.join(',')).join('\r\n')+'\r\n');
+  write(sample+'-source.txt',fs.readFileSync(path.join(__dirname,'link-inventory.cjs'),'utf8'));
   for (const p of pages) {
     const {html,markdown} = render(p);
     const md = p.path.replace(/\.html$/,'.md');
@@ -157,6 +172,7 @@ function publish(root) {
   write('sitemap.xml',xml.replace('</urlset>',asUrls(pages.filter(p=>!routes.includes(p.path)))+'\n</urlset>'));
   const hub = '/research/index.md';
   write(hub,read(hub).replace('# Username search research and datasets', '# US Internet Crime Data and Username Search Research\n\n[Compare US internet crime reports and losses by state](' + origin + atlas + ') with source tables, data downloads and methods.'));
+  if (!read(hub).includes(origin+study)) write(hub,read(hub)+'\n\n[How repeated links change the count]('+origin+study+') · [328-page inventory CSV]('+origin+sample+'.csv)\n');
   const entries = pages.map(p=>`- [${p.title}](${origin}${p.path}) · [Markdown](${origin}${p.path.replace(/\.html$/,'.md')})`).join('\n');
   const nav = `## US data and field guides\n\n[2024–2025 IC3 comparison CSV](${origin}${dataset}.csv) · [JSON](${origin}${dataset}.json)\n\n${entries}\n`;
   const discovery = read('llms.txt').split('## US data and field guides')[0].trimEnd()+'\n\n'+nav;

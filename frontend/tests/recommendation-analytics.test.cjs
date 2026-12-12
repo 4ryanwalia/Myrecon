@@ -286,6 +286,10 @@ test('US research and guide clicks use fixed labels with consent', () => {
   study.click('/data/us-ic3-2024-2025.csv');
   study.click('/data/us-ic3-2024-2025.json');
   study.click('/data/another.csv');
-  assert.deepEqual(study.events.map(e=>e[2].dataset), ['us_ic3','us_ic3_json']);
+  study.click('/data/link-inventory-2026-12-12.csv');
+  assert.deepEqual(study.events.map(e=>e[2].dataset), ['us_ic3','us_ic3_json','link_inventory']);
+  study.click('/field/check-website-for-spam-links.html#private');
+  assert.equal(study.events.at(-1)[2].destination, 'link_list');
+  assert.doesNotMatch(JSON.stringify(study.events), /private/);
   assert.doesNotMatch(JSON.stringify(guide.events), /private/);
 });

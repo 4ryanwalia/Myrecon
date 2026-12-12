@@ -2,6 +2,45 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const lc = require('../assets/js/link-checker.js');
 const levels = (u) => lc.analyze(u).flags.map(f => f.level);
+test('MyOSINT local check works without a request, with an explicit domain-only follow-up', async () => {
+  const { createWindow } = require('@mixmark-io/domino');
+  const fs = require('node:fs');
+  const vm = require('node:vm');
+  const { improveLanding } = require('../scripts/site-variants/myosint/landing-pages');
+  const page = improveLanding(fs.readFileSync(require.resolve('../link-checker.html'),'utf8'),'/link-checker.html','2026-12-12');
+  const window = createWindow(page,'https://www.myosintapp.com/link-checker.html');
+  const { document } = window;
+  const field = document.getElementById('link-input');
+  const form = document.getElementById('link-form');
+  const out = document.getElementById('link-result');
+  const send = (element,type) => {
+    const ev = document.createEvent('Event');
+    ev.initEvent(type,true,true);
+    element.dispatchEvent(ev);
+  };
+  assert.equal(field.hasAttribute('name'),false);
+  const calls = [];
+  const fetch = async (url,options)=>{calls.push([url,options.body]);return {ok:false,status:429};};
+  vm.runInNewContext(fs.readFileSync(require.resolve('../assets/js/link-checker'),'utf8'),{window,URL,fetch});
+  field.value='https://www.example.com/public?private=ignored#note';
+  send(form,'submit');
+  assert.equal(calls.length,0);
+  assert.match(out.textContent,/Starting host/);
+  assert.match(out.textContent,/External checks for public links/);
+  out.querySelector('[data-age]').click();
+  assert.deepEqual(calls,[['https://myrecon.onrender.com/api/whois','{"domain":"example.com"}']]);
+  field.value='https://second.example/';
+  send(field,'input');
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(out.textContent,'');
+  send(form,'submit');
+  assert.equal(out.querySelectorAll('[data-age]').length,0);
+  assert.equal(calls.length,1);
+  assert.match(page,/check-website-for-spam-links/);
+  const graph=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+  const faq=graph.find(n=>n['@type']==='FAQPage');
+  assert.deepEqual(faq.mainEntity.map(q=>q.acceptedAnswer.text),Array.from(document.querySelectorAll('.faq details p'),p=>p.textContent));
+});
 test('official and plain links raise no strong signs', () => {
   for (const u of ['https://www.paypal.com/signin', 'https://accounts.google.com/', 'https://www.bbc.co.uk/news', 'example.com']) {
     assert.ok(!levels(u).includes('bad'), u);

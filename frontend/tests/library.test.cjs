@@ -9,6 +9,67 @@ const { fieldPages } = require(library+'field');
 const items = Object.values(groups).flat();
 const titles = new Map(items.flatMap(i=>i.related.map(url=>[url,url])));
 const pages = [...fieldPages(titles),...researchPages()];
+const { inventory, study, review } = require(library+'outbound');
+const { summarize } = require('../assets/js/link-list');
+
+test('the dated inventory preserves page counts and the distinction between paths and full URLs', () => {
+  const rows = inventory.slice(1,-1);
+  assert.equal(rows.length,328);
+  assert.equal(new Set(rows.map(row=>row[0])).size,328);
+  assert.deepEqual(inventory.at(-1),['All pages',1908,776,611,246,1422,246]);
+  for (const i of [1,5]) assert.equal(rows.reduce((total,row)=>total+row[i],0),inventory.at(-1)[i]);
+  assert.equal(rows.filter(r=>r[1]>r[5]).length,217);
+  for (const [url,total,urls,paths,hosts,main,mainHosts] of rows) {
+    assert.match(url,/^\/[\w/.-]*$/);
+    assert.ok(total>=urls && urls>=paths && paths>=hosts && hosts>=mainHosts && total>=main && main>=mainHosts);
+  }
+  const sample = render(pages.find(p=>p.path===study));
+  assert.ok(sample.html.includes('21.3%') && sample.html.includes('328') && sample.markdown.includes('776'));
+  assert.ok(sample.html.includes('"@type":"Dataset"'));
+  const tool = render(pages.find(p=>p.path===review));
+  assert.ok(tool.html.includes('data-link-list') && tool.html.includes('/assets/js/link-list.js'));
+  assert.ok(!tool.markdown.includes('data-link-list') && tool.markdown.includes('Search Console'));
+});
+
+test('pasted link counts keep queries and subdomains but discard fragments, credentials and malformed rows', () => {
+  const r = summarize(['https://library.example/record?id=4','https://LIBRARY.example/record?id=5',
+    'https://library.example/record?id=4#notes','https://a.library.example','A.library.example.',
+    'Header','https://user@example.org/','file:///doc','ftp://example.com','127.0.0.1','bad input','-name.example','+x.example',''].join('\r\n'));
+  assert.deepEqual(r,{rows:5,urls:3,paths:2,skipped:8,hosts:[['library.example',3,2,1],['a.library.example',2,1,1]]});
+  assert.doesNotMatch(JSON.stringify(r),/record|user|notes/);
+  for (const text of ['   ','sample.example\n'.repeat(5001),'x'.repeat(500001)]) assert.ok(summarize(text).error);
+  assert.equal(summarize('sample.example\n'.repeat(5000)).rows,5000);
+});
+
+test('list review renders text, clears old results and exports only host totals', async () => {
+  const { createWindow } = require('@mixmark-io/domino');
+  const vm = require('node:vm');
+  const fs = require('node:fs');
+  const win = createWindow(render(pages.find(p=>p.path===review)).html);
+  const document = win.document;
+  const field = document.querySelector('textarea');
+  let file;
+  class TestURL extends URL { static createObjectURL(blob){ file=blob;return 'blob:test'; } static revokeObjectURL(){} }
+  win.HTMLAnchorElement.prototype.click = () => {};
+  const ctx = { document,window:win,URL:TestURL,Blob,setTimeout:fn=>fn() };
+  vm.runInNewContext(fs.readFileSync(require.resolve('../assets/js/link-list'),'utf8'),ctx);
+  const btn = name=>document.querySelector('[data-'+name+']');
+  btn('example').click();
+  assert.equal(btn('results').hidden,false);
+  assert.match(document.querySelector('output').textContent,/Accepted rows 5 · Hosts 2 · Distinct URLs 3/);
+  assert.equal(document.querySelectorAll('[data-results] tbody tr').length,2);
+  assert.equal(document.querySelectorAll('[data-results] a').length,0);
+  btn('export').click();
+  const csv = await file.text();
+  assert.match(csv,/library.example,3,2,1/);
+  assert.doesNotMatch(csv,/record|notes|https|[?]/);
+  const ev = document.createEvent('Event');
+  ev.initEvent('input',true,true);
+  field.dispatchEvent(ev);
+  assert.equal(btn('results').hidden,true);
+  btn('clear').click();
+  assert.equal(field.value,'');
+});
 
 test('each paired IC3 row joins the same category and location in both years', () => {
   assert.equal(new Set(states).size,51);
