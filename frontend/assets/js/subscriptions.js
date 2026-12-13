@@ -209,9 +209,10 @@
       if (trial) {
         setText("#trialSummary", `7 days free, then ${copy.summary}. Payment authorization required. Renews automatically until cancelled.`);
         setText("#checkoutHeading", "Your 7-day Pro trial");
-        setText("#basicTerms", `${labels[reviewedPlan]} automatically until cancelled. Check the first charge date on ${gateway}. One trial per account.`);
-        setText("#basicAllowance", copyForPlan(reviewedPlan).credits + ". Unused scans expire each billing period.");
+        setText("#basicTerms", `Auto-renews at ${labels[reviewedPlan]} until cancelled. ${gateway} shows the first charge date. One trial per account.`);
       }
+      if ($("#extendedAllowance")) $("#extendedAllowance").hidden = active;
+      if (!active) setText("#basicAllowance", copyForPlan(reviewedPlan).credits + ". Unused Extended scans expire at period end.");
       if (active) {
         if (subscription.period === "trial") setText("#pricingHeading", "Your Pro trial");
         if (subscription.status === "cancelled") {
@@ -224,8 +225,8 @@
       }
       // Match the authorization schedule disclosed in the subscription terms.
       const schedule = reviewedPlan === "inr_yearly" ? "10 annual" : "120 monthly";
-      setText("#authorizationNote", active ? "" : (signedIn ? "" : "Sign in with Google to confirm eligibility. ")
-        + (isRazorpay(reviewedPlan) ? `Razorpay may require a refundable payment-method authorization. Up to ${schedule} charges per authorization.` : "Payment authorization is required on PayPal."));
+      setText("#authorizationNote", active ? "" : (signedIn ? "" : "Sign in with Google to check eligibility. ")
+        + (isRazorpay(reviewedPlan) ? `Razorpay may require a refundable authorization. Up to ${schedule} charges per authorization.` : "PayPal requires payment authorization."));
       if (!busy) setText("#startBasic", `Continue to ${gateway}`);
     }
     $("#manageSubscription").hidden = !A?.state().user;
@@ -410,6 +411,7 @@
     document.querySelectorAll("[data-subscribe]").forEach((button) => button.addEventListener("click", () => {
       if (busy || button.disabled) return;
       $("#basicPlan").value = providerKey(button.dataset.subscribe);
+      if (pricingReview && $("#extendedAllowance")) $("#extendedAllowance").open = false;
       $("#basicConsent").checked = false;
       if ($("#checkoutStatus")) $("#checkoutStatus").textContent = "";
       render();

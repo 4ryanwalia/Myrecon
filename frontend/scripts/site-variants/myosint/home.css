@@ -17,11 +17,11 @@ body.home-page .hero .hero-grid { display:block; width:100%; max-width:1000px; p
 .hero:has(#queryInput:focus) .ms-sparks { opacity:1 }
 body.home-page .hero-copy { text-align:center; padding:0; margin:0 0 36px }
 body.home-page .hero-copy .eyebrow {
-  display:inline-flex; justify-content:center; align-items:center; gap:12px; margin:0 0 18px;
-  padding:0; background:none; color:var(--ms-accent); border:none; border-radius:0;
-  font:600 .72rem/1.5 var(--ms-mono); text-transform:uppercase; letter-spacing:.15em
+  display:block; margin:0 0 18px;
+  padding:0; background:none; color:var(--ms-sub); border:none; border-radius:0;
+  font:600 .73rem/1.5 var(--ms-sans); text-transform:uppercase; letter-spacing:.105em
 }
-.hero-copy .eyebrow::before,.hero-copy .eyebrow::after { content:""; width:28px; height:1px; background:currentColor; opacity:.5 }
+body.home-page .hero-copy .eyebrow::before,body.home-page .hero-copy .eyebrow::after { content:none }
 body.home-page .hero-copy h1 {
   margin:auto; max-width:none; text-align:center; font:680 clamp(2.25rem,4.25vw,3.75rem)/1.09 var(--ms-sans);
   letter-spacing:-.056em; color:var(--ms-text); text-wrap:balance
@@ -108,7 +108,7 @@ body.home-page #toolPanel #panelSub { margin:0; color:var(--ms-sub); font:430 .9
 #toolPanel .scope-opt input { top:50%; transform:translateY(-50%); right:15px }
 #toolPanel .scope-copy strong { font:620 .94rem/1.35 var(--ms-sans); letter-spacing:-.01em }
 #toolPanel .scope-copy .hint { color:var(--ms-sub); font:450 .82rem/1.4 var(--ms-sans) }
-#toolPanel .scope-opt:last-child strong::after { content:"PRO"; color:var(--ms-accent); font:600 .65rem/1 var(--ms-mono); margin-left:8px; letter-spacing:.04em }
+#toolPanel .scope-opt:last-child strong::after { content:"PRO"; color:var(--ms-pro); font:600 .65rem/1 var(--ms-mono); margin-left:8px; letter-spacing:.04em }
 @media (min-width:641px) {
   #toolPanel .scope-opt:nth-child(2) strong::after { content:"ACCOUNT"; font:600 .63rem/1 var(--ms-mono); letter-spacing:.035em; color:var(--ms-muted); margin-left:8px }
   #toolPanel .scope-opt { padding-right:36px }
@@ -116,7 +116,7 @@ body.home-page #toolPanel #panelSub { margin:0; color:var(--ms-sub); font:430 .9
   #toolPanel .scope-opt .hint { white-space:normal }
 }
 #toolPanel #scopeNote,#toolPanel #scopeTrial { font:440 .84rem/1.5 var(--ms-sans); color:var(--ms-muted); margin:0; text-align:left }
-#toolPanel #scopeTrial { color:var(--ms-accent); font-weight:560; text-decoration:underline; text-underline-offset:3px }
+#toolPanel #scopeTrial { color:var(--ms-pro); font-weight:560; text-decoration:underline; text-underline-offset:3px }
 #toolPanel #examples { margin:0; gap:12px }
 #toolPanel #examples:not(:empty) { border-top:1px solid var(--ms-line); padding:10px 0 0; margin-bottom:-10px }
 #toolPanel .ex-label { color:var(--ms-muted); font:450 .83rem/1.5 var(--ms-sans) }

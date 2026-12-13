@@ -98,22 +98,59 @@ test('regional loading, yearly totals, eligibility changes and mock authorizatio
   await get('[data-subscribe="razorpay"]:enabled').waitFor();
   assert.equal(await get('#proPrice').innerText(), '₹299');
   assert.equal(await pro.count(), 1);
+  await pro.click();
+  assert.match(await get('#checkoutBenefits').innerText(), /Unlimited Standard scans/);
+  assert.match(await get('#trialTimeline').innerText(), /3 Extended scans/);
+  assert.ok(await get('#basicAllowance').isHidden());
+  await get('#extendedAllowance summary').focus();
+  await page.keyboard.press('Enter');
+  assert.ok(await get('#basicAllowance').isVisible());
+  assert.match(await get('#basicAllowance').innerText(), /10 Extended scans per paid month.*expire/);
+  await page.keyboard.press('Escape');
+  const slider = get('.billing-slider');
+  const checkSelection = async period => {
+    const button = get(`[data-billing="${period}"]`);
+    const [bar, target] = await Promise.all([slider.boundingBox(), button.boundingBox()]);
+    assert.ok(Math.abs(bar.x - target.x) < 1 && Math.abs(bar.width - target.width) < 1);
+    assert.ok(bar.height >= 44);
+    assert.equal(await button.getAttribute('aria-pressed'), 'true');
+    assert.equal(await button.evaluate(n => getComputedStyle(n).color), 'rgb(20, 24, 33)');
+    assert.equal(await slider.evaluate(n => getComputedStyle(n).backgroundColor), 'rgb(255, 255, 255)');
+  };
+  assert.ok(await slider.evaluate(n => parseFloat(getComputedStyle(n).transitionDuration) <= .001));
   for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 390 ? 640 : 900 });
     for (const theme of ['dark', 'light']) {
       await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width} ${theme}`);
       assert.ok(await pro.evaluate(button => button.getBoundingClientRect().height >= 44));
+      assert.equal(await get('#proHeading').evaluate(n => getComputedStyle(n).color),
+        theme === 'dark' ? 'rgb(255, 204, 98)' : 'rgb(136, 89, 9)');
+      await checkSelection('monthly');
       if (width === 390 || width === 1440) await snap(`plan-${theme}-${width}`);
     }
   }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  assert.ok(await slider.evaluate(n => parseFloat(getComputedStyle(n).transitionDuration) > 0));
   await get('[data-billing="yearly"]').press('Enter');
-  assert.equal(await get('[data-billing="yearly"]').getAttribute('aria-pressed'), 'true');
+  await slider.evaluate(n => Promise.all(n.getAnimations().map(a => a.finished)));
+  await checkSelection('yearly');
+  assert.ok(await get('[data-billing="yearly"]').evaluate(n =>
+    document.activeElement === n && getComputedStyle(n).outlineStyle !== 'none'));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 360, height: 740 });
+  await checkSelection('yearly');
+  await snap('plan-annual-360');
   assert.equal(await get('#proPrice').innerText(), '₹1,999');
   assert.match(await get('#proCredits').innerText(), /120/);
   await pro.press('Enter');
   assert.ok(await get('#closeSubscription').evaluate(button => button === document.activeElement));
   assert.match(await get('#basicTerms').innerText(), /₹1,999\/year/);
+  assert.match(await get('#checkoutBenefits').innerText(), /Unlimited Standard scans/);
+  assert.ok(await get('#basicAllowance').isHidden());
+  await get('#extendedAllowance summary').click();
+  assert.match(await get('#basicAllowance').innerText(), /120 Extended scans per paid year.*expire/);
+  await get('#extendedAllowance summary').click();
   assert.match(await get('#authorizationNote').innerText(), /refundable/);
   assert.match(await get('#authorizationNote').innerText(), /10 annual/);
   assert.equal(await get('#startBasic').innerText(), 'Continue to Razorpay');
@@ -141,6 +178,9 @@ test('regional loading, yearly totals, eligibility changes and mock authorizatio
   assert.deepEqual(creates, []);
   assert.equal(await get('#basicConsent').isChecked(), false);
   assert.ok(await get('#trialTimeline').isHidden());
+  await get('#extendedAllowance summary').click();
+  assert.ok(await get('#basicAllowance').isVisible());
+  assert.match(await get('#basicAllowance').innerText(), /120 Extended scans per paid year.*expire/);
   assert.match(await get('#basicTerms').innerText(), /starting today/);
   await get('#basicConsent').check();
   await get('#startBasic').click();

@@ -75,15 +75,22 @@ function pricingPage(html) {
       find('.pricing-faq h2').textContent = 'Billing and cancellation';
 
       const dialog = find('#subscriptionDialog');
-      dialog.setAttribute('aria-describedby', 'checkoutProvider');
+      dialog.setAttribute('aria-describedby', 'checkoutProvider checkoutBenefits');
       dialog.querySelector('.pricing-eyebrow').textContent = 'Review your plan';
+      find('#checkoutProvider').insertAdjacentHTML('afterend',
+        '<p id="checkoutBenefits"><strong>Unlimited Standard scans</strong> and Deep Search</p>');
       const timeline = find('#trialTimeline');
       timeline.innerHTML = `
-        <li><b>Today</b><span>Authorize payment to start Pro with 3 Extended scans.</span></li>
-        <li><b>Before renewal</b><span>Cancel in Manage Pro to avoid the first subscription charge.</span></li>`;
+        <li><b>Today</b><span>Authorize your trial with 3 Extended scans.</span></li>
+        <li><b>Before renewal</b><span>Cancel in Manage Pro to avoid the first charge.</span></li>`;
       find('#basicTerms').before(timeline);
       find('#basicTerms').insertAdjacentHTML('beforebegin', '<b id="timelineCharge">After 7 days</b>');
-      find('#basicAllowance').insertAdjacentHTML('afterend', '<p id="authorizationNote"></p>');
+      const allowance = find('#basicAllowance');
+      allowance.insertAdjacentHTML('beforebegin',
+        '<details id="extendedAllowance"><summary>Extended scan allowance and expiry</summary></details>');
+      const details = find('#extendedAllowance');
+      details.appendChild(allowance);
+      details.insertAdjacentHTML('afterend', '<p id="authorizationNote"></p>');
       find('#basicConsent').setAttribute('aria-describedby', 'basicTerms authorizationNote');
       find('#basicConsent').setAttribute('autocomplete', 'off');
       find('#closeSubscription').setAttribute('autofocus', '');

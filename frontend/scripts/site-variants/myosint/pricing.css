@@ -12,28 +12,46 @@
   color: var(--ms-text);
 }
 .pricing-page [hidden] { display: none !important }
+/* Limit the gold palette to Pro controls, trial guidance and review. */
+.pricing-page :is(.plan.featured, .billing-switch, .trial-guide, #subscriptionDialog) {
+  --ms-accent: var(--ms-pro, #ffcc62);
+  --ms-action: var(--ms-accent);
+  --ms-on-action: #241906;
+  --ms-ring: 2px solid var(--ms-accent);
+}
+[data-theme=light] .pricing-page :is(.plan.featured, .billing-switch, .trial-guide, #subscriptionDialog) {
+  --ms-accent: var(--ms-pro, #885909);
+  --ms-on-action: #fff;
+}
 .pricing-page .breadcrumb { margin-bottom: 24px; font-size: .8125rem }
 .pricing-page h2 { font-size: 1.5rem; letter-spacing: -.035em; line-height: 1.25 }
-.pricing-intro { display: grid; align-items: center; column-gap: 20px }
+.pricing-intro { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; align-items: center; column-gap: 20px }
 #pricingHeading { font-size: clamp(2rem, 3.5vw, 2.625rem); font-weight: 650; letter-spacing: -.05em; line-height: 1.16 }
 #pricingIntroCopy { grid-column: 1; margin-top: 8px; font-size: .9375rem; color: var(--ms-sub) }
 .billing-switch {
   grid-column: 2; grid-row: 1 / 3; justify-self: end;
-  display: grid; grid-template-columns: 112px 144px; position: relative;
-  isolation: isolate; padding: 4px; background: var(--ms-surface);
-  border: 1px solid var(--ms-line); border-radius: 14px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); position: relative;
+  width: min(19rem, 100%); isolation: isolate; padding: 4px;
+  background: var(--ms-raised); border: 1px solid var(--ms-line); border-radius: 999px;
 }
+[data-theme=light] .billing-switch { background: var(--ms-hover) }
 .billing-switch button {
-  background: none; border: none; min-height: 44px; border-radius: 10px; color: var(--ms-sub);
-  font-size: .875rem; font-weight: 550; cursor: pointer;
+  background: none; border: none; min-height: 44px; border-radius: inherit; color: var(--ms-sub);
+  font-size: .875rem; font-weight: 600; cursor: pointer;
 }
-.billing-switch :is(button:hover, [aria-pressed=true]) { color: var(--ms-text) }
+.billing-switch button:hover { color: var(--ms-text) }
+.billing-switch button[aria-pressed=true] { color: #141821 }
+body[data-ms-site] .billing-switch button:focus-visible { outline: 2px solid currentColor; outline-offset: -5px }
 .billing-slider {
-  position: absolute; inset: 4px auto 4px 4px; z-index: -1; width: 112px;
-  background: var(--ms-hover); border: 1px solid var(--ms-line); border-radius: 10px;
+  position: absolute; inset: 4px auto 4px 4px; z-index: -1; width: calc(50% - 4px);
+  background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .14); border-radius: inherit; pointer-events: none;
 }
-[data-period=yearly] .billing-slider { transform: translateX(112px); width: 144px }
+[data-period=yearly] .billing-slider { transform: translateX(100%) }
 #yearlyBadge { color: var(--ms-accent); font-size: .6875rem; font-weight: 650; margin-left: 4px }
+[aria-pressed=true] #yearlyBadge { color: inherit }
+@media (forced-colors: active) {
+  .billing-switch [aria-pressed=true] { border: 2px solid Highlight }
+}
 .pricing-page .plans {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
   reading-flow: grid-rows;
@@ -49,6 +67,7 @@
 }
 .plan-top { display: flex; align-items: center; gap: 12px }
 .plan-top h2 { font-weight: 650 }
+#proHeading, #checkoutBenefits strong { color: var(--ms-accent) }
 .trial-pill {
   padding: 4px 8px; border-radius: 6px; font-weight: 600;
   font-size: .75rem; line-height: 1.4; color: var(--ms-accent);
@@ -149,7 +168,9 @@
   background: none; border: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--ms-sub);
 }
 .subscription-dialog .dialog-close:hover { background: var(--ms-hover) }
-#checkoutProvider { padding-bottom: 16px; border-bottom: 1px solid var(--ms-line); margin-bottom: 16px; font-size: 1rem; font-weight: 550 }
+#checkoutProvider { font-size: 1rem; font-weight: 550 }
+#checkoutBenefits { margin: 4px 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--ms-line); color: var(--ms-sub) }
+#checkoutBenefits strong { font-weight: 600 }
 .trial-timeline { list-style: none }
 .trial-timeline li { display: grid; gap: 2px; padding-bottom: 12px }
 .trial-timeline li, #timelineCharge, #timelineCharge:not([hidden]) + #basicTerms { padding-left: 20px }
@@ -159,7 +180,12 @@
 }
 .trial-timeline li::after { content: ""; position: absolute; top: 20px; height: calc(100% - 18px); left: 3px; width: 2px; background: var(--ms-line) }
 .trial-timeline span, #basicTerms, #authorizationNote, #basicAllowance { color: var(--ms-sub) }
-#basicAllowance:not(:empty) { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ms-line) }
+#extendedAllowance { margin: 14px 0 0; border-top: 1px solid var(--ms-line) }
+#extendedAllowance summary { font-size: .84rem; color: var(--ms-text); font-weight: 550; line-height: 1.45; min-height: 44px; padding: 12px 0; cursor: pointer }
+#extendedAllowance summary::marker { color: var(--ms-accent) }
+#extendedAllowance summary:hover { color: var(--ms-accent) }
+#extendedAllowance #basicAllowance { margin: 0 0 12px }
+#extendedAllowance + #authorizationNote:not(:empty) { margin-top: 0 }
 #authorizationNote, #basicAllowance { font-size: .8125rem }
 #authorizationNote:not(:empty), #checkoutNotice { margin-top: 8px }
 #checkoutNotice { color: var(--ms-warning) }
@@ -175,7 +201,8 @@
 .pricing-page :is(#account, #manageSubscription) { scroll-margin-top: calc(var(--nav-h) + 16px) }
 #manageSubscription > :is(p, .btn) { margin-top: 12px }
 @media (prefers-reduced-motion: no-preference) {
-  .billing-slider { transition: transform .18s var(--ms-ease), width .18s var(--ms-ease) }
+  .billing-slider { transition: transform .24s var(--ms-ease) }
+  .billing-switch button, #yearlyBadge { transition: color .1s ease .02s }
   .subscription-dialog[open] { animation: msDialog .2s var(--ms-ease) both }
   @keyframes msDialog { from { opacity: 0; transform: translateY(4px) } }
 }
@@ -189,7 +216,7 @@
   .pricing-page .breadcrumb { margin-bottom: 16px }
   .pricing-intro, .pricing-page .plans, .trial-use-cases, .pricing-page .play-reviews__list { grid-template-columns: minmax(0, 1fr) }
   .pricing-page .plans { margin-top: 16px }
-  .billing-switch { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 16px }
+  .billing-switch { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 16px; width: min(100%, 23rem) }
   .pricing-page .plan.featured { grid-row: 1 }
   .plan-actions { margin-block: 16px }
   .plan-features { margin-bottom: 16px }

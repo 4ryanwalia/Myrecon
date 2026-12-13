@@ -11,7 +11,7 @@ const style = `<style>
   .ms-measure {font-size:14px;line-height:1.55;color:var(--ms-muted,inherit);margin:8px 0}
   .ms-measure summary {cursor:pointer;line-height:44px;width:fit-content}
   .ms-measure label {display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;color:var(--ms-text,inherit)}
-  .ms-measure input {accent-color:var(--ms-accent,#e65476);width:18px;height:18px;flex:none;margin:0}
+  .ms-measure input {accent-color:var(--ms-accent,#3656c7);width:18px;height:18px;flex:none;margin:0}
   .ms-measure p {max-width:70ch;margin:4px 0 8px}
   .ms-measure a {text-decoration:underline}
   .ms-measure :focus-visible {outline:2px solid currentColor;outline-offset:3px}

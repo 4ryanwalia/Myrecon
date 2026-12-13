@@ -18,20 +18,21 @@ There is no new server, model dependency, identity store or billing migration. T
 
 ## Design system
 
-The token source is `shared.css`. The workspace uses a quiet dark canvas with a rose action and a light theme with a darker burgundy action. New status labels pair text with color. The platform illustration is decorative, responds to focus and receives no application data.
+The token source is `shared.css`. The workspace uses a dark canvas with a periwinkle search action and an indigo action on the light theme. Gold distinguishes Pro and its trial controls in both themes. New status labels pair text with color. The platform illustration is decorative, responds to focus and receives no application data.
 
 | Role | Dark | Light |
 | --- | --- | --- |
 | Background · surface · raised | `#090a0d` · `#121419` · `#191c22` | `#f8f9fb` · `#ffffff` · `#f1f3f6` |
 | Primary · secondary · muted text | `#f3f4f7` · `#b6bbc6` · `#959dac` | `#171922` · `#464d5e` · `#5c6476` |
-| Accent · action · action text | `#fa819d` · `#f87594` · `#210811` | `#ab2049` · `#ae214a` · white |
+| Accent · action · action text | `#a5bbff` · `#99b5ff` · `#081633` | `#324fbc` · `#3656c7` · white |
+| Pro · Pro action text | `#ffcc62` · `#241906` | `#885909` · white |
 | Success · uncertain · error | `#53d4a5` · `#edbe73` · `#ff8791` | `#116844` · `#89500a` · `#b22136` |
 
 - Use the bundled Inter for reading and JetBrains Mono for identifiers, counters and short technical labels. One variable declaration per Unicode range preserves the existing local files. Check the weight axes before changing those files.
 - Use multiples of 4 px. Controls generally use a 10 px corner radius, panels 16 px. Use 1 px borders to separate surfaces. Reserve shadows for overlays.
 - The search panel is centered with room on both sides. At 800 px navigation switches to a menu. At small widths the search action stacks below the field. Pricing and report grids collapse independently. Use dynamic viewport height for the menu and checkout, with internal scrolling where needed.
 - Focus uses a 2 px outline. Keep native form elements, semantic links, button names, Escape handling and focus restoration. Preserve the existing arrow-key behavior for tabs and the slash shortcut outside text input.
-- Fast feedback takes 120 ms and normal transitions 180 ms with `cubic-bezier(.2,.7,.24,1)`. Avoid timed pretend progress. The reduced motion rule removes transitions, animations and smooth scrolling. Keep the navigation above content using `--ms-nav-layer` and local disclosures using `--ms-popover`.
+- Fast feedback takes 120 ms and normal transitions 180 ms with `cubic-bezier(.2,.7,.24,1)`. The billing control moves a white selection pill between equal columns in 240 ms. Keep the full annual charge visible. Avoid timed pretend progress. The reduced motion rule removes transitions, animations and smooth scrolling. Keep the navigation above content using `--ms-nav-layer` and local disclosures using `--ms-popover`.
 - Keep limited, unknown, failed and absent results distinct. Matching a public username cannot establish ownership. The insight block reads visible evidence in the page. No report text is sent to a model. Keep sample records labeled fictional.
 
 ## Verification
