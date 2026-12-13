@@ -6,6 +6,7 @@ const { createDocument } = require('@mixmark-io/domino');
 const Turndown = require('turndown');
 const { tables } = require('turndown-plugin-gfm');
 const { updateGoogleTag } = require('../../../install-google-tag');
+const { measurePage } = require('../measurement.cjs');
 const { origin, date, atlas, esc, slug, link, links, groupUrl, labels } = require('./shared');
 const { researchPages, dataFiles, dataset } = require('./research');
 const { fieldPages } = require('./field');
@@ -110,7 +111,7 @@ function render(page) {
   for (const e of Array.from(article.querySelectorAll('a'))) e.setAttribute('href', new URL(e.getAttribute('href'),url).href);
   const markdown = `[Original page](${url}) · MyOSINT · ${date}\n\n${markdownBody(doc,article)}`;
   const html = updateGoogleTag(markup, page.path).replace('<meta charset="utf-8">','').replace('<head>','<head>\n<meta charset="utf-8">');
-  return {html,markdown};
+  return {html: measurePage(html, page.path), markdown};
 }
 
 function markdownBody(doc,article) {

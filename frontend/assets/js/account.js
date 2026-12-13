@@ -231,12 +231,13 @@
       host.insertBefore(btn, theme || null);
     }
     if (user) {
-      const tier = account && account.standard_scans_unlimited ? "Extended" : "Free";
+      const pro = account && account.standard_scans_unlimited;
+      const tier = pro ? (host.closest?.(".ms-header") ? "Pro" : "Extended") : "Free";
       btn.href = "/pricing#account";
       btn.removeAttribute("role");
       btn.onclick = null;
       btn.innerHTML = avatarHtml(state().user)
-        + `<span class="nav-tier${tier === "Extended" ? " pro" : ""}">${tier}</span>`;
+        + `<span class="nav-tier${pro ? " pro" : ""}">${tier}</span>`;
       wireAvatar(btn);
       btn.setAttribute("aria-label", `Account: ${tier} plan`);
     } else {

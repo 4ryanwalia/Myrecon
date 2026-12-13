@@ -55,6 +55,14 @@
   let detectedRegion = timeZoneRegion();
   const region = () => explicitRegion || detectedRegion;
   const provider = () => region() === "in" ? "razorpay" : "paypal";
+  const pricingReview = $("[data-pricing-review]");
+  let regionReady = !pricingReview || Boolean(explicitRegion);
+  const copyForPlan = key => COPY[isRazorpay(key) ? "in" : "intl"][key.endsWith("yearly") ? "yearly" : "monthly"];
+  // Measurement must never block a payment or expose a provider response.
+  function measureProvider(step, key) {
+    if (!pricingReview) return;
+    try { window.MyOsintMeasure?.provider?.(step, key); } catch {}
+  }
 
   async function detectRegion() {
     try {
@@ -151,21 +159,25 @@
       button.setAttribute("aria-pressed", String(button.dataset.billing === period));
     });
     const setText = (id, text) => { if ($(id)) $(id).textContent = text; };
-    setText("#pricingHeading", subscription?.active ? "Your Pro subscription" : "Compare Free and Pro");
-    setText("#pricingIntroCopy", active ? "Review your current access and manage renewal below." : trial ? "Try 3 Extended scans over 7 days. Cancel before the trial ends to avoid the first charge." : "Choose your billing period for Deep Search, unlimited Standard scans and Extended scan credits.");
+    setText("#pricingHeading", active ? "Your Pro subscription" : pricingReview ? "Choose your coverage" : "Compare Free and Pro");
+    setText("#pricingIntroCopy", active ? "Review your current access and manage renewal below."
+      : !trial ? "Choose your billing period for Deep Search, unlimited Standard scans and Extended scan credits."
+      : pricingReview ? "Try Pro for 7 days with 3 Extended scans. One trial per account."
+      : "Try 3 Extended scans over 7 days. Cancel before the trial ends to avoid the first charge.");
     const inIndia = region() === "in";
     setText("#yearlyBadge", inIndia ? "44% OFF" : "58% OFF");
     setText("#freePrice", copy.zero);
-    setText("#pricingReassurance", inIndia
-      ? "Payment authorization required. Review the price and first charge date at checkout. Razorpay may require a refundable payment-method authorization."
-      : "Payment authorization required. Review the price and first charge date at checkout.");
+    setText("#pricingReassurance", (pricingReview && trial ? "" : "Payment authorization required. ")
+      + "Review the price and first charge date at checkout."
+      + (inIndia ? " Razorpay may require a refundable payment-method authorization." : ""));
     setText("#proPrice", copy.price);
     setText("#proPeriod", copy.period);
     if ($("#proAnchor")) { $("#proAnchor").textContent = copy.anchor; $("#proAnchor").hidden = !copy.anchor; }
     if ($("#proDiscount")) { $("#proDiscount").textContent = copy.discount || ""; $("#proDiscount").hidden = !copy.discount; }
     setText("#proPriceCaption", copy.caption);
     setText("#proCredits", copy.credits);
-    setText("#timelineCharge", copy.charge);
+    if (pricingReview) $("#timelineCharge").hidden = !trial;
+    else setText("#timelineCharge", copy.charge);
     if ($("#trialTimeline")) $("#trialTimeline").hidden = !trial;
     if ($("#trialPill")) $("#trialPill").hidden = !trial;
     if ($(".trial-guide")) $(".trial-guide").hidden = !trial;
@@ -179,12 +191,43 @@
     document.querySelectorAll("[data-subscribe]").forEach((button) => {
       const key = providerKey(button.dataset.subscribe);
       button.hidden = button.dataset.subscribe !== shown;
-      button.disabled = busy || !A?.enabled || !offers.find((o) => o.id === key)?.enabled;
-      button.title = active ? "Review your existing subscription" : `${trial ? "Start your free trial" : "Subscribe"}: ${labels[key]}`;
+      button.disabled = !regionReady || busy || !A?.enabled || !offers.find((o) => o.id === key)?.enabled;
+      button.title = !regionReady ? "Checking your billing region" : active ? "Review your existing subscription" : `${trial ? "Start your free trial" : "Subscribe"}: ${labels[key]}`;
     });
     setText("#regionSwitchLead", region() === "in" ? "Paying from outside India?" : "Paying from India?");
-    setText("#regionSwitch", region() === "in" ? "Pay in USD with PayPal" : "Pay in INR with Razorpay");
-    if ($("#regionSwitch")) $("#regionSwitch").disabled = busy;
+    const switchLabel = inIndia ? "Switch to USD" : "Switch to INR";
+    setText("#regionSwitch", pricingReview ? switchLabel : (inIndia ? "Pay in USD with PayPal" : "Pay in INR with Razorpay"));
+    if ($("#regionSwitch")) $("#regionSwitch").disabled = busy || !regionReady;
+    if (pricingReview) {
+      if (regionReady) pricingReview.removeAttribute("data-region-pending");
+      $("#regionSwitch").setAttribute("aria-label", switchLabel + (inIndia ? " with PayPal" : " with Razorpay"));
+      $("#basicConsent").setAttribute("aria-describedby", (trial ? "timelineCharge " : "") + "basicTerms authorizationNote");
+      const unavailable = regionReady && offers.some(o => o.enabled) && !offers.find(o => o.id === providerKey(shown))?.enabled;
+      setText("#planAvailability", unavailable ? "Checkout is unavailable for this billing option. Try another period or region." : "");
+      const gateway = isRazorpay(reviewedPlan) ? "Razorpay" : "PayPal";
+      const signedIn = Boolean(A?.state().user);
+      if (trial) {
+        setText("#trialSummary", `7 days free, then ${copy.summary}. Payment authorization required. Renews automatically until cancelled.`);
+        setText("#checkoutHeading", "Your 7-day Pro trial");
+        setText("#basicTerms", `${labels[reviewedPlan]} automatically until cancelled. Check the first charge date on ${gateway}. One trial per account.`);
+        setText("#basicAllowance", copyForPlan(reviewedPlan).credits + ". Unused scans expire each billing period.");
+      }
+      if (active) {
+        if (subscription.period === "trial") setText("#pricingHeading", "Your Pro trial");
+        if (subscription.status === "cancelled") {
+          setText("#pricingIntroCopy", "Renewal is off. Check when your current access ends in Manage Pro.");
+        } else if (labels[reviewedPlan]) {
+          const current = subscription.period === "trial" ? "After your trial" : "Your current plan";
+          setText("#pricingIntroCopy", `${current} · ${labels[reviewedPlan]} with ${gateway}. Compare available rates below.`);
+        }
+        setText("#pricingReassurance", "Check your access and billing status in Manage Pro.");
+      }
+      // Match the authorization schedule disclosed in the subscription terms.
+      const schedule = reviewedPlan === "inr_yearly" ? "10 annual" : "120 monthly";
+      setText("#authorizationNote", active ? "" : (signedIn ? "" : "Sign in with Google to confirm eligibility. ")
+        + (isRazorpay(reviewedPlan) ? `Razorpay may require a refundable payment-method authorization. Up to ${schedule} charges per authorization.` : "Payment authorization is required on PayPal."));
+      if (!busy) setText("#startBasic", `Continue to ${gateway}`);
+    }
     $("#manageSubscription").hidden = !A?.state().user;
     $("#refreshSubscription").disabled = busy;
     $("#cancelSubscription").hidden = !subscription?.id || ["cancelled", "expired", "completed", "approval_pending"].includes(subscription.status);
@@ -287,7 +330,9 @@
       if (checkoutConflict()) { say(conflictMessage()); return; }
       if (offeredTrial !== (subscription?.trial_eligible !== false)) {
         $("#basicConsent").checked = false;
-        say("Your account has already used its trial. Review the updated billing terms and select Subscribe to Pro to continue.");
+        say(pricingReview
+          ? "Your account has already used its trial. Review the updated billing terms and confirm again to continue."
+          : "Your account has already used its trial. Review the updated billing terms and select Subscribe to Pro to continue.");
         return;
       }
       const key = selected();
@@ -303,27 +348,41 @@
       if (result.provider === "paypal") {
         const url = new URL(result.url);
         if (url.protocol !== "https:" || !["www.paypal.com", "www.sandbox.paypal.com"].includes(url.hostname) || url.username || url.password || (url.port && url.port !== "443")) throw new Error("Invalid approval link.");
+        measureProvider("opened", key);
         window.location.assign(url.href);
         return;
       }
       const price = key === "inr_yearly" ? "₹1,999" : "₹299";
       const every = key === "inr_yearly" ? "yearly" : "monthly";
       say(result.trial_until ? `First subscription charge: ${price} on ${date(result.trial_until)}, then ${every}. Razorpay may require a refundable payment-method authorization.` : `${price} ${every}. Review and authorize recurring billing in Razorpay.`);
+      let providerResponded = false;
       const checkout = new window.Razorpay({
         key: result.key_id, subscription_id: result.id, name: "MyRecon Pro",
         description: `${labels[key]} after a 7-day trial for eligible accounts`,
         theme: { color: "#6d001a" },
         handler: async () => {
+          providerResponded = true;
           try { await refresh(); say(subscription?.active ? "Pro is ready. Manage or cancel your subscription below." : "Authorization is being confirmed. Check status shortly; do not subscribe again."); }
           catch (e) { say(e.message); }
         },
-        modal: { ondismiss: () => { refresh().catch((e) => say(e.message)); } },
+        modal: { ondismiss: () => {
+          if (!providerResponded) {
+            measureProvider("dismissed", key);
+            if (pricingReview) say("Razorpay closed. Check Manage Pro for the latest status before trying again.");
+          }
+          refresh().catch((e) => say(e.message));
+        } },
       });
-      checkout.on("payment.failed", () => say("Authorization failed. Check subscription status before trying again."));
+      checkout.on("payment.failed", () => {
+        providerResponded = true;
+        measureProvider("failed", key);
+        say("Authorization failed. Check subscription status before trying again.");
+      });
       // Release the native dialog top layer so Razorpay can receive focus.
       $("#subscriptionDialog")?.close();
       checkout.open();
-    } catch (e) { say(A.friendly(e)); }
+      measureProvider("opened", key);
+    } catch (e) { measureProvider("error", selected()); say(A.friendly(e)); }
     finally { clearTimeout(progressTimer); busy = false; render(); }
   }
 
@@ -336,7 +395,10 @@
       render();
       $("[data-subscribe]:not([hidden])")?.focus({ preventScroll: true });
     });
-    detectRegion().then(() => { if (!busy && !$("#subscriptionDialog")?.open) render(); });
+    detectRegion().then(() => {
+      regionReady = true;
+      if (!busy && !$("#subscriptionDialog")?.open) render();
+    });
     document.querySelectorAll("[data-billing]").forEach((button) => button.addEventListener("click", () => {
       if (busy) return;
       period = button.dataset.billing;
@@ -441,7 +503,7 @@
       const response = await fetch(base + "/api/plans");
       if (!response.ok) throw new Error("Could not load subscription prices.");
       offers = (await response.json()).subscriptions || [];
-      say(offers.some((o) => o.enabled) ? "Select your plan to review it before checkout." : "Subscription checkout is temporarily unavailable.");
+      say(offers.some((o) => o.enabled) ? (pricingReview ? "" : "Select your plan to review it before checkout.") : "Subscription checkout is temporarily unavailable.");
     } catch (e) { say(e.message); }
     A.onChange((state) => {
       const uid = state.user?.uid || null;

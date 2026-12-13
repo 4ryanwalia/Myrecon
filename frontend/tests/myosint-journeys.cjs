@@ -1,0 +1,236 @@
+// node tests/myosint-journeys.cjs <fully built MyOSINT frontend> [screenshots directory]
+// Do not use production services. Every request is intercepted, including the identity SDK.
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const root = path.resolve(process.argv[2]);
+const screenshots = process.argv[3];
+const base = 'https://myosint.test';
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+assert.match(html, /data-ms-site/);
+assert.match(html, /myosint-workspace/);
+assert.doesNotMatch(fs.readFileSync(path.join(root, 'reverse-email-lookup.html'), 'utf8'),
+  /on by default|uncheck|opt-out available/i);
+const SDK = `
+  export const getAuth=()=>({}), getRedirectResult=async()=>null;
+  const user={uid:"test", displayName:"Fictional User", email:"sam@example.org", getIdToken:async()=>"fixture"};
+  let notify;
+  export const onAuthStateChanged=(_,cb)=>{notify=cb;cb(localStorage.getItem("mr_signed_in")==="1"?user:null)};
+  export class GoogleAuthProvider {setCustomParameters(){}}
+  export const getAdditionalUserInfo=()=>({isNewUser:false});
+  export async function signInWithPopup(){await notify(user);return {user}}
+  export const signInWithRedirect=signInWithPopup;
+  export async function signOut(){await notify(null)}
+`;
+const result = { status:'ok', query:{username:'sam_lens'}, summary:{checked:4,total:1,profiles:1,documents:0,mentions:0},
+  results:{profiles:[{platform:'Photo journal', url:'https://photo.example/sam_lens', confidence:'high',category:'Photos'}],
+    mentions:[],documents:[]}, platform_checks:[{ platform:'Photo journal',verdict:'found' },{platform:'Music board',verdict:'unknown',unreachable:true},
+    {platform:'Camera club', verdict:'possible'},{platform:'Fictional studio', verdict:'not_found'}] };
+const stream = data => ({contentType:'application/x-ndjson',body:JSON.stringify({type:'complete',data})+'\n'});
+const widths=[320,360,390,430,768,1024,1280,1440,1920];
+(async()=>{
+  const browser=await chromium.launch({channel:'chrome'});
+  const errors=[],calls=[];
+  try {
+    const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
+    p.setDefaultTimeout(6000);
+    p.on('pageerror',e=>errors.push(e.message));
+    p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|net::ERR_FAILED/.test(m.text())) errors.push(m.text().slice(0,160))});
+    let plan='free', outcome='success', release;
+    let analyticsRequests=0;
+    const q=s=>p.locator(s);
+    const enter=async text=>{await q('#queryInput').fill(text);await q('#queryInput').press('Enter')};
+    const tab=async mode=>{
+      const target=q('#tab-'+mode);
+      if(!await target.isVisible())await q('.ms-more').click();
+      await target.click();
+      assert.equal(await target.getAttribute('aria-selected'),'true');
+    };
+    const shot=async name=>{
+      if(!screenshots)return;
+      fs.mkdirSync(screenshots,{recursive:true});
+      await p.screenshot({path:path.join(screenshots,name+'.png'),animations:'disabled'});
+    };
+    await p.route('**/*',async route=>{
+      const req=route.request(), url=new URL(req.url()), loc=url.pathname;
+      if (url.hostname === 'www.googletagmanager.com') analyticsRequests++;
+      const script=body=>route.fulfill({contentType:'text/javascript',body});
+      const json=data=>route.fulfill({json:data});
+      if(loc.endsWith('/firebase-app.js'))return script('export const initializeApp=()=>({})');
+      if(loc.endsWith('/firebase-auth.js'))return script(SDK);
+      if(url.origin!==base)return route.fulfill({status:204});
+      if(loc==='/api/me')return json({account:{plan:plan==='free'?'free':'basic',standard_scans_unlimited:plan!=='free',
+        standard_scans_left:4,extended_scans_left:plan==='trial'?3:plan==='paid'?10:0,trial_eligible:false,deep_search_enabled:plan!=='free'}});
+      if(loc==='/api/geo')return json({country:'US'});
+      if(loc==='/api/plans')return json({subscriptions:['monthly','yearly','inr_monthly','inr_yearly'].map(id=>({id,enabled:true})),
+        firebase:{projectId:'fixture',apiKey:'fixture',appId:'fixture'}});
+      if(loc==='/api/billing/subscriptions') {
+        assert.equal(req.method(),'GET');
+        return json({subscription:null});
+      }
+      if(loc.startsWith('/api/')&&req.method()==='POST'){
+        const body=req.postDataJSON();
+        calls.push({loc,body});
+        if(outcome==='hold')await new Promise(res=>{release=res});
+        if(outcome==='offline')return route.abort('failed');
+        if(outcome==='limit')return route.fulfill({status:429,json:{code:'guest_limit',error:'Daily limit reached'}});
+        if(loc==='/api/username/stream')return route.fulfill(stream(outcome==='empty'
+          ? {...result,summary:{total:0,profiles:0,checked:4},results:{profiles:[],mentions:[],documents:[]},platform_checks:[]}
+          : {...result,partial:outcome==='partial'}));
+        if(loc==='/api/investigate/stream')return route.fulfill(stream({mode:'handle',subject:'sam_lens',status:'ok',
+          source_checks:[],accounts:[],notes:[],partial:true}));
+        if(loc==='/api/email')return json({query:{email:'sam@example.org'},breaches:{status:'ok',breached:false},
+          summary:{breached:false,breach_count:0},partial:outcome==='partial'});
+        if(['/api/domain','/api/ip','/api/dns'].includes(loc))return json({query:body,found:false,records:{}});
+        errors.push('Unexpected POST '+loc);
+        return route.abort();
+      }
+      if(loc.startsWith('/api/'))return json({});
+      const file=path.resolve(root,'.'+(loc==='/'?'/index.html':loc==='/pricing'?'/pricing.html':loc));
+      if(!file.startsWith(root+path.sep)||!fs.statSync(file,{throwIfNoEntry:false})?.isFile())return route.fulfill({status:404});
+      return route.fulfill({path:file});
+    });
+    for (const path of ['/field/check-website-for-spam-links.html', '/field/score-ai-answer-citation-coverage.html']) {
+      await p.goto(base+path);
+      await q('footer .ms-measure summary').click();
+      assert.equal(await q('#ms-measure-choice').isChecked(),false);
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+      assert.equal(analyticsRequests,0);
+    }
+    for (const width of [360,768,1440]) {
+      await p.setViewportSize({width,height:844});
+      await p.goto(base+'/features.html');
+      if(width<=800) await q('#navToggle').click();
+      await q('.editorial-nav.ms-header summary').last().click();
+      await q('.ms-menu[open] a[href="/privacy/"]').waitFor();
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+      await p.keyboard.press('Escape');
+      assert.equal(await q('.ms-menu[open]').count(),0);
+    }
+    console.log('PASS both interactive worksheets default to analytics off and editorial menus work across breakpoints');
+    await p.setViewportSize({width:390,height:844});
+    await p.goto(base+'/#tab-password');
+    await q('#tab-password[aria-selected=true]').waitFor();
+    assert.equal(await q('#queryInput').getAttribute('type'),'password');
+    assert.equal(await q('#queryInput').inputValue(),'');
+    await q('#queryInput').fill('masked-test-fixture');
+    await tab('email');
+    assert.equal(await q('#queryInput').inputValue(),'');
+    assert.equal(new URL(p.url()).hash,'');
+    await enter('invalid');
+    await q('#ms-error').waitFor();
+    assert.equal(await q('#queryInput').getAttribute('aria-invalid'),'true');
+    assert.equal(await q('#linkedAccountsToggle').isChecked(),false);
+    await q('.ex-chip').first().click();
+    assert.equal(calls.length,0);
+    await p.goto('about:blank');
+    await p.goto(base+'/#tool=email&linked=1&q=sam%40example.org');
+    await q('#tab-email[aria-selected=true]').waitFor();
+    assert(!p.url().includes('example'));
+    assert.equal(await q('#linkedAccountsToggle').isChecked(),false);
+    assert.equal(calls.length,0);
+    await enter('sam@example.org');
+    await q('#results .ms-report-note').waitFor();
+    assert.equal(calls.at(-1).body.check_linked_accounts,false);
+    await q('#linkedAccountsToggle').check();outcome='partial';
+    await enter('sam@example.org');
+    await p.waitForFunction(()=>document.querySelector('#results .ms-insight')?.innerText.includes('incomplete'));
+    assert.equal(calls.at(-1).body.check_linked_accounts,true);
+    console.log('PASS private field routing, no URL pre-authorization, email validation, opt-in and partial results');
+    await p.goto(base+'/pricing');
+    await p.goto(base+'/');
+    await p.evaluate(()=>window.MyReconAccount.load());
+    for(const w of widths){
+      await p.setViewportSize({width:w,height:w>=1024?900:844});
+      for(const zoom of [1,1.5]){
+        const issues=await p.evaluate(z=>{
+          document.documentElement.style.fontSize=z*100+'%';
+          const items=[...document.querySelectorAll('#toolTabs .tab,.ms-more,.scope-opt,.ms-header .brand,#runBtn,#queryInput,.hero-copy h1')];
+          return items.filter(el=>el.offsetWidth&&(el.getBoundingClientRect().right>innerWidth+1||el.getBoundingClientRect().left< -1||
+            (el.tagName!=='INPUT'&&el.scrollWidth>el.clientWidth+2))).map(el=>el.id||el.className);
+        },zoom);
+        assert.deepEqual(issues,[],w+'px at '+zoom+'x '+issues);
+      }
+      await p.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
+    }
+    await p.setViewportSize({width:390,height:844});
+    await q('#navToggle').click();
+    await q('.ms-menu summary').first().press('Enter');
+    await p.keyboard.press('Escape');
+    assert.equal(await q('#navToggle').getAttribute('aria-expanded'),'true');
+    await p.keyboard.press('Escape');
+    assert(await q('#navToggle:focus').count());
+    await p.keyboard.press('/');
+    assert(await q('#queryInput:focus').count());
+    await q('#tab-username').focus();
+    await p.keyboard.press('End');
+    assert(await q('#tab-password:focus').count());
+    await p.keyboard.press('Home');
+    assert(await q('#tab-username:focus').count());
+    console.log('PASS 9 widths, 150% font zoom, keyboard menus, tool switching, shortcut');
+    await q('input[value=full]').check();const count=calls.length;
+    await enter('sam_lens');await q('[data-gate=signin]').first().waitFor();
+    assert.equal(calls.length,count);
+    await q('input[value=standard]').check();
+    outcome='limit';await enter('sam_lens');await p.waitForFunction(()=>document.querySelector('#results')?.textContent.includes("today's free"));
+    outcome='offline';await enter('sam_lens');await q('#results .error-box').waitFor();
+    assert.equal(calls.length,count+2,'no automatic retry');
+    outcome='hold';await enter('sam_lens');await q('#scanProgress').waitFor();
+    assert(await q('#runBtn').isDisabled());
+    await p.waitForRequest(r=>r.url().endsWith('/api/username/stream'),{timeout:300}).catch(()=>{});
+    release();await q('#results .ms-insight').waitFor();
+    outcome='empty';await enter('sam_lens');
+    await p.waitForFunction(()=>!document.getElementById('runBtn').disabled && !document.querySelector('#results .card-grid .profile-card'));
+    assert(!await q('.error-box').count());
+    console.log('PASS guest, gated coverage, 429, transport failure, loading, completion, empty report');
+    await q('#navAccount').click();await q('.nav-tier').waitFor();
+    assert.equal(await q('.nav-tier').innerText(),'Free');
+    await p.reload();await q('.nav-tier').waitFor();
+    assert.equal(await q('.nav-tier').innerText(),'Free');
+    await tab('deepsearch');assert(await q('#runBtn').isDisabled());
+    assert.doesNotMatch(await q('#dsAccess').innerText(),/₹|Try Pro free/);
+    for(const tier of ['trial','paid']){
+      plan=tier;
+      await p.reload();await q('.nav-tier.pro').waitFor();
+      assert.equal(await q('.nav-tier.pro').innerText(),'Pro');
+      assert(!await q('.ms-pro').isVisible());
+      await q('input[value=extended]').check();
+      await p.waitForFunction(n=>document.querySelector('#scopeNote').innerText.includes(n+' Extended scans left'),plan==='trial'?3:10);
+    }
+    for(const width of [390,1440]){
+      await p.setViewportSize({width,height:width===390?844:900});
+      await q('input[value=full]').check();
+      outcome='partial';await enter('sam_lens');
+      await q('#results .ms-report-note').waitFor();
+      assert.equal(calls.at(-1).body.scope,'full');
+      assert.match(await q('#results .ms-insight').innerText(),/2 of 4 logged checks remain uncertain/);
+      assert.equal(await q('#results .summary-grid .stat .lbl').first().textContent(), 'Profile finding');
+      assert(!await q('.error-box').count());
+      await q('#results').evaluate(el=>el.scrollIntoView({block:'start'}));
+      await p.evaluate(()=>scrollBy(0,-90));
+      await shot('report-'+width);
+      assert(await q('#results .ms-action-jump').count());
+      await q('#results .ms-action-jump').click();
+      assert(await q('.ms-action-group button:focus').count());
+      await tab('username');
+    }
+    console.log('PASS mocked SDK sign-in, session restoration, free and Pro access, trial/paid allowances, report actions');
+    await tab('deepsearch');outcome='hold';release=null;await enter('sam_lens');
+    await q('#dsStop').waitFor();
+    await p.waitForTimeout(100);await q('#dsStop').click();await q('#dsOut [role=alert]').waitFor();
+    assert.match(await q('#dsStatus').textContent(),/cancelled/i); release?.();
+    outcome='success';await enter('sam_lens');await q('#dsExport').waitFor();
+    assert(await q('#dsOut .ms-insight').count());
+    for(const [mode,value] of [['dns','example.org'],['domain','example.org'],['ip','192.0.2.1']]){
+      await tab(mode);await enter(value);
+      await q('#results .results-bar').waitFor();
+      assert.equal(calls.at(-1).loc,'/api/'+mode);
+      assert(!await q('.error-box').count());
+    }
+    await p.goto(base+'/pricing');await q('#signOutBtn').click();await q('#navAccount[role=button]').waitFor();
+    await p.reload();assert.equal(await q('#navAccount').innerText(),'Sign in');
+    assert.deepEqual(errors,[]);
+    console.log('PASS cancellation, retry, partial Deep Search, domain/DNS/IP form rendering, logout, no frontend exceptions');
+  }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

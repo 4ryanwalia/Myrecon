@@ -20,6 +20,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { addEditorialLinks, editorialDates } = require('./site-variants/myosint/editorial-links');
+const { workspacePage, copyAssets } = require('./site-variants/myosint/workspace.cjs');
+const { reportsPage } = require('./site-variants/myosint/reports.cjs');
+const { measurePage } = require('./site-variants/myosint/measurement.cjs');
 
 // Keep published research evidence byte-for-byte reproducible across brands.
 const historicalData = new Set(['/data/benchmarks.json', '/data/username-benchmark.json',
@@ -198,7 +201,19 @@ function main() {
     text = swapDomain(text, v);
     text = swapBrand(text, v);
     if (VARIANT === 'myosint') {
-      if (ext === '.html') text = applyMyosintIdentity(applyMyosintIcons(text), f);
+      if (ext === '.html') {
+        text = workspacePage(applyMyosintIdentity(applyMyosintIcons(text), f), f);
+        if (f === '/index.html') text = reportsPage(text);
+        if (f === '/index.html' || f === '/deep-search.html') {
+          text = text.replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-reports.css">\n</head>')
+            .replace('</body>', '<script src="/assets/js/myosint-reports.js" defer></script>\n</body>');
+        }
+        if (f === '/pricing.html') {
+          const { pricingPage } = require('./site-variants/myosint/pricing.cjs');
+          text = pricingPage(text).replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-pricing.css">\n</head>');
+        }
+        text = measurePage(text, f);
+      }
       if (f === '/site.webmanifest') {
         const manifest = JSON.parse(text);
         manifest.icons = [
@@ -216,6 +231,7 @@ function main() {
     fs.copyFileSync(path.join(variantAssets, 'social.png'), path.join(ROOT, 'assets/img', filename));
   }
   fs.copyFileSync(path.join(variantAssets, 'home.css'), path.join(ROOT, 'assets/css/myosint-home.css'));
+  copyAssets(variantAssets, ROOT, ['shared.css', 'workspace.js', 'pricing.css', 'reports.css', 'reports.js', 'measurement.js']);
   fs.copyFileSync(path.join(variantAssets, 'mobile.css'), path.join(ROOT, 'assets/css/myosint-mobile.css'));
   fs.copyFileSync(path.join(variantAssets, 'favicon.ico'), path.join(ROOT, 'favicon.ico'));
 
@@ -295,7 +311,7 @@ function applyMyosintIdentity(html, page) {
       .replace('id="runBtn" type="button">Investigate', 'id="runBtn" type="button" data-quick-label="Search free">Search free')
       .replace('id="panelSub"></div>', 'id="panelSub">Check public profiles. A matching username alone cannot confirm identity.</div>')
       .replace('id="scopeNote"></span>',
-        'id="scopeNote">Guests can run 5 free Quick scans a day across 100 platforms, with 2 result cards shown in full. No sign-up required.</span>')
+        'id="scopeNote">No sign-up needed. 5 free Quick scans a day with 2 full result cards each.</span>')
       .replace('A username checker for your public digital footprint', 'How to read a username match')
       .replace('Explore a sample investigation', 'See a sample search')
       .replace('Use the <a href="/free-osint-tool.html">free OSINT tools</a>',

@@ -464,6 +464,13 @@
         title = "Not available right now";
         body = esc(err.message);
     }
+    if (offer && $("#ms-ideas")) {
+      const eligible = (acct.trial_eligible ?? window.MyReconAccount?.state?.().account?.trial_eligible) !== false;
+      body = (offer === "gate_standard_limit" ? "Your free allowance resets at midnight UTC. " : "") +
+        (eligible ? "New subscribers can try Pro for 7 days with 3 Extended scans. Payment authorization is required. Cancel before renewal to avoid the first subscription charge."
+          : "Review Pro pricing and your remaining allowance. A new subscription renews automatically until cancelled.");
+      action = action.replace("Try Pro free for 7 days", eligible ? "Review Pro and trial terms" : "Review Pro plans");
+    }
     resultsEl().innerHTML = `<div class="panel gate" role="alert">
       <h3>${esc(title)}</h3><p>${body}</p><div class="gate-actions">${action}</div></div>`;
     if (offer) window.MyReconAnalytics?.trialOfferView?.(offer, true, acct.trial_eligible);
@@ -876,7 +883,8 @@
     return `<div class="panel gate slim extended-nudge">${lead}
       <div class="gate-actions"><a class="btn btn-sm" href="/pricing#plans" data-trial-offer="extended_nudge">${trial ? "Try Pro free for 7 days" : "See Pro plans"}</a>
       <span class="hint">${trial
-        ? "Includes 3 Extended scans during the trial, then 10 a month. Renews automatically until cancelled."
+        ? ($("#ms-ideas") ? "Payment authorization required. Includes 3 trial scans, then 10 per paid month or 120 per paid year. Renews automatically until cancelled."
+          : "Includes 3 Extended scans during the trial, then 10 a month. Renews automatically until cancelled.")
         : "Pro includes 10 Extended scans a month or 120 a year."}</span></div></div>`;
   }
 
@@ -2004,6 +2012,20 @@
       if (parsed.error) { input.focus(); toast(parsed.error, "err"); return; }
       value = parsed.handle;
     }
+    if ($("#ms-error") && (startedTool === "email" || !value)) {
+      const message = !value ? ({
+        email: "Enter your email address.", deepsearch: "Enter your name, handle or email.",
+        ip: "Enter an IP address.", password: "Enter a password to check."
+      }[startedTool] || "Enter a domain such as example.com.")
+        : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? "Enter an email address such as name@example.com." : "";
+      if (message) {
+        input.focus();
+        input.setAttribute("aria-invalid", "true");
+        $("#ms-error").hidden = false;
+        $("#ms-error").textContent = message;
+        return;
+      }
+    }
     if (!value) { input.focus(); toast("Enter something to investigate.", "err"); return; }
     if (fromPrimaryCta) window.MyReconAnalytics?.toolCtaSubmit?.(startedTool, "homepage_tool");
     if (tool.route) {
@@ -2038,6 +2060,7 @@
         window.MyReconAnalytics?.scanComplete("password", null, false);
       } catch (e) {
         if (requestId !== activeRequestId) return;
+        window.MyOsintMeasure?.failed?.("password", navigator.onLine === false ? "network" : "unavailable");
         setError(e.message);
       } finally {
         if (requestId === activeRequestId) {
@@ -2091,6 +2114,8 @@
       }
     } catch (e) {
       if (requestId !== activeRequestId) return;
+      window.MyOsintMeasure?.failed?.(startedTool, e instanceof GateError ? e.code
+        : startedTool === "username" && profileCancelled ? "cancelled" : navigator.onLine === false ? "network" : "unavailable");
       if (e instanceof GateError) setGate(e); else setError(e.message);
     } finally {
       if (requestId === activeRequestId) {
@@ -2145,8 +2170,9 @@
   function updateSearchLabel() {
     const button = $("#runBtn");
     if (!button?.dataset?.quickLabel) return;
-    button.textContent = activeTool === "username" && currentScope() === "standard"
+    const label = activeTool === "username" && currentScope() === "standard"
       ? button.dataset.quickLabel : "Search";
+    if (button.textContent !== label) button.textContent = label;
   }
 
   // One line under the picker that says what the chosen size will cost.
@@ -2166,11 +2192,14 @@
       if (!trialLink.hidden) window.MyReconAnalytics?.trialOfferView?.("scope_link", !!(st && st.user), acct?.trial_eligible);
     }
     if (scope !== "full" && scope !== "extended" && (!st || !st.user)) {
-      note.textContent = "Guest login: Quick scans only, across 100 platforms. 2 result cards shown in full. No sign-up required. 5 free scans a day.";
+      const guestNote = $("#ms-ideas") ? "No sign-up needed. 5 free Quick scans a day with 2 full result cards each."
+        : "Guest login: Quick scans only, across 100 platforms. 2 result cards shown in full. No sign-up required. 5 free scans a day.";
+      if (note.textContent !== guestNote) note.textContent = guestNote;
       return;
     }
     if (scope === "extended" && (!st || !st.user)) {
-      note.textContent = `Checks ${EXTENDED_LABEL} platforms in about 5 minutes. Sign in and try Pro free for 7 days.`;
+      note.textContent = $("#ms-ideas") ? "Extended requires Pro. A 7-day trial includes 3 scans and requires payment authorization."
+        : `Checks ${EXTENDED_LABEL} platforms in about 5 minutes. Sign in and try Pro free for 7 days.`;
       return;
     }
     if (!st || !st.user) {
@@ -2911,6 +2940,7 @@
     window.MyReconBreachesCue?.setScanning(false);
     clearTimeout(profileTimer); pendingProfileUrl = null;
     $("#profileInputPreview")?.remove();
+    if (activeTool !== name) window.MyOsintMeasure?.selected?.(name);
     activeTool = name;
     updateSearchLabel();
     lastResult = null;
@@ -2925,13 +2955,19 @@
     const q = $("#queryInput");
     const usernameIntro = name === "username" && runBtn?.dataset?.quickLabel;
     q.placeholder = usernameIntro ? "Username or profile link" : tool.placeholder;
+    if ($("#ms-ideas") && tool.secret) q.placeholder = "Enter a password";
     q.value = "";
     q.type = tool.secret ? "password" : "text";
     q.setAttribute("aria-label", tool.secret ? "Password to check" : usernameIntro ? "Username or profile link" : tool.label + " search target");
     setReveal(false);
     $("#revealBtn").hidden = !tool.secret;
-    $("#panelSub").textContent = usernameIntro
+    const help = usernameIntro
       ? "Check public profiles. A matching username alone cannot confirm identity." : tool.sub;
+    if ($("#panelSub").textContent !== help) $("#panelSub").textContent = help;
+    if ($("#ms-ideas") && name === "email") {
+      $("#panelSub").textContent = "MyOSINT checks your address with breach data providers. Use your own email or one you have permission to check.";
+      $("#linkedAccountsToggle").checked = false;
+    }
     $("#deepWrap").style.display = tool.deep ? "" : "none";
     $("#emailOptions")?.toggleAttribute("hidden", name !== "email");
     const intents = $(".lookup-intents");
@@ -2941,8 +2977,12 @@
     }
     const ex = $("#examples");
     if (ex) {
-      ex.innerHTML = (tool.examples || []).length
-        ? `<span class="ex-label">Try:</span>` + tool.examples.map((e) =>
+      const examples = $("#ms-ideas") ? ({
+        username: ["sam_lens", "river.studio"], email: ["sam@example.org"],
+        domain: ["example.org"], dns: ["example.org"], ip: ["192.0.2.1"]
+      }[name] || []) : (tool.examples || []);
+      ex.innerHTML = examples.length
+        ? `<span class="ex-label">${$("#ms-ideas") ? "Examples" : "Try:"}</span>` + examples.map((e) =>
             `<button type="button" class="ex-chip" data-ex="${esc(e)}">${esc(e)}</button>`).join("")
         : "";
     }
@@ -3092,7 +3132,8 @@
       introductions.hidden = activeTool !== "username";
       introductions.style.display = activeTool === "username" ? "" : "none";
       // Below the input and scan options: the search box is the first thing a visitor reaches.
-      ($("#examples") || $("#queryInput")?.closest(".field-row"))?.after(introductions);
+      if ($("#ms-ideas")) $("#ms-ideas").append(introductions);
+      else ($("#examples") || $("#queryInput")?.closest(".field-row"))?.after(introductions);
       $("#detectHint")?.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-switch]");
         const target = btn && btn.dataset.switch;
@@ -3106,6 +3147,11 @@
         const el = e.target.closest("[data-ex]");
         if (!el) return;
         $("#queryInput").value = el.dataset.ex;
+        if ($("#ms-ideas")) {
+          $("#queryInput").dispatchEvent(new Event("input", { bubbles: true }));
+          $("#queryInput").focus();
+          return;
+        }
         run();
       });
       // "/" focuses the search box, like a real tool.
@@ -3222,12 +3268,25 @@
       if (linked && TOOLS[linked] && !TOOLS[linked].secret) {
         switchTool(linked);
         const toggle = $("#linkedAccountsToggle");
-        if (toggle && linkedAccounts !== null) toggle.checked = linkedAccounts;
+        // A URL alone cannot authorize sharing an address with additional services.
+        const confirmLinked = $("#ms-ideas") && linkedAccounts === true;
+        if (toggle && linkedAccounts !== null) toggle.checked = !confirmLinked && linkedAccounts;
         if (params.get("scan")) openSavedScan(params.get("scan"));
-        else if (linkedQuery) { $("#queryInput").value = linkedQuery; run(); }
+        else if (linkedQuery) {
+          $("#queryInput").value = linkedQuery;
+          if (confirmLinked) {
+            $("#linkedAccountsHelp").textContent = "Confirm here before sharing this address with additional services. Leave off for a breach check only.";
+            toggle.focus();
+          } else run();
+        }
         else $("#tool")?.scrollIntoView({ block: "start" });
       }
       if (location.hash === "#deep-search") switchTool("deepsearch");
+      // Select the empty, local-only field after the app has bound the real tabs.
+      if ($("#ms-ideas") && location.hash === "#tab-password") {
+        switchTool("password");
+        $("#queryInput").focus();
+      }
       window.addEventListener("hashchange", () => {
         if (location.hash === "#deep-search" || location.hash === "#tool=deepsearch") switchTool("deepsearch");
         else if (location.hash === "#tool" && activeTool === "deepsearch") switchTool("username");

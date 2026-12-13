@@ -119,8 +119,11 @@ const server = http.createServer((req, res) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#themeToggle').click();
     await page.screenshot({ path: path.join(output, 'mobile-dark.png'), fullPage: true });
-    const originalPage = page.locator('.ds-result-action a[href="https://www.instagram.com/nasa/"]');
+    const originalPage = page.locator('#dsOut a.ds-brand-open[href="https://www.instagram.com/nasa/"]');
     assert.equal(await originalPage.isVisible(), true);
+    assert.equal(await originalPage.getAttribute('target'), '_blank');
+    const linkPolicy = (await originalPage.getAttribute('rel')).split(/\s+/);
+    assert.ok(linkPolicy.includes('noopener') && linkPolicy.includes('noreferrer'));
     const download = page.waitForEvent('download');
     await page.locator('#dsExport').click();
     const report = await download;

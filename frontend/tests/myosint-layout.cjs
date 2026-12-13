@@ -11,7 +11,7 @@ const compare = process.argv.includes('--compare') ? path.resolve(process.argv[p
 let root = candidate;
 const output = path.resolve(process.argv[3]);
 const baseline = process.argv.includes('--baseline');
-const widths = [320,360,375,390,414,768,1024,1280,1440,1920];
+const widths = [320,360,375,390,414,430,768,1024,1280,1440,1920];
 const routes = ['/', '/pricing','/username-checker.html','/reverse-username-lookup.html',
   '/digital-footprint-checker.html','/app.html','/blog/','/blog/username-search-benchmark-research.html',
   '/guides/username-osint-search.html'];
@@ -163,6 +163,7 @@ const run = async () => {
               assert.equal(row.empty.focus,'queryInput');
               assert.match(row.empty.alert,/username or profile link/i);
               for(const tab of await tabs.all()){
+                if (!await tab.isVisible()) await page.locator('.ms-more').click();
                 await tab.click();
                 assert.equal(await tab.getAttribute('aria-selected'),'true');
                 assert.ok(await input.getAttribute('aria-label'));

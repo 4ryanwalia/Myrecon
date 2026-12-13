@@ -180,7 +180,8 @@
       try { window.localStorage.setItem("myrecon-theme", next); } catch {}
       apply(next);
     });
-    $("#navToggle")?.addEventListener("click", () => $("#navLinks")?.classList.toggle("open"));
+    const toggle = $("#navToggle");
+    if (toggle && !toggle.dataset.navBound) toggle.addEventListener("click", () => $("#navLinks")?.classList.toggle("open"));
   }
 
   function renderAccess(state) {
@@ -191,7 +192,8 @@
     const preview = $("#dsPreview");
     if (preview) preview.hidden = paid || guest;
     $("#dsAccess").className = "ds-access" + (paid ? " is-paid" : "");
-    $("#dsAccessTitle").textContent = paid ? "Deep Search is ready" : pending ? "Checking your plan" : guest ? "Run a guest investigation" : "Deep Search requires the ₹299/month paid plan";
+    const workspace = !!document.body?.hasAttribute?.("data-ms-site");
+    $("#dsAccessTitle").textContent = paid ? "Deep Search is ready" : pending ? "Checking your plan" : guest ? (workspace ? "Guest preview" : "Run a guest investigation") : workspace ? "Deep Search requires Pro" : "Deep Search requires the ₹299/month paid plan";
     $("#dsAccessNote").textContent = paid
       ? "Your paid account includes name, handle and public Google email research. Deep Search does not spend Extended scan credits."
       : pending ? "Waiting for your account details. Retry if your connection was interrupted."
@@ -200,6 +202,12 @@
       : "The Pro plan includes Deep Search, unlimited standard scans and 10 Extended scans. Try Pro free for 7 days. Then automatic renewal until cancelled. Deep Search does not spend Extended credits.";
     $("#dsSignIn").hidden = !!state.user || !A?.enabled;
     $("#dsUpgrade").hidden = paid || pending || guest;
+    if (workspace) {
+      $("#dsUpgrade").textContent = state.account?.trial_eligible === false ? "Review Pro plans" : "Review Pro and trial terms";
+      if (guest) $("#dsAccessNote").textContent = "Preview up to one finding if available. A Pro account is required to see the full report.";
+      else if (!paid && !pending && !guestReport) $("#dsAccessNote").textContent = "Review public mentions and their sources with Pro. Deep Search doesn’t use Extended credits.";
+      else if (paid) $("#dsAccessNote").textContent = "Your plan includes Deep Search. It doesn’t use Extended credits.";
+    }
     $("#dsRetryAccess").hidden = !pending && !(state.user && guestReport);
     $("#dsRetryAccess").textContent = pending ? "Retry plan check" : paid && guestReport ? "Refresh retained results" : "Refresh access";
     if (!embedded || embeddedActive) runNode().disabled = running || restoring || (!guest && !paid);
@@ -251,7 +259,7 @@
       ? `<strong>Unlock the remaining findings</strong><p>One returned finding is shown free. Sign in with an eligible paid account to view the rest.</p><button class="btn btn-sm" type="button" data-ds-unlock>Sign in to unlock the rest</button>`
       : `<strong>Sign in to view the findings</strong><p>Sign-in is temporarily unavailable. The investigation can still run; try signing in again shortly.</p>`;
     if (!state.account) return `<strong>Checking your Deep Search access</strong><p>Your findings stay locked while your plan is checked.</p><button class="btn btn-ghost btn-sm" type="button" data-ds-refresh>Retry plan check</button>`;
-    if (!hasAccess(state)) return `<strong>The Pro plan is required to view findings</strong><p>You are signed in. Upgrade your account, then refresh access to reveal this investigation.</p><a class="btn btn-sm" href="/pricing">Try Pro free for 7 days</a><button class="btn btn-ghost btn-sm" type="button" data-ds-refresh>Refresh access</button>`;
+    if (!hasAccess(state)) return `<strong>The Pro plan is required to view findings</strong><p>You are signed in. Upgrade your account, then refresh access to reveal this investigation.</p><a class="btn btn-sm" href="/pricing">${document.body?.hasAttribute?.("data-ms-site") ? "Compare Pro plans" : "Try Pro free for 7 days"}</a><button class="btn btn-ghost btn-sm" type="button" data-ds-refresh>Refresh access</button>`;
     return `<strong>${restoring ? "Opening your findings…" : "View the retained findings"}</strong><p>Open the investigation already completed by the server.</p><button class="btn btn-sm" type="button" data-ds-reveal ${restoring ? "disabled" : ""}>View findings</button>`;
   }
   function renderLocked(data, live) {
@@ -638,7 +646,7 @@
     }
     controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 100000);
-    let reader, completed = false, deniedAccount = null;
+    let reader, completed = false, deniedAccount = null, rateLimited = false;
     try {
       // Bind request authorization to the identity captured above. Signing in
       // during a guest run must never turn that run into a private stream.
@@ -652,6 +660,7 @@
       if (!res.ok || !res.body) {
         const failure = await res.json().catch(() => ({}));
         deniedAccount = failure.account || null;
+        rateLimited = res.status === 429;
         throw new Error(failure.error || `Deep Search failed (HTTP ${res.status}).`);
       }
       reader = res.body.getReader();
@@ -682,6 +691,8 @@
       if (!completed) throw new Error("The search ended before completion. Results shown so far may be incomplete.");
     } catch (err) {
       $("#dsConsole").className = "ds-console failed";
+      if (!completed) window.MyOsintMeasure?.failed?.("deepsearch", err.name === "AbortError"
+        ? (stoppedByUser ? "cancelled" : "timeout") : rateLimited ? "rate_limit" : "unavailable");
       const message = err.name === "AbortError"
         ? (stoppedByUser ? "Search cancelled. Results shown so far may be incomplete." : "Search timed out. Results shown so far may be incomplete.") : err.message;
       if (uid && accountState().user?.uid !== uid) return;

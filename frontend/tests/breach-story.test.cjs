@@ -8,6 +8,15 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
+test('timeline dollar amounts stay literal in the graphic and text list', () => {
+  for (const [name, amount] of [['AdvanceAutoParts', '$1.5M'], ['Hathway', '$10,000'], ['Wattpad', '$100,000+']]) {
+    const record = { Name: name, Title: name, BreachDate: '2025-01-01', AddedDate: '2025-01-02', PwnCount: 1, DataClasses: [] };
+    const html = article(record, '', [record]);
+    assert.equal(html.split('<h2 id="how">').length - 1, 1, name);
+    assert.ok(html.split(amount).length >= 3, name);
+  }
+});
+
 test('scraped LinkedIn data is described as public data rather than a private-data breach', () => {
   const record = { Name: 'LinkedInScrape', Title: 'LinkedIn Scraped Data (2021)', BreachDate: '2021-04-08', AddedDate: '2021-10-02', PwnCount: 125698496, DataClasses: ['Email addresses', 'Usernames'], Description: 'Public profiles were scraped.', IsVerified: true };
   const html = article(record, '', [record]);

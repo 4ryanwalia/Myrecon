@@ -12,6 +12,18 @@ const pages = [...fieldPages(titles),...researchPages()];
 const { inventory, study, review } = require(library+'outbound');
 const { summarize } = require('../assets/js/link-list');
 
+test('interactive library worksheets inherit the tool analytics preference', () => {
+  for (const name of ['check-website-for-spam-links', 'score-ai-answer-citation-coverage']) {
+    const { html, markdown } = render(pages.find(page => page.path === '/field/' + name + '.html'));
+    const doc = createDocument(html);
+    assert.equal(doc.querySelectorAll('footer .ms-measure #ms-measure-choice').length, 1);
+    assert.ok(doc.querySelector('main input, main textarea'));
+    assert.match(html, /myosint-measurement\.js/);
+    assert.doesNotMatch(html, /<script[^>]+googletagmanager\.com/);
+    assert.doesNotMatch(markdown, /Tool analytics settings/);
+  }
+});
+
 test('the research catalog, datasets and downloadable references agree', () => {
   const { work, records, catalog, updateCatalog } = require(library+'catalog');
   const { catalogMarkdown } = require(library+'build');

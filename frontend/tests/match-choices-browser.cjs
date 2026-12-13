@@ -14,17 +14,9 @@ window.draw = () => { document.querySelector('main').innerHTML =
  MyReconMatchChoices.controls('https://example.com/Alice#bio') + MyReconMatchChoices.controls('https://example.com/alice'); };
 </script><script src='/choices.js'></script></body></html>`;
 (async () => {
-  const rows = {}; let fail = false;
   const server = http.createServer((req, res) => {
     if (req.url === '/choices.js') { res.setHeader('Content-Type', 'text/javascript'); res.end(script); return; }
-    if (req.url === '/api/match-choices') {
-      if (fail) { res.statusCode = 503; res.end('{}'); return; }
-      const owner = req.headers.authorization; rows[owner] ||= {};
-      let body = ''; req.on('data', c => body += c); req.on('end', () => {
-        if (body) { const {url, choice, cleanup} = JSON.parse(body); if (choice) rows[owner][url] = {url, choice, cleanup}; else delete rows[owner][url]; }
-        res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({choices: rows[owner]}));
-      }); return;
-    }
+    if (req.url !== '/') { res.writeHead(404).end(); return; }
     res.setHeader('Content-Type', 'text/html'); res.end(html);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -34,42 +26,92 @@ window.draw = () => { document.querySelector('main').innerHTML =
     const page = await browser.newPage();
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     const url = `http://127.0.0.1:${server.address().port}`;
+    // Only the fixture document and choice UI may load. Keep this assertion
+    // active through guest, signed-in, account-switch and cleanup operations.
+    const unexpected = [];
+    await page.route('**/*', route => {
+      const req = route.request();
+      if (req.method() === 'GET' && [url + '/', url + '/choices.js'].includes(req.url())) return route.continue();
+      unexpected.push(req.resourceType());
+      return route.abort();
+    });
+    const assertNoStorage = async () => {
+      assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+    };
     await page.goto(url); await page.evaluate(() => draw());
     const first = page.locator('[data-match-choice]').first(), second = page.locator('[data-match-choice]').nth(1);
+    const cleanup = page.locator('[data-cleanup]').first();
+    const status = page.locator('[data-match-status]').first();
+    const annotate = () => page.evaluate(() => MyReconMatchChoices.annotate({results:[
+      {url:'https://example.com/Alice', confidence:'high'},
+      {url:'https://example.com/alice', ownership_choice:{choice:'mine'}}
+    ]}));
     await first.selectOption('not_mine');
+    await page.evaluate(() => draw());
+    assert.equal(await first.inputValue(), 'not_mine', 'a redraw preserves the in-memory choice');
     assert.equal(await second.inputValue(), '');
+    assert.match(await status.innerText(), /this page only/);
+    assert.equal(await cleanup.isVisible(), false);
+    await assertNoStorage();
+    // Simulate a previous version of the page. Retired guest data must be
+    // removed at startup and never used to repopulate personal annotations.
+    await page.evaluate(() => localStorage.setItem('myrecon.match-choices.guest.v1',
+      JSON.stringify({'https://example.com/Alice': {url:'https://example.com/Alice', choice:'mine'}})));
     await page.reload(); await page.evaluate(() => draw());
-    assert.equal(await first.inputValue(), 'not_mine');
-    assert.match(await page.locator('main').innerText(), /browser only/);
+    assert.equal(await first.inputValue(), '');
+    await assertNoStorage();
+    await first.selectOption('not_mine');
     await page.evaluate(() => switchUser('one'));
     await page.waitForFunction(() => !document.querySelector('select').disabled);
     assert.equal(await first.inputValue(), '');
     await first.selectOption('mine');
-    await page.waitForFunction(() => !document.querySelector('[data-cleanup]').disabled);
-    await page.locator('[data-cleanup]').first().selectOption('requested');
-    await page.waitForFunction(() => !document.querySelector('[data-cleanup]').disabled);
-    assert.equal(await page.locator('[data-cleanup]').first().inputValue(), 'requested');
-    await page.waitForFunction(() => !document.querySelector('select').disabled);
-    const report = await page.evaluate(() => MyReconMatchChoices.annotate({results:[{url:'https://example.com/Alice',confidence:'high'}]}));
+    assert.equal(await cleanup.isVisible(), true);
+    await cleanup.selectOption('requested');
+    assert.equal(await cleanup.inputValue(), 'requested');
+    assert.match(await status.innerText(), /this page only/);
+    await assertNoStorage();
+    const report = await annotate();
     assert.equal(report.results[0].ownership_choice.choice, 'mine');
+    assert.equal(report.results[0].ownership_choice.cleanup, 'requested');
     assert.equal(report.results[0].ownership_choice.basis, 'user_assertion');
     assert.equal(report.results[0].confidence, 'high');
+    assert.equal(report.results[1].ownership_choice, undefined, 'ignore stale supplied choices and preserve path case');
+    // An in-memory write failure must leave the prior choice and cleanup
+    // intact. Fail timestamp creation in this one synchronous event only.
+    await first.evaluate(select => {
+      const now = Date.now;
+      try {
+        Date.now = () => { throw new Error('fixture clock unavailable'); };
+        select.value = 'unsure';
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      } finally { Date.now = now; }
+    });
+    assert.match(await status.innerText(), /not saved/);
+    assert.equal(await first.inputValue(), 'mine');
+    assert.equal(await cleanup.inputValue(), 'requested');
     await page.evaluate(() => switchUser('two'));
     await page.waitForFunction(() => !document.querySelector('select').disabled);
     assert.equal(await first.inputValue(), '');
+    assert.equal((await annotate()).results[0].ownership_choice, undefined);
+    await first.selectOption('unsure');
     await page.evaluate(() => switchUser('one'));
     await page.waitForFunction(() => !document.querySelector('select').disabled);
-    assert.equal(await first.inputValue(), 'mine');
-    fail = true; await first.selectOption('unsure');
-    await page.waitForFunction(() => document.querySelector('[data-match-status]').textContent.includes('not saved'));
-    assert.equal(await first.inputValue(), 'mine');
-    fail = false; await first.selectOption('unsure');
-    await page.waitForFunction(() => !document.querySelector('select').disabled);
+    assert.equal(await first.inputValue(), '', 'returning users start without earlier choices');
+    await first.selectOption('mine');
+    await cleanup.selectOption('requested');
+    await first.selectOption('unsure');
     assert.equal(await first.inputValue(), 'unsure');
+    assert.equal(await cleanup.isVisible(), false);
+    assert.equal((await annotate()).results[0].ownership_choice.cleanup, 'review');
     await first.selectOption('');
-    await page.waitForFunction(() => !document.querySelector('select').disabled);
-    assert.equal(Object.keys(rows.one).length, 0);
+    assert.equal((await annotate()).results[0].ownership_choice, undefined);
+    await first.selectOption('mine');
+    await page.evaluate(() => switchUser(null));
+    assert.equal(await first.inputValue(), '', 'sign-out clears ownership');
+    assert.equal(await cleanup.isVisible(), false);
+    await assertNoStorage();
+    assert.deepEqual(unexpected, []);
     assert.deepEqual(errors, []);
-    console.log('PASS: guest reload, account persistence/isolation, URL identity, exports, revise/reset and failed-save rollback');
+    console.log('PASS: page-only choices, account isolation, URL identity, exports, revise/reset, rollback and no persistence requests');
   } finally { await browser?.close(); await new Promise(resolve => server.close(resolve)); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

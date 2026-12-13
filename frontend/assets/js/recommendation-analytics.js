@@ -120,7 +120,8 @@
     subscriptionStep(step, plan) {
       if (!['billing_select', 'checkout_review', 'checkout_submit', 'provider_handoff'].includes(step)
           || !isPlan(plan)) return;
-      send('subscription_' + step, { subscription_plan: plan, pricing_version: 'trial_clarity_v1' });
+      send('subscription_' + step, { subscription_plan: plan,
+        pricing_version: window.MyOsintMeasure ? 'myosint_workspace_v1' : 'trial_clarity_v1' });
     },
     subscriptionConversion(plan, phase) {
       if (!isPlan(plan) || !['trial', 'paid'].includes(phase)) return false;
@@ -158,6 +159,7 @@
       send('scan_complete', { scan_tool: tool,
         scan_scope: scopeName(scope),
         scan_outcome: partial ? 'partial' : 'complete' });
+      window.MyOsintMeasure?.completed?.(tool, scopeName(scope));
     },
     signUp(isNewUser) { if (isNewUser === true) send('sign_up', { method: 'Google' }); },
     trialOfferView(surface, signedIn, trialEligible) {
@@ -201,7 +203,11 @@
     if (dest.origin !== page.origin) return;
     const path = dest.pathname;
     if (path === '/app.html') return send('android_app_click', { destination: 'app_page' });
-    if (path === '/pricing' && page.pathname !== '/pricing') return send('pricing_link_click', {});
+    if (path === '/pricing' && page.pathname !== '/pricing') {
+      const entry = link.closest?.('#results,#dsOut,#ds') ? 'results' : link.closest?.('#example-investigation') ? 'sample'
+        : link.closest?.('header') ? 'navigation' : 'other';
+      return send('pricing_link_click', window.MyOsintMeasure ? { entry_point: entry } : {});
+    }
     if (/^\/(?:guides|blog|field|research)\//.test(page.pathname)) {
       const tool = path === '/' && /^#(?:tool(?:$|=)|deep-search$)/.test(dest.hash) ? 'home' : toolPages.get(path);
       if (tool) return send('guide_to_tool', { destination: tool });
@@ -215,7 +221,7 @@
       : path === '/assets/downloads/username-http-status-controls-november-2026.csv' ? 'http_status' : null;
     if (dataset) send('research_download_click', { dataset });
   }, true);
-  if (referral) write(KEY, JSON.stringify(referral));
+  if (referral && analyticsConsent() !== false) write(KEY, JSON.stringify(referral));
   function visit() {
     configureAds();
     if (referral && !referral.visited && send('ai_referred_visit', {})) {

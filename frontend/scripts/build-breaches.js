@@ -785,7 +785,7 @@ ${b.IsSensitive ? `      <aside class="bx-check" id="bxSensitive">
 `}
 ${tale ? `      <section class="bx-tale" data-story-timeline aria-label="The story of the ${esc(b.Title)} breach">
         <span class="bx-byline">The story, in plain words</span>
-${tale.html.replace(/(<h2 id="how">)/, `${storyTimeline(tale.timeline)}$1`)}
+${tale.html.replace(/<h2 id="how">/, heading => storyTimeline(tale.timeline) + heading)}
       </section>
 ` : ""}${editorial ? `      <section class="bx-editorial">
         <span class="bx-byline">MyRecon's take</span>
