@@ -42,9 +42,11 @@ function homepage(html) {
       '$1See where your username appears online and check your email for known breaches.</p>')
     .replace('Start free. The Pro plan unlocks Deep Search, unlimited standard scans and 10 Extended scans.', 'Start free. Try Pro for full Deep Search reports, unlimited Standard scans and access to Extended scans.')
     .replace(/<a class="home-video-link"[\s\S]*?<\/a>/, '')
-    // Reuse the original rotating platform illustration without example verdicts.
+    // Only this publication uses the sweep-synchronized illustration.
+    .replace('</body>', '<script src="/assets/js/myosint-orbit.js" defer></script>\n</body>')
     .replace(/<div class="orbit" id="fxOrbit"[\s\S]*?(?=<!-- The tool lives)/, block => block
-      .replace(/aria-label="Illustration:[^"]*"/, 'aria-label="Illustration of a username surrounded by social platforms"')
+      .replace(/role="group" aria-label="Illustration:[^"]*"/, 'data-ms-sweep aria-hidden="true"')
+      .replace(/<button [^>]*id="orbitPause"[^>]*>[\s\S]*?<\/button>/, '')
       .replace(/<b class="tag"[^>]*>[^<]*<\/b>/g, '')
       .replace('<use href="/assets/img/platforms.svg#medium"/>', '<ellipse cx="6.5" cy="12" rx="6.5" ry="7"/><ellipse cx="17" cy="12" rx="3" ry="6.6"/><ellipse cx="22.5" cy="12" rx="1.25" ry="5.9"/>')
       .replace(/<div class="orbit-ring /g, '<div aria-hidden="true" class="orbit-ring '))

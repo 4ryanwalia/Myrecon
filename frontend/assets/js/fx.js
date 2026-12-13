@@ -143,7 +143,7 @@
 
   /* Platform orbit is an illustration, independent of real scan results. */
   var orbit = document.getElementById("fxOrbit");
-  if (orbit) {
+  if (orbit && !orbit.hasAttribute("data-ms-sweep")) {
     var orbitButton = document.getElementById("orbitPause");
     var orbitNodes = orbit.querySelectorAll(".node");
     var orbitSpokes = orbit.querySelectorAll(".spoke");

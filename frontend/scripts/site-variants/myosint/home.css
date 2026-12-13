@@ -28,11 +28,30 @@ body.home-page .hero .orbit {
 }
 #fxOrbit .orbit-core { gap:6px; box-shadow:0 0 0 6px var(--ms-bg),0 0 0 7px var(--ms-line) }
 #fxOrbit .core-handle { font-size:clamp(.65rem,.94vw,.875rem); letter-spacing:-.035em; max-width:100%; overflow:hidden }
-#fxOrbit .orbit-control { border-radius:50%; width:38px; height:38px; background:var(--ms-bg); color:var(--ms-muted); border-color:var(--ms-line) }
-#fxOrbit .orbit-control:hover { color:var(--ms-text); background:var(--ms-raised) }
-#fxOrbit .node-in { background:var(--ms-surface); border-color:color-mix(in srgb,var(--ms-text) 18%,var(--ms-bg)) }
-#fxOrbit .node.hit .node-in { background:var(--ms-action); color:var(--ms-on-action); border-color:var(--ms-action) }
-#fxOrbit .spoke.hit { background:linear-gradient(to right,transparent,var(--ms-accent)); height:1.5px }
+#fxOrbit .node-in {
+  background:var(--ms-surface); border-color:color-mix(in srgb,var(--ms-text) 18%,var(--ms-bg));
+  transition:box-shadow 90ms linear, border-color 90ms linear
+}
+#fxOrbit .node-in svg { transition:transform 90ms ease-out }
+#fxOrbit .orbit-core { z-index:2 }
+#fxOrbit .orbit-ring:has(.spoke.hit) { z-index:1 }
+#fxOrbit .node.hit .node-in {
+  background:#101111; color:var(--contact); border-color:var(--contact);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--contact) 18%,transparent),0 0 18px color-mix(in srgb,var(--contact) 28%,transparent)
+}
+#fxOrbit .node.hit[data-name="Instagram"] .node-in {
+  background:radial-gradient(circle at 26% 106%,#ffdc80 2%,#fcaf45 15%,#fd1d1d 37%,#e1306c 58%,#833ab4 85%,#405de6); color:white
+}
+#fxOrbit .node.hit[data-name="TikTok"] .node-in { color:white }
+#fxOrbit .node.hit[data-name="TikTok"] svg { filter:drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55) }
+#fxOrbit .node.hit:is([data-name="X"],[data-name="Threads"],[data-name="Medium"],[data-name="GitHub"]) .node-in { background:white; color:#101111 }
+#fxOrbit .node.hit:is([data-name="Pinterest"],[data-name="YouTube"],[data-name="Facebook"]) .node-in { background:white }
+#fxOrbit .spoke { transition:none }
+#fxOrbit .spoke.hit {
+  height:2px; margin-top:-1px; background:var(--contact);
+  box-shadow:0 0 6px color-mix(in srgb,var(--contact) 60%,transparent)
+}
+#fxOrbit:has(.spoke.hit) .orbit-core { border-color:var(--contact) }
 #fxOrbit .orbit-sweep { background:linear-gradient(to right,transparent,var(--ms-muted)) }
 #fxOrbit .orbit-sweep::after { content:""; position:absolute; right:-3px; top:-2px; width:5px; height:5px; border-radius:50%; background:var(--ms-text) }
 .hero:focus-within #fxOrbit .orbit-core { border-color:var(--ms-accent) }
@@ -253,7 +272,6 @@ body.tool-mode.home-page .hero .hero-grid { display:block }
   #fxOrbit .core-handle,#fxOrbit .r2 { display:none }
   #fxOrbit .orbit-core { width:31%; box-shadow:none }
   #fxOrbit .orbit-core img { width:57% }
-  #fxOrbit #orbitPause { width:29px; height:29px; top:auto; bottom:-11px; right:-10px; min-width:0; min-height:0; padding:0 }
   #fxOrbit .r1 { --k:.53 }
   body.home-page .hero-grid .hero-tool { grid-column:1/-1; grid-row:3 }
 }

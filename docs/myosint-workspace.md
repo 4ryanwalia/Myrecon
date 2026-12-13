@@ -8,7 +8,7 @@ The product layout comes from `frontend/scripts/site-variants/myosint/`. The tra
 
 | File group | Responsibility |
 | --- | --- |
-| `workspace.cjs`, `workspace.js`, `shared.css`, `home.css`, `reference.css` | Product and editorial navigation, language, responsive search controls, field descriptions, themes, direct links and font declarations. Dedicated library and standalone layouts retain their own navigation. |
+| `workspace.cjs`, `workspace.js`, `orbit.js`, `shared.css`, `home.css`, `reference.css` | Product and editorial navigation, language, responsive search controls, field descriptions, themes, direct links and font declarations. Dedicated library and standalone layouts retain their own navigation. |
 | `reports.cjs`, `reports.js`, `reports.css` | Fictional walkthrough, visible report counts, limitations, source evidence, profile cards, page-only ownership controls and shortcuts to existing actions. |
 | `pricing.cjs`, `pricing.css` | Transform the existing offer and checkout elements. Reuse the live provider, plan, account management, agreement and legal controls. |
 | `measurement.cjs`, `measurement.js`, `library/build.js` | Apply opt-in product measurement to interactive pages, including worksheets produced after the main variant. See [measurement.md](../frontend/scripts/site-variants/myosint/measurement.md). |
@@ -18,7 +18,7 @@ There is no new server, model dependency, identity store or billing migration. T
 
 ## Design system
 
-The token source is `shared.css`. The search action uses the ivory of the brand mark on charcoal, with dark ink on warm paper for the light theme. Gold distinguishes Pro and its trial controls in both themes. New status labels pair text with color. The three-ring platform illustration reuses the original motion and pause controls. Compact screens show two rings. It receives no query data and shows no verdicts.
+The token source is `shared.css`. The search action uses the ivory of the brand mark on charcoal, with dark ink on warm paper for the light theme. Gold distinguishes Pro and its trial controls in both themes. New status labels pair text with color. The platform orbit runs continuously while visible. Its sweep uses the CSS animation clock to highlight a random selection of platform logos at the moment of contact. Reduced motion disables the effect. Compact screens show two rings. It receives no query data and shows no verdicts.
 
 | Role | Dark | Light |
 | --- | --- | --- |
@@ -48,6 +48,7 @@ npm run build
 python tests/validate_myosint.py .
 node tests/myosint-layout.cjs . ../layout-check
 node tests/myosint-journeys.cjs . ../journey-check
+node tests/myosint-orbit.cjs . ../orbit-check
 ```
 
 Review exit codes at each step. The layout and journey scripts use synthetic responses. Run original standalone browser scripts on a separate shared source copy, with third-party traffic blocked and repository photos substituted for remote images. For timing comparisons run `node tests/myosint-layout.cjs . ../comparison --compare <absolute-path-to-built-baseline>`. Use a second clean copy at the base revision with the same site variant. Keep the live probe disabled for offline testing.
