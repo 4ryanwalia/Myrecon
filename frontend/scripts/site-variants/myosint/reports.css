@@ -160,11 +160,12 @@
 #results .results-bar h2, #dsOut .ds-summary h2 { font-size: clamp(1.2rem, 2.4vw, 1.625rem); letter-spacing: -.035em; }
 #results .results-actions { margin: 0; }
 #results .results-actions button, #results .view-switch button, #results .email-timeline-filters button { min-height: 44px; white-space: normal; }
-#results .card-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr)); gap: 16px; }
+#results .card-grid, #results .guest-visible-results:has(> .guest-visible-card > .ms-profile) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 318px), 1fr)); gap: 16px;
+}
+#results .guest-visible-results > :not(:has(> .ms-profile)) { grid-column:1 / -1 }
 #results .card { min-width: 0; }
 #results .card:hover { transform: none; }
-#results .card .conf-low, #results .card .conf-medium { color: var(--ms-warning); }
-#results .card .conf-high { color: var(--ms-good); }
 #results .platform-checks summary { min-height: 44px; }
 #results .rj-scroll { overscroll-behavior: contain; }
 #results .rj-code { white-space: normal; width: 22%; }
@@ -235,19 +236,144 @@
   #example-investigation, .ms-action-group, .ms-action-jump { display: none !important; }
 }
 
-/* Keep the evidence and explicit ownership decision easy to read at report size. */
+/* Give the source, status and evidence priority over secondary controls. */
 body.tool-mode.home-page main > section.results-section { max-width:1180px; margin-inline:auto; padding-inline:28px }
 #results .card { padding:20px; border-radius:var(--ms-panel); background:var(--ms-surface); overflow-wrap:anywhere }
-#results .card .card-title { font-size:1rem; line-height:1.4; font-weight:640 }
+#results .card .card-title { font-size:1.0625rem; line-height:1.35; font-weight:680; letter-spacing:-.025em }
 #results .card-url a { display:inline-flex; align-items:center; gap:6px; color:var(--ms-accent); text-underline-offset:3px }
 #results .card-head { margin-bottom:12px; flex-wrap:wrap }
 #results .card-head > div:not(.avatar) { flex:1 1 108px }
 #results .card-head .tag { max-width:100%; white-space:normal }
 #results .card .hint { font-size:.85rem; color:var(--ms-sub); line-height:1.55 }
 #results .card-meta { margin-top:14px; gap:8px }
-#results .meta-tag { border-radius:6px; padding:5px 8px; font-size:.77rem; white-space:normal; line-height:1.4 }
+#results .meta-tag, #results .ms-profile .tag {
+  border-radius:7px; padding:4px 8px; font-size:.775rem; white-space:normal; line-height:1.4;
+}
+
+/* A single result can span the grid. Split actions from evidence only when
+   the individual card is wide enough, including at high browser zoom. */
+#results .card.ms-profile {
+  display:flex; flex-wrap:wrap; gap:12px; container:profile / inline-size;
+  padding-top:24px; height:100%; color:var(--ms-text); text-decoration:none;
+}
+#results .ms-profile-body { flex:1 1 auto; min-width:0; width:100% }
+#results .ms-profile-actions { width:100%; min-width:0; margin-top:auto }
+@container profile (min-width:650px) {
+  #results .ms-profile-body { flex:1 1 0; width:auto; padding-right:12px; align-self:center }
+  #results .ms-profile-actions { flex:0 0 38%; width:auto; margin:0; padding-left:24px; border-left:1px solid var(--ms-line); align-self:center }
+}
+#results .ms-profile::before, #results .email-profile-card::before, #dsOut :is(.ds-brand-band,.ds-google-band) {
+  content:""; position:absolute; inset:0 0 auto; width:100%; height:5px; margin:0;
+  background:linear-gradient(100deg,var(--ms-accent),var(--ms-sub) 56%,var(--ms-line));
+}
+#results .ms-profile:has(.conf-low,.conf-medium)::before {
+  background:linear-gradient(100deg,var(--ms-warning),var(--ms-line));
+}
+#results :is(.ms-profile,.email-profile-card) .card-head { flex-wrap:nowrap; gap:14px }
+#results .card .avatar, #results .bc-title .ms-source-tile {
+  flex:0 0 56px; width:56px; height:56px; border-radius:16px; color:var(--ms-text);
+  border:2px solid color-mix(in srgb,var(--ms-accent) 55%,var(--ms-line)); background:var(--ms-raised);
+  box-shadow:inset 0 0 0 2px var(--ms-surface);
+}
+#results .avatar .avatar-fallback, .ms-source-tile { font:680 1.375rem/1 var(--ms-sans); letter-spacing:-.04em }
+#results .avatar svg, .ms-source-tile svg { width:27px; height:27px; fill:currentColor }
+#results .ms-profile-title, #dsOut .ds-brand-title { display:flex; align-items:center; gap:5px 8px; flex-wrap:wrap }
+#results .ms-profile-title .meta-tag {
+  display:inline-flex; align-items:center; gap:6px; font:620 .735rem/1.5 var(--ms-sans);
+  padding:2px 8px; border-radius:99px; border:0; color:var(--ms-warning);
+  background:color-mix(in srgb,currentColor 11%,transparent);
+}
+#results .ms-profile-title .meta-tag::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor }
+#results .ms-profile-title .conf-high { color:var(--ms-good) }
+#results .ms-profile .card-head .card-bio { margin:3px 0; font-size:.875rem }
+#results .ms-profile .card-url, #dsOut .ds-brand-url {
+  font:500 .775rem/1.55 var(--ms-mono); margin-top:3px; color:var(--ms-muted);
+}
+#results .ms-profile-body > .card-bio, #results .email-profile-card > .card-bio, #dsOut .ds-brand-quote {
+  margin:10px 0; font:400 .925rem/1.55 var(--ms-sans); color:var(--ms-sub);
+}
+#results .ms-connection { display:block; font-size:.84rem; color:var(--ms-sub); line-height:1.5 }
+#results .ms-profile .card-meta { margin:10px 0 0; gap:6px }
+#results .ms-profile .card-meta > :is(.meta-tag,.tag) {
+  margin:0; flex-shrink:1; letter-spacing:normal; text-transform:none; font-weight:500;
+  color:var(--ms-sub); background:var(--ms-raised); border:1px solid var(--ms-line);
+}
+#results .ms-profile .tag::first-letter, #results .ms-source-details .wb::first-letter { text-transform:uppercase }
+#results .ms-source-details { margin:12px 0 -4px; border-top:1px solid var(--ms-line) }
+#results .ms-source-details summary {
+  min-height:44px; display:flex; align-items:center; justify-content:space-between;
+  font:580 .875rem/1.5 var(--ms-sans); color:var(--ms-text); list-style:none;
+}
+#results .ms-source-details summary::-webkit-details-marker { display:none }
+#results .ms-source-details summary::after {
+  content:""; width:8px; height:8px; margin-right:4px; transform:rotate(45deg);
+  border-right:1.5px solid; border-bottom:1.5px solid; color:var(--ms-sub);
+}
+#results .ms-source-details[open] summary::after { transform:rotate(225deg) }
+#results .ms-source-details > :not(summary) { margin:0 0 10px }
+#results .ms-source-details .wb { display:inline-block; min-height:44px; padding:12px; color:var(--ms-text) }
+#results .ms-source-details a { text-decoration:underline; text-underline-offset:3px }
+#results .ms-open-source, #results .email-profile-links a:first-child, #dsOut :is(.ds-brand-open,.ds-google-open) {
+  display:flex; align-items:center; justify-content:center; text-align:center; gap:10px; width:100%;
+  min-height:46px; border-radius:12px; background:var(--ms-action); color:var(--ms-on-action);
+  padding:10px 14px; font:650 .925rem/1.45 var(--ms-sans); text-decoration:none;
+  transition:background var(--ms-fast) var(--ms-ease);
+}
+#results .ms-open-source span { font:500 1.15rem/1 var(--ms-sans) }
+#results a.ms-open-source:hover, #results .card-link:hover .ms-open-source,
+#results .email-profile-links a:first-child:hover, #dsOut :is(.ds-brand-open,.ds-google-open):hover {
+  background:color-mix(in srgb,var(--ms-action) 88%,var(--ms-muted)); filter:none;
+}
+#results .email-profile-links a { min-height:44px; display:inline-flex; align-items:center }
+#results .email-profile-card { padding-top:24px }
+#results .email-profile-fields > div { padding-block:6px; border-bottom:1px solid var(--ms-line) }
+#results .email-profile-card > .pill { margin:0 0 8px; white-space:normal }
+#results :is(.email-breaches,.email-summary-pair,.email-profile-card) { --danger:var(--ms-warning) }
+#results .email-summary-pair > :is(.breach,.linked-summary-card) {
+  border-radius:var(--ms-panel); background:var(--ms-surface); border-color:var(--ms-line); font-size:.9rem;
+}
+#results .email-summary-pair .breach h3 { flex-wrap:wrap }
+#results .email-summary-pair .breach .sev { font-size:.765rem; background:var(--ms-raised) }
+#results .email-breaches .breach-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr)); gap:16px }
+#results .email-breaches .breach-card {
+  position:relative; border-radius:var(--ms-panel); color:var(--ms-text);
+  background:linear-gradient(165deg,color-mix(in srgb,var(--ms-warning) 6%,var(--ms-surface)),var(--ms-surface) 55%);
+}
+#results .email-breaches .bc-title {
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:2px 12px;
+}
+#results .bc-title .ms-source-tile { display:grid; grid-row:1 / 3; place-items:center; width:48px; height:48px; border-radius:14px }
+#results .bc-title .bc-meta { margin:0; font:.775rem/1.5 var(--ms-mono) }
+#results .bc-source { margin-top:14px; font-size:.825rem; color:var(--ms-sub) }
+#results .bc-fields .pill { font-size:.8rem; white-space:normal }
+#results .bc-details { border-top:1px solid var(--ms-line); margin-bottom:-8px }
+#results .bc-details summary { min-height:44px; justify-content:space-between; font-size:.875rem; color:var(--ms-text) }
+#results .bc-details .bc-body { border:0; padding:0 0 10px }
+#dsOut :is(.ds-brand-card,.ds-google-card) { padding:24px 18px 18px; border-radius:var(--ms-panel); border:1px solid var(--ms-line) }
+#dsOut :is(.ds-brand-avatar,.ds-google-avatar) { background:color-mix(in srgb,var(--ms-accent) 55%,var(--ms-line)) }
+#dsOut :is(.ds-brand-avatar > span,.ds-google-g,.ds-found-tile b,.ds-found-title) { color:var(--ms-accent) }
+#dsOut .ds-found-tile { background:var(--ms-surface); border-color:var(--ms-line) }
+#dsOut .ds-found-tile:hover { background:var(--ms-hover) }
+#dsOut .ds-pill.is-blue, #dsOut .ds-pill.is-ok {
+  color:var(--ms-sub); background:color-mix(in srgb,currentColor 11%,transparent);
+}
+#dsOut .ds-brand-title h3 { white-space:normal }
+#dsOut .ds-brand-avatar .ms-source-tile { padding:0 }
+#dsOut .ds-unlock-overlay { background:var(--ms-surface); color:var(--ms-text) }
+
 body[data-ms-site] .match-choice { margin-top:16px; padding-top:14px; border-top:1px solid var(--ms-line) }
 body[data-ms-site] .match-choice label { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; font:550 .88rem/1.45 var(--ms-sans) }
+body[data-ms-site] .match-choice label[hidden] { display:none }
+.ms-ownership-label { font:600 .875rem/1.5 var(--ms-sans); color:var(--ms-text) }
+.ms-ownership { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:8px }
+.ms-ownership button {
+  min-height:44px; padding:6px 4px; border-radius:var(--ms-control); border:1px solid var(--ms-line);
+  background:var(--ms-raised); color:var(--ms-sub); font:570 .875rem/1.25 var(--ms-sans);
+}
+.ms-ownership button:hover { background:var(--ms-hover); color:var(--ms-text) }
+.ms-ownership button[aria-pressed="true"] { color:var(--ms-text); border-color:currentColor; background:var(--ms-hover) }
+.ms-ownership button[aria-disabled="true"] { opacity:.58; cursor:default }
+.ms-ownership + [data-cleanup-wrap]:not([hidden]) { margin-top:16px }
 body[data-ms-site] .match-choice select {
   font:500 .92rem/1.4 var(--ms-sans); color:var(--ms-text); border:1px solid var(--border-control);
   border-radius:8px; background:var(--ms-raised); padding:8px; max-width:100%; min-height:44px
@@ -258,14 +384,47 @@ body[data-ms-site] .match-choice [data-match-status] { margin-top:10px; color:va
 #results .ms-action-jump { margin-left:auto }
 #results .partial-notice { background:var(--ms-surface); padding:16px 20px; border:1px solid var(--ms-line); border-left:3px solid var(--ms-warning); border-radius:10px }
 #results .partial-notice ul { margin:8px 0 0; padding-left:20px }
+#results .ms-report-overview { display:grid; gap:16px 28px; margin:20px 0 }
+#results .ms-report-overview > :is(.ms-report-note,.partial-notice) { margin:0; min-width:0 }
+#results .ms-report-overview .partial-notice { font-size:.9rem; line-height:1.45; align-self:start }
+#results .ms-report-overview .partial-notice :is(p,ul) { margin-top:5px; line-height:1.5 }
+#results .ms-report-overview .ms-counts { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px }
+@media (min-width:1000px) {
+  #results .ms-report-overview { grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) }
+}
+@media (min-width:1100px) {
+  #results .summary-grid:has(+ .view-switch) { display:inline-flex; margin:0 18px 14px 0; vertical-align:middle }
+  #results .view-switch { vertical-align:middle; margin-top:0 }
+}
 @media (max-width:640px) {
   body.tool-mode.home-page main > section.results-section { padding-inline:16px }
   #results .card { padding:16px }
   #results .results-bar { gap:8px 12px; align-items:center }
   #results .ms-action-jump { margin:0; padding-inline:12px }
-  #results .ms-counts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 8px }
+  #results .ms-report-overview { margin:16px 0 }
+  #results .ms-report-note p { font-size:.86rem; line-height:1.5 }
+  #results .ms-report-overview .partial-notice { padding:12px 14px; font-size:.84rem }
+  #results .ms-counts, #results .ms-report-overview .ms-counts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px; margin-top:12px }
   #results .ms-counts dt { font-size:.75rem; overflow-wrap:anywhere }
-  #results .ms-counts div { justify-content:flex-end }
+  #results .ms-counts dd { font-size:.86rem }
+  #results .ms-counts div { flex-direction:row; gap:6px; justify-content:space-between; align-items:baseline }
+  #results .summary-grid { margin-bottom:12px }
   #results .match-choice select { font-size:1rem }
 }
-@media print { .ms-action-group, .ms-action-jump { display:none } }
+@media (prefers-reduced-motion:no-preference) {
+  #results .ms-profile, #results .email-profile-card, #dsOut .ds-brand-card {
+    animation:ms-card-in .27s var(--ms-ease) backwards;
+  }
+  #results .ms-profile:nth-child(2), #results .email-profile-card:nth-child(2) { animation-delay:45ms }
+  #results .ms-profile:nth-child(3), #results .email-profile-card:nth-child(3) { animation-delay:90ms }
+  #results .ms-profile:nth-child(n+4) { animation-delay:135ms }
+  @keyframes ms-card-in { from { opacity:0; transform:translateY(12px) } }
+}
+@media (prefers-reduced-motion:reduce) {
+  #results .ms-profile, #results .email-profile-card, #dsOut .ds-brand-card { animation:none }
+}
+@media print {
+  .ms-ownership, .ms-ownership-label { display:none }
+  #results .ms-source-details::details-content { content-visibility:visible }
+  #results .ms-profile { display:block; height:auto; break-inside:avoid }
+}

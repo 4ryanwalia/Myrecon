@@ -1,6 +1,6 @@
 /* MyOSINT's fictional walkthrough and local report explanations.
- * Read only visible report structure and source status labels. Never read
- * input values, invoke a lookup, persist choices or alter export payloads. */
+ * Format only visible findings. Never read search inputs, invoke a lookup,
+ * persist choices or alter export payloads. */
 (() => {
   'use strict';
   const sample = document.querySelector('[data-investigation-demo]');
@@ -142,6 +142,176 @@
     bar.append(jump);
   }
 
+  // The web app already includes its platform marks in a local SVG sprite.
+  // Only exact symbol IDs are allowed. Unknown sources keep their monogram.
+  const marks = new Set('discord facebook github instagram medium pinterest reddit snapchat spotify steam telegram threads tiktok twitch x youtube'.split(' '));
+  function applyMark(fallback, name) {
+    const key = name.trim().toLowerCase();
+    if (!marks.has(key)) return;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    const use = document.createElementNS(svg.namespaceURI, 'use');
+    use.setAttribute('href', '/assets/img/platforms.svg#' + key);
+    svg.append(use);
+    fallback.replaceChildren(svg);
+  }
+
+  function formatHead(card) {
+    const title = card.querySelector('.card-title');
+    if (!title) return;
+    title.setAttribute('role', 'heading');
+    title.setAttribute('aria-level', '3');
+    const fallback = card.querySelector('.avatar-fallback');
+    if (fallback) applyMark(fallback, title.textContent);
+  }
+
+  function sourceTile(name) {
+    const tile = node('span', [...name.trim()][0]?.toUpperCase() || '?', 'ms-source-tile');
+    tile.setAttribute('aria-hidden', 'true');
+    applyMark(tile, name);
+    return tile;
+  }
+
+  function fallbackLogo(img) {
+    const fallback = () => {
+      const name = img.closest('.ds-brand-card')?.querySelector('h3')?.textContent;
+      if (name) img.replaceWith(sourceTile(name));
+    };
+    if (img.complete && !img.naturalWidth) fallback();
+    else if (!img.complete) img.addEventListener('error', fallback, { once: true });
+  }
+
+  // Retain the original destination, including any validation or restrictions.
+  // The preview omits parameters, fragments and credentials.
+  function shortAddress(link) {
+    if (!link || !/^https?:$/.test(link.protocol)) return '';
+    return link.host + link.pathname.replace(/\/$/, '');
+  }
+
+  function formatProfile(card) {
+    const head = card.querySelector('.card-head');
+    const title = head?.querySelector('.card-title');
+    const address = head?.querySelector('.card-url');
+    const meta = card.querySelector('.card-meta');
+    if (!title || !address || !meta || card.classList.contains('ms-profile')) return;
+    const link = card.matches('a') ? card : address.querySelector('a');
+    const body = node('div', '', 'ms-profile-body');
+    const footer = node('div', '', 'ms-profile-actions');
+    const heading = node('div', '', 'ms-profile-title');
+    const confidence = meta.querySelector('.conf-high, .conf-medium, .conf-low');
+    const connection = meta.firstElementChild;
+    const category = head.querySelector('.tag');
+    const name = card.querySelector(':scope > .card-bio[style]');
+    const ownership = card.querySelector('.match-choice');
+    const uncertain = confidence?.classList.contains('conf-low') || card.classList.contains('instagram-link-card');
+    const platform = title.textContent.trim();
+    card.classList.add('ms-profile');
+    formatHead(card);
+    title.before(heading);
+    heading.append(title);
+    if (confidence) {
+      if (confidence.classList.contains('conf-high')) {
+        confidence.title = confidence.textContent;
+        confidence.textContent = 'Account found';
+      }
+      heading.append(confidence);
+    } else if (uncertain) {
+      heading.append(node('span', 'Unconfirmed', 'meta-tag conf-low'));
+    }
+    if (name) address.before(name);
+    if (link) {
+      const action = link === card ? node('span', '') : link;
+      action.classList.add('ms-open-source');
+      action.textContent = uncertain ? 'Check source page' : 'Open on ' + platform;
+      if (link !== card && link.target === '_blank') {
+        action.setAttribute('aria-label', action.textContent + ' (opens in a new tab)');
+      }
+      const arrow = node('span', '↗');
+      arrow.setAttribute('aria-hidden', 'true');
+      action.append(arrow);
+      footer.append(action);
+      const preview = shortAddress(link);
+      if (preview) address.textContent = preview;
+    }
+    body.append(head);
+    const evidence = [...card.querySelectorAll(':scope > .hint, :scope > .card-bio:has(a), [data-wayback]')];
+    for (const bio of card.querySelectorAll(':scope > .card-bio:not(:has(a))')) body.append(bio);
+    if (connection && connection !== confidence) {
+      connection.className = 'ms-connection';
+      body.append(connection);
+    }
+    if (category) meta.prepend(category);
+    body.append(meta);
+    // Guest cards without child controls are a single anchor. Never nest
+    // interactive disclosures or a second action inside that anchor.
+    if (link === card) {
+      body.append(...evidence);
+    } else if (evidence.length) {
+      const details = node('details', '', 'ms-source-details');
+      const summary = node('summary', 'Source evidence');
+      summary.setAttribute('aria-label', 'Source evidence for ' + platform);
+      details.append(summary, ...evidence);
+      body.append(details);
+    }
+    if (ownership) footer.append(ownership);
+    card.append(body);
+    if (footer.childElementCount) card.append(footer);
+  }
+
+  // The original select stays authoritative. The same change handler applies
+  // page-only ownership, cleanup, account changes and duplicate URL updates.
+  function syncChoices(group) {
+    const select = group.parentElement.querySelector('[data-match-choice]');
+    for (const button of group.children) {
+      // A brief busy state in the legacy handler must not steal keyboard focus.
+      button.setAttribute('aria-disabled', String(select.disabled));
+      button.tabIndex = select.disabled ? -1 : 0;
+      button.setAttribute('aria-pressed', String(select.selectedIndex === Number(button.dataset.option)));
+    }
+    const status = group.parentElement.querySelector('[data-match-status]');
+    if (status?.textContent.includes('Choices last for this page only.')) {
+      status.textContent = 'Your choice stays on this page.';
+    }
+  }
+  function formatChoices(select) {
+    const label = select.closest('label');
+    if (!label || label.hidden || select.options.length !== 4 || select.options[0].value) return;
+    const group = node('div', '', 'ms-ownership');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Is this yours?');
+    for (const option of [...select.options].slice(1)) {
+      const button = node('button', option.textContent);
+      button.type = 'button';
+      button.dataset.option = option.index;
+      button.addEventListener('click', () => {
+        if (select.disabled) return;
+        select.selectedIndex = select.selectedIndex === option.index ? 0 : option.index;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      group.append(button);
+    }
+    label.hidden = true;
+    label.after(node('span', 'Is this yours?', 'ms-ownership-label'), group);
+    syncChoices(group);
+  }
+  document.addEventListener('myrecon-choices-changed', () => {
+    document.querySelectorAll('.ms-ownership').forEach(syncChoices);
+  });
+
+  function formatCards(root) {
+    root.querySelectorAll('.card-grid > .card:not(.card-locked), .guest-visible-card > .card').forEach(formatProfile);
+    root.querySelectorAll('.email-profile-card').forEach(formatHead);
+    for (const name of root.querySelectorAll('.email-breaches .bc-name')) {
+      name.before(sourceTile(name.textContent));
+    }
+    root.querySelectorAll('.ds-brand-avatar > img').forEach(fallbackLogo);
+    for (const card of root.querySelectorAll('.email-profile-card, .ds-brand-card, .ds-google-card')) {
+      const choice = card.querySelector(':scope > .match-choice');
+      if (choice) card.append(choice);
+    }
+    root.querySelectorAll('.match-choice [data-match-choice]').forEach(formatChoices);
+  }
+
   function review(root) {
     if (root.getAttribute('aria-busy') === 'true') return;
     const bar = root.querySelector(':scope > .results-bar, :scope > .ds-summary');
@@ -151,6 +321,7 @@
     if (total?.textContent === '1 findings') total.textContent = '1 finding';
     if (total?.textContent === '1 visible findings') total.textContent = '1 visible finding';
     arrangeActions(root, bar);
+    formatCards(root);
     const breach = root.querySelector('.email-summary-pair > .breach');
     if (breach) {
       const message = breach.classList.contains('incomplete')
@@ -166,7 +337,15 @@
         const count = label.parentElement.querySelector('[data-countup]')?.dataset.countup;
         label.textContent = count === '1' ? 'Profile finding' : 'Profile findings';
       }
-      bar.after(usernameNote(root));
+      const note = usernameNote(root);
+      const partial = root.querySelector(':scope > aside.partial-notice');
+      if (partial) {
+        const overview = node('div', '', 'ms-report-overview');
+        overview.append(note, partial);
+        bar.after(overview);
+      } else {
+        bar.after(note);
+      }
     } else if (root.querySelector('.guest-visible-results')) {
       bar.after(insight('This preview covers only the results shown. A missing entry may reflect limited coverage or an unavailable source.'));
     } else if (bar.classList.contains('ds-summary')) {

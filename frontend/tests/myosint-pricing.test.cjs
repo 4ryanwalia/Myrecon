@@ -125,7 +125,7 @@ test('regional loading, yearly totals, eligibility changes and mock authorizatio
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width} ${theme}`);
       assert.ok(await pro.evaluate(button => button.getBoundingClientRect().height >= 44));
       assert.equal(await get('#proHeading').evaluate(n => getComputedStyle(n).color),
-        theme === 'dark' ? 'rgb(255, 204, 98)' : 'rgb(136, 89, 9)');
+        theme === 'dark' ? 'rgb(255, 207, 106)' : 'rgb(136, 89, 9)');
       await checkSelection('monthly');
       if (width === 390 || width === 1440) await snap(`plan-${theme}-${width}`);
     }

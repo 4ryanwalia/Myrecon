@@ -6,29 +6,37 @@
     contain-intrinsic-block-size:auto 500px;
   }
 }
-/* The artwork frames a fixed reading column. It never receives input or scan data. */
-body.home-page .hero { position:relative; isolation:isolate; padding:clamp(56px,6vw,92px) 0 48px; min-height:0 }
-body.home-page .hero .hero-grid { display:block; width:100%; max-width:1000px; padding-inline:28px; text-align:center; margin:auto }
-.ms-sky { position:absolute; inset:0; overflow:hidden; z-index:-1; pointer-events:none; color:var(--ms-muted); opacity:.8; mask-image:linear-gradient(to bottom,transparent 0%,black 18%,black 65%,transparent 98%) }
-.ms-sky > svg { position:absolute; top:0; left:50%; transform:translateX(-50%); width:max(100%,1180px); height:auto; max-width:1820px; mask-image:linear-gradient(to right,#000 0%,#000 14%,transparent 28%,transparent 72%,#000 86%,#000 100%) }
-.ms-sparks { opacity:.7; transition:opacity var(--ms-motion) }
-.ms-node { color:var(--ms-sub); opacity:.83; transition:transform .32s var(--ms-ease),color .32s,opacity .32s }
-.hero:has(#queryInput:focus) .ms-node { color:var(--ms-accent); transform:translateY(-3px); opacity:1 }
-.hero:has(#queryInput:focus) .ms-sparks { opacity:1 }
-body.home-page .hero-copy { text-align:center; padding:0; margin:0 0 36px }
-body.home-page .hero-copy .eyebrow {
-  display:block; margin:0 0 18px;
-  padding:0; background:none; color:var(--ms-sub); border:none; border-radius:0;
-  font:600 .73rem/1.5 var(--ms-sans); text-transform:uppercase; letter-spacing:.105em
+/* Keep the original three independent rings. They never read the query or signal a match. */
+body.home-page .hero { position:relative; padding:clamp(40px,4.25vw,68px) 0 38px; min-height:0 }
+body.home-page .hero .hero-grid {
+  width:100%; max-width:1520px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,40%);
+  align-items:center; gap:30px clamp(30px,5vw,88px); text-align:left; padding-inline:clamp(20px,5vw,80px); margin:auto
 }
-body.home-page .hero-copy .eyebrow::before,body.home-page .hero-copy .eyebrow::after { content:none }
+body.home-page .hero-copy { grid-column:1; text-align:left; padding:0; margin:0; min-width:0 }
 body.home-page .hero-copy h1 {
-  margin:auto; max-width:none; text-align:center; font:680 clamp(2.25rem,4.25vw,3.75rem)/1.09 var(--ms-sans);
-  letter-spacing:-.056em; color:var(--ms-text); text-wrap:balance
+  font:670 clamp(2.8rem,4.64vw,4.6rem)/1.03 var(--ms-sans); color:var(--ms-text);
+  margin:0; letter-spacing:-.048em; text-wrap:balance
 }
-body.home-page .hero-copy h1 span { color:color-mix(in srgb,var(--ms-accent) 85%,var(--ms-text)); white-space:nowrap }
-body.home-page .hero-copy p.lead { margin:18px auto 0; text-align:center; max-width:670px; color:var(--ms-sub); font:420 clamp(1rem,1.3vw,1.1rem)/1.6 var(--ms-sans); letter-spacing:-.01em }
-body.home-page .hero-grid .hero-tool { display:block; width:100%; max-width:844px; margin:0 auto; background:none; border:none; text-align:left; overflow:visible; scroll-margin-top:calc(var(--nav-h) + 24px) }
+body.home-page .hero-copy h1 span { display:block; color:inherit }
+body.home-page .hero-copy p.lead {
+  margin:18px 0 0; max-width:55ch; color:var(--ms-sub); text-align:inherit;
+  font:420 clamp(1rem,1.26vw,1.12rem)/1.55 var(--ms-sans); letter-spacing:-.012em
+}
+body.home-page .hero .orbit {
+  grid-column:2; grid-row:1 / span 2; --s:min(34.25vw,525px); --n:clamp(38px,3.55vw,56px);
+  margin:0; isolation:isolate; background:radial-gradient(circle, color-mix(in srgb,var(--ms-accent) 4%,transparent),transparent 70%)
+}
+#fxOrbit .orbit-core { gap:6px; box-shadow:0 0 0 6px var(--ms-bg),0 0 0 7px var(--ms-line) }
+#fxOrbit .core-handle { font-size:clamp(.65rem,.94vw,.875rem); letter-spacing:-.035em; max-width:100%; overflow:hidden }
+#fxOrbit .orbit-control { border-radius:50%; width:38px; height:38px; background:var(--ms-bg); color:var(--ms-muted); border-color:var(--ms-line) }
+#fxOrbit .orbit-control:hover { color:var(--ms-text); background:var(--ms-raised) }
+#fxOrbit .node-in { background:var(--ms-surface); border-color:color-mix(in srgb,var(--ms-text) 18%,var(--ms-bg)) }
+#fxOrbit .node.hit .node-in { background:var(--ms-action); color:var(--ms-on-action); border-color:var(--ms-action) }
+#fxOrbit .spoke.hit { background:linear-gradient(to right,transparent,var(--ms-accent)); height:1.5px }
+#fxOrbit .orbit-sweep { background:linear-gradient(to right,transparent,var(--ms-muted)) }
+#fxOrbit .orbit-sweep::after { content:""; position:absolute; right:-3px; top:-2px; width:5px; height:5px; border-radius:50%; background:var(--ms-text) }
+.hero:focus-within #fxOrbit .orbit-core { border-color:var(--ms-accent) }
+body.home-page .hero-grid .hero-tool { grid-column:1; display:block; width:100%; max-width:844px; margin:0 auto; background:none; border:none; text-align:left; overflow:visible; scroll-margin-top:calc(var(--nav-h) + 24px) }
 .ms-modes { display:flex; align-items:flex-start; position:relative; border:1px solid var(--ms-line); border-radius:var(--ms-panel) var(--ms-panel) 0 0; background:var(--ms-surface); padding:0 24px }
 body.home-page #toolTabs {
   display:grid; width:100%; grid-template-columns:repeat(12,minmax(0,1fr)); padding:0; margin:0;
@@ -130,14 +138,34 @@ body.home-page #toolPanel #panelSub { margin:0; color:var(--ms-sub); font:430 .9
 .ms-under #data-handling .privacy-icon { display:inline-flex; width:17px; height:17px; padding:0; border:0; background:none; color:inherit }
 .ms-under #data-handling[open] { flex-basis:100%; text-align:center }
 .ms-under #data-handling .privacy-content { text-align:left; padding:18px; border:1px solid var(--ms-line); background:var(--ms-surface); border-radius:12px }
-body.tool-mode .ms-sky,body.tool-mode .hero-copy,body.tool-mode #toolPanel #examples { display:none }
+body.tool-mode .hero-copy,body.tool-mode #toolPanel #examples { display:none }
 body.tool-mode .ms-reset { display:inline-flex }
 body.tool-mode.home-page .hero { padding:24px 0 4px }
 body.tool-mode.home-page .hero .hero-grid,body.tool-mode.home-page .hero .hero-tool { max-width:1180px }
 body.home-page .ms-related { margin:0 auto; padding-block:40px; max-width:1100px; text-align:center }
 .ms-related .tool-support { margin:20px auto; justify-content:center }
-@media (max-width:1180px) { .ms-sky { opacity:.38 } }
-@media (max-width:980px) { .ms-sky { display:none } }
+@media (min-width:1101px) {
+  body.home-page:not(.tool-mode) #ds.ds-embedded { width:100%; max-width:1520px; padding-inline:clamp(20px,5vw,80px) }
+  body.home-page .hero-tool #toolPanel { padding:20px; gap:14px }
+  body.home-page .ms-modes { padding-inline:20px }
+  body.home-page .ms-more { right:20px; width:calc((100% - 40px) / 4) }
+  body.home-page #toolTabs .tab,.ms-more { min-height:54px }
+  .hero-tool .ms-under { justify-content:flex-start; gap:8px 22px }
+}
+@media (max-width:1100px) and (min-width:701px) {
+  body.home-page .hero .hero-grid { max-width:980px; grid-template-columns:minmax(0,1fr) minmax(0,32%); gap:24px 28px }
+  body.home-page .hero-grid .hero-tool { grid-column:1 / -1; max-width:none }
+  body.home-page .hero .orbit { grid-row:1; --s:min(27vw,253px); --n:min(3.2vw,27px) }
+  #fxOrbit .core-handle { display:none }
+  #fxOrbit .orbit-core { box-shadow:none }
+  #fxOrbit .orbit-core img { width:53% }
+}
+body.tool-mode.home-page .hero .hero-grid { display:block }
+@media (max-width:1280px) {
+  body.home-page #toolTabs .tab, body.home-page .ms-more { white-space:normal; overflow-wrap:anywhere; min-width:0 }
+  #toolPanel .scope-copy strong { overflow-wrap:anywhere; white-space:normal }
+  #toolPanel .scope-opt:nth-child(2) strong::after { display:none }
+}
 @media (max-width:800px) {
   body.home-page .hero .hero-grid { padding-inline:20px }
   body.home-page .hero-copy p.lead { max-width:520px }
@@ -151,10 +179,8 @@ body.home-page .ms-related { margin:0 auto; padding-block:40px; max-width:1100px
 @media (max-width:640px) {
   body.home-page .hero { padding:36px 0 24px }
   body.home-page .hero .hero-grid { padding-inline:16px }
-  body.home-page .hero-copy { margin-bottom:24px }
-  body.home-page .hero-copy .eyebrow { font-size:.65rem; margin-bottom:14px }
-  body.home-page .hero-copy h1 { font-size:clamp(1.94rem,9vw,2.6rem); max-width:14ch; line-height:1.1; letter-spacing:-.05em }
-  body.home-page .hero-copy p.lead { margin-top:14px; max-width:400px; font-size:.96rem; line-height:1.55 }
+  body.home-page .hero-copy h1 { font-size:clamp(1.94rem,9vw,2.6rem); max-width:none; line-height:1.08; letter-spacing:-.05em }
+  body.home-page .hero-copy p.lead { margin-top:14px; max-width:400px; font-size:.935rem; line-height:1.5 }
   .ms-modes { padding-inline:4px }
   body.home-page #toolTabs .tab,.ms-more { min-height:54px; font-size:clamp(.73rem,3.25vw,.9rem); padding:0; gap:5px }
   body.home-page #toolTabs .tab .tab-ico,.ms-shortcut { display:none }
@@ -213,4 +239,21 @@ body.home-page .ms-related { margin:0 auto; padding-block:40px; max-width:1100px
   .ms-more::after { flex:none }
   #toolPanel .scope-opt .scope-copy { overflow-wrap:anywhere }
   #toolPanel .input-wrap { min-width:0 }
+}
+
+/* Keep the search action and an uncluttered two-ring orbit together on phones. */
+@media (max-width:700px) {
+  body.home-page .hero { padding-top:28px }
+  body.home-page .hero .hero-grid { display:grid; grid-template-columns:minmax(0,1fr) 35%; gap:20px 10px; align-items:center }
+  body.home-page .hero-copy { display:contents }
+  body.home-page .hero-copy h1 { font-size:clamp(1.6rem,8.5vw,2.65rem); overflow-wrap:anywhere; text-align:left; line-height:1.05; grid-column:1; grid-row:1; text-wrap:balance }
+  body.home-page .hero-copy h1 span { display:block }
+  body.home-page .hero-copy p.lead { grid-column:1/-1; grid-row:2; margin:0 0 4px; text-align:left; max-width:none }
+  body.home-page .hero .orbit { grid-column:2; grid-row:1; --s:min(31vw,180px); --n:min(5.6vw,31px); margin:0; order:initial }
+  #fxOrbit .core-handle,#fxOrbit .r2 { display:none }
+  #fxOrbit .orbit-core { width:31%; box-shadow:none }
+  #fxOrbit .orbit-core img { width:57% }
+  #fxOrbit #orbitPause { width:29px; height:29px; top:auto; bottom:-11px; right:-10px; min-width:0; min-height:0; padding:0 }
+  #fxOrbit .r1 { --k:.53 }
+  body.home-page .hero-grid .hero-tool { grid-column:1/-1; grid-row:3 }
 }

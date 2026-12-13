@@ -1,0 +1,217 @@
+/* The homepage reference material follows the interactive sample. */
+@media screen {
+  body.home-page main > .ms-related,
+  body.home-page .ms-related ~ :is(.section,.play-reviews,.android-promo),
+  body.home-page > .site-footer {
+    --ref-pad: clamp(20px, 3vw, 48px);
+    --ref-space: clamp(36px, 4.5vw, 64px);
+    --ref-gap: clamp(28px, 5vw, 80px);
+    --ref-columns: minmax(0, 1fr) minmax(0, 1.92fr);
+    --ref-heading: 610 clamp(1.5rem, 2.45vw, 2rem)/1.21 var(--ms-sans);
+    --ref-body: 425 .95rem/1.72 var(--ms-sans);
+    --ref-label: 500 .725rem/1.6 var(--ms-mono);
+    overflow-wrap: anywhere;
+    color: var(--ms-text);
+  }
+  body.home-page main > section.ms-related,
+  body.home-page .ms-related ~ :is(#watch,#features,#benchmarks,#changelog,#username-search-guide,#compare-username-tools,#faq) > .container,
+  body.home-page .ms-related ~ .play-reviews,
+  body.home-page > .site-footer .site-footer__panel {
+    width: 100%; max-width: 1152px; padding-inline: var(--ref-pad); margin-inline: auto;
+  }
+  body.home-page .ms-related ~ .section,
+  body.home-page .ms-related ~ .play-reviews {
+    margin-block: 0; padding-block: var(--ref-space);
+    border: 0; border-top: 1px solid var(--ms-line); border-radius: 0; background: none;
+  }
+  body.home-page .ms-related ~ :is(.section,.play-reviews,.android-promo) h2,
+  body.home-page #ms-ideas .lookup-intents-heading span {
+    margin: 0; font: var(--ref-heading); letter-spacing: -.036em; text-align: left; color: var(--ms-text);
+  }
+  body.home-page .ms-related ~ section :is(.section-kicker,.home-video-kicker,.play-reviews__kicker),
+  body.home-page #ms-ideas .lookup-intents-heading,
+  body.home-page > .site-footer .site-footer__heading {
+    display: block; font: var(--ref-label); letter-spacing: .09em; margin: 0 0 12px; color: var(--ms-muted);
+  }
+  body.home-page .ms-related ~ section :is(.trust-intro,.prose > p,.prose > ul,.home-video-copy p),
+  body.home-page #benchmarks :is(.container > p,.username-case > p) {
+    font: var(--ref-body); color: var(--ms-sub); margin: 0;
+  }
+  body.home-page .ms-related ~ section :is(p,li) a {
+    color: var(--ms-accent); text-underline-offset: .2em;
+    text-decoration-color: color-mix(in srgb, currentColor 46%, transparent);
+  }
+  body.home-page .ms-related ~ section :is(p,li) a:hover { text-decoration-color: currentColor }
+
+  /* Questions and linked resources */
+  body.home-page main > .ms-related {
+    display: flex; align-items: center; flex-wrap: wrap; column-gap: 24px;
+    padding-block: 0 var(--ref-space); text-align: left;
+  }
+  body.home-page #ms-ideas { flex: 1 0 100%; min-width: 0 }
+  body.home-page #ms-ideas .lookup-intents {
+    --intent-tint: var(--ms-surface); --intent-accent: var(--ms-accent);
+    margin: 0 0 12px; gap: 12px;
+  }
+  body.home-page #ms-ideas .lookup-intents-heading span { display: block; margin-top: 8px }
+  body.home-page #ms-ideas .lookup-intent {
+    flex-direction: row; align-items: center; gap: 12px; padding: 16px 36px 16px 16px;
+    border: 1px solid var(--ms-line); border-radius: 12px; background: none;
+  }
+  body.home-page #ms-ideas .lookup-intent:hover { transform: none; background: var(--ms-surface) }
+  body.home-page #ms-ideas .lookup-intent[aria-pressed=true] {
+    border: 1px solid var(--ms-muted); background: var(--ms-surface);
+  }
+  body.home-page #ms-ideas .lookup-intent-icon {
+    flex: 0 0 24px; width: 24px; height: 28px; font-size: 22px; line-height: 1;
+    background: none; color: var(--ms-muted);
+  }
+  body.home-page #ms-ideas .lookup-intent[aria-pressed=true] .lookup-intent-icon { color: var(--ms-accent) }
+  body.home-page #ms-ideas .lookup-intent-arrow { inset: 50% 14px auto auto; transform: translateY(-50%); color: var(--ms-muted) }
+  body.home-page #ms-ideas .lookup-intent-copy { gap: 4px }
+  body.home-page #ms-ideas .lookup-intent-copy strong { font-weight: 580 }
+  body.home-page #ms-ideas .lookup-intent-copy > span { font-size: .8125rem; color: var(--ms-muted) }
+  body.home-page #ms-ideas .lookup-intent-note {
+    margin: 4px 0 0; padding: 0; border: 0; background: none; color: var(--ms-sub); font-size: .9rem;
+  }
+  body.home-page .ms-related .tool-support {
+    justify-content: start; gap: 0 24px; margin: 0; min-width: 0; max-width: 100%;
+  }
+  body.home-page .ms-related a {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+    padding: 0; border: 0; background: none; font: 500 .84rem/1.5 var(--ms-sans); color: var(--ms-sub);
+  }
+  body.home-page .ms-related a:hover { color: var(--ms-text); text-decoration: underline; text-underline-offset: 4px }
+  body.home-page .ms-related .tool-support__tag {
+    border-radius: 4px; background: var(--ms-raised); color: var(--ms-sub); font: 500 .67rem/1.5 var(--ms-mono);
+  }
+
+  /* Walkthrough and product links */
+  body.home-page #watch .home-video-layout { gap: var(--ref-gap) }
+  body.home-page #watch .home-video-copy p { margin-block: 16px 8px }
+  body.home-page #watch .home-video-link { min-height: 44px; color: var(--ms-accent) }
+  body.home-page #watch .home-video-poster:focus-visible { outline-offset: -5px; outline-color: #fff }
+  body.home-page #watch .home-video-note { font-size: .8125rem }
+  body.home-page .ms-related ~ #features { padding-top: 0; border-top: 0 }
+  body.home-page #features .home-resource-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px }
+  body.home-page #features .home-resource-list > a {
+    display: flex; flex-direction: column; align-items: start; gap: 10px;
+    border: 0; border-top: 1px solid var(--ms-line); padding: 24px 0 0;
+  }
+  body.home-page #features .home-resource-list h2 { font-size: 1.0625rem; letter-spacing: -.02em }
+  body.home-page #features .home-resource-list p { font-size: .92rem; line-height: 1.65 }
+  body.home-page #features .resource-link { margin-top: auto; font-size: .875rem; color: var(--ms-accent) }
+  body.home-page #features a[href="/pricing"] .resource-link { color: var(--ms-pro) }
+  body.home-page #features a:hover .resource-link { text-decoration: underline; text-underline-offset: 4px }
+
+  /* A short heading column bounds the reading width for the longer sections. */
+  body.home-page .ms-related ~ :is(.trust-section,.section:has(.prose)) > .container,
+  body.home-page .ms-related ~ .play-reviews {
+    display: grid; grid-template-columns: var(--ref-columns); align-items: start;
+    gap: 16px var(--ref-gap);
+  }
+  body.home-page .ms-related ~ section .prose > :not(h2),
+  body.home-page #benchmarks .container > :not(.trust-heading) { grid-column: -2 }
+  body.home-page #benchmarks .trust-heading { display: block; grid-row: span 2; margin: 0 }
+  body.home-page :is(#benchmarks,#changelog) .trust-intro { margin-top: 16px }
+  body.home-page #benchmarks .container > .username-case {
+    grid-column: 1 / -1; margin: 12px 0 0; padding: 28px 0 0; min-width: 0;
+  }
+  body.home-page #benchmarks .username-case > p { margin-top: 12px; font-size: .91rem }
+  body.home-page :is(#benchmarks,#changelog) h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.44 }
+  body.home-page #benchmarks .case-graph-row { grid-template-columns: minmax(110px, .6fr) minmax(0, 2fr) 64px; gap: 16px }
+  body.home-page #benchmarks .case-graph-track { height: 14px; border-radius: 4px; background: var(--ms-raised) }
+  body.home-page #benchmarks .case-falsePositives { background: var(--ms-pro) }
+  body.home-page #benchmarks .case-supported { background: var(--ms-accent) }
+  body.home-page #benchmarks .case-graph-total strong { font-size: 1.2rem }
+  body.home-page #benchmarks select { font-size: 1rem; min-height: 44px }
+  body.home-page #changelog .changelog-entry { background: none; padding: 0; border: 0 }
+  body.home-page #changelog .changelog-entry time { font-size: .8rem }
+  body.home-page #changelog .changelog-entry ul { font: var(--ref-body) }
+  body.home-page #changelog .changelog-source { display:inline-flex; min-height:32px; align-items:center }
+  body.home-page #compare-username-tools .prose ul { padding-inline-start: 20px }
+  body.home-page #compare-username-tools .prose li + li { margin-top: 12px }
+  body.home-page #compare-username-tools .prose strong { color: var(--ms-text); font-weight: 600 }
+  body.home-page #faq :is(.faq,.faq-more-list) { gap: 0; margin: 0 }
+  body.home-page #faq .faq details { background: none; border: 0; border-bottom: 1px solid var(--ms-line); border-radius: 0 }
+  body.home-page #faq .faq details > summary {
+    background: none; border: 0; color: var(--ms-text); font-size: .95rem; font-weight: 550;
+    text-align: left; padding: 16px 40px 16px 0; margin: 0;
+  }
+  body.home-page #faq .faq details > summary::after { right: 4px }
+  body.home-page #faq .faq details > p { padding: 0 0 16px; font: var(--ref-body) }
+  body.home-page #faq .faq-more-list { padding-inline-start: 16px }
+
+  /* Attributed reviews and Android invitation */
+  body.home-page .play-reviews__head { grid-row: span 2 }
+  body.home-page .play-reviews__score { margin-top: 16px }
+  body.home-page .play-reviews__score strong { font-weight: 600 }
+  body.home-page .play-reviews__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0 }
+  body.home-page .play-reviews figure { border: none; padding: 0; background: none }
+  body.home-page .play-reviews blockquote p { color: var(--ms-sub); font-size: .94rem; line-height: 1.65 }
+  body.home-page .play-reviews :is(.play-reviews__rating,.play-reviews__stars) { color: var(--ms-pro) }
+  body.home-page .play-reviews .play-reviews__foot { border-top: 1px solid var(--ms-line); padding-top: 16px }
+  body.home-page .play-reviews .play-reviews__foot a { white-space: normal }
+  body.home-page .ms-related ~ .android-promo {
+    max-width: 1072px; margin: 0 auto; width: calc(100% - var(--ref-pad) * 2);
+    background: var(--ms-surface); gap: var(--ref-gap); padding: clamp(20px, 3vw, 40px);
+  }
+  body.home-page .ms-related ~ .android-promo h2 { margin-block: 12px }
+  body.home-page .android-promo .promo-offer { margin: 0; padding: 0; border: 0; background: none; font-size: .8125rem; font-weight: 500 }
+  body.home-page .android-promo .promo-features { gap: 8px 16px }
+  body.home-page .android-promo .promo-features li { font-size: .8125rem; padding: 0; border: 0 }
+  body.home-page .android-promo a.android-promo-link { display: inline-flex; width: auto; background: var(--ms-action); color: var(--ms-on-action) }
+  body.home-page .android-promo small { font-size: .78rem }
+
+  /* A single, open footer with the existing link groups and consent controls. */
+  body.home-page > .site-footer { margin: var(--ref-space) 0 0; background: var(--ms-surface); border-top: 1px solid var(--ms-line) }
+  body.home-page .site-footer__panel { padding-block: var(--ref-space) 24px; border: 0; border-radius: 0; background: none }
+  body.home-page .site-footer__top { gap: 28px 24px; grid-template-columns: 1.25fr 1fr 1fr 1fr .8fr .85fr }
+  body.home-page .site-footer__identity, body.home-page .site-footer__group { min-width: 0; padding: 0; border: none }
+  body.home-page .site-footer__identity :is(p,.site-footer__email) { font-size: .875rem; margin-top: 16px }
+  body.home-page .site-footer__group ul { gap: 6px }
+  body.home-page .site-footer__group a { display: flex; align-items: center; min-height: 26px; font-size: .86rem }
+  body.home-page .site-footer__bottom { margin-top: 16px; padding-top: 16px; font-size: .8125rem }
+  body.home-page .site-footer__social a { padding-inline: 8px; border: 0 }
+}
+@media screen and (min-width: 921px) {
+  body.home-page #benchmarks .trust-heading + p { align-self: end }
+  body.home-page #benchmarks .username-case:has(#usernameCaseContent:not([hidden])) {
+    display: grid; grid-template-columns: var(--ref-columns); grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--ref-gap); align-items: start;
+  }
+  body.home-page #benchmarks #usernameCaseContent { grid-column: 2; grid-row: 1 / 5; min-width: 0 }
+  body.home-page #benchmarks .username-case h3 { margin-bottom: 0 }
+  body.home-page #benchmarks #usernameCaseWhen { margin-top: 0 }
+}
+@media screen and (max-width: 1100px) {
+  body.home-page .site-footer__top { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+  body.home-page .site-footer__identity { grid-column: 1 / -1 }
+  body.home-page .site-footer__identity p { max-width: none }
+}
+@media screen and (max-width: 920px) {
+  body.home-page .ms-related ~ :is(.trust-section,.section:has(.prose),.play-reviews) { --ref-columns: minmax(0, 1fr) }
+  body.home-page #benchmarks .trust-heading, body.home-page .play-reviews__head { grid-row: auto }
+  body.home-page .site-footer__top { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  body.home-page #ms-ideas .lookup-intents { grid-template-columns: minmax(0, 1fr); gap: 8px }
+  body.home-page #ms-ideas .lookup-intent { padding-block: 12px }
+}
+@media screen and (max-width: 700px) {
+  body.home-page #features .home-resource-list { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  body.home-page #features .home-resource-list > a { padding-top: 20px; gap: 6px }
+  body.home-page #benchmarks .case-graph-row { grid-template-columns: minmax(0, 1fr) 70px; gap: 10px }
+  body.home-page .site-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  body.home-page .site-footer__group ul { gap: 0 }
+  body.home-page .site-footer__group a { min-height: 44px }
+  body.home-page .ms-related .tool-support {
+    display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px;
+  }
+  body.home-page .ms-related a { font-size: .8125rem; gap: 4px }
+  body.home-page .ms-related .tool-support__tag { padding-inline: 4px }
+}
+@media screen and (max-width: 540px) {
+  body.home-page .play-reviews__list { grid-template-columns: minmax(0, 1fr) }
+  body.home-page #watch .home-video-poster { padding: 12px }
+  body.home-page #watch .home-video-play { width: 44px; height: 44px }
+  body.home-page #watch .home-video-caption > span { margin-top: 2px }
+}

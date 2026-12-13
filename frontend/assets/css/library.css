@@ -1,30 +1,36 @@
 /* MyOSINT research and field guides */
 :root {
   color-scheme: dark;
-  --bg:#101113; --surface:#191a1e; --ink:#f6f6f6; --body:#d5d6da; --dim:#aaadb6;
-  --line:#373940; --accent:#ffb0be; --tint:#381e27; --button:#790322;
+  --bg:#101111; --surface:#1b1c1b; --ink:#f7f5ed; --body:#dad9d2; --dim:#b4b4ad;
+  --line:#373834; --accent:#ffcf6a; --button:#f7f5ed; --on-button:#101111;
+  --pro:#ffcf6a; --on-pro:#211800; --ms-accent:var(--accent);
   --mono:"JetBrains Mono",monospace;
 }
-@media (prefers-color-scheme:light) {
-  :root { color-scheme:light; --bg:#fff; --surface:#f7f7f8; --ink:#191920; --body:#353740; --dim:#5e616c;
-    --line:#d7d8dd; --accent:#800426; --tint:#ffedf1; }
+:root[data-theme="light"] {
+  color-scheme:light;
+  --bg:#f8f7f2; --surface:#fffefa; --ink:#191a18; --body:#383a34; --dim:#606159;
+  --line:#d9d8cf; --accent:#785006; --button:#191a18; --on-button:#f7f5ed;
 }
 * { box-sizing:border-box }
 body { background:var(--bg); color:var(--body); margin:0; font:1.04rem/1.75 Inter,system-ui,sans-serif; overflow-wrap:anywhere }
 a { color:var(--accent); text-underline-offset:.19em; text-decoration-thickness:1px }
 a:hover { color:var(--ink) }
-a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
 .skip { position:absolute; top:-6rem; left:1rem; background:var(--surface); padding:10px }
 .skip:focus { top:1rem; z-index:10 }
 header { border-bottom:1px solid var(--line) }
 header nav,footer nav,main { width:min(100% - 2.5rem,65rem); margin-inline:auto }
 nav { display:flex; align-items:center; gap:1rem 1.45rem; flex-wrap:wrap; font-size:.9rem }
-header nav { min-height:4.25rem; font-weight:550; gap:1.4rem }
+header nav { min-height:4.5rem; font-weight:550; gap:1rem }
+header a,#navLinks { display:inline-flex; align-items:center; gap:1.4rem; min-height:44px }
+header button { display:none; width:44px; height:44px; place-items:center; border-radius:8px }
+header button:hover { background:var(--surface); color:var(--ink) }
+#themeToggle[data-theme-bound] { display:grid }
 header a, nav[aria-label="Breadcrumb"] a,footer a { color:var(--body); text-decoration:none }
 header a:hover, nav[aria-label="Breadcrumb"] a:hover,footer a:hover { text-decoration:underline }
 .brand { margin-right:auto; display:flex; align-items:center; gap:.45rem; font-size:1.2rem; font-weight:800; letter-spacing:-.045em; color:var(--ink) }
 .brand img { border-radius:8px }
-.plans { border-radius:7px; border:1px solid var(--line); padding:4px 12px }
+.plans,.plans:hover { border-radius:8px; padding:6px 16px; gap:.5rem; background:var(--pro); color:var(--on-pro); font-weight:650 }
 nav[aria-label="Breadcrumb"] { font-size:.82rem; color:var(--dim); gap:.65rem; margin:1.65rem 0 2.6rem }
 main { width:min(100% - 2.5rem,56rem); margin-bottom:5rem }
 article>p, article>h1, article>h2, article>ul:not(.places,.directory),article>ol,article>section:not(.panel),article>aside,article>nav,article>figure,article>small, .action { max-width:46rem; margin-inline:auto; display:block }
@@ -46,8 +52,8 @@ li::marker { color:var(--accent) }
 .panel p:last-child,.action p { margin-bottom:0 }
 .action { display:flex; gap:1.2rem; align-items:center; justify-content:space-between; font-size:.95rem }
 .action p { margin-top:.35rem }
-.action a { flex:none; padding:.65rem 1rem; text-decoration:none; background:var(--button); color:white; border-radius:8px; font-weight:650 }
-.action a:hover { background:#990c31 }
+.action a { flex:none; max-width:100%; padding:.65rem 1rem; text-decoration:none; background:var(--button); color:var(--on-button); border-radius:8px; font-weight:650 }
+.action a:hover { text-decoration:underline }
 .scroll { overflow:auto; margin:1.85rem auto .75rem; border:1px solid var(--line); border-radius:12px; scrollbar-color:var(--dim) var(--surface) }
 table { border-spacing:0; width:100%; font-size:.91rem; line-height:1.55; text-align:left }
 caption { text-align:left; font-weight:650; color:var(--ink); font-size:1rem; padding:1rem; background:var(--surface) }
@@ -88,7 +94,7 @@ output { display:block; margin-top:1rem; font-weight:650; color:var(--accent) }
 .link-list .note { margin:.55rem 0 1rem }
 .list-controls { display:flex; flex-wrap:wrap; gap:.65rem }
 .list-controls button { color:var(--ink); padding:.65rem 1rem; font-size:.95rem; border:1px solid var(--line); border-radius:7px; font-weight:600; background:var(--bg) }
-.list-controls button:first-child { color:white; background:var(--button) }
+.list-controls button:first-child { color:var(--on-button); background:var(--button) }
 .list-controls button:hover { border-color:var(--accent) }
 .link-list output:empty { margin:0 }
 .link-list table { font-variant-numeric:tabular-nums; min-width:29rem }
@@ -99,10 +105,13 @@ footer { border-top:1px solid var(--line); padding:1rem 0 2.5rem }
 footer nav { margin-top:1rem; gap:.6rem 1.25rem; font-size:.87rem }
 @media(max-width:640px) {
   body { font-size:1rem; line-height:1.65 }
-  header nav { gap:.85rem; font-size:.82rem }
+  header nav { width:calc(100% - 2rem); min-height:4rem; gap:.25rem; font-size:.85rem }
+  #navToggle[data-nav-bound] { display:grid }
+  #navLinks { order:1; flex-basis:100%; border-top:1px solid var(--line) }
+  #navToggle[data-nav-bound] + #navLinks:not(.open) { display:none }
   .brand { font-size:1.04rem; gap:.3rem }
   .brand img { width:26px; height:26px }
-  .plans { padding:2px 6px }
+  .plans,.plans:hover { padding:4px 9px; gap:.25rem }
   nav[aria-label="Breadcrumb"] { margin:1.2rem 0 2rem }
   .action { flex-direction:column; align-items:start }
   .directory { grid-template-columns:1fr }
@@ -115,7 +124,7 @@ footer nav { margin-top:1rem; gap:.6rem 1.25rem; font-size:.87rem }
   .numbers th,.numbers td { padding:.65rem .45rem }
 }
 @media print {
-  :root { color-scheme:light; --bg:white; --ink:black; --body:black; --surface:white; --accent:#590016; --dim:#333 }
+  :root[data-theme] { color-scheme:light; --bg:white; --ink:black; --body:black; --surface:white; --accent:#29230d; --dim:#333 }
   header,footer,.action,.jump,.files,.skip { display:none!important }
   main { width:100%; margin:auto }
   .scroll { overflow:visible }

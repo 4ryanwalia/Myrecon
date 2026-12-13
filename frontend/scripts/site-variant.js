@@ -208,6 +208,7 @@ function main() {
           text = text.replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-reports.css">\n</head>')
             .replace('</body>', '<script src="/assets/js/myosint-reports.js" defer></script>\n</body>');
         }
+        if (f === '/index.html') text = text.replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-reference.css">\n</head>');
         if (f === '/pricing.html') {
           const { pricingPage } = require('./site-variants/myosint/pricing.cjs');
           text = pricingPage(text).replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-pricing.css">\n</head>');
@@ -231,7 +232,7 @@ function main() {
     fs.copyFileSync(path.join(variantAssets, 'social.png'), path.join(ROOT, 'assets/img', filename));
   }
   fs.copyFileSync(path.join(variantAssets, 'home.css'), path.join(ROOT, 'assets/css/myosint-home.css'));
-  copyAssets(variantAssets, ROOT, ['shared.css', 'workspace.js', 'pricing.css', 'reports.css', 'reports.js', 'measurement.js']);
+  copyAssets(variantAssets, ROOT, ['shared.css', 'workspace.js', 'pricing.css', 'reports.css', 'reference.css', 'reports.js', 'measurement.js']);
   fs.copyFileSync(path.join(variantAssets, 'mobile.css'), path.join(ROOT, 'assets/css/myosint-mobile.css'));
   fs.copyFileSync(path.join(variantAssets, 'favicon.ico'), path.join(ROOT, 'favicon.ico'));
 

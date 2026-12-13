@@ -6,7 +6,7 @@ function pricingPage(html) {
   if (html.includes('data-pricing-review')) return html;
   return html
     .replace('data-theme="light"', 'data-theme="dark"')
-    .replace('<meta name="theme-color" content="#f7f7f4">', '<meta name="theme-color" content="#090a0d">')
+    .replace('<meta name="theme-color" content="#f7f7f4">', '<meta name="theme-color" content="#101111">')
     .replace(/<link\b[^>]*href="\/assets\/css\/pricing\.css[^"]*"[^>]*>/, '')
     .replace(/<main\b[^>]*>[\s\S]*?<\/main>/, main => {
       const doc = createDocument(main);

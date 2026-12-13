@@ -91,6 +91,16 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
       if(!file.startsWith(root+path.sep)||!fs.statSync(file,{throwIfNoEntry:false})?.isFile())return route.fulfill({status:404});
       return route.fulfill({path:file});
     });
+    await p.goto(base+'/');
+    assert.equal(await q('#fxOrbit .node').count(),16);
+    assert.equal(await q('#fxOrbit .tag,.ms-sky').count(),0);
+    assert(await q('#orbitPause').isHidden());
+    assert(await q('#fxOrbit').isVisible());
+    assert.equal(await q('#fxOrbit .orbit-rot').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+    assert(await q('.ms-header .ms-pro').isVisible());
+    assert.equal(await q('.ms-header .ms-pro').getAttribute('href'),'/pricing#plans');
+    assert.equal(calls.length,0);
+    console.log('PASS platform orbit with reduced motion, no simulated results, mobile Try Pro');
     for (const path of ['/field/check-website-for-spam-links.html', '/field/score-ai-answer-citation-coverage.html']) {
       await p.goto(base+path);
       await q('footer .ms-measure summary').click();

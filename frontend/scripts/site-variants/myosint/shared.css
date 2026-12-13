@@ -1,9 +1,9 @@
 /* MyOSINT. Core scales use 4px spacing, 800px navigation and 640px form breakpoints. */
 :root {
-  --ms-bg:#090a0d; --ms-surface:#121419; --ms-raised:#191c22; --ms-hover:#22252d;
-  --ms-line:#2c3039; --ms-text:#f3f4f7; --ms-sub:#b6bbc6; --ms-muted:#959dac;
-  --ms-accent:#a5bbff; --ms-action:#99b5ff; --ms-on-action:#081633;
-  --ms-pro:#ffcc62; --ms-on-pro:#241906;
+  --ms-bg:#101111; --ms-surface:#191a1a; --ms-raised:#222322; --ms-hover:#2b2c2a;
+  --ms-line:#353633; --ms-text:#f7f5ed; --ms-sub:#c7c7be; --ms-muted:#a6a79e;
+  --ms-accent:#eeeadd; --ms-action:#f7f5ed; --ms-on-action:#181814;
+  --ms-pro:#ffcf6a; --ms-on-pro:#241906;
   --ms-good:#53d4a5; --ms-warning:#edbe73; --ms-error:#ff8791;
   --ms-sans:Inter,system-ui,sans-serif; --ms-mono:"JetBrains Mono",Consolas,monospace;
   --ms-unit:4px; --ms-control:10px; --ms-panel:16px;
@@ -12,9 +12,9 @@
   --ms-ring:2px solid var(--ms-accent);
 }
 :root[data-theme="light"] {
-  --ms-bg:#f8f9fb; --ms-surface:#fff; --ms-raised:#f1f3f6; --ms-hover:#e9ebf0;
-  --ms-line:#d8dbe3; --ms-text:#171922; --ms-sub:#464d5e; --ms-muted:#5c6476;
-  --ms-accent:#324fbc; --ms-action:#3656c7; --ms-on-action:white;
+  --ms-bg:#f8f7f2; --ms-surface:#fffefa; --ms-raised:#f1f0ea; --ms-hover:#eae9e2;
+  --ms-line:#d8d7ce; --ms-text:#1a1b19; --ms-sub:#484943; --ms-muted:#64665e;
+  --ms-accent:#383830; --ms-action:#1c1d1a; --ms-on-action:#fffefa;
   --ms-pro:#885909; --ms-on-pro:#fff;
   --ms-good:#116844; --ms-warning:#89500a; --ms-error:#b22136;
   --ms-shadow:0 12px 36px rgb(49 52 68 / .07);
@@ -24,7 +24,7 @@
   --surface-2:var(--ms-raised); --border:var(--ms-line); --border-strong:color-mix(in srgb,var(--ms-text) 28%,var(--ms-bg));
   --text:var(--ms-text); --text-dim:var(--ms-sub); --text-mute:var(--ms-muted);
   --accent:var(--ms-accent); --accent-text:var(--ms-accent); --accent-2:var(--ms-action);
-  --burgundy:#3656c7; --burgundy-hover:#2946ad;
+  --burgundy:#353631; --burgundy-hover:#272824;
   --on-accent:var(--ms-on-action); --ok:var(--ms-good); --warn:var(--ms-warning); --danger:var(--ms-error);
   --font:var(--ms-sans); --mono:var(--ms-mono); --nav-h:72px;
   --radius:var(--ms-control); --radius-lg:var(--ms-panel); --radius-sm:8px;
@@ -109,7 +109,7 @@ body[data-ms-site] .ms-deep .search-breadcrumbs { color:var(--ms-muted) }
 }
 @media (max-width:800px) {
   :root:has(body[data-ms-site]) { --nav-h:64px }
-  body[data-ms-site] .ms-header .nav-inner { padding-inline:16px; gap:4px }
+  body[data-ms-site] .ms-header .nav-inner { padding-inline:16px; gap:4px; container-type:inline-size }
   .ms-header .brand { margin-right:auto; font-size:1.125rem; gap:8px }
   .ms-header .brand .logo { width:30px; height:30px }
   .ms-header #navAccount { padding-inline:8px; font-size:.875rem }
@@ -123,7 +123,21 @@ body[data-ms-site] .ms-deep .search-breadcrumbs { color:var(--ms-muted) }
   .ms-menu summary { justify-content:space-between }
   .ms-menu .ms-links { position:static; width:100%; max-height:none; padding:0 12px; box-shadow:none; border:none }
 }
-@media (max-width:550px) { .ms-header .ms-pro { display:none } }
+@media (max-width:550px) {
+  .ms-header .ms-pro { font-size:.81rem; padding:6px 10px; min-height:36px; white-space:nowrap }
+  .ms-header .ms-pro span { display:none }
+  .ms-header #navAccount { white-space:nowrap; padding-inline:5px }
+  .ms-header:has(.nav-tier) .ms-pro { display:none }
+}
+@media (max-width:389px) {
+  .ms-header .brand { font-size:1rem; gap:5px }
+  .ms-header .brand .logo { width:26px; height:26px }
+  .ms-header .icon-btn { width:38px }
+  .ms-header .ms-pro { padding-inline:8px }
+}
+@container (max-width:20rem) {
+  .ms-header:has(#navAccount:not([hidden])) .ms-pro { display:none }
+}
 @media (max-width:360px) {
   body[data-ms-site] .ms-header .nav-inner { gap:0; padding-inline:8px }
   .ms-header .nav-tier { display:none }

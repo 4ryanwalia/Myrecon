@@ -8,8 +8,8 @@ The product layout comes from `frontend/scripts/site-variants/myosint/`. The tra
 
 | File group | Responsibility |
 | --- | --- |
-| `workspace.cjs`, `workspace.js`, `shared.css`, `home.css` | Product and editorial navigation, language, responsive search controls, field descriptions, themes, direct links and font declarations. Dedicated library and standalone layouts retain their own navigation. |
-| `reports.cjs`, `reports.js`, `reports.css` | Fictional walkthrough, visible report counts, limitations, disclosure controls and shortcuts to existing actions. |
+| `workspace.cjs`, `workspace.js`, `shared.css`, `home.css`, `reference.css` | Product and editorial navigation, language, responsive search controls, field descriptions, themes, direct links and font declarations. Dedicated library and standalone layouts retain their own navigation. |
+| `reports.cjs`, `reports.js`, `reports.css` | Fictional walkthrough, visible report counts, limitations, source evidence, profile cards, page-only ownership controls and shortcuts to existing actions. |
 | `pricing.cjs`, `pricing.css` | Transform the existing offer and checkout elements. Reuse the live provider, plan, account management, agreement and legal controls. |
 | `measurement.cjs`, `measurement.js`, `library/build.js` | Apply opt-in product measurement to interactive pages, including worksheets produced after the main variant. See [measurement.md](../frontend/scripts/site-variants/myosint/measurement.md). |
 | `frontend/assets/js/` | Existing shared scripts continue to own runtime state. Product-specific hooks use the variant markup or optional measurement API. |
@@ -18,14 +18,14 @@ There is no new server, model dependency, identity store or billing migration. T
 
 ## Design system
 
-The token source is `shared.css`. The workspace uses a dark canvas with a periwinkle search action and an indigo action on the light theme. Gold distinguishes Pro and its trial controls in both themes. New status labels pair text with color. The platform illustration is decorative, responds to focus and receives no application data.
+The token source is `shared.css`. The search action uses the ivory of the brand mark on charcoal, with dark ink on warm paper for the light theme. Gold distinguishes Pro and its trial controls in both themes. New status labels pair text with color. The three-ring platform illustration reuses the original motion and pause controls. Compact screens show two rings. It receives no query data and shows no verdicts.
 
 | Role | Dark | Light |
 | --- | --- | --- |
-| Background · surface · raised | `#090a0d` · `#121419` · `#191c22` | `#f8f9fb` · `#ffffff` · `#f1f3f6` |
-| Primary · secondary · muted text | `#f3f4f7` · `#b6bbc6` · `#959dac` | `#171922` · `#464d5e` · `#5c6476` |
-| Accent · action · action text | `#a5bbff` · `#99b5ff` · `#081633` | `#324fbc` · `#3656c7` · white |
-| Pro · Pro action text | `#ffcc62` · `#241906` | `#885909` · white |
+| Background · surface · raised | `#101111` · `#191a1a` · `#222322` | `#f8f7f2` · `#fffefa` · `#f1f0ea` |
+| Primary · secondary · muted text | `#f7f5ed` · `#c7c7be` · `#a6a79e` | `#1a1b19` · `#484943` · `#64665e` |
+| Accent · action · action text | `#eeeadd` · `#f7f5ed` · `#181814` | `#383830` · `#1c1d1a` · `#fffefa` |
+| Pro · Pro action text | `#ffcf6a` · `#241906` | `#885909` · white |
 | Success · uncertain · error | `#53d4a5` · `#edbe73` · `#ff8791` | `#116844` · `#89500a` · `#b22136` |
 
 - Use the bundled Inter for reading and JetBrains Mono for identifiers, counters and short technical labels. One variable declaration per Unicode range preserves the existing local files. Check the weight axes before changing those files.

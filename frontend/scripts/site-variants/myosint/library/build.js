@@ -58,10 +58,11 @@ function render(page) {
   const schema = JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c');
   const anchored = body.replace(/<h2>([^<]+)<\/h2>/g, (_,h) => `<h2 id="${slug(h)}">${h}</h2>`);
   const markup = `<!doctype html>
-<html lang="en-US">
+<html lang="en-US" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101111">
 <title>${esc(title)} | MyOSINT</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
@@ -82,13 +83,23 @@ function render(page) {
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/library.css">
 <script type="application/ld+json">${schema}</script>
+<script defer src="/assets/js/editorial-shell.js"></script>
 <script defer src="/assets/js/consent.js"></script>
 <script defer src="/assets/js/library.js"></script>${page.script ? '\n<script defer src="'+esc(page.script)+'"></script>' : ''}
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
-<header><nav aria-label="Main"><a class="brand" href="/"><img width="32" height="32" src="${logo}" alt="">MyOSINT</a>
-<a href="/guides/">Guides</a><a href="/research/">Research</a><a class="plans" href="/pricing">Plans</a></nav></header>
+<header><nav aria-label="Main">
+  <a class="brand" href="/"><img width="32" height="32" src="${logo}" alt="">MyOSINT</a>
+  <button id="navToggle" type="button" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <span id="navLinks"><a href="/guides/">Guides</a><a href="/research/">Research</a></span>
+  <button id="themeToggle" type="button" aria-label="Switch to light theme">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg>
+  </button>
+  <a class="plans" href="/pricing#plans">Try Pro <span aria-hidden="true">↗</span></a>
+</nav></header>
 <main id="main">
   <nav aria-label="Breadcrumb">${link('/', 'Home')} <span>/</span> ${link(...parent)}</nav>
   <article>

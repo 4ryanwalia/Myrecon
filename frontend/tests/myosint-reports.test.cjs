@@ -121,3 +121,91 @@ test('Sample and local summary controls work offline and preserve report boundar
   assert.deepEqual(errors, []);
   assert.deepEqual(requests, []);
 });
+
+test('Actual cards preserve source links, uncertainty, guest locks and page-only ownership', async t => {
+  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ reducedMotion: 'reduce', serviceWorkers: 'block' });
+  const errors = [], requests = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/*', route => { requests.push(route.request().url()); return route.abort(); });
+  await page.setContent('<!doctype html><html lang="en"><body data-ms-site><main><div id="results" class="results"></div><div id="dsOut"></div></main></body></html>');
+  for (const file of ['assets/css/styles.css', 'assets/css/fx.css', 'assets/css/deep-search.css', variant + 'shared.css', variant + 'reports.css']) {
+    await page.addStyleTag({ content: read(file) });
+  }
+  for (const file of ['assets/js/match-choices.js', variant + 'reports.js']) {
+    await page.addScriptTag({ content: read(file) });
+  }
+  await page.evaluate(() => {
+    const url = 'https://photo.example/sam_lens?token=not-shown#private';
+    const head = '<div class="card-head"><div class="avatar"><span class="avatar-fallback">P</span></div>' +
+      '<div style="min-width:0"><div class="card-title">Photo journal</div><div class="card-url">' +
+      '<a href="' + url + '" target="_blank" rel="noopener nofollow">Open profile</a></div></div><span class="tag profile">Photos</span></div>';
+    const card = (confidence, label) => '<div class="card">' + head +
+      '<div class="card-bio">Photography</div><p class="hint">Fictional source evidence</p>' +
+      '<div class="card-meta"><span class="meta-tag">Same username · identity unverified</span>' +
+      '<span class="meta-tag conf-' + confidence + '">' + label + '</span><span class="meta-tag">12 followers</span></div>' +
+      window.MyReconMatchChoices.controls(url) + '</div>';
+    const root = document.getElementById('results');
+    root.innerHTML = '<div class="results-bar"></div><div class="summary-grid"></div><div class="card-grid">' +
+      card('high', 'Account found · ownership unverified') + card('medium', 'Possible match') +
+      card('low', 'Unconfirmed') + '<div class="card card-locked"></div></div>';
+    window.originalLink = root.querySelector('.card-url a');
+    window.originalSelect = root.querySelector('[data-match-choice]');
+    window.originalLink.addEventListener('click', e => { e.preventDefault(); window.linkHandled = true; });
+  });
+  const cards = page.locator('#results .ms-profile');
+  const first = cards.first();
+  assert.equal(await cards.count(), 3);
+  assert.equal(await page.locator('.card-locked :is(button, a, details)').count(), 0);
+  assert.deepEqual(await cards.locator('.ms-profile-title .meta-tag').allTextContents(), ['Account found', 'Possible match', 'Unconfirmed']);
+  assert.equal(await cards.last().locator('.ms-open-source').innerText().then(s => s.startsWith('Check source page')), true);
+  assert.match(await first.innerText(), /identity unverified/);
+  assert.match(await first.innerText(), /12 followers/);
+  assert.doesNotMatch(await first.innerText(), /token=|#private/);
+  assert.equal(await first.locator('.card-url').innerText(), 'photo.example/sam_lens');
+  const link = first.locator('.ms-open-source');
+  assert(await link.evaluate(a => a === window.originalLink && a.target === '_blank' && a.relList.contains('noopener')));
+  assert.equal(await link.getAttribute('href'), 'https://photo.example/sam_lens?token=not-shown#private');
+  await link.press('Enter');
+  assert(await page.evaluate(() => window.linkHandled));
+  await first.locator('summary').press('Enter');
+  assert.match(await first.innerText(), /Fictional source evidence/);
+  assert(await first.locator('[data-match-choice]').evaluate(el => el === window.originalSelect));
+  const mine = first.getByRole('button', { name: 'Mine', exact: true });
+  await mine.press('Space');
+  assert.equal(await cards.locator('[aria-pressed="true"]').count(), 3, 'all three duplicate URL controls use the original handler');
+  assert.equal(await mine.evaluate(b => document.activeElement === b), true);
+  assert.equal(await first.locator('[data-match-choice]').inputValue(), 'mine');
+  assert.equal(await first.locator('[data-match-status]').innerText(), 'Your choice stays on this page.');
+  assert(await first.locator('[data-cleanup]').isVisible());
+  await first.locator('[data-cleanup]').selectOption('keep');
+  assert.equal(await page.evaluate(() => window.MyReconMatchChoices.choice(window.originalLink.href).cleanup), 'keep');
+  await mine.press('Enter');
+  assert.equal(await first.locator('[data-match-choice]').inputValue(), '');
+  assert(await first.locator('[data-cleanup]').isHidden());
+  await first.getByRole('button', { name: 'Unsure' }).click();
+  await page.evaluate(() => window.MyReconMatchChoices.refresh());
+  assert.equal(await cards.locator('[aria-pressed="true"]').count(), 0);
+  for (const width of [320, 360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert(await cards.evaluateAll(rows => rows.every(c => c.scrollWidth <= c.clientWidth + 1)), 'card overflow at ' + width);
+    assert(await first.locator('.ms-ownership button, summary, .ms-open-source').evaluateAll(
+      controls => controls.every(c => c.getBoundingClientRect().height >= 44)));
+  }
+  await cards.evaluateAll(rows => rows.slice(1).forEach(row => row.remove()));
+  await page.locator('.card-locked').evaluate(el => el.remove());
+  assert(await first.evaluate(card => card.querySelector('.ms-profile-body').getBoundingClientRect().right <=
+    card.querySelector('.ms-profile-actions').getBoundingClientRect().left), 'wide single card places actions beside the evidence');
+  await page.locator('#results').evaluate(root => {
+    root.innerHTML = '<div class="results-bar"></div><div class="guest-visible-results"><div class="guest-visible-card">' +
+      '<a class="card card-link" href="https://photo.example/demo"><div class="card-head"><div><div class="card-title">Photo journal</div>' +
+      '<div class="card-url">photo.example</div></div><span class="tag profile">Profile</span></div>' +
+      '<p class="hint">Review this public source.</p><div class="card-meta"><span class="meta-tag">Same username · identity unverified</span></div></a></div></div>';
+  });
+  assert.equal(await page.locator('a.ms-profile').count(), 1);
+  assert.equal(await page.locator('a.ms-profile :is(a, details, button, select)').count(), 0);
+  assert.match(await first.innerText(), /Review this public source/);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(requests, []);
+});

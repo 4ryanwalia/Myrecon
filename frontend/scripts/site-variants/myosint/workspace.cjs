@@ -32,36 +32,22 @@ function header(html, page) {
     .replace(/(<button[^>]+id="navToggle")/, `<a class="ms-pro" href="/pricing#plans">Try Pro <span aria-hidden="true">↗</span></a>\n      $1`));
 }
 
-// Lines and nodes are an illustration. No data or scan state is simulated.
-function constellation() {
-  const points = [
-    [52,248,'reddit'],[155,108,'github'],[253,202,'instagram'],[168,328,'x'],[86,452,'spotify'],[237,490,''],
-    [1390,208,'tiktok'],[1284,98,'discord'],[1187,201,'youtube'],[1290,320,'threads'],[1350,455,'telegram'],[1198,482,''],
-  ];
-  const routes = [
-    'M-36 212L52 248L155 108L253 202L348 152L407 57M-30 58L155 108L168 328L52 248L-40 319',
-    'M52 248L253 202L168 328L86 452L-30 387M168 328L330 370M-16 516L86 452L237 490L302 416M86 452L127 598',
-    'M1470 50L1284 98L1187 201L1085 167L1018 50M1284 98L1390 208L1470 177M1187 201L1390 208L1290 320L1187 201',
-    'M1470 358L1290 320L1110 376M1290 320L1350 455L1198 482L1140 413M1470 512L1350 455L1280 600',
-  ];
-  return `<div class="ms-sky" aria-hidden="true"><svg width="1440" height="620" viewBox="0 0 1440 620" fill="none" focusable="false">
-    <defs><pattern id="ms-dust" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".16"/></pattern></defs>
-    <rect width="1440" height="620" fill="url(#ms-dust)"/>
-    <g stroke="currentColor" stroke-width="1" opacity=".36">${routes.map(d=>`<path d="${d}"/>`).join('')}</g>
-    <g class="ms-sparks" fill="var(--ms-accent)">${[[102,180],[207,259],[221,341],[128,391],[348,152],[1085,167],[1235,256],[1318,151],[1320,388],[1235,339]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5"/>`).join('')}</g>
-    ${points.map(([x,y,id])=>`<g transform="translate(${x} ${y})">${id ? `<g class="ms-node"><circle r="22" fill="var(--ms-surface)" stroke="var(--ms-line)"/><svg x="-10" y="-10" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="/assets/img/platforms.svg#${id}"/></svg></g>` : '<circle r="3" fill="currentColor"/>'}</g>`).join('')}
-    </svg></div>`;
-}
 function homepage(html) {
   const sample = `<a class="ms-sample" href="#example-investigation"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h5"/></svg>See a sample report <span aria-hidden="true">↗</span></a>`;
   let related = '';
   html = html.replace(/<nav class="tool-support"[\s\S]*?<\/nav>/, block => { related = block; return ''; });
   return html
-    .replace('<section class="hero">', '$&' + constellation())
-    .replace('<p class="eyebrow">Free OSINT tools</p>', '<p class="eyebrow">Public source intelligence</p>')
+    .replace('<p class="eyebrow">Free OSINT tools</p>', '')
     .replace(/(<p class="lead" data-site-identity>)[\s\S]*?<\/p>/,
-      '$1Search your username, check email exposure and review your public profiles.</p>')
-    .replace(/<a class="home-video-link"[\s\S]*?(?=<!-- The tool lives)/,'</div>\n          ')
+      '$1See where your username appears online and check your email for known breaches.</p>')
+    .replace('Start free. The Pro plan unlocks Deep Search, unlimited standard scans and 10 Extended scans.', 'Start free. Try Pro for full Deep Search reports, unlimited Standard scans and access to Extended scans.')
+    .replace(/<a class="home-video-link"[\s\S]*?<\/a>/, '')
+    // Reuse the original rotating platform illustration without example verdicts.
+    .replace(/<div class="orbit" id="fxOrbit"[\s\S]*?(?=<!-- The tool lives)/, block => block
+      .replace(/aria-label="Illustration:[^"]*"/, 'aria-label="Illustration of a username surrounded by social platforms"')
+      .replace(/<b class="tag"[^>]*>[^<]*<\/b>/g, '')
+      .replace('<use href="/assets/img/platforms.svg#medium"/>', '<ellipse cx="6.5" cy="12" rx="6.5" ry="7"/><ellipse cx="17" cy="12" rx="3" ry="6.6"/><ellipse cx="22.5" cy="12" rx="1.25" ry="5.9"/>')
+      .replace(/<div class="orbit-ring /g, '<div aria-hidden="true" class="orbit-ring '))
     .replace('<div class="tool-tabs" id="toolTabs"', '<div class="ms-modes"><div class="tool-tabs" id="toolTabs"')
     .replace(/(?=\s*<div class="panel" role="tabpanel" id="toolPanel")/,
       '<button type="button" class="ms-more" aria-controls="toolTabs" aria-expanded="false">More tools</button></div>')
@@ -104,6 +90,7 @@ function workspacePage(html, page) {
   if (shared || home || pricing || deep) {
     html = header(html, page)
       .replace('<body', '<body data-ms-site')
+      .replace(/<meta name="theme-color" content="[^"]*">/, '<meta name="theme-color" content="#101111">')
       .replace(/<username-search-input (?=[^>]*tool="email")(?![^>]*breach-first)/g, '<username-search-input breach-first ')
       .replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-shared.css">\n<script src="/assets/js/myosint-workspace.js" defer></script>\n</head>');
   }
