@@ -9,8 +9,8 @@
 /* Keep the original three independent rings. They never read the query or signal a match. */
 body.home-page .hero { position:relative; padding:clamp(40px,4.25vw,68px) 0 38px; min-height:0 }
 body.home-page .hero .hero-grid {
-  width:100%; max-width:1520px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,40%);
-  align-items:center; gap:30px clamp(30px,5vw,88px); text-align:left; padding-inline:clamp(20px,5vw,80px); margin:auto
+  width:100%; max-width:1520px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,32%);
+  align-items:center; gap:22px clamp(30px,5vw,88px); text-align:left; padding-inline:clamp(20px,5vw,80px); margin:auto
 }
 body.home-page .hero-copy { grid-column:1; text-align:left; padding:0; margin:0; min-width:0 }
 body.home-page .hero-copy h1 {
@@ -23,18 +23,20 @@ body.home-page .hero-copy p.lead {
   font:420 clamp(1rem,1.26vw,1.12rem)/1.55 var(--ms-sans); letter-spacing:-.012em
 }
 body.home-page .hero .orbit {
-  grid-column:2; grid-row:1 / span 2; --s:min(34.25vw,525px); --n:clamp(38px,3.55vw,56px);
+  grid-column:2; grid-row:1; --s:clamp(260px,20.5vw,312px); --n:calc(var(--s) * .11);
   margin:0; isolation:isolate; background:radial-gradient(circle, color-mix(in srgb,var(--ms-accent) 4%,transparent),transparent 70%)
 }
-#fxOrbit .orbit-core { gap:6px; box-shadow:0 0 0 6px var(--ms-bg),0 0 0 7px var(--ms-line) }
-#fxOrbit .core-handle { font-size:clamp(.65rem,.94vw,.875rem); letter-spacing:-.035em; max-width:100%; overflow:hidden }
+#fxOrbit .orbit-core { z-index:4; gap:4px; box-shadow:0 0 0 3px var(--ms-bg),0 0 0 4px var(--ms-line) }
+#fxOrbit .core-handle { font-size:calc(var(--s) * .035); letter-spacing:-.035em; white-space:nowrap }
 #fxOrbit .node-in {
   background:var(--ms-surface); border-color:color-mix(in srgb,var(--ms-text) 18%,var(--ms-bg));
   transition:box-shadow 90ms linear, border-color 90ms linear
 }
 #fxOrbit .node-in svg { transition:transform 90ms ease-out }
-#fxOrbit .orbit-core { z-index:2 }
-#fxOrbit .orbit-ring:has(.spoke.hit) { z-index:1 }
+/* Keep connectors on the outer rings behind the inner platform icons. */
+#fxOrbit .r1 { z-index:3 }
+#fxOrbit .r2 { z-index:2 }
+#fxOrbit .r3 { z-index:1 }
 #fxOrbit .node.hit .node-in {
   background:#101111; color:var(--contact); border-color:var(--contact);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--contact) 18%,transparent),0 0 18px color-mix(in srgb,var(--contact) 28%,transparent)
@@ -55,7 +57,7 @@ body.home-page .hero .orbit {
 #fxOrbit .orbit-sweep { background:linear-gradient(to right,transparent,var(--ms-muted)) }
 #fxOrbit .orbit-sweep::after { content:""; position:absolute; right:-3px; top:-2px; width:5px; height:5px; border-radius:50%; background:var(--ms-text) }
 .hero:focus-within #fxOrbit .orbit-core { border-color:var(--ms-accent) }
-body.home-page .hero-grid .hero-tool { grid-column:1; display:block; width:100%; max-width:844px; margin:0 auto; background:none; border:none; text-align:left; overflow:visible; scroll-margin-top:calc(var(--nav-h) + 24px) }
+body.home-page .hero-grid .hero-tool { grid-column:1 / -1; display:block; width:100%; max-width:none; margin:0 auto; background:none; border:none; text-align:left; overflow:visible; scroll-margin-top:calc(var(--nav-h) + 24px) }
 .ms-modes { display:flex; align-items:flex-start; position:relative; border:1px solid var(--ms-line); border-radius:var(--ms-panel) var(--ms-panel) 0 0; background:var(--ms-surface); padding:0 24px }
 body.home-page #toolTabs {
   display:grid; width:100%; grid-template-columns:repeat(12,minmax(0,1fr)); padding:0; margin:0;
@@ -164,6 +166,8 @@ body.tool-mode.home-page .hero .hero-grid,body.tool-mode.home-page .hero .hero-t
 body.home-page .ms-related { margin:0 auto; padding-block:40px; max-width:1100px; text-align:center }
 .ms-related .tool-support { margin:20px auto; justify-content:center }
 @media (min-width:1101px) {
+  body.home-page:not(.tool-mode) .hero { padding-top:clamp(22px,2vw,32px) }
+  body.home-page .hero-copy p.lead { text-wrap:balance }
   body.home-page:not(.tool-mode) #ds.ds-embedded { width:100%; max-width:1520px; padding-inline:clamp(20px,5vw,80px) }
   body.home-page .hero-tool #toolPanel { padding:20px; gap:14px }
   body.home-page .ms-modes { padding-inline:20px }
@@ -172,9 +176,8 @@ body.home-page .ms-related { margin:0 auto; padding-block:40px; max-width:1100px
   .hero-tool .ms-under { justify-content:flex-start; gap:8px 22px }
 }
 @media (max-width:1100px) and (min-width:701px) {
-  body.home-page .hero .hero-grid { max-width:980px; grid-template-columns:minmax(0,1fr) minmax(0,32%); gap:24px 28px }
-  body.home-page .hero-grid .hero-tool { grid-column:1 / -1; max-width:none }
-  body.home-page .hero .orbit { grid-row:1; --s:min(27vw,253px); --n:min(3.2vw,27px) }
+  body.home-page .hero .hero-grid { max-width:980px; gap:24px 28px }
+  body.home-page .hero .orbit { --s:min(27vw,253px); --n:min(3.2vw,27px) }
   #fxOrbit .core-handle { display:none }
   #fxOrbit .orbit-core { box-shadow:none }
   #fxOrbit .orbit-core img { width:53% }

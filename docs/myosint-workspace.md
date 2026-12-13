@@ -18,7 +18,9 @@ There is no new server, model dependency, identity store or billing migration. T
 
 ## Design system
 
-The token source is `shared.css`. The search action uses the ivory of the brand mark on charcoal, with dark ink on warm paper for the light theme. Gold distinguishes Pro and its trial controls in both themes. New status labels pair text with color. The platform orbit runs continuously while visible. Its sweep uses the CSS animation clock to highlight a random selection of platform logos at the moment of contact. Reduced motion disables the effect. Compact screens show two rings. It receives no query data and shows no verdicts.
+The token source is `shared.css`. The search action uses the ivory of the brand mark on charcoal, with dark ink on warm paper for the light theme. Gold distinguishes Pro and its trial controls in both themes. New status labels pair text with color.
+
+On desktop, the orbit sits beside the headline and the search tool spans the row below. The sweep follows the CSS animation clock and lights selected platforms as the arm reaches them. Each icon and connector keeps its own color until the turn ends. The central border follows the latest contact. The illustration receives no query data and shows no verdicts. Compact screens show two rings. The animation suspends offscreen and respects reduced motion.
 
 | Role | Dark | Light |
 | --- | --- | --- |
