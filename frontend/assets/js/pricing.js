@@ -148,8 +148,22 @@
 
   document.addEventListener("DOMContentLoaded", async () => {
     $("#checkPriorPayment")?.addEventListener("click", checkPayment);
-    document.querySelectorAll("[data-signin]").forEach((b) =>
-      b.addEventListener("click", () => A && A.signIn().catch((e) => note(A.friendly(e)))));
+    document.querySelectorAll("[data-signin]").forEach((b) => {
+      const status = document.createElement("p");
+      status.className = "hint";
+      status.setAttribute("role", "status");
+      status.hidden = true;
+      b.parentNode.insertBefore(status, b.nextSibling);
+      b.addEventListener("click", async () => {
+        status.hidden = true;
+        try { await A.signIn("pricing"); }
+        catch (e) {
+          const message = A ? A.friendly(e) : "Sign-in is unavailable. Please refresh this page and try again.";
+          if (message) { status.textContent = message; status.hidden = false; }
+        }
+      });
+      A?.onChange(st => { if (st?.user) status.hidden = true; });
+    });
     $("#signOutBtn")?.addEventListener("click", () => {
       try { sessionStorage.removeItem(savedKey); } catch {}
       restorePayment(null);

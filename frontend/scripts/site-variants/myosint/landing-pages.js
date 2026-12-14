@@ -1,7 +1,7 @@
 // These are the MyOSINT editions of the shared landing pages. The form,
 // result components, access notes and all public fragment IDs stay in place.
 const linkFaq = [
-  ['Can a link spam checker tell me a site is safe?', 'No. This checker looks for warning signs in the address you paste. It cannot read the message, verify the sender or inspect the content of the site. Check important requests through an app or contact you already trust.'],
+  ['Can this free link checker tell me if a site is safe?', 'No. This checker looks for warning signs in the address you paste. It cannot read the message, verify the sender or inspect the content of the site. Check important requests through an app or contact you already trust.'],
   ['Does this checker follow shortened links?', 'No. The report can identify some shorteners and possible forwarding instructions. The final page remains unknown. For a delivery or billing message, open the provider’s app independently.'],
   ['What happens to the address I paste?', 'The address check runs in this tab. Choosing a registration lookup sends the displayed domain to MyOSINT. Opening a third-party reputation check can share the full address with that service. Keep private links out of those services.'],
   ['What if I already entered my password?', 'Go straight to the service through your usual app or bookmark. Change the affected password, review signed-in devices and turn on two-factor authentication. If you also shared payment details, contact your bank through its official channel.'],
@@ -10,13 +10,27 @@ const linkFaq = [
 
 const pages = {
   '/link-checker.html': {
-    title: 'Free Link Spam Checker | Is This Link Safe? | MyOSINT',
-    heading: 'Is this link safe? Free spam link checker',
-    description: 'Check a public link for warning signs without opening it. See the first host, spot possible redirects and choose whether to look up domain age.',
+    title: 'Free Link Checker | Check a URL Before You Click | MyOSINT',
+    heading: 'Free link checker for suspicious URLs',
+    description: 'Use this free link checker to spot phishing clues, lookalike domains and possible redirects in a public URL without opening the page. No sign-in needed.',
     intro: 'Paste a public link from a text, email or direct message. MyOSINT reads the address in your browser and shows the first host. It never visits the page or follows redirects. A clean result cannot establish safety.',
     edit: html => html
       .replace('id="link-form"', 'id="link-form" data-local-first')
       .replace('name="link"', 'aria-describedby="link-privacy" autocapitalize="none"')
+      // The shared sample button replaces the visitor's input and report.
+      // A worked example can sit beside both without submitting the form.
+      .replace(/<button\b[^>]*id="link-sample"[^>]*>[^<]*<\/button>\s*<\/div>/, `</div>
+      <details id="link-example">
+        <summary><strong>See a sample delivery link</strong></summary>
+        <div class="hdr-report">
+          <p>Imagine a text says “Your parcel is on hold” and shows this fictional link.</p>
+          <p><code>https://<strong>track.parcel.example</strong>/delivery?next=https://<strong>billing.example</strong>/</code></p>
+          <dl class="hdr-summary">
+            <dt>Starting host</dt><dd>In this example, <code>track.parcel.example</code> appears between the first <code>https://</code> and the next slash.</dd>
+            <dt>Possible redirect</dt><dd>The <code>next=</code> value points to <code>billing.example</code>. The address alone cannot tell you whether the first site would send you there.</dd>
+          </dl>
+        </div>
+      </details>`)
       .replace(/<p class="discovery-note">The full link[^<]+<\/p>/, '<p class="discovery-note" id="link-privacy">Keep reset links and personal invitations private. A domain age lookup is optional. External reputation checks can share the full address.</p><noscript>Enable JavaScript for the checker. You can still use the guide below.</noscript>')
       .replace('<h2 id="what-the-link-checker-looks-for">', '<h2 id="choose-a-check">Which link are you checking?</h2><ul><li><strong>Text about a delivery or unpaid toll.</strong> Check the <a href="/field/usps-address-text.html">USPS message</a> or <a href="/field/unpaid-toll-text.html">toll notice</a> independently. You can also <a href="/field/report-spam-text-7726.html">report a spam text to 7726</a>.</li><li><strong>Private invitation or sign-in message.</strong> Leave the full link out of a public scanner. Review an <a href="/field/unexpected-password-reset-email.html">unexpected password reset</a> or <a href="/field/unexpected-shared-document-invitation.html">Google Drive invitation</a> in the service itself.</li><li><strong>Backlinks or links on your own website.</strong> Use the <a href="/field/check-website-for-spam-links.html">website link review tool</a> to group a whole column by host. See how <a href="/research/counting-external-links.html">repeated links changed our count across 328 pages</a>.</li></ul><h2 id="what-the-link-checker-looks-for">')
       .replace('The real destination.</strong> Only the part just before the ending decides who runs a site.', 'The starting host.</strong> Check the complete hostname.')
@@ -24,7 +38,7 @@ const pages = {
       .replace(/<p>Use both\. [\s\S]*?<\/p>\s*<p>Neither approach[\s\S]*?<\/p>/, '<p>This tool reads the address. External services such as VirusTotal and Google Safe Browsing provide separate reputation information. Use their checks only for public links you are comfortable sharing. A private link can contain an invitation or a one-time code.</p><p>For example, a text about a delayed order may contain a perfectly ordinary retail address. Even if the address looks familiar, check your order inside the app you normally use. The text may still be asking you to call an unrelated number.</p>')
       .replace(/<div class="faq">[\s\S]*?<\/div>/, '<div class="faq">'+linkFaq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'</div>')
       .replace('The domain owner is estimated','The domain name is estimated')
-      .replace('Updated <time datetime="2026-12-10">10 December 2026</time>.', 'Updated <time datetime="2026-12-12">12 December 2026</time>. See the <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">FTC guidance on suspicious messages</a>.'),
+      .replace('Updated <time datetime="2026-12-10">10 December 2026</time>.', 'Updated <time datetime="2026-12-14">14 December 2026</time>. See the <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">FTC guidance on suspicious messages</a>.'),
   },
   '/free-osint-tool.html': {
     title: 'Free OSINT Tools by Task for a Privacy Audit | MyOSINT',
@@ -45,12 +59,16 @@ const pages = {
       .replace(/<p>Follow the <a href="\/blog\/find-your-own-old-accounts.html">[\s\S]*?<\/p>/, '<p>If a service looks familiar, <a href="/blog/find-forgotten-accounts-you-own.html">look for the original signup record</a>. If you already made a change, <a href="/blog/digital-footprint-checker.html">verify the removal at the source and in search results</a>. Read the <a href="/privacy.html">privacy policy</a> and <a href="/osint-glossary.html">OSINT glossary</a> before you start.</p>'),
   },
   '/username-checker.html': {
+    title: 'Free Social Media Username Checker for 100 Sites | MyOSINT',
+    description: 'Search 100 sites for your username without signing in. See up to two full result cards, then check your own records to verify which profiles are yours.',
     heading: 'Free social media username checker',
-    intro: 'Check a username you use for public profiles. A matching handle can belong to someone else. Confirm ownership in your own records before you change an account.',
+    intro: 'Looking for an old account? Enter a username you used to search 100 sites for free. Someone else may use the same name. Check your saved logins or signup emails before claiming a match.',
     edit: html => html
+      .replace('A free account unlocks Standard searches across 560+ platforms.', '<a href="/#free-account">Sign in with Google</a> for 5 free Standard scans a day across 560+ sites. No payment card required.')
+      .replace('As a guest, select Quick and press Investigate.', 'The form above starts a guest Quick scan when you select Search public platforms.')
       .replace(/<p>For a single known service,[\s\S]*?<\/p>/, '<p>Choosing a new handle? Read <a href="/blog/username-looks-free-but-says-taken.html">why a name can look free but still be taken</a>. If you use a handle on several sites, <a href="/blog/username-reuse-privacy.html">review what connects your accounts</a>.</p>')
       .replace('The historical benchmark describes its own sample and methods.', 'See <a href="/blog/username-search-controlled-study-2026.html#results">how many checks could be scored</a> in the separate eight-platform study.')
-      .replace('Updated 23 November 2026.', 'Updated 12 December 2026.'),
+      .replace('Updated 23 November 2026.', 'Updated 14 December 2026.'),
   },
   '/reverse-username-lookup.html': {
     title: 'Free Reverse Username Search by Handle or Profile URL | MyOSINT',

@@ -551,7 +551,10 @@
     busy = true; render();
     say("Checking your account and existing checkout…");
     try {
-      if (!A.state().user) await A.signIn();
+      if (!A.state().user) {
+        try { await A.signIn("pricing"); }
+        catch (e) { say(A.friendly(e)); return; }
+      }
       const uid = A.state().user?.uid;
       if (!uid) return;
       const result = await prepareCheckout(uid, key, offeredTrial);

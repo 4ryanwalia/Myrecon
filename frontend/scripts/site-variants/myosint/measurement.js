@@ -42,7 +42,7 @@
       return false;
     }
     return !location.hash || ['#example-investigation', '#tool', '#plans', '#manage', '#consent', '#deep-search',
-      '#tab-password', '#benchmarks', '#dsHelp'].includes(location.hash)
+      '#tab-password', '#benchmarks', '#dsHelp', '#free-account'].includes(location.hash)
       || tools.some(tool => location.hash === '#tool=' + tool);
   }
 

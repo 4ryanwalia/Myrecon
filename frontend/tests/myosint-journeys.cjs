@@ -19,7 +19,11 @@ const SDK = `
   export const onAuthStateChanged=(_,cb)=>{notify=cb;cb(localStorage.getItem("mr_signed_in")==="1"?user:null)};
   export class GoogleAuthProvider {setCustomParameters(){}}
   export const getAdditionalUserInfo=()=>({isNewUser:false});
-  export async function signInWithPopup(){await notify(user);return {user}}
+  export async function signInWithPopup(){
+    window.authAttempts = (window.authAttempts || 0) + 1;
+    if(window.authError) throw {code:window.authError, message:"private SDK detail"};
+    await notify(user);return {user}
+  }
   export const signInWithRedirect=signInWithPopup;
   export async function signOut(){await notify(null)}
 `;
@@ -121,6 +125,26 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     }
     console.log('PASS both interactive worksheets default to analytics off and editorial menus work across breakpoints');
     await p.setViewportSize({width:390,height:844});
+    await p.goto(base+'/breaches/case-files/facebook-scrape-2021.html');
+    assert.equal(await q('[data-breach-check]').count(),0);
+    await q('[data-breach-follow] a[href="/breaches/feed.xml"]').waitFor();
+    await q('header a[href="/#free-account"]').click();
+    await q('#ms-free-signin:enabled').waitFor();
+    assert.equal(await p.evaluate(()=>window.authAttempts || 0),0);
+    assert.equal(analyticsRequests,0);
+    assert.match(await q('#free-account').innerText(),/5 free Standard scans a day/);
+    await shot('free-account-entry');
+    await q('#ms-free-signin').click();
+    await q('#ms-account-link').waitFor();
+    assert.equal(await p.evaluate(()=>window.authAttempts),1);
+    assert.equal(calls.length,0);
+    await p.reload();
+    await q('#ms-account-link').waitFor();
+    assert.equal(await p.evaluate(()=>window.authAttempts || 0),0);
+    assert(!await q('#ms-free-signin').isVisible());
+    await p.evaluate(()=>window.MyReconAccount.signOut());
+    await q('#ms-free-signin').waitFor();
+    console.log('PASS incident to free account, no automatic sign-in or search, session restoration and sign-out');
     await p.goto(base+'/#tab-password');
     await q('#tab-password[aria-selected=true]').waitFor();
     assert.equal(await q('#queryInput').getAttribute('type'),'password');
@@ -157,7 +181,7 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
       for(const zoom of [1,1.5]){
         const issues=await p.evaluate(z=>{
           document.documentElement.style.fontSize=z*100+'%';
-          const items=[...document.querySelectorAll('#toolTabs .tab,.ms-more,.scope-opt,.ms-header .brand,#runBtn,#queryInput,.hero-copy h1')];
+          const items=[...document.querySelectorAll('#toolTabs .tab,.ms-more,.scope-opt,.ms-header .brand,#runBtn,#queryInput,.hero-copy h1,#ms-free-signin,#ms-free-benefit')];
           return items.filter(el=>el.offsetWidth&&(el.getBoundingClientRect().right>innerWidth+1||el.getBoundingClientRect().left< -1||
             (el.tagName!=='INPUT'&&el.scrollWidth>el.clientWidth+2))).map(el=>el.id||el.className);
         },zoom);
@@ -181,12 +205,36 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     assert(await q('#tab-username:focus').count());
     console.log('PASS 9 widths, 150% font zoom, keyboard menus, tool switching, shortcut');
     await q('input[value=full]').check();const count=calls.length;
-    await enter('sam_lens');await q('[data-gate=signin]').first().waitFor();
+    assert.equal(await q('#runBtn').innerText(),'Sign in & search');
+    await p.evaluate(()=>{window.authError='auth/network-request-failed'});
+    await enter('sam_lens');
+    await p.waitForFunction(()=>document.querySelector('#ms-signin-status').textContent.includes('Network error'));
+    assert.equal(await q('#queryInput').inputValue(),'sam_lens');
+    assert.doesNotMatch(await q('#ms-signin-status').innerText(),/private SDK detail/);
+    await p.evaluate(()=>{window.authError='auth/popup-closed-by-user'});
+    await q('#runBtn').click();
+    await p.waitForFunction(()=>window.authAttempts===2 && !document.querySelector('#runBtn').disabled);
+    assert.equal(await q('#ms-signin-status').innerText(),'');
     assert.equal(calls.length,count);
+    await p.evaluate(()=>{window.authError=null});
+    await q('#runBtn').click();
+    await q('#results .ms-report-note').waitFor();
+    assert.equal(calls.length,count+1);
+    assert.equal(calls.at(-1).body.scope,'full');
+    await p.evaluate(()=>window.MyReconAccount.signOut());
+    await q('#ms-free-signin').waitFor();
+    await q('input[value=extended]').check();
+    await enter('sam_lens');await q('[data-gate=signin]').first().waitFor();
+    assert.equal(calls.length,count+1);
+    await p.evaluate(()=>{window.authError='auth/network-request-failed'});
+    await q('[data-gate=signin]').first().click();
+    await q('.toast.err').filter({hasText:'Network error'}).waitFor();
+    await p.evaluate(()=>{window.authError=null});
+    console.log('PASS Standard sign-in cancellation, retry, single submission and visible access errors');
     await q('input[value=standard]').check();
     outcome='limit';await enter('sam_lens');await p.waitForFunction(()=>document.querySelector('#results')?.textContent.includes("today's free"));
     outcome='offline';await enter('sam_lens');await q('#results .error-box').waitFor();
-    assert.equal(calls.length,count+2,'no automatic retry');
+    assert.equal(calls.length,count+3,'no automatic retry');
     outcome='hold';await enter('sam_lens');await q('#scanProgress').waitFor();
     assert(await q('#runBtn').isDisabled());
     await p.waitForRequest(r=>r.url().endsWith('/api/username/stream'),{timeout:300}).catch(()=>{});

@@ -22,6 +22,9 @@ function menu(label, links) {
 function header(html, page) {
   // Leave specialized headers (e.g. the separate footprint app) alone.
   if (!html.includes('id="navLinks"') || !html.includes('id="navToggle"')) return html;
+  // Account-enabled pages already render a session-aware button.
+  const accountLink = html.includes('/assets/js/account.js') ? '' :
+    '<a class="ms-sign-in" href="/#free-account" aria-label="Sign in with Google or create a free MyOSINT account">Sign in</a>';
   return html.replace(/<header class="nav(?: editorial-nav)?">[\s\S]*?<\/header>/, block => block
     .replace(/<header class="nav( editorial-nav)?">/, '<header class="nav$1 ms-header">')
     .replace(/<nav class="nav-links" id="navLinks"[^>]*>[\s\S]*?<\/nav>/, `<nav class="nav-links" id="navLinks" aria-label="Primary">
@@ -29,7 +32,7 @@ function header(html, page) {
         <a href="/pricing"${page === '/pricing.html' ? ' aria-current="page"' : ''}>Pricing</a>
       </nav>`)
     .replace('id="navToggle"', 'id="navToggle" data-nav-bound="1" aria-expanded="false" aria-controls="navLinks"')
-    .replace(/(<button[^>]+id="navToggle")/, `<a class="ms-pro" href="/pricing#plans">Try Pro <span aria-hidden="true">↗</span></a>\n      $1`));
+    .replace(/(<button[^>]+id="navToggle")/, `${accountLink}<a class="ms-pro" href="/pricing#plans">Try Pro <span aria-hidden="true">↗</span></a>\n      $1`));
 }
 
 function homepage(html) {
@@ -63,6 +66,16 @@ function homepage(html) {
     .replace('aria-describedby="linkedAccountsHelp" checked','aria-describedby="linkedAccountsHelp"')
     .replace(/(id="linkedAccountsHelp">).*?<\/span>/, '$1Optional. This sends your email to the additional services checked. Leave off for a breach check only.</span>')
     .replace('id="scopeNote"', 'id="scopeNote" aria-live="polite"')
+    .replace('<a class="hint" id="scopeTrial"', `<div id="free-account" tabindex="-1">
+                  <div class="ms-free-offer">
+                    <span id="ms-free-benefit"><strong>5 free Standard scans a day</strong> across 560+ sites with full results. No card needed.</span>
+                    <button type="button" id="ms-free-signin" aria-describedby="ms-free-benefit" disabled>Sign in with Google</button>
+                  </div>
+                  <a href="/pricing#account" id="ms-account-link" hidden>View your account →</a>
+                  <span id="ms-signin-status" role="status"></span>
+                  <noscript>Enable JavaScript to sign in.</noscript>
+                </div>
+                <a class="hint" id="scopeTrial"`)
     .replace('Want to look further? Try Pro free for 7 days →','Compare Pro and review trial terms →')
     .replace(/<p class="hero-trial-invite">[\s\S]*?<\/p>/, `<div class="ms-under">${sample}`)
     .replace(/<span class="privacy-summary">[\s\S]*?<\/span><\/span>/,'<span class="privacy-summary">How we handle data</span>')

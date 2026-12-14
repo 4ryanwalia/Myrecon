@@ -146,6 +146,23 @@ body.home-page #toolPanel #panelSub { margin:0; color:var(--ms-sub); font:430 .9
 }
 #toolPanel #scopeNote,#toolPanel #scopeTrial { font:440 .84rem/1.5 var(--ms-sans); color:var(--ms-muted); margin:0; text-align:left }
 #toolPanel #scopeTrial { color:var(--ms-pro); font-weight:560; text-decoration:underline; text-underline-offset:3px }
+#free-account { scroll-margin-top:110px; font:440 .84rem/1.45 var(--ms-sans); color:var(--ms-sub); min-width:0 }
+#free-account:target { scroll-margin-block:30vh }
+#free-account .ms-free-offer:not([hidden]) {
+  display:flex; align-items:center; justify-content:space-between; gap:10px 16px; flex-wrap:wrap;
+}
+#ms-free-benefit { flex:1 1 240px; text-wrap:pretty }
+#ms-free-benefit strong { color:var(--ms-text); font-weight:620 }
+#ms-free-signin {
+  background:var(--ms-raised); color:var(--ms-accent); border:1px solid var(--border-strong);
+  min-height:44px; padding:8px 14px; border-radius:9px; font:620 .875rem/1.35 var(--ms-sans);
+  max-width:100%; cursor:pointer;
+}
+#ms-free-signin:enabled:hover, #free-account:target #ms-free-signin { border-color:var(--ms-accent) }
+#ms-free-signin:disabled { cursor:wait }
+#ms-signin-status:not(:empty) { display:block; margin-top:8px; color:var(--ms-text) }
+#ms-account-link { color:var(--ms-accent); text-decoration:underline; text-underline-offset:3px }
+@media(max-width:540px) { #ms-free-signin { width:100% } }
 #toolPanel #examples { margin:0; gap:12px }
 #toolPanel #examples:not(:empty) { border-top:1px solid var(--ms-line); padding:10px 0 0; margin-bottom:-10px }
 #toolPanel .ex-label { color:var(--ms-muted); font:450 .83rem/1.5 var(--ms-sans) }

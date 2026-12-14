@@ -23,6 +23,9 @@
 
   const SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
   const HINT = "mr_signed_in";
+  const REDIRECT_KEY = "mr_sign_in_redirect_v1";
+  const REDIRECT_TTL = 10 * 60 * 1000;
+  const sources = new Set(["nav", "results", "standard", "deepsearch", "pricing", "other", "homepage", "guide"]);
   const CFG = window.MYRECON || { apiBase: "" };
   const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
@@ -34,6 +37,7 @@
   let user = null;
   let account = null;    // /api/me payload
   let loading = null;
+  let pendingRedirect = takeRedirect();
   const listeners = new Set();
 
   let markReady;
@@ -60,6 +64,67 @@
     return !!(c && c.apiKey && c.appId && c.projectId);
   }
 
+  // The redirect crosses a page load. Keep only its entry point and expiry
+  // in this tab, and consume it once even if storage contains invalid data.
+  function takeRedirect() {
+    try {
+      const raw = sessionStorage.getItem(REDIRECT_KEY);
+      sessionStorage.removeItem(REDIRECT_KEY);
+      const pending = JSON.parse(raw);
+      const remaining = pending?.expires - Date.now();
+      if (remaining > 0 && remaining <= REDIRECT_TTL && sources.has(pending.source)) return pending.source;
+    } catch {}
+    return null;
+  }
+
+  function record(event, ...args) {
+    try { window.MyReconAnalytics?.[event]?.(...args); } catch { /* Sign-in works without analytics. */ }
+  }
+
+  function failure(code, source) {
+    record("signInFailure", code, source);
+    return Object.assign(new Error(friendly({ code }) || "Sign-in cancelled."), { code });
+  }
+
+  function showError(error) {
+    const message = friendly(error);
+    if (!message) return;
+    let host = document.querySelector(".toasts");
+    if (!host) {
+      host = document.createElement("div");
+      host.className = "toasts";
+      document.body.appendChild(host);
+    }
+    const notice = document.createElement("div");
+    notice.className = "toast err";
+    notice.style.maxWidth = "min(26rem, calc(100vw - 40px))";
+    notice.setAttribute("role", "alert");
+    notice.textContent = message;
+    host.appendChild(notice);
+    setTimeout(() => notice.remove(), 12000);
+  }
+
+  function redirectFailed(code) {
+    const source = pendingRedirect;
+    pendingRedirect = null;
+    if (source) showError(failure(code, source));
+  }
+
+  async function finishRedirect() {
+    try {
+      const cred = await mod.getRedirectResult(auth);
+      if (cred?.user) {
+        record("signUp", mod.getAdditionalUserInfo(cred)?.isNewUser, pendingRedirect || "unknown");
+        pendingRedirect = null;
+      } else {
+        // An ordinary page load has no pending attempt, even with a restored session.
+        redirectFailed("redirect_incomplete");
+      }
+    } catch (e) {
+      redirectFailed(e?.code || "redirect_incomplete");
+    }
+  }
+
   // ---- SDK ------------------------------------------------------------
   function load() {
     if (!enabled || devMode) return Promise.resolve();
@@ -74,10 +139,7 @@
         projectId: FB.projectId, appId: FB.appId,
       }));
       mod = authMod;
-      // Completes a redirect sign-in (the popup fallback) if one is pending.
-      authMod.getRedirectResult(auth).then((cred) => {
-        if (cred) window.MyReconAnalytics?.signUp(authMod.getAdditionalUserInfo(cred)?.isNewUser);
-      }).catch((e) => console.warn("[account] redirect:", e.code || e));
+      finishRedirect();
       await new Promise((resolve) => {
         authMod.onAuthStateChanged(auth, async (u) => {
           user = u || null;
@@ -88,8 +150,9 @@
           emit();
         });
       });
-    })().catch((e) => {
-      console.warn("[account] sign-in unavailable:", e);
+    })().catch(() => {
+      redirectFailed("sdk_unavailable");
+      mod = auth = null;
       loading = null;
     });
     return loading;
@@ -127,40 +190,47 @@
 
   // Must be called straight from a click handler, before any await, so the
   // popup counts as user-initiated. See the header comment.
-  function signIn() {
-    if (devMode) return Promise.resolve();
-    if (!enabled) return Promise.reject(new Error("Sign-in is not available yet."));
-    window.MyReconAnalytics?.signUpStart?.();
-    if (mod && auth) {
-      return mod.signInWithPopup(auth, provider()).then((cred) => {
-        // Set now rather than waiting for onAuthStateChanged, so a scan the
-        // caller starts on the next line already carries the token.
-        if (cred && cred.user) { user = cred.user; hint(true); }
-        window.MyReconAnalytics?.signUp(mod.getAdditionalUserInfo(cred)?.isNewUser);
-        return cred;
-      }).catch((e) => {
-        if (e && (e.code === "auth/popup-blocked"
-            || e.code === "auth/operation-not-supported-in-this-environment")) {
-          return mod.signInWithRedirect(auth, provider());
-        }
-        throw e;
-      });
-    }
-    // SDK not ready yet (a click in the first moment after page load). A popup
-    // opened after this await would be blocked, so go straight to redirect.
-    return load().then(() => {
-      if (!mod) throw new Error("Sign-in could not load. Check your connection.");
-      return mod.signInWithRedirect(auth, provider());
-    });
+  function signIn(source = "other") {
+    return authenticate(source, false);
   }
 
-  async function signInRedirect() {
+  function signInRedirect(source = "other") {
+    return authenticate(source, true);
+  }
+
+  async function authenticate(source, redirect) {
     if (devMode) return;
-    if (!enabled) throw new Error("Sign-in is not available yet.");
-    window.MyReconAnalytics?.signUpStart?.();
+    if (!sources.has(source)) source = "other";
+    record("signUpStart", source);
+    if (!redirect && mod && auth) {
+      try {
+        const cred = await mod.signInWithPopup(auth, provider());
+        if (!cred?.user) throw new Error();
+        // A caller may need the token before the first auth-state notification.
+        user = cred.user;
+        hint(true);
+        record("signUp", mod.getAdditionalUserInfo(cred)?.isNewUser, source);
+        return cred;
+      } catch (e) {
+        // Falling back is still the same attempt, not a terminal failure.
+        if (e?.code !== "auth/popup-blocked" && e?.code !== "auth/operation-not-supported-in-this-environment") {
+          throw failure(e?.code || "unknown", source);
+        }
+      }
+    }
+    // A click before initialization loses browser activation while we wait.
+    if (!enabled) await ready;
     if (!mod || !auth) await load();
-    if (!mod || !auth) throw new Error("Sign-in could not load. Check your connection.");
-    return mod.signInWithRedirect(auth, provider());
+    if (!mod || !auth) throw failure("sdk_unavailable", source);
+    try {
+      sessionStorage.setItem(REDIRECT_KEY, JSON.stringify({ source, expires: Date.now() + REDIRECT_TTL }));
+    } catch {}
+    try {
+      return await mod.signInWithRedirect(auth, provider());
+    } catch (e) {
+      try { sessionStorage.removeItem(REDIRECT_KEY); } catch {}
+      throw failure(e?.code || "unknown", source);
+    }
   }
 
   async function signOut() {
@@ -181,11 +251,20 @@
 
   function friendly(err) {
     const code = err && err.code;
-    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return "";
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request"
+        || code === "auth/redirect-cancelled-by-user") return "";
     if (code === "auth/unauthorized-domain") {
       return "Sign-in is not enabled for this address yet. Please try again later.";
     }
     if (code === "auth/network-request-failed") return "Network error. Check your connection and try again.";
+    if (code === "sdk_unavailable") return "Google sign-in could not load. Check your connection and try again.";
+    if (code === "auth/too-many-requests") return "Too many sign-in attempts. Please wait a few minutes and try again.";
+    if (code === "redirect_incomplete" || code === "auth/web-storage-unsupported"
+        || code === "auth/operation-not-supported-in-this-environment" || code === "auth/popup-blocked") {
+      return "Google sign-in didn’t finish. Try again in a browser that allows pop-ups and site storage.";
+    }
+    if (code) return "Google sign-in failed. Please try again.";
+    // Existing non-authentication callers also use this for payment status.
     return (err && err.message) || "Sign-in failed. Please try again.";
   }
 
@@ -247,7 +326,7 @@
       btn.setAttribute("aria-label", "Sign in with Google");
       btn.onclick = (e) => {
         e.preventDefault();
-        signIn().catch((err) => { const m = friendly(err); if (m) alert(m); });
+        signIn("nav").catch(showError);
       };
     }
   }
@@ -290,14 +369,14 @@
         return;
       }
     }
-    if (!FB) return;
+    if (!FB) { redirectFailed("sdk_unavailable"); return; }
     enabled = true;
     renderNav();
     // A returning signed-in visitor needs the SDK now to know who they are;
     // anyone else gets it at idle so the sign-in popup can open on click.
     let signedInBefore = false;
     try { signedInBefore = localStorage.getItem(HINT) === "1"; } catch {}
-    if (signedInBefore) await load();
+    if (signedInBefore || pendingRedirect || location.hash === "#free-account") await load();
     else whenIdle(() => load());
   }
 

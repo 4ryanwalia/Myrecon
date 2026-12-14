@@ -4,7 +4,7 @@ const tag = /<script\s+async\s+src="https:\/\/www\.googletagmanager\.com\/gtag\/
 const settings = `<details class="ms-measure" hidden>
   <summary>Tool analytics settings</summary>
   <label><input type="checkbox" id="ms-measure-choice" autocomplete="off" aria-describedby="ms-measure-help"> Allow Google Analytics on tool and pricing pages</label>
-  <p id="ms-measure-help">Optional cookies help us measure tool use, sign-ups and checkout steps. We report plan conversions to Google Ads with ad storage denied. Search text, findings and payment credentials are excluded. This choice stays in this browser. <a href="/cookies.html#consent">Cookie policy</a></p>
+  <p id="ms-measure-help">Optional cookies help us measure tool use, sign-ins, sign-ups and checkout steps. We report plan conversions to Google Ads with ad storage denied. Search text, findings and payment credentials are excluded. This choice stays in this browser. <a href="/cookies.html#consent">Cookie policy</a></p>
   <p role="status"></p>
 </details>`;
 const style = `<style>

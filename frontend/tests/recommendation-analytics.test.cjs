@@ -56,6 +56,52 @@ test('tagged visits are distinct from referrers; restored users do not count as 
   a.api.signUp(false); a.api.signUp(undefined); a.api.scanComplete('secret input', 'secret input', false);
   assert.equal(a.events.length, 1);
 });
+test('Google sign-in separates new accounts, returning logins, cancellations and failures', () => {
+  const a = load('https://www.myosintapp.com/');
+  a.consent('granted');
+  a.api.signUpStart('nav');
+  a.api.signUp(true, 'nav');
+  a.api.signUp(false, 'results');
+  a.api.signUp(undefined, 'standard');
+  a.api.signUp('false', 'guide');
+  a.api.signInFailure('auth/popup-closed-by-user', 'standard');
+  a.api.signInFailure('auth/network-request-failed', 'deepsearch');
+  a.api.signInFailure('auth/unauthorized-domain', 'pricing');
+  a.api.signInFailure('sdk_unavailable', 'homepage');
+  a.api.signInFailure('redirect_incomplete', 'guide');
+  a.api.signInFailure('auth/popup-blocked', 'other');
+  assert.deepEqual(a.events.map(([, name, fields]) => [name, fields.entry_point, fields.error_category]), [
+    ['sign_up_start', 'nav', undefined], ['sign_up', 'nav', undefined], ['login', 'results', undefined],
+    ['sign_in_cancelled', 'standard', 'cancelled'], ['sign_in_failed', 'deepsearch', 'network'],
+    ['sign_in_failed', 'pricing', 'domain'], ['sign_in_failed', 'homepage', 'sdk_unavailable'],
+    ['sign_in_failed', 'guide', 'redirect_incomplete'], ['sign_in_failed', 'other', 'popup_blocked'],
+  ]);
+  assert.ok(a.events.every(([, , fields]) => fields.method === 'Google'));
+  assert.doesNotMatch(JSON.stringify(a.events), /auth\//);
+});
+test('sign-in diagnostics require consent, reject raw values and suppress benchmark visits', () => {
+  function attempt(api) {
+    api.signUpStart('secret@example.com');
+    api.signUp(false);
+    api.signInFailure('auth/private@example.com', 'constructor');
+    api.signInFailure({ code: 'secret', message: 'private' }, ['nav']);
+  }
+  const a = load('https://www.myosintapp.com/');
+  attempt(a.api);
+  assert.equal(a.events.length, 0);
+  a.consent('granted');
+  attempt(a.api);
+  a.consent('denied');
+  attempt(a.api);
+  assert.deepEqual(a.events.map(e => e[1]), ['sign_up_start', 'login', 'sign_in_failed', 'sign_in_failed']);
+  assert.ok(a.events.every(e => e[2].entry_point === 'unknown'));
+  assert.ok(a.events.slice(2).every(e => e[2].error_category === 'unknown'));
+  assert.doesNotMatch(JSON.stringify(a.events), /secret|private|constructor|example\.com/);
+  const benchmark = load('https://www.myosintapp.com/?mr_benchmark=1');
+  benchmark.consent('granted');
+  attempt(benchmark.api);
+  assert.equal(benchmark.events.length, 0);
+});
 test('additional assistants preserve the bounded source across internal navigation', () => {
   const first = load(undefined, 'https://www.perplexity.ai/search/private');
   assert.equal(first.events[0][2].ai_source, 'perplexity');

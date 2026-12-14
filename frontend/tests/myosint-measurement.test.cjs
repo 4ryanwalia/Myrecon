@@ -133,6 +133,17 @@ test('analytics consent, privacy signals, report visibility, checkout and redact
   assert.doesNotMatch(JSON.stringify(events), /private|subscription_confirmed|conversion/);
   assert.deepEqual(tagLoads, [undefined, undefined]);
 
+  await page.goto(origin + '/#free-account');
+  await waitForTag();
+  await page.evaluate(() => {
+    MyReconAnalytics.signUpStart('guide');
+    MyReconAnalytics.signUp(false, 'guide');
+  });
+  events = await sent();
+  assert.deepEqual(events.map(e => e[0]), ['homepage_view', 'sign_up_start', 'login']);
+  assert.equal(events.at(-1)[1].entry_point, 'guide');
+  assert.equal(events.at(-1)[1].page_location, origin + '/');
+
   for (const unsafe of ['/?email=private', '/#tool=email&q=private', '/pricing?subscription=return&token=private']) {
     await page.goto(origin + unsafe);
     assert.equal(await page.locator('iframe').count(), 0);
@@ -165,6 +176,6 @@ test('analytics consent, privacy signals, report visibility, checkout and redact
   assert.equal(await page.locator(settings).isDisabled(), true);
   await page.goto(origin + '/pricing');
   assert.equal(await page.locator(settings).isDisabled(), true);
-  assert.equal(tagLoads.length, 4);
+  assert.equal(tagLoads.length, 5);
   assert.deepEqual(errors, []);
 });

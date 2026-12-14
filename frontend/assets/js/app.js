@@ -2028,6 +2028,13 @@
     }
     if (!value) { input.focus(); toast("Enter something to investigate.", "err"); return; }
     if (fromPrimaryCta) window.MyReconAnalytics?.toolCtaSubmit?.(startedTool, "homepage_tool");
+    // Only an explicit Standard submission may open Google. Pasted profile
+    // previews and incoming links must still stop at the access prompt.
+    if (fromPrimaryCta && startedTool === "username" && needsStandardSignIn()) {
+      const originalInput = input.value;
+      if (!await requestSignIn($("#runBtn"), "standard")) return;
+      if (requestId !== activeRequestId || input.value !== originalInput || currentScope() !== "full") return;
+    }
     if (tool.route) {
       if (window.MyReconDeepSearch) {
         enterToolMode();
@@ -2166,12 +2173,77 @@
     return !!(st && st.user);
   }
 
-  // Only Quick is free to all users regardless of their account.
+  function needsStandardSignIn() {
+    return !!$("#free-account") && currentScope() === "full" && window.MyReconAccount?.enabled && !signedIn();
+  }
+
+  async function requestSignIn(button, source) {
+    // An expired server session can still have a local Firebase user.
+    if (signedIn() && button.dataset.gate !== "signin") return true;
+    const account = window.MyReconAccount;
+    const requestId = activeRequestId;
+    const status = source === "results" ? null : $("#ms-signin-status");
+    if (status) status.textContent = "";
+    if (!account?.enabled) {
+      toast("Sign-in is unavailable. Try again in a moment.", "err");
+      return false;
+    }
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    try {
+      await account.signIn(source);
+      return signedIn();
+    } catch (error) {
+      const message = account.friendly(error);
+      if (message && status) status.textContent = message;
+      else if (message) toast(message, "err");
+      return false;
+    } finally {
+      if (source !== "standard" || requestId === activeRequestId) button.disabled = false;
+      button.removeAttribute("aria-busy");
+    }
+  }
+
+  function initFreeAccount() {
+    const box = $("#free-account");
+    if (!box) return;
+    const account = window.MyReconAccount;
+    const button = $("#ms-free-signin");
+    const status = $("#ms-signin-status");
+    const fromGuide = () => location.hash === "#free-account";
+    const warm = () => account?.load();
+    button.addEventListener("pointerenter", warm, { once:true });
+    button.addEventListener("focus", warm, { once:true });
+    button.addEventListener("click", async () => {
+      if (await requestSignIn(button, fromGuide() ? "guide" : "homepage")) {
+        refreshScopeNote(false);
+        if (activeTool === "username") $("#queryInput").focus();
+      }
+    });
+    const render = () => {
+      if (!account?.enabled) {
+        box.hidden = !fromGuide();
+        box.querySelector(".ms-free-offer").hidden = true;
+        status.textContent = "Sign-in is unavailable. Reload to try again or use Quick as a guest.";
+      } else {
+        button.disabled = false;
+        refreshScopeNote(false);
+      }
+      if (fromGuide() && !box.hidden) {
+        const target = !account?.enabled ? box : signedIn() ? $("#ms-account-link") : button;
+        target.focus({ preventScroll:true });
+        box.scrollIntoView({ block:"center" });
+      }
+    };
+    Promise.resolve(account?.ready).then(render);
+    window.addEventListener("hashchange", render);
+  }
+
   function updateSearchLabel() {
     const button = $("#runBtn");
     if (!button?.dataset?.quickLabel) return;
-    const label = activeTool === "username" && currentScope() === "standard"
-      ? button.dataset.quickLabel : "Search";
+    const label = activeTool === "username" && needsStandardSignIn() ? "Sign in & search"
+      : activeTool === "username" && currentScope() === "standard" ? button.dataset.quickLabel : "Search";
     if (button.textContent !== label) button.textContent = label;
   }
 
@@ -2185,14 +2257,21 @@
     if (reload && st && st.user) await A.refreshAccount();
     const acct = st && st.user ? A.state().account : null;
     const scope = currentScope();
+    const entry = $("#free-account");
+    if (entry && A?.enabled) {
+      entry.hidden = scope === "extended" || (!!st.user && location.hash !== "#free-account");
+      entry.querySelector(".ms-free-offer").hidden = !!st.user;
+      $("#ms-account-link").hidden = !st.user;
+      if (st.user || scope === "extended") $("#ms-signin-status").textContent = "";
+    }
     const trialLink = $("#scopeTrial");
     if (trialLink) {
-      trialLink.hidden = !["full", "extended"].includes(scope) || !!acct?.standard_scans_unlimited;
+      trialLink.hidden = !["full", "extended"].includes(scope) || !!acct?.standard_scans_unlimited || needsStandardSignIn();
       trialLink.setAttribute("data-trial-offer", "scope_link");
       if (!trialLink.hidden) window.MyReconAnalytics?.trialOfferView?.("scope_link", !!(st && st.user), acct?.trial_eligible);
     }
     if (scope !== "full" && scope !== "extended" && (!st || !st.user)) {
-      const guestNote = $("#ms-ideas") ? "No sign-up needed. 5 free Quick scans a day with 2 full result cards each."
+      const guestNote = $("#ms-ideas") ? "As a guest, get 5 Quick scans a day with up to 2 full result cards each."
         : "Guest login: Quick scans only, across 100 platforms. 2 result cards shown in full. No sign-up required. 5 free scans a day.";
       if (note.textContent !== guestNote) note.textContent = guestNote;
       return;
@@ -2203,7 +2282,9 @@
       return;
     }
     if (!st || !st.user) {
-      note.textContent = "Standard scans require sign-in. Sign in with Google for 5 free scans a day across 560+ platforms with complete results.";
+      note.textContent = needsStandardSignIn()
+        ? "Standard requires a free account. Choose Quick to search as a guest."
+        : "Standard scans require sign-in. Sign in with Google for 5 free scans a day across 560+ platforms with complete results.";
       return;
     }
     if (scope === "extended") {
@@ -3200,22 +3281,16 @@
       resultsEl().addEventListener("click", async (e) => {
         const unlock = e.target.closest("[data-guest-reveal]");
         if (unlock) {
-          if (!signedIn()) {
-            try { await window.MyReconAccount.signIn(); }
-            catch (error) { toast(error.message || "Sign-in could not complete.", "err"); return; }
-          }
-          if (signedIn()) await revealGuestReport();
+          if (await requestSignIn(unlock, "results")) await revealGuestReport();
           return;
         }
         const el = e.target.closest("[data-gate]");
         if (!el) return;
         const want = el.dataset.gate;
         if (want === "signin" || want === "unlock" || want === "signin-full") {
-          try { await window.MyReconAccount.signIn(); } catch { return; }
-          if (want === "signin-full") {
-            const full = document.querySelector('input[name="scope"][value="full"]');
-            if (full) full.checked = true;
-          }
+          const before = activeRequestId, typed = $("#queryInput").value, scope = currentScope();
+          if (!await requestSignIn(el, "results") || before !== activeRequestId || !el.isConnected) return;
+          if (typed !== $("#queryInput").value || scope !== currentScope()) return;
           if (want === "unlock") {
             if (lastResult?.tool !== "username" || !previewMeta(lastResult.data)) return;
             $("#queryInput").value = lastResult.query;
@@ -3240,6 +3315,7 @@
       $$('input[name="scope"]').forEach((el) => el.addEventListener("change", () => refreshScopeNote(false)));
       if (window.MyReconAccount) window.MyReconAccount.onChange(accountChanged);
       refreshScopeNote(false);
+      initFreeAccount();
       $("#revealBtn")?.addEventListener("click", () => {
         setReveal($("#queryInput").type === "password");
         $("#queryInput").focus();

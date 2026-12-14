@@ -20,6 +20,19 @@
   const SOURCE_NAMES = new Set(SOURCES.values());
   const TOOLS = new Set(['username', 'email', 'deepsearch', 'ip', 'domain', 'dns', 'password']);
   const LANDING_CTA_TOOLS = new Set(['github_profile', 'discord_id']);
+  const SIGN_IN_SOURCES = new Set(['nav', 'results', 'standard', 'deepsearch', 'pricing', 'other', 'homepage', 'guide']);
+  const SIGN_IN_ERRORS = new Map([
+    ['auth/popup-closed-by-user', 'cancelled'], ['auth/cancelled-popup-request', 'cancelled'],
+    ['auth/redirect-cancelled-by-user', 'cancelled'], ['auth/popup-blocked', 'popup_blocked'],
+    ['auth/network-request-failed', 'network'], ['auth/unauthorized-domain', 'domain'],
+    ['auth/operation-not-allowed', 'provider_disabled'], ['auth/too-many-requests', 'rate_limit'],
+    ['auth/operation-not-supported-in-this-environment', 'unsupported_browser'],
+    ['auth/web-storage-unsupported', 'storage'], ['auth/timeout', 'timeout'],
+    ['sdk_unavailable', 'sdk_unavailable'], ['redirect_incomplete', 'redirect_incomplete'], ['timeout', 'timeout'],
+  ]);
+  const signInFields = source => ({
+    method: 'Google', entry_point: SIGN_IN_SOURCES.has(source) ? source : 'unknown',
+  });
   // Every place the web offers the Pro trial. One view per surface per page
   // load answers "did this visitor ever see the offer", not how often.
   const TRIAL_SURFACES = new Set(['gate_standard_limit', 'gate_extended', 'extended_nudge', 'scope_link', 'pricing_page']);
@@ -139,7 +152,19 @@
     subscriptionCancelled(plan) {
       if (isPlan(plan)) optedInEvent('subscription_cancelled', { subscription_plan: plan });
     },
-    signUpStart() { optedInEvent('sign_up_start', { method: 'Google' }); },
+    signUpStart(source) { optedInEvent('sign_up_start', signInFields(source)); },
+    // These are explicit provider results. Restoring an existing session is not a login.
+    signUp(isNewUser, source) {
+      if (isNewUser === true) {
+        // Keep the existing sign_up event on publications with their own consent setup.
+        send('sign_up', analyticsConsent() === true ? signInFields(source) : { method: 'Google' });
+      } else if (isNewUser === false) optedInEvent('login', signInFields(source));
+    },
+    signInFailure(code, source) {
+      const category = SIGN_IN_ERRORS.get(code) || 'unknown';
+      optedInEvent(category === 'cancelled' ? 'sign_in_cancelled' : 'sign_in_failed',
+        { ...signInFields(source), error_category: category });
+    },
     scanStart(tool, scope, signedIn) {
       if (!TOOLS.has(tool)) return;
       optedInEvent('scan_start', { scan_tool: tool, scan_scope: scopeName(scope),
@@ -161,7 +186,6 @@
         scan_outcome: partial ? 'partial' : 'complete' });
       window.MyOsintMeasure?.completed?.(tool, scopeName(scope));
     },
-    signUp(isNewUser) { if (isNewUser === true) send('sign_up', { method: 'Google' }); },
     trialOfferView(surface, signedIn, trialEligible) {
       if (!TRIAL_SURFACES.has(surface) || trialViews.has(surface)) return false;
       if (!send('trial_offer_view', { offer_surface: surface,

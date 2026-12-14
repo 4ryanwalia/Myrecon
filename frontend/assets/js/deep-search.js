@@ -764,8 +764,13 @@
     $("#dsStop")?.addEventListener("click", () => { stoppedByUser = true; controller?.abort(); });
     const signIn = async () => {
       if (!A?.enabled) { $("#dsAccessNote").textContent = "Sign-in is temporarily unavailable. Try again shortly."; return; }
-      try { await A.signIn(); await A.refreshAccount(); onState(A.state()); await revealGuestReport(true); }
-      catch (e) { $("#dsAccessNote").textContent = A.friendly(e) || e.message; }
+      try { await A.signIn("deepsearch"); }
+      catch (e) {
+        const message = A.friendly(e);
+        if (message) $("#dsAccessNote").textContent = message;
+        return;
+      }
+      await refreshAccess();
     };
     const refreshAccess = async () => {
       try { await A?.refreshAccount(); onState(accountState()); await revealGuestReport(true); }

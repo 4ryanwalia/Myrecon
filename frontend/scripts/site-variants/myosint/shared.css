@@ -46,7 +46,7 @@ body[data-ms-site] .ms-header .nav-inner { width:100%; margin:auto; padding:0 cl
 .ms-header .brand { font:720 1.25rem/1 var(--ms-sans); letter-spacing:-.045em; gap:10px; color:var(--ms-text) }
 .ms-header .brand .logo { width:34px; height:34px }
 .ms-header .nav-links { display:flex; position:static; width:auto; margin:0 auto 0 24px; padding:0; background:none; border:0; gap:8px; flex-direction:row; align-items:center }
-.ms-header .nav-links a, .ms-menu summary, .ms-header #navAccount, .ms-header .ms-pro {
+.ms-header .nav-links a, .ms-menu summary, .ms-header #navAccount, .ms-header .ms-sign-in, .ms-header .ms-pro {
   font:530 .89rem/1.35 var(--ms-sans); letter-spacing:-.012em; text-decoration:none;
   color:var(--ms-sub); display:flex; align-items:center; min-height:44px; padding:8px 12px; gap:9px;
   border:0; border-radius:8px; box-shadow:none; background:none; transition:background var(--ms-fast),color var(--ms-fast)
@@ -60,13 +60,13 @@ body[data-ms-site] .ms-header .nav-inner { width:100%; margin:auto; padding:0 cl
   transform:translateY(-2px) rotate(45deg); transition:transform var(--ms-motion) var(--ms-ease)
 }
 .ms-menu[open] summary::after,.ms-more[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg) }
-.ms-menu summary:hover,.ms-menu[open] summary,.ms-header .nav-links a:hover,.ms-header .icon-btn:hover,.ms-header #navAccount:hover { color:var(--ms-text); background:var(--ms-hover) }
+.ms-menu summary:hover,.ms-menu[open] summary,.ms-header .nav-links a:hover,.ms-header .icon-btn:hover,.ms-header :is(#navAccount,.ms-sign-in):hover { color:var(--ms-text); background:var(--ms-hover) }
 .ms-menu .ms-links {
   position:absolute; top:calc(100% + 8px); left:0; width:244px; max-height:calc(100dvh - 100px); overflow:auto;
   background:var(--ms-surface); padding:8px; border-radius:12px; border:1px solid var(--ms-line);
   box-shadow:var(--ms-shadow); animation:ms-appear var(--ms-motion) var(--ms-ease)
 }
-.ms-header #navAccount { order:2; color:var(--ms-text); font-weight:600; margin:0 }
+.ms-header :is(#navAccount,.ms-sign-in) { order:2; color:var(--ms-text); font-weight:600; margin:0 }
 .ms-header .ms-pro { --ms-action:var(--ms-pro); order:3; font-weight:650; background:var(--ms-action); color:var(--ms-on-pro); padding:8px 16px; min-height:40px }
 .ms-header:has(.nav-tier.pro) .ms-pro { display:none }
 .ms-header .icon-btn { display:grid; place-items:center; width:44px; height:44px; border:none; color:var(--ms-sub); background:none }
@@ -112,7 +112,9 @@ body[data-ms-site] .ms-deep .search-breadcrumbs { color:var(--ms-muted) }
   body[data-ms-site] .ms-header .nav-inner { padding-inline:16px; gap:4px; container-type:inline-size }
   .ms-header .brand { margin-right:auto; font-size:1.125rem; gap:8px }
   .ms-header .brand .logo { width:30px; height:30px }
-  .ms-header #navAccount { padding-inline:8px; font-size:.875rem }
+  .ms-header :is(#navAccount,.ms-sign-in) { padding-inline:8px; font-size:.875rem }
+  .ms-header .ms-sign-in { white-space:nowrap; border:1px solid var(--ms-line) }
+  .ms-header .ms-sign-in + .ms-pro { display:none }
   .ms-header .nav-toggle { display:grid }
   .ms-header #navLinks {
     display:none; position:absolute; top:100%; left:0; width:100%; max-height:calc(100dvh - var(--nav-h));

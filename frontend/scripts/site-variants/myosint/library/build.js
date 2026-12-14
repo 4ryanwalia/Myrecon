@@ -94,10 +94,11 @@ function render(page) {
   <button id="navToggle" type="button" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
-  <span id="navLinks"><a href="/guides/">Guides</a><a href="/research/">Research</a></span>
+  <span id="navLinks"><a href="/guides/">Guides</a><a href="/research/">Research</a><a class="mobile-pricing" href="/pricing">Pricing</a></span>
   <button id="themeToggle" type="button" aria-label="Switch to light theme">
     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg>
   </button>
+  <a class="ms-sign-in" href="/#free-account" aria-label="Sign in with Google or create a free MyOSINT account">Sign in</a>
   <a class="plans" href="/pricing#plans">Try Pro <span aria-hidden="true">↗</span></a>
 </nav></header>
 <main id="main">

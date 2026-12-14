@@ -15,10 +15,10 @@ const editorialDates = {
   '/footprint': '2026-12-12',
   '/free-osint-tool.html': '2026-12-12',
   '/guides/username-osint-search.html': '2026-12-12',
-  '/link-checker.html': '2026-12-12',
+  '/link-checker.html': '2026-12-14',
   '/research/': '2026-12-12',
   '/reverse-username-lookup.html': '2026-12-12',
-  '/username-checker.html': '2026-12-12',
+  '/username-checker.html': '2026-12-14',
   '/username-sweep-vs-deep-search.html': '2026-12-12',
 };
 

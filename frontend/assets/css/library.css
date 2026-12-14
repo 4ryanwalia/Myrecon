@@ -30,6 +30,8 @@ header a, nav[aria-label="Breadcrumb"] a,footer a { color:var(--body); text-deco
 header a:hover, nav[aria-label="Breadcrumb"] a:hover,footer a:hover { text-decoration:underline }
 .brand { margin-right:auto; display:flex; align-items:center; gap:.45rem; font-size:1.2rem; font-weight:800; letter-spacing:-.045em; color:var(--ink) }
 .brand img { border-radius:8px }
+.mobile-pricing { display:none }
+.ms-sign-in { color:var(--ink); font-weight:600; white-space:nowrap }
 .plans,.plans:hover { border-radius:8px; padding:6px 16px; gap:.5rem; background:var(--pro); color:var(--on-pro); font-weight:650 }
 nav[aria-label="Breadcrumb"] { font-size:.82rem; color:var(--dim); gap:.65rem; margin:1.65rem 0 2.6rem }
 main { width:min(100% - 2.5rem,56rem); margin-bottom:5rem }
@@ -111,7 +113,9 @@ footer nav { margin-top:1rem; gap:.6rem 1.25rem; font-size:.87rem }
   #navToggle[data-nav-bound] + #navLinks:not(.open) { display:none }
   .brand { font-size:1.04rem; gap:.3rem }
   .brand img { width:26px; height:26px }
-  .plans,.plans:hover { padding:4px 9px; gap:.25rem }
+  .plans { display:none }
+  .mobile-pricing { display:inline-flex }
+  .ms-sign-in { border:1px solid var(--line); border-radius:8px; padding-inline:8px }
   nav[aria-label="Breadcrumb"] { margin:1.2rem 0 2rem }
   .action { flex-direction:column; align-items:start }
   .directory { grid-template-columns:1fr }
