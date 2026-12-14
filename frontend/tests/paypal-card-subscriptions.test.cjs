@@ -148,6 +148,14 @@ for (const [site, plan] of [['MyRecon', 'monthly'], ['MyOSINT', 'yearly']]) {
     assert.equal(params.get('intent'), 'subscription');
     assert.equal(params.get('currency'), 'USD');
     assert.equal(await page.evaluate(() => options.fundingSource), 'card');
+    const style = await page.evaluate(() => options.style);
+    assert.equal(style.layout, 'horizontal');
+    assert.equal(style.tagline, false);
+    assert.equal(style.color, 'white');
+    assert.ok(await get('#cardProcessor').isVisible());
+    assert.equal(await get('#cardProcessor').innerText(), 'Secure checkout with PayPal');
+    assert.equal(await get('#checkoutProvider').innerText(), 'US$0 today, then ' +
+      (plan === 'yearly' ? 'US$19.99/year' : 'US$3.99/month'));
     assert.deepEqual(state.creates, [], 'No subscription before the buyer clicks the card button');
     await card.click();
     await page.waitForFunction(() => window.createdID);
@@ -179,6 +187,7 @@ for (const mode of ['ineligible', 'blocked', 'render-error', 'popup-blocked']) {
     if (mode === 'popup-blocked') await card.click();
     await start.filter({ hasText: 'Continue to PayPal' }).waitFor();
     assert.ok(await card.isHidden());
+    assert.ok(await page.locator('#cardProcessor').isHidden());
     assert.equal(state.scripts.length, 1);
     assert.deepEqual(state.creates, []);
     await start.click();
@@ -189,6 +198,7 @@ for (const mode of ['ineligible', 'blocked', 'render-error', 'popup-blocked']) {
 
 test('India keeps Razorpay without requesting the PayPal SDK', async t => {
   const { page, state, consent, start } = await checkout(t, 'MyRecon', { country: 'IN' });
+  assert.ok(await page.locator('#cardProcessor').isHidden());
   await consent.check();
   await start.click();
   await page.waitForFunction(() => window.razorpayID === 'sub_Test123456');
@@ -204,6 +214,8 @@ test('An account that already used a trial must accept the changed price after s
   await start.click();
   await get('#checkoutStatus').filter({ hasText: 'used its trial' }).waitFor();
   assert.match(await get('#basicTerms').innerText(), /starting today/);
+  await card.waitFor();
+  assert.equal(await get('#checkoutProvider').innerText(), 'US$3.99/month starting today');
   assert.equal(await consent.isChecked(), false);
   assert.ok(await card.isHidden() || await card.evaluate(el => el.disabled || Boolean(el.closest('[inert]'))));
   await consent.check();

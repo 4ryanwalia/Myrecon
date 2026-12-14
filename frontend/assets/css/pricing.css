@@ -267,10 +267,25 @@
 .subscription-consent { display: flex; align-items: flex-start; gap: 10px; font-size: .83rem; line-height: 1.6; margin: 20px 0; }
 .subscription-consent input { margin-top: 5px; accent-color: var(--accent); }
 .subscription-dialog .btn { width: 100%; justify-content: center; min-height: 46px; }
-#paypalCardButton { background: white; border-radius: 6px; overflow: hidden; }
+#paypalCardButton { border-radius: 10px; overflow: hidden; color-scheme: normal; }
 #paypalCardButton:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
-#paypalCardButton[inert] { opacity: .55; }
+#paypalCardButton[inert] { opacity: .6; }
 #paypalCardButton[data-loading="true"] { visibility: hidden; height: 0; }
+#cardProcessor {
+  display: flex; justify-content: center; align-items: center; gap: 6px;
+  margin: 12px 0 0; font-size: .8125rem; line-height: 1.4; color: var(--text-dim);
+}
+#cardProcessor strong { color: var(--text); font-weight: 600; }
+#subscriptionDialog:has(#cardProcessor:not([hidden])) .subscription-consent {
+  padding-top: 16px; margin: 18px 0; border-top: 1px solid var(--border); cursor: pointer;
+}
+#subscriptionDialog:has(#cardProcessor:not([hidden])) .subscription-consent input {
+  flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px;
+}
+#subscriptionDialog:has(#cardProcessor:not([hidden])) #checkoutHeading { line-height: 1.25; }
+#subscriptionDialog:has(#cardProcessor:not([hidden])) #checkoutProvider { font-size: .9375rem; text-wrap: balance; }
+#subscriptionDialog:has(#cardProcessor:not([hidden])) #basicAllowance { color: var(--text-dim); }
+#subscriptionDialog:has(#cardProcessor:not([hidden])) #checkoutStatus:empty { margin: 0; }
 .subscription-cancel-form { display: grid; gap: 10px; }
 .subscription-cancel-form input {
   width: 100%;

@@ -378,13 +378,20 @@
     const ready = card?.phase === "ready";
     const loading = card?.phase === "loading";
     slot.hidden = !ready && !loading;
+    $("#cardProcessor").hidden = !ready;
     // Keep any hosted form interactive while the SDK owns this attempt.
     slot.inert = !ready || (startButton.disabled && !card.attempt);
     slot.dataset.loading = String(loading);
     if (ready) {
       startButton.hidden = true;
       startButton.disabled = true;
-      $("#checkoutProvider").textContent = `Debit or credit card · ${labels[card.key]}`;
+      const trial = subscription?.trial_eligible !== false;
+      $("#checkoutHeading").textContent = trial ? "Your 7-day Pro trial" : "Subscribe to Pro";
+      $("#checkoutProvider").textContent = trial ? `US$0 today, then ${labels[card.key]}` : `${labels[card.key]} starting today`;
+      if (!pricingReview && trial) {
+        $("#basicTerms").textContent = "Your plan renews automatically. Cancel before the trial ends to avoid the first charge. PayPal shows the first billing date. One trial per account.";
+      }
+      if ($("#authorizationNote")) $("#authorizationNote").textContent = "";
     } else if (loading) {
       startButton.textContent = "Checking card availability…";
       startButton.disabled = true;
@@ -411,7 +418,12 @@
         && $("#subscriptionDialog").open && $("#basicConsent").checked && !checkoutConflict();
       const button = session.button = sdk.Buttons({
         fundingSource: sdk.FUNDING.CARD,
-        style: { layout: "vertical", shape: "rect", height: 48 },
+        // PayPal's single-button layout keeps the processor credit in our
+        // accessible, theme-aware footer instead of a second iframe row.
+        style: {
+          layout: "horizontal", tagline: false, shape: "rect", borderRadius: 10, height: 50,
+          color: pricingReview && document.documentElement.dataset.theme === "light" ? "black" : "white",
+        },
         onClick: (_data, actions) => {
           if (!canStart()) return actions.reject();
           session.rejected = false;
