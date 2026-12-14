@@ -219,8 +219,17 @@
       }
     }
     // A click before initialization loses browser activation while we wait.
-    if (!enabled) await ready;
-    if (!mod || !auth) await load();
+    if (!mod || !auth) {
+      // Limit only the wait for initialization. Never time out an open
+      // Google window, or redirect a visitor after they have seen an error.
+      let timer;
+      try {
+        const initializing = enabled ? load() : ready.then(load);
+        await Promise.race([initializing, new Promise((_, reject) => {
+          timer = setTimeout(() => reject(failure("timeout", source)), 10000);
+        })]);
+      } finally { clearTimeout(timer); }
+    }
     if (!mod || !auth) throw failure("sdk_unavailable", source);
     try {
       sessionStorage.setItem(REDIRECT_KEY, JSON.stringify({ source, expires: Date.now() + REDIRECT_TTL }));
@@ -258,6 +267,7 @@
     }
     if (code === "auth/network-request-failed") return "Network error. Check your connection and try again.";
     if (code === "sdk_unavailable") return "Google sign-in could not load. Check your connection and try again.";
+    if (code === "timeout") return "Google sign-in is taking too long. Check your connection and try again.";
     if (code === "auth/too-many-requests") return "Too many sign-in attempts. Please wait a few minutes and try again.";
     if (code === "redirect_incomplete" || code === "auth/web-storage-unsupported"
         || code === "auth/operation-not-supported-in-this-environment" || code === "auth/popup-blocked") {
@@ -376,7 +386,9 @@
     // anyone else gets it at idle so the sign-in popup can open on click.
     let signedInBefore = false;
     try { signedInBefore = localStorage.getItem(HINT) === "1"; } catch {}
-    if (signedInBefore || pendingRedirect || location.hash === "#free-account") await load();
+    if (signedInBefore || pendingRedirect) await load();
+    // First-time visitors can keep using guest tools while Google loads.
+    else if (location.hash === "#free-account") void load();
     else whenIdle(() => load());
   }
 

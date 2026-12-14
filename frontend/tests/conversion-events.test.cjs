@@ -27,7 +27,7 @@ const mockAccount = account
   .replace('import(SDK + "firebase-auth.js")', 'loadAuth()');
 const user = { uid: 'private-id', getIdToken: async () => 'private-token' };
 const fail = code => { throw Object.assign(new Error('private@example.com'), { code }); };
-async function fixture({ storage = new Map(), hash = '#free-account', restored, sdkUnavailable, noConfig, sdk = {} } = {}) {
+async function fixture({ storage = new Map(), hash = '#free-account', restored, sdkUnavailable, noConfig, sdk = {}, stall, timers = {} } = {}) {
   const events = [], calls = [];
   const { document } = createWindow('<header><div class="nav-inner"></div></header>');
   const auth = {
@@ -51,17 +51,18 @@ async function fixture({ storage = new Map(), hash = '#free-account', restored, 
   };
   const context = {
     window, document, location: new URL('https://fixture.test/' + hash),
-    requestIdleCallback: window.requestIdleCallback, setTimeout() {},
+    requestIdleCallback: window.requestIdleCallback, setTimeout() {}, clearTimeout() {}, ...timers,
     localStorage: { getItem: () => restored ? '1' : null, setItem() {}, removeItem() {} },
     sessionStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value),
       removeItem: key => storage.delete(key) },
     mockApp: { initializeApp: () => ({}) },
-    loadAuth: async () => { calls.push('load'); return sdkUnavailable ? fail('blocked') : auth; },
+    loadAuth: async () => { calls.push('load'); if (stall) await stall; return sdkUnavailable ? fail('blocked') : auth; },
     fetch: async url => ({ ok: url === '/api/me', json: async () => ({ account: { plan: 'free' } }) }),
   };
   vm.runInNewContext(mockAccount, context);
   document.dispatchEvent(new document.defaultView.Event('DOMContentLoaded'));
   await window.MyReconAccount.ready;
+  if (!stall) await new Promise(setImmediate);
   return { api: window.MyReconAccount, calls, document, events, storage };
 }
 
@@ -95,6 +96,24 @@ for (const isNewUser of [true, false]) {
     assert.equal(restored.api.state().user.uid, user.uid);
   });
 }
+
+test('a stalled SDK releases guests and a timed-out attempt never redirects on late resolution', async () => {
+  let finish, expire;
+  const stall = new Promise(resolve => { finish = resolve; });
+  const { api, calls, events, storage } = await fixture({ stall, timers: {
+    setTimeout(fn, ms) { assert.equal(ms, 10000); expire = fn; },
+  } });
+  const first = api.signIn('guide');
+  expire();
+  await assert.rejects(first, /taking too long/);
+  finish();
+  await api.load();
+  assert.deepEqual(calls, ['load']);
+  assert.equal(storage.size, 0);
+  assert.deepEqual(events, [['start', 'guide'], ['failure', 'timeout', 'guide']]);
+  await api.signIn('guide');
+  assert.deepEqual(events.at(-1), ['success', false, 'guide']);
+});
 
 test('an early click loads the SDK before redirect and stores only bounded, short-lived state', async () => {
   const first = await fixture({ hash: '' });

@@ -41,7 +41,7 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     p.setDefaultTimeout(6000);
     p.on('pageerror',e=>errors.push(e.message));
     p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|net::ERR_FAILED/.test(m.text())) errors.push(m.text().slice(0,160))});
-    let plan='free', outcome='success', release;
+    let plan='free', outcome='success', release, slowGoogle;
     let analyticsRequests=0;
     const q=s=>p.locator(s);
     const enter=async text=>{await q('#queryInput').fill(text);await q('#queryInput').press('Enter')};
@@ -62,7 +62,10 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
       const script=body=>route.fulfill({contentType:'text/javascript',body});
       const json=data=>route.fulfill({json:data});
       if(loc.endsWith('/firebase-app.js'))return script('export const initializeApp=()=>({})');
-      if(loc.endsWith('/firebase-auth.js'))return script(SDK);
+      if(loc.endsWith('/firebase-auth.js')){
+        if(slowGoogle)await slowGoogle;
+        return script(SDK);
+      }
       if(url.origin!==base)return route.fulfill({status:204});
       if(loc==='/api/me')return json({account:{plan:plan==='free'?'free':'basic',standard_scans_unlimited:plan!=='free',
         standard_scans_left:4,extended_scans_left:plan==='trial'?3:plan==='paid'?10:0,trial_eligible:false,deep_search_enabled:plan!=='free'}});
@@ -289,6 +292,19 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     }
     await p.goto(base+'/pricing');await q('#signOutBtn').click();await q('#navAccount[role=button]').waitFor();
     await p.reload();assert.equal(await q('#navAccount').innerText(),'Sign in');
+    const beforeSlow = calls.length;
+    let finishGoogle;
+    slowGoogle = new Promise(resolve=>{finishGoogle=resolve});
+    try {
+      await p.goto(base+'/#free-account',{waitUntil:'domcontentloaded'});
+      await enter('sam_lens');
+      await q('#results .ms-report-note').waitFor({timeout:4000});
+      assert.equal(calls.length,beforeSlow+1);
+      assert.equal(calls.at(-1).body.scope,'standard');
+      assert.equal(await p.evaluate(()=>window.authAttempts || 0),0);
+    } finally { finishGoogle(); }
+    await q('#ms-free-signin:enabled').waitFor();
+    console.log('PASS guest access while Google sign-in is still loading');
     assert.deepEqual(errors,[]);
     console.log('PASS cancellation, retry, partial Deep Search, domain/DNS/IP form rendering, logout, no frontend exceptions');
   }finally{await browser.close()}
