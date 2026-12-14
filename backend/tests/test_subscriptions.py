@@ -172,6 +172,37 @@ def test_checkout_consent_auth_and_retired_orders(monkeypatch):
     assert client.post("/api/billing/subscriptions/cancel", json={}).status_code == 401
 
 
+def test_paypal_sdk_client_id_only_on_authenticated_subscription_status(monkeypatch):
+    client = app_module.app.test_client()
+    path = "/api/billing/subscriptions"
+    monkeypatch.setattr(config, "PAYPAL_CLIENT_ID", "sdk-public-app-id")
+    monkeypatch.setattr(paypal, "_call", lambda *a, **k: pytest.fail("Unexpected PayPal request"))
+    response = client.get(path)
+    assert response.status_code == 200
+    assert response.cache_control.no_store
+    assert response.get_json() == {"status": "ok", "subscription": None, "paypal_client_id": "sdk-public-app-id"}
+    assert "sdk-public-app-id" not in client.get("/api/plans").get_data(as_text=True)
+
+    monkeypatch.setattr(sub, "checkout", lambda *a, **k: {"id": SID, "provider": "paypal"})
+    created = client.post(path, json={"plan": "monthly", "consent": True})
+    assert created.get_json() == {"status": "ok", "id": SID, "provider": "paypal"}
+
+    monkeypatch.setattr(config, "PAYPAL_ENV", "live")
+    monkeypatch.setattr(config, "DEV_TEST_ACCOUNT", False)
+    assert sub.enabled("paypal")
+    guest = client.get(path)
+    assert guest.status_code == 401
+    assert "sdk-public-app-id" not in guest.get_data(as_text=True)
+
+
+def test_subscription_status_omits_sdk_client_id_when_paypal_disabled(monkeypatch):
+    monkeypatch.setattr(config, "PAYPAL_CLIENT_SECRET", "")
+    response = app_module.app.test_client().get("/api/billing/subscriptions")
+    assert response.status_code == 200
+    assert response.cache_control.no_store
+    assert response.get_json() == {"status": "ok", "subscription": None}
+
+
 def test_checkout_server_owns_plan_and_prevents_duplicate(monkeypatch):
     monkeypatch.setattr(sub, "_plan", lambda *a: "server-plan")
     calls = []

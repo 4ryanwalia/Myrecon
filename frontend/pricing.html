@@ -118,7 +118,7 @@
           <div class="provider-buttons" data-region="intl">
             <button type="button" class="btn provider-btn provider-paypal" data-subscribe="paypal" disabled><span class="provider-cta" data-provider-cta>Try Pro free for 7 days</span></button>
             <button type="button" class="btn provider-btn provider-razorpay" data-subscribe="razorpay" disabled hidden><span class="provider-cta" data-provider-cta>Try Pro free for 7 days</span></button>
-            <p class="provider-note"><span class="via-paypal">Secure checkout with <b>PayPal</b> · cards &amp; PayPal</span><span class="via-razorpay">Secure checkout with <svg class="provider-logo" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M22.436 0l-11.91 7.773-1.174 4.276 6.625-4.297L11.65 24h4.391l6.395-24zM14.26 10.098L3.389 17.166 1.564 24h9.008l3.688-13.902Z"/></svg><b>Razorpay</b> · UPI, cards &amp; netbanking</span></p>
+            <p class="provider-note"><span class="via-paypal">Debit or credit card where available · <b>PayPal</b></span><span class="via-razorpay">Secure checkout with <svg class="provider-logo" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M22.436 0l-11.91 7.773-1.174 4.276 6.625-4.297L11.65 24h4.391l6.395-24zM14.26 10.098L3.389 17.166 1.564 24h9.008l3.688-13.902Z"/></svg><b>Razorpay</b> · UPI, cards &amp; netbanking</span></p>
           </div>
           <p class="region-switch"><span id="regionSwitchLead">Paying from India?</span> <button type="button" class="link-btn" id="regionSwitch">Pay in INR with Razorpay</button></p>
         </div>
@@ -150,6 +150,7 @@
       <p class="hint" id="basicAllowance"></p>
       <p class="checkout-notice" id="checkoutNotice" hidden></p>
       <label class="subscription-consent"><input type="checkbox" id="basicConsent" aria-describedby="basicTerms"><span>I agree to this recurring price, the <a href="/terms.html#plans">subscription terms</a> and <a href="/refunds.html#cancel">cancellation policy</a>.</span></label>
+      <div id="paypalCardButton" hidden inert></div>
       <button type="button" class="btn btn-primary" id="startBasic" disabled>Start 7-day free trial</button>
       <button type="button" class="btn btn-ghost" id="checkoutManage" hidden>Manage existing checkout</button>
       <p class="hint" id="checkoutStatus" role="status" aria-live="polite"></p>

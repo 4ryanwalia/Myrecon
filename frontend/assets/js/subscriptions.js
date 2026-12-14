@@ -5,6 +5,7 @@
   const base = (window.MYRECON || {}).apiBase || "";
   const $ = (s) => document.querySelector(s);
   let offers = [], busy = false, subscription = null, userId = null, period = "monthly";
+  let paypalClientId = "", sdkPromise, sdkClientId, card;
   const say = (s) => { $("#subscriptionStatus").textContent = s; if ($("#checkoutStatus")) $("#checkoutStatus").textContent = s; };
   const date = (ms) => new Date(ms).toLocaleString();
   const selected = () => $("#basicPlan").value;
@@ -136,6 +137,7 @@
     if ($(".subscription-consent")) $(".subscription-consent").hidden = active;
     $("#startBasic").disabled = busy || checkoutConflict() || !A?.enabled || !offer?.enabled || !$("#basicConsent").checked;
     $("#startBasic").textContent = busy ? "Please wait…" : trial ? "Start 7-day free trial" : "Subscribe to Pro";
+    $("#basicConsent").disabled = busy;
     $("#basicPlan").disabled = busy;
     if ($("#checkoutManage")) {
       $("#checkoutManage").hidden = !checkoutConflict();
@@ -227,8 +229,9 @@
       const schedule = reviewedPlan === "inr_yearly" ? "10 annual" : "120 monthly";
       setText("#authorizationNote", active ? "" : (signedIn ? "" : "Sign in with Google to check eligibility. ")
         + (isRazorpay(reviewedPlan) ? `Razorpay may require a refundable authorization. Up to ${schedule} charges per authorization.` : "PayPal requires payment authorization."));
-      if (!busy) setText("#startBasic", `Continue to ${gateway}`);
+      if (!busy && isRazorpay(reviewedPlan)) setText("#startBasic", "Continue to Razorpay");
     }
+    renderCard();
     $("#manageSubscription").hidden = !A?.state().user;
     $("#refreshSubscription").disabled = busy;
     $("#cancelSubscription").hidden = !subscription?.id || ["cancelled", "expired", "completed", "approval_pending"].includes(subscription.status);
@@ -295,7 +298,14 @@
     if (!uid) { subscription = null; render(); return; }
     const result = await api("");
     if (A.state().user?.uid !== uid) return;
+    const wasTrial = subscription?.trial_eligible !== false;
     subscription = result.subscription;
+    if ($("#subscriptionDialog")?.open && !subscription?.active && $("#basicConsent").checked
+        && wasTrial !== (subscription?.trial_eligible !== false)) {
+      $("#basicConsent").checked = false;
+      say("Your trial eligibility changed. Review the updated terms and confirm again.");
+    }
+    paypalClientId = result.paypal_client_id || "";
     maybeTrackSubscription(subscription);
     render();
     if (includeAccount) await A.refreshAccount();
@@ -312,40 +322,228 @@
     });
   }
 
-  async function start() {
-    if (busy || !$("#basicConsent").checked) return;
+  // Use PayPal's own card button. Eligibility is specific to this buyer and
+  // subscription flow. No order, card data or subscription is created on render.
+  function loadCardSDK(clientId) {
+    if (sdkPromise) {
+      if (sdkClientId !== clientId) throw new Error("Checkout configuration changed.");
+      return sdkPromise;
+    }
+    sdkClientId = clientId;
+    sdkPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      const query = new URLSearchParams({
+        "client-id": clientId, components: "buttons,funding-eligibility",
+        currency: "USD", vault: "true", intent: "subscription",
+      });
+      script.src = "https://www.paypal.com/sdk/js?" + query;
+      script.onload = () => resolve(window.paypal);
+      script.onerror = () => reject(new Error("Card checkout did not load."));
+      document.head.appendChild(script);
+    });
+    return sdkPromise;
+  }
+
+  function removeCard() {
+    const old = card;
+    card = null;
+    if (!old) return;
+    clearTimeout(old.timer);
+    old.mount.remove();
+    if (old.button) Promise.resolve().then(() => old.button.close()).catch(() => {});
+  }
+
+  function renderCard() {
+    const slot = $("#paypalCardButton");
+    if (!slot) return;
+    const startButton = $("#startBasic");
+    const uid = A?.state().user?.uid;
+    const international = !isRazorpay(selected());
+    if (!busy) {
+      const canOffer = international && uid && paypalClientId && $("#subscriptionDialog").open
+        && !checkoutConflict() && offers.some(o => o.id === selected() && o.enabled);
+      if (card && (!canOffer || card.uid !== uid || card.key !== selected() || card.clientId !== paypalClientId)) {
+        removeCard();
+      }
+      if (!canOffer && international && !subscription?.active) {
+        startButton.textContent = uid ? "Continue to PayPal" : "Sign in with Google";
+      }
+      if (canOffer && !card) {
+        const mount = document.createElement("div");
+        slot.replaceChildren(mount);
+        card = { uid, key: selected(), clientId: paypalClientId, mount, phase: "loading" };
+        mountCard(card);
+      }
+    }
+    const ready = card?.phase === "ready";
+    const loading = card?.phase === "loading";
+    slot.hidden = !ready && !loading;
+    // Keep any hosted form interactive while the SDK owns this attempt.
+    slot.inert = !ready || (startButton.disabled && !card.attempt);
+    slot.dataset.loading = String(loading);
+    if (ready) {
+      startButton.hidden = true;
+      startButton.disabled = true;
+      $("#checkoutProvider").textContent = `Debit or credit card · ${labels[card.key]}`;
+    } else if (loading) {
+      startButton.textContent = "Checking card availability…";
+      startButton.disabled = true;
+    } else if (card?.phase === "fallback" && !busy) {
+      startButton.textContent = "Continue to PayPal";
+    }
+  }
+
+  function fallback(session) {
+    if (card !== session || session.phase === "fallback") return;
+    clearTimeout(session.timer);
+    session.phase = "fallback";
+    session.mount.remove();
+    render();
+  }
+
+  async function mountCard(session) {
+    session.timer = setTimeout(() => fallback(session), 12000);
+    try {
+      const sdk = await loadCardSDK(session.clientId);
+      if (card !== session || session.phase !== "loading") return;
+      const canStart = () => card === session && session.phase === "ready" && !busy
+        && A.state().user?.uid === session.uid && selected() === session.key
+        && $("#subscriptionDialog").open && $("#basicConsent").checked && !checkoutConflict();
+      const button = session.button = sdk.Buttons({
+        fundingSource: sdk.FUNDING.CARD,
+        style: { layout: "vertical", shape: "rect", height: 48 },
+        onClick: (_data, actions) => {
+          if (!canStart()) return actions.reject();
+          session.rejected = false;
+          return actions.resolve();
+        },
+        createSubscription: async () => {
+          if (!canStart()) throw new Error("Review this subscription before continuing.");
+          const attempt = session.attempt = {};
+          const trial = subscription?.trial_eligible !== false;
+          busy = true;
+          render();
+          try {
+            const result = await prepareCheckout(session.uid, session.key, trial, session);
+            if (attempt !== session.attempt || attempt.finishing || !result || !$("#subscriptionDialog").open) {
+              throw new Error("Check Manage Pro before trying again.");
+            }
+            if (result.provider !== "paypal" || !/^I-[A-Z0-9]{6,32}$/.test(result.id)
+                || result.trial !== trial) throw new Error("Check your subscription status before trying again.");
+            attempt.id = result.id;
+            measureProvider("opened", session.key);
+            say("Complete card authorization in the PayPal window.");
+            return result.id;
+          } catch (error) {
+            if (session.attempt === attempt && !attempt.finishing) {
+              session.rejected = true;
+              session.attempt = null;
+              busy = false;
+              if (session.uid === A.state().user?.uid && $("#basicConsent").checked && !checkoutConflict()) say(A.friendly(error));
+              render();
+            }
+            throw new Error("Card checkout could not start.");
+          }
+        },
+        onApprove: data => finishCard(session, "approved", data?.subscriptionID),
+        onCancel: () => finishCard(session, "dismissed"),
+        onError: () => {
+          if (session.attempt) return finishCard(session, "error");
+          // A popup can be blocked before createSubscription is called.
+          // A server or terms rejection must stay on the review, however.
+          if (!session.rejected) fallback(session);
+        },
+      });
+      if (!button.isEligible()) return fallback(session);
+      await button.render(session.mount);
+      if (card !== session || session.phase !== "loading") return;
+      clearTimeout(session.timer);
+      session.phase = "ready";
+      render();
+    } catch { fallback(session); }
+  }
+
+  async function finishCard(session, outcome, id) {
+    const attempt = session.attempt;
+    if (!attempt || card !== session || attempt.finishing) return;
+    attempt.finishing = true;
+    const sameUser = () => A.state().user?.uid === session.uid;
+    try {
+      if (!sameUser()) return;
+      if (outcome !== "approved") measureProvider(outcome, session.key);
+      // Only the authenticated server lookup can confirm the bound contract.
+      await refresh();
+      if (!sameUser()) return;
+      if (subscription?.active && subscription.id === attempt.id && subscription.plan === session.key
+          && subscription.provider === "paypal" && (outcome !== "approved" || id === attempt.id)) {
+        $("#subscriptionDialog").close();
+        say("Pro is ready. Manage or cancel your subscription below.");
+      } else if (outcome === "approved") {
+        say("Authorization is being confirmed. Check Manage Pro before trying again.");
+      } else if (outcome === "dismissed") {
+        say("Card checkout closed. Check Manage Pro before trying again.");
+      } else {
+        say("Card checkout is unavailable. Check Manage Pro or continue with PayPal.");
+      }
+    } catch {
+      if (sameUser()) say("Could not confirm authorization. Check Manage Pro before trying again.");
+    } finally {
+      session.attempt = null;
+      busy = false;
+      if (outcome === "error") fallback(session);
+      render();
+    }
+  }
+
+  // Both checkout paths reuse the server's plan, trial, binding and pending
+  // subscription. The SDK receives only the subscription ID, never a plan ID.
+  async function prepareCheckout(uid, key, offeredTrial, session) {
+    say("Checking your account and existing checkout…");
+    await refresh(false);
+    if (A.state().user?.uid !== uid || selected() !== key) return;
     if (checkoutConflict()) { say(conflictMessage()); return; }
-    // Capture what was accepted before a sign-in callback can change the terms.
+    if (offeredTrial !== (subscription?.trial_eligible !== false)) {
+      $("#basicConsent").checked = false;
+      say(offeredTrial ? "Your account has already used its trial. Review the updated terms and confirm again."
+        : "Your trial eligibility changed. Review the updated terms and confirm again.");
+      return;
+    }
+    if (!$("#basicConsent").checked) return;
+    if (!isRazorpay(key) && $("#paypalCardButton")) {
+      if (!$("#subscriptionDialog").open) return;
+      if (session && (session !== card || !session.attempt || session.attempt.finishing || paypalClientId !== session.clientId)) return;
+      // A Google popup must finish before a separate, user-initiated card click.
+      if (!session && paypalClientId && card?.phase !== "fallback") {
+        say("");
+        return;
+      }
+    }
+    window.MyReconAnalytics?.subscriptionStep?.("checkout_submit", key);
+    if (isRazorpay(key)) await loadRazorpay();
+    say(replaceable() && subscription.plan !== key ? "Closing your unfinished Razorpay checkout and preparing this plan…" : "Preparing your subscription approval…");
+    const timer = setTimeout(() => say("Still waiting for the payment provider. Please keep this page open. Approval can take up to 30 seconds."), 8000);
+    try {
+      const result = await api("", { plan: key, consent: true });
+      if (A.state().user?.uid !== uid) return;
+      if (result?.id) writeStore(PENDING_SUB_KEY, result.id);
+      window.MyReconAnalytics?.subscriptionStep?.("provider_handoff", key);
+      return result;
+    } finally { clearTimeout(timer); }
+  }
+
+  async function start() {
+    if (busy || !$("#basicConsent").checked || $("#startBasic").hidden) return;
+    if (checkoutConflict()) { say(conflictMessage()); return; }
     const offeredTrial = subscription?.trial_eligible !== false;
+    const key = selected();
     busy = true; render();
     say("Checking your account and existing checkout…");
-    let progressTimer;
     try {
       if (!A.state().user) await A.signIn();
       const uid = A.state().user?.uid;
       if (!uid) return;
-      // Sign-in may reveal that this account has already used its trial.
-      // Reconfirm the displayed terms before creating a billable contract.
-      await refresh(false);
-      if (A.state().user?.uid !== uid) return;
-      if (checkoutConflict()) { say(conflictMessage()); return; }
-      if (offeredTrial !== (subscription?.trial_eligible !== false)) {
-        $("#basicConsent").checked = false;
-        say(pricingReview
-          ? "Your account has already used its trial. Review the updated billing terms and confirm again to continue."
-          : "Your account has already used its trial. Review the updated billing terms and select Subscribe to Pro to continue.");
-        return;
-      }
-      const key = selected();
-      window.MyReconAnalytics?.subscriptionStep?.("checkout_submit", key);
-      if (isRazorpay(key)) await loadRazorpay();
-      say(replaceable() && subscription.plan !== key ? "Closing your unfinished Razorpay checkout and preparing this plan…" : "Preparing your subscription approval…");
-      progressTimer = setTimeout(() => say("Still waiting for the payment provider. Please keep this page open; this can take up to 30 seconds."), 8000);
-      const result = await api("", { plan: key, consent: true });
-      if (result?.id) writeStore(PENDING_SUB_KEY, result.id);
-      window.MyReconAnalytics?.subscriptionStep?.("provider_handoff", key);
-      if (A.state().user?.uid !== uid) return;
-      clearTimeout(progressTimer);
+      const result = await prepareCheckout(uid, key, offeredTrial);
+      if (!result) return;
       if (result.provider === "paypal") {
         const url = new URL(result.url);
         if (url.protocol !== "https:" || !["www.paypal.com", "www.sandbox.paypal.com"].includes(url.hostname) || url.username || url.password || (url.port && url.port !== "443")) throw new Error("Invalid approval link.");
@@ -384,7 +582,7 @@
       checkout.open();
       measureProvider("opened", key);
     } catch (e) { measureProvider("error", selected()); say(A.friendly(e)); }
-    finally { clearTimeout(progressTimer); busy = false; render(); }
+    finally { busy = false; render(); }
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
@@ -417,6 +615,7 @@
       render();
       if (checkoutConflict()) say(conflictMessage());
       $("#subscriptionDialog").showModal();
+      renderCard();
       if (!checkoutConflict()) window.MyReconAnalytics?.subscriptionStep?.("checkout_review", selected());
     }));
     $("#checkoutManage")?.addEventListener("click", () => {
@@ -434,6 +633,11 @@
       $("#subscriptionDialog").showModal();
     });
     $("#closeSubscription")?.addEventListener("click", () => $("#subscriptionDialog").close());
+    $("#subscriptionDialog")?.addEventListener("close", () => {
+      // A closed popup may never call onCancel. Recover through server status.
+      if (card?.attempt?.id) finishCard(card, "dismissed");
+      else if (!busy) renderCard();
+    });
     render();
     $("#basicPlan").addEventListener("change", () => { $("#basicConsent").checked = false; render(); });
     $("#basicConsent").addEventListener("change", render);
@@ -510,9 +714,10 @@
     A.onChange((state) => {
       const uid = state.user?.uid || null;
       if (uid !== userId) {
+        if (userId) $("#basicConsent").checked = false;
         if (cancelDialog?.open) cancelDialog.close();
         if (cancelStatus) cancelStatus.textContent = "";
-        userId = uid; subscription = null;
+        userId = uid; subscription = null; paypalClientId = "";
         if (uid) refresh().catch((e) => say(e.message));
       }
       render();

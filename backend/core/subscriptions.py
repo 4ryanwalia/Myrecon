@@ -574,6 +574,9 @@ def register(app, require_user):
                 result = {"subscription": cancel(uid, expected_id)}
             elif request.method == "GET":
                 result = {"subscription": current(uid)}
+                if enabled("paypal"):
+                    # The SDK needs the public app ID for the same account as the plans.
+                    result["paypal_client_id"] = config.PAYPAL_CLIENT_ID
             else:
                 body = request.get_json(silent=True) or {}
                 if not isinstance(body, dict) or body.get("consent") is not True:

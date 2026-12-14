@@ -53,7 +53,7 @@ function pricingPage(html) {
       free.querySelector('.plan-foot').innerHTML = `
         <p class="plan-footnote"><a href="/#tool">Try a Quick scan</a> across 100 platforms without signing in. Guest results show a limited number of complete cards.</p>`;
       find('#proCredits').nextSibling.textContent = ' · 3,000+\u00a0platforms';
-      find('.provider-note .via-paypal').textContent = 'Payment approval through PayPal';
+      find('.provider-note .via-paypal').textContent = 'Debit or credit card where available · PayPal';
       find('.provider-note .via-razorpay').textContent = 'Payment approval through Razorpay';
       pro.querySelector('.provider-buttons').insertAdjacentHTML('afterend',
         '<p id="planAvailability" role="status"></p>');

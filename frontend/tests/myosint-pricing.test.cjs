@@ -169,7 +169,7 @@ test('regional loading, yearly totals, eligibility changes and mock authorizatio
   await get('#regionSwitch').press('Enter');
   assert.equal(await get('#proPrice').innerText(), '$19.99');
   await pro.click();
-  assert.equal(await get('#startBasic').innerText(), 'Continue to PayPal');
+  assert.equal(await get('#startBasic').innerText(), 'Sign in with Google');
   assert.equal(await get('#basicConsent').isChecked(), false);
   current = { plan: 'yearly', status: 'expired', active: false, trial_eligible: false };
   await get('#basicConsent').check();

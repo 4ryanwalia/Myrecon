@@ -169,6 +169,10 @@ body[data-ms-site] .billing-switch button:focus-visible { outline: 2px solid cur
 }
 .subscription-dialog .dialog-close:hover { background: var(--ms-hover) }
 #checkoutProvider { font-size: 1rem; font-weight: 550 }
+#paypalCardButton { background: white; border-radius: 6px; overflow: hidden }
+#paypalCardButton:focus-within { outline: 2px solid currentColor; outline-offset: 3px }
+#paypalCardButton[inert] { opacity: .55 }
+#paypalCardButton[data-loading="true"] { visibility: hidden; height: 0 }
 #checkoutBenefits { margin: 4px 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--ms-line); color: var(--ms-sub) }
 #checkoutBenefits strong { font-weight: 600 }
 .trial-timeline { list-style: none }

@@ -267,6 +267,10 @@
 .subscription-consent { display: flex; align-items: flex-start; gap: 10px; font-size: .83rem; line-height: 1.6; margin: 20px 0; }
 .subscription-consent input { margin-top: 5px; accent-color: var(--accent); }
 .subscription-dialog .btn { width: 100%; justify-content: center; min-height: 46px; }
+#paypalCardButton { background: white; border-radius: 6px; overflow: hidden; }
+#paypalCardButton:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
+#paypalCardButton[inert] { opacity: .55; }
+#paypalCardButton[data-loading="true"] { visibility: hidden; height: 0; }
 .subscription-cancel-form { display: grid; gap: 10px; }
 .subscription-cancel-form input {
   width: 100%;
