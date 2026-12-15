@@ -12,7 +12,8 @@ import time
 
 import requests
 
-from core.netguard import page_encoding, safe_get
+from core.netguard import page_encoding, page_title, safe_get
+from modules.sweep import clean_avatar
 
 HEADERS = {
     "User-Agent": (
@@ -539,7 +540,8 @@ def _enrich_from_og_tags(url: str) -> dict:
             # Skip generic/default images
             skip_words = ["default", "logo", "favicon", "placeholder", "share", "open_graph"]
             is_generic = any(w in pic_url.lower() for w in skip_words)
-            if not is_generic:
+            # A stock image must not replace the photo the check already found.
+            if not is_generic and clean_avatar(pic_url):
                 data["profile_pic_url"] = pic_url
                 data["profile_pic_data"] = _download_image(pic_url)
 
@@ -549,11 +551,7 @@ def _enrich_from_og_tags(url: str) -> dict:
             data["bio"] = bio[:200]
 
         # Display name: og:title > twitter:title > <title> tag
-        title = _get("og:title") or _get("twitter:title")
-        if not title:
-            m = re.search(r'<title[^>]*>([^<]+)</title>', page_html, re.IGNORECASE)
-            if m:
-                title = html.unescape(m.group(1)).strip()
+        title = _get("og:title") or _get("twitter:title") or page_title(page_html)
         if title:
             data["display_name"] = title[:100]
 

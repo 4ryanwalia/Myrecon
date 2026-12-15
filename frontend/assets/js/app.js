@@ -1015,7 +1015,9 @@
     const parts = name.split(/\s+(?:[-\u2013\u2014|\u00b7\u2022]|::)\s+/);
     const kept = parts.filter((part) => !namesSite(part));
     if (parts.length > 1 && kept.length < parts.length) name = kept[0] || "";
-    name = name.replace(/^profile(?:\s+of)?\s*:\s*/i, "").trim();
+    const on = name.lastIndexOf(" on ");  // "NASA on Snapchat"
+    if (on > 0 && namesSite(name.slice(on + 4))) name = name.slice(0, on);
+    name = name.replace(/^profile(?:\s+of)?\s*:\s*|\s+live stream$/gi, "").trim();
     if (!name || name.toLowerCase() === platform.toLowerCase()) return handle ? "@" + handle : "";
     return name;
   }

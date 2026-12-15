@@ -150,8 +150,11 @@ PLACEHOLDER_MARKERS = (
     "no_portrait", "no-portrait", "noportrait",
     "missing_user", "missing-user", "missinguser",
     "avatar_placeholder", "user-placeholder", "empty-avatar",
-    # Mastodon's stock picture, and the article banner Dev.to puts on profiles.
-    "/missing.png", "/uploads/articles/",
+    # Mastodon's stock picture, the article banner Dev.to puts on profiles, and
+    # LinkedIn's grey figure (a member's photo comes from media.licdn.com).
+    "/missing.png", "/uploads/articles/", "static.licdn.com",
+    # Snapchat's share image (a scan code for most people) and its stock figure.
+    "/preview/facebook.jpg", "ww1tsuzky2jlztnrzvl5bvlqbepx",
 )
 LOGO_FILES = ("logo.png", "logo.jpg", "logo.jpeg", "logo.svg", "logo.webp")
 OG_ARTWORK_FILES = ("og.png", "og.jpg", "og.jpeg", "og.webp")

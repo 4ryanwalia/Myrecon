@@ -25,7 +25,9 @@ needed for calls to our own fixed third-party endpoints (archive.org, crt.sh,
 rdap.org), where the host is a literal in our source.
 """
 
+import html
 import ipaddress
+import re
 import socket
 import time
 from urllib.parse import urlsplit
@@ -140,6 +142,22 @@ def page_encoding(resp) -> str:
     headers = getattr(resp, "headers", None) or {}
     named = "charset" in str(headers.get("Content-Type", "")).lower()
     return (named and resp.encoding) or "utf-8"
+
+
+# An icon is matched whole, so the label inside it is stepped over.
+_TITLE = re.compile(r"<svg\b(?:[^>]*[^/>])?>.*?(?:<\\?/svg\s*>|\Z)|<title[^>]*>([^<]*)</title>", re.I | re.S)
+
+
+def page_title(page: str) -> str:
+    """
+    The page's own <title>. Icons carry one too, as their spoken label:
+    Snapchat's menu comes before its real title, so "Watch Snapchat Spotlight
+    videos" reached a result card as the account holder's name.
+    """
+    for found in _TITLE.finditer(page):
+        if found.group(1) is not None:
+            return html.unescape(found.group(1)).strip()
+    return ""
 
 
 def safe_get(url: str, *, allowed_hosts=None, redirect_limit=_MAX_REDIRECTS, **kwargs) -> requests.Response:

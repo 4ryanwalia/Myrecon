@@ -143,6 +143,10 @@ test('a page title never stands in for a name, and the printed address carries n
   assert.equal(name('Hacker News', 'Profile: nasa | Hacker News'), 'nasa');
   assert.equal(name('Instagram', 'NASA (@nasa) • Instagram photos and videos'), 'NASA');
   assert.equal(name('Bitbucket', 'Bitbucket'), '@nasa');
+  assert.equal(name('Snapchat', 'NASA on Snapchat'), 'NASA');
+  assert.equal(name('About.me', 'Mr Beast on about.me'), 'Mr Beast');
+  assert.equal(name('Kick', 'nasa Live Stream - Watch Live on KICK'), 'nasa');
+  assert.equal(name('YouTube', 'Hooked on Phonics'), 'Hooked on Phonics');
   assert.equal(name('Fixture', 'Jean-Luc Picard'), 'Jean-Luc Picard');
   const html = context.card({ platform: 'Fixture', url: 'https://source.example/nasa?token=1#top', confidence: 'high' });
   assert.match(html, /class="card-url">source\.example\/nasa</);

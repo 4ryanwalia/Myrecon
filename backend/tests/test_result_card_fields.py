@@ -14,10 +14,11 @@ import requests
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import services.search as search  # noqa: E402
-from core.netguard import page_encoding  # noqa: E402
+from core.netguard import page_encoding, page_title  # noqa: E402
 from modules import enrichment, username_checker  # noqa: E402
 
 REAL = "https://avatars.githubusercontent.com/u/848102?v=4"
+SNAP_PHOTO = "https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvUVg2VHZkaDBHNUMzcXVidWhWaTJh._RS90,90_FMjpeg"
 
 
 def page(body: bytes, content_type: str = "text/html", url: str = "https://soundcloud.com/nasa"):
@@ -36,6 +37,11 @@ def page(body: bytes, content_type: str = "text/html", url: str = "https://sound
     ("https://github.com/opengraph.png", False),
     ("https://mastodon.social/avatars/original/missing.png", False),
     ("https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646.jpg", False),
+    ("https://media.licdn.com/dms/image/v2/D4E03/profile-displayphoto-shrink_200_200/0/1.jpg", True),
+    ("https://static.licdn.com/aero-v1/sc/h/1c5u578iilxfi4m4dvc4q810q", False),
+    (SNAP_PHOTO, True),
+    ("https://www.snapchat.com/@github/preview/facebook.jpg", False),
+    ("https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvWW1tSUZkY2JlZTNrZVl5bVlQbEpxP2JvPQ._RS90,90_FMpng", False),
     ("javascript:alert(1)", False),
     ("", False),
 ])
@@ -109,6 +115,60 @@ def test_quick_scan_text_is_not_garbled(monkeypatch):
     monkeypatch.setattr(username_checker.UsernameChecker, "_confirm_with_sweep", lambda *a, **k: None)
     hit = username_checker.UsernameChecker(delay=0)._check_platform("SoundCloud", "https://soundcloud.com/nasa", 200, "nasa")
     assert hit["exists"] and hit["bio"].startswith("Hello, we\u2019re NASA")
+
+
+ICON = '<svg viewBox="0 0 24 24"><title id="i">Watch Snapchat Spotlight videos</title><path d="M0 0"/></svg>'
+
+
+@pytest.mark.parametrize("html, title", [
+    ("<head><title>NASA &amp; friends</title></head>" + ICON, "NASA & friends"),
+    (ICON + "<title>NASA</title>", "NASA"),
+    ('<svg class="sprite"/><title>NASA</title>', "NASA"),
+    ("<script>var i='" + ICON.replace("</svg>", "<\\/svg>") + "'</script><title>NASA</title>", "NASA"),
+    (ICON, ""),
+    (ICON[:ICON.index("<path")], ""),  # the page was cut in the middle of an icon
+    ("", ""),
+])
+def test_an_icon_label_is_never_the_page_title(html, title):
+    assert page_title(html) == title
+
+
+def _check(monkeypatch, platform, url, html):
+    monkeypatch.setattr(username_checker.requests, "get", lambda *a, **k: page(html.encode(), url=url))
+    monkeypatch.setattr(username_checker.UsernameChecker, "_confirm_with_sweep", lambda *a, **k: None)
+    return username_checker.UsernameChecker(delay=0)._check_platform(platform, url, 200, "nasa")
+
+
+def test_a_card_reads_the_tags_far_down_the_page_but_the_verdict_does_not(monkeypatch):
+    """Snapchat's tags start at about 265,000 characters, after its menu icons."""
+    share = '<meta property="og:image" content="https://www.snapchat.com/@nasa/preview/facebook.jpg">'
+    far = "x" * 260_000 + '<title>NASA (@nasa) | Snapchat Stories</title><meta property="og:title" content="NASA on Snapchat">' + share
+    url = "https://www.snapchat.com/add/nasa"
+    bare = _check(monkeypatch, "Snapchat", url, "<html><body>" + ICON)
+    ordinary = _check(monkeypatch, "Snapchat", url, "<html><body>" + ICON + far)
+    public = _check(monkeypatch, "Snapchat", url, "<html><body>" + ICON + far
+                    + r'<script>push("{\"profilePictureUrl\":\"' + SNAP_PHOTO + r'\",\"x\":1}")</script>')
+    assert "display_name" not in bare
+    assert ordinary["display_name"] == public["display_name"] == "NASA on Snapchat"
+    # The share image is a scan code, so without a photo of its own there is none.
+    assert "profile_pic_url" not in ordinary
+    assert public["profile_pic_url"] == SNAP_PHOTO
+    for hit in (ordinary, public):
+        assert (hit["confidence"], hit["match_score"]) == (bare["confidence"], bare["match_score"])
+
+    monkeypatch.setattr(enrichment, "safe_get", lambda *a, **k: page(("<html><head>" + share + "</head>").encode()))
+    monkeypatch.setattr(enrichment, "_download_image", lambda *a, **k: b"")
+    enrichment.ProfileEnricher(delay=0).enrich(public)
+    assert public["profile_pic_url"] == SNAP_PHOTO  # the later lookup keeps it
+
+
+def test_the_start_of_the_page_still_wins_over_the_rest(monkeypatch):
+    """GitHub calls a person "spez - Overview" in the tag further down."""
+    hit = _check(monkeypatch, "GitHub", "https://github.com/nasa",
+                 "<html><head><title>nasa (Space Agency) \u00b7 GitHub</title></head>" + "x" * 30_000
+                 + f'<meta property="og:title" content="nasa - Overview"><meta property="og:image" content="{REAL}">')
+    assert hit["display_name"] == "nasa (Space Agency) \u00b7 GitHub"
+    assert hit["profile_pic_url"] == REAL
 
 
 def test_a_long_page_is_read_short_instead_of_losing_its_picture(monkeypatch):

@@ -22,7 +22,7 @@ from urllib.parse import urlparse, urlsplit, urlunsplit
 
 import requests
 
-from core.netguard import BlockedRequest, page_encoding, safe_get
+from core.netguard import BlockedRequest, page_encoding, page_title, safe_get
 from modules.profile_identity import profile_identity
 
 # ──────────────────────────────────────────────────────────────
@@ -250,9 +250,9 @@ def parse_meta(page_html: str) -> dict:
             key = km.group("val").lower()
             if key not in meta:
                 meta[key] = _html.unescape(cm.group("val")).strip()
-    tm = re.search(r"<title[^>]*>([^<]*)</title>", page_html, re.IGNORECASE)
-    if tm:
-        meta["__title__"] = _html.unescape(tm.group(1)).strip()
+    title = page_title(page_html)
+    if title:
+        meta["__title__"] = title
     cn = re.search(
         r'<link[^>]+rel=(?P<q>["\'])canonical(?P=q)[^>]*href=(?P<q2>["\'])(?P<val>.*?)(?P=q2)',
         page_html, re.IGNORECASE,
@@ -442,6 +442,11 @@ def rejection_reason(status_code: int, score=None) -> str:
     return "only weak signals, not enough to confirm"
 
 
+# Snapchat's share image is a scan code for most people. A public profile also
+# names the account's own square photo in the data behind the page.
+_SNAPCHAT_PHOTO = re.compile(r'\\?"profilePictureUrl\\?"\s*:\s*\\?"(https://[^"\\]+)')
+
+
 def extract_metadata(result: dict, meta: dict) -> None:
     """Populate bio / avatar / display name from parsed meta tags."""
     desc = meta.get("og:description") or meta.get("description")
@@ -625,6 +630,17 @@ class UsernameChecker:
                 if score >= 0:
                     result["exists"] = True
                     result["confidence"] = _confidence_label(score)
+                    # YouTube, GitHub and Snapchat put these tags far down the
+                    # page. Only the card reads that far, the score above does
+                    # not, and whatever the start of the page said still wins.
+                    if "og:image" not in meta:
+                        rest = parse_meta(resp.text)
+                        if meta.get("__title__"):
+                            rest.pop("og:title", None)
+                        meta = {**rest, **meta}
+                    if name == "Snapchat":
+                        photo = _SNAPCHAT_PHOTO.search(resp.text)
+                        meta = {**meta, "og:image": photo.group(1) if photo else ""}
                     extract_metadata(result, meta)
                     # On a site that puts the requested handle into the page for
                     # anyone (the sweep marks these echoes_handle; Telegram titles
