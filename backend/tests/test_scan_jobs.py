@@ -189,6 +189,37 @@ def test_worker_claim_after_firebase_removes_empty_lists(setup):
     assert response.json['job']['names'] == []
 
 
+def test_one_account_cannot_fill_the_queue_with_unlimited_extended_scans(setup, monkeypatch):
+    memory, client = setup
+    monkeypatch.setattr(config, "SCAN_JOB_LIMIT", 8)
+    until = plans._now_ms() + 86_400_000
+    memory.set("web/users/u", {"subscription": {"id": "I-X", "status": "active", "period": "trial", "until": until}})
+    who = {"owner": "pro", "uid": "u"}
+    monkeypatch.setattr(scan_job_api, "_owner", lambda api: (who["owner"], who["uid"]))
+    monkeypatch.setattr(api, "_admit_scan", lambda scope, cached, job_id=None, free=False:
+                        (who["uid"], plans.consume_extended_scan(who["uid"], job_id=job_id)))
+
+    def start(request_id, scope="extended"):
+        with api.app.test_request_context():
+            return api.app.make_response(scan_job_api._handle(
+                api, {"username": "fixture", "scope": scope, "request_id": request_id}, True))
+    assert start("first-request-0001").status_code == 200
+    assert start("second-request-001").status_code == 200
+    assert start("second-request-001").status_code == 200  # a reconnect is not another scan
+    refused = start("third-request-0001")
+    assert refused.status_code == 429 and refused.get_json()["code"] == "extended_scans_running"
+    assert len(memory.get(jobs.ROOT)) == 2 and len(memory.get("web/users/u")["scan_job_receipts"]) == 2
+    # Other people, and this person's other scans, are unaffected.
+    jobs.reserve("d" * 32, "fixture", "extended", False, "someone-else", "v")
+    jobs.reserve("e" * 32, "fixture", "full", False, "pro", "u")
+    # It is a limit on running at once, not on how many: a finished scan frees its place.
+    done = next(key for key, job in memory.get(jobs.ROOT).items() if job["owner"] == "pro")
+    stored = memory.get(jobs.ROOT)
+    stored[done]["status"] = "complete"
+    memory.set(jobs.ROOT, stored)
+    assert start("fourth-request-001").status_code == 200
+
+
 def test_global_render_capacity_and_queue_bound(setup, monkeypatch):
     queued()
     queued("b" * 32)
@@ -600,6 +631,21 @@ def test_idle_polling_skips_dispatch_reads_and_preserves_concurrent_reserve(setu
     queued("f" * 32)
     jobs._sync_signal({"active": False, "maint": False, "prune_at": 0}, seq_before)
     assert jobs.pending_dispatch() is True
+
+
+@pytest.mark.parametrize("scope", ["full", "extended"])
+def test_failed_unlimited_scan_has_nothing_to_refund_and_is_settled(setup, scope):
+    memory, _ = setup
+    record = {"pass": {"plan": "pass_month", "until": plans._now_ms() + 86_400_000},
+              "extended": {"scans_left": 2}}
+    memory.set("web/users/u", record)
+    job = queued(scope=scope)
+    consume = plans.consume_extended_scan if scope == "extended" else plans.consume_standard_scan
+    assert consume("u", job["id"]) is None
+    jobs.fail(job["id"])
+    scan_job_runner.maintenance()
+    assert jobs.get(job["id"])["refund_done"] is True
+    assert memory.get("web/users/u")["extended"] == {"scans_left": 2}  # older credits stay as they were
 
 
 def test_settled_refund_avoids_repeated_user_reads(setup, monkeypatch):

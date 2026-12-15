@@ -38,17 +38,23 @@
     try { localStorage.removeItem(guestKey); } catch {}
     paint();
   }
+  // The select stays the single source of truth; these buttons set it and
+  // mirror it, as "Is this you?" does in the Android app.
+  function buttons(selected) {
+    const locked = !ready || owner !== uid();
+    return `<div class="match-own"><span>Is this you?</span><div role="group" aria-label="Is this you?">${Object.entries(labels).map(([v, text]) =>
+      `<button type="button" data-own="${v}" aria-pressed="${selected === v}" aria-disabled="${locked}"${locked ? ' tabindex="-1"' : ""}>${text}</button>`).join("")}</div></div>`;
+  }
   function controls(url) {
     url = key(url);
     if (!url) return "";
     const selected = choice(url)?.choice || "";
-    return `<div class="match-choice" data-match-url="${esc(url)}"><label>Your ownership choice <select aria-label="Your ownership choice" data-match-choice${!ready || owner !== uid() ? " disabled" : ""}><option value="">Not reviewed</option>${Object.entries(labels).map(([v, text]) => `<option value="${v}"${selected === v ? " selected" : ""}>${text}</option>`).join("")}</select></label><div data-cleanup-wrap${selected === "mine" ? "" : " hidden"}><label>My cleanup record <select data-cleanup aria-label="My cleanup record">${Object.entries({review:"Review",keep:"Keep",requested:"Removal requested",completed:"Completed (recorded by me)"}).map(([v,t]) => `<option value="${v}">${t}</option>`).join("")}</select></label><p class="hint">User-recorded, not independently verified. An unavailable source does not prove deletion.</p><a href="/privacy/">Account-removal guidance</a>${window.MyReconCleanup?.controls(url) || ""}</div><p class="hint" role="status" data-match-status>${esc(message(url))}</p></div>`;
+    return `<div class="match-choice" data-match-url="${esc(url)}"><label hidden>Your ownership choice <select aria-label="Your ownership choice" data-match-choice${!ready || owner !== uid() ? " disabled" : ""}><option value="">Not reviewed</option>${Object.entries(labels).map(([v, text]) => `<option value="${v}"${selected === v ? " selected" : ""}>${text}</option>`).join("")}</select></label>${buttons(selected)}<div data-cleanup-wrap${selected === "mine" ? "" : " hidden"}><label>My cleanup record <select data-cleanup aria-label="My cleanup record">${Object.entries({review:"Review",keep:"Keep",requested:"Removal requested",completed:"Completed (recorded by me)"}).map(([v,t]) => `<option value="${v}">${t}</option>`).join("")}</select></label><p class="hint">User-recorded, not independently verified. An unavailable source does not prove deletion.</p><a href="/privacy/">Account-removal guidance</a>${window.MyReconCleanup?.controls(url) || ""}</div><p class="hint" role="status" data-match-status>${esc(message())}</p></div>`;
   }
-  function message(url) {
+  function message() {
     if (loadError) return loadError;
     if (!ready || owner !== uid()) return "Loading your choices…";
-    const row = choice(url);
-    return `${row ? "Your choice: " + labels[row.choice] + ". " : ""}${owner ? "Choices last for this page only." : "Choices last for this page only."} A username match alone does not establish identity; your choice is self-reported.`;
+    return "Your choice stays on this page only.";
   }
   function paint(error) {
     document.querySelectorAll("[data-match-url]").forEach(el => {
@@ -58,8 +64,14 @@
       const cleanup = el.querySelector("[data-cleanup]");
       cleanup.value = choice(el.dataset.matchUrl)?.cleanup || "review";
       cleanup.disabled = select.disabled;
+      el.querySelectorAll("[data-own]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.own === select.value));
+        // Not the disabled attribute: a brief busy state must not drop keyboard focus.
+        button.setAttribute("aria-disabled", String(select.disabled));
+        button.tabIndex = select.disabled ? -1 : 0;
+      });
       el.querySelector("[data-cleanup-wrap]").hidden = select.value !== "mine";
-      el.querySelector("[data-match-status]").textContent = error || message(el.dataset.matchUrl);
+      el.querySelector("[data-match-status]").textContent = error || message();
     });
     document.dispatchEvent(new Event("myrecon-choices-changed"));
   }
@@ -71,6 +83,13 @@
     if (row) copy.ownership_choice = { ...row, basis: "user_assertion" };
     return copy;
   }
+  document.addEventListener("click", e => {
+    const button = e.target.closest?.("[data-own]");
+    const select = button?.closest("[data-match-url]")?.querySelector("[data-match-choice]");
+    if (!select || select.disabled) return;
+    select.value = select.value === button.dataset.own ? "" : button.dataset.own;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
   document.addEventListener("change", async e => {
     const select = e.target.closest?.("[data-match-choice], [data-cleanup]");
     if (!select || saving || !ready || owner !== uid()) return;

@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Result cards, as in the Android app (2026-12-15): a band in the platform's
+   colour, its picture or mark in a ring of the same colour, a status chip and
+   one wide "Open on X" button. Colours arrive as --brand-grad, --brand-button,
+   --brand-accent and --brand-on from assets/js/platform-brand.js; the fallbacks
+   below are for a card drawn without them.
+   ========================================================================== */
+.results .profile-card, .results .email-profile-card { padding: 22px 16px 16px; border-radius: 16px; }
+.results .profile-card { display: flex; flex-direction: column; color: var(--text); }
+.results .card-grid > .card-locked { border-radius: 16px; }
+
+/* The band replaces the confidence rail; the chip beside the name carries the status. */
+.results .card.profile-card::before, .results .card.email-profile-card::before {
+  inset: 0 0 auto; width: auto; height: 6px; background: var(--brand-grad, var(--border-strong));
+}
+.results .card.profile-card:has(.conf-low)::before { background: var(--border-strong); }
+.results .card.profile-card:hover { border-color: color-mix(in srgb, var(--brand-accent, var(--text)) 45%, var(--border)); }
+
+/* Picture ring. Marks sit on the full brand colour, like an app icon; letters
+   sit on a tint of it, as in the app. A loaded picture covers either one. */
+.results :is(.profile-card, .email-profile-card) .avatar {
+  width: 56px; height: 56px; padding: 2.5px; border: 0; border-radius: 16px;
+  background: var(--brand-grad, var(--border-strong));
+}
+.results :is(.profile-card, .email-profile-card) .avatar-fallback {
+  --tint: var(--brand-accent, var(--text-mute));
+  border-radius: 13.5px; font: 700 1.15rem/1 var(--mono);
+  color: color-mix(in srgb, var(--tint) 72%, var(--text));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tint) 30%, var(--surface)), color-mix(in srgb, var(--tint) 14%, var(--surface)));
+}
+.results :is(.profile-card, .email-profile-card) .avatar-fallback:has(svg) { color: var(--brand-on, #fff); background: none; }
+.results :is(.profile-card, .email-profile-card) .avatar-fallback svg { width: 29px; height: 29px; fill: currentColor; }
+.results :is(.profile-card, .email-profile-card) .avatar img[data-avatar] {
+  inset: 2.5px; width: calc(100% - 5px); height: calc(100% - 5px); border-radius: 13.5px; background: var(--surface);
+}
+
+.profile-card .card-head { gap: 14px; }
+.profile-card .card-id { flex: 1; min-width: 0; }
+.profile-card .card-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.profile-card .card-title { min-width: 0; font-size: 1.04rem; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-title-row .meta-tag {
+  flex: none; padding: 2px 9px; border: 0; border-radius: 99px; font-weight: 700; line-height: 1.5;
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
+.profile-card .card-name { margin-top: 1px; font-size: .88rem; line-height: 1.45; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-card .card-url { font-family: var(--mono); font-size: .74rem; line-height: 1.5; }
+.profile-card > .hint, .profile-card > .card-bio { margin: 12px 0 0; }
+.profile-card > .hint { font-size: .8rem; line-height: 1.5; }
+.profile-card .card-quote {
+  font-size: .9rem; line-height: 1.55; color: color-mix(in srgb, var(--text) 85%, transparent);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.profile-card .card-meta { align-items: center; margin: 12px 0 14px; }
+.profile-card .card-meta .tag { margin-left: 0; }
+
+/* The main action, in the platform's own colour. */
+.card-open {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; margin-top: auto; padding: 10px 14px;
+  border-radius: 12px; font-size: .93rem; font-weight: 700; line-height: 1.35; text-align: center;
+  color: var(--brand-on, #fff); background: var(--brand-button, var(--accent-2));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);
+  transition: transform .15s ease, filter .15s ease;
+}
+.card-open svg { flex: none; }
+a.card-open:hover, .card-link:hover .card-open { filter: brightness(1.1); }
+a.card-open:active { transform: scale(.985); }
+a.card-open:focus-visible { border-radius: 12px; }
+.email-profile-links .card-open { flex: 1 1 100%; margin-top: 0; font-size: .93rem; text-decoration: none; }
+/* An unconfirmed address never gets the colour of a found account. */
+.card-open.is-quiet { color: var(--text); background: transparent; box-shadow: inset 0 0 0 1px var(--border-control); }
+
+/* "Is this you?" */
+.match-choice { margin-top: 14px; font-size: .84rem; }
+.match-own { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; color: var(--text-dim); font-weight: 600; }
+.match-own > [role="group"] { display: flex; flex-wrap: wrap; gap: 6px; }
+.match-own button {
+  min-height: 38px; padding: 6px 12px; border: 1px solid var(--border-control); border-radius: 9px; cursor: pointer;
+  background: transparent; color: var(--text); font-size: .82rem; font-weight: 600; transition: background-color .15s ease;
+}
+.match-own button:hover { background: var(--surface-2); }
+.match-own button[aria-pressed="true"] { color: var(--bg); background: var(--text); border-color: var(--text); }
+.match-own button[aria-disabled="true"] { opacity: .6; cursor: default; }
+.match-choice [data-match-status] { margin-top: 8px; font-size: .76rem; }
+.match-choice [data-cleanup-wrap] { margin-top: 12px; }
+.match-choice [data-cleanup-wrap] select {
+  min-height: 38px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--border-control); border-radius: 9px;
+  background: var(--surface-2); color: var(--text);
+}
+
+/* Cards arrive one after another, as on the phone. */
+@media (prefers-reduced-motion: no-preference) {
+  .card-grid > .profile-card:nth-child(2) { animation-delay: 45ms; }
+  .card-grid > .profile-card:nth-child(3) { animation-delay: 90ms; }
+  .card-grid > .profile-card:nth-child(4) { animation-delay: 135ms; }
+  .card-grid > .profile-card:nth-child(5) { animation-delay: 180ms; }
+  .card-grid > .profile-card:nth-child(6) { animation-delay: 225ms; }
+  .card-grid > .profile-card:nth-child(n + 7) { animation-delay: 270ms; }
+  .live-found .profile-card:nth-child(n) { animation-delay: 0s; }
+}
+@media (prefers-reduced-motion: reduce) { .card-open { transition: none; } }
+@media (max-width: 820px) { .match-own button, .match-choice [data-cleanup-wrap] select { min-height: 44px; } }
+@media print {
+  .match-choice { display: none; }
+  .card-open { display: none; }
+  .results .profile-card { display: block; }
+}

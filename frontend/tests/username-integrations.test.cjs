@@ -8,9 +8,11 @@ function renderer() {
   const context = { window: { MYRECON: { endpoints: {} }, matchMedia: () => ({ matches: true }) },
     URL, location: { href: 'https://myrecon.xyz/' },
     document: { addEventListener() {}, querySelector: () => null, querySelectorAll: () => [] } };
-  const source = fs.readFileSync(path.join(__dirname, '../assets/js/app.js'), 'utf8')
-    .replace(/\}\)\(\);\s*$/, 'globalThis.adapter = { profileCard, buildTextSummary };})();');
-  vm.runInNewContext(source, context);
+  const script = (file) => fs.readFileSync(path.join(__dirname, '../assets/js', file), 'utf8');
+  vm.createContext(context);
+  vm.runInContext(script('platform-brand.js'), context);
+  vm.runInContext(script('app.js')
+    .replace(/\}\)\(\);\s*$/, 'globalThis.adapter = { profileCard, buildTextSummary };})();'), context);
   return context.adapter;
 }
 
@@ -28,8 +30,9 @@ test('live and final cards preserve zero statistics, source and safe public link
     assert.match(html, /href="https:\/\/example.com\//);
     assert.match(html, /Alice &lt;script&gt;/);
     assert.doesNotMatch(html, /javascript:|<script>/);
-    assert.match(html, /^<div class="card">/);
-    assert.match(html, /Open profile/);
+    assert.match(html, /^<div class="card profile-card" style="--brand-grad:/);
+    assert.equal((html.match(/class="card-open"/g) || []).length, 1);
+    assert.match(html, /<a class="card-open" href="https:\/\/www\.inkitt\.com\/alice"[^>]*>Open on Inkitt /);
   }
 });
 
@@ -42,8 +45,9 @@ test('unconfirmed source links explain what to check in both live and final resu
     assert.match(html, /href="https:\/\/example\.com\/fixture"/);
     assert.match(html, /Fixture evidence/);
     assert.match(html, /missing-page message leaves the account unconfirmed/);
-    assert.match(html, live ? /Open Fixture source page in a new tab/ : /Check source page/);
-    assert.doesNotMatch(html, /Open profile/);
+    if (live) assert.match(html, /Open Fixture source page in a new tab/);
+    assert.match(html, /class="card-open is-quiet"[^>]*>Check source page /);
+    assert.doesNotMatch(html, /Open on |Account found/);
   }
 });
 

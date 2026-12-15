@@ -131,6 +131,17 @@ class _PinnedAdapter(HTTPAdapter):
         self.poolmanager.pool_classes_by_scheme = dict(self._pool_classes)
 
 
+def page_encoding(resp) -> str:
+    """
+    How to decode a fetched page. requests assumes Latin-1 when an HTML reply
+    names no charset, but nearly every such site is UTF-8: SoundCloud's "we're"
+    reached the result card as three wrong characters.
+    """
+    headers = getattr(resp, "headers", None) or {}
+    named = "charset" in str(headers.get("Content-Type", "")).lower()
+    return (named and resp.encoding) or "utf-8"
+
+
 def safe_get(url: str, *, allowed_hosts=None, redirect_limit=_MAX_REDIRECTS, **kwargs) -> requests.Response:
     """
     `requests.get` for URLs we did not choose.

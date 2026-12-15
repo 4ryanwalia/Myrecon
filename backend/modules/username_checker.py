@@ -22,7 +22,7 @@ from urllib.parse import urlparse, urlsplit, urlunsplit
 
 import requests
 
-from core.netguard import BlockedRequest, safe_get
+from core.netguard import BlockedRequest, page_encoding, safe_get
 from modules.profile_identity import profile_identity
 
 # ──────────────────────────────────────────────────────────────
@@ -396,6 +396,12 @@ def _sweep_platforms() -> dict:
     return _SWEEP_BY_NAME
 
 
+def platform_category(name: str) -> str:
+    """The catalogue's category for a platform ("Social", "Gaming"), which
+    gives a result card its colour when the platform has none of its own."""
+    return (_sweep_platforms().get(str(name or "").lower()) or {}).get("category", "")
+
+
 def _confidence_label(score: int) -> str:
     """
     high, account-specific evidence (handle in title, follower counts)
@@ -538,6 +544,7 @@ def verify_profile_url(url: str, username: str, timeout: int = 8) -> dict:
     if resp.status_code != 200:
         return out
 
+    resp.encoding = page_encoding(resp)
     meta = parse_meta(resp.text[:20000])
     score = confidence_score(resp, username, meta)
     out["meta"] = meta
@@ -595,6 +602,7 @@ class UsernameChecker:
             result["status_code"] = resp.status_code
 
             if resp.status_code == expected:
+                resp.encoding = page_encoding(resp)
                 meta = parse_meta(resp.text[:20000])
                 if name == "Buymeacoffee":
                     # Shared with the full sweep: require the exact active

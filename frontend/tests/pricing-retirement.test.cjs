@@ -34,7 +34,7 @@ test("all four renewal charges and visible FAQ answers match pricing metadata", 
   const service = data.find(s => s["@type"] === "WebPage").mainEntity;
   const faq = data.find(s => s["@type"] === "FAQPage").mainEntity;
   assert.equal(service.offers.length, 4);
-  for (const [code, monthly, annual, precision] of [["USD", 3.99, 19.99, 2], ["INR", 299, 1999, 0]]) {
+  for (const [code, monthly, annual, precision] of [["USD", 3.99, 22.99, 2], ["INR", 399, 2299, 0]]) {
     const offers = service.offers.filter(o => o.priceCurrency === code);
     assert.deepEqual(offers.map(o => [Number(o.price), o.priceSpecification.billingDuration]), [[monthly, "P1M"], [annual, "P1Y"]]);
     assert.ok(doc.querySelector(".pricing-faq").textContent.includes((annual / 12).toFixed(precision) + "/month"));

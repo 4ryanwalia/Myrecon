@@ -29,10 +29,12 @@ def setup(monkeypatch):
     monkeypatch.setattr(config, "RATE_LIMIT_ENABLED", False)
     for name, value in {"PAYPAL_CLIENT_ID": "client", "PAYPAL_CLIENT_SECRET": "secret", "PAYPAL_WEBHOOK_ID": "webhook",
                         "PAYPAL_ENV": "sandbox", "RAZORPAY_KEY_ID": "rzp_test_key", "RAZORPAY_KEY_SECRET": "secret",
-                        "RAZORPAY_WEBHOOK_SECRET": "hook", "BASIC_RAZORPAY_MONTHLY_PLAN_ID": "plan_basic"}.items():
+                        "RAZORPAY_WEBHOOK_SECRET": "hook"}.items():
         monkeypatch.setattr(config, name, value)
-    for key in ("MONTHLY_TRIAL_7D", "YEARLY_TRIAL_7D", "MONTHLY_PAID", "YEARLY_PAID"):
-        monkeypatch.setattr(config, "BASIC_PAYPAL_" + key + "_PLAN_ID", "P-" + key)
+    monkeypatch.setattr(config, "BILLING_PLAN_IDS", {
+        "monthly_399_trial_3d": "P-MONTHLY-TRIAL", "monthly_399_paid": "P-MONTHLY-PAID",
+        "yearly_2299_trial_3d": "P-YEARLY-TRIAL", "yearly_2299_paid": "P-YEARLY-PAID",
+        "inr_monthly_39900": "plan_basic"})
 
 
 def seed(provider="paypal", plan="monthly", trial=True):
@@ -52,10 +54,11 @@ def remote(status="ACTIVE", paid=False, amount="3.99"):
 
 
 def test_catalog_and_fail_closed_without_configuration(monkeypatch):
-    assert [(o["amount"], o["scans"]) for o in sub.offers()] == [(399, 10), (1999, 120), (29900, 10), (199900, 120)]
+    assert [o["amount"] for o in sub.offers()] == [399, 2299, 39900, 229900]
+    assert all(o["extended_scans_unlimited"] for o in sub.offers())
     assert [o["provider"] for o in sub.offers()] == ["paypal", "paypal", "razorpay", "razorpay"]
-    assert all(o["trial_days"] == 7 for o in sub.offers())
-    monkeypatch.setattr(config, "BASIC_PAYPAL_YEARLY_PAID_PLAN_ID", "")
+    assert all(o["trial_days"] == 3 for o in sub.offers())
+    monkeypatch.setattr(config, "PAYPAL_WEBHOOK_ID", "")
     assert not sub.enabled("paypal")
     monkeypatch.setattr(config, "RAZORPAY_WEBHOOK_SECRET", "")
     assert not sub.enabled("razorpay")
@@ -79,11 +82,10 @@ def test_paid_period_and_concurrent_duplicates(monkeypatch, plan, amount, credit
     monkeypatch.setattr(paypal, "_call", lambda *a, **k: remote(paid=True, amount=amount))
     with ThreadPoolExecutor(max_workers=6) as pool:
         list(pool.map(lambda _: sub.sync("paypal", SID, UID), range(12)))
-    assert plans.get_account(UID)["subscription_scans_left"] == credits
-    source = plans.consume_extended_scan(UID)
-    sub.sync("paypal", SID, UID)
-    assert plans.get_account(UID)["subscription_scans_left"] == credits - 1
-    plans.refund_full_scan(UID, source)
+    account = plans.get_account(UID)
+    assert account["subscription_scans_left"] == credits and account["extended_scans_unlimited"]
+    # Unlimited: scanning far past the old allowance never spends or refuses.
+    assert [plans.consume_extended_scan(UID) for _ in range(credits + 5)] == [None] * (credits + 5)
     assert plans.get_account(UID)["subscription_scans_left"] == credits
 
 
@@ -132,8 +134,7 @@ def test_bmc_pack_survives_subscription_expiry(monkeypatch):
     plans.grant_pass(UID, "extended", "bmc:purchase")
     monkeypatch.setattr(paypal, "_call", lambda *a, **k: remote())
     sub.sync("paypal", SID, UID)
-    source = plans.consume_extended_scan(UID)
-    assert source.startswith("subscription:")
+    assert plans.consume_extended_scan(UID) is None  # the pack is untouched while Pro is active
     monkeypatch.setattr(plans, "_now_ms", lambda: (NOW + 4 * 86400) * 1000)
     account = plans.get_account(UID)
     assert account["standard_scans_unlimited"] and account["extended_scans_left"] == 10
@@ -144,7 +145,7 @@ def test_renewal_resets_not_stacks_and_old_refund_cannot_add_credits(monkeypatch
     obj = remote(paid=True)
     monkeypatch.setattr(paypal, "_call", lambda *a, **k: obj)
     sub.sync("paypal", SID, UID)
-    source = plans.consume_extended_scan(UID)
+    source = "subscription:" + SID + ":paid:" + str(NOW * 1000)  # a scan charged before Pro became unlimited
     obj["billing_info"]["last_payment"]["time"] = iso(NOW + 30 * 86400)
     obj["billing_info"]["next_billing_time"] = iso(NOW + 61 * 86400)
     sub.sync("paypal", SID, UID)
@@ -214,7 +215,8 @@ def test_checkout_server_owns_plan_and_prevents_duplicate(monkeypatch):
         return {"id": SID, "links": [{"rel": "approve", "href": "https://www.sandbox.paypal.com/webapps/billing/subscriptions?ba_token=x"}]}
     monkeypatch.setattr(paypal, "_call", provider)
     result = sub.checkout(UID, "yearly")
-    assert result["amount"] == 1999 and result["trial"]
+    assert result["amount"] == 2299 and result["trial"] and result["trial_days"] == 3
+    assert store.store.get(sub._path("paypal", SID))["amount"] == 2299
     assert calls[0]["plan_id"] == "server-plan"
     with pytest.raises(ValueError): sub.checkout(UID, "monthly")
     assert len(calls) == 1
@@ -257,7 +259,7 @@ def test_razorpay_renewal_failure_and_retry_do_not_stack(monkeypatch):
     sub.sync('razorpay',sid,UID)
     plans.consume_extended_scan(UID)
     sub.sync('razorpay',sid,UID)
-    assert plans.get_account(UID)['subscription_scans_left']==9
+    assert plans.get_account(UID)['subscription_scans_left']==10
     obj.update(status='halted')
     sub.sync('razorpay',sid,UID)
     assert not plans.get_account(UID)['standard_scans_unlimited']
@@ -265,6 +267,7 @@ def test_razorpay_renewal_failure_and_retry_do_not_stack(monkeypatch):
 @pytest.mark.parametrize('provider,plan', [('paypal','monthly'),('razorpay','inr_monthly')])
 def test_interrupted_checkout_resumes_same_subscription(monkeypatch,provider,plan):
     sid=seed(provider,plan)
+    store.store.transaction(sub._path(provider,sid),lambda cur:{**cur,'amount':sub.CATALOG[plan]['amount']})
     obj=remote('APPROVAL_PENDING') if provider=='paypal' else {'id':sid,'plan_id':'provider-plan','notes':{'binding':'binding'},'status':'created','paid_count':0}
     module=paypal if provider=='paypal' else razorpay
     def provider_call(method,*args,**kwargs):
@@ -327,12 +330,12 @@ def test_razorpay_yearly_offer_is_enabled_and_provisions_verified_plan(monkeypat
     state, call = _razorpay_fake()
     monkeypatch.setattr(razorpay, "_call", call)
     result = sub.checkout(UID, "inr_yearly")
-    assert result["provider"] == "razorpay" and result["amount"] == 199900 and result["trial"]
+    assert result["provider"] == "razorpay" and result["amount"] == 229900 and result["trial"]
     created_plan = next(j for m, p, j in state["calls"] if p == "/plans")
     assert created_plan["period"] == "yearly" and created_plan["interval"] == 1
-    assert created_plan["item"] == {"name": "MyRecon Pro yearly", "amount": 199900, "currency": "INR"}
+    assert created_plan["item"] == {"name": "MyRecon Pro yearly", "amount": 229900, "currency": "INR"}
     payload = next(iter(state["subs"].values()))
-    assert payload["total_count"] == 10 and payload["start_at"] == NOW + 7 * 86400
+    assert payload["total_count"] == 10 and payload["start_at"] == NOW + 3 * 86400
     # The provisioned plan is cached; a second account reuses it.
     store.store.set(sub._user(UID), {})
     sub.checkout(UID, "inr_yearly")
@@ -340,7 +343,7 @@ def test_razorpay_yearly_offer_is_enabled_and_provisions_verified_plan(monkeypat
 
 
 def test_razorpay_yearly_rejects_mismatched_configured_plan(monkeypatch):
-    monkeypatch.setattr(config, "BASIC_RAZORPAY_YEARLY_PLAN_ID", "plan_WRONG")
+    monkeypatch.setattr(config, "BILLING_PLAN_IDS", {"inr_yearly_229900": "plan_WRONG"})
     monkeypatch.setattr(razorpay, "_call", lambda method, path, **k: {
         "id": "plan_WRONG", "period": "yearly", "interval": 1, "item": {"amount": 29900, "currency": "INR"}})
     with pytest.raises(ValueError, match="does not match"):
@@ -420,6 +423,7 @@ def test_pending_paypal_approval_is_not_replaced_by_razorpay(monkeypatch):
 def test_same_razorpay_plan_resumes_instead_of_closing(monkeypatch):
     seed("razorpay", "inr_yearly")
     store.store.transaction(sub._user(UID), lambda cur: {**cur, "subscription": {**cur["subscription"], "status": "created"}})
+    store.store.transaction(sub._path("razorpay", "sub_TEST123456"), lambda cur: {**cur, "amount": 229900})
     state, call = _razorpay_fake()
     monkeypatch.setattr(razorpay, "_call", call)
     assert sub.checkout(UID, "inr_yearly")["id"] == "sub_TEST123456"
@@ -453,10 +457,10 @@ def test_abandoned_paypal_checkout_allows_a_new_trial(monkeypatch):
         if path.startswith("/v1/billing/plans/"):
             plan_id = path.rsplit("/", 1)[1]
             return {"id": plan_id, "status": "ACTIVE", "billing_cycles": [
-                {"tenure_type": "TRIAL", "total_cycles": 1, "frequency": {"interval_unit": "DAY", "interval_count": 7},
+                {"tenure_type": "TRIAL", "total_cycles": 1, "frequency": {"interval_unit": "DAY", "interval_count": 3},
                  "pricing_scheme": {"fixed_price": {"value": "0", "currency_code": "USD"}}},
                 {"tenure_type": "REGULAR", "total_cycles": 0, "frequency": {"interval_unit": "YEAR", "interval_count": 1},
-                 "pricing_scheme": {"fixed_price": {"value": "19.99", "currency_code": "USD"}}}]}
+                 "pricing_scheme": {"fixed_price": {"value": "22.99", "currency_code": "USD"}}}]}
         if path == "/v1/billing/subscriptions":
             return {"id": "I-NEWSUB123456", "links": [{"rel": "approve", "href": "https://www.sandbox.paypal.com/webapps/billing/x"}]}
         raise AssertionError(path)
@@ -488,8 +492,8 @@ def test_paypal_outage_does_not_close_a_pending_checkout(monkeypatch):
 
 
 
-def test_new_trials_last_seven_days_and_running_three_day_trials_keep_three(monkeypatch):
-    # A checkout made after the change stores its length; it runs 7 days.
+def test_running_seven_day_trials_keep_seven_days(monkeypatch):
+    # Sold as 7 days before trials went back to 3: it still runs 7.
     seed()
     store.store.transaction(sub._path("paypal", SID), lambda cur: {**cur, "trial_days": 7})
     monkeypatch.setattr(paypal, "_call", lambda *a, **k: remote())
@@ -506,7 +510,7 @@ def test_trial_started_before_the_change_still_ends_after_three_days(monkeypatch
     assert sub.sync("paypal", SID, UID)["trial_until"] == (NOW + 3 * 86400) * 1000
 
 
-def test_checkout_records_trial_length_and_uses_the_seven_day_plan(monkeypatch):
+def test_checkout_records_its_terms_and_uses_the_current_plan(monkeypatch):
     seen = {}
     def fake_plan(provider, key, trial):
         seen["plan"] = sub.configured_plan(provider, key, trial)
@@ -515,19 +519,84 @@ def test_checkout_records_trial_length_and_uses_the_seven_day_plan(monkeypatch):
     monkeypatch.setattr(paypal, "_call", lambda *a, **k: {"id": SID, "links": [
         {"rel": "approve", "href": "https://www.sandbox.paypal.com/webapps/billing/subscriptions?ba_token=x"}]})
     sub.checkout(UID, "monthly")
-    assert seen["plan"] == "P-MONTHLY_TRIAL_7D"
-    assert store.store.get(sub._path("paypal", SID))["trial_days"] == 7
+    assert seen["plan"] == "P-MONTHLY-TRIAL"
+    intent = store.store.get(sub._path("paypal", SID))
+    assert intent["trial_days"] == 3 and intent["amount"] == 399
 
 
-def test_old_three_day_override_is_never_used_for_new_trials(monkeypatch):
-    monkeypatch.setattr(config, "BASIC_PAYPAL_MONTHLY_TRIAL_7D_PLAN_ID", "")
-    monkeypatch.setattr(config, "BASIC_PAYPAL_MONTHLY_TRIAL_PLAN_ID", "P-OLD-3-DAY")
-    assert sub.configured_plan("paypal", "monthly", True) != "P-OLD-3-DAY"
-
-
-def test_live_catalog_names_the_seven_day_plans(monkeypatch):
-    monkeypatch.setattr(config, "BASIC_PAYPAL_MONTHLY_TRIAL_7D_PLAN_ID", "")
-    monkeypatch.setattr(config, "BASIC_PAYPAL_YEARLY_TRIAL_7D_PLAN_ID", "")
+def test_plans_stored_for_older_prices_are_never_reused(monkeypatch):
+    monkeypatch.setattr(config, "BILLING_PLAN_IDS", {})
     monkeypatch.setattr(sub, "_namespace", lambda provider: "paypal_d7fbb5238d8421f1")
-    assert sub.configured_plan("paypal", "monthly", True) == "P-1F202362H6697354ENMC3F2A"
-    assert sub.configured_plan("paypal", "yearly", True) == "P-9HA58789662516357NMC3F2Q"
+    # The live catalog still lists the $19.99 plans existing subscribers use.
+    assert sub.configured_plan("paypal", "yearly", True) == "" == sub.configured_plan("paypal", "yearly", False)
+    assert sub.configured_plan("paypal", "monthly", True) == "P-62R21121HL344921HNL2O3BQ"
+    monkeypatch.setattr(sub, "_namespace", lambda provider: "razorpay_759726da3fe155cc")
+    assert sub.configured_plan("razorpay", "inr_monthly", True) == ""
+    # Nor is a plan cached by an earlier release.
+    for name in ("v1_yearly_paid", "v1_inr_yearly_paid", "v1_yearly_trial_7d"):
+        store.store.set("web/subscription_plans/razorpay_759726da3fe155cc/" + name, {"id": "OLD"})
+    monkeypatch.setattr(razorpay, "_call", lambda *a, **k: {"id": "plan_NEW"})
+    assert sub.provision_plan("razorpay", "inr_yearly", True) == "plan_NEW"
+
+
+def test_missing_paypal_plan_is_created_at_the_advertised_price_then_verified(monkeypatch):
+    monkeypatch.setattr(config, "BILLING_PLAN_IDS", {})
+    made = {}
+    def api(method, path, request_id=None, **kwargs):
+        if path == "/v1/catalogs/products": return {"id": "PROD"}
+        if (method, path) == ("POST", "/v1/billing/plans"):
+            made[request_id] = {"id": "P-" + request_id, **kwargs["json"]}
+            return made[request_id]
+        return next(plan for plan in made.values() if path.endswith(plan["id"]))
+    monkeypatch.setattr(paypal, "_call", api)
+    plan_id = sub._plan("paypal", "yearly", True)
+    assert list(made) == ["basic-v2-yearly_2299_trial_3d"]
+    cycles = made["basic-v2-yearly_2299_trial_3d"]["billing_cycles"]
+    assert cycles[0]["frequency"] == {"interval_unit": "DAY", "interval_count": 3}
+    assert cycles[1]["pricing_scheme"]["fixed_price"]["value"] == "22.99"
+    assert sub._plan("paypal", "yearly", True) == plan_id and len(made) == 1
+
+
+# ── Subscribers from before the 2026-12-15 price change ──
+
+@pytest.mark.parametrize("trial", [True, False])
+def test_existing_yearly_subscriber_renews_at_the_old_price(monkeypatch, trial):
+    seed(plan="yearly", trial=trial)  # an intent with no stored amount
+    monkeypatch.setattr(paypal, "_call", lambda *a, **k: remote(paid=True, amount="19.99"))
+    result = sub.sync("paypal", SID, UID)
+    assert result["active"] and result["period"].startswith("paid:")
+    assert plans.get_account(UID)["extended_scans_unlimited"]
+
+
+def test_new_yearly_subscriber_must_pay_the_new_price(monkeypatch):
+    seed(plan="yearly", trial=False)
+    store.store.transaction(sub._path("paypal", SID), lambda cur: {**cur, "amount": 2299})
+    monkeypatch.setattr(paypal, "_call", lambda *a, **k: remote(paid=True, amount="19.99"))
+    assert not sub.sync("paypal", SID, UID)["active"]
+    monkeypatch.setattr(paypal, "_call", lambda *a, **k: remote(paid=True, amount="22.99"))
+    assert sub.sync("paypal", SID, UID)["active"]
+
+
+def test_unfinished_razorpay_checkout_at_the_old_price_is_replaced(monkeypatch):
+    seed("razorpay", "inr_monthly")  # created at Rs 299, never authorized
+    state, call = _razorpay_fake()
+    monkeypatch.setattr(razorpay, "_call", call)
+    monkeypatch.setattr(sub, "_plan", lambda *a: "server-plan")
+    result = sub.checkout(UID, "inr_monthly")
+    assert result["id"] != "sub_TEST123456" and result["amount"] == 39900
+    assert any(path.endswith("/cancel") for _, path, _ in state["calls"])
+
+
+def test_unfinished_paypal_checkout_keeps_the_terms_it_was_made_with(monkeypatch):
+    seed(plan="yearly")
+    store.store.transaction(sub._path("paypal", SID), lambda cur: {**cur, "trial_days": 7})
+    monkeypatch.setattr(paypal, "_call", lambda *a, **k: remote("APPROVAL_PENDING"))
+    result = sub.checkout(UID, "yearly")
+    assert result["id"] == SID and result["amount"] == 1999 and result["trial_days"] == 7
+
+
+def test_subscription_is_refused_while_a_pass_is_active(monkeypatch):
+    plans.grant_pass(UID, "pass_month", "paypal:sandbox:ORDER")
+    monkeypatch.setattr(paypal, "_call", lambda *a, **k: pytest.fail("must not contact PayPal"))
+    with pytest.raises(ValueError, match="one-time Pro pass"):
+        sub.checkout(UID, "monthly")

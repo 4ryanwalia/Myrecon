@@ -155,7 +155,7 @@ for (const [site, plan] of [['MyRecon', 'monthly'], ['MyOSINT', 'yearly']]) {
     assert.ok(await get('#cardProcessor').isVisible());
     assert.equal(await get('#cardProcessor').innerText(), 'Secure checkout with PayPal');
     assert.equal(await get('#checkoutProvider').innerText(), 'US$0 today, then ' +
-      (plan === 'yearly' ? 'US$19.99/year' : 'US$3.99/month'));
+      (plan === 'yearly' ? 'US$22.99/year' : 'US$3.99/month'));
     assert.deepEqual(state.creates, [], 'No subscription before the buyer clicks the card button');
     await card.click();
     await page.waitForFunction(() => window.createdID);

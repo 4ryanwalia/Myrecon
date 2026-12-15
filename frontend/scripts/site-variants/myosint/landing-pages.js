@@ -79,7 +79,7 @@ const pages = {
   },
   '/username-checker.html': {
     title: 'Free Username Search Across 100 Sites | MyOSINT',
-    description: 'Search 100 sites for your username without signing in. See up to two full result cards, then check your own records to verify which profiles are yours.',
+    description: 'Search 100 sites for your username without signing in. See up to five full result cards, then check your own records to verify which profiles are yours.',
     heading: 'Free username search across social media and other sites',
     intro: 'Looking for an old account? This social media username checker searches 100 sites for free. Someone else may use the same name. Check your saved logins or signup emails before claiming a match.',
     edit: html => html
@@ -95,9 +95,9 @@ const pages = {
   },
   '/reverse-username-lookup.html': {
     title: 'Reverse Username Search | Free Profile URL Lookup | MyOSINT',
-    description: 'Search 100 sites as a guest and see up to two full results. Check your username or public profile URL for free and verify which accounts belong to you.',
+    description: 'Search 100 sites as a guest and see up to five full results. Check your username or public profile URL for free and verify which accounts belong to you.',
     heading: 'Reverse username search',
-    intro: 'Enter a username you use or paste your public profile link. A guest search checks 100 sites and shows up to two full result cards. With a free account you can check 560+ sites. Neither option requires a payment card or a Pro trial. Confirm each match against your own records.',
+    intro: 'Enter a username you use or paste your public profile link. A guest search checks 100 sites and shows up to five full result cards. With a free account you can check 560+ sites. Neither option requires a payment card or a Pro trial. Confirm each match against your own records.',
     edit: html => html.replace('<section id="sample-result">', '<section id="sample-result"><h2 id="review-your-own-results">Which profiles belong on my cleanup list?</h2><p>Imagine the same handle appears twice. An old photo account matches a signup receipt you saved, while a forum page lists a different author. Put the photo account on your list once you confirm access. Leave the forum page out. A third site that could not be checked belongs in a separate recheck list.</p><p>Use the <a href="/templates/digital-footprint-audit-template.html">free audit worksheet</a> to record the profile URL, evidence and next step. If the account is yours, <a href="/field/privacy.html">check which old links and shared items are still public</a>.</p>').replace(/<p><a href="\/videos\/reverse-username-search.html">[^<]+<\/a>\.<\/p>/,
       '<p>Changed your handle? <a href="#old-profile-link-after-rename">Check what happened to the old address</a> before treating a result as yours.</p>')
       .replace('<h2 id="review-your-own-results">', `<h2 id="handle-or-link">Should I use my username or my profile URL?</h2>

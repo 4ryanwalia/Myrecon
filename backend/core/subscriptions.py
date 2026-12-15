@@ -19,15 +19,23 @@ from core import notifications, paypal, razorpay, store, trial_tracking
 
 # New trials only. A trial already running keeps the length it was sold with
 # (stored on its checkout intent; intents from before this field are 3 days).
-TRIAL_DAYS = 7
+TRIAL_DAYS = 3
 LEGACY_TRIAL_DAYS = 3
 TRIAL_SCANS = 3
+# Prices for NEW checkouts. Extended scans are unlimited while a subscription
+# is active (plans.entitlements). "scans" only fills the old counter, so a
+# rollback to the metered version would not leave subscribers without credits.
 CATALOG = {
     "monthly": {"amount": 399, "currency": "USD", "interval": "MONTH", "scans": 10},
-    "yearly": {"amount": 1999, "currency": "USD", "interval": "YEAR", "scans": 120},
-    "inr_monthly": {"amount": 29900, "currency": "INR", "interval": "MONTH", "scans": 10},
-    "inr_yearly": {"amount": 199900, "currency": "INR", "interval": "YEAR", "scans": 120},
+    "yearly": {"amount": 2299, "currency": "USD", "interval": "YEAR", "scans": 120},
+    "inr_monthly": {"amount": 39900, "currency": "INR", "interval": "MONTH", "scans": 10},
+    "inr_yearly": {"amount": 229900, "currency": "INR", "interval": "YEAR", "scans": 120},
 }
+# What every subscription started before 2026-12-15 was sold at. Those keep
+# renewing at this price at the provider, so their payments must be checked
+# against it. Never edit these, and never reprice or deactivate an old plan at
+# PayPal or Razorpay: live subscriptions still use them.
+LEGACY_AMOUNTS = {"monthly": 399, "yearly": 1999, "inr_monthly": 29900, "inr_yearly": 199900}
 TERMINAL = {"cancelled", "expired", "completed"}
 BASE_URL = "https://www.myrecon.xyz/pricing"
 # Razorpay limits a schedule to 100 years; both plans disclose a ten-year schedule.
@@ -39,19 +47,27 @@ def provider_for(key):
     return "razorpay" if key.startswith("inr_") else "paypal"
 
 
+def amount_for(intent):
+    """The price this subscription was sold at, in minor units."""
+    return int(intent.get("amount") or LEGACY_AMOUNTS[intent["plan"]])
+
+
+def _plan_name(provider, key, trial):
+    """Names a provider plan by price and trial length, so an ID stored for an
+    older offer (environment, catalog or cache) is never used for a new one."""
+    name = key + "_" + str(CATALOG[key]["amount"])
+    if provider == "razorpay":  # Razorpay trials are a delayed start, not a separate plan.
+        return name
+    return name + ("_trial_" + str(TRIAL_DAYS) + "d" if trial else "_paid")
+
+
 def configured_plan(provider, key, trial=True):
-    if provider == "razorpay":
-        env = config.BASIC_RAZORPAY_YEARLY_PLAN_ID if key == "inr_yearly" else config.BASIC_RAZORPAY_MONTHLY_PLAN_ID
-    else:
-        # Trial plans are named by length, so a stale override for an older
-        # trial length (env or catalog) can never be picked up by mistake.
-        suffix = ("_TRIAL_" + str(TRIAL_DAYS) + "D") if trial else "_PAID"
-        env = getattr(config, "BASIC_PAYPAL_" + key.upper() + suffix + "_PLAN_ID", "")
+    name = _plan_name(provider, key, trial)
+    env = config.BILLING_PLAN_IDS.get(name)
     if env:
         return env
     catalog_file = Path(__file__).with_name("billing_catalog.json")
     catalog = json.loads(catalog_file.read_text()) if catalog_file.exists() else {}
-    name = key + (("_trial_" + str(TRIAL_DAYS) + "d") if (trial and provider == "paypal") else ("_trial" if trial else "_paid"))
     return catalog.get(_namespace(provider), {}).get(name, "")
 
 
@@ -61,18 +77,15 @@ def _razorpay_ready():
 
 
 def enabled(provider, key=None):
-    if provider == "paypal":
-        return paypal.enabled() and all(configured_plan("paypal", k, trial) for k in ("monthly", "yearly") for trial in (True, False))
-    if provider != "razorpay" or not _razorpay_ready():
-        return False
-    # Monthly must be pre-provisioned. Yearly may be provisioned on first use
-    # from the server catalog (persistently cached) and is verified before use.
-    return key == "inr_yearly" or bool(configured_plan("razorpay", "inr_monthly"))
+    # A missing provider plan is created from the server catalog on first use
+    # and verified against the advertised price before the buyer sees it.
+    return paypal.enabled() if provider == "paypal" else provider == "razorpay" and _razorpay_ready()
 
 
 def offers():
-    return [{"id": key, **value, "trial_days": TRIAL_DAYS,
-             "provider": provider_for(key),
+    return [{"id": key, "amount": value["amount"], "currency": value["currency"],
+             "interval": value["interval"], "extended_scans_unlimited": True,
+             "trial_days": TRIAL_DAYS, "provider": provider_for(key),
              "enabled": enabled(provider_for(key), key)}
             for key, value in CATALOG.items()]
 
@@ -117,7 +130,7 @@ def _period_end(start, interval):
 def provision_plan(provider, key, trial):
     """Create immutable, server-priced provider plans, cached in persistent storage."""
     offer = CATALOG[key]
-    path = "web/subscription_plans/" + _namespace(provider) + "/v1_" + key + (("_trial_" + str(TRIAL_DAYS) + "d") if trial else "_paid")
+    path = "web/subscription_plans/" + _namespace(provider) + "/v2_" + _plan_name(provider, key, trial)
     cached = store.store.get(path)
     if cached:
         return cached["id"]
@@ -137,7 +150,7 @@ def provision_plan(provider, key, trial):
                        "tenure_type": "REGULAR", "sequence": len(cycles) + 1, "total_cycles": 0,
                        "pricing_scheme": {"fixed_price": {"value": f'{offer["amount"] / 100:.2f}', "currency_code": "USD"}}})
         result = paypal._call("POST", "/v1/billing/plans",
-                              request_id="basic-v1-" + key + (("-trial-" + str(TRIAL_DAYS) + "d") if trial else "-paid"),
+                              request_id="basic-v2-" + _plan_name(provider, key, trial),
                               json={"product_id": product["id"], "name": "Basic " + key,
                                     "status": "ACTIVE", "billing_cycles": cycles,
                                     "payment_preferences": {"auto_bill_outstanding": False,
@@ -162,10 +175,8 @@ def _approval_url(result):
 
 def _plan(provider, key, trial):
     plan_id = configured_plan(provider, key, trial)
-    if not plan_id and provider == "razorpay" and key == "inr_yearly":
-        plan_id = provision_plan(provider, key, True)
     if not plan_id:
-        raise ValueError("This subscription checkout is temporarily unavailable.")
+        plan_id = provision_plan(provider, key, trial)
     # Validate configured plans against the advertised offer before asking for consent.
     offer = CATALOG[key]
     if provider == "razorpay":
@@ -236,9 +247,10 @@ def checkout(uid, key, email=""):
         refreshed = sync(provider, pending["id"], uid)
         if refreshed["status"] in ("pending", "approval_pending", "created"):
             intent = store.store.get(_path(provider, pending["id"]))
-            return {"id": pending["id"], "provider": provider, "url": intent.get("url"),
-                    "key_id": config.RAZORPAY_KEY_ID if provider == "razorpay" else None,
-                    "trial": intent["trial"], "trial_until": intent.get("trial_until"), **CATALOG[key]}
+            # An unauthorized Razorpay checkout at an old price is closed below
+            # and replaced. PayPal cannot close one, so it keeps its own terms.
+            if provider == "paypal" or refreshed["status"] != "created" or amount_for(intent) == CATALOG[key]["amount"]:
+                return _handoff(pending["id"], provider, intent)
     existing = store.store.get(_user(uid)) or {}
     pending = existing.get("subscription") or {}
     # A PayPal checkout for another plan may have been abandoned and deleted at
@@ -261,6 +273,8 @@ def checkout(uid, key, email=""):
     # The transaction below remains the final concurrency guard.
     if pending and (pending.get("status") not in TERMINAL or pending.get("until", 0) > time.time() * 1000):
         raise ValueError("You already have a subscription or pending checkout. Manage it below before starting another.")
+    if (existing.get("pass") or {}).get("until", 0) > time.time() * 1000:
+        raise ValueError("Your one-time Pro pass is still active. Start a subscription after it ends, so you do not pay twice.")
     trial = not bool(existing.get("basic_trial_used"))
     plan_id = _plan(provider, key, trial)
     binding = uuid.uuid4().hex
@@ -273,6 +287,7 @@ def checkout(uid, key, email=""):
         if bool(cur.get("basic_trial_used")) == trial:
             raise ValueError("Your trial eligibility changed. Refresh before subscribing.")
         cur["subscription"] = {"binding": binding, "provider": provider, "plan": key,
+                               "amount": CATALOG[key]["amount"],
                                "status": "creating", "created": now, "until": 0,
                                "trial": not bool(cur.get("basic_trial_used"))}
         return cur
@@ -312,9 +327,17 @@ def checkout(uid, key, email=""):
     url = _approval_url(result) if provider == "paypal" else None
     if url:
         store.store.transaction(_path(provider, sid), lambda cur: {**cur, "url": url})
-    return {"id": sid, "provider": provider, "url": url,
+    return _handoff(sid, provider, {**intent, "url": url})
+
+
+def _handoff(sid, provider, intent):
+    """What the browser needs to open this checkout, on the terms it was made with."""
+    offer = CATALOG[intent["plan"]]
+    return {"id": sid, "provider": provider, "url": intent.get("url"),
             "key_id": config.RAZORPAY_KEY_ID if provider == "razorpay" else None,
-            "trial": intent["trial"], "trial_until": intent.get("trial_until"), **CATALOG[key]}
+            "trial": intent["trial"], "trial_until": intent.get("trial_until"),
+            "trial_days": int(intent.get("trial_days") or LEGACY_TRIAL_DAYS) if intent["trial"] else 0,
+            "amount": amount_for(intent), "currency": offer["currency"], "interval": offer["interval"]}
 
 
 UNAPPROVED = ("pending", "approval_pending")
@@ -381,7 +404,7 @@ def sync(provider, sid, uid=None):
         amount = payment.get("amount") or {}
         paid_at = _stamp(payment.get("time"))
         paid = (paid_at and amount.get("currency_code") == "USD"
-                and Decimal(str(amount.get("value", "0"))) == Decimal(offer["amount"]) / 100)
+                and Decimal(str(amount.get("value", "0"))) == Decimal(amount_for(intent)) / 100)
         if paid:
             until = _period_end(paid_at, offer["interval"])
             next_bill = _stamp(billing.get("next_billing_time"))
@@ -453,7 +476,7 @@ def sync(provider, sid, uid=None):
         trial_rec, is_new = trial_tracking.record_trial_converted(
             provider=provider,
             sid=sid,
-            amount=offer["amount"],
+            amount=amount_for(intent),
             currency=offer["currency"],
             email=user_email,
         )
@@ -483,6 +506,8 @@ def public(record):
     if not sub:
         return None
     result = {key: sub.get(key) for key in ("id", "provider", "plan", "status", "until", "trial_until", "scans_left", "period")}
+    if sub.get("plan") in CATALOG:
+        result["amount"] = amount_for(sub)  # older subscribers keep seeing the price they pay
     result["active"] = sub.get("until", 0) > time.time() * 1000
     result["trial_eligible"] = not bool((record or {}).get("basic_trial_used"))
     return result

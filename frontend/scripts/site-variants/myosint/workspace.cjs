@@ -43,7 +43,7 @@ function homepage(html) {
     .replace('<p class="eyebrow">Free OSINT tools</p>', '')
     .replace(/(<p class="lead" data-site-identity>)[\s\S]*?<\/p>/,
       '$1See where your username appears online and check your email for known breaches.</p>')
-    .replace('Start free. The Pro plan unlocks Deep Search, unlimited standard scans and 10 Extended scans.', 'Start free. Try Pro for full Deep Search reports, unlimited Standard scans and access to Extended scans.')
+    .replace('Start free. The Pro plan unlocks unlimited Deep Search, Standard scans and Extended scans.', 'Start free. Try Pro for full Deep Search reports, and unlimited Standard and Extended scans.')
     .replace(/<a class="home-video-link"[\s\S]*?<\/a>/, '')
     // Only this publication uses the sweep-synchronized illustration.
     .replace('</body>', '<script src="/assets/js/myosint-orbit.js" defer></script>\n</body>')
@@ -76,7 +76,7 @@ function homepage(html) {
                   <noscript>Enable JavaScript to sign in.</noscript>
                 </div>
                 <a class="hint" id="scopeTrial"`)
-    .replace('Want to look further? Try Pro free for 7 days →','Compare Pro and review trial terms →')
+    .replace('Want to look further? Try Pro free for 3 days →','Compare Pro and review trial terms →')
     .replace(/<p class="hero-trial-invite">[\s\S]*?<\/p>/, `<div class="ms-under">${sample}`)
     .replace(/<span class="privacy-summary">[\s\S]*?<\/span><\/span>/,'<span class="privacy-summary">How we handle data</span>')
     .replace(/<p class="tool-foot">[\s\S]*?<\/p>/,'<a href="/" class="ms-reset" id="toolExit">Back to overview</a></div>')
@@ -113,9 +113,9 @@ function workspacePage(html, page) {
   if (home || deep) html = html.replace(/<script src="\/assets\/js\/(?:app-nudge|breaches-cue)\.js[^"]*" defer><\/script>/g,'');
   if (home) html = homepage(html).replace(' aria-label="Play the MyOSINT product video" data-home-video-play', ' data-home-video-play');
   if (home || deep) html = html.replace('<div id="dsOut"', '<div role="region" id="dsOut"')
-    .replace('Start with a 7-day free trial; automatic renewal until cancelled.',
-      'Eligible accounts can start a 7-day trial with payment authorization. Subscriptions renew automatically until cancelled.')
-    .replaceAll('href="/pricing">Try Pro free for 7 days <span', 'href="/pricing">Compare Pro plans <span');
+    .replace('Start with a 3-day free trial; automatic renewal until cancelled.',
+      'Eligible accounts can start a 3-day trial with payment authorization. Subscriptions renew automatically until cancelled.')
+    .replaceAll('href="/pricing">Try Pro free for 3 days <span', 'href="/pricing">Compare Pro plans <span');
   if (deep) {
     html = html.replace(/(<h2 id="dsHelp">[^<]+<\/h2>)/, '$1<p>For a username you own, choose a <a href="/reverse-username-lookup.html">reverse username search</a> to check profile pages. Choose Deep Search to review indexed mentions such as an old public byline. Guests can preview up to one finding. Full reports require an eligible paid account. A mention alone cannot establish who owns an account.</p>');
     const guide = html.match(/<p>Reviewing an AI answer\? [\s\S]*?<\/p>/)?.[0];

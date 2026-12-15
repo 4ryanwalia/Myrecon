@@ -35,7 +35,7 @@
   });
   // Every place the web offers the Pro trial. One view per surface per page
   // load answers "did this visitor ever see the offer", not how often.
-  const TRIAL_SURFACES = new Set(['gate_standard_limit', 'gate_extended', 'extended_nudge', 'scope_link', 'pricing_page']);
+  const TRIAL_SURFACES = new Set(['gate_standard_limit', 'gate_extended', 'extended_nudge', 'guest_results', 'quick_results', 'scope_link', 'pricing_page']);
   const trialViews = new Set();
   const page = new URL(location.href);
   // Never report a request path from a 404, a live search URL or a title
@@ -114,9 +114,9 @@
   const ADS_SUBSCRIPTION_SEND_TO = 'AW-815111814/keomCMi5pb4dEIa91oQD';
   const PLAN_VALUES = {
     monthly: { value: 3.99, currency: 'USD' },
-    yearly: { value: 19.99, currency: 'USD' },
-    inr_monthly: { value: 299, currency: 'INR' },
-    inr_yearly: { value: 1999, currency: 'INR' },
+    yearly: { value: 22.99, currency: 'USD' },
+    inr_monthly: { value: 399, currency: 'INR' },
+    inr_yearly: { value: 2299, currency: 'INR' },
   };
   const isPlan = plan => typeof plan === 'string' && Object.prototype.hasOwnProperty.call(PLAN_VALUES, plan);
   let adsConfigured = false;

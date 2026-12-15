@@ -187,6 +187,10 @@ def _handle(api, body, streaming):
             return responses.ok({**shown, "history_id": history_id})
         try:
             existing = jobs.reserve(job_id, username, scope, deep, owner, uid, guest_path)
+        except jobs.OwnerBusy:
+            return responses.error("Two of your Extended scans are still running, including any you left or closed. "
+                                   "Start the next one when one finishes, usually within a few minutes.",
+                                   status=429, code="extended_scans_running")
         except jobs.Busy:
             return responses.error("The scan queue is full. Please try again shortly.",
                                    status=429, code="scan_queue_full")

@@ -48,17 +48,16 @@ test("extended balances show permanent pack credits and legacy expiry separately
   assert.match(pack.note.textContent, /10 Extended scans left/);
   assert.match(pack.note.textContent, /never expire/);
   assert.doesNotMatch(pack.note.textContent, /1970|Invalid Date/);
-  const recurring = app({ user: { uid: "u" }, account: { extended_scans_left: 3, subscription_scans_left: 3 } }, "extended");
+  const recurring = app({ user: { uid: "u" }, account: { extended_scans_left: 13, extended_pack_scans_left: 10, extended_scans_unlimited: true } }, "extended");
   await recurring.api.refreshScopeNote(false);
-  assert.match(recurring.note.textContent, /subscription credits expire at the end/);
+  assert.match(recurring.note.textContent, /Unlimited with your plan/);
   assert.doesNotMatch(recurring.note.textContent, /never expire/);
   const legacy = app({ user: { uid: "u" }, account: { extended_scans_left: 12,
     extended_legacy_scans_left: 2, extended_legacy_until: Date.now() + 86400000 } }, "extended");
   await legacy.api.refreshScopeNote(false);
   assert.match(legacy.note.textContent, /2 from a previous pass expire/);
   pack.api.setGate({ code: "upgrade_required", scope: "extended", account: {} });
-  assert.match(pack.results.innerHTML, /3 Extended scans free over 7 days.*10 per paid month/);
-  assert.match(pack.results.innerHTML, /renew automatically/);
+  assert.match(pack.results.innerHTML, /unlimited Extended scans.*3-day free trial.*pass that never renews/);
   assert.match(pack.results.innerHTML, /Run a free standard scan/);
 });
 
@@ -89,7 +88,7 @@ test("free daily limit is visible in scope notes and gives a paid upgrade action
   assert.match(free.note.textContent, /midnight UTC/);
   free.api.setGate({ code: "standard_daily_limit", account: {} });
   assert.match(free.results.innerHTML, /used today&#39;s 5 standard scans/);
-  assert.match(free.results.innerHTML, /Try Pro free for 7 days with unlimited Standard scans/);
+  assert.match(free.results.innerHTML, /Try Pro free for 3 days with unlimited Standard scans, Extended scans/);
   assert.match(free.results.innerHTML, /cancel before the trial ends/);
   assert.doesNotMatch(free.results.innerHTML, /data-gate="signin"/);
   const quick = app({ user: { uid: "u" }, account: { standard_scans_left: 2 } }, "standard");

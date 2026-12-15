@@ -73,7 +73,7 @@ test('regional loading, yearly totals, eligibility changes and mock authorizatio
       if (request.method() === 'GET') return route.fulfill({ json: { subscription: current } });
       const body = request.postDataJSON();
       creates.push(body);
-      if (body.plan.startsWith('inr_')) return route.fulfill({ json: { provider: 'razorpay', id: 'test' } });
+      if (body.plan.startsWith('inr_')) return route.fulfill({ json: { provider: 'razorpay', id: 'test', amount: 229900, trial: false } });
       return route.fulfill({ status: 503, json: { error: 'Test provider unavailable.' } });
     }
     if (pathname.startsWith('/assets/')) {
@@ -96,16 +96,12 @@ test('regional loading, yearly totals, eligibility changes and mock authorizatio
   assert.ok(await pro.isDisabled());
   releaseRegion();
   await get('[data-subscribe="razorpay"]:enabled').waitFor();
-  assert.equal(await get('#proPrice').innerText(), '₹299');
+  assert.equal(await get('#proPrice').innerText(), '₹399');
   assert.equal(await pro.count(), 1);
   await pro.click();
-  assert.match(await get('#checkoutBenefits').innerText(), /Unlimited Standard scans/);
-  assert.match(await get('#trialTimeline').innerText(), /3 Extended scans/);
+  assert.match(await get('#checkoutBenefits').innerText(), /Unlimited Standard and Extended scans/);
+  assert.match(await get('#trialTimeline').innerText(), /unlimited scans/);
   assert.ok(await get('#basicAllowance').isHidden());
-  await get('#extendedAllowance summary').focus();
-  await page.keyboard.press('Enter');
-  assert.ok(await get('#basicAllowance').isVisible());
-  assert.match(await get('#basicAllowance').innerText(), /10 Extended scans per paid month.*expire/);
   await page.keyboard.press('Escape');
   const slider = get('.billing-slider');
   const checkSelection = async period => {
@@ -141,16 +137,13 @@ test('regional loading, yearly totals, eligibility changes and mock authorizatio
   await page.setViewportSize({ width: 360, height: 740 });
   await checkSelection('yearly');
   await snap('plan-annual-360');
-  assert.equal(await get('#proPrice').innerText(), '₹1,999');
-  assert.match(await get('#proCredits').innerText(), /120/);
+  assert.equal(await get('#proPrice').innerText(), '₹2,299');
+  assert.match(await get('#proCredits').innerText(), /Unlimited Extended/);
   await pro.press('Enter');
   assert.ok(await get('#closeSubscription').evaluate(button => button === document.activeElement));
-  assert.match(await get('#basicTerms').innerText(), /₹1,999\/year/);
-  assert.match(await get('#checkoutBenefits').innerText(), /Unlimited Standard scans/);
+  assert.match(await get('#basicTerms').innerText(), /₹2,299\/year/);
+  assert.match(await get('#checkoutBenefits').innerText(), /Unlimited Standard and Extended scans/);
   assert.ok(await get('#basicAllowance').isHidden());
-  await get('#extendedAllowance summary').click();
-  assert.match(await get('#basicAllowance').innerText(), /120 Extended scans per paid year.*expire/);
-  await get('#extendedAllowance summary').click();
   assert.match(await get('#authorizationNote').innerText(), /refundable/);
   assert.match(await get('#authorizationNote').innerText(), /10 annual/);
   assert.equal(await get('#startBasic').innerText(), 'Continue to Razorpay');
@@ -167,7 +160,7 @@ test('regional loading, yearly totals, eligibility changes and mock authorizatio
   assert.ok(await get('#subscriptionDialog').isHidden());
   assert.ok(await pro.evaluate(button => button === document.activeElement));
   await get('#regionSwitch').press('Enter');
-  assert.equal(await get('#proPrice').innerText(), '$19.99');
+  assert.equal(await get('#proPrice').innerText(), '$22.99');
   await pro.click();
   assert.equal(await get('#startBasic').innerText(), 'Sign in with Google');
   assert.equal(await get('#basicConsent').isChecked(), false);
@@ -178,9 +171,6 @@ test('regional loading, yearly totals, eligibility changes and mock authorizatio
   assert.deepEqual(creates, []);
   assert.equal(await get('#basicConsent').isChecked(), false);
   assert.ok(await get('#trialTimeline').isHidden());
-  await get('#extendedAllowance summary').click();
-  assert.ok(await get('#basicAllowance').isVisible());
-  assert.match(await get('#basicAllowance').innerText(), /120 Extended scans per paid year.*expire/);
   assert.match(await get('#basicTerms').innerText(), /starting today/);
   await get('#basicConsent').check();
   await get('#startBasic').click();
@@ -206,11 +196,11 @@ test('regional loading, yearly totals, eligibility changes and mock authorizatio
   ]);
   // A confirmed trial and a paid subscriber may review and cancel, never
   // approve another order from the comparison cards.
-  for (const [period, plan, heading, charge] of [
-    ['trial', 'inr_monthly', 'Your Pro trial', /₹299\/month with Razorpay/],
-    ['paid:1', 'yearly', 'Your Pro subscription', /US\$19\.99\/year with PayPal/],
+  for (const [period, plan, heading, charge, amount] of [
+    ['trial', 'inr_monthly', 'Your Pro trial', /₹299\/month with Razorpay/, 29900],
+    ['paid:1', 'yearly', 'Your Pro subscription', /US\$19\.99\/year with PayPal/, 1999],
   ]) {
-    current = { id: 'fixture', plan, provider: plan.startsWith('inr_') ? 'razorpay' : 'paypal',
+    current = { id: 'fixture', plan, amount, provider: plan.startsWith('inr_') ? 'razorpay' : 'paypal',
       period, status: 'active', active: true, until: Date.now() + 86400000, trial_eligible: false };
     await get('#refreshSubscription').press('Enter');
     await get('#pricingIntroCopy').filter({ hasText: charge }).waitFor();

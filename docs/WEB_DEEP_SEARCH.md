@@ -4,9 +4,9 @@
 
 ## Paid access
 
-`POST /api/investigate/stream` verifies the Firebase bearer token and reads the server-owned entitlement before any public-source requests start. `deep_search_enabled` is true for a purchased Extended pack, including a pack with zero credits, or an unexpired legacy paid pass. Guests get 401 and signed-in free accounts get 402. Client-supplied plan fields have no effect.
+`POST /api/investigate/stream` verifies the Firebase bearer token and reads the server-owned entitlement before any public-source requests start. `deep_search_enabled` is true for a confirmed subscription or trial, an unexpired one-time pass, or a purchased Extended pack, including a pack with zero credits. Guests get a preview with one finding open, which uses one of their daily guest scans. Signed-in free accounts get 402. Client-supplied plan fields have no effect.
 
-Deep Search is included in the existing ₹99 plan. It spends neither Extended credits nor free daily scans. Standard and Extended username scan behavior stays unchanged. Concurrent Deep Searches share the existing full-scan admission limit, and the source adapters use bounded requests and response sizes.
+Deep Search is unlimited with Pro and one-time passes. For paid accounts it spends neither Extended credits nor free daily scans. Standard and Extended username scan behavior stays unchanged. Concurrent Deep Searches share the existing full-scan admission limit, and the source adapters use bounded requests and response sizes.
 
 ## Evidence and privacy
 

@@ -28,7 +28,7 @@ const { measurePage } = require('./site-variants/myosint/measurement.cjs');
 // Keep published research evidence byte-for-byte reproducible across brands.
 const historicalData = new Set(['/data/benchmarks.json', '/data/username-benchmark.json',
   '/data/benchmark-evidence/recorded-inputs.json']);
-const revisions = { '/': '2026-12-14', '/pricing': '2026-12-12', '/deep-search.html': '2026-12-15', ...editorialDates };
+const revisions = { '/': '2026-12-15', '/pricing': '2026-12-15', '/deep-search.html': '2026-12-15', ...editorialDates };
 
 const ROOT = path.resolve(__dirname, '..');
 const VARIANT = (process.env.SITE_VARIANT || '').trim().toLowerCase();
@@ -315,7 +315,7 @@ function applyMyosintIdentity(html, page) {
       .replace('id="runBtn" type="button">Investigate', 'id="runBtn" type="button" data-quick-label="Search free">Search free')
       .replace('id="panelSub"></div>', 'id="panelSub">Check public profiles. A matching username alone cannot confirm identity.</div>')
       .replace('id="scopeNote"></span>',
-        'id="scopeNote">As a guest, get 5 Quick scans a day with up to 2 full result cards each.</span>')
+        'id="scopeNote">As a guest, get 5 Quick scans a day with up to 5 full result cards each.</span>')
       .replace('A username checker for your public digital footprint', 'How to read a username match')
       .replace('Explore a sample investigation', 'See a sample search')
       .replace('Use the <a href="/free-osint-tool.html">free OSINT tools</a>',

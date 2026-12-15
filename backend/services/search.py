@@ -23,7 +23,9 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 import config
 
-from modules.username_checker import UsernameChecker, extract_metadata, verify_profile_url
+from modules.username_checker import (
+    UsernameChecker, extract_metadata, platform_category, verify_profile_url,
+)
 from modules.google_dork import GoogleDorkEngine
 from modules.correlator import IdentityCorrelator
 from modules.enrichment import ProfileEnricher
@@ -43,6 +45,26 @@ def _has_google() -> bool:
 def _strip_binary(results: list[dict]) -> None:
     for r in results:
         r.pop("profile_pic_data", None)
+
+
+def _dress_for_card(result: dict) -> None:
+    """
+    What a result card shows beyond the finding: a picture that really is the
+    account's, and the category its colour comes from.
+
+    A platform's share banner or stock silhouette next to "Account found"
+    would read as the person's own photo. The full sweep already refuses
+    those; the page-tag reader and the enrichers did not.
+    """
+    from modules.sweep import clean_avatar
+    picture = clean_avatar(result.get("profile_pic_url"))
+    if picture:
+        result["profile_pic_url"] = picture
+    else:
+        result.pop("profile_pic_url", None)
+    category = result.get("platform_category") or platform_category(result.get("platform"))
+    if category:
+        result["platform_category"] = category
 
 
 def _noop(_event: dict) -> None:
@@ -146,6 +168,8 @@ def _verify_dork_profiles(results: list[dict], target: str, emit=_noop) -> None:
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         list(pool.map(_check, candidates))
+    for r in candidates:
+        _dress_for_card(r)
 
 
 def _rejections(checker: UsernameChecker) -> list[dict]:
@@ -305,12 +329,13 @@ def _bucket(results: list[dict]) -> tuple:
 
 # Only what a live card shows. Status codes, match scores and anything
 # binary stay out of the stream.
-_LIVE_FIELDS = ("platform", "url", "confidence", "display_name", "bio", "profile_pic_url",
-                "followers", "following", "public_links", "statistics", "metadata_source")
+_LIVE_FIELDS = ("platform", "platform_category", "url", "username", "confidence", "display_name",
+                "bio", "profile_pic_url", "followers", "following", "public_links", "statistics", "metadata_source")
 
 
 def _live_view(result: dict, username: str) -> dict:
     view = {k: result[k] for k in _LIVE_FIELDS if result.get(k)}
+    _dress_for_card(view)
     view["category"] = categorise_result(dict(result), username)
     return view
 
@@ -363,6 +388,8 @@ def _run_username(username: str, deep: bool, emit=_noop, platform_results=None) 
     emit({"type": "progress", "phase": "Enriching profiles", "percent": 70,
           "detail": "Fetching profile details…"})
     _enrich_profiles(all_results, emit)
+    for r in all_results:
+        _dress_for_card(r)
 
     # ── Phase 3: Google dorking (optional) ───────────────────────
     if _has_google():
@@ -479,6 +506,8 @@ def _run_full(username: str, emit=_noop, extended: bool = False, sweep_results=N
     emit({"type": "progress", "phase": "Enriching profiles", "percent": 70,
           "detail": "Fetching profile details…"})
     _enrich_profiles(found, emit)
+    for r in found:
+        _dress_for_card(r)
     exposures = _code_exposure(found, username, emit)
 
     emit({"type": "progress", "phase": "Correlating identities", "percent": 97,

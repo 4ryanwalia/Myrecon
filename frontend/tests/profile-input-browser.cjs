@@ -173,7 +173,7 @@ const server = http.createServer((req, res) => {
     pendingStream.complete();
     await page.waitForFunction(() => document.querySelector('#results').textContent.includes('Results for “stream-check”'));
     assert.equal(await page.getByRole('button', {name:/^Forgotten Account Finder/}).count(), 1);
-    await page.locator('[data-match-choice]').first().selectOption('mine');
+    await page.locator('[data-own="mine"]').first().click();
     await page.waitForFunction(() => document.querySelector('[data-confirmed-count]').textContent === '1 accounts confirmed by you');
     await page.getByRole('button', {name:'Preview my discovery recap'}).click();
     const recap = page.locator('dialog');
@@ -182,7 +182,7 @@ const server = http.createServer((req, res) => {
     assert.doesNotMatch(await recap.innerText(), /stream-check|first.example|fixture@example.com/);
     await recap.getByRole('button', {name:'Cancel',exact:true}).click();
     await recap.waitFor({state:'detached'});
-    await page.locator('[data-match-choice]').first().selectOption('not_mine');
+    await page.locator('[data-own="not_mine"]').first().click();
     await page.waitForFunction(() => document.querySelector('[data-confirmed-count]').textContent === '0 accounts confirmed by you');
     const scansBeforeSecretLink = scans.length;
     await page.goto(base + '/index.html?ref=fixture#tool=password&q=secret_fixture');

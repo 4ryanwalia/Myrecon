@@ -9,7 +9,8 @@ let signedIn = false;
 const scans = [];
 let holdStream = false;
 let pendingStream = null;
-const fixtureProfiles = ['First', 'Second', 'Third', 'Fourth', 'Fifth'].map(platform => ({
+const GUEST_CARDS = 5; // GUEST_FULL_CARDS in app.js
+const fixtureProfiles = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh'].map(platform => ({
   platform, url: `https://${platform.toLowerCase()}.example/fixture`, category: 'profile', confidence: 'high',
 }));
 const server = http.createServer((req, res) => {
@@ -49,10 +50,10 @@ const server = http.createServer((req, res) => {
     req.on('end', () => {
       const body = JSON.parse(raw);
       scans.push({ path: pathname, body, authorization: req.headers.authorization });
-      const data = { status: 'ok', query: body, summary: { total: 5, profiles: 5, documents: 0, mentions: 0, checked: body.scope === 'full' ? 561 : 100 }, results: { profiles: fixtureProfiles, documents: [], mentions: [] } };
+      const data = { status: 'ok', query: body, summary: { total: 7, profiles: 7, documents: 0, mentions: 0, checked: body.scope === 'full' ? 561 : 100 }, results: { profiles: fixtureProfiles, documents: [], mentions: [] } };
       const guest = !req.headers.authorization;
-      const shown = guest ? { ...data, results: { ...data.results, profiles: fixtureProfiles.slice(0, 2) },
-        guest_preview: { visible_cards: 2, hidden_cards: 3, requires_sign_in: true } } : data;
+      const shown = guest ? { ...data, results: { ...data.results, profiles: fixtureProfiles.slice(0, GUEST_CARDS) },
+        guest_preview: { visible_cards: GUEST_CARDS, hidden_cards: 2, requires_sign_in: true } } : data;
       if (pathname === '/api/username/stream') {
         res.setHeader('Content-Type', 'application/x-ndjson');
         if (holdStream) {
@@ -62,7 +63,7 @@ const server = http.createServer((req, res) => {
             emitCard(index) {
               emit({ type: 'progress', phase: 'Checking platforms', percent: (index + 1) * 12,
                 detail: guest ? 'Quick scan in progress' : `[${index + 1}/561] ${fixtureProfiles[index].platform}, found` });
-              emit(guest && index > 1 ? { type: 'found_locked', count: index - 1 }
+              emit(guest && index >= GUEST_CARDS ? { type: 'found_locked', count: index - GUEST_CARDS + 1 }
                 : { type: 'found', result: fixtureProfiles[index] });
             },
             complete() { res.end(JSON.stringify({ type: 'complete', data: shown }) + '\n'); pendingStream = null; },
@@ -135,7 +136,7 @@ const server = http.createServer((req, res) => {
       assert.equal(scans.at(-1).body.scope, 'full');
       assert.equal(scans.at(-1).authorization, 'Bearer fixture-token');
       assert.equal(await page.locator('input[name="scope"][value="full"]').isChecked(), true);
-      assert.equal(await page.locator('.gate').count(), 0);
+      assert.equal(await page.locator('.gate:not(.slim)').count(), 0);
       await page.goto(base + '/pricing.html');
       // Pricing now has two plan cards. The Quick explanation and free account
       // card are distinct so a guest can start without a Google login.
@@ -162,7 +163,7 @@ const server = http.createServer((req, res) => {
     assert.equal(scans.length, count + 1);
     assert.equal(scans.at(-1).body.scope, 'full');
     assert.equal(scans.at(-1).authorization, 'Bearer fixture-token');
-    assert.equal(await page.locator('.gate').count(), 0);
+    assert.equal(await page.locator('.gate:not(.slim)').count(), 0);
     holdStream = true;
     for (const width of [1280, 390]) {
       for (const isSignedIn of [false, true]) {
@@ -183,24 +184,24 @@ const server = http.createServer((req, res) => {
         for (let index = 0; index < fixtureProfiles.length; index++) {
           pendingStream.emitCard(index);
           await page.waitForFunction(count => document.querySelector('#liveGrid').children.length === count, index + 1);
-          assert.equal(await page.locator('#liveGrid .card:not(.card-locked)').count(), isSignedIn ? index + 1 : Math.min(2, index + 1));
-          assert.equal(await page.locator('#liveGrid .card-locked').count(), isSignedIn ? 0 : Math.max(0, index - 1));
+          assert.equal(await page.locator('#liveGrid .card:not(.card-locked)').count(), isSignedIn ? index + 1 : Math.min(GUEST_CARDS, index + 1));
+          assert.equal(await page.locator('#liveGrid .card-locked').count(), isSignedIn ? 0 : Math.max(0, index + 1 - GUEST_CARDS));
           assert.equal(await page.locator('.results-bar').count(), 0, 'cards must arrive before completion');
         }
-        assert.equal(await page.locator('#liveCount').textContent(), '5');
-        assert.match(await page.locator('#scanTally').textContent(), /5 found/);
-        if (isSignedIn) assert.match(await page.locator('#scanDetail').textContent(), /Fifth, found/);
+        assert.equal(await page.locator('#liveCount').textContent(), '7');
+        assert.match(await page.locator('#scanTally').textContent(), /7 found/);
+        if (isSignedIn) assert.match(await page.locator('#scanDetail').textContent(), /Seventh, found/);
         else {
-          assert.doesNotMatch(await page.locator('#results').innerHTML(), /third\.example|fourth\.example|fifth\.example/);
+          assert.doesNotMatch(await page.locator('#results').innerHTML(), /sixth\.example|seventh\.example/);
           assert.equal(await page.locator('.locked-card-shape').first().evaluate(el => getComputedStyle(el).filter), 'blur(5px)');
         }
         await page.screenshot({ path: path.resolve(root, `../artifacts/guest-${isSignedIn ? 'standard' : 'quick'}-live-${width}.png`), fullPage: true });
         pendingStream.complete();
         await page.getByText('Results for “live-fixture”', { exact: true }).waitFor();
-        assert.equal(await page.locator('.card-grid .card:not(.card-locked)').count(), isSignedIn ? 5 : 2);
-        assert.equal(await page.locator('.card-grid .card-locked').count(), isSignedIn ? 0 : 3);
+        assert.equal(await page.locator('.card-grid .card:not(.card-locked)').count(), isSignedIn ? 7 : GUEST_CARDS);
+        assert.equal(await page.locator('.card-grid .card-locked').count(), isSignedIn ? 0 : 2);
         if (!isSignedIn) {
-          assert.doesNotMatch(await page.locator('#results').innerHTML(), /third\.example|fourth\.example|fifth\.example/);
+          assert.doesNotMatch(await page.locator('#results').innerHTML(), /sixth\.example|seventh\.example/);
           assert.equal(await page.locator('.card-locked a, .card-locked [data-wayback]').count(), 0);
         }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `scan overflow at ${width}`);
@@ -208,6 +209,6 @@ const server = http.createServer((req, res) => {
     }
     holdStream = false;
     assert.deepEqual(errors, []);
-    console.log('Browser checks passed: desktop/mobile guest Quick limited to two visible cards and blurred locked cards; Standard/Extended sign-in gates; authenticated Standard log and cards update before completion; completed reports retain correct card access.');
+    console.log('Browser checks passed: desktop/mobile guest Quick limited to five visible cards and blurred locked cards; Standard/Extended sign-in gates; authenticated Standard log and cards update before completion; completed reports retain correct card access.');
   } finally { server.closeAllConnections(); server.close(); await browser.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

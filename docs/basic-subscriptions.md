@@ -1,11 +1,28 @@
 # Pro subscriptions
 
-PayPal charges USD 3.99 monthly or USD 19.99 yearly. Razorpay charges INR 299 monthly or INR 1,999 yearly.
-Eligible new subscribers receive one seven-day trial across providers, with 3 Extended
-scans. Paid monthly periods reset to 10 Extended scans. Yearly periods reset
-to 120. Unlimited standard scans and Deep Search last through confirmed access.
-Subscription credits do not roll over. Existing packs retain their entitlements.
-Pack sales have ended. See [historical payment handling](international-payments.md).
+PayPal charges USD 3.99 monthly or USD 22.99 yearly. Razorpay charges INR 399 monthly or INR 2,299 yearly.
+Eligible new subscribers receive one three-day trial across providers. Standard,
+Extended and Deep Search are unlimited through the trial and confirmed access.
+Existing packs retain their credits, which are not spent while Pro is active.
+Two Extended scans can run at once per account (`EXTENDED_AT_ONCE`), because all
+visitors share `SCAN_JOB_LIMIT` slots. Pack sales have ended. See [historical payment handling](international-payments.md).
+
+Subscriptions sold before 15 December 2026 (USD 19.99 yearly, INR 299 monthly,
+INR 1,999 yearly) keep renewing at their own price. Each subscription record
+stores the amount it was sold at; records without one use LEGACY_AMOUNTS. Never
+deactivate or reprice an old provider plan: live subscriptions reference it.
+
+### One-time passes
+
+`POST /api/billing/pass` sells 30 days or 365 days at the same two prices, paid
+at once, with no trial and no renewal. PayPal uses an Orders v2 checkout that
+asks for the card page first; Razorpay uses a normal order. Passes are refused
+while a subscription is renewing, and a subscription is refused while a pass is
+active. The return page and webhooks share one idempotent grant.
+
+PayPal shows card payment without an account only when "PayPal account optional"
+is on in the merchant's Website Payment Preferences, and it still decides per buyer.
+The webhook must include CHECKOUT.ORDER.APPROVED and PAYMENT.CAPTURE.COMPLETED.
 
 ### International checkout
 
@@ -29,15 +46,16 @@ See [PayPal’s subscription FAQ](https://www.paypal.com/in/cshelp/article/merch
 and [subscription buttons](https://developer.paypal.com/subscriptions/integrate/v5).
 
 Provider plans are public IDs in backend/core/billing_catalog.json, scoped to
-a hash of the merchant API client ID. Environment BASIC_*_PLAN_ID overrides
-are optional. Credentials and webhook secrets remain in the service environment.
+a hash of the merchant API client ID, and named by price and trial length. A plan
+that is missing is created on the first checkout, then verified and remembered.
+Environment BILLING_PLAN_* overrides are optional. Credentials and webhook secrets remain in the service environment.
 Checkout verifies the provider plan amount and frequency before creating a
 subscription. Production requires persistent account storage and live credentials.
 
 PayPal app Subscriptions was enabled and live plans created on 12 November 2026.
 Existing PayPal webhook includes subscription lifecycle and sale events.
-Razorpay live plan plan_Tz2E3sFSVc4DU4 charges INR 299 every month;
-its existing webhook now includes all subscription events (12 events total).
+Razorpay live plan plan_Tz2E3sFSVc4DU4 is the old INR 299 monthly plan;
+the account's existing webhook now includes all subscription events (12 events total).
 Razorpay schedules end after 120 monthly or 10 yearly charges.
 
 Manage Pro refreshes provider state and cancels billing immediately while

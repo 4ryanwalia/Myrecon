@@ -130,27 +130,23 @@ test('Actual cards preserve source links, uncertainty, guest locks and page-only
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => { requests.push(route.request().url()); return route.abort(); });
   await page.setContent('<!doctype html><html lang="en"><body data-ms-site><main><div id="results" class="results"></div><div id="dsOut"></div></main></body></html>');
-  for (const file of ['assets/css/styles.css', 'assets/css/fx.css', 'assets/css/deep-search.css', variant + 'shared.css', variant + 'reports.css']) {
+  for (const file of ['assets/css/styles.css', 'assets/css/fx.css', 'assets/css/deep-search.css', 'assets/css/result-cards.css', variant + 'shared.css', variant + 'reports.css']) {
     await page.addStyleTag({ content: read(file) });
   }
-  for (const file of ['assets/js/match-choices.js', variant + 'reports.js']) {
-    await page.addScriptTag({ content: read(file) });
+  await page.evaluate(() => { window.MYRECON = { endpoints: {} }; });
+  // The cards come from the shared renderer, so a change there is tested here.
+  const app = read('assets/js/app.js').replace(/\}\)\(\);\s*$/, 'window.renderCard = profileCard;})();');
+  for (const content of [read('assets/js/platform-brand.js'), read('assets/js/match-choices.js'), app, read(variant + 'reports.js')]) {
+    await page.addScriptTag({ content });
   }
   await page.evaluate(() => {
     const url = 'https://photo.example/sam_lens?token=not-shown#private';
-    const head = '<div class="card-head"><div class="avatar"><span class="avatar-fallback">P</span></div>' +
-      '<div style="min-width:0"><div class="card-title">Photo journal</div><div class="card-url">' +
-      '<a href="' + url + '" target="_blank" rel="noopener nofollow">Open profile</a></div></div><span class="tag profile">Photos</span></div>';
-    const card = (confidence, label) => '<div class="card">' + head +
-      '<div class="card-bio">Photography</div><p class="hint">Fictional source evidence</p>' +
-      '<div class="card-meta"><span class="meta-tag">Same username · identity unverified</span>' +
-      '<span class="meta-tag conf-' + confidence + '">' + label + '</span><span class="meta-tag">12 followers</span></div>' +
-      window.MyReconMatchChoices.controls(url) + '</div>';
+    const card = confidence => window.renderCard({ platform: 'Photo journal', platform_category: 'Photo & Art',
+      category: 'profile', url, confidence, bio: 'Photography', followers: 12, evidence: 'Fictional source evidence' });
     const root = document.getElementById('results');
     root.innerHTML = '<div class="results-bar"></div><div class="summary-grid"></div><div class="card-grid">' +
-      card('high', 'Account found · ownership unverified') + card('medium', 'Possible match') +
-      card('low', 'Unconfirmed') + '<div class="card card-locked"></div></div>';
-    window.originalLink = root.querySelector('.card-url a');
+      card('high') + card('medium') + card('low') + '<div class="card card-locked"></div></div>';
+    window.originalLink = root.querySelector('.card-open');
     window.originalSelect = root.querySelector('[data-match-choice]');
     window.originalLink.addEventListener('click', e => { e.preventDefault(); window.linkHandled = true; });
   });
@@ -160,9 +156,23 @@ test('Actual cards preserve source links, uncertainty, guest locks and page-only
   assert.equal(await page.locator('.card-locked :is(button, a, details)').count(), 0);
   assert.deepEqual(await cards.locator('.ms-profile-title .meta-tag').allTextContents(), ['Account found', 'Possible match', 'Unconfirmed']);
   assert.equal(await cards.last().locator('.ms-open-source').innerText().then(s => s.startsWith('Check source page')), true);
+  // This site's own styles must not paint the platform colours grey again.
+  const paints = await cards.evaluateAll(rows => rows.map(row => ({
+    band: getComputedStyle(row, '::before').backgroundImage,
+    ring: getComputedStyle(row.querySelector('.avatar')).backgroundImage,
+    button: getComputedStyle(row.querySelector('.card-open')).backgroundImage,
+  })));
+  for (const paint of paints) assert.match(paint.ring, /rgb\(168, 85, 247\)/);
+  for (const paint of paints.slice(0, 2)) {
+    assert.match(paint.band, /rgb\(168, 85, 247\)/);
+    assert.match(paint.button, /linear-gradient/);
+  }
+  assert.doesNotMatch(paints[2].band, /rgb\(168, 85, 247\)/);
+  assert.equal(paints[2].button, 'none', 'an unconfirmed address never gets the colour of a found account');
   assert.match(await first.innerText(), /identity unverified/);
   assert.match(await first.innerText(), /12 followers/);
   assert.doesNotMatch(await first.innerText(), /token=|#private/);
+  assert.match(await first.innerText(), /Open on Photo journal/);
   assert.equal(await first.locator('.card-url').innerText(), 'photo.example/sam_lens');
   const link = first.locator('.ms-open-source');
   assert(await link.evaluate(a => a === window.originalLink && a.target === '_blank' && a.relList.contains('noopener')));
@@ -174,10 +184,10 @@ test('Actual cards preserve source links, uncertainty, guest locks and page-only
   assert(await first.locator('[data-match-choice]').evaluate(el => el === window.originalSelect));
   const mine = first.getByRole('button', { name: 'Mine', exact: true });
   await mine.press('Space');
-  assert.equal(await cards.locator('[aria-pressed="true"]').count(), 3, 'all three duplicate URL controls use the original handler');
+  assert.equal(await cards.locator('[data-own][aria-pressed="true"]').count(), 3, 'all three duplicate URL controls use the original handler');
   assert.equal(await mine.evaluate(b => document.activeElement === b), true);
   assert.equal(await first.locator('[data-match-choice]').inputValue(), 'mine');
-  assert.equal(await first.locator('[data-match-status]').innerText(), 'Your choice stays on this page.');
+  assert.equal(await first.locator('[data-match-status]').innerText(), 'Your choice stays on this page only.');
   assert(await first.locator('[data-cleanup]').isVisible());
   await first.locator('[data-cleanup]').selectOption('keep');
   assert.equal(await page.evaluate(() => window.MyReconMatchChoices.choice(window.originalLink.href).cleanup), 'keep');
@@ -190,7 +200,7 @@ test('Actual cards preserve source links, uncertainty, guest locks and page-only
   for (const width of [320, 360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     assert(await cards.evaluateAll(rows => rows.every(c => c.scrollWidth <= c.clientWidth + 1)), 'card overflow at ' + width);
-    assert(await first.locator('.ms-ownership button, summary, .ms-open-source').evaluateAll(
+    assert(await first.locator('.match-own button, summary, .ms-open-source').evaluateAll(
       controls => controls.every(c => c.getBoundingClientRect().height >= 44)));
   }
   await cards.evaluateAll(rows => rows.slice(1).forEach(row => row.remove()));
@@ -199,9 +209,8 @@ test('Actual cards preserve source links, uncertainty, guest locks and page-only
     card.querySelector('.ms-profile-actions').getBoundingClientRect().left), 'wide single card places actions beside the evidence');
   await page.locator('#results').evaluate(root => {
     root.innerHTML = '<div class="results-bar"></div><div class="guest-visible-results"><div class="guest-visible-card">' +
-      '<a class="card card-link" href="https://photo.example/demo"><div class="card-head"><div><div class="card-title">Photo journal</div>' +
-      '<div class="card-url">photo.example</div></div><span class="tag profile">Profile</span></div>' +
-      '<p class="hint">Review this public source.</p><div class="card-meta"><span class="meta-tag">Same username · identity unverified</span></div></a></div></div>';
+      window.renderCard({ platform: 'Photo journal', category: 'profile', url: 'https://photo.example/demo',
+        confidence: 'high', evidence: 'Review this public source.' }, true) + '</div></div>';
   });
   assert.equal(await page.locator('a.ms-profile').count(), 1);
   assert.equal(await page.locator('a.ms-profile :is(a, details, button, select)').count(), 0);

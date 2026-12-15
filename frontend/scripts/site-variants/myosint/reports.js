@@ -162,7 +162,7 @@
     title.setAttribute('role', 'heading');
     title.setAttribute('aria-level', '3');
     const fallback = card.querySelector('.avatar-fallback');
-    if (fallback) applyMark(fallback, title.textContent);
+    if (fallback && !fallback.querySelector('svg')) applyMark(fallback, title.textContent);
   }
 
   function sourceTile(name) {
@@ -172,71 +172,39 @@
     return tile;
   }
 
-  function fallbackLogo(img) {
-    const fallback = () => {
-      const name = img.closest('.ds-brand-card')?.querySelector('h3')?.textContent;
-      if (name) img.replaceWith(sourceTile(name));
-    };
-    if (img.complete && !img.naturalWidth) fallback();
-    else if (!img.complete) img.addEventListener('error', fallback, { once: true });
-  }
-
-  // Retain the original destination, including any validation or restrictions.
-  // The preview omits parameters, fragments and credentials.
-  function shortAddress(link) {
-    if (!link || !/^https?:$/.test(link.protocol)) return '';
-    return link.host + link.pathname.replace(/\/$/, '');
-  }
-
   function formatProfile(card) {
     const head = card.querySelector('.card-head');
     const title = head?.querySelector('.card-title');
-    const address = head?.querySelector('.card-url');
     const meta = card.querySelector('.card-meta');
-    if (!title || !address || !meta || card.classList.contains('ms-profile')) return;
-    const link = card.matches('a') ? card : address.querySelector('a');
+    if (!title || !meta || !head.querySelector('.card-title-row') || card.classList.contains('ms-profile')) return;
+    const action = card.querySelector(':scope > .card-open');
+    const link = card.matches('a') ? card : action;
     const body = node('div', '', 'ms-profile-body');
     const footer = node('div', '', 'ms-profile-actions');
-    const heading = node('div', '', 'ms-profile-title');
-    const confidence = meta.querySelector('.conf-high, .conf-medium, .conf-low');
+    const heading = head.querySelector('.card-title-row');
+    const confidence = heading.querySelector('.conf-high, .conf-medium, .conf-low');
     const connection = meta.firstElementChild;
-    const category = head.querySelector('.tag');
-    const name = card.querySelector(':scope > .card-bio[style]');
+    const category = meta.querySelector('.tag');
     const ownership = card.querySelector('.match-choice');
-    const uncertain = confidence?.classList.contains('conf-low') || card.classList.contains('instagram-link-card');
     const platform = title.textContent.trim();
     card.classList.add('ms-profile');
+    heading.classList.add('ms-profile-title');
     formatHead(card);
-    title.before(heading);
-    heading.append(title);
-    if (confidence) {
-      if (confidence.classList.contains('conf-high')) {
-        confidence.title = confidence.textContent;
-        confidence.textContent = 'Account found';
-      }
-      heading.append(confidence);
-    } else if (uncertain) {
+    // The shared Instagram link card makes no claim. Say so beside its name.
+    if (!confidence && card.classList.contains('instagram-link-card')) {
       heading.append(node('span', 'Unconfirmed', 'meta-tag conf-low'));
     }
-    if (name) address.before(name);
-    if (link) {
-      const action = link === card ? node('span', '') : link;
+    if (action) {
       action.classList.add('ms-open-source');
-      action.textContent = uncertain ? 'Check source page' : 'Open on ' + platform;
-      if (link !== card && link.target === '_blank') {
-        action.setAttribute('aria-label', action.textContent + ' (opens in a new tab)');
+      if (action === link && link.target === '_blank') {
+        action.setAttribute('aria-label', action.textContent.trim() + ' (opens in a new tab)');
       }
-      const arrow = node('span', '↗');
-      arrow.setAttribute('aria-hidden', 'true');
-      action.append(arrow);
       footer.append(action);
-      const preview = shortAddress(link);
-      if (preview) address.textContent = preview;
     }
     body.append(head);
     const evidence = [...card.querySelectorAll(':scope > .hint, :scope > .card-bio:has(a), [data-wayback]')];
     for (const bio of card.querySelectorAll(':scope > .card-bio:not(:has(a))')) body.append(bio);
-    if (connection && connection !== confidence) {
+    if (connection && connection !== category) {
       connection.className = 'ms-connection';
       body.append(connection);
     }
@@ -258,58 +226,16 @@
     if (footer.childElementCount) card.append(footer);
   }
 
-  // The original select stays authoritative. The same change handler applies
-  // page-only ownership, cleanup, account changes and duplicate URL updates.
-  function syncChoices(group) {
-    const select = group.parentElement.querySelector('[data-match-choice]');
-    for (const button of group.children) {
-      // A brief busy state in the legacy handler must not steal keyboard focus.
-      button.setAttribute('aria-disabled', String(select.disabled));
-      button.tabIndex = select.disabled ? -1 : 0;
-      button.setAttribute('aria-pressed', String(select.selectedIndex === Number(button.dataset.option)));
-    }
-    const status = group.parentElement.querySelector('[data-match-status]');
-    if (status?.textContent.includes('Choices last for this page only.')) {
-      status.textContent = 'Your choice stays on this page.';
-    }
-  }
-  function formatChoices(select) {
-    const label = select.closest('label');
-    if (!label || label.hidden || select.options.length !== 4 || select.options[0].value) return;
-    const group = node('div', '', 'ms-ownership');
-    group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', 'Is this yours?');
-    for (const option of [...select.options].slice(1)) {
-      const button = node('button', option.textContent);
-      button.type = 'button';
-      button.dataset.option = option.index;
-      button.addEventListener('click', () => {
-        if (select.disabled) return;
-        select.selectedIndex = select.selectedIndex === option.index ? 0 : option.index;
-        select.dispatchEvent(new Event('change', { bubbles: true }));
-      });
-      group.append(button);
-    }
-    label.hidden = true;
-    label.after(node('span', 'Is this yours?', 'ms-ownership-label'), group);
-    syncChoices(group);
-  }
-  document.addEventListener('myrecon-choices-changed', () => {
-    document.querySelectorAll('.ms-ownership').forEach(syncChoices);
-  });
-
   function formatCards(root) {
     root.querySelectorAll('.card-grid > .card:not(.card-locked), .guest-visible-card > .card').forEach(formatProfile);
     root.querySelectorAll('.email-profile-card').forEach(formatHead);
     for (const name of root.querySelectorAll('.email-breaches .bc-name')) {
       name.before(sourceTile(name.textContent));
     }
-    root.querySelectorAll('.ds-brand-avatar > img').forEach(fallbackLogo);
     for (const card of root.querySelectorAll('.email-profile-card, .ds-brand-card, .ds-google-card')) {
       const choice = card.querySelector(':scope > .match-choice');
       if (choice) card.append(choice);
     }
-    root.querySelectorAll('.match-choice [data-match-choice]').forEach(formatChoices);
   }
 
   function review(root) {

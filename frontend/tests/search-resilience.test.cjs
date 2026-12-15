@@ -30,10 +30,15 @@ function appRenderer() {
   const context = { window: { MYRECON: { endpoints: {} }, MyReconPartial: partial(), matchMedia: () => ({ matches: true }) }, URL,
     location: { href: "https://myrecon.xyz/" },
     document: { addEventListener() {}, querySelector: (s) => s === "#results" ? results : null, querySelectorAll: () => [] } };
-  vm.runInNewContext(script("app.js").replace(/\}\)\(\);\s*$/,
+  vm.createContext(context);
+  vm.runInContext(script("platform-brand.js"), context);
+  vm.runInContext(script("app.js").replace(/\}\)\(\);\s*$/,
     "globalThis.adapter = { renderUsername, renderSafely, buildTextSummary, profileCard };})();"), context);
   return { results, api: context.adapter, window: context.window };
 }
+
+// One wide button per full card, so this counts the cards shown in full.
+const fullCards = (html) => (html.match(/class="card-open/g) || []).length;
 
 test("username results keep completed profiles beside an outage warning and in copied reports", () => {
   const { api, results } = appRenderer();
@@ -53,7 +58,7 @@ test("a malformed result view offers recovery and JSON download", () => {
   assert.match(results.innerHTML, /data-export="json"/);
 });
 
-test("guest report keeps two card details, locked placeholders and an honest copied preview", () => {
+test("guest report keeps visible card details, locked placeholders and an honest copied preview", () => {
   const { api, results } = appRenderer();
   const data = { query: { username: "guest-fixture", scope: "standard", deep: true },
     summary: { total: 5, profiles: 5, checked: 100 },
@@ -62,9 +67,13 @@ test("guest report keeps two card details, locked placeholders and an honest cop
       { platform: "Second", url: "https://second.example/fixture", confidence: "high" },
     ] }, guest_preview: { visible_cards: 2, hidden_cards: 3, requires_sign_in: true } };
   api.renderUsername(data);
-  assert.equal((results.innerHTML.match(/>Open profile /g) || []).length, 2);
+  assert.equal(fullCards(results.innerHTML), 2);
   assert.equal((results.innerHTML.match(/class="card card-locked"/g) || []).length, 3);
-  assert.match(results.innerHTML, /Guest preview:<\/strong> you can see up to 2 result cards. 3 more results are locked./);
+  assert.match(results.innerHTML, /Guest preview:<\/strong> you can see up to 5 result cards. 3 more results are locked./);
+  // Without sign-in only Deep Search is offered, described as a preview.
+  assert.match(results.innerHTML, /data-gate="deepsearch"/);
+  assert.match(results.innerHTML, /Free preview, full report with Pro/);
+  assert.doesNotMatch(results.innerHTML, /data-gate="signin-full">Sign in and scan/);
   // The guest note and the confirm-your-accounts note sit below the cards.
   const grid = results.innerHTML.indexOf('class="card-grid"');
   assert.ok(grid >= 0 && grid < results.innerHTML.indexOf("guest-preview-panel"));
@@ -78,19 +87,67 @@ test("guest report keeps two card details, locked placeholders and an honest cop
   assert.doesNotMatch(copied, /Digital exposure score/);
 });
 
-test("guest sees two cards, then Instagram; extra visible cards stay locked", () => {
+test("a guest report ends with the Standard, Deep Search and Extended options", () => {
+  const { api, results, window } = appRenderer();
+  window.MyReconAccount = { enabled: true, state: () => ({ user: null }) };
+  api.renderUsername({ query: { username: "guest-fixture" }, summary: { total: 1, profiles: 1, checked: 100 },
+    results: { profiles: [{ platform: "First", url: "https://first.example/fixture", confidence: "high" }] },
+    guest_preview: { visible_cards: 1, hidden_cards: 0, requires_sign_in: true } });
+  const html = results.innerHTML;
+  assert.ok(html.indexOf("first.example") < html.indexOf("Want to find more?"));
+  assert.match(html, /560\+ platforms and every result\. Free with Google sign-in, 5 scans a day/);
+  assert.match(html, /data-gate="signin-full">Sign in and scan 560\+/);
+  assert.match(html, /data-gate="deepsearch">Try Deep Search/);
+  assert.match(html, /3,000\+ platforms.*Included with Pro/);
+  assert.match(html, /href="\/pricing#plans" data-trial-offer="guest_results"/);
+});
+
+test("the static MyOSINT note promises the number of guest cards the page shows", () => {
+  const shown = script("app.js").match(/const GUEST_FULL_CARDS = (\d+);/)[1];
+  const variant = fs.readFileSync(path.join(__dirname, "../scripts/site-variant.js"), "utf8");
+  assert.ok(variant.includes(`with up to ${shown} full result cards each.`));
+});
+
+test("after a signed-in Quick scan each deeper scan matches the plan; a Standard report keeps its own note", () => {
+  const quick = { query: { username: "fixture" }, summary: { total: 1, profiles: 1, checked: 100 },
+    results: { profiles: [{ platform: "First", url: "https://first.example/fixture", confidence: "high" }] } };
+  const render = (account, data = quick) => {
+    const { api, results, window } = appRenderer();
+    window.MyReconAccount = { enabled: true, state: () => ({ user: { uid: "u" }, account }) };
+    api.renderUsername(data);
+    return results.innerHTML;
+  };
+  const free = render({ standard_scans_left: 4, trial_eligible: true });
+  assert.match(free, /560\+ platforms\. Uses one of your 5 free scans a day/);
+  assert.match(free, /data-gate="full">Run Standard scan/);
+  assert.equal((free.match(/data-trial-offer="quick_results">See Pro and free trial/g) || []).length, 2);
+  assert.doesNotMatch(free, /data-gate="(deepsearch|extended)"|Guest preview/);
+  const pro = render({ standard_scans_unlimited: true, extended_scans_unlimited: true, trial_eligible: false });
+  assert.match(pro, /data-gate="full".*data-gate="deepsearch">Run Deep Search.*data-gate="extended">Run Extended scan/);
+  assert.equal((pro.match(/Unlimited with your plan/g) || []).length, 3);
+  assert.doesNotMatch(pro, /data-trial-offer/);
+  const pack = render({ standard_scans_unlimited: true, extended_scans_left: 1, trial_eligible: false });
+  assert.match(pack, /Uses 1 of your 1 Extended scan\./);
+  assert.doesNotMatch(render(null), /Want to find more/);
+  assert.doesNotMatch(render({ standard_scans_left: 4 }, { ...quick, coverage: { total: 561, found: 1, not_found: 500 } }), /Want to find more/);
+});
+
+test("guest sees five cards, then Instagram; extra visible cards stay locked", () => {
   const { api, results } = appRenderer();
   const data = { query: { username: "guest-fixture" }, summary: { total: 5, profiles: 5, checked: 100 },
     results: { profiles: [
       { platform: "First", url: "https://first.example/fixture", confidence: "high" },
       { platform: "Second", url: "https://second.example/fixture", confidence: "high" },
       { platform: "Third", url: "https://third.example/fixture", confidence: "high" },
+      { platform: "Fourth", url: "https://fourth.example/fixture", confidence: "high" },
+      { platform: "Fifth", url: "https://fifth.example/fixture", confidence: "high" },
+      { platform: "Sixth", url: "https://sixth.example/fixture", confidence: "high" },
       { platform: "Instagram", url: "https://www.instagram.com/guest-fixture/", confidence: "high" },
-    ] }, guest_preview: { visible_cards: 4, hidden_cards: 1, requires_sign_in: true } };
+    ] }, guest_preview: { visible_cards: 7, hidden_cards: 1, requires_sign_in: true } };
   api.renderUsername(data);
-  assert.equal((results.innerHTML.match(/>Open profile /g) || []).length, 3);
+  assert.equal(fullCards(results.innerHTML), 6);
   assert.match(results.innerHTML, /instagram.com\/guest-fixture/);
-  assert.doesNotMatch(results.innerHTML, /third.example/);
+  assert.doesNotMatch(results.innerHTML, /sixth.example/);
   assert.equal((results.innerHTML.match(/class="card card-locked"/g) || []).length, 2);
 });
 
@@ -101,7 +158,7 @@ test("an undecided Instagram check is a link card that is never counted", () => 
     guest_preview: { visible_cards: 1, hidden_cards: 0, requires_sign_in: true },
     instagram_check: { verdict: "unknown" } };
   api.renderUsername(data);
-  assert.match(results.innerHTML, /class="card instagram-link-card"/);
+  assert.match(results.innerHTML, /class="card profile-card instagram-link-card"/);
   assert.match(results.innerHTML, /href="https:\/\/www.instagram.com\/aryan.walia\/"/);
   assert.match(results.innerHTML, /platforms.svg#instagram/);
   assert.doesNotMatch(results.innerHTML, /not confirmed/i);
@@ -124,7 +181,7 @@ test("signed-in reports show every card and put the Instagram link card in the c
   api.renderUsername({ query: { username: "fixture" }, summary: { total: 4, profiles: 4, checked: 561 },
     results: { profiles }, platform_checks: [{ platform: "Instagram", verdict: "unknown" }] });
   const html = results.innerHTML;
-  assert.equal((html.match(/>Open profile /g) || []).length, 5);
+  assert.equal(fullCards(html), 5);
   assert.doesNotMatch(html, /card-locked|guest-preview-panel/);
   const pane = html.indexOf('data-view-pane="cards"');
   assert.ok(pane >= 0 && pane < html.indexOf("instagram-link-card"));

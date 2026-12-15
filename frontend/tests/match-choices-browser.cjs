@@ -40,13 +40,15 @@ window.draw = () => { document.querySelector('main').innerHTML =
     };
     await page.goto(url); await page.evaluate(() => draw());
     const first = page.locator('[data-match-choice]').first(), second = page.locator('[data-match-choice]').nth(1);
+    // The three buttons set the hidden select; pressing the same one again clears it.
+    const own = value => page.locator(`[data-own="${value}"]`).first().click();
     const cleanup = page.locator('[data-cleanup]').first();
     const status = page.locator('[data-match-status]').first();
     const annotate = () => page.evaluate(() => MyReconMatchChoices.annotate({results:[
       {url:'https://example.com/Alice', confidence:'high'},
       {url:'https://example.com/alice', ownership_choice:{choice:'mine'}}
     ]}));
-    await first.selectOption('not_mine');
+    await own('not_mine');
     await page.evaluate(() => draw());
     assert.equal(await first.inputValue(), 'not_mine', 'a redraw preserves the in-memory choice');
     assert.equal(await second.inputValue(), '');
@@ -60,11 +62,11 @@ window.draw = () => { document.querySelector('main').innerHTML =
     await page.reload(); await page.evaluate(() => draw());
     assert.equal(await first.inputValue(), '');
     await assertNoStorage();
-    await first.selectOption('not_mine');
+    await own('not_mine');
     await page.evaluate(() => switchUser('one'));
     await page.waitForFunction(() => !document.querySelector('select').disabled);
     assert.equal(await first.inputValue(), '');
-    await first.selectOption('mine');
+    await own('mine');
     assert.equal(await cleanup.isVisible(), true);
     await cleanup.selectOption('requested');
     assert.equal(await cleanup.inputValue(), 'requested');
@@ -93,19 +95,19 @@ window.draw = () => { document.querySelector('main').innerHTML =
     await page.waitForFunction(() => !document.querySelector('select').disabled);
     assert.equal(await first.inputValue(), '');
     assert.equal((await annotate()).results[0].ownership_choice, undefined);
-    await first.selectOption('unsure');
+    await own('unsure');
     await page.evaluate(() => switchUser('one'));
     await page.waitForFunction(() => !document.querySelector('select').disabled);
     assert.equal(await first.inputValue(), '', 'returning users start without earlier choices');
-    await first.selectOption('mine');
+    await own('mine');
     await cleanup.selectOption('requested');
-    await first.selectOption('unsure');
+    await own('unsure');
     assert.equal(await first.inputValue(), 'unsure');
     assert.equal(await cleanup.isVisible(), false);
     assert.equal((await annotate()).results[0].ownership_choice.cleanup, 'review');
-    await first.selectOption('');
+    await own('unsure');
     assert.equal((await annotate()).results[0].ownership_choice, undefined);
-    await first.selectOption('mine');
+    await own('mine');
     await page.evaluate(() => switchUser(null));
     assert.equal(await first.inputValue(), '', 'sign-out clears ownership');
     assert.equal(await cleanup.isVisible(), false);

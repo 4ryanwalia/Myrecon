@@ -262,31 +262,41 @@ body.tool-mode.home-page main > section.results-section { max-width:1180px; marg
   #results .ms-profile-body { flex:1 1 0; width:auto; padding-right:12px; align-self:center }
   #results .ms-profile-actions { flex:0 0 38%; width:auto; margin:0; padding-left:24px; border-left:1px solid var(--ms-line); align-self:center }
 }
-#results .ms-profile::before, #results .email-profile-card::before, #dsOut :is(.ds-brand-band,.ds-google-band) {
-  content:""; position:absolute; inset:0 0 auto; width:100%; height:5px; margin:0;
-  background:linear-gradient(100deg,var(--ms-accent),var(--ms-sub) 56%,var(--ms-line));
+/* Platform colours come from the shared cards (platform-brand.js), as in the
+   Android app. The status chip carries the confidence; only an unconfirmed
+   address also loses its colour band. */
+#results .profile-card::before, #results .email-profile-card::before, #dsOut :is(.ds-brand-band,.ds-google-band) {
+  content:""; position:absolute; inset:0 0 auto; width:100%; height:6px; margin:0;
 }
-#results .ms-profile:has(.conf-low,.conf-medium)::before {
+#results .profile-card::before, #results .email-profile-card::before, #dsOut .ds-brand-band {
+  background:var(--brand-grad,linear-gradient(100deg,var(--ms-accent),var(--ms-sub) 56%,var(--ms-line)));
+}
+#results .profile-card:not(.instagram-link-card):has(.conf-low)::before {
   background:linear-gradient(100deg,var(--ms-warning),var(--ms-line));
 }
+#results .profile-card { padding-top:24px }
 #results :is(.ms-profile,.email-profile-card) .card-head { flex-wrap:nowrap; gap:14px }
 #results .card .avatar, #results .bc-title .ms-source-tile {
   flex:0 0 56px; width:56px; height:56px; border-radius:16px; color:var(--ms-text);
   border:2px solid color-mix(in srgb,var(--ms-accent) 55%,var(--ms-line)); background:var(--ms-raised);
   box-shadow:inset 0 0 0 2px var(--ms-surface);
 }
+#results :is(.profile-card,.email-profile-card) .avatar {
+  padding:2.5px; border:0; box-shadow:none; background:var(--brand-grad,var(--ms-line));
+}
 #results .avatar .avatar-fallback, .ms-source-tile { font:680 1.375rem/1 var(--ms-sans); letter-spacing:-.04em }
 #results .avatar svg, .ms-source-tile svg { width:27px; height:27px; fill:currentColor }
-#results .ms-profile-title, #dsOut .ds-brand-title { display:flex; align-items:center; gap:5px 8px; flex-wrap:wrap }
-#results .ms-profile-title .meta-tag {
+#results .card-title-row, #dsOut .ds-brand-title { display:flex; align-items:center; gap:5px 8px; flex-wrap:wrap }
+#results .card-title-row .meta-tag {
   display:inline-flex; align-items:center; gap:6px; font:620 .735rem/1.5 var(--ms-sans);
   padding:2px 8px; border-radius:99px; border:0; color:var(--ms-warning);
   background:color-mix(in srgb,currentColor 11%,transparent);
 }
-#results .ms-profile-title .meta-tag::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor }
-#results .ms-profile-title .conf-high { color:var(--ms-good) }
-#results .ms-profile .card-head .card-bio { margin:3px 0; font-size:.875rem }
-#results .ms-profile .card-url, #dsOut .ds-brand-url {
+#results .card-title-row .meta-tag::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor }
+#results .card-title-row .conf-high { color:var(--ms-good) }
+#results .profile-card .card-title { white-space:normal }
+#results .profile-card .card-name { margin:3px 0 0; font-size:.875rem; color:var(--ms-sub) }
+#results .profile-card .card-url, #dsOut .ds-brand-url {
   font:500 .775rem/1.55 var(--ms-mono); margin-top:3px; color:var(--ms-muted);
 }
 #results .ms-profile-body > .card-bio, #results .email-profile-card > .card-bio, #dsOut .ds-brand-quote {
@@ -313,17 +323,17 @@ body.tool-mode.home-page main > section.results-section { max-width:1180px; marg
 #results .ms-source-details > :not(summary) { margin:0 0 10px }
 #results .ms-source-details .wb { display:inline-block; min-height:44px; padding:12px; color:var(--ms-text) }
 #results .ms-source-details a { text-decoration:underline; text-underline-offset:3px }
-#results .ms-open-source, #results .email-profile-links a:first-child, #dsOut :is(.ds-brand-open,.ds-google-open) {
+#results .card-open, #results .email-profile-links a:first-child, #dsOut :is(.ds-brand-open,.ds-google-open) {
   display:flex; align-items:center; justify-content:center; text-align:center; gap:10px; width:100%;
-  min-height:46px; border-radius:12px; background:var(--ms-action); color:var(--ms-on-action);
-  padding:10px 14px; font:650 .925rem/1.45 var(--ms-sans); text-decoration:none;
-  transition:background var(--ms-fast) var(--ms-ease);
+  min-height:46px; border-radius:12px; background:var(--brand-button,var(--ms-action)); color:var(--brand-on,var(--ms-on-action));
+  padding:10px 14px; font:680 .925rem/1.45 var(--ms-sans); text-decoration:none;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ms-text) 16%,transparent);
+  transition:filter var(--ms-fast) var(--ms-ease);
 }
-#results .ms-open-source span { font:500 1.15rem/1 var(--ms-sans) }
-#results a.ms-open-source:hover, #results .card-link:hover .ms-open-source,
-#results .email-profile-links a:first-child:hover, #dsOut :is(.ds-brand-open,.ds-google-open):hover {
-  background:color-mix(in srgb,var(--ms-action) 88%,var(--ms-muted)); filter:none;
-}
+#dsOut .ds-google-open { background:#1A73E8; color:#fff }
+#results .card-open.is-quiet { background:transparent; color:var(--ms-text); box-shadow:inset 0 0 0 1px var(--border-control) }
+#results a.card-open:hover, #results .card-link:hover .card-open,
+#results .email-profile-links a:first-child:hover, #dsOut :is(.ds-brand-open,.ds-google-open):hover { filter:brightness(1.1) }
 #results .email-profile-links a { min-height:44px; display:inline-flex; align-items:center }
 #results .email-profile-card { padding-top:24px }
 #results .email-profile-fields > div { padding-block:6px; border-bottom:1px solid var(--ms-line) }
@@ -350,30 +360,26 @@ body.tool-mode.home-page main > section.results-section { max-width:1180px; marg
 #results .bc-details summary { min-height:44px; justify-content:space-between; font-size:.875rem; color:var(--ms-text) }
 #results .bc-details .bc-body { border:0; padding:0 0 10px }
 #dsOut :is(.ds-brand-card,.ds-google-card) { padding:24px 18px 18px; border-radius:var(--ms-panel); border:1px solid var(--ms-line) }
-#dsOut :is(.ds-brand-avatar,.ds-google-avatar) { background:color-mix(in srgb,var(--ms-accent) 55%,var(--ms-line)) }
-#dsOut :is(.ds-brand-avatar > span,.ds-google-g,.ds-found-tile b,.ds-found-title) { color:var(--ms-accent) }
-#dsOut .ds-found-tile { background:var(--ms-surface); border-color:var(--ms-line) }
-#dsOut .ds-found-tile:hover { background:var(--ms-hover) }
-#dsOut .ds-pill.is-blue, #dsOut .ds-pill.is-ok {
-  color:var(--ms-sub); background:color-mix(in srgb,currentColor 11%,transparent);
-}
+#dsOut .ds-brand-avatar { background:var(--brand-grad,color-mix(in srgb,var(--ms-accent) 55%,var(--ms-line))) }
+#dsOut :is(.ds-found-title,.ds-brand-card:not([style]) .ds-brand-avatar > span,.ds-found-tile:not([style]) b) { color:var(--ms-accent) }
+#dsOut .ds-found-tile { color:var(--ms-text) }
+#dsOut .ds-pill.is-ok { color:var(--ms-good); background:color-mix(in srgb,currentColor 11%,transparent) }
 #dsOut .ds-brand-title h3 { white-space:normal }
-#dsOut .ds-brand-avatar .ms-source-tile { padding:0 }
 #dsOut .ds-unlock-overlay { background:var(--ms-surface); color:var(--ms-text) }
 
 body[data-ms-site] .match-choice { margin-top:16px; padding-top:14px; border-top:1px solid var(--ms-line) }
 body[data-ms-site] .match-choice label { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; font:550 .88rem/1.45 var(--ms-sans) }
 body[data-ms-site] .match-choice label[hidden] { display:none }
-.ms-ownership-label { font:600 .875rem/1.5 var(--ms-sans); color:var(--ms-text) }
-.ms-ownership { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:8px }
-.ms-ownership button {
+body[data-ms-site] .match-own { display:block; font:600 .875rem/1.5 var(--ms-sans); color:var(--ms-text) }
+body[data-ms-site] .match-own > [role="group"] { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:8px }
+body[data-ms-site] .match-own button {
   min-height:44px; padding:6px 4px; border-radius:var(--ms-control); border:1px solid var(--ms-line);
   background:var(--ms-raised); color:var(--ms-sub); font:570 .875rem/1.25 var(--ms-sans);
 }
-.ms-ownership button:hover { background:var(--ms-hover); color:var(--ms-text) }
-.ms-ownership button[aria-pressed="true"] { color:var(--ms-text); border-color:currentColor; background:var(--ms-hover) }
-.ms-ownership button[aria-disabled="true"] { opacity:.58; cursor:default }
-.ms-ownership + [data-cleanup-wrap]:not([hidden]) { margin-top:16px }
+body[data-ms-site] .match-own button:hover { background:var(--ms-hover); color:var(--ms-text) }
+body[data-ms-site] .match-own button[aria-pressed="true"] { color:var(--ms-text); border-color:currentColor; background:var(--ms-hover) }
+body[data-ms-site] .match-own button[aria-disabled="true"] { opacity:.58; cursor:default }
+body[data-ms-site] .match-own + [data-cleanup-wrap]:not([hidden]) { margin-top:16px }
 body[data-ms-site] .match-choice select {
   font:500 .92rem/1.4 var(--ms-sans); color:var(--ms-text); border:1px solid var(--border-control);
   border-radius:8px; background:var(--ms-raised); padding:8px; max-width:100%; min-height:44px
@@ -424,7 +430,6 @@ body[data-ms-site] .match-choice [data-match-status] { margin-top:10px; color:va
   #results .ms-profile, #results .email-profile-card, #dsOut .ds-brand-card { animation:none }
 }
 @media print {
-  .ms-ownership, .ms-ownership-label { display:none }
   #results .ms-source-details::details-content { content-visibility:visible }
   #results .ms-profile { display:block; height:auto; break-inside:avoid }
 }

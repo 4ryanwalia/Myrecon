@@ -175,7 +175,7 @@ def audit(root):
     service = next(n for n in pages['/pricing'].schema if n['@type'] == 'WebPage')['mainEntity']
     prices = sorted((o['priceCurrency'], o['priceSpecification']['billingDuration'], float(o['price']))
                     for o in service['offers'])
-    if prices != [('INR','P1M',299), ('INR','P1Y',1999), ('USD','P1M',3.99), ('USD','P1Y',19.99)]:
+    if prices != [('INR','P1M',399), ('INR','P1Y',2299), ('USD','P1M',3.99), ('USD','P1Y',22.99)]:
         issues['unexpected renewal offers'].append(prices)
     archive = root / 'assets/downloads/username-controls-2026-11-01'
     for line in (archive / 'SHA256SUMS.txt').read_text('utf8').splitlines():

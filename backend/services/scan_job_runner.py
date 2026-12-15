@@ -48,7 +48,9 @@ def refund(job):
         if not after or after.get("refunded"):
             _remember_refund_settled(job_id)
             jobs.mark_refund_done(job_id)
-    elif not uid or not receipt:
+    else:
+        # No account, no receipt, or a receipt that charged nothing (unlimited
+        # scans): there is nothing to give back, so stop checking this job.
         _remember_refund_settled(job_id)
         jobs.mark_refund_done(job_id)
 

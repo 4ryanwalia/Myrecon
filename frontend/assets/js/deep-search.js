@@ -193,13 +193,13 @@
     if (preview) preview.hidden = paid || guest;
     $("#dsAccess").className = "ds-access" + (paid ? " is-paid" : "");
     const workspace = !!document.body?.hasAttribute?.("data-ms-site");
-    $("#dsAccessTitle").textContent = paid ? "Deep Search is ready" : pending ? "Checking your plan" : guest ? (workspace ? "Guest preview" : "Run a guest investigation") : workspace ? "Deep Search requires Pro" : "Deep Search requires the ₹299/month paid plan";
+    $("#dsAccessTitle").textContent = paid ? "Deep Search is ready" : pending ? "Checking your plan" : guest ? (workspace ? "Guest preview" : "Run a guest investigation") : workspace ? "Deep Search requires Pro" : "Deep Search requires the Pro plan";
     $("#dsAccessNote").textContent = paid
       ? "Your paid account includes name, handle and public Google email research. Deep Search does not spend Extended scan credits."
       : pending ? "Waiting for your account details. Retry if your connection was interrupted."
       : guest ? "Investigate public sources now. Preview one returned finding free; sign in with an eligible paid account to unlock the rest."
       : guestReport ? "Your investigation is retained temporarily. The Pro plan is required to reveal Deep Search findings. After upgrading, refresh access to open the retained results."
-      : "The Pro plan includes Deep Search, unlimited standard scans and 10 Extended scans. Try Pro free for 7 days. Then automatic renewal until cancelled. Deep Search does not spend Extended credits.";
+      : "Pro includes unlimited Deep Search, Standard scans and Extended scans. Subscribe with a 3-day free trial that renews automatically until cancelled, or pay once for a pass that never renews.";
     $("#dsSignIn").hidden = !!state.user || !A?.enabled;
     $("#dsUpgrade").hidden = paid || pending || guest;
     if (workspace) {
@@ -259,7 +259,7 @@
       ? `<strong>Unlock the remaining findings</strong><p>One returned finding is shown free. Sign in with an eligible paid account to view the rest.</p><button class="btn btn-sm" type="button" data-ds-unlock>Sign in to unlock the rest</button>`
       : `<strong>Sign in to view the findings</strong><p>Sign-in is temporarily unavailable. The investigation can still run; try signing in again shortly.</p>`;
     if (!state.account) return `<strong>Checking your Deep Search access</strong><p>Your findings stay locked while your plan is checked.</p><button class="btn btn-ghost btn-sm" type="button" data-ds-refresh>Retry plan check</button>`;
-    if (!hasAccess(state)) return `<strong>The Pro plan is required to view findings</strong><p>You are signed in. Upgrade your account, then refresh access to reveal this investigation.</p><a class="btn btn-sm" href="/pricing">${document.body?.hasAttribute?.("data-ms-site") ? "Compare Pro plans" : "Try Pro free for 7 days"}</a><button class="btn btn-ghost btn-sm" type="button" data-ds-refresh>Refresh access</button>`;
+    if (!hasAccess(state)) return `<strong>The Pro plan is required to view findings</strong><p>You are signed in. Upgrade your account, then refresh access to reveal this investigation.</p><a class="btn btn-sm" href="/pricing">${document.body?.hasAttribute?.("data-ms-site") ? "Compare Pro plans" : "Try Pro free for 3 days"}</a><button class="btn btn-ghost btn-sm" type="button" data-ds-refresh>Refresh access</button>`;
     return `<strong>${restoring ? "Opening your findings…" : "View the retained findings"}</strong><p>Open the investigation already completed by the server.</p><button class="btn btn-sm" type="button" data-ds-reveal ${restoring ? "disabled" : ""}>View findings</button>`;
   }
   function renderLocked(data, live) {
@@ -323,56 +323,32 @@
 
   /* App-style cards (ported from the Android app's Deep Search, 2026-12-11):
      a brand band, a ringed logo, a status pill, the quote and one full-width
-     "Open on X" button. Colours are the app's PlatformBrand values, constants
-     only, so nothing from a response ever reaches a style attribute. */
-  const BRAND_COLORS = {
-    instagram: ["#F58529", "#DD2A7B", "#8134AF"], x: ["#14171A", "#3A3F45"], pinterest: ["#E60023", "#B8001C"],
-    facebook: ["#1877F2", "#0D5BC6"], youtube: ["#FF0000", "#C40000"], tiktok: ["#25F4EE", "#000000", "#FE2C55"],
-    reddit: ["#FF4500", "#D93A00"], github: ["#24292F", "#57606A"], linkedin: ["#0A66C2", "#084E96"],
-    twitch: ["#9146FF", "#6A2FD1"], spotify: ["#1DB954", "#168D40"], soundcloud: ["#FF7700", "#FF3300"],
-    discord: ["#5865F2", "#3F4BD1"], telegram: ["#2AABEE", "#1E8BC3"], threads: ["#101010", "#404040"],
-    tumblr: ["#36465D", "#243142"], medium: ["#121212", "#3D3D3D"], vimeo: ["#1AB7EA", "#138FB8"],
-    steam: ["#1B2838", "#2A475E"], mastodon: ["#6364FF", "#563ACC"], bluesky: ["#0085FF", "#0060D0"],
-    quora: ["#B92B27", "#8F1F1C"], google: ["#4285F4", "#34A853"], hackernews: ["#FF6600", "#E05A00"],
-    dev: ["#0A0A0A", "#3D3D3D"], keybase: ["#FF6F21", "#33A0FF"], wikidata: ["#990000", "#339966"],
-    orcid: ["#A6CE39", "#7FA12A"], gitlab: ["#FC6D26", "#E24329"], stackoverflow: ["#F48024", "#BCBBBB"],
-    wordpress: ["#21759B", "#135A7A"], gravatar: ["#1E8CBE", "#0F6A94"], snapchat: ["#FFFC00", "#F5D800"],
-    patreon: ["#FF424D", "#D9333D"], behance: ["#1769FF", "#0050D8"], dribbble: ["#EA4C89", "#C32361"],
-  };
-  const BRAND_ALIASES = { twitter: "x", "hacker news": "hackernews", ycombinator: "hackernews", "dev.to": "dev",
-    bsky: "bluesky", youtu: "youtube", "stack overflow": "stackoverflow", "news.ycombinator.com": "hackernews" };
-  function brandKey(platform, url) {
-    const known = (k) => BRAND_COLORS[k] ? k : BRAND_COLORS[BRAND_ALIASES[k]] ? BRAND_ALIASES[k] : "";
-    const p = String(platform || "").toLowerCase().trim();
-    const byName = known(p) || known(p.split(/[\s·(]/)[0]);
-    if (byName) return byName;
-    const href = safeUrl(url);
-    if (!href) return "";
-    const host = new URL(href).hostname.replace(/^www\./, "");
-    return known(host) || known(host.split(".").slice(-2, -1)[0] || "");
-  }
-  const luminance = (hex) => { const n = parseInt(hex.slice(1), 16); return (0.2126 * (n >> 16 & 255) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255; };
-  function brandStyle(key) {
-    const c = BRAND_COLORS[key];
-    if (!c) return "";
-    const average = c.reduce((sum, hex) => sum + luminance(hex), 0) / c.length;
-    // Near-black brands (X, GitHub, Threads) would vanish in dark mode, so
-    // their accent follows the text colour, as in the app.
-    const accent = luminance(c[0]) < 0.2 ? "var(--text)" : c[0];
-    return ` style="--brand-grad:linear-gradient(90deg,${c.join(",")});--brand-accent:${accent};--brand-on:${average > 0.6 ? "#111214" : "#fff"}"`;
-  }
+     "Open on X" button. Colours come from platform-brand.js, which every result
+     card shares: constants only, so no response ever reaches a style attribute. */
+  const brandKey = (platform, url) => window.MyReconBrand?.key(platform, safeUrl(url)) || "";
+  const brandStyle = (key) => window.MyReconBrand?.style(key) || "";
   const pill = (text, tone = "") => text ? `<span class="ds-pill${tone ? ` is-${tone}` : ""}">${esc(text)}</span>` : "";
+  // The platform's own mark where there is one, otherwise two letters that the
+  // site's icon covers once it has loaded. A card never waits on another server.
+  function siteFace(name, href) {
+    const face = window.MyReconBrand?.face(name, href) || esc(name.slice(0, 2).toUpperCase());
+    if (face.startsWith("<svg")) return `<span class="ds-face is-mark" aria-hidden="true">${face}</span>`;
+    const host = href ? new URL(href).hostname.replace(/^www\./, "") : "";
+    return `<span class="ds-face" aria-hidden="true">${face}${host
+      ? `<img data-site-icon src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&amp;sz=64" alt="" width="32" height="32" loading="lazy" referrerpolicy="no-referrer">` : ""}</span>`;
+  }
+  document.addEventListener("load", (event) => {
+    const img = event.target;
+    if (img.matches?.("img[data-site-icon]") && img.naturalWidth >= 24) img.classList.add("loaded");
+  }, true);
   function brandCard({ platform, url, subtitle = "", status = "Found", quote = "", pills = [], extra = "", action = "" }) {
     const href = safeUrl(url), key = brandKey(platform, href);
     const host = href ? new URL(href).hostname.replace(/^www\./, "") : "";
     const shortUrl = href ? href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : "";
     const name = platform || host || "Public source";
-    const face = host
-      ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&amp;sz=64" alt="${esc(name)} logo" width="32" height="32" loading="lazy" referrerpolicy="no-referrer">`
-      : `<span aria-hidden="true">${esc(name.slice(0, 1).toUpperCase())}</span>`;
     const text = String(quote || "").trim();
     return `<article class="ds-evidence ds-brand-card"${brandStyle(key)}><div class="ds-brand-band" aria-hidden="true"></div>` +
-      `<div class="ds-brand-head"><span class="ds-brand-avatar">${face}</span><div class="ds-brand-meta"><div class="ds-brand-title"><h3>${esc(name)}</h3>${pill(status, "ok")}</div>` +
+      `<div class="ds-brand-head"><span class="ds-brand-avatar">${siteFace(name, href)}</span><div class="ds-brand-meta"><div class="ds-brand-title"><h3>${esc(name)}</h3>${pill(status, "ok")}</div>` +
       `${subtitle ? `<p class="ds-brand-sub">${esc(subtitle)}</p>` : ""}${shortUrl ? `<p class="ds-brand-url">${esc(shortUrl)}</p>` : ""}</div></div>` +
       `${text ? `<blockquote class="ds-brand-quote">“${esc(text.length > 400 ? text.slice(0, 400) + "…" : text)}”</blockquote>` : ""}` +
       `${pills.filter(Boolean).length ? `<div class="ds-pills">${pills.join("")}</div>` : ""}${extra}` +
@@ -386,7 +362,7 @@
       if (!href || seen.has(key)) continue;
       seen.add(key);
       const host = new URL(href).hostname.replace(/^www\./, "");
-      tiles.push(`<a class="ds-found-tile" href="${esc(href)}" target="_blank" rel="noopener noreferrer nofollow"${brandStyle(brandKey(row.platform, href))}><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"><span><strong>${esc(row.platform || host)}</strong><small>${esc(row.label || host)}</small></span><b>Open →</b></a>`);
+      tiles.push(`<a class="ds-found-tile" href="${esc(href)}" target="_blank" rel="noopener noreferrer nofollow"${brandStyle(brandKey(row.platform, href))}>${siteFace(row.platform || host, href)}<span><strong>${esc(row.platform || host)}</strong><small>${esc(row.label || host)}</small></span><b>Open →</b></a>`);
       if (tiles.length === 6) break;
     }
     return tiles.length ? `<section class="ds-found"><h2 class="ds-found-title">What we found</h2><div class="ds-found-grid">${tiles.join("")}</div></section>` : "";

@@ -41,7 +41,6 @@ def setup(monkeypatch):
         "RAZORPAY_KEY_ID": "rzp_test_key",
         "RAZORPAY_KEY_SECRET": "secret",
         "RAZORPAY_WEBHOOK_SECRET": "hook",
-        "BASIC_RAZORPAY_MONTHLY_PLAN_ID": "plan_basic",
         "NOTIFICATION_EMAIL_TO": "owner@myrecon.xyz",
         "SMTP_HOST": "smtp.example.test",
         "SMTP_PORT": 587,
@@ -51,8 +50,6 @@ def setup(monkeypatch):
     }.items():
         monkeypatch.setattr(config, name, value)
 
-    for key in ("MONTHLY_TRIAL", "YEARLY_TRIAL", "MONTHLY_PAID", "YEARLY_PAID"):
-        monkeypatch.setattr(config, "BASIC_PAYPAL_" + key + "_PLAN_ID", "P-" + key)
 
 
 def seed_trial(provider="paypal", plan="monthly", email=USER_EMAIL):

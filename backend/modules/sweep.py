@@ -40,6 +40,7 @@ from urllib.parse import urljoin, urlsplit
 
 import requests
 from requests.adapters import HTTPAdapter
+from core.netguard import page_encoding
 from modules.profile_identity import profile_identity, reddit_identity
 
 _CATALOGUE_PATH = os.path.join(
@@ -149,6 +150,8 @@ PLACEHOLDER_MARKERS = (
     "no_portrait", "no-portrait", "noportrait",
     "missing_user", "missing-user", "missinguser",
     "avatar_placeholder", "user-placeholder", "empty-avatar",
+    # Mastodon's stock picture, and the article banner Dev.to puts on profiles.
+    "/missing.png", "/uploads/articles/",
 )
 LOGO_FILES = ("logo.png", "logo.jpg", "logo.jpeg", "logo.svg", "logo.webp")
 OG_ARTWORK_FILES = ("og.png", "og.jpg", "og.jpeg", "og.webp")
@@ -253,7 +256,7 @@ def _read_peek(resp: requests.Response, limit: int) -> str:
     except Exception:  # noqa: BLE001 - a truncated read is still a read
         pass
     raw = b"".join(chunks)[:limit]
-    return raw.decode(resp.encoding or "utf-8", errors="replace")
+    return raw.decode(page_encoding(resp), errors="replace")
 
 
 def clean_avatar(raw, base=None):

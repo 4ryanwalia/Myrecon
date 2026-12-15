@@ -1,0 +1,139 @@
+// One-time passes in the real page: clear terms, hosted payment, server-confirmed access.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { test } = require('node:test');
+const { chromium } = require('playwright');
+const { pricingPage } = require('../scripts/site-variants/myosint/pricing.cjs');
+const { workspacePage } = require('../scripts/site-variants/myosint/workspace.cjs');
+
+const root = path.resolve(__dirname, '..');
+const DAY = 86400000;
+
+async function open(t, { variant = false, query = '?region=intl', signedIn = true, subscription = null, captures = [true] } = {}) {
+  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  page.setDefaultTimeout(15000);
+  const state = { orders: [], confirms: [], errors: [], subscription, passUntil: null };
+  page.on('pageerror', error => state.errors.push(error.message));
+  const source = fs.readFileSync(path.join(root, 'pricing.html'), 'utf8');
+  const html = (variant ? workspacePage(pricingPage(source), '/pricing.html') : source)
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
+    .replace('</head>', variant ? '<link rel="stylesheet" href="/assets/css/myosint-pricing.css"></head>' : '</head>')
+    .replace('</body>', `<script>
+      let user = ${signedIn ? '{ uid: "fixture" }' : 'null'}, account = {};
+      window.MyReconAccount = { enabled: true, ready: Promise.resolve(), state: () => ({ user, account }),
+        signIn: async () => { user = { uid: "fixture" }; }, authHeaders: async () => ({}), friendly: e => e.message, onChange() {},
+        refreshAccount: async () => { account = await (await fetch('/fixture-account')).json(); } };
+      window.Razorpay = function (options) { window.options = options; this.on = () => {}; this.open = () => { window.opened = true; }; };
+      </script><script src="/assets/js/subscriptions.js"></script></body>`);
+  await page.route('**/*', async route => {
+    const request = route.request(), url = new URL(request.url());
+    if (url.hostname === 'www.paypal.com') return route.fulfill({ contentType: 'text/html', body: 'PayPal' });
+    if (url.origin !== 'https://billing.test') return route.abort();
+    if (url.pathname === '/pricing') return route.fulfill({ contentType: 'text/html', body: html });
+    if (url.pathname === '/fixture-account') return route.fulfill({ json: { pass_until: state.passUntil } });
+    if (url.pathname === '/api/plans') return route.fulfill({ json: {
+      subscriptions: ['monthly', 'yearly', 'inr_monthly', 'inr_yearly'].map(id => ({ id, enabled: true })),
+      passes: ['paypal', 'razorpay'].flatMap(provider => ['pass_month', 'pass_year'].map(id => ({ id, provider, enabled: true }))) } });
+    if (url.pathname === '/api/billing/subscriptions') return route.fulfill({ json: { subscription: state.subscription } });
+    if (url.pathname === '/api/billing/pass') {
+      const body = request.postDataJSON();
+      state.orders.push(body);
+      return route.fulfill({ json: body.provider === 'paypal'
+        ? { order_id: '5O190127TN364715T', url: 'https://www.paypal.com/checkoutnow?token=5O190127TN364715T' }
+        : { order_id: 'order_1', key_id: 'rzp_test_x', amount: 39900, currency: 'INR' } });
+    }
+    if (url.pathname === '/api/billing/paypal/capture' || url.pathname === '/api/billing/verify') {
+      state.confirms.push([url.pathname, request.postDataJSON()]);
+      const applied = captures.length > 1 ? captures.shift() : captures[0];
+      if (applied) state.passUntil = Date.now() + 30 * DAY;
+      return route.fulfill({ json: { applied } });
+    }
+    const file = url.pathname.startsWith('/assets/css/myosint-')
+      ? path.join(root, 'scripts/site-variants/myosint', url.pathname.split('myosint-')[1]) : path.join(root, url.pathname);
+    return url.pathname.startsWith('/assets/') && fs.existsSync(file) ? route.fulfill({ path: file }) : route.abort();
+  });
+  await page.goto('https://billing.test/pricing' + query);
+  return { page, state, get: s => page.locator(s) };
+}
+
+for (const variant of [false, true]) {
+  test(`${variant ? 'MyOSINT' : 'MyRecon'} explains the pass, then opens PayPal for the chosen length`, async t => {
+    const { page, state, get } = await open(t, { variant });
+    await get('#buyPass:enabled').waitFor();
+    assert.equal(await get('#buyPass').innerText(), 'Pay once: US$3.99 for 30 days');
+    assert.match(await get('#passNote').innerText(), /no renewal.*card without a PayPal account where PayPal offers it/);
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('main *')].filter(n => n.getBoundingClientRect().right > innerWidth + 1 && n.checkVisibility()).map(n => n.id || n.className || n.tagName).slice(0, 5)), [], `${width} overflow`);
+    }
+    await get('[data-billing="yearly"]').click();
+    await get('#buyPass').click();
+    assert.equal(await get('#passHeading').innerText(), 'Pro for 1 year');
+    assert.match(await get('#passTerms').innerText(), /One payment of US\$22\.99 today.*no free trial and nothing renews/);
+    for (const width of [1440, 320]) {
+      await page.setViewportSize({ width, height: 740 });
+      assert.ok(await get('#passDialog').evaluate(n => n.scrollWidth <= n.clientWidth), `dialog fits ${width}`);
+    }
+    assert.deepEqual(state.orders, [], 'Opening the review creates no order');
+    await get('#payPass').click();
+    await page.waitForURL(/www\.paypal\.com\/checkoutnow/);
+    assert.deepEqual(state.orders, [{ plan: 'pass_year', provider: 'paypal' }]);
+    assert.deepEqual(state.errors, []);
+  });
+}
+
+test('a PayPal return is confirmed by the server once and the order id leaves the address bar', async t => {
+  const { page, state, get } = await open(t, { query: '?region=intl&pass=return&token=5O190127TN364715T&PayerID=X', captures: [false, true] });
+  await get('#subscriptionStatus').filter({ hasText: 'Payment confirmed' }).waitFor();
+  assert.deepEqual(state.confirms, Array(2).fill(['/api/billing/paypal/capture', { order_id: '5O190127TN364715T' }]));
+  assert.equal(new URL(page.url()).search, '');
+  assert.equal(await get('#pricingHeading').innerText(), 'Your Pro pass');
+  assert.equal(await get('[data-subscribe]:visible').count(), 0, 'No renewing plan on top of a paid pass');
+  assert.match(await get('#buyPass').innerText(), /^Add 30 days/);
+});
+
+test('an unconfirmed payment never claims access or invites a second payment', async t => {
+  const { get } = await open(t, { query: '?region=intl&pass=return&token=5O190127TN364715T', captures: [false] });
+  await get('#subscriptionStatus').filter({ hasText: 'not confirmed yet' }).waitFor({ timeout: 20000 });
+  assert.match(await get('#subscriptionStatus').innerText(), /Do not pay twice/);
+  assert.equal(await get('#pricingHeading').innerText(), 'Compare Free and Pro');
+});
+
+test('a cancelled PayPal checkout says nothing was charged', async t => {
+  const { state, get } = await open(t, { query: '?region=intl&pass=cancel&token=5O190127TN364715T' });
+  await get('#subscriptionStatus').filter({ hasText: 'Nothing was charged' }).waitFor();
+  assert.deepEqual(state.confirms, []);
+});
+
+test('signing in returns to the review before any payment opens', async t => {
+  const { state, get } = await open(t, { signedIn: false });
+  await get('#buyPass:enabled').click();
+  assert.equal(await get('#payPass').innerText(), 'Sign in with Google');
+  await get('#payPass').click();
+  await get('#passStatus').filter({ hasText: 'Review the price' }).waitFor();
+  assert.deepEqual(state.orders, []);
+  assert.equal(await get('#payPass').innerText(), 'Pay US$3.99');
+});
+
+test('India pays the pass through Razorpay and the server verifies it', async t => {
+  const { page, state, get } = await open(t, { query: '?region=in' });
+  await get('#buyPass:enabled').click();
+  assert.match(await get('#passTerms').innerText(), /₹399 today/);
+  await get('#payPass').click();
+  await page.waitForFunction(() => window.opened);
+  assert.deepEqual(state.orders, [{ plan: 'pass_month', provider: 'razorpay' }]);
+  await page.evaluate(() => options.handler({ razorpay_order_id: 'order_1', razorpay_payment_id: 'pay_1', razorpay_signature: 's' }));
+  assert.equal(state.confirms[0][0], '/api/billing/verify');
+  assert.equal(await get('#pricingHeading').innerText(), 'Your Pro pass');
+});
+
+test('a renewing subscriber sees their own price and is not offered a second payment', async t => {
+  const { get } = await open(t, { subscription: { id: 'I-OLD', provider: 'paypal', plan: 'yearly', amount: 1999, status: 'active',
+    active: true, period: 'paid:1', until: Date.now() + 90 * DAY, trial_eligible: false } });
+  await get('#subscriptionDetails').filter({ hasText: 'US$19.99/year' }).waitFor();
+  assert.match(await get('#subscriptionDetails').innerText(), /Unlimited scans/);
+  assert.ok(await get('#buyPass').isHidden());
+});

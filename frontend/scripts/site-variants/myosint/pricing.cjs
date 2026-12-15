@@ -22,10 +22,10 @@ function pricingPage(html) {
       const pro = find('[data-plan-card="basic"]');
       const intro = find('.pricing-intro');
       const pill = find('#trialPill');
-      pill.textContent = '7-day trial';
+      pill.textContent = '3-day trial';
       find('.plan-chip').replaceWith(pill);
       find('#pricingHeading').textContent = 'Choose your coverage';
-      find('#pricingIntroCopy').textContent = 'Try Pro for 7 days with 3 Extended scans. One trial per account.';
+      find('#pricingIntroCopy').textContent = 'Try Pro free for 3 days, or pay once for a pass that never renews.';
       intro.appendChild(find('.billing-switch'));
       find('[data-billing="yearly"]').firstChild.textContent = 'Annual ';
       find('[data-billing="yearly"]').setAttribute('aria-describedby', 'savingsBasis');
@@ -51,7 +51,7 @@ function pricingPage(html) {
       free.querySelector('.plan-actions').insertAdjacentHTML('beforeend',
         '<p class="provider-note">Daily scans reset at midnight UTC.</p>');
       free.querySelector('.plan-foot').innerHTML = `
-        <p class="plan-footnote"><a href="/#tool">Try a Quick scan</a> across 100 platforms without signing in. Guest results show a limited number of complete cards.</p>`;
+        <p class="plan-footnote"><a href="/#tool">Try a Quick scan</a> across 100 platforms without signing in. See up to five full result cards as a guest.</p>`;
       find('#proCredits').nextSibling.textContent = ' · 3,000+\u00a0platforms';
       find('.provider-note .via-paypal').textContent = 'Debit or credit card where available · PayPal';
       find('.provider-note .via-razorpay').textContent = 'Payment approval through Razorpay';
@@ -78,19 +78,16 @@ function pricingPage(html) {
       dialog.setAttribute('aria-describedby', 'checkoutProvider checkoutBenefits');
       dialog.querySelector('.pricing-eyebrow').textContent = 'Review your plan';
       find('#checkoutProvider').insertAdjacentHTML('afterend',
-        '<p id="checkoutBenefits"><strong>Unlimited Standard scans</strong> and Deep Search</p>');
+        '<p id="checkoutBenefits"><strong>Unlimited Standard and Extended scans</strong>, plus Deep Search</p>');
       const timeline = find('#trialTimeline');
       timeline.innerHTML = `
-        <li><b>Today</b><span>Authorize your trial with 3 Extended scans.</span></li>
+        <li><b>Today</b><span>Authorize your trial to unlock unlimited scans.</span></li>
         <li><b>Before renewal</b><span>Cancel in Manage Pro to avoid the first charge.</span></li>`;
       find('#basicTerms').before(timeline);
-      find('#basicTerms').insertAdjacentHTML('beforebegin', '<b id="timelineCharge">After 7 days</b>');
-      const allowance = find('#basicAllowance');
-      allowance.insertAdjacentHTML('beforebegin',
-        '<details id="extendedAllowance"><summary>Extended scan allowance and expiry</summary></details>');
-      const details = find('#extendedAllowance');
-      details.appendChild(allowance);
-      details.insertAdjacentHTML('afterend', '<p id="authorizationNote"></p>');
+      find('#basicTerms').insertAdjacentHTML('beforebegin', '<b id="timelineCharge">After 3 days</b>');
+      // #checkoutBenefits already states the allowance in this layout.
+      find('#basicAllowance').setAttribute('hidden', '');
+      find('#basicAllowance').insertAdjacentHTML('afterend', '<p id="authorizationNote"></p>');
       find('#basicConsent').setAttribute('aria-describedby', 'basicTerms authorizationNote');
       find('#basicConsent').setAttribute('autocomplete', 'off');
       find('#closeSubscription').setAttribute('autofocus', '');

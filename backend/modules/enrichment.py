@@ -12,7 +12,7 @@ import time
 
 import requests
 
-from core.netguard import safe_get
+from core.netguard import page_encoding, safe_get
 
 HEADERS = {
     "User-Agent": (
@@ -48,6 +48,22 @@ def _bounded_body(response, limit: int, seconds: float) -> bytes:
             raise ValueError("upstream response limit exceeded")
         chunks.append(chunk)
     return b"".join(chunks)
+
+
+def _page_head(response, limit: int, seconds: float) -> str:
+    """
+    Up to `limit` bytes of a page, as text. The tags wanted here sit in its
+    first half, so a longer page is read short instead of refused: YouTube's
+    runs to almost exactly 2 MB, and lost its picture whenever it ran over.
+    """
+    deadline = time.monotonic() + seconds
+    size, chunks = 0, []
+    for chunk in response.iter_content(16_384):
+        chunks.append(chunk)
+        size += len(chunk)
+        if size >= limit or time.monotonic() > deadline:
+            break
+    return b"".join(chunks)[:limit].decode(page_encoding(response), errors="replace")
 
 
 # ──────────────────────────────────────────────────────────────
@@ -510,9 +526,7 @@ def _enrich_from_og_tags(url: str) -> dict:
         with safe_get(url, headers=HEADERS, timeout=TIMEOUT, stream=True) as resp:
             if resp.status_code != 200:
                 return data
-            page_html = _bounded_body(resp, 2_000_000, TIMEOUT).decode(
-                resp.encoding or "utf-8", errors="replace"
-            )
+            page_html = _page_head(resp, 2_000_000, TIMEOUT)
 
         meta_map = _parse_ig_meta_tags(page_html)
 

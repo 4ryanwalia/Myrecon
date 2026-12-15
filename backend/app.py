@@ -17,6 +17,7 @@ import os
 import re
 import sys
 import threading
+import uuid
 
 from flask import Flask, request, Response, jsonify, stream_with_context
 
@@ -360,9 +361,10 @@ def _admit_scan(scope: str, cached: bool, job_id=None):
             return uid, plans.consume_standard_scan(uid, job_id=job_id)
         return uid, None if account["standard_scans_unlimited"] else plans.consume_standard_scan(uid)
     if scope == "extended":
-        # Only Extended uses paid credits; cached results do not spend one.
+        # Unlimited with a subscription or pass. Older purchases spend credits,
+        # except on cached results.
         if cached:
-            if account["extended_scans_left"] <= 0:
+            if not account["extended_scans_unlimited"] and account["extended_scans_left"] <= 0:
                 raise NoAllowance(account, "extended")
             return uid, None
         return uid, (plans.consume_extended_scan(uid, job_id=job_id) if job_id
@@ -1052,8 +1054,13 @@ def _register_routes(app: Flask) -> None:
                 "authDomain": f"{config.FIREBASE_PROJECT_ID}.firebaseapp.com",
             } if config.FIREBASE_WEB_API_KEY and store.persistent() else None,
             "accounts_enabled": store.persistent(),
-            "payments_enabled": False,  # Retired one-time Razorpay checkout.
+            "payments_enabled": False,  # Retired one-time scan packs.
             "subscriptions": subscriptions.offers(),
+            "passes": [{"id": plan_id, "days": offer["days"], "provider": provider,
+                        "currency": currency, "amount": offer[provider],
+                        "enabled": subscriptions.enabled(provider)}
+                       for provider, currency in (("paypal", "USD"), ("razorpay", "INR"))
+                       for plan_id, offer in plans.PASSES.items()],
             # Keep the capability keys for older clients. No pack offers.
             "international_payments": {"enabled": False},
             "paypal_payments": {"enabled": False, "environment": config.PAYPAL_ENV},
@@ -1131,6 +1138,36 @@ def _register_routes(app: Flask) -> None:
             raise AccountsUnavailable()
         return responses.ok({"account": plans.get_account(
             user["sub"], user.get("email", ""), user.get("name", ""))})
+
+    @app.route("/api/billing/pass", methods=["POST", "OPTIONS"])
+    def api_billing_pass():
+        """Start a one-time Pro pass. The price and the buyer come from here."""
+        if request.method == "OPTIONS":
+            return ("", 204)
+        from core import paypal, plans, razorpay, subscriptions
+        user = _require_user()
+        body = _json_body()
+        plan_id, provider = body.get("plan"), body.get("provider")
+        if plan_id not in plans.PASSES or provider not in ("paypal", "razorpay"):
+            raise validation.ValidationError("Unknown Pro pass.")
+        if not subscriptions.enabled(provider):
+            return responses.error("This checkout is temporarily unavailable.", status=503,
+                                   code="payments_unavailable")
+        try:
+            plans.check_pass_purchase(user["sub"])
+            if provider == "paypal":
+                return responses.ok(paypal.pass_checkout(user["sub"], plan_id))
+            offer = plans.PASSES[plan_id]
+            order = razorpay.create_order(offer["razorpay"], "pass_" + uuid.uuid4().hex,
+                                          {"uid": user["sub"], "plan": plan_id})
+            return responses.ok({"order_id": order["id"], "key_id": config.RAZORPAY_KEY_ID,
+                                 "amount": offer["razorpay"], "currency": "INR"})
+        except ValueError as exc:
+            raise validation.ValidationError(str(exc)) from exc
+        except (paypal.PayPalError, razorpay.RazorpayError) as exc:
+            log.error("One-time pass checkout failed: %s", exc)
+            return responses.error("The payment provider is unavailable. Nothing was charged. Please try again.",
+                                   status=502, code="provider_unavailable")
 
     @app.route("/api/billing/order", methods=["POST", "OPTIONS"])
     def api_billing_order():
@@ -1231,12 +1268,13 @@ def _register_routes(app: Flask) -> None:
         order = razorpay.fetch_order(order_id)
         notes = order.get("notes") or {}
         uid, plan_id = notes.get("uid"), notes.get("plan")
-        sold_plans = plans.LEGACY_PACKS | plans.LEGACY_PLANS
-        if order.get("status") != "paid" or plan_id not in sold_plans or not uid:
+        price = {**{key: plan["price_inr"] * 100 for key, plan in (plans.LEGACY_PACKS | plans.LEGACY_PLANS).items()},
+                 **{key: plan["razorpay"] for key, plan in plans.PASSES.items()}}
+        if order.get("status") != "paid" or plan_id not in price or not uid:
             return False
         if expect_uid is not None and uid != expect_uid:
             return False
-        if int(order.get("amount_paid", 0)) < sold_plans[plan_id]["price_inr"] * 100:
+        if int(order.get("amount_paid", 0)) < price[plan_id]:
             return False
         plans.grant_pass(uid, plan_id, order_id)
         return True
@@ -1331,9 +1369,9 @@ def _register_errors(app: Flask) -> None:
     @app.errorhandler(NoAllowance)
     def on_no_allowance(err):
         if err.scope == "deep_search":
-            message = "Deep Search is included in the ₹99 paid plan. Sign in with your paid account or upgrade."
+            message = "Deep Search is included with Pro. Sign in with your Pro account, or see the pricing page for plans and one-time passes."
         elif err.scope == "extended":
-            message = "Get 10 Extended scans across 3,000+ platforms for ₹99."
+            message = "Extended scans across 3,000+ platforms are included with Pro. See the pricing page for plans and one-time passes."
         else:
             message = "Standard 560+ platform scans are free after sign-in."
         return jsonify({
@@ -1346,7 +1384,7 @@ def _register_errors(app: Flask) -> None:
     def on_standard_limit(err):
         return jsonify({
             "status": "error", "code": "standard_daily_limit", "scope": "full",
-            "error": "You have used today's 5 free standard scans. They reset at midnight UTC. The ₹99 plan includes unlimited standard scans.",
+            "error": "You have used today's 5 free standard scans. They reset at midnight UTC. Pro includes unlimited standard scans.",
             "account": err.entitlements,
         }), 429
 

@@ -115,6 +115,8 @@ body[data-ms-site] .billing-switch button:focus-visible { outline: 2px solid cur
 .pricing-page .featured li::before { border-color: var(--ms-accent) }
 .plan-features :is(a, strong) { color: var(--ms-text); font-weight: 550 }
 .plan-foot { border-top: 1px solid var(--ms-line); padding-top: 16px }
+.pass-option { margin-top: 12px }
+.pass-option [hidden] { display: none }
 .pricing-page .region-switch { margin: -7px 0 -7px auto }
 #pricingReassurance, #subscriptionStatus { text-align: center }
 #regionSwitch {
@@ -190,12 +192,9 @@ body[data-ms-site] .billing-switch button:focus-visible { outline: 2px solid cur
 }
 .trial-timeline li::after { content: ""; position: absolute; top: 20px; height: calc(100% - 18px); left: 3px; width: 2px; background: var(--ms-line) }
 .trial-timeline span, #basicTerms, #authorizationNote, #basicAllowance { color: var(--ms-sub) }
-#extendedAllowance { margin: 14px 0 0; border-top: 1px solid var(--ms-line) }
-#extendedAllowance summary { font-size: .84rem; color: var(--ms-text); font-weight: 550; line-height: 1.45; min-height: 44px; padding: 12px 0; cursor: pointer }
-#extendedAllowance summary::marker { color: var(--ms-accent) }
-#extendedAllowance summary:hover { color: var(--ms-accent) }
-#extendedAllowance #basicAllowance { margin: 0 0 12px }
-#extendedAllowance + #authorizationNote:not(:empty) { margin-top: 0 }
+#passDialog p { margin-top: 8px }
+#passTerms { color: var(--ms-sub) }
+#payPass { margin-top: 16px }
 #authorizationNote, #basicAllowance { font-size: .8125rem }
 #authorizationNote:not(:empty), #checkoutNotice { margin-top: 8px }
 #checkoutNotice { color: var(--ms-warning) }

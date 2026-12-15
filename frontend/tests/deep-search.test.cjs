@@ -174,7 +174,7 @@ test("empty search queries are not findings and source cards explain their desti
   ] }] });
   const html = elements["#dsOut"].innerHTML;
   assert.match(html, /Open Instagram post/);
-  assert.match(html, /Instagram logo/);
+  assert.match(html, /<h3>Instagram<\/h3>/);
   assert.match(html, /Preview text/);
   assert.doesNotMatch(html, /Empty query|google.com\/search|raw query|Unsafe result/);
   api.render({ mode: "handle", subject: "example", sections: [], plan: [{ text: "empty", google: "https://www.google.com/search?q=empty" }] });

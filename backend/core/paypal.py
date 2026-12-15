@@ -1,6 +1,8 @@
 """PayPal subscription transport and settlement of existing orders."""
 import re
+import uuid
 from decimal import Decimal, InvalidOperation
+from urllib.parse import urlsplit
 
 import requests
 import config
@@ -100,6 +102,37 @@ def _path(order_id):
     return "web/paypal_orders/" + config.PAYPAL_ENV + "/" + _id(order_id)
 
 
+def pass_checkout(uid, plan_id):
+    """Create a one-time order. PayPal can offer card payment without a PayPal
+    account here (it cannot on subscriptions); it decides that per buyer."""
+    offer = plans.PASSES[plan_id]
+    amount = f'{offer["paypal"] / 100:.2f}'
+    base, brand = site()
+    binding = uuid.uuid4().hex
+    order = _call("POST", "/v2/checkout/orders", request_id=binding, json={
+        "intent": "CAPTURE",
+        "purchase_units": [{"reference_id": plan_id, "custom_id": binding,
+                            "description": brand + " " + offer["label"] + ". One-time payment, no renewal.",
+                            "amount": {"currency_code": "USD", "value": amount}}],
+        "payment_source": {"paypal": {"experience_context": {
+            "brand_name": brand, "landing_page": "GUEST_CHECKOUT", "user_action": "PAY_NOW",
+            "shipping_preference": "NO_SHIPPING", "return_url": base + "/pricing?pass=return",
+            "cancel_url": base + "/pricing?pass=cancel"}}},
+    })
+    order_id = _id(order.get("id"))
+    url = next((link.get("href", "") for link in order.get("links", [])
+                if link.get("rel") in ("payer-action", "approve")), "")
+    parsed = urlsplit(url)
+    host = "www.paypal.com" if config.PAYPAL_ENV == "live" else "www.sandbox.paypal.com"
+    if (parsed.scheme != "https" or parsed.hostname != host or parsed.username
+            or parsed.password or parsed.port not in (None, 443)):
+        raise PayPalError("PayPal checkout link is unavailable.")
+    # Persist ownership before sending the buyer to PayPal.
+    store.store.set(_path(order_id), {"uid": uid, "binding": binding, "applied": False, "plan": plan_id,
+                                      "currency": "USD", "amount": amount})
+    return {"order_id": order_id, "url": url}
+
+
 def _intent_amount(intent):
     # Orders initiated before multi-currency deployment did not store a price.
     if "currency" not in intent and "amount" not in intent:
@@ -119,7 +152,7 @@ def _matches_order(order, order_id, intent):
         units = order["purchase_units"]
         unit = units[0]
         return (order["id"] == order_id and order["intent"] == "CAPTURE" and len(units) == 1
-                and unit["reference_id"] == "extended" and unit["custom_id"] == intent["binding"]
+                and unit["reference_id"] == intent.get("plan", "extended") and unit["custom_id"] == intent["binding"]
                 and unit["amount"]["currency_code"] == currency
                 and Decimal(unit["amount"]["value"]) == amount)
     except (KeyError, IndexError, TypeError, InvalidOperation, ValueError):
@@ -160,7 +193,8 @@ def settle(order_id, uid=None, capture=False):
         order = _call("GET", "/v2/checkout/orders/" + order_id)
     if not _completed(order, order_id, intent):
         return {"applied": False, "pending": True}
-    plans.grant_pass(intent["uid"], "extended", "paypal:" + config.PAYPAL_ENV + ":" + order_id)
+    # Orders from before one-time passes carry no plan and bought a scan pack.
+    plans.grant_pass(intent["uid"], intent.get("plan", "extended"), "paypal:" + config.PAYPAL_ENV + ":" + order_id)
     store.store.transaction(path, lambda current: {**current, "applied": True})
     return {"applied": True, "pending": False}
 

@@ -22,6 +22,11 @@ DATA = "web/scan_job_data"
 SIGNAL = "web/scan_dispatch_signal"
 TERMINAL = {"complete", "failed", "cancelled", "deleted"}
 _ACTIVE = {"admitting", "queued", "scanning", "raw_done", "finalizing"}
+# Pro includes any number of Extended scans, but each holds one of the few
+# shared slots for minutes. Without this, one account could fill the queue and
+# stop everyone else's scans. Two, so a scan left in a closed tab never locks
+# its owner out.
+EXTENDED_AT_ONCE = 2
 _wake_hook = None
 
 
@@ -140,6 +145,10 @@ class Busy(Exception):
     pass
 
 
+class OwnerBusy(Exception):
+    """This account already runs EXTENDED_AT_ONCE Extended scans."""
+
+
 class LostLease(Exception):
     pass
 
@@ -188,6 +197,10 @@ def reserve(job_id, username, scope, deep, owner, uid, guest_receipt_path=None):
         current = current or {}
         if job_id in current:
             return current
+        if scope == "extended" and sum(
+                isinstance(j, dict) and j.get("owner") == owner and j.get("scope") == "extended"
+                and j.get("status") in _ACTIVE for j in current.values()) >= EXTENDED_AT_ONCE:
+            raise OwnerBusy()
         # Retain receipts separately from scan payloads. Expired jobs must not
         # execute again merely because a client replays an old request id.
         active = sum(not isinstance(j, dict) or not isinstance(j.get("status"), str)

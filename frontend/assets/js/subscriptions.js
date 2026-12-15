@@ -4,40 +4,33 @@
   const A = window.MyReconAccount;
   const base = (window.MYRECON || {}).apiBase || "";
   const $ = (s) => document.querySelector(s);
-  let offers = [], busy = false, subscription = null, userId = null, period = "monthly";
+  let offers = [], passes = [], busy = false, subscription = null, userId = null, period = "monthly";
   let paypalClientId = "", sdkPromise, sdkClientId, card;
   const say = (s) => { $("#subscriptionStatus").textContent = s; if ($("#checkoutStatus")) $("#checkoutStatus").textContent = s; };
   const date = (ms) => new Date(ms).toLocaleString();
   const selected = () => $("#basicPlan").value;
-  const labels = { monthly: "US$3.99/month", yearly: "US$19.99/year", inr_monthly: "₹299/month", inr_yearly: "₹1,999/year" };
+  const labels = { monthly: "US$3.99/month", yearly: "US$22.99/year", inr_monthly: "₹399/month", inr_yearly: "₹2,299/year" };
+  const TRIAL_DAYS = 3;
   const isRazorpay = (key) => String(key || "").startsWith("inr_");
+  const money = (amount, inr) => inr ? "₹" + (amount / 100).toLocaleString("en-IN") : "US$" + (amount / 100).toFixed(2);
+  // Subscriptions keep the price they started at, so describe an existing one
+  // by its own amount and never by today's price list.
+  const labelOf = (sub) => sub?.amount ? money(sub.amount, isRazorpay(sub.plan)) + (sub.plan.endsWith("yearly") ? "/year" : "/month") : labels[sub?.plan] || "";
   const providerKey = (provider) => provider === "paypal" ? period : (period === "yearly" ? "inr_yearly" : "inr_monthly");
-  // Card copy per visitor region: "intl" pays in USD through PayPal, "in"
-  // pays in INR through Razorpay. The ₹3,588 anchor is 12 × ₹299 monthly.
+  // Card copy per visitor region: "intl" pays in USD through PayPal, "in" pays
+  // in INR through Razorpay. The yearly anchor is 12 monthly payments.
   const COPY = {
     intl: {
-      monthly: {
-        price: "$3.99", period: "/ month", anchor: "", discount: "", credits: "10 Extended scans per paid month",
-        caption: "Or US$19.99/year (about US$1.67/month)", charge: "Pro continues at $3.99/mo.",
-        summary: "US$3.99/month", zero: "$0",
-      },
-      yearly: {
-        price: "$19.99", period: "/ year", anchor: "$47.88", discount: "58% OFF", credits: "120 Extended scans per paid year",
-        caption: "About US$1.67/month · US$19.99 billed annually", charge: "Pro continues at $19.99/yr.",
-        summary: "US$19.99/year", zero: "$0",
-      },
+      monthly: { price: "$3.99", period: "/ month", anchor: "", discount: "", summary: "US$3.99/month", zero: "$0",
+        caption: "Or US$22.99/year (about US$1.92/month)", charge: "Pro continues at $3.99/mo.", pass: "US$3.99" },
+      yearly: { price: "$22.99", period: "/ year", anchor: "$47.88", discount: "52% OFF", summary: "US$22.99/year", zero: "$0",
+        caption: "About US$1.92/month · US$22.99 billed annually", charge: "Pro continues at $22.99/yr.", pass: "US$22.99" },
     },
     in: {
-      monthly: {
-        price: "₹299", period: "/ month", anchor: "", discount: "", credits: "10 Extended scans per paid month",
-        caption: "Or ₹1,999/year (about ₹167/month)", charge: "Pro continues at ₹299/mo.",
-        summary: "₹299/month", zero: "₹0",
-      },
-      yearly: {
-        price: "₹1,999", period: "/ year", anchor: "₹3,588", discount: "44% OFF", credits: "120 Extended scans per paid year",
-        caption: "About ₹167/month · ₹1,999 billed annually", charge: "Pro continues at ₹1,999/yr.",
-        summary: "₹1,999/year", zero: "₹0",
-      },
+      monthly: { price: "₹399", period: "/ month", anchor: "", discount: "", summary: "₹399/month", zero: "₹0",
+        caption: "Or ₹2,299/year (about ₹192/month)", charge: "Pro continues at ₹399/mo.", pass: "₹399" },
+      yearly: { price: "₹2,299", period: "/ year", anchor: "₹4,788", discount: "52% OFF", summary: "₹2,299/year", zero: "₹0",
+        caption: "About ₹192/month · ₹2,299 billed annually", charge: "Pro continues at ₹2,299/yr.", pass: "₹2,299" },
     },
   };
 
@@ -58,7 +51,6 @@
   const provider = () => region() === "in" ? "razorpay" : "paypal";
   const pricingReview = $("[data-pricing-review]");
   let regionReady = !pricingReview || Boolean(explicitRegion);
-  const copyForPlan = key => COPY[isRazorpay(key) ? "in" : "intl"][key.endsWith("yearly") ? "yearly" : "monthly"];
   // Measurement must never block a payment or expose a provider response.
   function measureProvider(step, key) {
     if (!pricingReview) return;
@@ -91,15 +83,17 @@
   }
 
   function conflictMessage() {
-    return `You already have ${subscription?.provider === "razorpay" ? "a Razorpay" : "a PayPal"} ${labels[subscription?.plan] || ""} checkout or subscription. Manage it first, or resume that same plan. A second subscription has not been created.`;
+    return `You already have ${subscription?.provider === "razorpay" ? "a Razorpay" : "a PayPal"} ${labelOf(subscription)} checkout or subscription. Manage it first, or resume that same plan. A second subscription has not been created.`;
   }
 
   function replacementNotice() {
     if (!replaceable() || subscription.plan === selected()) return "";
-    return `Your unfinished Razorpay ${labels[subscription.plan] || ""} checkout was never authorized and nothing was charged. Continuing closes it and starts this plan instead.`;
+    return `Your unfinished Razorpay ${labelOf(subscription)} checkout was never authorized and nothing was charged. Continuing closes it and starts this plan instead.`;
   }
 
-  async function api(path, body) {
+  const api = (path, body) => request("/api/billing/subscriptions" + path, body);
+
+  async function request(path, body) {
     const controller = new AbortController();
     let timer;
     const timeout = new Promise((_, reject) => {
@@ -112,7 +106,7 @@
       return await Promise.race([timeout, (async () => {
         const headers = await A.authHeaders();
         controller.signal.throwIfAborted();
-        const response = await fetch(base + "/api/billing/subscriptions" + path, {
+        const response = await fetch(base + path, {
           method: body === undefined ? "GET" : "POST",
           headers: { "Content-Type": "application/json", ...headers },
           body: body === undefined ? undefined : JSON.stringify(body),
@@ -128,15 +122,15 @@
   function render() {
     const offer = offers.find((o) => o.id === selected());
     const active = Boolean(subscription?.active);
-    const trial = !active && subscription?.trial_eligible !== false;
+    const trial = !active && !passUntil() && subscription?.trial_eligible !== false;
     $("#basicTerms").textContent = active ? "You already have Pro access. Check your next charge or cancellation status in Manage Pro." : trial
-      ? `7 days free, then ${labels[selected()]} automatically until cancelled. Cancel before the first charge to pay no subscription fee. One trial per account. Your exact first charge date is shown by the payment provider.`
+      ? `${TRIAL_DAYS} days free, then ${labels[selected()]} automatically until cancelled. Cancel before the first charge to pay no subscription fee. One trial per account. Your exact first charge date is shown by the payment provider.`
       : `${labels[selected()]} starting today, automatically renewing until cancelled. Your account has already used its free trial.`;
-    $("#basicAllowance").textContent = active ? "" : `${selected().endsWith("yearly") ? "120 Extended scans per paid year" : "10 Extended scans per paid month"}. ${trial ? "3 during your free trial. " : ""}Unused subscription scans expire at the end of their period.`;
+    $("#basicAllowance").textContent = active ? "" : `Unlimited Standard scans, Extended scans and Deep Search${trial ? ", including during your free trial" : ""}.`;
     $("#startBasic").hidden = active;
     if ($(".subscription-consent")) $(".subscription-consent").hidden = active;
     $("#startBasic").disabled = busy || checkoutConflict() || !A?.enabled || !offer?.enabled || !$("#basicConsent").checked;
-    $("#startBasic").textContent = busy ? "Please wait…" : trial ? "Start 7-day free trial" : "Subscribe to Pro";
+    $("#startBasic").textContent = busy ? "Please wait…" : trial ? `Start ${TRIAL_DAYS}-day free trial` : "Subscribe to Pro";
     $("#basicConsent").disabled = busy;
     $("#basicPlan").disabled = busy;
     if ($("#checkoutManage")) {
@@ -163,11 +157,11 @@
     const setText = (id, text) => { if ($(id)) $(id).textContent = text; };
     setText("#pricingHeading", active ? "Your Pro subscription" : pricingReview ? "Choose your coverage" : "Compare Free and Pro");
     setText("#pricingIntroCopy", active ? "Review your current access and manage renewal below."
-      : !trial ? "Choose your billing period for Deep Search, unlimited Standard scans and Extended scan credits."
-      : pricingReview ? "Try Pro for 7 days with 3 Extended scans. One trial per account."
-      : "Try 3 Extended scans over 7 days. Cancel before the trial ends to avoid the first charge.");
+      : !trial ? "Choose your billing period for Deep Search and unlimited Standard and Extended scans."
+      : pricingReview ? `Try Pro free for ${TRIAL_DAYS} days, or pay once for a pass that never renews.`
+      : `Subscribe with a ${TRIAL_DAYS}-day free trial, or pay once for a pass that never renews.`);
     const inIndia = region() === "in";
-    setText("#yearlyBadge", inIndia ? "44% OFF" : "58% OFF");
+    setText("#yearlyBadge", COPY[region()].yearly.discount);
     setText("#freePrice", copy.zero);
     setText("#pricingReassurance", (pricingReview && trial ? "" : "Payment authorization required. ")
       + "Review the price and first charge date at checkout."
@@ -177,17 +171,16 @@
     if ($("#proAnchor")) { $("#proAnchor").textContent = copy.anchor; $("#proAnchor").hidden = !copy.anchor; }
     if ($("#proDiscount")) { $("#proDiscount").textContent = copy.discount || ""; $("#proDiscount").hidden = !copy.discount; }
     setText("#proPriceCaption", copy.caption);
-    setText("#proCredits", copy.credits);
     if (pricingReview) $("#timelineCharge").hidden = !trial;
     else setText("#timelineCharge", copy.charge);
     if ($("#trialTimeline")) $("#trialTimeline").hidden = !trial;
     if ($("#trialPill")) $("#trialPill").hidden = !trial;
     if ($(".trial-guide")) $(".trial-guide").hidden = !trial;
-    document.querySelectorAll("[data-provider-cta]").forEach((el) => { el.textContent = active ? "Review subscription" : trial ? "Try Pro free for 7 days" : "Subscribe"; });
-    setText("#trialSummary", trial ? `7 days free, then ${copy.summary}. Auto-renews until cancelled. New subscribers only.` : subscription?.active ? "Manage your current plan and renewal below." : `Billing starts today at ${copy.summary} and renews automatically until cancelled.`);
-    setText("#checkoutHeading", active ? "Your Pro subscription" : trial ? "Start your 7-day free trial" : "Subscribe to Pro");
+    document.querySelectorAll("[data-provider-cta]").forEach((el) => { el.textContent = active ? "Review subscription" : trial ? `Try Pro free for ${TRIAL_DAYS} days` : "Subscribe"; });
+    setText("#trialSummary", trial ? `${TRIAL_DAYS} days free, then ${copy.summary}. Auto-renews until cancelled. New subscribers only.` : subscription?.active ? "Manage your current plan and renewal below." : `Billing starts today at ${copy.summary} and renews automatically until cancelled.`);
+    setText("#checkoutHeading", active ? "Your Pro subscription" : trial ? `Start your ${TRIAL_DAYS}-day free trial` : "Subscribe to Pro");
     const reviewedPlan = active ? subscription.plan : selected();
-    setText("#checkoutProvider", `${isRazorpay(reviewedPlan) ? "Razorpay" : "PayPal"} · ${labels[reviewedPlan] || "Pro"}`);
+    setText("#checkoutProvider", `${isRazorpay(reviewedPlan) ? "Razorpay" : "PayPal"} · ${(active ? labelOf(subscription) : labels[reviewedPlan]) || "Pro"}`);
     const shown = provider();
     if ($(".provider-buttons")) $(".provider-buttons").dataset.region = region();
     document.querySelectorAll("[data-subscribe]").forEach((button) => {
@@ -209,19 +202,17 @@
       const gateway = isRazorpay(reviewedPlan) ? "Razorpay" : "PayPal";
       const signedIn = Boolean(A?.state().user);
       if (trial) {
-        setText("#trialSummary", `7 days free, then ${copy.summary}. Payment authorization required. Renews automatically until cancelled.`);
-        setText("#checkoutHeading", "Your 7-day Pro trial");
+        setText("#trialSummary", `${TRIAL_DAYS} days free, then ${copy.summary}. Payment authorization required. Renews automatically until cancelled.`);
+        setText("#checkoutHeading", `Your ${TRIAL_DAYS}-day Pro trial`);
         setText("#basicTerms", `Auto-renews at ${labels[reviewedPlan]} until cancelled. ${gateway} shows the first charge date. One trial per account.`);
       }
-      if ($("#extendedAllowance")) $("#extendedAllowance").hidden = active;
-      if (!active) setText("#basicAllowance", copyForPlan(reviewedPlan).credits + ". Unused Extended scans expire at period end.");
       if (active) {
         if (subscription.period === "trial") setText("#pricingHeading", "Your Pro trial");
         if (subscription.status === "cancelled") {
           setText("#pricingIntroCopy", "Renewal is off. Check when your current access ends in Manage Pro.");
         } else if (labels[reviewedPlan]) {
           const current = subscription.period === "trial" ? "After your trial" : "Your current plan";
-          setText("#pricingIntroCopy", `${current} · ${labels[reviewedPlan]} with ${gateway}. Compare available rates below.`);
+          setText("#pricingIntroCopy", `${current} · ${labelOf(subscription)} with ${gateway}. Compare available rates below.`);
         }
         setText("#pricingReassurance", "Check your access and billing status in Manage Pro.");
       }
@@ -231,6 +222,7 @@
         + (isRazorpay(reviewedPlan) ? `Razorpay may require a refundable authorization. Up to ${schedule} charges per authorization.` : "PayPal requires payment authorization."));
       if (!busy && isRazorpay(reviewedPlan)) setText("#startBasic", "Continue to Razorpay");
     }
+    renderPass(copy);
     renderCard();
     $("#manageSubscription").hidden = !A?.state().user;
     $("#refreshSubscription").disabled = busy;
@@ -250,13 +242,120 @@
     }
     $("#cancelSubscription").disabled = busy;
     $("#subscriptionDetails").textContent = !subscription ? "No Pro subscription on this account."
-      : `Pro ${labels[subscription.plan] || ""} · ${subscription.status}. `
-      + (subscription.active ? `${subscription.scans_left || 0} Extended scans left. Access until ${date(subscription.until)}. ` : "")
+      : `Pro ${labelOf(subscription)} · ${subscription.status}. `
+      + (subscription.active ? `Unlimited scans and Deep Search. Access until ${date(subscription.until)}. ` : "")
       + (subscription.status === "cancelled" ? "Automatic billing is cancelled."
         : subscription.status === "expired" && !subscription.active ? "This subscription has ended or its checkout was never completed. Nothing more will be charged. Choose a plan above to subscribe."
         : subscription.active ? `Next charge: ${date(subscription.until)}. Cancel before then to stop renewal.`
         : replaceable() ? "Unfinished Razorpay checkout: never authorized, nothing charged. Resume it, or choose another plan above and it will be closed for you."
         : "Check status after completing checkout. If checkout was interrupted, contact support before starting another subscription.");
+  }
+
+  // ---- One-time passes ------------------------------------------------
+  // One payment, no trial and no renewal. PayPal can take a card without a
+  // PayPal account here, which it does not do for subscriptions; it decides
+  // that for each buyer, so the copy never promises it.
+  const passId = () => period === "yearly" ? "pass_year" : "pass_month";
+  const passLength = () => period === "yearly" ? "1 year" : "30 days";
+  const passUntil = () => {
+    const until = A?.state().account?.pass_until || 0;
+    return until > Date.now() ? until : 0;
+  };
+  const renewing = () => ["active", "authenticated"].includes(subscription?.status);
+  const sayPass = (text) => { $("#passStatus").textContent = text; say(text); };
+
+  function renderPass(copy) {
+    const button = $("#buyPass");
+    if (!button) return;
+    const inIndia = region() === "in";
+    const until = passUntil();
+    const offer = passes.find((p) => p.id === passId() && p.provider === provider());
+    button.hidden = renewing() || !offer?.enabled;
+    $("#passNote").hidden = button.hidden;
+    button.disabled = busy || !regionReady || !A?.enabled;
+    button.textContent = until ? `Add ${passLength()} for ${copy.pass}` : `Pay once: ${copy.pass} for ${passLength()}`;
+    $("#passNote").textContent = until ? `Your pass is active until ${date(until)}. It does not renew.`
+      : inIndia ? "No subscription and no renewal. UPI, cards or netbanking."
+      : "No subscription and no renewal. Pay by card without a PayPal account where PayPal offers it.";
+    // A second, renewing payment on top of a paid pass would be charged twice.
+    if (until) {
+      document.querySelectorAll("[data-subscribe]").forEach((b) => { b.hidden = true; });
+      $("#pricingHeading").textContent = "Your Pro pass";
+      $("#pricingIntroCopy").textContent = `Unlimited scans until ${date(until)}. Nothing renews.`;
+      $("#trialSummary").textContent = "You can subscribe after your pass ends.";
+    }
+    $("#passHeading").textContent = `Pro for ${passLength()}`;
+    $("#passTerms").textContent = `One payment of ${copy.pass} today. There is no free trial and nothing renews. `
+      + (until ? `${passLength()} will be added to your current pass.`
+        : subscription?.active ? `${passLength()} will be added after your current access ends on ${date(subscription.until)}.`
+        : `Pro ends ${passLength()} after payment.`);
+    $("#passCardNote").textContent = inIndia ? "Secure checkout with Razorpay."
+      : "PayPal opens next. Choose the debit or credit card option to pay without an account. PayPal decides when that option is available.";
+    $("#payPass").disabled = busy;
+    $("#payPass").textContent = busy ? "Please wait…" : A?.state().user ? `Pay ${copy.pass}` : "Sign in with Google";
+  }
+
+  async function confirmPass(path, body) {
+    // The provider can take a moment to settle. Ask again before giving up.
+    for (let attempt = 0; attempt < 4; attempt++) {
+      if (attempt) await new Promise((resolve) => setTimeout(resolve, 2500));
+      if ((await request(path, body)).applied) {
+        await refresh();
+        sayPass(`Payment confirmed. Pro is active until ${date(passUntil())}. It does not renew.`);
+        return;
+      }
+    }
+    sayPass("Your payment is not confirmed yet. If the card was declined, nothing was charged and you can try again. If you were charged, Pro turns on by itself once the provider confirms it. Do not pay twice.");
+  }
+
+  async function buyPass() {
+    if (busy) return;
+    busy = true; render();
+    try {
+      if (!A.state().user) {
+        sayPass("Finish signing in with Google, then review and pay.");
+        await A.signIn("pricing");
+        await refresh();
+        sayPass(renewing() ? "You already have a Pro subscription. Manage it below." : "Signed in. Review the price, then pay.");
+        return;
+      }
+      sayPass("Opening secure checkout…");
+      const usingRazorpay = region() === "in";
+      if (usingRazorpay) await loadRazorpay();
+      const order = await request("/api/billing/pass", { plan: passId(), provider: provider() });
+      if (!usingRazorpay) {
+        const url = new URL(order.url);
+        if (url.protocol !== "https:" || !["www.paypal.com", "www.sandbox.paypal.com"].includes(url.hostname)
+            || url.username || url.password || url.port) throw new Error("Invalid payment link.");
+        window.location.assign(url.href);
+        return;
+      }
+      const checkout = new window.Razorpay({
+        key: order.key_id, order_id: order.order_id, amount: order.amount, currency: order.currency,
+        name: "MyRecon Pro", description: `${passLength()}, one-time payment`, theme: { color: "#6d001a" },
+        handler: (payment) => confirmPass("/api/billing/verify", payment).catch((e) => sayPass(e.message)),
+        modal: { ondismiss: () => sayPass("Checkout closed. Pro turns on only after a confirmed payment.") },
+      });
+      $("#passDialog").close(); // release the dialog layer so Razorpay can take focus
+      checkout.open();
+    } catch (e) { sayPass(A.friendly(e)); }
+    finally { busy = false; render(); }
+  }
+
+  // PayPal returns here with ?pass=return&token=<order id>.
+  async function finishPassReturn() {
+    const query = new URLSearchParams(location.search);
+    const outcome = query.get("pass"), orderId = query.get("token");
+    if (!outcome) return;
+    if (outcome === "cancel") sayPass("Checkout closed. Nothing was charged.");
+    else if (!/^[A-Z0-9]{10,32}$/.test(orderId || "")) return;
+    else if (!A.state().user) return sayPass("Sign in to the same account, then reload this page to confirm your payment.");
+    else {
+      sayPass("Confirming your payment with PayPal…");
+      try { await confirmPass("/api/billing/paypal/capture", { order_id: orderId }); }
+      catch (e) { return sayPass(`${e.message} Reload this page to check again.`); }
+    }
+    history.replaceState(history.state, "", location.pathname + location.hash);
   }
 
   const PENDING_SUB_KEY = "mr_pending_sub_id";
@@ -308,7 +407,10 @@
     paypalClientId = result.paypal_client_id || "";
     maybeTrackSubscription(subscription);
     render();
-    if (includeAccount) await A.refreshAccount();
+    if (includeAccount) {
+      await A.refreshAccount();
+      render(); // pass dates come from the account, not the subscription
+    }
   }
 
   async function loadRazorpay() {
@@ -386,7 +488,7 @@
       startButton.hidden = true;
       startButton.disabled = true;
       const trial = subscription?.trial_eligible !== false;
-      $("#checkoutHeading").textContent = trial ? "Your 7-day Pro trial" : "Subscribe to Pro";
+      $("#checkoutHeading").textContent = trial ? `Your ${TRIAL_DAYS}-day Pro trial` : "Subscribe to Pro";
       $("#checkoutProvider").textContent = trial ? `US$0 today, then ${labels[card.key]}` : `${labels[card.key]} starting today`;
       if (!pricingReview && trial) {
         $("#basicTerms").textContent = "Your plan renews automatically. Cancel before the trial ends to avoid the first charge. PayPal shows the first billing date. One trial per account.";
@@ -566,13 +668,13 @@
         window.location.assign(url.href);
         return;
       }
-      const price = key === "inr_yearly" ? "₹1,999" : "₹299";
+      const price = money(result.amount, true);
       const every = key === "inr_yearly" ? "yearly" : "monthly";
       say(result.trial_until ? `First subscription charge: ${price} on ${date(result.trial_until)}, then ${every}. Razorpay may require a refundable payment-method authorization.` : `${price} ${every}. Review and authorize recurring billing in Razorpay.`);
       let providerResponded = false;
       const checkout = new window.Razorpay({
         key: result.key_id, subscription_id: result.id, name: "MyRecon Pro",
-        description: `${labels[key]} after a 7-day trial for eligible accounts`,
+        description: result.trial ? `${labels[key]} after a ${result.trial_days || TRIAL_DAYS}-day free trial` : labels[key],
         theme: { color: "#6d001a" },
         handler: async () => {
           providerResponded = true;
@@ -624,7 +726,6 @@
     document.querySelectorAll("[data-subscribe]").forEach((button) => button.addEventListener("click", () => {
       if (busy || button.disabled) return;
       $("#basicPlan").value = providerKey(button.dataset.subscribe);
-      if (pricingReview && $("#extendedAllowance")) $("#extendedAllowance").open = false;
       $("#basicConsent").checked = false;
       if ($("#checkoutStatus")) $("#checkoutStatus").textContent = "";
       render();
@@ -647,6 +748,12 @@
       render();
       $("#subscriptionDialog").showModal();
     });
+    $("#buyPass")?.addEventListener("click", () => {
+      $("#passStatus").textContent = "";
+      $("#passDialog").showModal();
+    });
+    $("#payPass")?.addEventListener("click", buyPass);
+    $("#closePass")?.addEventListener("click", () => $("#passDialog").close());
     $("#closeSubscription")?.addEventListener("click", () => $("#subscriptionDialog").close());
     $("#subscriptionDialog")?.addEventListener("close", () => {
       // A closed popup may never call onCancel. Recover through server status.
@@ -723,7 +830,9 @@
     try {
       const response = await fetch(base + "/api/plans");
       if (!response.ok) throw new Error("Could not load subscription prices.");
-      offers = (await response.json()).subscriptions || [];
+      const catalog = await response.json();
+      offers = catalog.subscriptions || [];
+      passes = catalog.passes || [];
       say(offers.some((o) => o.enabled) ? (pricingReview ? "" : "Select your plan to review it before checkout.") : "Subscription checkout is temporarily unavailable.");
     } catch (e) { say(e.message); }
     A.onChange((state) => {
@@ -741,6 +850,7 @@
     if (userId) await refresh().catch((e) => say(e.message));
     if (new URLSearchParams(location.search).has("subscription")) say(userId ? "Check your subscription status below. Returning from checkout alone does not confirm authorization." : "Sign in to the same account to confirm your subscription.");
     render();
+    if ($("#buyPass")) await finishPassReturn();
     // Sent once sign-in state is known, so signed_in is truthful.
     if (!checkoutConflict() && subscription?.trial_eligible !== false) {
       window.MyReconAnalytics?.trialOfferView?.("pricing_page", !!userId, subscription?.trial_eligible);

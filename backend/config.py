@@ -228,16 +228,12 @@ def public_config() -> dict:
 FULL_SCAN_DEADLINE_SECONDS = SWEEP_FULL_DEADLINE_SECONDS
 EXTENDED_SCAN_DEADLINE_SECONDS = SWEEP_EXTENDED_DEADLINE_SECONDS
 
-# Recurring billing stays closed until provider plans are provisioned.
-BASIC_PAYPAL_MONTHLY_TRIAL_PLAN_ID = os.environ.get("BASIC_PAYPAL_MONTHLY_TRIAL_PLAN_ID", "").strip()
-BASIC_PAYPAL_YEARLY_TRIAL_PLAN_ID = os.environ.get("BASIC_PAYPAL_YEARLY_TRIAL_PLAN_ID", "").strip()
-# Current trial plans are keyed by trial length (see subscriptions.configured_plan).
-BASIC_PAYPAL_MONTHLY_TRIAL_7D_PLAN_ID = os.environ.get("BASIC_PAYPAL_MONTHLY_TRIAL_7D_PLAN_ID", "").strip()
-BASIC_PAYPAL_YEARLY_TRIAL_7D_PLAN_ID = os.environ.get("BASIC_PAYPAL_YEARLY_TRIAL_7D_PLAN_ID", "").strip()
-BASIC_PAYPAL_MONTHLY_PAID_PLAN_ID = os.environ.get("BASIC_PAYPAL_MONTHLY_PAID_PLAN_ID", "").strip()
-BASIC_PAYPAL_YEARLY_PAID_PLAN_ID = os.environ.get("BASIC_PAYPAL_YEARLY_PAID_PLAN_ID", "").strip()
-BASIC_RAZORPAY_MONTHLY_PLAN_ID = os.environ.get("BASIC_RAZORPAY_MONTHLY_PLAN_ID", "").strip()
-BASIC_RAZORPAY_YEARLY_PLAN_ID = os.environ.get("BASIC_RAZORPAY_YEARLY_PLAN_ID", "").strip()
+# Optional provider plan overrides, named by price and trial length (see
+# subscriptions._plan_name). The older BASIC_* variables point at previous
+# prices and are deliberately not read any more.
+BILLING_PLAN_IDS = {name: os.environ.get("BILLING_PLAN_" + name.upper(), "").strip() for name in (
+    "monthly_399_trial_3d", "monthly_399_paid", "yearly_2299_trial_3d", "yearly_2299_paid",
+    "inr_monthly_39900", "inr_yearly_229900")}
 
 # ── Owner Notifications & Trial Analytics ────────────────────────
 NOTIFICATION_EMAIL_TO = os.environ.get("NOTIFICATION_EMAIL_TO", "").strip() or SCAN_WORKER_OPERATOR_EMAIL

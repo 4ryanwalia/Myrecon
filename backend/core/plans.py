@@ -2,7 +2,9 @@
 
 Guests retain their daily free allowance for Quick scans across 100 platforms.
 Free accounts get five standard/full username scans per UTC day, shared
-with quick scans. New paid access uses recurring Pro subscriptions.
+with quick scans. Pro is sold as a recurring subscription (core.subscriptions)
+or as a one-time pass that never renews (PASSES). Both include unlimited
+Standard scans, Extended scans and Deep Search while they are active.
 Previously granted packs retain unlimited standard scans after all Extended
 credits have been spent. Late, verified payments still add credits at
 /web/users/<uid>/extended/scans_left. Existing weekly/monthly passes keep
@@ -29,6 +31,14 @@ from modules.sweep import TOTAL as FULL_PLATFORMS  # noqa: E402
 from modules.sweep import EXTENDED_TOTAL as EXTENDED_PLATFORMS  # noqa: E402
 GUEST_SCANS_PER_DAY = config.GUEST_SCANS_PER_DAY
 FREE_STANDARD_SCANS_PER_DAY = 5
+# One payment, full access until the end date, no renewal and no trial.
+# Prices are in minor units, per provider.
+PASSES = {
+    "pass_month": {"id": "pass_month", "label": "Pro 30-day pass", "days": 30,
+                   "paypal": 399, "razorpay": 39900},
+    "pass_year": {"id": "pass_year", "label": "Pro 1-year pass", "days": 365,
+                  "paypal": 2299, "razorpay": 229900},
+}
 # Historical settlement only. These are never public offers.
 LEGACY_PACKS = {
     "extended": {"id": "extended", "label": "Extended Scan Pack", "price_inr": 99,
@@ -102,15 +112,19 @@ def entitlements(record, now_ms=None) -> dict:
     sub = record.get("subscription") or {}
     sub_active = sub.get("until", 0) > now
     sub_left = max(0, int(sub.get("scans_left", 0))) if sub_active else 0
-    unlimited = pack_purchased or pro_active or sub_active
+    one_time = record.get("pass") or {}
+    pass_active = one_time.get("until", 0) > now
+    unlimited = pack_purchased or pro_active or sub_active or pass_active
     usage = record.get("standard_usage") or {}
     used = int(usage.get("used", 0)) if usage.get("day") == _standard_day(now) else 0
     free_left = max(0, FREE_STANDARD_SCANS_PER_DAY - used)
     return {
         "tier": "pro" if unlimited else "free",
-        "plan": "basic" if sub_active else "extended" if pack_purchased else pro.get("plan") if pro_active else None,
+        "plan": "basic" if sub_active else "pass" if pass_active else "extended" if pack_purchased else pro.get("plan") if pro_active else None,
         "subscription_scans_left": sub_left,
         "subscription_until": sub.get("until") if sub_active else None,
+        "pass_until": one_time.get("until") if pass_active else None,
+        "pass_plan": one_time.get("plan") if pass_active else None,
         "pro_until": pro.get("until") if pro_active else None,
         "pro_scans_left": pro_left,
         # Null means unmetered, not an exhausted allowance.
@@ -123,6 +137,8 @@ def entitlements(record, now_ms=None) -> dict:
         "standard_scans_left": None if unlimited else free_left,
         "standard_scans_per_day": None if unlimited else FREE_STANDARD_SCANS_PER_DAY,
         "standard_resets_at": None if unlimited else _standard_reset(now),
+        # Counted credits from older purchases. Ignore them while this is true.
+        "extended_scans_unlimited": sub_active or pass_active,
         "extended_scans_left": pack_left + legacy_left + sub_left,
         "extended_pack_scans_left": pack_left,
         "extended_legacy_scans_left": legacy_left,
@@ -150,7 +166,7 @@ def get_account(uid: str, email: str = "", name: str = "") -> dict:
                 scan_jobs.get(job_id) is None):
             refund_full_scan(uid, receipt["source"], job_id=job_id)
             record = store.get(_user_path(uid)) or {}
-    purchased = bool(record.get("extended") or record.get("pro") or
+    purchased = bool(record.get("extended") or record.get("pro") or record.get("pass") or
                      str((record.get("subscription") or {}).get("period", "")).startswith("paid:"))
     if purchased and (email or name):
         def touch(cur):
@@ -240,8 +256,9 @@ def consume_standard_scan(uid: str, job_id=None):
     return spent["source"]
 
 
-def consume_extended_scan(uid: str, job_id=None) -> str:
-    """Spend expiring legacy scans first, then a non-expiring pack credit."""
+def consume_extended_scan(uid: str, job_id=None):
+    """Nothing for an active subscription or pass. Otherwise spend expiring
+    legacy scans first, then a non-expiring pack credit."""
     denied = {}
     spent = {}
 
@@ -252,13 +269,14 @@ def consume_extended_scan(uid: str, job_id=None) -> str:
             spent["source"] = receipt["source"]
             return cur
         ent = entitlements(cur)
+        if ent["extended_scans_unlimited"]:
+            spent["source"] = None
+            _record_job(cur, job_id, None)
+            return cur
         if ent["extended_scans_left"] <= 0:
             denied["ent"] = ent
             raise Abort()
-        if ent["subscription_scans_left"] > 0:
-            cur["subscription"]["scans_left"] = ent["subscription_scans_left"] - 1
-            spent["source"] = "subscription:" + cur["subscription"]["id"] + ":" + cur["subscription"]["period"]
-        elif ent["extended_legacy_scans_left"] > 0:
+        if ent["extended_legacy_scans_left"] > 0:
             cur["pro"]["extended_left"] = ent["extended_legacy_scans_left"] - 1
             spent["source"] = "extended"
         else:
@@ -311,14 +329,14 @@ def refund_full_scan(uid: str, source: str, job_id=None) -> None:
 
 def grant_pass(uid: str, plan_id: str, payment_ref: str) -> bool:
     """
-    Apply a paid pass exactly once per payment reference (a Razorpay order
-    id or namespaced Buy Me a Coffee purchase id). Payment confirmations land here, in
+    Apply a paid pass exactly once per payment reference (a Razorpay or PayPal
+    order id, or namespaced Buy Me a Coffee purchase id). Payment confirmations land here, in
     either order. The idempotency marker and entitlement update share one
     user-record transaction, so a failed database write cannot leave a payment
     marked as processed before its scans were granted. Returns True when the
     pass is active for this order, including a retry after a successful grant.
     """
-    plan = (LEGACY_PACKS | LEGACY_PLANS)[plan_id]
+    plan = (LEGACY_PACKS | LEGACY_PLANS | PASSES)[plan_id]
     ref_key = hashlib.sha256(payment_ref.encode()).hexdigest()[:40]
     payment_path = f"web/payments/{ref_key}"
     if store.get(payment_path) is not None:
@@ -337,7 +355,13 @@ def grant_pass(uid: str, plan_id: str, payment_ref: str) -> bool:
             return cur
 
         now = _now_ms()
-        if plan_id in LEGACY_PACKS:
+        if plan_id in PASSES:
+            # Days add up: a pass starts when the current access ends, so
+            # nobody loses time by buying early.
+            current = cur.get("pass") or {}
+            start = max(now, current.get("until", 0), (cur.get("subscription") or {}).get("until", 0))
+            cur["pass"] = {"plan": plan_id, "until": start + plan["days"] * _DAY_MS}
+        elif plan_id in LEGACY_PACKS:
             pack = cur.setdefault("extended", {})
             pack["scans_left"] = int(pack.get("scans_left", 0)) + plan["extended_scans"]
         else:
@@ -367,6 +391,14 @@ def grant_pass(uid: str, plan_id: str, payment_ref: str) -> bool:
 
     store.transaction(payment_path, record)
     return applied["value"]
+
+
+def check_pass_purchase(uid: str) -> None:
+    """Refuse a pass that would be paid for on top of a renewing subscription."""
+    sub = (store.get(_user_path(uid)) or {}).get("subscription") or {}
+    if sub.get("status") in ("active", "authenticated"):
+        raise ValueError("You already have a Pro subscription that renews automatically. "
+                         "Cancel it in Manage Pro first if you prefer a one-time pass.")
 
 
 def _longer(a, b):

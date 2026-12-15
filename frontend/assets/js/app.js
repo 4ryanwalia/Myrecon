@@ -438,8 +438,8 @@
         break;
       case "standard_daily_limit":
         title = "You have used today's 5 standard scans";
-        body = "Your free allowance resets at midnight UTC. Want to keep exploring? Try Pro free for 7 days with unlimited Standard scans, Deep Search and 3 Extended scans. Then your selected plan renews automatically; cancel before the trial ends to avoid the first charge.";
-        action = `<a class="btn btn-primary" href="/pricing" data-trial-offer="gate_standard_limit">Try Pro free for 7 days</a>`;
+        body = "Your free allowance resets at midnight UTC. Want to keep exploring? Try Pro free for 3 days with unlimited Standard scans, Extended scans and Deep Search. Then your selected plan renews automatically; cancel before the trial ends to avoid the first charge.";
+        action = `<a class="btn btn-primary" href="/pricing" data-trial-offer="gate_standard_limit">Try Pro free for 3 days</a>`;
         offer = "gate_standard_limit";
         break;
       case "sign_in_required":
@@ -447,15 +447,15 @@
         title = err.code === "auth_invalid" ? "Please sign in again"
           : err.scope === "extended" ? "Extended scans require sign-in" : "Standard scans require sign-in";
         body = canSignIn
-          ? "Sign in with Google before running a Standard scan across 560+ platforms. Free accounts get 5 standard scans daily. Guests can run Quick scans across 100 platforms. Pro adds unlimited standard scans and 10 Extended scans."
+          ? "Sign in with Google before running a Standard scan across 560+ platforms. Free accounts get 5 standard scans daily. Guests can run Quick scans across 100 platforms. Pro adds unlimited Standard scans, Extended scans and Deep Search."
           : "Sign-in is temporarily unavailable. Guests can still run Quick scans across 100 platforms.";
         action = (canSignIn ? `<button type="button" class="btn btn-primary" data-gate="signin">Sign in with Google</button>` : "")
           + `<button type="button" class="btn btn-ghost" data-gate="standard">Run a Quick scan</button>`;
         break;
       case "upgrade_required": {
-        title = "Get more Extended scans";
-        body = "Explore 3,000+ platforms with Pro. Try 3 Extended scans free over 7 days, then get 10 per paid month or 120 per paid year. Cancel before the trial ends to avoid the first charge. Paid plans renew automatically.";
-        action = `<a class="btn btn-primary" href="/pricing" data-trial-offer="gate_extended">Try Pro free for 7 days</a>
+        title = "Extended scans are part of Pro";
+        body = "Pro includes unlimited Extended scans across 3,000+ platforms. Subscribe with a 3-day free trial and cancel before it ends to avoid the first charge, or pay once for a pass that never renews.";
+        action = `<a class="btn btn-primary" href="/pricing" data-trial-offer="gate_extended">Try Pro free for 3 days</a>
           <button type="button" class="btn btn-ghost" data-gate="full">Run a free standard scan</button>`;
         offer = "gate_extended";
         break;
@@ -467,9 +467,9 @@
     if (offer && $("#ms-ideas")) {
       const eligible = (acct.trial_eligible ?? window.MyReconAccount?.state?.().account?.trial_eligible) !== false;
       body = (offer === "gate_standard_limit" ? "Your free allowance resets at midnight UTC. " : "") +
-        (eligible ? "New subscribers can try Pro for 7 days with 3 Extended scans. Payment authorization is required. Cancel before renewal to avoid the first subscription charge."
-          : "Review Pro pricing and your remaining allowance. A new subscription renews automatically until cancelled.");
-      action = action.replace("Try Pro free for 7 days", eligible ? "Review Pro and trial terms" : "Review Pro plans");
+        (eligible ? "New subscribers can try Pro for 3 days, with unlimited scans. Payment authorization is required. Cancel before renewal to avoid the first subscription charge. One-time passes are also available."
+          : "Review Pro pricing and your remaining allowance. A new subscription renews automatically until cancelled; a one-time pass does not renew.");
+      action = action.replace("Try Pro free for 3 days", eligible ? "Review Pro and trial terms" : "Review Pro plans");
     }
     resultsEl().innerHTML = `<div class="panel gate" role="alert">
       <h3>${esc(title)}</h3><p>${body}</p><div class="gate-actions">${action}</div></div>`;
@@ -494,17 +494,27 @@
       </div>`;
   }
 
-  function avatarHTML(r, fallbackChar, emailPhoto = false) {
+  // `face` is ready-made markup from platform-brand.js; the plain fallback is text.
+  function avatarHTML(r, fallbackChar, emailPhoto = false, face = "") {
     const pic = safeUrl(r.profile_pic_url || r.avatar_url);
-    return `<div class="avatar"><span class="avatar-fallback" aria-hidden="true">${esc(fallbackChar)}</span>${pic
+    return `<div class="avatar"><span class="avatar-fallback" aria-hidden="true">${face || esc(fallbackChar)}</span>${pic
       ? `<img data-avatar${emailPhoto ? " data-email-photo" : ""} src="${esc(pic)}" alt="${esc(r.platform || "Profile")} photo" loading="lazy" referrerpolicy="no-referrer">` : ""}</div>`;
+  }
+
+  // Profile pictures are close to square. A wide share banner or a tracking
+  // pixel is not somebody's picture, so the platform's mark stays instead.
+  function looksLikeProfilePicture(img) {
+    const short = Math.min(img.naturalWidth, img.naturalHeight), long = Math.max(img.naturalWidth, img.naturalHeight);
+    return short >= 24 && long <= short * 1.3;
   }
 
   // Capture handles images inserted by any renderer. Keep the initials visible
   // until the image loads, and never read the parent after removing an image.
   document.addEventListener("load", (event) => {
     const img = event.target;
-    if (img.matches?.("img[data-avatar]")) img.parentElement?.classList.add("loaded");
+    if (!img.matches?.("img[data-avatar]")) return;
+    if (!img.hasAttribute("data-email-photo") && !looksLikeProfilePicture(img)) { img.remove(); return; }
+    img.parentElement?.classList.add("loaded");
   }, true);
   document.addEventListener("error", (event) => {
     const img = event.target;
@@ -649,9 +659,9 @@
     const preview = previewMeta(data);
     const guest = !signedIn() || data.guest_preview?.requires_sign_in === true;
     const allCards = profiles.concat(documents, mentions);
-    // Guests see the two strongest cards in full, plus Instagram whenever the
-    // report has it (the profile most people came for). Every other card the
-    // report counts stays a locked placeholder, including visible ones past two.
+    // Guests see the strongest cards in full (GUEST_FULL_CARDS), plus Instagram
+    // whenever the report has it (the profile most people came for). Every other
+    // card the report counts stays a locked placeholder.
     const isInstagram = (item) => item.platform === "Instagram";
     const guestCards = guest
       ? allCards.filter((item) => !isInstagram(item)).slice(0, GUEST_FULL_CARDS).concat(allCards.filter(isInstagram))
@@ -713,7 +723,8 @@
 
     // Below the results, not above them: guests first learn what is locked,
     // then everyone gets the "confirm your own accounts" step.
-    if (guest && !preview) html += guestPreviewPanel(hiddenCards, guestCards.length);
+    // Only Standard and Extended reports carry coverage; those get their own note.
+    if (!preview && (guest || !data.coverage)) html += goFurtherPanel(guest, hiddenCards, guestCards.length);
     // Weak matches are pages a site serves for any username; Quick cannot
     // tell them from a real profile, so guests get a count, not cards.
     const unconfirmed = guest ? Number(data.guest_preview?.unconfirmed) || 0 : 0;
@@ -829,33 +840,56 @@
       || data.instagram_check;
     if (!check || check.verdict !== "unknown") return "";
     const url = `https://www.instagram.com/${encodeURIComponent(handle)}/`;
-    return `<div class="card instagram-link-card">
-      <div class="card-head">
-        <div class="avatar loaded instagram-mark"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="/assets/img/platforms.svg#instagram"/></svg></div>
-        <div style="min-width:0">
-          <div class="card-title">Instagram</div>
-          <div class="card-url"><a href="${esc(url)}" target="_blank" rel="noopener nofollow">Open profile ${icon("external", 12)}</a></div>
-        </div>
-        <span class="tag profile">profile</span>
-      </div>
-      <div class="card-bio" style="font-weight:600;color:var(--text)">@${esc(handle)}</div>
+    return `<div class="card profile-card instagram-link-card"${brandCardStyle({ platform: "Instagram", url })}>
+      ${profileHead({ url }, "Instagram", "@" + handle)}
       <p class="hint">Direct link to @${esc(handle)} on Instagram. Open it to see the profile and check it is the account you are looking for.</p>
-      <div class="card-meta"><span class="meta-tag">Same username · identity unverified</span></div>
+      <div class="card-meta"><span class="meta-tag">Same username · identity unverified</span><span class="tag profile">profile</span></div>
+      ${openButton(url, "Open on Instagram")}
     </div>`;
   }
 
-  // One note under the guest's cards, in place of a separate Standard nudge.
-  function guestPreviewPanel(hidden, shown) {
-    const canSignIn = !!(window.MyReconAccount && window.MyReconAccount.enabled);
-    const lead = hidden > 0
-      ? `<strong>Guest preview:</strong> you can see up to ${GUEST_FULL_CARDS} result cards. ${hidden} more ${hidden === 1 ? "result is" : "results are"} locked.`
-      : shown > 0
-        ? `<strong>Guest preview:</strong> you can see up to ${GUEST_FULL_CARDS} result cards from the 100-platform Quick scan.`
-        : `<strong>Guest preview:</strong> this was the 100-platform Quick scan.`;
-    return `<div class="panel gate slim guest-preview-panel" role="status"><p>${lead} ${canSignIn
-      ? "Sign in to see all results and run a <strong>Standard scan across 560+ platforms</strong>."
-      : "Sign-in is temporarily unavailable. Your visible results remain above."}</p>
-      ${canSignIn ? `<div class="gate-actions"><button type="button" class="btn btn-sm" data-gate="signin-full">Sign in to see all</button></div>` : ""}</div>`;
+  // Below every Quick scan: what is locked for a guest, then the deeper scans.
+  // Each row offers what this visitor can run now, or says what it needs.
+  function goFurtherPanel(guest, hidden, shown) {
+    const A = window.MyReconAccount;
+    const enabled = !!(A && A.enabled);
+    const acct = guest ? null : A?.state?.()?.account;
+    if (!guest && !acct) return ""; // the plan is unknown, so offer nothing wrong
+    const pro = !!acct?.standard_scans_unlimited;
+    const unlimited = !!acct?.extended_scans_unlimited;
+    const credits = Number(acct?.extended_scans_left) || 0;
+    const surface = guest ? "guest_results" : "quick_results";
+    const row = (title, text, action) => `<li><div><strong>${title}</strong><span>${text}</span></div>${action}</li>`;
+    const gate = (name, label, style = "btn-ghost") =>
+      `<button type="button" class="btn ${style} btn-sm" data-gate="${name}">${label}</button>`;
+    const offer = `<a class="btn btn-ghost btn-sm" href="/pricing#plans" data-trial-offer="${surface}">${
+      acct?.trial_eligible === false ? "See Pro plans" : "See Pro and free trial"}</a>`;
+    const rows = [];
+    if (guest && enabled) {
+      rows.push(row("Standard scan", `${FULL_LABEL} platforms and every result. Free with Google sign-in, 5 scans a day.`,
+        gate("signin-full", `Sign in and scan ${FULL_LABEL}`, "btn-primary")));
+    } else if (!guest) {
+      rows.push(row("Standard scan", `${FULL_LABEL} platforms. ${pro ? "Unlimited with your plan." : "Uses one of your 5 free scans a day."}`,
+        gate("full", "Run Standard scan", "btn-primary")));
+    }
+    const mentions = "Go deeper: look for public mentions of this name across the web.";
+    rows.push(guest ? row("Deep Search", `${mentions} Free preview, full report with Pro.`, gate("deepsearch", "Try Deep Search"))
+      : pro ? row("Deep Search", `${mentions} Unlimited with your plan.`, gate("deepsearch", "Run Deep Search"))
+      : row("Deep Search", `${mentions} Included with Pro.`, offer));
+    const wider = `${EXTENDED_LABEL} platforms, including smaller forums and communities.`;
+    if (unlimited || credits > 0) {
+      rows.push(row("Extended scan", `${wider} ${unlimited ? "Unlimited with your plan." : `Uses 1 of your ${credits} Extended ${credits === 1 ? "scan" : "scans"}.`}`,
+        gate("extended", "Run Extended scan")));
+    } else if (enabled) rows.push(row("Extended scan", `${wider} Included with Pro.`, offer));
+    const html = rows.join("");
+    // The caller always inserts what this returns, so an offer is on the page.
+    if (enabled && html.includes("data-trial-offer")) window.MyReconAnalytics?.trialOfferView?.(surface, !guest, acct?.trial_eligible);
+    const lead = !guest ? "" : `<p role="status"><strong>Guest preview:</strong> ${hidden > 0
+      ? `you can see up to ${GUEST_FULL_CARDS} result cards. ${hidden} more ${hidden === 1 ? "result is" : "results are"} locked.`
+      : shown > 0 ? `you can see up to ${GUEST_FULL_CARDS} result cards from the 100-platform Quick scan.`
+      : "this was the 100-platform Quick scan."}${enabled ? "" : " Sign-in is temporarily unavailable. Your visible results remain above."}</p>`;
+    return `<section class="panel gate slim ${guest ? "guest-preview-panel" : "go-further-panel"}" aria-labelledby="goFurther">
+      ${lead}<h3 id="goFurther">Want to find more?</h3><ul class="go-further">${html}</ul></section>`;
   }
 
   // Shown under a finished signed-in Standard scan, the moment someone has just
@@ -869,23 +903,23 @@
     if (!acct || !total || total >= 1500) return "";
     const left = Number(acct.extended_scans_left) || 0;
     const paid = !!acct.standard_scans_unlimited;
-    if (paid && left <= 0) return "";
+    const unlimited = !!acct.extended_scans_unlimited;
+    if (paid && !unlimited && left <= 0) return "";
     const lead = `<p>This Standard scan checked ${total.toLocaleString("en-US")} sites. An <strong>Extended scan checks ${EXTENDED_LABEL}</strong>,
       over 5 times as many, adding thousands of smaller forums and community sites. It takes about 5 minutes.</p>`;
-    if (left > 0) {
+    if (unlimited || left > 0) {
       return `<div class="panel gate slim extended-nudge">${lead}
         <div class="gate-actions"><button type="button" class="btn btn-sm" data-gate="extended">Run Extended scan</button>
-        <span class="hint">Uses 1 of your ${left} Extended ${left === 1 ? "scan" : "scans"}.</span></div></div>`;
+        <span class="hint">${unlimited ? "Unlimited with your plan." : `Uses 1 of your ${left} Extended ${left === 1 ? "scan" : "scans"}.`}</span></div></div>`;
     }
     const trial = acct.trial_eligible !== false;
     // The caller always inserts what this returns, so the offer is on the page.
     window.MyReconAnalytics?.trialOfferView?.("extended_nudge", true, acct.trial_eligible);
     return `<div class="panel gate slim extended-nudge">${lead}
-      <div class="gate-actions"><a class="btn btn-sm" href="/pricing#plans" data-trial-offer="extended_nudge">${trial ? "Try Pro free for 7 days" : "See Pro plans"}</a>
+      <div class="gate-actions"><a class="btn btn-sm" href="/pricing#plans" data-trial-offer="extended_nudge">${trial ? "Try Pro free for 3 days" : "See Pro plans"}</a>
       <span class="hint">${trial
-        ? ($("#ms-ideas") ? "Payment authorization required. Includes 3 trial scans, then 10 per paid month or 120 per paid year. Renews automatically until cancelled."
-          : "Includes 3 Extended scans during the trial, then 10 a month. Renews automatically until cancelled.")
-        : "Pro includes 10 Extended scans a month or 120 a year."}</span></div></div>`;
+        ? "Unlimited Extended scans during the trial and after. Payment authorization required. Renews automatically until cancelled."
+        : "Pro includes unlimited Extended scans."}</span></div></div>`;
   }
 
   // Addresses and identifiers the handle leaks, as opposed to where it exists.
@@ -964,19 +998,66 @@
     </div>`;
   }
 
+  // ---- Result cards, in the Android app's design ------------------
+  // A band in the platform's colour, its picture (or mark) in a ring of the
+  // same colour, a status chip, and one wide "Open on X" button.
+  const brandCardStyle = (r) => window.MyReconBrand?.cardStyle(r.platform, r.url, r.platform_category) || "";
+
+  // Many sites put the page title where a name belongs ("NASA - Twitch",
+  // "Profile: nasa | Hacker News"). Only this line is tidied: the report, its
+  // copy and its downloads keep exactly what the source returned.
+  function profileName(r, platform) {
+    const handle = String(r.username || "").trim().replace(/^@+/, "");
+    const tokens = (text) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const site = tokens(platform).filter((word) => word.length > 1 && !["com", "org", "net", "io", "to", "me", "tv"].includes(word));
+    const namesSite = (part) => site.length > 0 && site.every((word) => tokens(part).includes(word));
+    let name = String(r.display_name || "").replace(/\s*[([]\s*@[^)\]]*[)\]].*$/, "").trim();
+    const parts = name.split(/\s+(?:[-\u2013\u2014|\u00b7\u2022]|::)\s+/);
+    const kept = parts.filter((part) => !namesSite(part));
+    if (parts.length > 1 && kept.length < parts.length) name = kept[0] || "";
+    name = name.replace(/^profile(?:\s+of)?\s*:\s*/i, "").trim();
+    if (!name || name.toLowerCase() === platform.toLowerCase()) return handle ? "@" + handle : "";
+    return name;
+  }
+
+  // Parameters, fragments and credentials stay out of the printed address.
+  function shortAddress(url) {
+    const safe = safeUrl(url);
+    if (!safe) return "";
+    const link = new URL(safe);
+    return link.host.replace(/^www\./, "") + link.pathname.replace(/\/$/, "");
+  }
+
+  function profileHead(r, platform, name, status = "") {
+    return `<div class="card-head">
+        ${avatarHTML({ ...r, platform }, (platform[0] || "?").toUpperCase(), false, window.MyReconBrand?.face(platform, r.url))}
+        <div class="card-id">
+          <div class="card-title-row"><div class="card-title">${esc(platform)}</div>${status}</div>
+          ${name ? `<div class="card-name">${esc(name)}</div>` : ""}
+          <div class="card-url">${esc(shortAddress(r.url))}</div>
+        </div>
+      </div>`;
+  }
+
+  // A card that is itself one link gets the button's look without a second link.
+  function openButton(url, label, { quiet = false, insideLink = false } = {}) {
+    const look = `class="card-open${quiet ? " is-quiet" : ""}"`;
+    const text = `${esc(label)} ${icon("external", 16)}`;
+    return insideLink ? `<span ${look}>${text}</span>`
+      : `<a ${look} href="${esc(safeUrl(url))}" target="_blank" rel="noopener nofollow">${text}</a>`;
+  }
+
   function profileCard(r, live = false) {
     const platform = r.platform || r.source || hostOf(r.url) || "Result";
     const cat = r.category || "mention";
-    const fallback = (platform[0] || "?").toUpperCase();
     const unconfirmed = r.confidence === "low";
-    const linkLabel = unconfirmed ? "Check source page" : "Open profile";
-    let meta = `<span class="meta-tag">Same username · identity unverified</span>`;
     // "low" is reported, not hidden: the platform answered without an error but
     // served nothing that distinguishes a real account from a missing one. The
     // label has to say that, or an unverifiable hit reads as a confirmed one.
-    if (unconfirmed) meta += `<span class="meta-tag conf-low" title="MyRecon could not confirm an account at this address">Unconfirmed</span>`;
-    else if (r.confidence === "medium") meta += `<span class="meta-tag conf-medium">Possible match</span>`;
-    else if (r.confidence === "high") meta += `<span class="meta-tag conf-high">Account found · ownership unverified</span>`;
+    const status = unconfirmed ? `<span class="meta-tag conf-low" title="MyRecon could not confirm an account at this address">Unconfirmed</span>`
+      : r.confidence === "medium" ? `<span class="meta-tag conf-medium">Possible match</span>`
+      : r.confidence === "high" ? `<span class="meta-tag conf-high" title="Account found · ownership unverified">Account found</span>` : "";
+    let meta = `<span class="meta-tag">Same username · identity unverified</span><span class="tag ${esc(cat)}">${esc(cat)}</span>`;
     if (r.followers || r.followers === 0) meta += `<span class="meta-tag">${fmtNum(r.followers)} followers</span>`;
     Object.entries(r.statistics || {}).filter(([key, value]) => key !== "followers" && Number.isFinite(value))
       .forEach(([key, value]) => { meta += `<span class="meta-tag">${fmtNum(value)} ${esc(key.replace(/_/g, " "))}</span>`; });
@@ -995,27 +1076,20 @@
     if (href && !live) meta += `<span class="meta-tag wb" data-wayback="${esc(href)}"
       role="button" tabindex="0" title="Look up archive.org history">archive history</span>`;
     const inner = `
-      <div class="card-head">
-        ${avatarHTML(r, fallback)}
-        <div style="min-width:0">
-          <div class="card-title">${esc(platform)}</div>
-          <div class="card-url">${hasDetails && href ? `<a href="${esc(safeUrl(href))}" target="_blank" rel="noopener nofollow">${linkLabel} ${icon("external", 12)}</a>` : `${esc(hostOf(r.url))}${href ? ` <span class="open-ico">${icon("external", 12)}</span>` : ""}`}</div>
-        </div>
-        <span class="tag ${esc(cat)}">${esc(cat)}</span>
-      </div>
-      ${String(r.display_name || "").trim() && String(r.display_name).trim() !== platform ? `<div class="card-bio" style="font-weight:600;color:var(--text)">${esc(String(r.display_name).trim())}</div>` : ""}
-      ${r.bio ? `<div class="card-bio">${esc(r.bio.slice(0, 150))}</div>` : ""}
+      ${profileHead(r, platform, profileName(r, platform), status)}
+      ${r.bio ? `<div class="card-bio card-quote">“${esc(r.bio.slice(0, 300).trim())}”</div>` : ""}
       ${r.metadata_source ? `<div class="hint">Source: ${safeUrl(r.metadata_source.url) ? `<a href="${esc(safeUrl(r.metadata_source.url))}" target="_blank" rel="noopener nofollow">${esc(r.metadata_source.platform || platform)} public account data</a>` : esc(r.metadata_source.platform || platform)}</div>` : ""}
       ${publicLinks.length ? `<div class="card-bio">Public links: ${publicLinks.map(u => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener nofollow">${esc(hostOf(u))}</a>`).join(" · ")}</div>` : ""}
       ${r.evidence || !unconfirmed ? `<p class="hint">${esc(r.evidence || "Appeared in the supported-source lookup for this handle. Review the source and confidence label.")}</p>` : ""}
       ${unconfirmed ? `<p class="hint">Check whether the page shows this exact username. A sign-in screen, homepage or missing-page message leaves the account unconfirmed.</p>` : ""}
-      ${meta ? `<div class="card-meta">${meta}</div>` : ""}
+      <div class="card-meta">${meta}</div>
+      ${href ? openButton(href, unconfirmed ? "Check source page" : `Open on ${platform}`, { quiet: unconfirmed, insideLink: !hasDetails }) : ""}
       ${!live ? window.MyReconMatchChoices?.controls(r.url) || "" : ""}`;
     if (href && !hasDetails) {
-      return `<a class="card card-link" href="${esc(safeUrl(href))}" target="_blank" rel="noopener nofollow"
+      return `<a class="card profile-card card-link"${brandCardStyle(r)} href="${esc(safeUrl(href))}" target="_blank" rel="noopener nofollow"
         aria-label="Open ${esc(platform)} ${unconfirmed ? "source page" : "profile"} in a new tab">${inner}</a>`;
     }
-    return `<div class="card">${inner}</div>`;
+    return `<div class="card profile-card"${brandCardStyle(r)}>${inner}</div>`;
   }
 
 
@@ -1149,7 +1223,7 @@
     return `<section class="email-profiles" aria-label="Public profile details"><div class="section-label">Public profiles<span class="hint">${profiles.length} returned</span></div><div class="email-profile-grid">${profiles.map((p) => {
       const href = safeUrl(p.url);
       const details = [["Username", p.username], ["Location (source-reported)", p.location], ["Company (self-reported)", p.company], ...Object.entries(p.fields || {})];
-      return `<article class="card email-profile-card${p.reviews?.length || p.positions?.length || p.education?.length ? " email-profile-wide" : ""}"><div class="card-head">${avatarHTML(p, String(p.platform).slice(0, 2), true)}<div><div class="card-title">${esc(p.platform)}</div><div class="card-url">${esc(p.display_name || p.username || p.platform)}</div></div></div>
+      return `<article class="card email-profile-card${p.reviews?.length || p.positions?.length || p.education?.length ? " email-profile-wide" : ""}"${brandCardStyle(p)}><div class="card-head">${avatarHTML(p, String(p.platform).slice(0, 2), true, window.MyReconBrand?.face(p.platform, p.url))}<div><div class="card-title">${esc(p.platform)}</div><div class="card-url">${esc(p.display_name || p.username || p.platform)}</div></div></div>
         <span class="pill">${p.basis === "historical_commit" ? "Historical commit association" : p.basis === "provider_email" ? "Provider email association" : p.basis === "public_link" ? "Publicly linked profile" : p.basis === "historical_public_link" ? "Historical linked profile" : p.basis === "email_hash" ? "Email-hash association" : "Public email evidence"}</span>
         ${emailQualityBadges(p)}
         ${emailFieldConflicts(p)}
@@ -1159,7 +1233,7 @@
         ${p.last_seen ? `<p class="hint">Last seen (source-reported): ${esc(p.last_seen)}</p>` : ""}${window.MyReconMatchChoices?.controls(p.url) || ""}${emailProfileCollections(p, data)}
         <p class="hint">${esc(p.evidence)}</p><p class="email-event-source">${esc(p.source)}</p>
         ${p.profile_status && p.profile_status !== "ok" ? `<p class="hint">Profile details ${esc(p.profile_status.replace(/_/g, " "))}; the original email evidence is retained.</p>` : ""}
-        <div class="email-profile-links">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener nofollow">Open profile ↗</a>` : ""}${safeUrl(p.evidence_url) && p.evidence_url !== p.url ? `<a href="${esc(safeUrl(p.evidence_url))}" target="_blank" rel="noopener nofollow">View email evidence ↗</a>` : ""}${safeUrl(p.website) ? `<a href="${esc(safeUrl(p.website))}" target="_blank" rel="noopener nofollow">Declared website ↗</a>` : ""}</div>
+        <div class="email-profile-links">${href ? openButton(href, `Open on ${p.platform}`) : ""}${safeUrl(p.evidence_url) && p.evidence_url !== p.url ? `<a href="${esc(safeUrl(p.evidence_url))}" target="_blank" rel="noopener nofollow">View email evidence ↗</a>` : ""}${safeUrl(p.website) ? `<a href="${esc(safeUrl(p.website))}" target="_blank" rel="noopener nofollow">Declared website ↗</a>` : ""}</div>
       </article>`;
     }).join("")}</div></section>`;
   }
@@ -2160,7 +2234,7 @@
   // Platform counts are shown rounded (560+, 3,000+) on purpose.
   const FULL_LABEL = "560+";
   // Result cards a guest sees in full (Instagram is shown on top of these).
-  const GUEST_FULL_CARDS = 2;
+  const GUEST_FULL_CARDS = 5;
   const EXTENDED_LABEL = "3,000+";
 
   function currentScope() {
@@ -2271,14 +2345,14 @@
       if (!trialLink.hidden) window.MyReconAnalytics?.trialOfferView?.("scope_link", !!(st && st.user), acct?.trial_eligible);
     }
     if (scope !== "full" && scope !== "extended" && (!st || !st.user)) {
-      const guestNote = $("#ms-ideas") ? "As a guest, get 5 Quick scans a day with up to 2 full result cards each."
-        : "Guest login: Quick scans only, across 100 platforms. 2 result cards shown in full. No sign-up required. 5 free scans a day.";
+      const guestNote = $("#ms-ideas") ? `As a guest, get 5 Quick scans a day with up to ${GUEST_FULL_CARDS} full result cards each.`
+        : `Guest login: Quick scans only, across 100 platforms. Up to ${GUEST_FULL_CARDS} result cards shown in full. No sign-up required. 5 free scans a day.`;
       if (note.textContent !== guestNote) note.textContent = guestNote;
       return;
     }
     if (scope === "extended" && (!st || !st.user)) {
-      note.textContent = $("#ms-ideas") ? "Extended requires Pro. A 7-day trial includes 3 scans and requires payment authorization."
-        : `Checks ${EXTENDED_LABEL} platforms in about 5 minutes. Sign in and try Pro free for 7 days.`;
+      note.textContent = $("#ms-ideas") ? "Extended is unlimited with Pro. The 3-day trial requires payment authorization; one-time passes are paid upfront."
+        : `Checks ${EXTENDED_LABEL} platforms in about 5 minutes. Sign in and try Pro free for 3 days.`;
       return;
     }
     if (!st || !st.user) {
@@ -2289,21 +2363,19 @@
     }
     if (scope === "extended") {
       const lead = `${EXTENDED_LABEL} platforms, about 5 minutes. `;
-      note.textContent = lead + (acct && acct.extended_scans_left > 0
+      note.textContent = lead + (acct?.extended_scans_unlimited ? "Unlimited with your plan." : acct && acct.extended_scans_left > 0
         ? `${acct.extended_scans_left} Extended scans left. `
-          + (acct.subscription_scans_left > 0
-            ? `${acct.subscription_scans_left} subscription credits expire at the end of this period. ` : "")
           + (acct.extended_legacy_scans_left > 0
             ? `${acct.extended_legacy_scans_left} from a previous pass expire ${new Date(acct.extended_legacy_until).toLocaleDateString()}. ` : "")
           + (acct.extended_pack_scans_left > 0
             ? `${acct.extended_pack_scans_left} previously purchased credits never expire.` : "")
-        : "Pro includes 10 Extended scans per paid month or 120 per paid year.");
+        : "Unlimited Extended scans are included with Pro.");
       return;
     }
     const label = scope === "full" ? "Standard 560+ platform scans" : "Quick 100-platform scans";
     note.textContent = acct && acct.standard_scans_unlimited
-      ? `${label}: unlimited with your paid plan. Extended credits are separate.`
-      : `${label}: ${acct ? acct.standard_scans_left : 5} of 5 free scans left today, shared across quick and standard scans. Resets at midnight UTC. Pro unlocks unlimited standard scans.`;
+      ? `${label}: unlimited with your paid plan.`
+      : `${label}: ${acct ? acct.standard_scans_left : 5} of 5 free scans left today, shared across quick and standard scans. Resets at midnight UTC. Pro unlocks unlimited Standard and Extended scans.`;
   }
 
   // ---- Username: live streaming scan with progress -----------------
@@ -2378,7 +2450,7 @@
     const wrap = $("#liveFound"), grid = $("#liveGrid");
     if (!wrap || !grid) return;
     wrap.hidden = false;
-    // Same rule as the final report: two cards plus Instagram for guests.
+    // Same rule as the final report: GUEST_FULL_CARDS plus Instagram for guests.
     const instagram = r.platform === "Instagram";
     if (!instagram) liveShown++;
     if (!signedIn() && !instagram && liveShown > GUEST_FULL_CARDS) {
@@ -3287,6 +3359,14 @@
         const el = e.target.closest("[data-gate]");
         if (!el) return;
         const want = el.dataset.gate;
+        if (want === "deepsearch") {
+          // Carry on with the name these results are for, not a later edit.
+          const query = lastResult?.query || $("#queryInput").value;
+          switchTool("deepsearch");
+          $("#queryInput").value = query;
+          if (query.trim()) run();
+          return;
+        }
         if (want === "signin" || want === "unlock" || want === "signin-full") {
           const before = activeRequestId, typed = $("#queryInput").value, scope = currentScope();
           if (!await requestSignIn(el, "results") || before !== activeRequestId || !el.isConnected) return;

@@ -97,13 +97,13 @@
       $("#acctUsage").textContent = "";
       return;
     }
-    $("#acctPlan").textContent = acct.plan === "basic" ? "Pro subscription" : acct.standard_scans_unlimited ? "Previously purchased access" : "Free standard account";
+    $("#acctPlan").textContent = acct.plan === "basic" ? "Pro subscription" : acct.plan === "pass" ? "Pro pass (one-time)" : acct.standard_scans_unlimited ? "Previously purchased access" : "Free standard account";
     const pack = Number(acct.extended_pack_scans_left) || 0;
     const legacy = Number(acct.extended_legacy_scans_left) || 0;
     $("#acctUsage").textContent = (acct.standard_scans_unlimited
-      ? "Unlimited standard 560+ platform scans and Deep Search included with your paid plan. "
+      ? (acct.extended_scans_unlimited ? "Unlimited Standard scans, Extended scans and Deep Search. " : "Unlimited standard 560+ platform scans and Deep Search included with your paid plan. ")
+        + (acct.plan === "pass" ? `Pass ends ${new Date(acct.pass_until).toLocaleString()} and does not renew. ` : "")
       : `${acct.standard_scans_left} of 5 free standard scans left today. Resets at midnight UTC (${new Date(acct.standard_resets_at).toLocaleString()}). `)
-      + (acct.subscription_scans_left ? `${acct.subscription_scans_left} subscription scans left until ${new Date(acct.subscription_until).toLocaleString()}. ` : "")
       + (pack ? `${pack} Extended pack scans left, no expiry. ` : "")
       + (legacy ? `${legacy} scans from a previous pass, until ${new Date(acct.extended_legacy_until).toLocaleDateString()}.` : "");
   }
@@ -116,10 +116,10 @@
     document.querySelectorAll("[data-signin]").forEach((b) => {
       b.disabled = signedIn;
       b.classList.toggle("is-current", signedIn);
-      b.textContent = !signedIn ? "Sign in with Google" : pro ? "Unlimited standard included" : "Standard: 5 scans a day";
+      b.textContent = !signedIn ? "Sign in with Google" : pro ? "Unlimited scans included" : "Standard: 5 scans a day";
     });
     document.querySelectorAll("[data-plan-card]").forEach((card) => {
-      const current = card.dataset.planCard === (st?.account?.plan === "basic" ? "basic" : pro ? null : signedIn ? "free" : "guest");
+      const current = card.dataset.planCard === (["basic", "pass"].includes(st?.account?.plan) ? "basic" : pro ? null : signedIn ? "free" : "guest");
       card.classList.toggle("current", current);
     });
   }
