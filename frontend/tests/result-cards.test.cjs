@@ -148,7 +148,9 @@ test('a page title never stands in for a name, and the printed address carries n
   assert.equal(name('Kick', 'nasa Live Stream - Watch Live on KICK'), 'nasa');
   assert.equal(name('YouTube', 'Hooked on Phonics'), 'Hooked on Phonics');
   assert.equal(name('Fixture', 'Jean-Luc Picard'), 'Jean-Luc Picard');
-  const html = context.card({ platform: 'Fixture', url: 'https://source.example/nasa?token=1#top', confidence: 'high' });
+  const html = context.card({ platform: 'Fixture', url: 'https://source.example/nasa?token=1#top', confidence: 'high',
+    bio: 'Share your videos with friends, family, and the world' });
+  assert.match(html, />Share your videos with friends, family, and the world</, 'a site\'s own sentence is never put in quote marks');
   assert.match(html, /class="card-url">source\.example\/nasa</);
   assert.match(html, /href="https:\/\/source\.example\/nasa\?token=1#top"/);
 });

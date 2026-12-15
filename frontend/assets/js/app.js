@@ -1079,7 +1079,8 @@
       role="button" tabindex="0" title="Look up archive.org history">archive history</span>`;
     const inner = `
       ${profileHead(r, platform, profileName(r, platform), status)}
-      ${r.bio ? `<div class="card-bio card-quote">“${esc(r.bio.slice(0, 300).trim())}”</div>` : ""}
+      ${/* No quote marks: often it is the site's own sentence, not the person's. */
+        r.bio ? `<div class="card-bio card-about">${esc(r.bio.slice(0, 300).trim())}</div>` : ""}
       ${r.metadata_source ? `<div class="hint">Source: ${safeUrl(r.metadata_source.url) ? `<a href="${esc(safeUrl(r.metadata_source.url))}" target="_blank" rel="noopener nofollow">${esc(r.metadata_source.platform || platform)} public account data</a>` : esc(r.metadata_source.platform || platform)}</div>` : ""}
       ${publicLinks.length ? `<div class="card-bio">Public links: ${publicLinks.map(u => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener nofollow">${esc(hostOf(u))}</a>`).join(" · ")}</div>` : ""}
       ${r.evidence || !unconfirmed ? `<p class="hint">${esc(r.evidence || "Appeared in the supported-source lookup for this handle. Review the source and confidence label.")}</p>` : ""}
