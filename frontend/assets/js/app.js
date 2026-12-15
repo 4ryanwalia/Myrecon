@@ -844,7 +844,7 @@
       ${profileHead({ url }, "Instagram", "@" + handle)}
       <p class="hint">Direct link to @${esc(handle)} on Instagram. Open it to see the profile and check it is the account you are looking for.</p>
       <div class="card-meta"><span class="meta-tag">Same username · identity unverified</span><span class="tag profile">profile</span></div>
-      ${openButton(url, "Open on Instagram")}
+      ${openButton(url, "Open on Instagram", { quiet: true })}
     </div>`;
   }
 

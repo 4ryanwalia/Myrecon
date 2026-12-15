@@ -271,7 +271,7 @@ body.tool-mode.home-page main > section.results-section { max-width:1180px; marg
 #results .profile-card::before, #results .email-profile-card::before, #dsOut .ds-brand-band {
   background:var(--brand-grad,linear-gradient(100deg,var(--ms-accent),var(--ms-sub) 56%,var(--ms-line)));
 }
-#results .profile-card:not(.instagram-link-card):has(.conf-low)::before {
+#results .profile-card:is(:has(.conf-low),.instagram-link-card)::before {
   background:linear-gradient(100deg,var(--ms-warning),var(--ms-line));
 }
 #results .profile-card { padding-top:24px }

@@ -165,6 +165,7 @@ test("an undecided Instagram check is a link card that is never counted", () => 
   const html = results.innerHTML;
   const igCard = html.slice(html.indexOf("instagram-link-card"), html.indexOf("guest-preview-panel"));
   assert.doesNotMatch(igCard, /Account found|Possible match/);
+  assert.match(igCard, /class="card-open is-quiet"[^>]*>Open on Instagram/);
   assert.equal(data.results.profiles.length, 1);
   assert.doesNotMatch(api.buildTextSummary({ tool: "username", query: "aryan.walia", data }), /instagram/i);
   for (const verdict of ["not_found", "found"]) {
