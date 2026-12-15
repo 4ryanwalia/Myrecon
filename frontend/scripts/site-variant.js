@@ -28,7 +28,7 @@ const { measurePage } = require('./site-variants/myosint/measurement.cjs');
 // Keep published research evidence byte-for-byte reproducible across brands.
 const historicalData = new Set(['/data/benchmarks.json', '/data/username-benchmark.json',
   '/data/benchmark-evidence/recorded-inputs.json']);
-const revisions = { '/': '2026-12-14', '/pricing': '2026-12-12', ...editorialDates };
+const revisions = { '/': '2026-12-14', '/pricing': '2026-12-12', '/deep-search.html': '2026-12-15', ...editorialDates };
 
 const ROOT = path.resolve(__dirname, '..');
 const VARIANT = (process.env.SITE_VARIANT || '').trim().toLowerCase();

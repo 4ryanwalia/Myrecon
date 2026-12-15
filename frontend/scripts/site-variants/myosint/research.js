@@ -12,6 +12,26 @@ function chart(caption, rows, total) {
 }
 
 function editArticle(slug, meta, body, date) {
+  if (slug === 'find-forgotten-accounts-you-own') {
+    meta.dateModified = date;
+    body = body.replace('<p><a class="btn" href="/footprint">Search a username in Footprint</a></p>', `<h2 id="account-finder">Which account finder should I use?</h2>
+      <ul>
+        <li><strong>I know the email.</strong> <a href="#search-your-own-mail-for-proof-of-signups">Look for original confirmations</a>. A welcome message can reveal the username you chose.</li>
+        <li><strong>I remember a handle.</strong> Try the <a href="/username-checker.html">free username search</a> for public profiles or <a href="/footprint">Footprint</a> for old developer projects.</li>
+        <li><strong>I have a profile bookmark.</strong> Use the <a href="/reverse-username-lookup.html">reverse username lookup</a>. Keep the bookmark as evidence of the old spelling.</li>
+        <li><strong>I lost access to the inbox.</strong> <a href="#review-saved-passwords-without-exposing-them">Review saved logins</a> for a service name and sign-in address. Use the service’s official recovery process.</li>
+      </ul>
+      <p>A private or deleted account may never appear in a public search. Keep it on your checklist if you still have a receipt or an account settings page.</p>`);
+  }
+  if (slug === 'social-media-username-search') {
+    meta.dateModified = date;
+    meta.description = 'Search social media by username, tell a handle from a display name and verify old accounts using your own records. See an example with two similar names.';
+    body = body.replace('<h2>Build a small list', `<h2 id="handle-or-display-name">Which part of a social profile is the username?</h2>
+      <p>A profile might display “Sam Rivers” above <code>@sam_lens</code>. The handle to check is <code>sam_lens</code>. Two people can display the same name, and another person can use the same handle on a different service.</p>
+      <p>Suppose you find a photo page and a discussion board under that handle. Your original signup email links to the photo page. You have no record of joining the board. Keep the photo page for review and mark the board unconfirmed. Avoid contacting anyone based on a name match.</p>
+      <p><a href="/username-checker.html">Check a handle you use</a> or <a href="/blog/find-forgotten-accounts-you-own.html#account-finder">start from a saved account record</a>.</p>
+      <h2>Build a small list`);
+  }
   if (slug === 'best-free-osint-tools-for-investigators') {
     meta.title = 'Five Free OSINT Tools Compared by Task | MyOSINT';
     meta.headline = 'Five free OSINT tools and when to use each';

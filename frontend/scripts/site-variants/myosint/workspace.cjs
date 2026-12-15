@@ -117,6 +117,7 @@ function workspacePage(html, page) {
       'Eligible accounts can start a 7-day trial with payment authorization. Subscriptions renew automatically until cancelled.')
     .replaceAll('href="/pricing">Try Pro free for 7 days <span', 'href="/pricing">Compare Pro plans <span');
   if (deep) {
+    html = html.replace(/(<h2 id="dsHelp">[^<]+<\/h2>)/, '$1<p>For a username you own, choose a <a href="/reverse-username-lookup.html">reverse username search</a> to check profile pages. Choose Deep Search to review indexed mentions such as an old public byline. Guests can preview up to one finding. Full reports require an eligible paid account. A mention alone cannot establish who owns an account.</p>');
     const guide = html.match(/<p>Reviewing an AI answer\? [\s\S]*?<\/p>/)?.[0];
     if (guide && html.includes('id="dsHelp"')) {
       html = html.replace(guide,'').replace(/<h2 id="dsHelp">[^<]+<\/h2>/, '$&' + guide);

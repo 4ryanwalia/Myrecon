@@ -1,7 +1,9 @@
 // These are the MyOSINT editions of the shared landing pages. The form,
 // result components, access notes and all public fragment IDs stay in place.
 const linkFaq = [
-  ['Can this free link checker tell me if a site is safe?', 'No. This checker looks for warning signs in the address you paste. It cannot read the message, verify the sender or inspect the content of the site. Check important requests through an app or contact you already trust.'],
+  ['Is this link safe to open?', 'A URL alone cannot answer that. Compare the starting host with the address you expected. If a message asks for an account action, open the service independently.'],
+  ['Can I check a link for viruses without opening it?', 'This tool reads the URL without downloading a file. It cannot detect a virus inside a download. For a public link, the result offers separate reputation services. Do not share private links with them.'],
+  ['How can I check links to my website?', 'For incoming links, start with the Links report for your site in Google Search Console. Export the source URLs and use the website link review worksheet to group them by host. This single URL checker cannot discover backlinks.'],
   ['Does this checker follow shortened links?', 'No. The report can identify some shorteners and possible forwarding instructions. The final page remains unknown. For a delivery or billing message, open the provider’s app independently.'],
   ['What happens to the address I paste?', 'The address check runs in this tab. Choosing a registration lookup sends the displayed domain to MyOSINT. Opening a third-party reputation check can share the full address with that service. Keep private links out of those services.'],
   ['What if I already entered my password?', 'Go straight to the service through your usual app or bookmark. Change the affected password, review signed-in devices and turn on two-factor authentication. If you also shared payment details, contact your bank through its official channel.'],
@@ -10,10 +12,10 @@ const linkFaq = [
 
 const pages = {
   '/link-checker.html': {
-    title: 'Free Link Checker | Check a URL Before You Click | MyOSINT',
+    title: 'Free Link Checker | Is This URL Safe to Open? | MyOSINT',
     heading: 'Free link checker for suspicious URLs',
     description: 'Use this free link checker to spot phishing clues, lookalike domains and possible redirects in a public URL without opening the page. No sign-in needed.',
-    intro: 'Paste a public link from a text, email or direct message. MyOSINT reads the address in your browser and shows the first host. It never visits the page or follows redirects. A clean result cannot establish safety.',
+    intro: 'Paste a public URL to check for suspicious spelling, hidden destinations and possible redirects. The first check runs in your browser without visiting the link. It cannot confirm a page is safe or scan a download for viruses.',
     edit: html => html
       .replace('id="link-form"', 'id="link-form" data-local-first')
       .replace('name="link"', 'aria-describedby="link-privacy" autocapitalize="none"')
@@ -38,7 +40,17 @@ const pages = {
       .replace(/<p>Use both\. [\s\S]*?<\/p>\s*<p>Neither approach[\s\S]*?<\/p>/, '<p>This tool reads the address. External services such as VirusTotal and Google Safe Browsing provide separate reputation information. Use their checks only for public links you are comfortable sharing. A private link can contain an invitation or a one-time code.</p><p>For example, a text about a delayed order may contain a perfectly ordinary retail address. Even if the address looks familiar, check your order inside the app you normally use. The text may still be asking you to call an unrelated number.</p>')
       .replace(/<div class="faq">[\s\S]*?<\/div>/, '<div class="faq">'+linkFaq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'</div>')
       .replace('The domain owner is estimated','The domain name is estimated')
-      .replace('Updated <time datetime="2026-12-10">10 December 2026</time>.', 'Updated <time datetime="2026-12-14">14 December 2026</time>. See the <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">FTC guidance on suspicious messages</a>.'),
+      .replace('<h2 id="choose-a-check">', `<p>Looking for sites that link to yours? <a href="/field/check-website-for-spam-links.html">Review a Search Console export by hostname</a>.</p>
+      <section aria-labelledby="read-link-result">
+        <h2 id="read-link-result">How to read a link safety check</h2>
+        <p>Suppose your delivery company uses <code>parcel.example</code>. Compare these fictional addresses before deciding what to do.</p>
+        <ul>
+          <li><code>parcel.example/track</code> starts on the expected host. A familiar address alone cannot tell you who sent the message.</li>
+          <li><code>billing.example/parcel.example</code> starts on <strong>billing.example</strong>. The company name is part of the path. If you expected the parcel service, check your order in its app.</li>
+          <li>A shortened link may show only an intermediary. This tool leaves the final destination unresolved.</li>
+        </ul>
+      </section><h2 id="choose-a-check">`)
+      .replace('Updated <time datetime="2026-12-10">10 December 2026</time>.', 'Updated <time datetime="2026-12-15">15 December 2026</time>. See the <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">FTC guidance on suspicious messages</a>.'),
   },
   '/free-osint-tool.html': {
     title: 'Free OSINT Tools by Task for a Privacy Audit | MyOSINT',
@@ -46,37 +58,88 @@ const pages = {
     heading: 'Choose a free OSINT tool for your privacy audit',
     intro: 'Start with one question. For public profiles, use a username you own. For a breach notice, check your email. To review a photo before sharing it, <a href="/exif-viewer.html">inspect its metadata</a>.',
     edit: html => html
+      .replace('<h2 id="core-osint-investigation-modules">', '<p>Forgot which accounts you created? Start with the <a href="/blog/find-forgotten-accounts-you-own.html">account recovery checklist</a>. For a suspicious message, use the <a href="/link-checker.html">link checker</a> for the URL or the <a href="/email-header-analyzer.html">email header analyzer</a> for the sender details.</p><h2 id="core-osint-investigation-modules">')
       .replace('Reverse username search &amp; lookup across 560+ platforms', 'Reverse username lookup from a saved profile link')
       .replace('href="/vs/sherlock">MyRecon and Sherlock', 'href="/blog/sherlock-vs-maigret-vs-myrecon.html">MyOSINT, Sherlock and Maigret')
       .replace('href="/blog/find-your-own-old-accounts.html"', 'href="/blog/find-forgotten-accounts-you-own.html"'),
   },
   '/digital-footprint-checker.html': {
-    heading: 'Check your digital footprint and plan a cleanup',
+    title: 'Digital Footprint Checker for Email and Usernames | MyOSINT',
+    description: 'Check your email for breach records, review old usernames and track what you remove with a free digital footprint audit worksheet.',
+    heading: 'Free digital footprint checker',
     intro: 'Start with your own email to check for reported breaches, or <a href="/username-checker.html">review a username you use</a> for public profiles. Add a result to your cleanup list only after you confirm it belongs to you.',
     edit: html => html
+      .replace('<h2 id="choose-a-question-you-can-act-on">', `<h2 id="repeat-audit">How do I track changes to my digital footprint?</h2>
+      <p>This is a one-time check. To compare results later, keep a private copy of the <a href="/templates/digital-footprint-audit-template.html">audit worksheet</a>. Enter the date, the public page you confirmed and one change you want to make. Leave passwords and recovery codes out.</p>
+      <p>For example, if you remove an old phone number from a profile, revisit the public page while signed out. Record whether the number is still visible there. Check the search preview separately and record its date. The two can change at different times.</p>
+      <h2 id="choose-a-question-you-can-act-on">`)
       .replaceAll('/guides/digital-footprint-audit-checklist', '/templates/digital-footprint-audit-template.html')
       .replace('follow the full audit checklist', 'get the audit spreadsheet and worked example')
       .replace(/<p>Follow the <a href="\/blog\/find-your-own-old-accounts.html">[\s\S]*?<\/p>/, '<p>If a service looks familiar, <a href="/blog/find-forgotten-accounts-you-own.html">look for the original signup record</a>. If you already made a change, <a href="/blog/digital-footprint-checker.html">verify the removal at the source and in search results</a>. Read the <a href="/privacy.html">privacy policy</a> and <a href="/osint-glossary.html">OSINT glossary</a> before you start.</p>'),
   },
   '/username-checker.html': {
-    title: 'Free Social Media Username Checker for 100 Sites | MyOSINT',
+    title: 'Free Username Search Across 100 Sites | MyOSINT',
     description: 'Search 100 sites for your username without signing in. See up to two full result cards, then check your own records to verify which profiles are yours.',
-    heading: 'Free social media username checker',
-    intro: 'Looking for an old account? Enter a username you used to search 100 sites for free. Someone else may use the same name. Check your saved logins or signup emails before claiming a match.',
+    heading: 'Free username search across social media and other sites',
+    intro: 'Looking for an old account? This social media username checker searches 100 sites for free. Someone else may use the same name. Check your saved logins or signup emails before claiming a match.',
     edit: html => html
+      .replace('<section id="browser-walkthrough">', `<section id="find-my-username"><h2>How do I find a username I forgot?</h2>
+        <p>Check an old welcome email or a profile URL you saved. If the profile says “Sam Rivers” and the address ends in <code>/sam_lens</code>, try <code>sam_lens</code> first. The display name may have changed independently.</p>
+        <p>If you have only an email, use the <a href="/blog/find-forgotten-accounts-you-own.html">old account finder checklist</a>. If you still have a public profile link, try a <a href="/reverse-username-lookup.html">reverse username search</a>. To decide which results belong to you, see the <a href="/blog/social-media-username-search.html">social media handle audit</a>.</p>
+      </section><section id="browser-walkthrough">`)
       .replace('A free account unlocks Standard searches across 560+ platforms.', '<a href="/#free-account">Sign in with Google</a> for 5 free Standard scans a day across 560+ sites. No payment card required.')
       .replace('As a guest, select Quick and press Investigate.', 'The form above starts a guest Quick scan when you select Search public platforms.')
       .replace(/<p>For a single known service,[\s\S]*?<\/p>/, '<p>Choosing a new handle? Read <a href="/blog/username-looks-free-but-says-taken.html">why a name can look free but still be taken</a>. If you use a handle on several sites, <a href="/blog/username-reuse-privacy.html">review what connects your accounts</a>.</p>')
       .replace('The historical benchmark describes its own sample and methods.', 'See <a href="/blog/username-search-controlled-study-2026.html#results">how many checks could be scored</a> in the separate eight-platform study.')
-      .replace('Updated 23 November 2026.', 'Updated 14 December 2026.'),
+      .replace('Updated 23 November 2026.', 'Updated 15 December 2026.'),
   },
   '/reverse-username-lookup.html': {
-    title: 'Free Reverse Username Search by Handle or Profile URL | MyOSINT',
+    title: 'Reverse Username Search | Free Profile URL Lookup | MyOSINT',
     description: 'Search 100 sites as a guest and see up to two full results. Check your username or public profile URL for free and verify which accounts belong to you.',
-    heading: 'Free reverse username search',
+    heading: 'Reverse username search',
     intro: 'Enter a username you use or paste your public profile link. A guest search checks 100 sites and shows up to two full result cards. With a free account you can check 560+ sites. Neither option requires a payment card or a Pro trial. Confirm each match against your own records.',
     edit: html => html.replace('<section id="sample-result">', '<section id="sample-result"><h2 id="review-your-own-results">Which profiles belong on my cleanup list?</h2><p>Imagine the same handle appears twice. An old photo account matches a signup receipt you saved, while a forum page lists a different author. Put the photo account on your list once you confirm access. Leave the forum page out. A third site that could not be checked belongs in a separate recheck list.</p><p>Use the <a href="/templates/digital-footprint-audit-template.html">free audit worksheet</a> to record the profile URL, evidence and next step. If the account is yours, <a href="/field/privacy.html">check which old links and shared items are still public</a>.</p>').replace(/<p><a href="\/videos\/reverse-username-search.html">[^<]+<\/a>\.<\/p>/,
-      '<p>Changed your handle? <a href="#old-profile-link-after-rename">Check what happened to the old address</a> before treating a result as yours.</p>'),
+      '<p>Changed your handle? <a href="#old-profile-link-after-rename">Check what happened to the old address</a> before treating a result as yours.</p>')
+      .replace('<h2 id="review-your-own-results">', `<h2 id="handle-or-link">Should I use my username or my profile URL?</h2>
+        <p>Use a saved public profile link if you want to preserve the source of an old handle. Use the handle alone if you only remember the spelling. Either way, the lookup checks a username. It cannot recover the email behind a profile.</p>
+        <p>For example, a bookmark ending in <code>/sam_lens</code> and a signup receipt for <code>sam.lens</code> give you two different spellings. Keep them on separate lines in your audit. A match for one does not confirm the other.</p>
+        <p>Only have a signup email? <a href="/reverse-email-lookup.html#recover-handle">Recover your username from your own records</a>.</p>
+        <h2 id="review-your-own-results">`),
+  },
+  '/reverse-email-lookup.html': {
+    description: 'Check your email for reported breaches and learn how to find a forgotten username in your own signup records. Linked-account checks are optional.',
+    edit: html => html.replace('<h2 id="breach-results">', `<h2 id="recover-handle">Can I find my username by email?</h2>
+      <p>Start with the welcome message from the service. Look for a line such as “Your username is sam_lens” or a public profile link. A receipt addressed to “Sam” might only show your display name.</p>
+      <p>A breach result cannot recover a missing login or list every username attached to an email. If you find the handle, <a href="/username-checker.html">check your public username</a>. If you remember only the service, use its own account recovery page.</p>
+      <h2 id="breach-results">`),
+  },
+  '/discord-id-lookup.html': {
+    edit: html => html.replace('<h2 id="what-a-discord-id-lookup-shows">', `<h2 id="discord-account-age">Which ID should I use to check Discord account age?</h2>
+      <p>Use the numeric user ID for the account creation date. A message ID gives the time of that message, and a server ID gives the creation time of the server. A username alone does not contain a creation date.</p>
+      <p>If you joined a server today with a five-year-old account, the user ID will still give the older date. It cannot establish when you joined that community. See the <a href="/find/discord-user">Discord ID guide</a> for help choosing the right input.</p>
+      <h2 id="what-a-discord-id-lookup-shows">`).replace('datetime="2026-11-28">28 November 2026','datetime="2026-12-15">15 December 2026'),
+  },
+  '/guides/dns-records-explained.html': {
+    title: 'DNS Records Explained: A, MX, TXT, NS and More | MyOSINT',
+    heading: 'DNS records explained with A, NS, MX and TXT examples',
+    description: 'Read DNS records with examples for website addresses, nameservers, mail routing and TXT values. Learn why a current lookup cannot show a zone’s history.',
+    intro: 'A DNS record is a named answer of a particular type. An A record gives an IPv4 address, NS identifies a nameserver, MX points to a mail exchanger and TXT holds text. A lookup asks for one name and type at a time.',
+    edit: html => html.replace('Updated 8 December 2026','Updated 15 December 2026')
+      .replace('<h2 id="the-record-types-and-what-each-one-tells">', `<h2 id="dns-record-history">Can a DNS lookup show record history?</h2>
+        <p>A current answer has no change log. Suppose your notes show <code>www.example.org</code> at <code>192.0.2.10</code> on Monday and <code>192.0.2.20</code> on Friday. You have two observations. They cannot tell you the exact time of a change or whether both addresses were in use.</p>
+        <p>For your own domain, compare dated exports or the change history in your DNS provider’s dashboard. Compare the same hostname and type each time. An NS record for the domain and an A record for www answer different questions.</p>
+        <p><a href="/dns-lookup.html">Read current DNS answers</a> or review <a href="https://www.cloudflare.com/learning/dns/dns-records/">Cloudflare’s record type reference</a>.</p>
+        <h2 id="the-record-types-and-what-each-one-tells">`),
+  },
+  '/guides/spf-dkim-dmarc-explained.html': {
+    title: 'SPF, DKIM and DMARC Explained for Email Security | MyOSINT',
+    description: 'Compare SPF, DKIM and DMARC with a worked email example. See why SPF can pass while DMARC fails and where to look for the results in a message header.',
+    intro: 'SPF checks whether a sending server is authorized for the envelope domain. DKIM checks a domain signature on the message. DMARC checks whether a passing SPF or DKIM domain aligns with the address shown in From.',
+    edit: html => html.replace('Updated 8 December 2026','Updated 15 December 2026')
+      .replace('<h2 id="the-hole-all-three-are-patching">', `<h2 id="authentication-example">Why can SPF pass while DMARC fails?</h2>
+        <p>Imagine the visible From address ends in <code>shop.example</code>. SPF passes for <code>mailer.example</code>, and DKIM passes for <code>mailer.example</code> too. Neither domain aligns with <code>shop.example</code>, so DMARC fails. A passing DKIM signature for <code>shop.example</code> would change that result.</p>
+        <p>Use the <a href="/email-header-analyzer.html">email header analyzer</a> to read the receiving service’s results and compare them with <a href="https://support.google.com/a/answer/81126?hl=en">Google’s sender guidelines</a>.</p>
+        <h2 id="the-hole-all-three-are-patching">`),
   },
   '/footprint': {
     title: 'Find Old Online Accounts and Compare Usernames | MyOSINT',
