@@ -1,4 +1,6 @@
+import gc
 import io
+import weakref
 from unittest.mock import Mock
 
 import pytest
@@ -90,3 +92,42 @@ def test_nonstreaming_response_is_bounded(monkeypatch):
     with pytest.raises(netguard.BlockedRequest):
         netguard.safe_get("https://attacker.example/image")
     assert upstream.raw.closed
+
+
+@pytest.mark.parametrize("stream", [True, False])
+def test_closed_responses_release_their_bodies_before_cyclic_gc(monkeypatch, stream):
+    class LocalSession(requests.Session):
+        def get(self, *args, **kwargs):
+            answer = requests.Response()
+            answer.status_code = 200
+            answer.raw = io.BytesIO(b"x" * 256_000)
+            return answer
+
+    monkeypatch.setattr(netguard.requests, "Session", LocalSession)
+    monkeypatch.setattr(netguard, "_addresses_for", lambda host: ["93.184.216.34"])
+    refs = []
+    enabled = gc.isenabled()
+    gc.disable()
+    try:
+        for _ in range(8):
+            with netguard.safe_get("https://example.invalid/", stream=stream) as answer:
+                assert len(answer.content) == 256_000
+                refs.append(weakref.ref(answer))
+            del answer
+        assert all(ref() is None for ref in refs)
+    finally:
+        if enabled:
+            gc.enable()
+
+
+def test_broken_stream_close_still_releases_session_once():
+    answer = Mock()
+    close = answer.close
+    close.side_effect = OSError("stream unavailable")
+    owner = Mock()
+    netguard._own_session(answer, owner)
+    with pytest.raises(OSError):
+        answer.close()
+    answer.close()
+    close.assert_called_once()
+    owner.close.assert_called_once()

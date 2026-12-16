@@ -8,9 +8,9 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-import threading
 import time
 
+from core.worker_memory import optional_work
 from modules import runtime_diag
 from modules.email_native_checks import NATIVE_SERVICE_IDS, SERVICES as NATIVE_SERVICES, scan_native_checks
 from modules.selected_email_checks import SERVICES as SELECTED_SERVICES
@@ -28,7 +28,6 @@ CATALOG["services"] = (
     + [dict(svc) for svc in NATIVE_SERVICES if svc["id"] not in _HOLEHE_IDS]
 )
 
-_SLOTS = threading.BoundedSemaphore(2)
 _STATES = {"found", "no_signal", "unavailable", "rate_limited", "skipped", "timeout"}
 WORKER_TIMEOUT_SECONDS = 52
 
@@ -116,8 +115,13 @@ def _log_diag(start, t_native, t_total, native_by_id, worker_by_id, worker_timed
 
 
 def scan_registered_accounts(email: str) -> dict:
-    if not _SLOTS.acquire(blocking=False):
-        return result(baseline(), "busy")
+    with optional_work() as admitted:
+        if not admitted:
+            return result(baseline(), "busy")
+        return _run_checks(email)
+
+
+def _run_checks(email):
     try:
         interrupted = False
         timed_out = False
@@ -196,5 +200,3 @@ def scan_registered_accounts(email: str) -> dict:
         return result(clean, final_status)
     except (subprocess.TimeoutExpired, OSError, ValueError, TypeError):
         return result(baseline("timeout"), "unavailable")
-    finally:
-        _SLOTS.release()

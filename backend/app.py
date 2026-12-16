@@ -29,6 +29,8 @@ from core.firebase_auth import AuthError, verify_id_token
 from core.plans import GuestLimit, NoAllowance, StandardLimit
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+# HTTPX's per-request INFO messages include upstream URLs with user input.
+logging.getLogger("httpx").setLevel(logging.WARNING)
 log = logging.getLogger("myrecon")
 
 _cache = TTLCache(ttl=config.CACHE_TTL)

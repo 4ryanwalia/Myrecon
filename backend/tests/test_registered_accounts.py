@@ -317,6 +317,15 @@ def test_native_checks_finish_before_the_holehe_worker_starts(monkeypatch):
     assert order == ["native:start", "native:end", "worker"]
 
 
+def test_low_headroom_does_not_start_helpers_or_report_negatives(monkeypatch):
+    monkeypatch.setattr(adapter.runtime_diag, "cgroup", lambda: {"mem_mb": 480, "mem_max_mb": 512})
+    monkeypatch.setattr(adapter, "scan_native_checks", lambda _: pytest.fail("Unexpected native work"))
+    monkeypatch.setattr(adapter.subprocess, "run", lambda *a, **kw: pytest.fail("Unexpected process"))
+    result = adapter.scan_registered_accounts("person@example.com")
+    assert result["status"] == "busy"
+    assert result["checked"] == 0 and result["counts"]["no_signal"] == 0
+
+
 def test_scan_logs_one_diag_line_without_the_email(monkeypatch, capsys):
     monkeypatch.setattr(adapter, "scan_native_checks", lambda email: [])
     monkeypatch.setattr(adapter.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=1, stdout=""))
