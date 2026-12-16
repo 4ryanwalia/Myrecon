@@ -37,8 +37,8 @@ function appRenderer() {
   return { results, api: context.adapter, window: context.window };
 }
 
-// One wide button per full card, so this counts the cards shown in full.
-const fullCards = (html) => (html.match(/class="card-open/g) || []).length;
+// Only profile links count as findings. The Standard offer has its own button.
+const fullCards = (html) => (html.match(/<a class="card-open/g) || []).length;
 
 test("username results keep completed profiles beside an outage warning and in copied reports", () => {
   const { api, results } = appRenderer();
@@ -87,19 +87,44 @@ test("guest report keeps visible card details, locked placeholders and an honest
   assert.doesNotMatch(copied, /Digital exposure score/);
 });
 
-test("a guest report ends with the Standard, Deep Search and Extended options", () => {
+test("the guest grid ends with one Standard offer, leaving Deep Search and Extended below", () => {
   const { api, results, window } = appRenderer();
   window.MyReconAccount = { enabled: true, state: () => ({ user: null }) };
   api.renderUsername({ query: { username: "guest-fixture" }, summary: { total: 1, profiles: 1, checked: 100 },
     results: { profiles: [{ platform: "First", url: "https://first.example/fixture", confidence: "high" }] },
     guest_preview: { visible_cards: 1, hidden_cards: 0, requires_sign_in: true } });
   const html = results.innerHTML;
-  assert.ok(html.indexOf("first.example") < html.indexOf("Want to find more?"));
-  assert.match(html, /560\+ platforms and every result\. Free with Google sign-in, 5 scans a day/);
-  assert.match(html, /data-gate="signin-full">Sign in and scan 560\+/);
+  const offer = html.indexOf("guest-standard-card");
+  assert.ok(html.indexOf("first.example") < offer && offer < html.indexOf("guest-preview-panel"));
+  assert.equal((html.match(/data-gate="signin-full"/g) || []).length, 1);
+  assert.match(html, /Find more accounts\?/);
+  assert.match(html, /5 free Standard scans a day/);
+  assert.match(html, /data-gate="signin-full">Sign in &amp; scan 500\+ platforms/);
+  assert.doesNotMatch(html, /560\+|more Quick results are locked|card-locked/);
   assert.match(html, /data-gate="deepsearch">Try Deep Search/);
   assert.match(html, /3,000\+ platforms.*Included with Pro/);
   assert.match(html, /href="\/pricing#plans" data-trial-offer="guest_results"/);
+});
+
+test("the Standard offer follows Instagram, stays out of reports and never implies extra findings", () => {
+  const { api, results, window } = appRenderer();
+  window.MyReconAccount = { enabled: true, state: () => ({ user: null }) };
+  const data = { query: { username: "fixture", scope: "standard" }, summary: { total: 2, profiles: 2 },
+    results: { profiles: [{ platform: "First", url: "https://first.example/fixture" }] },
+    guest_preview: { visible_cards: 1, hidden_cards: 1, requires_sign_in: true }, instagram_check: { verdict: "unknown" } };
+  api.renderUsername(data);
+  const html = results.innerHTML;
+  assert.ok(html.indexOf("instagram-link-card") > 0 && html.indexOf("instagram-link-card") < html.indexOf("guest-standard-card"));
+  assert.match(html, /1 more Quick result is locked/);
+  assert.equal(fullCards(html), 2);
+  assert.doesNotMatch(api.buildTextSummary({ tool: "username", query: "fixture", data }), /500\+|Find more accounts/);
+  assert.equal(data.results.profiles.length, 1);
+  api.renderUsername({ query: data.query, summary: {}, results: { profiles: [] } });
+  assert.match(results.innerHTML, /No public profiles were found/);
+  assert.match(results.innerHTML, /Try a wider search/);
+  assert.doesNotMatch(results.innerHTML, /more Quick results|Account found|Find more accounts/);
+  api.renderUsername({ ...data, preview: { checked: 561, visible: 100, hidden: 461, requires_sign_in: true } });
+  assert.doesNotMatch(results.innerHTML, /guest-standard-card/);
 });
 
 test("the static MyOSINT note promises the number of guest cards the page shows", () => {
@@ -121,7 +146,7 @@ test("after a signed-in Quick scan each deeper scan matches the plan; a Standard
   assert.match(free, /560\+ platforms\. Uses one of your 5 free scans a day/);
   assert.match(free, /data-gate="full">Run Standard scan/);
   assert.equal((free.match(/data-trial-offer="quick_results">See Pro and free trial/g) || []).length, 2);
-  assert.doesNotMatch(free, /data-gate="(deepsearch|extended)"|Guest preview/);
+  assert.doesNotMatch(free, /data-gate="(deepsearch|extended)"|Guest preview|guest-standard-card/);
   const pro = render({ standard_scans_unlimited: true, extended_scans_unlimited: true, trial_eligible: false });
   assert.match(pro, /data-gate="full".*data-gate="deepsearch">Run Deep Search.*data-gate="extended">Run Extended scan/);
   assert.equal((pro.match(/Unlimited with your plan/g) || []).length, 3);

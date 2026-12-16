@@ -122,8 +122,14 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.locator('input[name="scope"][value="standard"]').isChecked(), true);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `tool overflow at ${width}`);
       count = scans.length;
-      const standardSignin = page.locator('[data-gate="signin-full"]').first();
-      assert.equal(await standardSignin.textContent(), 'Sign in to see all');
+      const offer = page.locator('.card-grid > .guest-standard-card:last-child');
+      assert.equal(await offer.count(), 1);
+      assert.equal(await page.locator('[data-gate="signin-full"]').count(), 1);
+      assert.match(await offer.innerText(), /2 more Quick results are locked/);
+      assert.equal(await offer.locator('.card-name').textContent(), '@guest-fixture');
+      assert.equal(await offer.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
+      const standardSignin = offer.getByRole('button', { name: 'Sign in & scan 500+ platforms' });
+      await page.locator('#queryInput').fill('later-edit');
       await standardSignin.click();
       await page.waitForFunction(() => window.MyReconAccount.state().user
         && document.querySelector('input[name="scope"][value="full"]').checked
@@ -135,6 +141,8 @@ const server = http.createServer((req, res) => {
       assert.equal(scans.at(-1).path, '/api/username/stream');
       assert.equal(scans.at(-1).body.scope, 'full');
       assert.equal(scans.at(-1).authorization, 'Bearer fixture-token');
+      assert.equal(scans.at(-1).body.username, 'guest-fixture');
+      assert.equal(await page.locator('.guest-standard-card').count(), 0);
       assert.equal(await page.locator('input[name="scope"][value="full"]').isChecked(), true);
       assert.equal(await page.locator('.gate:not(.slim)').count(), 0);
       await page.goto(base + '/pricing.html');
@@ -198,17 +206,17 @@ const server = http.createServer((req, res) => {
         await page.screenshot({ path: path.resolve(root, `../artifacts/guest-${isSignedIn ? 'standard' : 'quick'}-live-${width}.png`), fullPage: true });
         pendingStream.complete();
         await page.getByText('Results for “live-fixture”', { exact: true }).waitFor();
-        assert.equal(await page.locator('.card-grid .card:not(.card-locked)').count(), isSignedIn ? 7 : GUEST_CARDS);
-        assert.equal(await page.locator('.card-grid .card-locked').count(), isSignedIn ? 0 : 2);
+        assert.equal(await page.locator('.card-grid .card:not(.guest-standard-card)').count(), isSignedIn ? 7 : GUEST_CARDS);
+        assert.equal(await page.locator('.card-grid .guest-standard-card:last-child').count(), isSignedIn ? 0 : 1);
         if (!isSignedIn) {
           assert.doesNotMatch(await page.locator('#results').innerHTML(), /sixth\.example|seventh\.example/);
-          assert.equal(await page.locator('.card-locked a, .card-locked [data-wayback]').count(), 0);
+          assert.equal(await page.locator('.guest-standard-card :is(a, [data-wayback], [data-match-choice])').count(), 0);
         }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `scan overflow at ${width}`);
       }
     }
     holdStream = false;
     assert.deepEqual(errors, []);
-    console.log('Browser checks passed: desktop/mobile guest Quick limited to five visible cards and blurred locked cards; Standard/Extended sign-in gates; authenticated Standard log and cards update before completion; completed reports retain correct card access.');
+    console.log('Desktop and mobile checks passed for live guest locks, the final Standard offer, sign-in and authenticated results.');
   } finally { server.closeAllConnections(); server.close(); await browser.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

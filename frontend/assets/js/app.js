@@ -285,6 +285,9 @@
   function accountChanged(state) {
     refreshScopeNote(false);
     const uid = state.user?.uid || null;
+    // A guest can also sign in from the header without starting another scan.
+    const standardOffer = $("#results .guest-standard-card");
+    if (standardOffer) standardOffer.hidden = !!uid;
     if (activeScanUid && activeScanUid !== uid && activeTool !== "email") {
       liveSeen = new Set();
       lastResult = null;
@@ -657,11 +660,11 @@
     const { profiles = [], documents = [], mentions = [] } = data.results || {};
     const s = data.summary || {};
     const preview = previewMeta(data);
-    const guest = !signedIn() || data.guest_preview?.requires_sign_in === true;
+    const loggedIn = signedIn();
+    const guest = !loggedIn || data.guest_preview?.requires_sign_in === true;
     const allCards = profiles.concat(documents, mentions);
     // Guests see the strongest cards in full (GUEST_FULL_CARDS), plus Instagram
-    // whenever the report has it (the profile most people came for). Every other
-    // card the report counts stays a locked placeholder.
+    // whenever the report has it (the profile most people came for).
     const isInstagram = (item) => item.platform === "Instagram";
     const guestCards = guest
       ? allCards.filter((item) => !isInstagram(item)).slice(0, GUEST_FULL_CARDS).concat(allCards.filter(isInstagram))
@@ -672,6 +675,10 @@
     // Undecided Instagram becomes a link card in the grid. It is drawn only,
     // never added to data.results, so it is not counted, exported or mapped.
     const instagramLink = instagramLinkCard(data, profiles);
+    // The Standard offer belongs to the finished guest grid only. Keep it
+    // outside the findings so it never reaches counts, exports or the map.
+    const offerStandard = !preview && !loggedIn && window.MyReconAccount?.enabled
+      && !data.coverage && !["full", "extended"].includes(data.query.scope);
     let html = resultsHeader(`Results for “${data.query.username}”`, `${s.total || 0} ${preview ? "visible findings" : "findings"}`);
     html += window.MyReconPartial?.notice(data) || "";
     if (data.supplied_profile) html += `<p class="hint">User-supplied profile (not verification): ${esc(data.supplied_profile)}</p>`;
@@ -698,13 +705,19 @@
 
     if (!guest) html += exposuresPanel(data.exposures || []);
 
-    if (!allCards.length && !instagramLink) {
+    const empty = !allCards.length && !instagramLink;
+    if (empty) {
       html += emptyState(data.partial ? "No confirmed findings from the completed checks. Some sources could not be checked." : "No public profiles were found for this username.");
-    } else {
+    }
+    if (!empty || offerStandard) {
       let cards = `<div class="card-grid">`;
       guestCards.forEach((item) => { cards += profileCard(item); });
       cards += instagramLink;
-      for (let i = 0; i < hiddenCards; i++) cards += lockedProfileCard();
+      if (offerStandard) {
+        cards += guestStandardCard(data.query.username, hiddenCards, !guestCards.length);
+      } else {
+        for (let i = 0; i < hiddenCards; i++) cards += lockedProfileCard();
+      }
       cards += `</div>`;
       // The account map is for signed-in reports, and it replaces the cards
       // rather than sitting above them: one view of the same profiles at a time.
@@ -721,10 +734,8 @@
       }
     }
 
-    // Below the results, not above them: guests first learn what is locked,
-    // then everyone gets the "confirm your own accounts" step.
     // Only Standard and Extended reports carry coverage; those get their own note.
-    if (!preview && (guest || !data.coverage)) html += goFurtherPanel(guest, hiddenCards, guestCards.length);
+    if (!preview && (guest || !data.coverage)) html += goFurtherPanel(guest, hiddenCards, guestCards.length, offerStandard);
     // Weak matches are pages a site serves for any username; Quick cannot
     // tell them from a real profile, so guests get a count, not cards.
     const unconfirmed = guest ? Number(data.guest_preview?.unconfirmed) || 0 : 0;
@@ -848,9 +859,33 @@
     </div>`;
   }
 
-  // Below every Quick scan: what is locked for a guest, then the deeper scans.
-  // Each row offers what this visitor can run now, or says what it needs.
-  function goFurtherPanel(guest, hidden, shown) {
+  function guestStandardCard(username, hidden, empty) {
+    const coverage = "500+ platforms";
+    const note = hidden > 0
+      ? `${hidden} more Quick ${hidden === 1 ? "result is" : "results are"} locked.`
+      : "See every result";
+    return `<aside class="card profile-card guest-standard-card" aria-labelledby="standardOfferTitle">
+      <div class="card-head">
+        <div class="avatar" aria-hidden="true"><span class="avatar-fallback">${icon("globe", 28)}</span></div>
+        <div class="card-id">
+          <h3 class="card-title" id="standardOfferTitle">${empty ? "Try a wider search" : "Find more accounts?"}</h3>
+          <div class="card-name">@${esc(String(username).replace(/^@+/, ""))}</div>
+        </div>
+      </div>
+      <dl class="scan-comparison">
+        <div><dt>Quick</dt><dd>100 platforms</dd></div>
+        <div><dt>Standard</dt><dd>${coverage}</dd></div>
+      </dl>
+      <button type="button" class="card-open" data-gate="signin-full">Sign in &amp; scan ${coverage}</button>
+      <div class="standard-benefit">
+        <strong>${icon(hidden > 0 ? "lock" : "eye", 17)}${note}</strong>
+        <p class="hint">Sign in with Google for 5 free Standard scans a day with full results.</p>
+      </div>
+    </aside>`;
+  }
+
+  // Below Quick scans, offer the remaining options for this visitor.
+  function goFurtherPanel(guest, hidden, shown, offerStandard) {
     const A = window.MyReconAccount;
     const enabled = !!(A && A.enabled);
     const acct = guest ? null : A?.state?.()?.account;
@@ -865,7 +900,7 @@
     const offer = `<a class="btn btn-ghost btn-sm" href="/pricing#plans" data-trial-offer="${surface}">${
       acct?.trial_eligible === false ? "See Pro plans" : "See Pro and free trial"}</a>`;
     const rows = [];
-    if (guest && enabled) {
+    if (guest && enabled && !offerStandard) {
       rows.push(row("Standard scan", `${FULL_LABEL} platforms and every result. Free with Google sign-in, 5 scans a day.`,
         gate("signin-full", `Sign in and scan ${FULL_LABEL}`, "btn-primary")));
     } else if (!guest) {
@@ -884,12 +919,12 @@
     const html = rows.join("");
     // The caller always inserts what this returns, so an offer is on the page.
     if (enabled && html.includes("data-trial-offer")) window.MyReconAnalytics?.trialOfferView?.(surface, !guest, acct?.trial_eligible);
-    const lead = !guest ? "" : `<p role="status"><strong>Guest preview:</strong> ${hidden > 0
+    const lead = !guest || offerStandard ? "" : `<p role="status"><strong>Guest preview:</strong> ${hidden > 0
       ? `you can see up to ${GUEST_FULL_CARDS} result cards. ${hidden} more ${hidden === 1 ? "result is" : "results are"} locked.`
       : shown > 0 ? `you can see up to ${GUEST_FULL_CARDS} result cards from the 100-platform Quick scan.`
       : "this was the 100-platform Quick scan."}${enabled ? "" : " Sign-in is temporarily unavailable. Your visible results remain above."}</p>`;
     return `<section class="panel gate slim ${guest ? "guest-preview-panel" : "go-further-panel"}" aria-labelledby="goFurther">
-      ${lead}<h3 id="goFurther">Want to find more?</h3><ul class="go-further">${html}</ul></section>`;
+      ${lead}<h3 id="goFurther">${offerStandard ? "More search options" : "Want to find more?"}</h3><ul class="go-further">${html}</ul></section>`;
   }
 
   // Shown under a finished signed-in Standard scan, the moment someone has just
@@ -3381,6 +3416,8 @@
             if (full) full.checked = true;
           }
           if (want === "signin-full") {
+            // The offer names the handle in the report, even if the input was edited.
+            if (el.closest(".guest-standard-card") && lastResult?.tool === "username") $("#queryInput").value = lastResult.query;
             const full = document.querySelector('input[name="scope"][value="full"]');
             if (full) full.checked = true;
           }
