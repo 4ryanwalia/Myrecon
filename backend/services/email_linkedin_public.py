@@ -24,6 +24,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from modules.email_linkedin_public import bounded_text, enrich_linkedin_public, linkedin_url
+from core.worker_memory import optional_work
 
 
 _SLOT = threading.BoundedSemaphore(1)
@@ -221,9 +222,12 @@ def _discover_source(email, provider):
             output = Path(directory) / "public.json"
             env = {key: value for key, value in os.environ.items()
                    if not any(word in key.upper() for word in ("TOKEN", "API_KEY", "APIKEY", "PASSWORD", "SECRET", "COOKIE", "CREDENTIAL", "SESSION", "SERVICE_ACCOUNT"))}
-            completed = subprocess.run([sys.executable, "-I", str(Path(__file__).resolve()), "--discovery-worker", provider, str(output)],
-                                       input=json.dumps({"email": email}), text=True, stdout=subprocess.DEVNULL,
-                                       stderr=subprocess.DEVNULL, timeout=timeout, shell=False, cwd=directory, env=env)
+            with optional_work() as admitted:
+                if not admitted:
+                    return {"status": "unavailable", "links": []}
+                completed = subprocess.run([sys.executable, "-I", str(Path(__file__).resolve()), "--discovery-worker", provider, str(output)],
+                                           input=json.dumps({"email": email}), text=True, stdout=subprocess.DEVNULL,
+                                           stderr=subprocess.DEVNULL, timeout=timeout, shell=False, cwd=directory, env=env)
             if completed.returncode != 0 or not output.is_file():
                 raise ValueError("Discovery worker failed")
             with output.open("rb") as handle:

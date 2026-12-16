@@ -44,6 +44,7 @@ MAX_BUDGET_SECONDS = 20.0
 PER_HOST_TIMEOUT = 4.0
 PER_SERVICE_TIMEOUT = 6.0
 MAX_REDIRECTS = 2
+MAX_RESPONSE_BYTES = 1024 * 1024
 CONCURRENCY = 16
 # One retry pass for checks that got no answer, inside the same total budget.
 RETRY_MIN_SECONDS = 3.0
@@ -51,6 +52,7 @@ RETRY_CONCURRENCY = 6
 RETRY_SERVICE_TIMEOUT = 8.0
 
 DEFAULT_HEADERS = {
+    "Accept-Encoding": "identity",
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -219,18 +221,27 @@ async def _safe_request(
         )
         if not ok:
             raise httpx.RequestError(f"Blocked destination ({reason})")
-        response = await client.request(method, current, **kwargs)
-        location = response.headers.get("location")
-        if response.status_code in (301, 302, 303, 307, 308) and location and hop < max_hops:
-            next_url = urljoin(current, location)
-            current = next_url
-            method = "GET"
-            kwargs.pop("json", None)
-            kwargs.pop("data", None)
-            kwargs.pop("params", None)
-            continue
-        return response
-    return response
+        async with client.stream(method, current, **kwargs) as response:
+            location = response.headers.get("location")
+            if response.status_code in (301, 302, 303, 307, 308) and location and hop < max_hops:
+                current = urljoin(current, location)
+                method = "GET"
+                kwargs.pop("json", None)
+                kwargs.pop("data", None)
+                kwargs.pop("params", None)
+                continue
+            # Up to 16 clients run at once. Stop each at its decoded byte
+            # budget, even for chunked responses without a Content-Length.
+            body = bytearray()
+            async for chunk in response.aiter_bytes():
+                if len(body) + len(chunk) > MAX_RESPONSE_BYTES:
+                    raise httpx.RequestError("Upstream response limit exceeded")
+                body.extend(chunk)
+            headers = response.headers.copy()
+            for name in ("content-encoding", "content-length", "transfer-encoding"):
+                headers.pop(name, None)
+            return httpx.Response(response.status_code, headers=headers, content=bytes(body),
+                                  request=response.request)
 
 
 def _json_or_none(response: httpx.Response):

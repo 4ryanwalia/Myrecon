@@ -160,6 +160,26 @@ def page_title(page: str) -> str:
     return ""
 
 
+def _own_session(response, session):
+    """Release both handles on close, including the bound method's reference to the body."""
+    original = response.close
+
+    def close_response():
+        nonlocal original, session
+        if original is None:
+            return
+        close, owner = original, session
+        # Break response -> wrapper -> bound method -> response immediately.
+        # Waiting for the cyclic GC can leave many large, closed bodies alive.
+        original = session = None
+        try:
+            close()
+        finally:
+            owner.close()
+
+    response.close = close_response
+
+
 def safe_get(url: str, *, allowed_hosts=None, redirect_limit=_MAX_REDIRECTS, **kwargs) -> requests.Response:
     """
     `requests.get` for URLs we did not choose.
@@ -194,13 +214,7 @@ def safe_get(url: str, *, allowed_hosts=None, redirect_limit=_MAX_REDIRECTS, **k
         except BaseException:
             session.close()
             raise
-        original_close = resp.close
-        def close_response(close=original_close, owner=session):
-            try:
-                close()
-            finally:
-                owner.close()
-        resp.close = close_response
+        _own_session(resp, session)
         location = resp.headers.get("Location")
         if resp.status_code not in (301, 302, 303, 307, 308) or not location:
             if not streaming:
@@ -216,8 +230,8 @@ def safe_get(url: str, *, allowed_hosts=None, redirect_limit=_MAX_REDIRECTS, **k
                 finally:
                     resp.close()
             return resp
-        current = requests.compat.urljoin(current, location)
         resp.close()
+        current = requests.compat.urljoin(current, location)
         # Query parameters belong only to the initial request, not redirects.
         kwargs.pop("params", None)
 

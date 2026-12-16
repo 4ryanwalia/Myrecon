@@ -65,8 +65,7 @@ def normalize_ghunt(payload, email):
 
 
 def enrich_ghunt_email(email):
-    # Each lookup owns its subprocess and temporary session/output files, so
-    # concurrent requests do not need a shared single-worker gate.
+    # Each admitted lookup still owns its temporary session and output files.
     source = {"name": "Google public profile", "provider": "GHunt", "status": "disabled"}
     result = {"status": "disabled", "profiles": [], "registrations": [], "sources": [source]}
     if os.getenv("EMAIL_GHUNT_ENABLED", "false").lower() != "true":
@@ -112,9 +111,16 @@ def enrich_ghunt_email(email):
             env.pop("GHUNT_SESSION_B64", None)
             env.pop("FIREBASE_SERVICE_ACCOUNT", None)
             command = [str(executable), "-I", str(Path(__file__).resolve()), "--worker", str(output), str(session)]
-            completed = subprocess.run(command, input=json.dumps({"email": email}), text=True,
-                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                                       timeout=TIMEOUT_SECONDS, shell=False, cwd=directory, env=env)
+            # Keep the standalone -I projection worker independent of the app.
+            from core.worker_memory import optional_work
+            with optional_work() as admitted:
+                if not admitted:
+                    result["status"] = source["status"] = "unavailable"
+                    source["reason"] = "The service is busy. Try again shortly."
+                    return result
+                completed = subprocess.run(command, input=json.dumps({"email": email}), text=True,
+                                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                           timeout=TIMEOUT_SECONDS, shell=False, cwd=directory, env=env)
             if completed.returncode != 0 or not output.is_file():
                 raise ValueError("Worker failed")
             with output.open("rb") as handle:
