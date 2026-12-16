@@ -5,50 +5,90 @@
   "description": "A clean breach check is limited by provider coverage. Learn how to distinguish no match, unavailable checks and a confirmed account incident.",
   "category": "Breach evidence and account checks",
   "datePublished": "2026-10-25",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-16",
   "keywords": [
     "no breach found meaning",
+    "data breach check no results",
+    "why did my email show no breaches",
+    "HIBP coverage limitations",
+    "verify breach notice authenticity",
     "email breach checker no results",
     "data breach check coverage"
+  ],
+  "faq": [
+    {
+      "question": "What is the actual no breach found meaning in an email lookup?",
+      "answer": "The no breach found meaning is narrow: your queried address did not match any record in that specific service's indexed public datasets at the time of the check. It does not rule out private disclosures, regulator-only filings, verification lag, sensitive breaches hidden from anonymous search, or device-level malware."
+    },
+    {
+      "question": "Why did my email show no breaches even though I received a breach letter?",
+      "answer": "If you are wondering why did my email show no breaches after receiving an official letter, the organization may have notified customers and regulators—such as the California Attorney General—without the stolen dataset ever leaking publicly. Always verify the notice independently on the company's official domain or state breach portal before taking action."
+    },
+    {
+      "question": "How can I check my password safely without exposing it?",
+      "answer": "Use Pwned Passwords, which protects your input through k-anonymity. Your device hashes the password locally, sends only the first five characters of the SHA-1 hash to the API, and checks the returned suffixes offline, ensuring neither the password nor its full hash ever leaves your computer."
+    }
   ]
 }
 -->
-<p class="lead">“No breach found” means the completed check found no match in the sources it supports. It is not a certificate that your information has never been exposed. A timeout, unavailable provider or unsupported query is a different outcome and should remain unknown.</p>
+<p class="lead">Understanding the <strong>no breach found meaning</strong> starts with a simple distinction: a <strong>data breach check no results</strong> screen only confirms that your queried email address or password did not match any record inside that specific tool's indexed dataset at the moment you searched. It does not prove an account is untouched, because private disclosures, access restrictions, verification delays, and device-level malware regularly leave real exposures outside public breach aggregators.</p>
+<h2>What the "No Breach Found" Meaning Actually Covers</h2>
+<p>When you run a lookup on Have I Been Pwned (HIBP), the result depends heavily on which database you are querying. An email or username search checks Windows Azure table storage that holds only the exposed identifier and the list of sites where it appeared. No corresponding passwords are stored alongside those email addresses.</p>
+<p>Pwned Passwords operates as a separate service that stores SHA-1 hashes of previously exposed passwords with no personally identifiable information attached. To protect the secret you are testing, the tool uses a k-anonymity model: your browser hashes the password locally, sends only the first five characters of the SHA-1 hash to the API, receives a list of matching suffixes, and performs the full comparison on your device. Because the full hash never leaves your side, checking both an email and a password does not hand anyone a usable credential pair.</p>
+<p>A clean lookup also differs from a failed lookup or a verdict on password strength. If Pwned Passwords returns <em>"Good news - no pwnage found!"</em>, it means only that the password is not indexed on the site—not that the password is strong. By contrast, a message such as <em>"We couldn't check this password right now. Please try again."</em> indicates the check never completed. Even when a password clears a public breach corpus, NIST Special Publication 800-63B requires verifiers handling password creation or changes to compare the entire prospective secret against a broader blocklist covering dictionary words, service or username derivatives, and known compromised passwords.</p>
+<h2>Why Did My Email Show No Breaches? HIBP Coverage Limitations</h2>
+<p>If you have ever asked <strong>why did my email show no breaches</strong> despite suspicious activity or a vendor warning, the answer usually lies in <strong>HIBP coverage limitations</strong>. HIBP summarizes the boundary plainly: "Absence of evidence is not evidence of absence," because the platform holds only a small subset of all records breached over the years.</p>
+<h3>Unreleased, Undetected, and Regulator-Only Disclosures</h3>
+<p>Many compromises go undetected, and many known intrusions never result in a public release of stolen data. Aggregators can only index datasets they obtain, which leaves a wide gap between legal breach disclosures and searchable leak databases.</p>
+<p>Under California Civil Code sections 1798.29(a) and 1798.82(a), state or local agencies and businesses must notify California residents when unencrypted personal information is acquired—or reasonably believed to have been acquired—by an unauthorized person. When a breach notification goes to more than 500 California residents, the organization must also submit a sample notice to the California Attorney General, where it is published on a searchable state repository. Notably, the notifying entity is not always the organization that suffered the intrusion; a bank, for instance, may notify cardholders about a payment breach that occurred at a merchant. Incidents logged in regulatory filings frequently never appear on public leak forums or in email-lookup tools.</p>
+<h3>Sensitive, Retired, and Opted-Out Breaches</h3>
+<p>Even when HIBP has ingested a dataset, an anonymous search can still return zero hits. HIBP classifies 91 datasets—including Ashley Madison and Adult FriendFinder—as "sensitive breaches" because public association with those sites could adversely affect members. Sensitive breaches are excluded from public search and become visible only after the verified owner of the email address signs in to the HIBP dashboard and confirms receipt of a verification message.</p>
+<p>Records can also vanish after they were once searchable. An email address disappears from public results if the owner opts out, or if HIBP permanently removes the dataset as a "retired breach"—a rare step taken when the data is not being traded or redistributed elsewhere on the web, currently applying to Ticketek and VTech.</p>
+<h3>Verification Lag, Hoaxes, and Stealer Logs</h3>
+<p>New breaches do not appear instantaneously. Before indexing a dataset, HIBP balances early visibility against due diligence to filter out hoaxes by checking five criteria: whether the impacted service publicly acknowledged the breach, whether the data already turns up in a Google search, whether the file structure matches a real breach, whether attackers provided evidence of the attack vector, and whether the attackers have a track record of genuine releases or falsified claims. Datasets whose legitimacy cannot be established beyond reasonable doubt may still be loaded as "unverified" or "fabricated" if they contain real personal data, but that review cycle creates natural lag.</p>
+<p>Furthermore, not every account compromise stems from a server-side database dump. HIBP also ingests "malware" breaches—such as Emotet data provided by the US FBI and Dutch NHTCU in April 2021—and indexes "stealer logs" captured by malware running on infected machines. Stealer logs record email addresses, passwords, and the login domains where they were entered, and are searchable through HIBP's notification service and dedicated API rather than just standard public breach tables.</p>
+<h3>Aliases and Transient Pastes</h3>
+<p>Searching a single primary address can also miss exposure on secondary accounts or "plus-aliased" addresses such as <code>test+netflix@example.com</code>. Plus aliasing appears in roughly 0.03% of addresses loaded into HIBP and is not automatically folded into searches for the base address. Pastes—dumps posted to public text-sharing sites like Pastebin—carry a different limitation: HIBP indexes new pastes within about 40 seconds and stores the email addresses alongside basic metadata, but if the paste is deleted at the source, the original content can no longer be viewed.</p>
+<h2>When Data Breach Check No Results Conflicts With a Breach Notice</h2>
+<p>Seeing <strong>data breach check no results</strong> right after receiving a breach notification email or letter creates an immediate contradiction. Either the notice is genuine and reflects a private, newly disclosed, or regulator-only incident, or the message itself is a phishing lure exploiting breach anxiety. Before clicking any links or dismissing the warning, practitioners and users need to <strong>verify breach notice authenticity</strong> through independent channels rather than trusting either the message or a single clean lookup.</p>
 
-<h2>Read the result before taking action</h2>
-<div class="kit-pair">
-  <div><p><strong>No match in checked sources</strong></p><p>Example · 3 of 3 completed</p><p>All three returned zero matches. Other datasets and newly reported incidents could still contain the address.</p></div>
-  <div><p><strong>Breach check incomplete</strong></p><p>Example · 1 of 3 completed</p><p>One returned zero matches. Two could not answer. Retry later and keep any verified notice.</p></div>
-</div>
-<p>Compare the <a href="/guides/check-email-data-breach.html#observed-demo">recorded check with partial coverage</a> or <a href="/guides/check-email-data-breach.html#email-check">check your email again</a>.</p>
-<p>Separate a verified negative lookup from an incomplete check or a direct company disclosure before deciding whether your account is safe.</p>
-<table><thead><tr><th>Outcome</th><th>Useful interpretation</th><th>Next step</th></tr></thead><tbody><tr><td>Published breach match</td><td>A provider associates the queried identifier with a known record</td><td>Read the incident and exposed fields</td></tr><tr><td>Completed check, no match</td><td>No match in the checked source at this time</td><td>Retain the date and source coverage</td></tr><tr><td>Unavailable or blocked</td><td>The check did not establish an answer</td><td>Retry later or consult the provider</td></tr><tr><td>Company notification, no searchable match</td><td>The notice and searchable catalogue cover different evidence</td><td>Follow the verified notice</td></tr></tbody></table>
+<h3>Step-by-Step Verification Workflow</h3>
+<p>Start by confirming that your lookup actually finished. On Pwned Passwords, an error such as <em>"We couldn't check this password right now. Please try again."</em> means the check failed, whereas <em>"Good news - no pwnage found!"</em> confirms a completed query against the site's current index.</p>
+<p>Next, <strong>verify breach notice authenticity</strong> outside the message itself. Never click links or call numbers inside an unexpected alert; instead, navigate manually to the organization's official website or check public regulatory logs. If the incident affects California residents, search the California Attorney General's Data Security Breach list by organization name or breach date range, or download the full CSV export. Clicking an organization's entry opens the <em>"Sample Notification"</em> filed under California Civil Code sections 1798.29(a) or 1798.82(a) when more than 500 residents are notified.</p>
+<p>If you are checking whether a Have I Been Pwned alert is genuine, remember that all official HIBP messages are sent from <code>noreply@haveibeenpwned.com</code>. For federal resources, confirm the address ends in <code>.gov</code> and loads over <code>https://</code> with a locked padlock before entering any personal details.</p>
+<p>Finally, test the password you use on that account—not just your email address—using Pwned Passwords. Because the service uses k-anonymity, your browser hashes the password locally, sends only the first five characters of the SHA-1 hash, and compares the returned suffixes on your device. Practitioners who want zero network exposure can run the same check locally via the HIBP CLI or the standalone Pwned Passwords Downloader.</p>
+<h2>Common Pitfalls and False-Positive Traps</h2>
+<p>Even experienced analysts misread a <strong>data breach check no results</strong> screen when they confuse what a tool measures with what it guarantees.</p>
+<h3>Treating "No Pwnage Found" as Proof of Strength</h3>
+<p>A clean result in Pwned Passwords means only that the password is not indexed on that site—not that it is a good password. Attackers routinely exploit predictable password patterns when users tweak an existing passphrase across different sites. A short or dictionary-based password can pass a public breach lookup and still fail basic security checks.</p>
+<h3>Falling for Imposter and Breach-Anxiety Lures</h3>
+<p>Scammers exploit breach headlines by impersonating trusted institutions and government agencies. The Federal Trade Commission warns that imposters contact people claiming someone used their personal information to open accounts or commit fraud. The real FTC will never threaten you, demand that you transfer money to "protect it," or tell you to withdraw cash or buy gold for someone.</p>
+<h3>Misreading Who Was Breached or Why Records Vanish</h3>
+<p>In regulatory repositories such as the California Attorney General's list, the organization that mailed the notice is not always the entity that suffered the intrusion; for example, a bank may notify customers about a payment card breach that happened at a merchant. On the flip side, some users assume changing a password erases their email from HIBP. In reality, an email's appearance in a breach is an immutable historical fact that stays listed unless the owner uses the opt-out feature.</p>
+<h2>Concrete Cleanup and Mitigation Actions</h2>
+<p>When a legitimate notice, suspicious account behavior, or exposed password surfaces despite <strong>HIBP coverage limitations</strong>, move directly to containment.</p>
+<h3>Eliminate Password Reuse and Rotate Credentials</h3>
+<p>Reused passwords turn a single leak into a multi-account compromise through automated credential stuffing. If Pwned Passwords flags a credential—or if you suspect exposure—change it immediately on every service where it was used and replace it with a unique password stored in a password manager. Keep in mind that HIBP's notification service stores only your email address, subscription date, and a random verification token, so signing up for alerts does not expose your credentials.</p>
+<h3>Upgrade to Phishing-Resistant Multi-Factor Authentication</h3>
+<p>Not all multi-factor authentication (MFA) holds up equally against targeted attacks. Under NIST Special Publication 800-63B, one-time passwords (OTPs) are not phishing-resistant, and public switched telephone network (PSTN) out-of-band verification—such as SMS or voice calls—is classified as a restricted authenticator. At Authentication Assurance Level 2 (AAL2), applications must offer a phishing-resistant option, and at AAL3, phishing resistance is mandatory via multi-factor or single-factor cryptographic authenticators. Methods using channel binding or verifier name binding prevent an impostor site from relaying your authentication session.</p>
+<p>If an authenticator or device may have been compromised, revoke it promptly—NIST notes that failing to invalidate a compromised authenticator carries greater risk than revoking one by mistake. Review your account recovery settings as well: at AAL2, recovery should require two independent methods, one recovery code plus a bound factor, or repeated identity proofing, with short expiration windows on issued codes (at most 10 minutes for text or voice and 24 hours for email).</p>
+<h3>Build a Formal Recovery Plan for Exposed Identity Data</h3>
+<p>If a breach exposed government identification numbers, tax records, or financial accounts rather than just a login, password rotation alone is not enough. Use <code>IdentityTheft.gov</code>, the federal government's one-stop recovery resource, to answer questions about what was taken and generate an FTC Identity Theft Report alongside a tailored checklist and sample letters. The FTC enters those reports into Consumer Sentinel for civil and criminal law enforcement. Always report accurately, as knowingly filing a false identity theft report with the FTC is illegal and punishable by fine, imprisonment, or both.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the actual no breach found meaning in an email lookup?</h3>
+<p>The <strong>no breach found meaning</strong> is narrow: your queried address did not match any record in that specific service's indexed public datasets at the time of the check. It does not rule out private disclosures, regulator-only filings, verification lag, sensitive breaches hidden from anonymous search, or device-level malware.</p>
+<h3>Why did my email show no breaches even though I received a breach letter?</h3>
+<p>If you are wondering <strong>why did my email show no breaches</strong> after receiving an official letter, the organization may have notified customers and regulators—such as the California Attorney General—without the stolen dataset ever leaking publicly. Always verify the notice independently on the company's official domain or state breach portal before taking action.</p>
+<h3>How can I check my password safely without exposing it?</h3>
+<p>Use Pwned Passwords, which protects your input through k-anonymity. Your device hashes the password locally, sends only the first five characters of the SHA-1 hash to the API, and checks the returned suffixes offline, ensuring neither the password nor its full hash ever leaves your computer.</p>
 
-<h2>Why a real notification may not appear in search</h2>
-<p>A catalogue can only expose records available to that service. Some incidents are not published there; some records use another address; some involve information that is not searchable by email. The <a href="https://haveibeenpwned.com/FAQs" target="_blank" rel="noopener noreferrer">Have I Been Pwned FAQ</a> (checked 28 Nov 2026) explains coverage limits, sensitive breaches, and why certain compromises are never loaded into public search.</p>
-<p>Several routine gaps explain a clean check alongside a real exposure:</p>
+<h2 id="sources">Sources and further reading</h2>
 <ul>
-  <li><strong>Unpublished or private incidents:</strong> Targeted compromises, insider thefts, and ransomware extortion datasets that are never released publicly will not appear in breach aggregators.</li>
-  <li><strong>Alias and legacy-address mismatch:</strong> Older signups often sit under a work email, university address, plus-addressed alias (<code>name+shop@domain</code>), or retired ISP mailbox rather than your current primary inbox.</li>
-  <li><strong>Non-email identifiers:</strong> Breaches of medical records, payment processors, or telecom accounts may expose a phone number, customer ID, or postal address without indexing an email field.</li>
-  <li><strong>Catalogue ingestion lag:</strong> A vendor may notify customers or file with a regulator weeks before a dataset is verified and added to searchable indices.</li>
+  <li><a href="https://haveibeenpwned.com/FAQs" rel="noopener noreferrer">Have I Been Pwned: Have I Been Pwned FAQs</a></li>
+  <li><a href="https://haveibeenpwned.com/Passwords" rel="noopener noreferrer">Have I Been Pwned: Pwned Passwords</a></li>
+  <li><a href="https://oag.ca.gov/privacy/databreach/list" rel="noopener noreferrer">California Department of Justice: California Attorney General Data Breach List</a></li>
+  <li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="noopener noreferrer">NIST: NIST SP 800-63B</a></li>
+  <li><a href="https://www.identitytheft.gov/" rel="noopener noreferrer">Federal Trade Commission (FTC): IdentityTheft.gov</a></li>
 </ul>
-<p>Use addresses you own and know you used. Do not guess other people's addresses or upload private correspondence to make a check more complete.</p>
 
-<h2>Keep three questions separate</h2>
-<p>Was my identifier in a published breach? Does someone currently have access to my account? Is a public profile mine? These require different evidence. A breach match does not establish a current login, a username match does not establish account ownership, and an unfamiliar session in your account settings is a reason to investigate even if your breach check is clean.</p>
-<p>If your concern is that someone can see your email address on the open web, use the <a href="/digital-footprint-checker.html#where-is-my-email-exposed">public email exposure walkthrough</a> to check the original page and decide which removal request fits.</p>
-
-<h2>Concrete verification steps after a clean breach check</h2>
-<p>If you received a suspicious login alert, a phishing email referencing real personal details, or a vendor breach letter despite a clean search, run four direct checks you control:</p>
-<ol>
-  <li><strong>Check password exposure independently via k-anonymity:</strong> Test reused passwords locally through <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer">Pwned Passwords</a> (checked 28 Nov 2026) or MyRecon's browser-side password checker, which sends only a 5-character SHA-1 prefix. Follow <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener noreferrer">NIST SP 800-63B</a> (checked 28 Nov 2026) by replacing any known-breached password immediately.</li>
-  <li><strong>Inspect active sessions and forwarding rules:</strong> Open your email provider's security log directly (never via links in an alert), sign out unknown devices, and check inbox filters or auto-forwarding rules that attackers use to hide password resets.</li>
-  <li><strong>Verify vendor notices through official channels:</strong> Open the company’s security page directly or consult a regulator’s notice archive such as the <a href="https://oag.ca.gov/privacy/databreach/list" target="_blank" rel="noopener noreferrer">California Attorney General data breach search</a> (checked 28 Nov 2026). If the sender is unfamiliar, <a href="/guides/read-a-breach-notification.html#unfamiliar-company-breach-notice">check which service used that vendor</a>.</li>
-  <li><strong>Harden recovery and fraud defences:</strong> Enable app-based or hardware-key MFA per <a href="https://www.cisa.gov/secure-our-world/turn-mfa" target="_blank" rel="noopener noreferrer">CISA MFA guidance</a> (checked 28 Nov 2026). If financial or government ID data was disclosed in a vendor letter, use the step-by-step recovery checklist at <a href="https://www.identitytheft.gov/" target="_blank" rel="noopener noreferrer">IdentityTheft.gov</a> (checked 28 Nov 2026).</li>
-</ol>
-
-<h2>A repeatable review record</h2>
-<p>Keep a small private note with the source, date, outcome and next action. Avoid saving leaked data, screenshots of unrelated people or full notification letters in public issue trackers. A useful entry reads “completed source check, no match, checked 28 Nov 2026; company notice reviewed separately.” It records what was verified without overstating safety.</p>
-<p>Review unexpected security messages through the official service, update reused passwords through its own settings and inspect recovery options when appropriate. If a provider check failed, preserve that status until a later successful check resolves it. A green card should never hide a network failure.</p>
-<p>Use the <a href="/guides/check-email-data-breach.html">email breach guide</a>, <a href="/blog/breach-date-vs-disclosure-date.html">breach timeline guide</a>, <a href="/guides/verify-osint-account-matches.html">account evidence guide</a>, and our <a href="/about.html#editorial-method">editorial method</a> for the next step. External sources checked <time datetime="2026-11-28">28 Nov 2026</time>.</p>
+<p>Check whether an email address appears in documented incidents with the <a href="/reverse-email-lookup.html">MyRecon reverse email lookup and breach checker</a>, or review your broader exposure in the <a href="/digital-footprint-checker.html">digital footprint checker</a>.</p>

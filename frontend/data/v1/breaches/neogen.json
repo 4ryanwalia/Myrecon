@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -53,12 +53,13 @@
         "The reported exposed data includes Email addresses, Employers, Job titles, Names, Phone numbers, Physical addresses, Salutations."
       ],
       "editorial": [
-        "This is one of a run of entries in the archive with the same shape: a ShinyHunters \"pay or leak\" demand, followed by publication of what is mostly corporate contact data. Neogen's set is mailing lists, employee records and business contacts, so most people in it are not customers in the consumer sense.",
-        "They are buyers, suppliers, lab staff and people who once filled in a form. Contact records sound harmless until you look at what they combine: name, salutation, employer, job title, direct phone number and work address. That is the exact kit needed for a convincing business email compromise.",
-        "An invoice that appears to come from a real supplier, addressed to the right person by title, and followed up by a phone call to their actual desk number is far more persuasive than a generic phishing email. If your work address is in this set, the people to warn are colleagues in accounts payable.",
-        "Any request to change a supplier's bank details, especially one that arrives with urgency, should be confirmed by calling a number you already had on file, not one in the message. Neogen works in food safety and animal health, so the business contacts in this file sit in supply chains that run on trust and paperwork: laboratories, farms, food manufacturers and distributors.",
-        "A fake certificate request, a fake test-kit order or a fake change to a recall notice would reach people who handle exactly those documents every week, and the leaked job titles make it easy to send each message to the right desk. Salutations appear in the field list too, which is a small but telling detail.",
-        "A message that addresses someone as \"Dr.\" or by their correct title reads as if it came from someone who knows them, and formality is one of the cues people use to judge whether an email is genuine. Teams in this file can blunt that by agreeing that urgent document or payment requests, however correctly addressed, are confirmed by phone before anyone acts on them."
+        "In late August 2026, U.S. food and animal safety biotechnology company Neogen Corporation was targeted in a pay-or-leak cyber extortion campaign by ShinyHunters. After an extortion deadline expired without payment, ShinyHunters publicly distributed the stolen corporate records. On October 9, 2026, Have I Been Pwned (HIBP) verified and indexed the dataset, confirming 435,963 unique email addresses with an incident date of August 29, 2026.",
+        "According to HIBP and threat intelligence monitors, the exposed records consisted predominantly of corporate contacts, marketing mailing lists, employee directories, and business leads. Exposed data classes included email addresses, names, salutations, employers, job titles, phone numbers, and physical addresses, with no passwords or payment card details reported. Neogen has not published a detailed forensic report confirming the exact intrusion vector.",
+        "However, threat intelligence firm SOCRadar observed pre-attack credential telemetry showing compromised Neogen corporate logins, including an employee Okta Single Sign-On (SSO) credential and external customer portal accounts surfaced via infostealer logs between June and August 2026.",
+        "Although it remains unconfirmed whether ShinyHunters used those exact infostealer credentials or separate social engineering tactics, the exposed data profile points to corporate CRM, marketing, and identity-linked contact databases rather than laboratory production systems. The motive was direct financial extortion. On August 30, 2026, ShinyHunters listed Neogen on its dark-web extortion portal with a short ultimatum expiring September 1, 2026.",
+        "This followed ShinyHunters' high-volume August 2026 campaign targeting mid-market and enterprise firms with exposed cloud applications to extract ransom payments under threat of immediate publication. After September 1 passed without an apparent payout, ShinyHunters released the data publicly, leading to broader circulation and HIBP ingestion on October 9, 2026 under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/Neogen).",
+        "While Neogen did not issue a prominent public post-mortem or immediate regulatory notice, consumer and employee litigation firms opened breach inquiries.",
+        "Security analysts warned that B2B supplier contacts holding salutations, job titles, employers, physical work addresses, and direct desk numbers face heightened risk of targeted business email compromise (BEC), fake vendor invoice changes, and laboratory compliance or product-recall phishing, advising accounts payable teams to verify bank-detail changes through pre-established phone numbers and flag tailored social engineering to IT security teams."
       ]
     },
     "check_targets": [

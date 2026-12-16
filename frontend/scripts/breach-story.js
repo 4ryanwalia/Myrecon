@@ -64,6 +64,7 @@ const caseNames = {
   'optus-2022': ['Optus'], 'latitude-financial-2023': ['LatitudeFinancial'],
   'twitter-2022': ['Twitter200M'], 'att-2024': ['ATT'], 'star-health-2024': ['StarHealth'],
   'air-india-2021': ['AirIndia'], 'mobikwik-2021': ['MobiKwik'], 'vtech-2015': ['VTech'],
+  'national-public-data-2024': ['NationalPublicData'],
 };
 function caseTargets(c) {
   return (caseNames[c.slug] || []).map(name => ({ name, breach_date: c.sortDate, match_year: true }));

@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -55,14 +55,14 @@
         "The reported exposed data includes Email addresses, Employers, Job titles, Names, Phone numbers, Physical addresses, Salutations, Support tickets."
       ],
       "editorial": [
-        "The distinction in this record is between professional contact information and an assumption about medical records. Have I Been Pwned's description says the addresses belonged predominantly to healthcare professionals, staff and leads. Its listed fields include employers, job titles and support tickets.",
-        "That does not establish that patient histories or clinical records were exposed, and this entry should not be read as making that additional claim. Support-ticket context can make a fraudulent follow-up more convincing than a generic message. A sender may mention a product, workplace or earlier enquiry and ask the recipient to open an attachment or change payment instructions.",
-        "This is a plausible risk from the listed fields, not evidence that such a campaign has been observed in this incident. Verify an unexpected request using a contact route you already know rather than the number or link inside the message.",
-        "For an organization, the useful response is to identify which business addresses and support interactions are affected, inform the appropriate internal security contact, and preserve suspicious messages through the normal reporting process. Do not circulate the leaked dataset to colleagues to look for their names.",
-        "A breach entry does not establish that your current account is compromised or that the affected service has reset its access controls. The source describes an extortion campaign and publication of allegedly obtained data. It does not document the exact intrusion path.",
-        "Keep that unknown separate from the published contact-data description; guessing an unpatched system or stolen credential would add a causal story the available record does not support. The record says the addresses belong predominantly to healthcare professionals, Medela staff and leads, and the field list includes salutations, employers and job titles.",
-        "For a medical device company, that profile is likely to include clinicians, clinic purchasers and distributors, people who receive product updates, training invitations and order confirmations as a normal part of their work. Those are the message types most worth checking twice. HIBP flags this entry as sensitive, which means it is only shown to someone who verifies ownership of an address.",
-        "If you are responsible for a clinic or a purchasing team and want to know whether staff are included, the domain search for your organisation's email domain is the route that respects that restriction, and it avoids circulating copies of the dataset internally."
+        "In September 2026, Swiss medical device manufacturer Medela, known globally for hospital vacuum technology and maternity care products, was targeted in a pay-or-leak cyber extortion campaign by ShinyHunters. After Medela did not pay a ransom demand, ShinyHunters publicly released the stolen archive.",
+        "Have I Been Pwned (HIBP) verified and loaded the dataset on September 30, 2026, recording 423,947 unique email addresses with an incident date of September 7, 2026. According to HIBP, the exposed addresses belonged predominantly to healthcare professionals, Medela staff, and business leads rather than clinical patient charts.",
+        "Leaked data classes included email addresses, names, salutations, employers, job titles, phone numbers, physical addresses, and associated customer support tickets. No passwords or payment card details were reported, though HIBP classified Medela as a sensitive breach because of healthcare workplace and support context. The exact technical entry point has not been publicly confirmed by Medela or independent forensic investigators.",
+        "Neither Medela nor ShinyHunters released a verified technical breakdown explaining whether the attackers exploited a misconfigured cloud CRM, compromised a third-party vendor integration, or used phished employee credentials. However, the exposed schema, combining salutations, employers, sales leads, and support tickets, matches standard corporate CRM and customer-service helpdesk repositories rather than hospital clinical databases. ShinyHunters' motive was rapid financial extortion.",
+        "On September 7, 2026, the collective listed Medela on its dark-web extortion site with a brief ultimatum expiring on September 8, 2026. This fit ShinyHunters' broader late-summer 2026 campaign of targeting corporate cloud repositories and demanding quick payouts under threat of immediate publication.",
+        "After the September 8 deadline lapsed without payment, ShinyHunters published the data online, prompting coverage from threat intelligence monitors including SOCRadar and Breachsense.",
+        "HIBP added the 423,947 unique email addresses under sensitive breach protections and CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/Medela) on September 30, 2026, ensuring public searches cannot be used to look up individual clinicians or staff, while allowing verified domain administrators and NotifyMe subscribers to check exposure safely.",
+        "Analysts warned that support ticket context combined with exact job titles, employers, and salutations enables highly plausible B2B invoice fraud, fake supplier bank-change requests, and device-recall or training-session phishing targeting clinics, clinicians, and hospital purchasing teams, making independent vendor callback verification and IT reporting essential."
       ]
     },
     "check_targets": [

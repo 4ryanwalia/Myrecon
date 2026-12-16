@@ -1,10 +1,10 @@
 <!--
 {
   "headline": "MOVEit, 2023: one file transfer product, 2,700 organisations",
-  "seoTitle": "MOVEit Breach 2023: One Bug, Thousands of Victims",
+  "seoTitle": "MOVEit Breach 2023: One Bug, Thousands of Victims | MyRecon",
   "subject": "MOVEit Transfer mass exploitation",
   "kicker": "2023 · Supply chain",
-  "description": "A zero-day in a file transfer product let one criminal group steal data from thousands of organisations over a single weekend, most of which had never heard of it.",
+  "description": "A zero-day SQL injection flaw (CVE-2023-34362) in MOVEit Transfer let Cl0p steal data from 2,700+ organisations and 93 million people in May 2023.",
   "cardBlurb": "The clearest example of supply-chain leverage: attack the software everyone uses to move sensitive files, and you attack everyone at once.",
   "records": "over 2,700 organisations; more than 90 million individuals",
   "peopleCount": 90000000,
@@ -13,81 +13,144 @@
   "vector": "A SQL injection zero-day (CVE-2023-34362) in Progress MOVEit Transfer",
   "actor": "The Cl0p ransomware group",
   "cost": "Estimated in the billions across all victims; a US reward of up to $10 million was offered for information",
-  "exposed": ["Names", "Addresses", "Dates of birth", "Social Security and national ID numbers", "Payroll and pension data", "Health data, depending on the victim organisation"],
+  "exposed": [
+    "Names",
+    "Addresses",
+    "Dates of birth",
+    "Social Security and national ID numbers",
+    "Payroll and pension data",
+    "Health data, depending on the victim organisation"
+  ],
   "sortDate": "2023-05-31",
   "published": "2026-09-14",
-  "updated": "2026-09-14",
-  "related": ["change-healthcare-2024", "snowflake-2024", "target-2013"],
+  "updated": "2026-12-16",
+  "related": [
+    "change-healthcare-2024",
+    "snowflake-2024",
+    "target-2013"
+  ],
   "faq": [
-    { "q": "What is MOVEit and why did so many organisations use it?", "a": "MOVEit Transfer is managed file transfer software: the tool an organisation uses to move large, sensitive files to partners with an audit trail, payroll to a bureau, claims to an insurer, records to a government agency. It is used precisely because the files are sensitive, which is what made compromising it so effective." },
-    { "q": "How did the attack work?", "a": "A previously unknown SQL injection flaw in the MOVEit web interface, tracked as CVE-2023-34362, allowed unauthenticated attackers to run database commands and deploy a web shell. From there they listed and downloaded whatever the instance held. Exploitation began over a holiday weekend, when fewer defenders were watching." },
-    { "q": "Why were people affected who had never used MOVEit?", "a": "Because their employer, pension provider, insurer or government agency used it, or used a supplier that did. The British Broadcasting Corporation, British Airways and Boots employees were exposed through a payroll provider. Millions of US drivers were exposed through state motor vehicle agencies. You cannot opt out of software you were never told about." },
-    { "q": "Was this ransomware?", "a": "Not in the encrypting sense. Cl0p did not lock systems, it stole data and demanded payment to keep it unpublished, listing non-paying victims on its leak site. That shift from encryption to pure extortion has continued, because stealing is faster, quieter and harder to recover from with backups." }
+    {
+      "q": "What is MOVEit and why did so many organisations use it?",
+      "a": "MOVEit Transfer is managed file transfer software: the tool an organisation uses to move large, sensitive files to partners with an audit trail, payroll to a bureau, claims to an insurer, records to a government agency. It is used precisely because the files are sensitive, which is what made compromising it so effective."
+    },
+    {
+      "q": "How did the attack work?",
+      "a": "A previously unknown SQL injection flaw in the MOVEit web interface, tracked as CVE-2023-34362, allowed unauthenticated attackers to run database commands and deploy a web shell. From there they listed and downloaded whatever the instance held. Exploitation began over a holiday weekend, when fewer defenders were watching."
+    },
+    {
+      "q": "Why were people affected who had never used MOVEit?",
+      "a": "Because their employer, pension provider, insurer or government agency used it, or used a supplier that did. The British Broadcasting Corporation, British Airways and Boots employees were exposed through a payroll provider. Millions of US drivers were exposed through state motor vehicle agencies. You cannot opt out of software you were never told about."
+    },
+    {
+      "q": "Was this ransomware?",
+      "a": "Not in the encrypting sense. Cl0p did not lock systems, it stole data and demanded payment to keep it unpublished, listing non-paying victims on its leak site. That shift from encryption to pure extortion has continued, because stealing is faster, quieter and harder to recover from with backups."
+    }
   ],
   "sources": [
-    { "label": "Progress Software security advisories for MOVEit Transfer, May–June 2023" },
-    { "label": "CISA and FBI joint advisory AA23-158A on Cl0p exploitation of MOVEit", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a" },
-    { "label": "US Department of State, Rewards for Justice, Cl0p reward announcement, June 2023" },
-    { "label": "Emsisoft, running tally of MOVEit victims and affected individuals, 2023–2024" }
+    {
+      "label": "CISA & FBI Joint Cybersecurity Advisory AA23-158A",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "CVE-2023-34362 official CVE entry",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2023-34362",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "Palo Alto Networks Unit 42 threat brief on CVE-2023-34362",
+      "url": "https://unit42.paloaltonetworks.com/threat-brief-moveit-cve-2023-34362/",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "Emsisoft supply-chain analysis on MOVEit victims",
+      "url": "https://www.emsisoft.com/en/blog/47733/inside-supply-chain-attacks/",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "BleepingComputer, \"SEC ends probe into MOVEit attacks impacting 95 million people\"",
+      "url": "https://www.bleepingcomputer.com/news/security/sec-ends-probe-into-moveit-attacks-impacting-95-million-people/",
+      "note": "Primary or investigative reporting on the incident."
+    }
+  ],
+  "motive": "Pure data-theft extortion without encryption: Cl0p exploited CVE-2023-34362 to steal files from 2,700+ organisations and demand multi-million-dollar ransoms.",
+  "keywords": [
+    "MOVEit data breach 2023",
+    "CVE-2023-34362 MOVEit",
+    "Cl0p MOVEit attack",
+    "LEMURLOOT web shell",
+    "MOVEit 95 million victims"
   ]
 }
 -->
-<p class="lead">Over the US Memorial Day weekend in 2023, one criminal group stole data from thousands of organisations simultaneously. They did not attack those organisations. They attacked a single piece of software that all of them used to move sensitive files, and let the product's own customer base do the rest.</p>
+<p>Over the 2023 U.S. Memorial Day holiday weekend, a single zero-day flaw in Progress Software’s MOVEit Transfer application turned a routine enterprise file-sharing tool into the vehicle for the <strong>MOVEit data breach 2023</strong>, compromising more than 2,770 organizations worldwide. Rather than locking networks with encryption ransomware, the Russian-speaking Cl0p extortion group automated mass data theft across internet-facing servers, exposing personal records on roughly 93 to 95 million individuals—a figure widely cited in coverage of the <strong>MOVEit 95 million victims</strong>.</p>
+<p>The <strong>Cl0p MOVEit attack</strong> swept across banks, insurers, payroll bureaux, pension administrators, airlines, universities, healthcare providers, and government agencies, as well as downstream entities that had never purchased MOVEit directly. At the center of the compromise was <strong>CVE-2023-34362 MOVEit</strong>, an unauthenticated SQL injection vulnerability in the software’s web interface that let attackers bypass authentication, manipulate underlying databases, and plant a custom ASP.NET backdoor known as the <strong>LEMURLOOT web shell</strong>.</p>
+<h2>Timeline of intrusion and discovery</h2>
+<h3>Pre-exploitation probing and the Memorial Day window</h3>
+<p>Forensic tracking indicates the threat actor, tracked as Cl0p (also known as TA505 or Lace Tempest), conducted earlier test probing in 2021 and 2022 before weaponizing the flaw at internet scale. On <strong>May 27, 2023</strong>—during the U.S. Memorial Day weekend, when security operations staffing is thinnest—Cl0p launched automated mass exploitation of CVE-2023-34362. Both Unit 42 Incident Response and Mandiant independently confirmed that the earliest forensic evidence of exploitation and web shell deployment in victim environments dates to May 27.</p>
+<p>Because organizations routinely expose MOVEit Transfer directly to the public internet over HTTPS so external partners can upload files, attackers scanned internet-facing IP space within hours and deployed web shells across thousands of servers before a patch existed. Palo Alto Networks Xpanse telemetry identified at least <strong>2,674 exposed MOVEit servers</strong> accepting HTTP or HTTPS traffic, excluding Progress Software’s hosted MOVEit Cloud environment.</p>
+<h3>Disclosure, emergency patches, and follow-on flaws</h3>
+<p>On <strong>May 31, 2023</strong>, Progress Software publicly disclosed the critical SQL injection vulnerability and released emergency patches, while CISA and the FBI issued Joint Cybersecurity Advisory AA23-158A. MITRE formally published the CVE-2023-34362 record on <strong>June 2, 2023</strong>.</p>
+<p>The initial fix did not end the patching cycle for defenders. Progress Software alerted customers to two additional critical SQL injection vulnerabilities—<strong>CVE-2023-35036</strong> on June 9 and <strong>CVE-2023-35708</strong> on June 15. On June 15, Progress Software took HTTPS traffic offline for MOVEit Cloud and urged on-premises MOVEit Transfer customers to disable their own HTTP and HTTPS traffic until patches could be built and tested. By mid-June 2023, Cl0p began naming non-paying victims on its Tor leak site to demand multi-million-dollar ransoms.</p>
+<p>On <strong>July 6 and July 7, 2023</strong>, Progress Software issued a service pack addressing three more researcher-reported flaws: <strong>CVE-2023-36934</strong> (critical unauthenticated SQL injection), <strong>CVE-2023-36932</strong> (high-severity authenticated SQL injection), and <strong>CVE-2023-36933</strong> (high-severity unhandled exception). Unit 42 noted there was no evidence those three July flaws were being exploited in the wild. However, once technical analysis of a patch diff became public around July 11, 2023, exploit traffic surged, reaching a peak of 1,639 observed attack events on July 29.</p>
+<p>Regulatory and legal scrutiny followed. Progress Software received a U.S. Securities and Exchange Commission (SEC) subpoena on October 2, 2023, as part of a fact-finding inquiry. In an August 2024 Form 8-K filing, Progress Software disclosed that the SEC’s Division of Enforcement closed its investigation without recommending enforcement action. Even so, Progress Software and downstream contractors continued to face hundreds of class-action lawsuits consolidated in federal multidistrict litigation in Massachusetts.</p>
+<h2>How the breach happened</h2>
+<h3>Exact technical vector: from SQL injection to LEMURLOOT</h3>
+<p>CVE-2023-34362 affected all MOVEit Transfer versions prior to 2021.0.6 (13.0.6), 2021.1.4 (13.1.4), 2022.0.4 (14.0.4), 2022.1.5 (14.1.5), and 2023.0.1 (15.0.1), including older unsupported releases such as 2020.0 and 2019x, over both HTTP and HTTPS. Unit 42’s analysis traced the flaw to a failure to sanitize input data in the <code>/moveitsapi/moveitisapi.dll</code> component, which handles MOVEit API file-transfer functions.</p>
+<p>In normal operation, a guest user registers through <code>/human.aspx</code> by submitting sender and recipient email addresses, then gets redirected to <code>/guestaccess.aspx</code> to generate an email template for sending data packages. Attackers subverted this workflow by sending requests to <code>/moveitsapi/moveitisapi.dll</code> with the HTTP parameter <code>action=m2</code> alongside the request headers <code>x-silock-transaction: folder_add_by_path</code> and <code>x-silock-transaction: session_setrvars</code>. Manipulating those session variables allowed an unauthenticated attacker to inject SQL characters into the recipient email address field.</p>
+<p>Depending on whether the server ran MySQL, Microsoft SQL Server, or Azure SQL, the SQL injection allowed attackers to infer database structure, alter or delete database records, elevate privileges, bypass authentication, create privileged sessions, and steal Azure system settings, keys, and containers. Attackers chained that access to upload the custom ASP.NET <strong>LEMURLOOT web shell</strong>, disguised as <code>human2.aspx</code>. Once active, LEMURLOOT enumerated local directories and connected Azure Blob storage, read server configuration data, created or deleted MOVEit user accounts, exfiltrated stored file archives, and erased its traces.</p>
+<h3>Architectural and operational weaknesses</h3>
+<p>Two structural conditions amplified the breach. First, Managed File Transfer (MFT) platforms—MOVEit Transfer was developed by Ipswitch and acquired by Progress Software in 2019—exist to move bulk sensitive datasets between external partners with audit trails. Because external users must reach the portal over HTTPS, thousands of servers sat directly on the public internet, turning a single web-API flaw into an immediate, internet-wide target.</p>
+<p>Second, MFT servers concentrate third-party data in one place, creating a cascading supply-chain blast radius across organizations that never bought MOVEit. UK payroll processor Zellis exposed employee data for the BBC, British Airways, Boots, and Aer Lingus. Government benefits contractor Maximus and Pension Benefit Information (PBI) exposed millions of U.S. Medicare, CalPERS, and retirement beneficiaries. State motor vehicle agencies in Louisiana and Oregon lost millions of driver’s license files, while Shell, PwC, Ernst &amp; Young, the U.S. Department of Energy, and Johns Hopkins suffered direct or supplier exposures. By abandoning file encryption altogether, Cl0p avoided noisy endpoint disruption and backup-recovery triggers; many individual victims learned of the theft months later through breach-notification letters rather than system outages.</p>
+<h3>Verifiable source evidence and unconfirmed details</h3>
+<p>Digital forensics from multiple incident-response teams established concrete host-level indicators of compromise. Unit 42 researchers observed the <code>human2.aspx</code> web shell in <code>D:\MOVEitDMZ\wwwroot\human2.aspx</code> and precompiled.NET DLLs in <code>C:\Windows\Temp</code>, and published hunting queries targeting the MOVEit IIS worker process (<code>w3wp.exe</code>) writing <code>.aspx</code> files to disk or spawning suspicious child processes.</p>
+<p>Several figures and attributions remain either estimated or unconfirmed in the public record:</p>
+<ul>
+<li><strong>Web shell path variations:</strong> Unit 42 explicitly noted that the <code>D:\MOVEitDMZ\wwwroot\human2.aspx</code> directory it observed differed slightly from the path reported by Huntress.</li>
+<li><strong>Victim totals and ransom proceeds:</strong> Tracking by Emsisoft and BleepingComputer places the impact at over 2,770 organizations and roughly 93 to 95 million individuals, rather than a single audited global census, while Cl0p’s reported <strong>$75 million to $100 million</strong> in ransom earnings is a projection rather than confirmed receipts.</li>
+<li><strong>Attribution and state ties:</strong> Early assessments by Mandiant and Microsoft framed Cl0p’s responsibility as a likelihood while investigations were still unfolding. Whether Cl0p operated under foreign state direction also remains unconfirmed; the U.S. Department of State offered up to $10 million under its Rewards for Justice program for information linking the group to a foreign government.</li>
+</ul>
 
-<h2>What happened</h2>
+<h2>Why it happened and attacker motive</h2>
+<h3>Pure extortion economics over encryption</h3>
+<p>The <strong>Cl0p MOVEit attack</strong> was driven by financial extortion rather than network disruption or data destruction. Cl0p—a Russian-speaking ransomware group also tracked as TA505 and Lace Tempest—abandoned file encryption entirely during the May 2023 campaign. By skipping encryption payloads, the group avoided triggering noisy endpoint alarms or giving victims the option to simply restore operations from backups. Instead, attackers used the <strong>LEMURLOOT web shell</strong> to steal stored archives quietly and began listing non-paying organizations on their Tor leak site in mid-June 2023 to demand multi-million-dollar ransoms.</p>
+<p>That shift proved lucrative on paper. BleepingComputer reported that Cl0p was projected to earn between $75 million and $100 million in ransom payments from the campaign. The operation turned the <strong>MOVEit data breach 2023</strong> into the largest pure-extortion supply-chain cyberattack of the decade and cemented data-theft extortion—without encryption—as a dominant criminal business model.</p>
+<h3>The systemic logic of supply-chain targeting</h3>
+<p>Cl0p’s target selection reflected the basic math of supply-chain compromises: breaking into one widely used vendor product gives an attacker a foothold across thousands of downstream organizations at once. MOVEit Transfer, originally built by Ipswitch and acquired by Progress Software in 2019, was designed specifically to move bulk sensitive datasets—payroll files, pension records, healthcare claims, and driver’s license databases—between external partners with audit trails. Because those workflows required external users to reach the portal over HTTPS, thousands of servers sat exposed on the public internet, concentrating high-value third-party data behind a single software stack.</p>
+<p>Industry analysis in Emsisoft’s review of supply-chain breaches points to a deeper market incentive behind those exposures. Over the past two decades, software and cloud vendors have prioritized rapid feature delivery over Secure by Design development principles, because developer priorities follow customer spending. As Emsisoft’s Luke Connolly noted, purchasing agents rarely ask whether a vendor built its product using Secure by Design practices before signing a contract. When <strong>CVE-2023-34362 MOVEit</strong> surfaced as a zero-day SQL injection flaw, that structural trade-off left thousands of organizations—and downstream clients that never purchased MOVEit—exposed simultaneously.</p>
+<h3>Espionage questions and unconfirmed state ties</h3>
+<p>While supply-chain compromises are frequently used by intelligence services—such as the Salt Typhoon telecommunications campaign attributed to China or the SolarWinds Sunburst operation attributed to Russia’s SVR—no confirmed evidence in the public record links the MOVEit campaign to foreign state espionage. Early assessments by Mandiant and Microsoft attributed the exploitation to Cl0p as a likelihood while investigations were still underway. Whether Cl0p operated under foreign state direction remains unconfirmed; in response, the U.S. Department of State offered a reward of up to $10 million under its Rewards for Justice program for information linking the group to a foreign government.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Regulatory inquiries and the SEC's decision</h3>
+<p>Law enforcement and federal regulators moved quickly after Progress Software disclosed CVE-2023-34362 on May 31, 2023. CISA and the FBI published Joint Cybersecurity Advisory AA23-158A to warn defenders and share indicators of compromise. On the corporate oversight front, Progress Software received a subpoena from the U.S. Securities and Exchange Commission (SEC) on October 2, 2023, as part of a fact-finding inquiry seeking documents and information about the vulnerability and the company’s handling of the incident.</p>
+<p>Ten months later, the regulatory inquiry ended without penalties. In an August 2024 Form 8-K filing, Progress Software disclosed that the SEC’s Division of Enforcement had concluded its investigation and notified the company that it did not intend to recommend any enforcement action.</p>
+<h3>Consolidated litigation and unresolved liability</h3>
+<p>Closing the SEC probe did not insulate Progress Software or its customers from civil liability. Progress Software and downstream contractors continued to face hundreds of class-action lawsuits consolidated in Massachusetts federal court under multidistrict litigation (<em>MDL 3083: In Re: MOVEit Customer Data Security Breach Litigation</em>). Available court and regulatory records document the ongoing consolidation of these lawsuits, though they do not record final settlements, court rulings, or total damages.</p>
+<h3>Operational, architectural, and victim-level aftermath</h3>
+<p>For defenders, the immediate aftermath meant repeated emergency maintenance and forensic triage. Progress Software’s interim mitigation playbook instructed administrators to shut down all HTTP and HTTPS traffic to MOVEit Transfer servers, audit for unauthorized files and user accounts, apply patches, verify that backdoors such as the LEMURLOOT web shell were removed, reset service account credentials twice, and continuously monitor logs. On June 15, 2023, after additional critical SQL injection flaws emerged, Progress took HTTPS traffic offline for its hosted MOVEit Cloud environment and urged on-premises customers to do the same while patches were built and tested. Unit 42 Incident Response advised that any organization with an exposed MOVEit web interface should assume potential compromise and conduct a full forensic examination.</p>
+<p>In the broader security community, the breach reinforced calls for formal Supply Chain Risk Management (SCRM) rather than generic checklists. Emsisoft’s guidance stresses starting with a tailored risk assessment—mapping which assets require protection, what risks suppliers introduce, and what a third-party breach would cost—because no one-size-fits-all control exists. Notably, the available sources do not document executive leadership changes at Progress Software or a post-breach architectural overhaul of MOVEit Transfer beyond the emergency patches, the July 2023 service pack, and temporary HTTPS shutdowns.</p>
+<p>For the <strong>MOVEit 95 million victims</strong>, the aftermath underscored the helplessness of third-party data exposure. Millions of people whose driver’s license, pension, payroll, or healthcare records were stolen had never chosen MOVEit and had no relationship with Progress Software. Because Cl0p avoided encrypting systems, victims saw no service outages and often learned their data had been taken months later through breach-notification letters—leaving credit freezes, identity-monitoring enrollment, and skepticism toward targeted tax or benefit phishing as their primary defenses.</p>
+<h3>Verified record revisions and unconfirmed figures</h3>
+<p>Several key numbers and technical timelines were revised or clarified as investigations matured, while other figures remain estimates:</p>
+<ul>
+<li><strong>Victim totals:</strong> Emsisoft’s ongoing tracking places the global impact at more than 2,770 organizations and roughly 93 to 95 million individuals. That figure reflects aggregated breach-disclosure tracking rather than a single audited global census.</li>
+<li><strong>Ransom proceeds:</strong> The widely cited $75 million to $100 million figure for Cl0p’s earnings is a projection based on the scale of the breach, not a verified ledger of confirmed payments.</li>
+<li><strong>Follow-on vulnerabilities and exploit spikes:</strong> Unit 42’s threat brief underwent multiple revisions—including updates on July 7 and October 4, 2023—as researchers uncovered additional flaws (CVE-2023-35036, CVE-2023-35708, CVE-2023-36934, CVE-2023-36932, and CVE-2023-36933). While Unit 42 found no evidence that the three July flaws were exploited in the wild when patched, public analysis of a patch diff around July 11 triggered a surge in automated exploit traffic that peaked at 1,639 observed attack events on July 29.</li>
+</ul>
 
-<p>MOVEit Transfer, made by Progress Software, is managed file transfer software. Organisations use it to send large, sensitive files to partners with encryption and an audit trail: payroll data to a bureau, claims files to an insurer, citizen records between agencies. Its whole purpose is to be trusted with the things that matter.</p>
-
-<p>On 27 May 2023, attackers began exploiting a zero-day SQL injection vulnerability, later designated CVE-2023-34362, in the product's web interface. No credentials were required. The flaw allowed database commands to be executed and a web shell to be planted, after which the attacker could inventory and download whatever files the instance held.</p>
-
-<p>Progress published an advisory and a patch on 31 May. By then Cl0p had been harvesting for days, and the pattern of the campaign made clear it had been prepared in advance: scripted, automated, and launched into a holiday weekend when incident response teams were thin.</p>
-
-<div class="callout">
-  <p><strong>Why file transfer products specifically.</strong> This was not Cl0p's first time. The group exploited Accellion FTA in 2021 and Fortra GoAnywhere in early 2023, and similar products have been targeted since. The logic is exact: managed file transfer servers are internet-facing by design, they hold concentrated sensitive data by design, and they sit at the boundary between organisations, so one compromise yields data belonging to many parties. It is the highest-leverage target class in enterprise software.</p>
-</div>
-
-<h2>The blast radius</h2>
-
-<p>Trackers counted more than 2,700 affected organisations and over 90 million individuals. The composition is the point:</p>
-
-<ol class="cf-timeline">
-  <li><b>Through a payroll provider</b>: employees of the BBC, British Airways and Boots, none of whom had any relationship with MOVEit.</li>
-  <li><b>Through US state agencies</b>: millions of drivers' records from motor vehicle departments in Oregon and Louisiana.</li>
-  <li><b>Through government contractors</b>: Maximus, which administers health and human services programmes, reported around 11 million individuals.</li>
-  <li><b>Through insurers, universities, pension administrators and benefits processors</b>, in numbers that continued to be disclosed for more than a year afterwards.</li>
-</ol>
-
-<p>Very few of the people in that data had ever made a decision that led to it. That is the defining feature of supply-chain breaches: consent and exposure are completely decoupled.</p>
-
-<h2>Extortion without encryption</h2>
-
-<p>Cl0p did not encrypt systems. It took data and threatened publication, listing victims on its leak site with countdowns and releasing files for those who refused.</p>
-
-<p>This shift, from ransomware to pure data extortion, is now the dominant model, and the reasons are practical. Encryption is noisy, triggers alarms, and can be defeated by good backups. Exfiltration is quiet, and backups are no defence against publication. For the victim, the calculation changes completely: you can restore your systems perfectly and still be facing the same demand.</p>
-
-<h2>The timeline</h2>
-
-<ol class="cf-timeline">
-  <li><b>27 May 2023</b>: Mass exploitation of the zero-day begins over the holiday weekend.</li>
-  <li><b>31 May 2023</b>: Progress publishes an advisory and patch; CVE-2023-34362 is assigned.</li>
-  <li><b>June 2023</b>: Cl0p claims responsibility and begins naming victims; CISA and the FBI publish a joint advisory; the US offers a reward of up to $10 million for information.</li>
-  <li><b>June–July 2023</b>: Further vulnerabilities are found and patched in the same product as researchers audit it.</li>
-  <li><b>2023–2024</b>: Victim disclosures continue in a long tail, as organisations work out whose data was in their instances.</li>
-</ol>
-
-<h2>What it changed</h2>
-
-<p><strong>Fourth-party risk became a real concept.</strong> Organisations had begun mapping their suppliers. MOVEit forced the next question: which software do our suppliers depend on, and would we even know if it failed? Many victims learned they were affected only when a vendor's vendor notified them.</p>
-
-<p><strong>Managed file transfer got treated as critical infrastructure.</strong> Security teams inventoried these products, moved them behind access controls rather than exposing them to the internet, and started deleting the files that had accumulated in them. A transfer product holding four years of completed transfers is a warehouse pretending to be a pipe.</p>
-
-<p><strong>Holiday-weekend readiness stopped being a joke.</strong> The timing was deliberate and it has been deliberate in every major campaign since. Coverage planning for long weekends is now an explicit part of incident response planning.</p>
-
-<h2>If you were notified</h2>
-
-<ol class="bx-actions">
-  <li><strong>Read which organisation notified you, not which software failed.</strong> Your exposure depends entirely on what that particular body held about you.</li>
-  <li><strong>Freeze your credit if national identifiers were involved.</strong> Payroll and benefits files are unusually complete: name, address, date of birth, national ID and salary in one row.</li>
-  <li><strong>Expect a long tail.</strong> Notifications for this event continued for well over a year; a letter arriving late does not mean it is a scam, but verify it through the organisation's own published contact details rather than the letter's.</li>
-  <li><strong>If you run MOVEit or similar software, delete completed transfers on a schedule.</strong> The single control that most reduced damage among victims was simply not having old files still sitting there.</li>
-</ol>
+<h2>Practical lessons for security teams and affected individuals</h2>
+<h3>For security teams: assuming compromise and managing supplier risk</h3>
+<p>The <strong>MOVEit data breach 2023</strong> demonstrated that exposing a single file-transfer appliance to the public internet creates an immediate, high-stakes target. Because organizations routinely place Managed File Transfer portals online over HTTPS for external partners, attackers scanned internet-facing IP space within hours of weaponizing <strong>CVE-2023-34362 MOVEit</strong> on May 27, 2023—during the U.S. Memorial Day weekend, when security operations staffing is thinnest. Within that window, attackers automated deployment of the <strong>LEMURLOOT web shell</strong> across thousands of servers before Progress Software released its May 31 emergency patch.</p>
+<p>For defenders, the first operational lesson is that applying a patch after an internet-facing zero-day is already being exploited does not remove an attacker’s foothold. Unit 42 Incident Response advised that any organization with an exposed MOVEit Transfer web interface should assume potential compromise and conduct a full forensic examination. Progress Software’s interim mitigation sequence reflects that reality: disable all HTTP and HTTPS traffic to the host, audit and remove unauthorized files and user accounts, apply the patch, verify that malicious artifacts are gone, reset service account credentials a second time, re-enable traffic, and continuously monitor logs and endpoints for indicators of compromise.</p>
+<p>Threat-hunting teams must also look beyond the application layer to host-level artifacts. During the <strong>Cl0p MOVEit attack</strong>, responders observed the <code>human2.aspx</code> web shell in directories such as <code>D:\MOVEitDMZ\wwwroot\human2.aspx</code> and <code>E:\MOVEitTransfer\wwwroot\human2.aspx</code>, alongside precompiled.NET DLLs in <code>C:\Windows\Temp</code>. Monitoring for the MOVEit IIS worker process (<code>w3wp.exe</code>) writing <code>.aspx</code> files to disk or spawning suspicious child processes provides a concrete way to catch post-exploitation activity. Speed matters for follow-on fixes as well: after technical analysis of a MOVEit patch diff became public around July 11, 2023, observed exploit traffic surged to a peak of 1,639 attack events on July 29.</p>
+<p>At the governance level, Emsisoft’s analysis of supply-chain compromises points to a deeper structural problem: software vendors follow customer spending, and purchasing agents rarely ask whether a product was built using Secure by Design principles. Because there is no one-size-fits-all checklist that stops every vendor flaw, organizations need tailored Supply Chain Risk Management (SCRM). That work begins with a risk assessment to map which assets require protection, what risks suppliers introduce, and what impact a third-party breach would carry.</p>
+<h3>For individuals: the reality of third-party data exposure</h3>
+<p>For ordinary people, the <strong>MOVEit 95 million victims</strong> figure underscored how little control individuals have over where their records reside. Millions of people whose driver’s license, pension, payroll, or healthcare records were stolen had never chosen MOVEit and had no direct relationship with Progress Software. Instead, their data sat on servers operated by employers, payroll processors like Zellis, benefits contractors like Maximus and Pension Benefit Information (PBI), universities, or state motor vehicle agencies in Louisiana and Oregon. Because Cl0p operated without encrypting files, victims saw no system outages and often learned of the theft months later through breach-notification letters.</p>
+<h2>Concrete remediation steps for exposed individuals</h2>
+<h3>Freezing credit and enrolling in identity monitoring</h3>
+<p>Because the <strong>Cl0p MOVEit attack</strong> focused on stealing unencrypted archives rather than disrupting operations, the primary risk to exposed individuals is long-term identity theft rather than temporary downtime. Records taken during the campaign included driver’s license files, pension and retirement beneficiary data, payroll details, and healthcare information.</p>
+<p>People who receive a breach-notification letter—or who know their employer, pension fund, insurer, or state agency was affected—should treat credit freezes as a baseline safeguard. Enrolling in identity-monitoring services provides an additional layer of visibility into whether leaked personal records are being misused. Because unencrypted datasets stolen in pure-extortion campaigns can remain exposed long after the initial May 2023 intrusion, these protections function as essential long-term precautions rather than short-term fixes.</p>
+<h3>Guarding against targeted phishing and delayed notices</h3>
+<p>Delayed disclosure is a defining feature of supply-chain data theft. Individuals should watch closely for breach-notification letters arriving months after an incident, as downstream organizations—from payroll clients to government contractors—audit their vendor exposures and notify affected customers or employees.</p>
+<p>Finally, exposed individuals should maintain heightened skepticism toward targeted phishing, particularly messages referencing taxes or government benefits. When attackers hold legitimate payroll, pension, or benefit records from a breached supplier, they can craft convincing lures that mimic real institutions—making caution around unsolicited tax or benefit communications a necessary habit for anyone caught in the <strong>MOVEit data breach 2023</strong>.</p>

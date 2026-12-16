@@ -1,21 +1,7 @@
-<p>Double Counter's own site describes it as a Discord bot that blocks alternate accounts by
-comparing device, browser and network data, so the data it holds is, by design, the data that
-links accounts together. That is what makes
-a leak of an anti-alt service different from an ordinary one: the pairing of an email
-address with a Discord username is exactly what someone running an alternate or anonymous
-account would least want published.</p>
+<p>What happened: On 4 October 2026, Double Counter (doublecounter.gg, operated by French firm Tellter SAS), a popular Discord anti-alt and verification bot, suffered a server breach that exposed 274,922 unique email addresses paired with Discord usernames. When Have I Been Pwned (HIBP) indexed the publicly released corpus three days later on 7 October 2026, it verified four data classes: email addresses, geographic locations (countries and postcodes), names, and Discord usernames. A small subset of paying subscribers processed via Stripe had their real names, countries, and postal codes exposed alongside their handles, unmasking pseudonymous Discord identities.</p>
 
-<p>The reported cause is also worth noticing. The breach was attributed to a vulnerability in
-Metabase, an analytics dashboard. Internal tools like this are often left reachable from the
-internet with more access to raw data than any public page, and they tend to be patched last
-because nobody thinks of them as part of the product.</p>
+<p>How it happened (technical root cause): According to Double Counter's detailed disclosure, the intrusion did not target its main web app; instead, attackers exploited a vulnerability in a self-hosted Metabase analytics instance left running on a retired server from an older hosting setup. That flaw enabled the intruder to forge an administrator session and read stored credentials, including a cloud service-account key. Using that existing key, the attacker pivoted into live cloud storage without triggering new-account creation alerts, spent hours exfiltrating roughly 12 GB of database tables, and around 12:26 UTC hijacked the live Discord bot token.</p>
 
-<p>For most people in this set the practical risk is targeted phishing on Discord itself:
-messages that use your real username and mention the server-verification bot you remember
-using. Discord staff and verification bots do not ask for your password or a login code.
-The small number of paying subscribers whose names, countries and postcodes were included
-carry more risk than the rest, because those details connect a gaming identity to a real
-person.</p>
+<p>Why it happened (motive and threat actor context): The unidentified intruder combined smash-and-grab data theft with opportunistic community trolling. Within two hours of stealing the bot token, the attacker used the trusted Double Counter bot to broadcast malicious Discord server invite links across roughly 50 large communities before dumping the email-and-username corpus publicly, exposing Discord users who relied on pseudonymous verification.</p>
 
-<p>For moderators of servers that used the bot, the useful step is to post a short pinned message saying that no one from the server or the bot will ask for login codes, which removes the most common pretext before it is tried.</p>
-<p>Server owners should also think about what the bot was told. Anti-alt services work by comparing signals between accounts, and if a moderator ever checked a suspected alt by hand, notes about that decision may live in the server's own logs rather than the bot's. Reviewing what your moderation tools keep, and for how long, is the same lesson as with any third-party integration: the data you hand over is only as safe as the least-maintained dashboard that can read it.</p>
+<p>What happened next (timeline and remediation): Tellter SAS revoked the hijacked Discord bot token within roughly nine minutes of the spam burst, secured the cloud environment that same evening, published a transparent technical post-mortem, and notified France's data protection regulator, the CNIL. HIBP indexed all 274,922 unique email addresses on 7 October 2026. Because Double Counter is an anti-alt verification bot, unmasking email-to-Discord-username pairs (plus names, countries, and postcodes for paying Stripe subscribers) poses acute pseudonymity and phishing risks; Discord server administrators were advised to pin warnings against fake re-verification DMs, audit authorized Discord apps, enable 2FA on Discord and email accounts, and review third-party bot retention histories.</p>

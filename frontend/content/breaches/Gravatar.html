@@ -1,20 +1,7 @@
-<p>There is a design lesson buried in this record that outlives the incident.
-Gravatar identified users by the MD5 hash of their email address, published in
-the page source of every site that showed an avatar. The reasoning was
-reasonable at the time: a hash is not the address, so the address is not being
-disclosed.</p>
+<p>What happened: In October 2020, security researcher Carlo Di Dato disclosed to BleepingComputer a technique for mass-scraping public profiles from Automattic's avatar service Gravatar (gravatar.com). Subsequently, 167 million public profile records containing names, usernames, and MD5 hashes of email addresses were harvested and circulated on hacking forums. By late 2021, threat actors had reversed roughly 68% of those MD5 hashes into plain-text addresses, distributing the cracked email list alongside original hashes. When Have I Been Pwned (HIBP) indexed the dataset on 5 December 2021 (recording a breach date of 3 October 2020), it verified 113,990,759 unique email addresses across three data classes: email addresses, names, and usernames. No passwords or private WordPress account credentials were exposed.</p>
 
-<p>It does not hold. MD5 is fast, email addresses follow predictable patterns,
-and the total space of plausible addresses is small enough to work through.
-Of 167 million scraped hashes, 114 million were reversed to the original
-address. Hashing an identifier that an attacker can guess is not
-anonymisation; it is a lookup table waiting to be built.</p>
+<p>How it happened (technical root cause): Gravatar's servers were not intruded upon; instead, the service answered public profile queries as designed without sufficient bulk rate-limiting against sequential profile enumeration. Because Gravatar publicly embedded the unsalted MD5 hash of a user's email address in avatar lookup URLs, and because email addresses follow predictable patterns already abundant in older breach corpora, attackers ran high-speed MD5 lookup tables against the 167 million scraped hashes to recover nearly 114 million raw email addresses.</p>
 
-<p>Nothing sensitive was stored and nothing was stolen in the conventional
-sense, this was scraping a service that was answering exactly as designed.
-The exposure is the mapping itself: a name, a username and the email address
-behind it, for a hundred million people who had only ever wanted a profile
-picture to follow them between websites.</p>
+<p>Why it happened (motive and threat actor context): Di Dato published his 2020 research responsibly to prompt privacy hardening and rate-limiting, whereas unknown actors on hacking forums later weaponized the scraping technique for spam distribution, targeted WordPress and developer phishing, and identity unmasking, linking pseudonymous blog, forum, and GitHub handles directly to real email addresses.</p>
 
-<p>Gravatar's own FAQ about the incident, which HIBP links to, is a good example of a service explaining scraping clearly rather than calling it a breach. The data was collectable because the service answered public requests as designed. That distinction does not change much for the people in the file, but it changes what to ask of similar services: whether identifiers exposed in public pages can be reversed, and whether the service rate-limits the kind of bulk enumeration this needed.</p>
-<p>For individuals the residual risk is linkage. If you commented on blogs or forums that used Gravatar, the same avatar and username appeared across those sites, and this file connects them to an email address. Anyone who kept a pseudonymous blog identity separate from a work address should check which email is attached to their Gravatar account. Moving the avatar to an address used for nothing else, or removing it, stops new pages from repeating the link.</p>
+<p>What happened next (timeline and remediation): Following the October 2020 report, Automattic tightened rate limits against mass enumeration and began transitioning newer Gravatar integrations toward SHA-256 hashing. After HIBP added the 113.99 million cracked emails on 5 December 2021, Gravatar published a data-privacy FAQ clarifying that only public profile fields were scraped. Because the dataset permanently pairs names and pseudonymous forum or GitHub usernames with real email addresses, affected users were advised to audit public Gravatar profile fields, detach primary work or personal emails from pseudonymous avatars by switching to dedicated email aliases or removing the avatar altogether, and enable strong 2FA on email accounts to block cross-breach credential stuffing.</p>

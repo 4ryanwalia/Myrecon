@@ -1,0 +1,112 @@
+{
+  "api_version": 1,
+  "generated": "2026-12-16",
+  "documentation": "https://www.myrecon.xyz/developers.html",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": {
+    "required": true,
+    "source": "Have I Been Pwned",
+    "source_url": "https://haveibeenpwned.com/",
+    "distributor": "MyRecon",
+    "distributor_url": "https://www.myrecon.xyz",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+  },
+  "breach": {
+    "name": "ManchesterAirportsGroup",
+    "title": "Manchester Airports Group",
+    "slug": "manchesterairportsgroup",
+    "url": "https://www.myrecon.xyz/breaches/manchesterairportsgroup.html",
+    "domain": "magairports.com",
+    "breach_date": "2026-08-27",
+    "added_date": "2026-09-02T07:36:59Z",
+    "accounts": 8849657,
+    "data_classes": [
+      "Browser user agent details",
+      "Email addresses",
+      "Geographic locations",
+      "IP addresses",
+      "Names",
+      "Phone numbers",
+      "Purchases",
+      "Vehicle registration plates"
+    ],
+    "verified": true,
+    "sensitive": false,
+    "stealer_log": false,
+    "logo": "https://logos.haveibeenpwned.com/ManchesterAirportsGroup.png",
+    "severity": 62,
+    "band": "Severe",
+    "data_provider": null,
+    "summary": "In August 2026, Manchester Airports Group (MAG) disclosed a data breach impacting their services. The incident was later claimed by the FulcrumSec hacking group, who subsequently published email addresses and phone numbers relating to 8.8M customers of Manchester, Stansted and East Midlands airports. The data contained personal information relating to airport services, including vehicle…",
+    "story": {
+      "background": [
+        "In August 2026, Manchester Airports Group (MAG) disclosed a data breach impacting their services . The incident was later claimed by the FulcrumSec hacking group , who subsequently published email addresses and phone numbers relating to 8.8M customers of Manchester, Stansted and East Midlands airports.",
+        "The data contained personal information relating to airport services, including vehicle registrations and parking history, Fast Track purchases and lounge bookings. In their disclosure notice , MAG advised that \"at no point has passenger safety or aviation security been compromised\"."
+      ],
+      "how": [
+        "The published account does not explain the exact way the data was obtained."
+      ],
+      "motive": [],
+      "outcome": [
+        "Have I Been Pwned lists 8,849,657 email addresses in this breach record. An address total measures the source record's coverage.",
+        "The reported exposed data includes Browser user agent details, Email addresses, Geographic locations, IP addresses, Names, Phone numbers, Purchases, Vehicle registration plates."
+      ],
+      "editorial": [
+        "In late August 2026, Manchester Airports Group (MAG), the operator of Manchester, London Stansted, and East Midlands airports in the United Kingdom, suffered a major data breach affecting millions of travelers. On September 2, 2026, Have I Been Pwned (HIBP) indexed 8,849,657 unique email addresses from the leaked files with a breach date of August 27, 2026.",
+        "Compromised records covered customers who used airport ancillary services including car parking, Fast Track security passes, lounge bookings, and airport Wi-Fi portals. Exposed data classes included names, email addresses, phone numbers, geographic locations, IP addresses, browser user-agent details, purchase histories, and vehicle registration plates. MAG and security analysts confirmed that bank details, payment card numbers, and passport information were not stored in the compromised systems.",
+        "According to reporting by BleepingComputer and SecurityWeek, the extortion group FulcrumSec claimed responsibility for the breach and asserted that it entered MAG's systems using exposed administrator or API credentials. The group claimed to have exfiltrated approximately 86 GB of compressed customer databases (expanding to hundreds of gigabytes uncompressed) before MAG's security teams detected and contained the unauthorized access.",
+        "MAG stated in its official Media Centre disclosure that passenger safety, flight operations, and physical aviation security systems remained completely unaffected throughout the incident. FulcrumSec's motive was financial extortion under a pay-or-leak model. After claiming the intrusion in late August 2026, the group listed MAG on its extortion portal and demanded a ransom to prevent publication of the traveler database.",
+        "When MAG declined to pay the extortion demand, FulcrumSec published the stolen dataset publicly, leading to rapid indexing by threat intelligence trackers and HIBP on September 2, 2026. In its response, MAG notified relevant UK authorities and regulators, including the Information Commissioner's Office (ICO) and law enforcement, engaged external cybersecurity investigators, and published an official Media Centre advisory warning travelers about potential follow-up phishing.",
+        "Cybersecurity agencies, Bitdefender, and RH-ISAC warned that vehicle registration numbers, phone numbers, home postcodes, parking dates, and lounge purchases give scammers authentic travel details to craft convincing parking-penalty texts, airport refund lures, and impersonation calls.",
+        "For affected passengers, standard precautions include verifying any booking or parking dispute directly inside official airport portals rather than through SMS links, checking for unauthorized parking-app logins where passwords were reused, and treating inbound calls quoting exact airport visit dates or license plates as unverified.",
+        "Have I Been Pwned catalogs the breach record under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/ManchesterAirportsGroup) so travelers can check exposure across Manchester, Stansted, and East Midlands services."
+      ]
+    },
+    "check_targets": [
+      {
+        "name": "ManchesterAirportsGroup",
+        "breach_date": "2026-08-27"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Phone numbers",
+        "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+      },
+      {
+        "name": "Geographic locations",
+        "why": "Where the account was used, which narrows a person down further than most people expect."
+      },
+      {
+        "name": "IP addresses",
+        "why": "Approximate location at the time of use, and a way to correlate accounts across services."
+      },
+      {
+        "name": "Names",
+        "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+      },
+      {
+        "name": "Purchases",
+        "why": "What was bought and when, detail that makes an impersonation convincing."
+      },
+      {
+        "name": "Email addresses",
+        "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+      },
+      {
+        "name": "Browser user agent details",
+        "why": "Adds detail to a profile that can be assembled from several breaches at once."
+      },
+      {
+        "name": "Vehicle registration plates",
+        "why": "Adds detail to a profile that can be assembled from several breaches at once."
+      }
+    ],
+    "actions": [
+      "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+      "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+    ],
+    "scale_line": "The address count is about 33% of the population of Australia."
+  }
+}

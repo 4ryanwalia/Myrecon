@@ -1,40 +1,109 @@
 <!--
 {
-  "title": "Why does “Copy all records” include rows I filtered out?",
+  "title": "Why does “Copy all records” include rows I filtere | MyRecon",
   "headline": "Why does “Copy all records” include rows I filtered out?",
   "description": "Use MyRecon’s DNS filters and clipboard output to hand off one hostname clearly. A worked example shows how an MX row can belong to the wrong name.",
   "category": "DNS lookup",
   "datePublished": "2026-12-03",
-  "dateModified": "2026-12-05"
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "export and read DNS lookup results",
+    "DNS record types MX TXT CNAME AAAA",
+    "how to share DNS lookup records",
+    "verify DNS hostname before migration",
+    "Google Public DNS and Cloudflare DNS records"
+  ],
+  "faq": [
+    {
+      "question": "Why did \"Copy all records\" include MX records when I filtered for TXT?",
+      "answer": "Browser lookup tools usually apply table filters only to the visual interface, while the \"Copy all records\" button pulls from the full underlying query response—such as a wildcard QTYPE=* lookup—which bundles all record types returned at that owner name."
+    },
+    {
+      "question": "How do I know if a missing record is caused by caching or wrong nameservers?",
+      "answer": "Cross-check the hostname against Google Public DNS ( 8.8.8.8 and 8.8.4.4 ) and inspect the record's TTL and SOA Minimum TTL for active caching. If the mismatch persists, run the domain through ICANN's RDAP-based Registration Data Lookup Tool to confirm which authoritative nameservers hold delegation."
+    },
+    {
+      "question": "Can I query a TXT record on a proxied CNAME alias?",
+      "answer": "No. Under RFC 1035 and Cloudflare's DNS documentation, CNAME aliases cannot coexist with other record types at the same label, and querying a proxied CNAME for a TXT record will not return the TXT record sitting on the target hostname."
+    }
+  ]
 }
 -->
-<p>A club is moving its website. The volunteer doing the move asks for the address record for <code>www.example.org</code>. You open MyRecon, choose the A filter, and copy the results. Your pasted note includes several record types. Before sending it, look at the first line. A perfectly copied address for <code>example.org</code> would answer a different question.</p>
-<h2>Check the name at the top</h2>
-<p>Enter the requested hostname in <a href="/dns-lookup.html">MyRecon DNS Lookup</a>. The standalone tool asks for that exact host, including a leading <code>www</code>. Read the name above the results. If the volunteer also needs the bare domain, run a second lookup for it and keep the two answers under separate headings.</p>
-<h2>Choose the part to hand over</h2>
-<p>The record-type buttons change which rows you see in the table. “Copy all records” builds its text from the full result. Its first line identifies the queried name. The following lines put the type, value and TTL in separate columns. For a complete handoff, paste the block with its first line intact. For a single address, copy the visible A row and write the hostname beside it yourself.</p>
-<p>Here is an illustrative note you could send: <samp>www.example.org — A — 192.0.2.18 — TTL 300 seconds</samp>. Add the time you observed it. If you also found an MX row when looking up the bare domain, keep it with that second lookup. MX describes where mail for that name is directed. Moving it into the website note could lead the next volunteer to edit mail settings during a website move.</p>
-<h2>When the row you need is missing</h2>
-<p>If the table shows a CNAME for the requested host, copy its value and label it CNAME. That value names another host. If you need an address for that next name, look it up separately and label the second observation. If MyRecon reports that the resolver returned no supported records, quote that message with the hostname and time. It gives the next person a specific lookup to repeat.</p>
-<h2>Why keeping full DNS snapshots matters during migrations</h2>
-<p>Website migrations break email far more often than they break web pages. When a volunteer or contractor edits a DNS zone using a partial note, an accidental change to the apex domain can overwrite <code>MX</code>, <code>SPF</code> (<code>TXT</code>), or domain-verification records that keep mail delivery working.</p>
-<p>Copying the complete record snapshot before making edits gives your team a clean rollback reference. You can inspect every active record type—<code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>MX</code>, <code>NS</code>, and <code>TXT</code>—and verify which records belong to the apex domain (<code>example.org</code>) versus the web subdomain (<code>www.example.org</code>).</p>
-<h2>Quick reference: which DNS record answers which migration question</h2>
-<table>
-  <thead>
-    <tr><th>Migration task</th><th>Exact hostname to query</th><th>Record types to copy</th><th>Common mistake to avoid</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Point www website to a new host</td><td><code>www.example.org</code></td><td><code>CNAME</code> or <code>A</code> / <code>AAAA</code> + TTL</td><td>Copying apex records and accidentally altering mail routing</td></tr>
-    <tr><td>Update bare domain redirect or hosting</td><td><code>example.org</code></td><td><code>A</code>, <code>AAAA</code>, and existing <code>MX</code> / <code>TXT</code></td><td>Deleting SPF or DMARC TXT entries while editing apex A records</td></tr>
-    <tr><td>Audit email delivery before a host move</td><td><code>example.org</code> and <code>_dmarc.example.org</code></td><td><code>MX</code>, <code>TXT</code> (SPF/DMARC)</td><td>Assuming email lives on the same server as the web host</td></tr>
-    <tr><td>Confirm which vendor controls the DNS zone</td><td><code>example.org</code></td><td><code>NS</code></td><td>Editing DNS at the registrar when nameservers point to Cloudflare or Route 53</td></tr>
-  </tbody>
-</table>
+<p class="lead">When you filter a browser-based DNS lookup table down to a single record type and click "Copy all records," the clipboard still receives the entire unfiltered query bundle rather than the rows visible on your screen. Knowing how to export and read DNS lookup results accurately prevents broken mail routing, failed TLS certificate issuance, and misattributed infrastructure during security investigations or service migrations.</p>
+<h2>Why "Copy all records" ignores your browser filter</h2>
+<p>Most web lookup tools treat filtering as a display-only layer over a single underlying dataset. A "Copy all records" button reads directly from that raw query response rather than the narrowed table in your browser, which means hidden rows come along for the ride.</p>
+<p>In practice, that mismatch trips up operators during routine handoffs. Someone checking a domain's <code>TXT</code> verification strings filters the table to <code>TXT</code>, hits copy, and pastes the output into a migration ticket. Because the export includes the full unfiltered bundle, they can accidentally pass along <code>MX</code> records from the zone apex or a sibling subdomain that belong to an entirely different mail host.</p>
+<h3>What actually sits inside a DNS query bundle</h3>
+<p>The protocol itself explains why lookup tools return and bundle records this way. Under RFC 1035—published by P. Mockapetris in November 1987—every DNS message is divided into five sections: a Header, a Question section carrying the query name (<code>QNAME</code>), query class (<code>QCLASS</code>), and query type (<code>QTYPE</code>), followed by Answer, Authority, and Additional sections containing lists of resource records. When a tool issues a wildcard query using <code>QTYPE=*</code> (code <code>255</code>), it asks for all available records at that name.</p>
+<p>Each resource record in that response binds five core elements:</p>
+<ul>
+<li><strong>Owner name (</strong><strong>NAME</strong><strong>)</strong>: The specific node in the domain tree to which the record pertains.</li>
+<li><strong>Record type (</strong><strong>TYPE</strong><strong>)</strong>: A two-octet code identifying the record format, such as <code>A</code> (<code>1</code>), <code>NS</code> (<code>2</code>), <code>CNAME</code> (<code>5</code>), <code>SOA</code> (<code>6</code>), <code>PTR</code> (<code>12</code>), <code>MX</code> (<code>15</code>), or <code>TXT</code> (<code>16</code>).</li>
+<li><strong>Class (</strong><strong>CLASS</strong><strong>)</strong>: A two-octet code, typically <code>IN</code> (<code>1</code>) for the Internet.</li>
+<li><strong>Time to Live (</strong><strong>TTL</strong><strong>)</strong>: A 32-bit signed integer specifying how many seconds a resolver may cache the record before querying an authoritative source again, where <code>0</code> prohibits caching beyond the current transaction.</li>
+<li><strong>Record data (</strong><strong>RDATA</strong><strong>)</strong>: The variable-length payload—an IP address, hostname, priority value, or text string—paired with an unsigned 16-bit <code>RDLENGTH</code> field.</li>
+</ul>
+<p>Because a cached answer for one record type does not prove whether other types exist or are absent at that same owner name, resolvers and lookup utilities often separate what they fetch from what they render. When you export a bundle, you are reading that full wire-derived set—which is why inspecting the owner name and record type on every copied line matters.</p>
+<h2>Owner names and DNS record types MX TXT CNAME AAAA</h2>
+<p>Filtering by type is only half the problem; querying the wrong hostname produces equally misleading exports. Operators frequently look up an apex domain like <code>example.com</code> when the actual change applies to <code>www.example.com</code> or <code>mail.example.com</code>. Under RFC 1035, name servers compare domain labels case-insensitively (<code>A=a</code> for ASCII), keeping labels at 63 octets or less and full domain names within 255 octets, but each distinct label still represents its own node in the hierarchy.</p>
+<h3>A, AAAA, and CNAME records</h3>
+<p><code>A</code> and <code>AAAA</code> records map a hostname to one or more IPv4 or IPv6 addresses. In Cloudflare's DNS reference (updated October 15, 2026), every domain requires at least one IP address resolution record, and <code>A</code>, <code>AAAA</code>, and <code>CNAME</code> are the only record types that can be proxied through Cloudflare. Cloudflare stores <code>AAAA</code> values in canonical RFC 5952 notation—turning <code>fe80::0:0:1</code> into <code>fe80::1</code>—and rejects shorthand IPv4 strings like <code>1.1</code> for <code>1.0.0.1</code>. For compatibility with hostnames and TLS certificates, Cloudflare recommends the letters-digits-hyphens (LDH) convention, even though the DNS protocol itself permits arbitrary octets and underscores are common in service records.</p>
+<p><code>CNAME</code> records map an owner name to another canonical domain name. Per RFC 1035 and Cloudflare's DNS documentation, a <code>CNAME</code> alias cannot coexist with other record types at the same label. Cloudflare also notes a subtle trap for proxied <code>CNAME</code> records: if <code>abc.example.com</code> is a proxied <code>CNAME</code> pointing to <code>target.external.test</code>, querying <code>abc.example.com</code> for a <code>TXT</code> record will not return the <code>TXT</code> record sitting on <code>target.external.test</code>, because queries for other record types on that aliased name are not supported.</p>
+<h3>MX and TXT records</h3>
+<p><code>MX</code> records govern mail routing only for the exact mail domain queried. Each <code>MX</code> record pairs a 16-bit <code>PREFERENCE</code> integer—where lower numbers are preferred—with an <code>EXCHANGE</code> hostname willing to accept mail for that owner name. RFC 1035 replaced the older <code>MD</code> and <code>MF</code> types with a single <code>MX</code> type carrying its preference inside <code>RDATA</code> specifically so a cached record would not hide other mail servers.</p>
+<p><code>TXT</code> records hold text strings used for domain verification as well as SPF, DKIM, and DMARC email authentication. When reading or exporting large <code>TXT</code> sets, size limits apply: each individual DNS record has a maximum wire format size of 4,096 bytes under RFC 1035, and Cloudflare caps the combined content length of multiple records sharing the same name and type at 8,192 characters.</p>
+<h2>How to verify DNS hostname before migration and share DNS lookup records</h2>
+<p>Before any cutover, you need a complete pre-migration snapshot rather than a filtered snippet. Capturing <code>A</code> and <code>AAAA</code> web endpoints, <code>CNAME</code> targets, <code>MX</code> priorities, SPF, DKIM, and DMARC <code>TXT</code> records, <code>NS</code> delegation, and current <code>TTL</code> values gives operations teams an exact baseline so they can roll back cleanly if something breaks.</p>
+<p>When an expected row seems missing from a browser lookup—or shows up unexpectedly after you hit copy—check three root causes before touching zone settings:</p>
+<ul>
+<li><strong>Subdomain versus root apex</strong>: Verify whether the record lives on a subdomain such as <code>www</code> or <code>mail</code> rather than the zone apex (<code>@</code>), since copying records from the wrong owner name can break mail delivery or TLS validation.</li>
+<li><strong>TTL and resolver caching</strong>: A longer <code>TTL</code> or an upstream resolver cache may still be serving older answers. Cross-checking against an independent resolver such as Google Public DNS—using IPv4 addresses <code>8.8.8.8</code> and <code>8.8.4.4</code> or IPv6 addresses <code>2001:4860:4860::8888</code> and <code>2001:4860:4860::8844</code>—lets you compare what a public recursive switchboard sees versus your ISP's DHCP-assigned servers.</li>
+<li><strong>Authoritative nameserver delegation</strong>: If Google Public DNS and Cloudflare DNS records still disagree with what you expect, run the domain through the ICANN Registration Data Lookup Tool. Built on the IETF's Registration Data Access Protocol (RDAP) as a replacement for port 43 WHOIS, it queries registry operators and registrars in real time (falling back to WHOIS if needed) and reveals whether the domain's <code>NS</code> delegation actually points to a different DNS provider.</li>
+</ul>
+
+<h2>Step-by-step workflow to verify DNS hostname before migration</h2>
+<p>A reliable pre-migration check separates what your browser happens to display from what authoritative servers actually publish. Walking through three steps in order keeps you from acting on stale caches or incomplete clipboard exports.</p>
+<h3>1. Back up current resolver and zone state</h3>
+<p>Before touching any zone record or local network setting, save a complete baseline of your current configuration so you can roll back if a cutover fails. Capture all <code>A</code> and <code>AAAA</code> endpoints, <code>CNAME</code> targets, <code>MX</code> priorities, <code>TXT</code> records (including SPF, DKIM, and DMARC), <code>NS</code> delegations, and current <code>TTL</code> values. If you are changing local DNS settings to test from a clean vantage point, record your existing server addresses first: on Debian Linux, back up <code>/etc/resolv.conf</code> to <code>/etc/resolv.conf.auto</code> and note any <code>domain-name-servers</code> lines in <code>/etc/dhcp/dhclient.conf</code>; on routers or mobile devices, write down the current primary and secondary DNS IPs before overwriting them.</p>
+<h3>2. Cross-check against Google Public DNS and Cloudflare DNS records</h3>
+<p>Once your baseline is saved, compare what your local network sees against an independent recursive resolver. Point your test query or device at Google Public DNS using IPv4 <code>8.8.8.8</code> and <code>8.8.4.4</code>, or IPv6 <code>2001:4860:4860::8888</code> and <code>2001:4860:4860::8844</code> (entering the full eight-field form <code>2001:4860:4860:0:0:0:0:8888</code> and <code>2001:4860:4860:0:0:0:0:8844</code> on hardware that rejects <code>::</code> shorthand). If you verify resolution in a browser, quit and reopen the browser and refresh several times to rule out local page caching; if a hostname fails while a direct IP like <code>216.218.228.119</code> (or <code>2001:470:1:18::119</code> on IPv6-only networks without DNS64) loads, you have isolated a DNS configuration issue rather than a general network outage.</p>
+<p>Next, compare those recursive answers line by line against your authoritative Cloudflare DNS records. Check whether <code>A</code>, <code>AAAA</code>, or <code>CNAME</code> entries are set to <strong>Proxied</strong> or <strong>DNS Only</strong>, because proxied records default to an Auto <code>TTL</code> of 300 seconds, whereas DNS-only records honor custom <code>TTL</code> values.</p>
+<h3>3. Confirm delegation with ICANN Lookup</h3>
+<p>If Google Public DNS and your zone dashboard still disagree, verify which provider holds authoritative delegation using the ICANN Registration Data Lookup Tool. Built on the IETF's Registration Data Access Protocol (RDAP), the tool queries registry operators and registrars in real time—falling back to port 43 WHOIS if RDAP data is unavailable—to confirm the domain's active <code>NS</code> records. ICANN does not retain data from RDAP-compliant lookups (though transitory storage can occur during WHOIS failover lookups), and if an OSINT or security investigation requires nonpublic generic top-level domain registration details, you can submit a request through ICANN's Registration Data Request Service (RDRS).</p>
+<h2>Common pitfalls and false-positive traps when you export and read DNS lookup results</h2>
+<p>Even when you query the right hostname, protocol mechanics and provider behaviors can skew what lands in your clipboard.</p>
+<h3>Truncated UDP responses and shadowed records</h3>
+<p>Under RFC 1035, standard DNS queries over UDP port 53 are limited to 512 bytes, not counting IP or UDP headers. When a response exceeds 512 bytes, the server sets the <code>TC</code> (TrunCation) bit in the header and trims the packet from the end forward. Clients that do not automatically retry over TCP port 53 may display or export an incomplete record set without warning.</p>
+<p><code>CNAME</code> behavior creates another frequent trap. Cloudflare uses <code>CNAME</code> flattening for performance, and on proxied <code>CNAME</code> records, queries for other record types at that same alias are not supported. If <code>abc.example.com</code> is a proxied <code>CNAME</code> pointing to <code>target.external.test</code>, querying <code>abc.example.com</code> for a <code>TXT</code> record will not return the <code>TXT</code> record hosted on <code>target.external.test</code>.</p>
+<h3>Stale TTL caches, SOA floors, and case assumptions</h3>
+<p>Resolvers track cached records using 32-bit second timers that count down toward expiration, while authoritative zone data holds constant relative <code>TTL</code> values. Under RFC 1035, the <code>MINIMUM</code> field in a zone's <code>SOA</code> record sets a floor for negative-response caching. In Cloudflare, querying the <code>SOA</code> record itself returns whichever is smaller between the Record TTL (default 3,600 seconds) and Minimum TTL (default 1,800 seconds).</p>
+<p>Watch for two additional edge cases in exported logs:</p>
+<ul>
+<li><strong>Zone load failures</strong>: Under RFC 1035, if a master file contains a syntax error—such as a malformed delegation—the name server suppresses the zone load or returns authoritative name errors (<code>RCODE 3</code>), which can look like deleted records in a lookup table.</li>
+<li><strong>Case sensitivity</strong>: RFC 1035 requires name servers and resolvers to compare ASCII domain labels case-insensitively (<code>A=a</code>), even though storage often preserves the case of the first label. Mixed-case strings in an export do not indicate separate hostnames.</li>
+</ul>
+<h2>Concrete cleanup actions before you share DNS lookup records</h2>
+<p>Before pasting copied records into a migration ticket, incident report, or vendor handoff, clean the export so downstream teams do not apply the wrong rows:</p>
+<ul>
+<li><strong>Filter by exact owner name (</strong><strong>NAME</strong><strong>)</strong>: Remove apex (<code>@</code>) or sibling subdomain rows that do not belong to the target hostname, especially <code>MX</code> records that govern mail only for their exact owner name.</li>
+<li><strong>Verify DNS record types MX TXT CNAME AAAA against limits</strong>: Confirm that no single record exceeds RFC 1035's 4,096-byte wire format ceiling and that multiple Cloudflare records sharing a name and type stay within 8,192 combined characters.</li>
+<li><strong>Check formatting and origin rules</strong>: Ensure hostnames follow the letters-digits-hyphens (LDH) rule for TLS certificate compatibility, store <code>AAAA</code> addresses in canonical RFC 5952 notation, and confirm that origin <code>A</code> or <code>AAAA</code> records never point to a Cloudflare IP.</li>
+<li><strong>Validate delegation and SOA timers</strong>: Keep <code>NS</code> delegations at seven or fewer per RFC 1912 (Cloudflare rejects more than 10 per delegation name), and verify that <code>SOA</code> Retry does not exceed Refresh and Expire is not smaller than Refresh.</li>
+</ul>
 <h2>Frequently asked questions</h2>
-<h3>Why does “Copy all records” ignore the active table filter in MyRecon DNS Lookup?</h3>
-<p>The filter buttons narrow the visual table so you can read one record type quickly, while “Copy all records” preserves the entire lookup snapshot with the queried hostname on line one so nothing critical (like MX or TXT records) is silently dropped during a handoff.</p>
-<h3>Should I query the apex domain and www separately before moving a website?</h3>
-<p>Yes. The apex domain and <code>www</code> subdomain are distinct DNS nodes and frequently use different record types or point to different targets. See our field note on <a href="/guides/dns-records-explained.html">why apex and www DNS records differ</a>.</p>
-<h3>How should I format a single DNS record in a ticket or chat handoff?</h3>
-<p>Always include four fields on one line: the exact queried hostname, the record type, the full record value, and the observed TTL plus UTC timestamp—for example, <code>www.example.org | CNAME | cname.vercel-dns.com | TTL 300s (2026-12-05 UTC)</code>.</p>
+<h3>Why did "Copy all records" include MX records when I filtered for TXT?</h3>
+<p>Browser lookup tools usually apply table filters only to the visual interface, while the "Copy all records" button pulls from the full underlying query response—such as a wildcard <code>QTYPE=*</code> lookup—which bundles all record types returned at that owner name.</p>
+<h3>How do I know if a missing record is caused by caching or wrong nameservers?</h3>
+<p>Cross-check the hostname against Google Public DNS (<code>8.8.8.8</code> and <code>8.8.4.4</code>) and inspect the record's <code>TTL</code> and <code>SOA</code> Minimum TTL for active caching. If the mismatch persists, run the domain through ICANN's RDAP-based Registration Data Lookup Tool to confirm which authoritative nameservers hold delegation.</p>
+<h3>Can I query a TXT record on a proxied CNAME alias?</h3>
+<p>No. Under RFC 1035 and Cloudflare's DNS documentation, <code>CNAME</code> aliases cannot coexist with other record types at the same label, and querying a proxied <code>CNAME</code> for a <code>TXT</code> record will not return the <code>TXT</code> record sitting on the target hostname.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc1035" rel="noopener noreferrer">IETF RFC Editor: RFC 1035: Domain Names - Implementation and Specification</a></li>
+  <li><a href="https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/" rel="noopener noreferrer">Cloudflare Docs: DNS record types reference</a></li>
+  <li><a href="https://developers.google.com/speed/public-dns/docs/using" rel="noopener noreferrer">Google Developers: Using Google Public DNS</a></li>
+  <li><a href="https://lookup.icann.org/en" rel="noopener noreferrer">ICANN: ICANN Registration Data Lookup Tool</a></li>
+</ul>
+
+<p>Inspect public domain records directly in your browser using the <a href="/dns-lookup.html">MyRecon DNS lookup tool</a> and <a href="/whois-lookup.html">WHOIS lookup</a>.</p>

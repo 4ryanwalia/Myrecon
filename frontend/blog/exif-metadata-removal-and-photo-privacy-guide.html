@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXIF Metadata Removal &amp; Photo Privacy | MyRecon</title>
+  <meta name="description" content="See which GPS coordinates, device serials, and IPTC/XMP tags survive uploads, which platforms strip EXIF, and how to scrub photos safely before sharing.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/blog/exif-metadata-removal-and-photo-privacy-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="EXIF Metadata Removal &amp; Photo Privacy | MyRecon">
+  <meta property="og:description" content="See which GPS coordinates, device serials, and IPTC/XMP tags survive uploads, which platforms strip EXIF, and how to scrub photos safely before sharing.">
+  <meta property="og:url" content="https://www.myrecon.xyz/blog/exif-metadata-removal-and-photo-privacy-guide.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyRecon: public-source research and online privacy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EXIF Metadata Removal &amp; Photo Privacy | MyRecon">
+  <meta name="twitter:description" content="See which GPS coordinates, device serials, and IPTC/XMP tags survive uploads, which platforms strip EXIF, and how to scrub photos safely before sharing.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/blog.css">
+  <meta name="google-adsense-account" content="ca-pub-6109270472398539">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+  <meta property="article:published_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:section" content="Photo privacy">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"EXIF metadata removal and photo privacy: what images actually leak","description":"See which GPS coordinates, device serials, and IPTC/XMP tags survive uploads, which platforms strip EXIF, and how to scrub photos safely before sharing.","datePublished":"2026-12-16","dateModified":"2026-12-16","articleSection":"Photo privacy","inLanguage":"en","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".article-body > p:first-of-type"]},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/blog/exif-metadata-removal-and-photo-privacy-guide.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.myrecon.xyz/blog/"},{"@type":"ListItem","position":3,"name":"EXIF metadata removal and photo privacy: what images actually leak","item":"https://www.myrecon.xyz/blog/exif-metadata-removal-and-photo-privacy-guide.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.myrecon.xyz/blog/exif-metadata-removal-and-photo-privacy-guide.html#faq","mainEntity":[{"@type":"Question","name":"Does stripping GPS from photos remove camera serial numbers and timestamps?","acceptedAnswer":{"@type":"Answer","text":"No. If you only strip gps from photos , you clear the GPSInfoIFD tags while leaving 0th IFD , ExifIFD , MakerNote , IPTC, and XMP data intact. That means BodySerialNumber , LensSerialNumber , CameraOwnerName , and DateTimeOriginal can still identify your hardware and exact capture time. Run a full scrub and verify the output with an exif viewer ."}},{"@type":"Question","name":"Why does WhatsApp Document mode leak metadata when regular photo sharing does not?","acceptedAnswer":{"@type":"Answer","text":"Regular photo sharing recompresses the image on the platform's servers, which strips EXIF from the copy other users download—though the platform itself still ingests the original metadata on upload. Sending an image as a \"Document\" or uncompressed attachment bypasses that recompression, preserving the original file's GPS coordinates and device identifiers for every recipient."}},{"@type":"Question","name":"Is it safe to upload sensitive photos to an online photo metadata viewer?","acceptedAnswer":{"@type":"Answer","text":"Not if the site transmits your image to a remote server for processing. Before a sensitive photo leaves your device, inspect and scrub it locally using an offline utility like ExifTool—which never makes an internet connection—or a client-side browser photo metadata viewer powered by HTMLCanvasElement.toBlob() ."}}]}</script>
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+  <link rel="alternate" type="text/markdown" href="/blog/exif-metadata-removal-and-photo-privacy-guide.md">
+  <link rel="describedby" href="/llms.txt">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="font-size:.88rem;margin:16px 0 20px;color:var(--text-dim)">
+      <a href="/" style="color:var(--text-dim);text-decoration:none">Home</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <a href="/blog/" style="color:var(--text-dim);text-decoration:none">Blog</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <span style="color:var(--text);font-weight:500" aria-current="page">EXIF metadata removal and photo privacy: what images actually leak</span>
+    </nav>
+    <article class="article">
+      <span class="kicker">Photo privacy</span>
+      <h1>EXIF metadata removal and photo privacy: what images actually leak</h1>
+      <p class="meta">Updated <time datetime="2026-12-16">16 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">How we check facts</a></p>
+      <p class="lead">Digital photographs routinely carry far more than visible pixels, embedding three distinct metadata standards—EXIF, IPTC Photo Metadata, and Adobe XMP—that can expose exact capture coordinates, camera serial numbers, creator contact details, and editing history. For cybersecurity practitioners and OSINT analysts, knowing how to <strong>remove exif data</strong> reliably—and understanding where automated platform stripping falls short—is a basic operational requirement before any image leaves a local device.</p>
+<figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#what-digital-photographs-actually-store-outside-the-pixels">What Digital Photographs Actually Store Outside the Pixels</a></li><li><a href="#why-social-media-and-messaging-apps-do-not-solve-the-problem">Why Social Media and Messaging Apps Do Not Solve the Problem</a></li><li><a href="#inspecting-files-before-you-share-using-an-exif-viewer-safely">Inspecting Files Before You Share: Using an EXIF Viewer Safely</a></li><li><a href="#step-by-step-verification-and-cleanup-workflows">Step-by-Step Verification and Cleanup Workflows</a></li><li><a href="#common-pitfalls-and-false-positive-traps">Common Pitfalls and False-Positive Traps</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></nav>
+<h2 id="what-digital-photographs-actually-store-outside-the-pixels">What Digital Photographs Actually Store Outside the Pixels</h2>
+<p>Most people treat an image file as a flat grid of color values, yet modern camera and editing pipelines pack structured headers alongside the compressed pixel stream. When you open a JPEG or RAW file without inspecting those headers, you can unknowingly distribute a detailed forensic trail.</p>
+<h3>EXIF and the CIPA DC-008 Standard</h3>
+<p>Exchangeable image file format (EXIF), standardized under CIPA DC-008, is the primary container for camera-generated technical and location data. Revision 2.3 of the specification was published in April 2010 and revised in December 2012. In a standard compressed JPEG, EXIF attribute information sits inside the <code>APP1</code> application marker segment, which is capped at 64 kilobytes under the JPEG standard and organized into a TIFF header followed by Image File Directories (<code>0th IFD</code>, <code>Exif IFD</code>, and <code>1st IFD</code>).</p>
+<p>From an OSINT and privacy standpoint, those directories hold several high-risk fields:</p>
+<ul>
+<li><strong>Hardware and owner identifiers:</strong> Beyond basic camera make and model, Exif 2.3 supports <code>CameraOwnerName</code> (tag 42032), <code>BodySerialNumber</code> (tag 42033), <code>LensMake</code>, <code>LensModel</code>, <code>LensSerialNumber</code> (tag 42037), and <code>ImageUniqueID</code> (a 128-bit hexadecimal identifier). Proprietary <code>MakerNote</code> blocks (tag 37500) written by manufacturers such as Apple, Canon, Nikon, Sony, Google, and DJI can also store owner names and serial numbers.</li>
+<li><strong>Precision timestamps:</strong> Tags such as <code>DateTimeOriginal</code>, <code>SubSecTimeOriginal</code>, and <code>SubSecTimeDigitized</code> record when a photo was captured down to fractions of a second.</li>
+<li><strong>Embedded thumbnails:</strong> The <code>1st IFD</code> can store a secondary thumbnail preview—even an entire compressed JPEG stream from <code>SOI</code> to <code>EOI</code>—inside the <code>APP1</code> segment. If an editor crops the primary image without regenerating or clearing the <code>1st IFD</code> thumbnail, the uncropped original can remain inside the file header.</li>
+<li><strong>GPS Sub-IFD coordinates:</strong> The <code>GPSInfoIFD</code> records <code>GPSLatitude</code>, <code>GPSLongitude</code>, <code>GPSAltitude</code>, atomic-clock <code>GPSTimeStamp</code>, <code>GPSDateStamp</code>, receiver speed (<code>GPSSpeed</code>), and camera bearing (<code>GPSImgDirection</code>). Under Exif 2.3, <code>GPSProcessingMethod</code> and <code>GPSHPositioningError</code> also accommodate positioning derived from mobile phone base stations and wireless LANs.</li>
+</ul>
+<p>Because those fields pinpoint where a device stood and which physical hardware took the shot, learning to <strong>strip gps from photos</strong> and clear hardware tags is the baseline step for protecting location privacy.</p>
+<h3>IPTC, XMP, and the Metadata Privacy Blind Spot</h3>
+<p>Clearing camera-generated EXIF tags alone does not guarantee a clean file. Workflow tools, newsrooms, and photo editors rely on two additional standards—IPTC Photo Metadata and Adobe XMP—creating a common <strong>iptc xmp metadata privacy</strong> blind spot when users assume a basic EXIF cleaner wiped everything.</p>
+<p>The IPTC Photo Metadata Standard (version 2025.1) defines administrative, descriptive, and rights-oriented fields that often carry personally identifiable information. These include <code>Creator</code>, <code>Creator's Contact Info</code> (street address, city, state or province, country, email, phone number, and web URL), <code>Copyright Notice</code>, <code>Rights Usage Terms</code>, <code>Event Name</code>, and geographical hierarchies covering <code>Sublocation</code>, <code>City</code>, <code>Province or State</code>, and <code>Country</code>. The <code>Title</code> field is also frequently populated with the original filename, which can leak internal project names or case identifiers. Version 2025.1 even introduced <code>AI System Used</code> (<code>Iptc4xmpExt:AISystemUsed</code>) to record the generative model behind synthetic images.</p>
+<p>Adobe XMP embeds XML packets directly into image files and can retain editing history, crop coordinates, and ratings. XMP also serves as a transport layer for IPTC Core and Extension properties—including region boundary coordinates and <code>exif:GPSLatitude</code>—meaning location or identity tags removed from binary EXIF blocks can still persist inside an XMP packet if a tool only targets <code>APP1</code> EXIF tags.</p>
+<h2 id="why-social-media-and-messaging-apps-do-not-solve-the-problem">Why Social Media and Messaging Apps Do Not Solve the Problem</h2>
+<p>A widespread misconception is that social networks and chat platforms eliminate metadata risk automatically on your behalf. In practice, relying on platform behavior leaves two distinct exposure paths open.</p>
+<p>First, while major public feeds—including Instagram, Facebook, X, Reddit, and TikTok—strip EXIF from public downloads during server-side compression and resizing, those platforms still ingest and log the original unstripped GPS and device metadata on their own servers upon upload for analytics and moderation. The public viewer cannot download your coordinates, but the platform already has them.</p>
+<h3>The WhatsApp Document Mode EXIF Trap and Uncompressed Attachments</h3>
+<p>Second, many everyday sharing workflows bypass server-side image compression altogether. Sending a photograph as a "Document" or uncompressed file attachment in WhatsApp, Telegram, Slack, Discord, or standard email preserves the full original EXIF GPS coordinates and device identifiers for every recipient on the thread. In security investigations and OSINT collection, <strong>whatsapp document mode exif</strong> leaks remain a frequent source of accidental geolocation, because senders assume a messaging app behaves the same way regardless of which attachment button they tap.</p>
+<h2 id="inspecting-files-before-you-share-using-an-exif-viewer-safely">Inspecting Files Before You Share: Using an EXIF Viewer Safely</h2>
+<p>Safe photo hygiene starts before an image ever touches an external server. Before distributing sensitive imagery, inspect the file locally with an offline <strong>exif viewer</strong> or a browser-based <strong>photo metadata viewer</strong> that processes files on-device rather than uploading them to a remote backend.</p>
+<p>For deep local inspection, Phil Harvey's ExifTool remains the standard command-line utility. It reads and writes EXIF, GPS, IPTC, XMP, JFIF, ICC profiles, Photoshop IRB blocks, C2PA JUMBF metadata, and proprietary camera maker notes across thousands of camera models. Running an inspection pass shows you exactly which IFDs, XMP packets, or embedded thumbnails exist in a file before you strip them—and lets you verify afterward that nothing sensitive survived the cleanup.</p>
+
+<h2 id="step-by-step-verification-and-cleanup-workflows">Step-by-Step Verification and Cleanup Workflows</h2>
+<p>Once you know what a photograph contains, the goal is to <strong>remove exif data</strong> locally before the file ever touches an external server. Three practical workflows cover most operational needs, depending on whether you work from a terminal, a browser, or a phone.</p>
+<h3>Auditing and Stripping Locally with ExifTool</h3>
+<p>Phil Harvey's ExifTool never makes an internet connection, so your files stay on your machine throughout inspection and cleanup. Start by auditing what is actually inside the image rather than guessing:</p>
+<p><code>exiftool -a -u -g1 -s photo.jpg </code></p>
+<p>Adding <code>-a</code> surfaces duplicate tags, <code>-u</code> prints unknown tags, <code>-g1</code> groups output by specific location (such as <code>IFD0</code>, <code>ExifIFD</code>, <code>GPS</code>, <code>IPTC</code>, and <code>XMP</code>), and <code>-s</code> shows exact tag names. To scrub all metadata groups from a JPEG, run:</p>
+<p><code>exiftool -all= photo.jpg </code></p>
+<p>By default, ExifTool preserves the original file by appending <code>_original</code> to its name, giving you a built-in fallback while you test the output. Verify whether an <code>ICC_Profile</code> should be retained so color reproduction does not shift, and if the file carries C2PA provenance data, delete the JUMBF group explicitly with <code>-JUMBF:all=</code>. Afterward, run your <strong>exif viewer</strong> command again or compare both versions with <code>exiftool -diff photo.jpg_original photo.jpg</code> to confirm that <code>GPS</code>, <code>MakerNote</code>, <code>IPTC</code>, <code>XMP</code>, and <code>1st IFD</code> thumbnail blocks are gone.</p>
+<h3>Browser-Based Pixel Re-Encoding with HTMLCanvasElement.toBlob()</h3>
+<p>When you cannot install command-line tools, a client-side <strong>photo metadata viewer</strong> (such as <code>/exif-viewer.html</code>) can scrub a photo entirely in memory using the browser's <code>HTMLCanvasElement.toBlob()</code> API. Drawing the image onto a <code>&lt;canvas&gt;</code> element and calling <code>toBlob(callback, type, quality)</code> converts the rendered bitmap into a fresh <code>Blob</code> file. Because only the visible pixel grid is redrawn and encoded, EXIF directories, <code>1st IFD</code> thumbnails, IPTC blocks, and XMP packets are left behind.</p>
+<p>Under the MDN specification, <code>toBlob()</code> defaults to <code>image/png</code> if <code>type</code> is omitted or unsupported, while <code>image/jpeg</code> and <code>image/webp</code> accept a <code>quality</code> number between <code>0</code> and <code>1</code>. Note that Safari and Safari on iOS do not support <code>image/webp</code> in <code>toBlob()</code>, falling back to PNG instead, and exported files that support resolution metadata are written at 96 dpi. Always confirm the tool runs locally in the browser rather than posting the file to a remote endpoint.</p>
+<h3>Mobile Share Sheet Controls and Post-Export Checks</h3>
+<p>On smartphones, enable the Share Sheet location-removal toggle before sending photos over messaging apps. This step matters most when bypassing standard image compression—such as sending full-resolution files where <strong>whatsapp document mode exif</strong> leaks would otherwise hand recipients your exact coordinates. Regardless of which method you use, inspect the final exported copy in your viewer and rename the file neutrally before sharing.</p>
+<h2 id="common-pitfalls-and-false-positive-traps">Common Pitfalls and False-Positive Traps</h2>
+<p>Even experienced practitioners run into edge cases where a file looks clean at a glance but still leaks data or breaks visually.</p>
+<h3>Format-Specific Stripping Gaps in TIFF, PNG, PDF, and RAW</h3>
+<p>ExifTool's own documentation warns that deleting all metadata does not behave identically across file containers:</p>
+<ul>
+<li><strong>JPEG:</strong> Deleting all metadata removes APP segments (except Adobe <code>APP14</code>, which is kept by default) and trailers, effectively clearing standard metadata.</li>
+<li><strong>TIFF:</strong> XMP, IPTC, <code>ICC_Profile</code>, and <code>ExifIFD</code> are removed, but some EXIF tags can remain in <code>IFD0</code> unless you clear them with the <code>CommonIFD0</code> shortcut.</li>
+<li><strong>PNG:</strong> Only XMP, EXIF, <code>ICC_Profile</code>, and native PNG textual chunks are removed.</li>
+<li><strong>PDF:</strong> Original metadata is never actually deleted by ExifTool; edits remain reversible.</li>
+<li><strong>RAW formats:</strong> Stripping all metadata from RAW camera files is not recommended because it can remove proprietary tags needed to render the image properly. Export a clean JPEG or PNG derivative for sharing instead.</li>
+</ul>
+<h3>Sideways Photos from Stripped Orientation Tags</h3>
+<p>Under CIPA DC-008, cameras frequently store pixel rows unrotated and rely on the <code>Orientation</code> tag (Tag 274) with values <code>1</code> through <code>8</code> to tell viewers how to rotate or flip the image on screen. If you <strong>remove exif data</strong> without rotating the underlying pixels first—and resetting <code>Orientation</code> to <code>1</code>—the scrubbed photo can appear sideways or upside down. Pixel re-encoding via <code>&lt;canvas&gt;</code> avoids this trap when the browser applies orientation before drawing, whereas raw header stripping requires rotating the pixels beforehand.</p>
+<h3>Visual Leaks, Filenames, and Dual IIM/XMP Storage</h3>
+<p>Metadata hygiene also fails when practitioners overlook what sits outside binary headers or inside the image itself. For <strong>iptc xmp metadata privacy</strong>, remember that IPTC Photo Metadata properties are commonly written in parallel to both legacy IIM blocks and XMP namespaces. A basic cleaner that only wipes <code>APP1</code> EXIF leaves XMP creator names, contact details, or <code>exif:GPSLatitude</code> untouched. Finally, metadata scrubbing never removes visual clues inside the pixels—such as street signs, license plates, delivery labels, or window reflections—or sensitive words left in the filename.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Does stripping GPS from photos remove camera serial numbers and timestamps?</h3>
+<p>No. If you only <strong>strip gps from photos</strong>, you clear the <code>GPSInfoIFD</code> tags while leaving <code>0th IFD</code>, <code>ExifIFD</code>, <code>MakerNote</code>, IPTC, and XMP data intact. That means <code>BodySerialNumber</code>, <code>LensSerialNumber</code>, <code>CameraOwnerName</code>, and <code>DateTimeOriginal</code> can still identify your hardware and exact capture time. Run a full scrub and verify the output with an <strong>exif viewer</strong>.</p>
+<h3>Why does WhatsApp Document mode leak metadata when regular photo sharing does not?</h3>
+<p>Regular photo sharing recompresses the image on the platform's servers, which strips EXIF from the copy other users download—though the platform itself still ingests the original metadata on upload. Sending an image as a "Document" or uncompressed attachment bypasses that recompression, preserving the original file's GPS coordinates and device identifiers for every recipient.</p>
+<h3>Is it safe to upload sensitive photos to an online photo metadata viewer?</h3>
+<p>Not if the site transmits your image to a remote server for processing. Before a sensitive photo leaves your device, inspect and scrub it locally using an offline utility like ExifTool—which never makes an internet connection—or a client-side browser <strong>photo metadata viewer</strong> powered by <code>HTMLCanvasElement.toBlob()</code>.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://www.cipa.jp/std/documents/e/DC-008-2012_E.pdf" rel="noopener noreferrer">CIPA / JEITA: CIPA DC-008 Exif Standard</a></li>
+  <li><a href="https://www.iptc.org/std/photometadata/specification/IPTC-PhotoMetadata" rel="noopener noreferrer">IPTC: IPTC Photo Metadata Standard</a></li>
+  <li><a href="https://exiftool.org/" rel="noopener noreferrer">ExifTool: ExifTool by Phil Harvey</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob" rel="noopener noreferrer">MDN Web Docs: HTMLCanvasElement.toBlob() Specification</a></li>
+</ul>
+      <div class="callout">
+        <p><strong>Use these checks for your own accounts or work you are authorised to do.</strong> MyRecon reports public-source results; a matching handle is not proof that two accounts belong to the same person. See our <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
+      </div>
+      <aside class="blog-related" aria-label="Related articles"><h2 id="continue-your-research">Continue your research</h2><ul><li><a href="/blog/reading-photo-export-results.html">What does “metadata-checked” mean on my photo download?</a></li><li><a href="/blog/data-broker-opt-out-verification-guide.html">How to verify data broker opt-outs actually stuck</a></li><li><a href="/blog/infostealer-logs-vs-server-breaches-2026.html">Infostealer logs vs server breaches: 2026 threat analysis</a></li></ul></aside>
+      <p><a href="/#tool">Try the MyRecon OSINT tool</a> · <a href="/username-checker.html">Username checker</a> · <a href="/blog/">More from the MyRecon blog</a> · <a href="/guides/">Browse all guides</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/consent.js?v=10"></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+</body>
+</html>

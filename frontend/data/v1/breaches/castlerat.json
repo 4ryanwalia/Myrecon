@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -47,13 +47,14 @@
         "The reported exposed data includes Email addresses, Passwords."
       ],
       "editorial": [
-        "This entry is not a company that lost its customers' data. It is the other side of the transaction: a remote access trojan, taken down by Europol and its partners, whose infrastructure held what it had collected from infected computers. If your address is in here, the likely story is not that a website you trusted was breached.",
-        "It is that a machine you used, or one an account of yours was signed into, was under someone else's control. That changes the advice. Changing one password is the response to a site breach. A RAT sees everything typed on the infected machine, so every password used there should be treated as known, including ones for sites that were never breached at all.",
-        "The 893,000 unique passwords Europol shared are now in Pwned Passwords, which is the quickest way to check whether yours is among them. The order matters. Clean or replace the infected device first, then change passwords from a different, trusted device, starting with email, because email resets everything else. Changing passwords on a machine that is still compromised just hands over the new ones.",
-        "The record's dates are unusually tight. The takedown happened in November 2026 and the data reached HIBP the next day, because it came from law enforcement rather than from a criminal forum. That reverses the normal sequence in this archive.",
-        "Instead of finding out years after the data started circulating, people in this set can learn about the compromise around the time the operation was disrupted, which is the earliest anyone could reasonably have known. The numbers also say something about password habits.",
-        "Europol shared 893,000 unique passwords that were observed more than three million times across accounts on infected machines, which means many of those passwords were seen more than once. If you find one of your passwords in Pwned Passwords because of this entry, assume every account that shares it is exposed, not only the one you were thinking of.",
-        "A password manager that generates a different password per site is what stops one infected machine from becoming access to everything."
+        "What happened: On 12 November 2026, Europol and international law enforcement partners dismantled server infrastructure supporting multiple malware families under Operation Endgame, including the Remote Access Trojan (RAT) CastleRAT, alongside Gootloader and StealC. Across the broader sweep, police seized 235 servers (120 tied specifically to CastleRAT), 257 domains, and 6.4 million victim datasets.",
+        "Rather than a breach of a single website or company, CastleRAT represents credential and system theft directly from infected victim computers.",
+        "Europol immediately supplied seized CastleRAT datasets to Have I Been Pwned (HIBP) in two waves: an initial 180,000 email addresses and 893,000 unique passwords (observed over 3 million times across infected accounts) added on 13 November 2026, followed later that month by another 251,000 unique email addresses and 1.3 million passwords, bringing the verified HIBP total to 430,557 unique email addresses.",
+        "How it happened (technical root cause): Victims were compromised when CastleRAT malware infected their Windows computers via malicious downloads, cracked software, poisoned search results, or weaponized email attachments. Once installed, the RAT granted attackers remote control, logged keystrokes, harvested saved browser credentials, and extracted session cookies, transmitting stolen logins back to criminal command-and-control servers.",
+        "The ratio of 893,000 unique passwords appearing over 3 million times highlights extensive cross-site password reuse by infected users.",
+        "Why it happened (motive and threat actor context): CastleRAT operated within the cybercrime-as-a-service ecosystem, enabling malware operators and initial access brokers to monetize stolen personal and corporate credentials, cryptocurrency wallets, browser session cookies, and remote network access by reselling high-value targets to ransomware affiliates and fraud crews.",
+        "What happened next (timeline and remediation): Unusually, HIBP cataloged the first wave within 24 hours of the 12 November 2026 law enforcement raid and ingested all recovered passwords into Pwned Passwords. Unlike forum leaks that surface months or years after theft, this law enforcement handoff enabled victims to discover endpoint compromise immediately around the takedown date.",
+        "Authorities and Operation Endgame partners advised victims to disinfect or factory-reset compromised machines before changing passwords on a separate clean device (starting with primary email recovery accounts), sign out of all active browser sessions to invalidate stolen cookies, check exposed passwords in Pwned Passwords, and enable app-based two-factor authentication alongside unique password-manager credentials across all accounts."
       ]
     },
     "check_targets": [

@@ -5,11 +5,110 @@
   "description": "Use a practical response plan for exposed passwords, sessions, contact details and payment data. Work through an example and record what you changed.",
   "category": "Breach response",
   "datePublished": "2026-12-11",
-  "dateModified": "2026-12-12",
-  "siteVariant": "myosint"
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "what to do after a data breach",
+    "data breach response checklist",
+    "password reset revoke sessions",
+    "freeze credit after breach",
+    "identitytheft.gov databreach",
+    "nist 800-63b compromised password"
+  ],
+  "siteVariant": "myosint",
+  "faq": [
+    {
+      "question": "What should I do first if I am unsure what to do after a data breach?",
+      "answer": "Start with the data breach response checklist at IdentityTheft.gov/databreach : check whether anyone has already misused your information, pull your free credit reports from AnnualCreditReport.com , and triage your next steps based on whether payment cards, login credentials, or immutable identifiers were exposed."
+    },
+    {
+      "question": "Does a password reset revoke sessions automatically on compromised accounts?",
+      "answer": "No—a password reset revoke sessions workflow requires separate action. After changing the password, use the account's \"Sign out of all devices\" option, revoke unrecognized third-party OAuth apps, and inspect email forwarding or filter rules for hidden attacker persistence."
+    },
+    {
+      "question": "Should I still freeze credit after breach notifications if I already have credit monitoring?",
+      "answer": "Yes. Credit monitoring alerts you after a credit check, new loan, or late payment hits your report, whereas a free credit freeze at Equifax, Experian, and TransUnion prevents anyone from opening a new credit account in your name while the freeze is in place."
+    }
+  ]
 }
 -->
-<p class="lead">If you see an unfamiliar charge, contact the bank or card issuer immediately through its app or the number on your card. If someone has changed your login, start the service’s account recovery process on a trusted device. You can act on those signs while the company investigates the breach.</p>
+<p class="lead">Knowing <strong>what to do after a data breach</strong> starts with resisting the urge to panic and change every password you own at random. An effective response prioritizes containment by the exact class of data exposed—whether payment cards, login credentials, or immutable government identifiers—so you evict attackers before they can pivot.</p>
+<h2>Triage First: Building a Data Breach Response Checklist by Data Class</h2>
+<p>Most breach notifications arrive days or weeks after the intrusion, which means your first job is to determine whether someone has already misused your records. The Federal Trade Commission's <strong>IdentityTheft.gov/databreach</strong> portal (often searched as <code>identitytheft.gov databreach</code>) structures its <strong>data breach response checklist</strong> around a single threshold question: has anyone used your information to open an account, make a purchase, apply for a loan, file taxes, get a job, or claim government benefits? If the answer is yes, you move straight into formal identity theft reporting and recovery. If the answer is no—or you cannot tell yet—you execute targeted containment based on what leaked.</p>
+<p>Breaking the exposure into three buckets keeps you from wasting first-hour momentum:</p>
+<ul>
+<li><strong>Payment and banking details:</strong> Card numbers and account numbers require immediate contact with the issuing institution to stop unauthorized charges and close compromised accounts.</li>
+<li><strong>Authentication credentials:</strong> Exposed usernames and passwords demand targeted password rotation, session revocation, and stronger multi-factor authentication.</li>
+<li><strong>Immutable identifiers:</strong> Leaked Social Security numbers, dates of birth, driver's license numbers, or passport details cannot be reset, so you must <strong>freeze credit after breach</strong> disclosures and lock down tax and employment channels.</li>
+</ul>
+<h2>Immediate Financial Containment: Payment Cards and Bank Accounts</h2>
+<p>When a breach exposes debit cards, credit cards, or banking details, speed matters more than password hygiene.</p>
+<h3>Canceling Compromised Cards Without Falling for Scams</h3>
+<p>If payment card numbers leaked or unfamiliar charges appear, contact your bank or card issuer right away to cancel the card and request a replacement. Always initiate that call or chat through the issuer's verified mobile app, the phone number printed on the back of your physical card, or the number on an official account statement—never through links in an unexpected text or email. The FTC also maintains verified contact details for major institutions at <code>IdentityTheft.gov/Top-Company-Contacts</code>. Once the card is replaced, review recent transactions for unauthorized activity, work with the fraud department to remove any fraudulent charges, and update legitimate recurring payments with the new card number.</p>
+<h3>Closing Exposed Bank and Investment Accounts</h3>
+<p>Exposed bank or investment account numbers carry a higher risk than a leaked card number because an attacker can attempt to access or withdraw funds directly. In that scenario, the FTC advises contacting your bank or brokerage through a verified number or website, closing the compromised account, and opening a new one. Afterward, monitor your statements regularly for unauthorized withdrawals, report any fraudulent transfers to the institution's fraud department, and migrate your automatic bill payments to the new account.</p>
+<h2>Credential Rotation: Following NIST 800-63B Compromised Password Guidance</h2>
+<p>When login credentials surface in a breach, rotating the exposed password is only the opening move.</p>
+<h3>Prioritizing Primary Email and Financial Accounts</h3>
+<p>Start by logging into the affected account and changing its password—and its username, if the service allows it. Next, hunt down every other service where you reused that same password and replace it there as well. Work in order of blast radius: secure your primary email inbox first, followed by financial accounts, then secondary logins. On any financial site or storefront that stores a payment card, inspect your profile for unauthorized charges or silent account modifications such as a changed mailing address. If an attacker has already locked you out, contact the service provider directly using verified channels or consult <code>ftc.gov/hackedaccount</code> for account recovery steps.</p>
+<h3>Long Passphrases and Breached-Password Blocklists</h3>
+<p>For <strong>NIST 800-63B compromised password</strong> remediation—codified in NIST Special Publication 800-63B under the 2025 Digital Identity Guidelines (NIST SP 800-63-4)—the priority is length and uniqueness rather than arbitrary character-substitution tricks. Use a long, unique passphrase for every account and ensure new passwords are screened against breached-password blocklists so you do not rotate from one leaked credential into another.</p>
+<p>At the same time, upgrade how you prove your identity at login. Under NIST SP 800-63B, Authentication Assurance Level 1 (AAL1) relies on a single factor, though multi-factor authentication is recommended, whereas Authentication Assurance Level 2 (AAL2) requires two distinct authentication factors and mandates that applications offer a phishing-resistant option. Replacing SMS one-time codes with an authenticator app or a FIDO2 passkey closes the gap against credential stuffing and real-time phishing.</p>
+<h2>Why You Must Pair a Password Reset with Revoking Sessions</h2>
+<p>Many security-conscious users change a breached password and assume the door is shut. In practice, a <strong>password reset revoke sessions</strong> workflow is required because changing a password alone often fails to evict an attacker who already holds stolen session cookies, OAuth tokens, or API keys.</p>
+<h3>Evicting Stolen Session Cookies, OAuth Tokens, and API Keys</h3>
+<p>Complete first-hour containment requires four deliberate actions beyond the password change itself:</p>
+<ul>
+<li><strong>Revoke all active sessions:</strong> Use the account's "Sign out of all devices" control to terminate existing authenticated sessions immediately.</li>
+<li><strong>Audit third-party OAuth apps:</strong> Review connected applications and revoke access for any integration you do not recognize or no longer need.</li>
+<li><strong>Inspect email rules for persistence:</strong> Check your inbox settings for unauthorized forwarding addresses or filter rules that quietly exfiltrate incoming messages and password-reset links.</li>
+<li><strong>Rotate recovery and API secrets:</strong> If the service uses saved recovery codes or developer tokens, replace them; NIST SP 800-63B notes that revoking a compromised authenticator promptly is worth the minor inconvenience of locking out a legitimate session, because leaving a compromised credential active carries far greater risk.</li>
+</ul>
+<h3>Federated Logins and Independent Session Termination</h3>
+<p>If you sign into downstream services through a federated Identity Provider (IdP), pay close attention to how sessions are severed. NIST SP 800-63B explicitly warns that an IdP and each connected Relying Party (RP) manage their sessions separately. Terminating your session at the IdP does not automatically end active sessions at the individual RPs, and multiple RPs establish and terminate their own sessions independently of one another. To close out a breach across federated accounts, you must revoke active sessions at the IdP and at every high-value RP individually.</p>
+
+<h2>Locking Down Immutable Identifiers: How to Freeze Credit After Breach Disclosures</h2>
+<p>When a breach exposes Social Security numbers, dates of birth, or government IDs, you cannot reset those identifiers the way you rotate a password. Instead, your priority is to <strong>freeze credit after breach</strong> notices arrive and close off the channels where attackers monetize stolen identities.</p>
+<h3>Step-by-Step Credit Freeze and Report Verification</h3>
+<p>The <strong>IdentityTheft.gov</strong> portal (often searched as <code>identitytheft.gov databreach</code>) opens its post-breach workflow with three concrete actions: check, freeze, and monitor your credit.</p>
+<ul>
+<li><strong>Pull your credit reports:</strong> Request free weekly reports from <code>AnnualCreditReport.com</code>. If you spot an unfamiliar account or debt, contact the company involved, report the incident at <code>IdentityTheft.gov</code>, and follow its dispute process.</li>
+<li><strong>Freeze your credit at all three bureaus:</strong> Contact Equifax (800-685-1111), Experian (888-397-3742), and TransUnion (888-909-8872) to place a security freeze. While a freeze is active, no one can open a new credit account in your name, and placing or temporarily lifting a freeze is free.</li>
+<li><strong>Add a fraud alert if needed:</strong> You can also place a free, one-year fraud alert by contacting just one of the three bureaus, which requires businesses to verify your identity before opening a new account.</li>
+<li><strong>Take free credit monitoring when offered:</strong> If the breached organization provides complimentary credit monitoring, accept it so you receive alerts on credit inquiries, new loans or credit cards, and late payments.</li>
+</ul>
+<h3>Protecting Social Security Numbers, Government IDs, and Family Accounts</h3>
+<p>A leaked Social Security number creates exposure well beyond credit cards, including fraudulent employment and tax filings. Create an account at <code>socialsecurity.gov/myaccount</code> to inspect your work history for unfamiliar employers, and contact your local Social Security Administration office if you find errors. You can also set up an E-Verify account at <code>e-verify.gov/mye-verify</code> to lock your Social Security number; when a locked number is used for hiring, E-Verify employers must collect additional verification from the applicant.</p>
+<p>Other government and family records require targeted follow-up:</p>
+<ul>
+<li><strong>Tax filings:</strong> File your tax return early before a scammer can claim a fraudulent refund, and respond immediately to any letters from the IRS.</li>
+<li><strong>Driver's licenses and passports:</strong> Contact your nearest DMV office via <code>usa.gov/state-motor-vehicle-services</code> to flag or replace a compromised license, and report exposed passport details to the U.S. State Department at <code>travel.state.gov</code> or <code>1-877-487-2778</code>.</li>
+<li><strong>Medical and benefit cards:</strong> Report compromised Medicare (<code>1-800-MEDICARE</code>), Medicaid (<code>medicaid.gov</code>), private health insurance, or SNAP cards (<code>fns.usda.gov/snap</code>) to request replacements.</li>
+<li><strong>Children's records:</strong> Minors normally do not have credit reports unless someone is committing fraud in their name. Ask Equifax, Experian, and TransUnion to check for existing files and place a free child credit freeze at each bureau.</li>
+</ul>
+<h2>Common Pitfalls and False-Positive Traps in Post-Breach Cleanup</h2>
+<p>Even experienced practitioners run into predictable traps when cleaning up after a disclosure.</p>
+<h3>Relying on Monitoring Alone or Chasing a New Social Security Number</h3>
+<p>Treating credit monitoring as a substitute for a credit freeze is a common mistake. Monitoring services scan your credit reports and notify you after an inquiry, new account, or late payment appears, whereas a freeze blocks new credit accounts from being opened in the first place. Likewise, trying to obtain a new Social Security number rarely works as a quick fix: the Social Security Administration generally will not issue a new number without evidence of active misuse, and agencies and other organizations still retain records linking you to your original number.</p>
+<h3>Secondary Phishing, Impersonation Calls, and Unverified Websites</h3>
+<p>Breach disclosures frequently trigger a wave of secondary social engineering. Attackers send unexpected calls, texts, or emails pretending to represent the FTC, Social Security Administration, IRS, Medicare, utilities, tech support, or charities—sometimes quoting leaked order or patient details to sound credible. Never click links in unsolicited messages or trust the number shown on caller ID. Instead, reach out using a phone number or website you already know is legitimate, confirm that any U.S. government site uses <code>.gov</code> over HTTPS (<code>https://</code>), and report scam attempts at <code>ReportFraud.ftc.gov</code>.</p>
+<h3>Authentication Traps: Trivial Password Tweaks, SMS Limits, and Recovery Blind Spots</h3>
+<p>When working through <strong>NIST 800-63B compromised password</strong> remediation, avoid changing a leaked password by appending a digit or swapping a single symbol. NIST SP 800-63B instructs verifiers to reject blocklisted passwords and guide users away from trivial modifications of weak passwords, while recommending password managers with built-in generators so you actually adopt long, unique credentials.</p>
+<p>Several authenticator pitfalls also undermine recovery:</p>
+<ul>
+<li><strong>SMS and voice codes:</strong> NIST SP 800-63B classifies public switched telephone network (PSTN) out-of-band authentication as a restricted authenticator because attackers can socially engineer mobile carriers into redirecting SMS messages or use endpoint malware to read incoming texts.</li>
+<li><strong>Standard one-time passcodes:</strong> Single-factor OTP codes are not phishing-resistant. Phishing-resistant authenticators use channel binding or verifier name binding so an impostor site cannot relay your login to the real service.</li>
+<li><strong>Push fatigue and latent keys:</strong> Attackers may flood your device with repeated push requests hoping you approve one out of frustration, or extract authentication keys left behind on old laptops and decommissioned devices.</li>
+</ul>
+<h2>Concrete Cleanup and Documentation Workflows</h2>
+<p>Keep a private response log with UTC timestamps recording every action you take—which accounts you rotated, when you placed freezes, and which institutions you contacted. Enable breach-monitoring alerts and ignore unsolicited follow-up calls referencing leaked personal details.</p>
+<p>Finally, audit your account recovery paths. Under NIST SP 800-63B, services may support saved recovery codes, issued recovery codes (valid for at most 10 minutes via SMS or voice, 24 hours via email, or 21 to 30 days by postal mail), recovery contacts, or repeated identity proofing. Verify that every listed recovery email address belongs to you, request fresh recovery codes if old ones may have been exposed, and use the checklists and sample dispute letters at <strong>IdentityTheft.gov</strong> if unauthorized activity surfaces.</p>
+<h2>Frequently asked questions</h2>
+<h3>What should I do first if I am unsure what to do after a data breach?</h3>
+<p>Start with the <strong>data breach response checklist</strong> at <code>IdentityTheft.gov/databreach</code>: check whether anyone has already misused your information, pull your free credit reports from <code>AnnualCreditReport.com</code>, and triage your next steps based on whether payment cards, login credentials, or immutable identifiers were exposed.</p>
+<h3>Does a password reset revoke sessions automatically on compromised accounts?</h3>
+<p>No—a <strong>password reset revoke sessions</strong> workflow requires separate action. After changing the password, use the account's "Sign out of all devices" option, revoke unrecognized third-party OAuth apps, and inspect email forwarding or filter rules for hidden attacker persistence.</p>
+<h3>Should I still freeze credit after breach notifications if I already have credit monitoring?</h3>
+<p>Yes. Credit monitoring alerts you after a credit check, new loan, or late payment hits your report, whereas a free credit freeze at Equifax, Experian, and TransUnion prevents anyone from opening a new credit account in your name while the freeze is in place.</p>
 
 <section class="fieldkit" id="response-list">
   <p class="kit-heading"><strong>My first-hour checklist</strong></p>
@@ -33,56 +132,12 @@
   <p>For US consumers, <a href="https://www.identitytheft.gov/databreach">IdentityTheft.gov</a> covers additional steps by data type.</p>
 </section>
 
-<h2>What to do in the first hour</h2>
-<ol>
-  <li><strong>Confirm the notice.</strong> Open the app or website you normally use and <a href="/guides/read-a-breach-notification.html">check whether the breach message is genuine</a>. Save the original privately. Ask which information the company can confirm for your account.</li>
-  <li><strong>Protect the account that controls your resets.</strong> If you reused the exposed password on your email account, secure that mailbox first. Choose a unique password, sign out of other sessions, check recovery details and switch on two-factor authentication.</li>
-  <li><strong>Replace exposed passwords still in use.</strong> Work through the affected service and every other account that shares the password. Check your password manager for reuse. If you are locked out, use the provider’s recovery options.</li>
-  <li><strong>Check what else was involved.</strong> Match the exposed fields to the actions below. Record the changes you made and which questions are still open.</li>
-</ol>
-<p>If all you have is a match from a breach checker, compare the <a href="/guides/check-email-data-breach.html#interpret-results">email match and reported data types</a> with the service’s notice. A list of fields for the whole incident can be broader than the information involved for your account.</p>
-<p>When an alert concerns an old breach, compare the <a href="/blog/breach-date-vs-disclosure-date.html">incident, disclosure and catalogue dates</a> with your password-change history. If you already replaced that password after the incident, check where else you might still use it. Follow any fresh reset instructions you confirm through the official service.</p>
-
-<h2>Match the response to the type of data involved</h2>
-<table>
-<thead><tr><th scope="col">What the notice lists</th><th scope="col">Where to start</th><th scope="col">What success looks like</th></tr></thead>
-<tbody>
-<tr><td>Password or password hash</td><td>Change the affected password and replace any reuse</td><td>Every affected account has a distinct replacement or passkey</td></tr>
-<tr><td>Session token, cookie or app authorization</td><td>End sessions and review app connections from the official account</td><td>Only devices and permissions you recognize remain</td></tr>
-<tr><td>Email address, phone or mailing address</td><td>Expect more convincing impersonation and tighten recovery settings</td><td>You know which contact channels you can trust and which alerts are enabled</td></tr>
-<tr><td>Payment information</td><td>Contact the issuer or payment provider through a known channel</td><td>You know which transactions to dispute and whether to replace or lock the payment method</td></tr>
-<tr><td>Government-issued ID or identity data</td><td>Read the notice and follow your local authority's identity protection advice</td><td>You have the applicable reporting or monitoring plan for your jurisdiction</td></tr>
-</tbody>
-</table>
-<p>If a caller offers to fix the breach and knows a recent purchase amount, hang up. Contact details and order histories can make a convincing impersonation possible. Use a number from your card or the official app to reach the provider yourself.</p>
-
-<h2 id="first-hour-in-a-worked-example">How Riley handled the April Store alert</h2>
-<p>In this fictional example, Riley sees April Store in a breach check. The catalogue lists email addresses, phone numbers and password hashes. A message in the store’s own app confirms that Riley’s email address and an old password hash were among the affected records. It leaves phone numbers unresolved. The store says it ended sessions created before the incident.</p>
-<p>Riley changed the store password in 2023 but still uses the exposed 2022 password for email. The mailbox receives password resets for several services, so Riley secures it first. On a trusted device, Riley checks the recovery email and phone number, sets a unique password, signs out of other sessions and enables two-factor authentication. The store’s app asks all affected customers to reset their passwords. Riley follows that instruction and checks the store’s current device list.</p>
-<p>Riley’s password manager flags a third login that shares the old password, a photo-printing service. Riley signs in through that service’s usual address and replaces the password there too. A private note records which three accounts were updated. The old password stays out of the note.</p>
-<p>The store confirms that full card numbers were outside the affected system. Riley checks the issuer’s app for unexpected transactions and turns on alerts. Riley also asks support whether the store can confirm which customers had a phone number in the affected files.</p>
-
-<h2>Review access that a password change may leave behind</h2>
-<p>A newly changed password protects future sign-ins that require it. Existing sessions, application tokens and password-independent recovery flows have their own rules. Read what the service does automatically. Use a sign-out or revoke-sessions option where available and check that the expected devices are the ones still listed. If you keep one device signed in to finish recovery, protect it until you can confirm another recovery method works.</p>
-<p>The <a href="https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account">FTC’s account recovery guide</a> covers signing out of devices, checking your recovery details and removing unexpected mail forwarding rules.</p>
-<p>Review two-factor options, recovery numbers and addresses, passkeys and backup codes. Remove entries you don't recognize or no longer control. Regenerate affected backup codes and store them safely if the service offers them. On an email account, inspect forwarding rules, filters, delegated access and connected apps. An attacker with earlier access could have created a rule that lasts after an ordinary sign-in ends.</p>
-<p>Use an account and device you trust for sensitive changes. If a breach notice is about a service you use on a work or school device, contact the official help desk before rotating organization-managed keys or modifying managed settings. Their incident response can cover more than one user. If the notice concerns your personal device and you installed unfamiliar software, review the device provider's current recovery and security instructions before entering new credentials on it.</p>
-
-<h2>When the exposure cannot be undone</h2>
-<p>A password can be replaced. An address, birth date or ID number often cannot be changed easily. For those items, focus on restricting how the information can be used. Check security and recovery options with important services. Expect a fake caller to know a little true information. If the caller claims to be from your bank or a breached service, end the call and use the number published in the official app or on your card. You decide when and how to start a support interaction.</p>
-<p>Follow identity protection and fraud reporting guidance for the place where you live. In the United States, the FTC sends people who receive a breach notice to <a href="https://www.identitytheft.gov/databreach">IdentityTheft.gov's breach guidance</a>. The steps provided there depend on what was exposed. In other countries, use your local consumer protection authority, financial institution, or identity issuer. Credit monitoring, freezes and government identity processes vary, so select the remedy that actually applies.</p>
-
-<h2>Set up a record for tomorrow</h2>
-<p>Riley’s private incident log for 11 December includes a short checklist. It leaves out credentials, card numbers and copies of leaked files.</p>
+<h2 id="sources">Sources and further reading</h2>
 <ul>
-  <li><strong>Confirmed in the April Store app</strong> — email address and old password hash exposed.</li>
-  <li><strong>Completed</strong> — mailbox, store and photo-printing passwords replaced. Recovery settings and sessions checked. Transaction alerts on.</li>
-  <li><strong>Open</strong> — support asked about the phone number. Check for a reply tomorrow through the app.</li>
+  <li><a href="https://www.identitytheft.gov/databreach" rel="noopener noreferrer">Federal Trade Commission: IdentityTheft.gov Data Breach Recovery</a></li>
+  <li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="noopener noreferrer">NIST: NIST SP 800-63B Digital Identity Guidelines</a></li>
+  <li><a href="https://www.cisa.gov/secure-our-world" rel="noopener noreferrer">CISA: CISA: Secure Our World</a></li>
+  <li><a href="https://consumer.ftc.gov/" rel="noopener noreferrer">Federal Trade Commission: FTC Consumer Advice on Hacked Accounts</a></li>
 </ul>
-<p>On the next day, Riley checks whether recovery options remain correct, whether the store lists only recent intended sessions, and whether the alerts arrived in the right inbox. If any account change reappears after cleanup, they return to the provider's support route and say what changed and when. Documenting a recurrence gives the support team more to work with than repeating the same password reset from the beginning.</p>
 
-<h2>Keep useful alerts after the immediate response</h2>
-<p>Enable verified notifications for addresses you still own. Our <a href="/blog/data-breach-alerts-monitoring.html">breach alerts guide</a> explains the difference between public incident feeds and personal alerts. Keep track of the mailboxes that receive your security messages, especially if you retire an address. Test that you can still sign in and recover control from a separate device while you have time to do it calmly.</p>
-
-<h2>Protect accounts you share with relatives</h2>
-<p>When a subscription or household account has more than one user, tell the account owner what you confirmed and ask how to coordinate changes. If someone sees an unfamiliar device, check whether it belongs to another authorized user before ending the session. If recovery goes through a child or relative's inbox, update the account to an arrangement the family can maintain. Use a password manager's supported sharing controls if the provider permits shared credentials. Keep the official notice and account decisions inside the household's ordinary support or recovery process. Someone reading the third-hand version of an alert should not be asked to make a payment or hand over a password.</p>
+<p>Check whether an email address appears in documented incidents with the <a href="/reverse-email-lookup.html">MyRecon reverse email lookup and breach checker</a>, or review your broader exposure in the <a href="/digital-footprint-checker.html">digital footprint checker</a>.</p>

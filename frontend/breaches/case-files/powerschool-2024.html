@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-6109270472398539">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PowerSchool Breach 2024: 62M Students Exposed | MyRecon</title>
+  <meta name="description" content="A hacker used a password-only contractor login on PowerSchool's support portal in Dec 2024, stealing data on 62 million students and 9.5 million teachers.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/breaches/case-files/powerschool-2024.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="PowerSchool Breach 2024: 62M Students Exposed | MyRecon">
+  <meta property="og:description" content="A hacker used a password-only contractor login on PowerSchool's support portal in Dec 2024, stealing data on 62 million students and 9.5 million teachers.">
+  <meta property="og:url" content="https://www.myrecon.xyz/breaches/case-files/powerschool-2024.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PowerSchool Breach 2024: 62M Students Exposed | MyRecon">
+  <meta name="twitter:description" content="A hacker used a password-only contractor login on PowerSchool's support portal in Dec 2024, stealing data on 62 million students and 9.5 million teachers.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/breaches.css?v=1a8ae53d15">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PowerSchool, 2024: one contractor password and 71 million school records","description":"A hacker used a password-only contractor login on PowerSchool's support portal in Dec 2024, stealing data on 62 million students and 9.5 million teachers.","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"articleSection":"Case Files","about":{"@type":"Thing","name":"PowerSchool SIS data breach"},"mainEntityOfPage":"https://www.myrecon.xyz/breaches/case-files/powerschool-2024.html","wordCount":2996}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"The Breach Files","item":"https://www.myrecon.xyz/breaches/"},{"@type":"ListItem","position":3,"name":"Case Files","item":"https://www.myrecon.xyz/breaches/case-files/"},{"@type":"ListItem","position":4,"name":"PowerSchool SIS data breach","item":"https://www.myrecon.xyz/breaches/case-files/powerschool-2024.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How did the December 2024 PowerSchool data breach happen?","acceptedAnswer":{"@type":"Answer","text":"PowerSchool confirmed that an unauthorized actor used compromised contractor credentials to log into its PowerSource customer-support portal—a maintenance system that lacked multi-factor authentication (MFA). From there, the attacker used PowerSchool's built-in export tools to download Student Information System (SIS) tables across thousands of K-12 districts."}},{"@type":"Question","name":"How many students and teachers were affected?","acceptedAnswer":{"@type":"Answer","text":"U.S. Department of Justice filings and investigative reporting placed the total affected population at roughly 62.4 million students and 9.5 million teachers across more than 6,500 school districts in the United States, Canada, and internationally."}},{"@type":"Question","name":"Who was behind the PowerSchool hack and what happened to him?","acceptedAnswer":{"@type":"Answer","text":"Federal investigators identified Matthew D. Lane, a 19-to-20-year-old college student in Massachusetts. Lane pleaded guilty in mid-2025 to cyber extortion conspiracy, unauthorized access, and aggravated identity theft, and in October 2025 was sentenced to four years in federal prison plus roughly $14.1 million in restitution."}},{"@type":"Question","name":"Did paying the ransom keep the PowerSchool data deleted?","acceptedAnswer":{"@type":"Answer","text":"No. Although PowerSchool paid a $2.85 million Bitcoin ransom after receiving video assurances of deletion, the stolen databases were not destroyed; in May 2025, threat actors used the exfiltrated files to contact and extort individual school districts directly."}}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="MyRecon: The Breach Files" href="https://www.myrecon.xyz/breaches/feed.xml">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+<link rel="stylesheet" href="/assets/css/story-experience.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <article class="article breach-article cf-article">
+      <nav class="breadcrumb bx-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/breaches/">The Breach Files</a> <span aria-hidden="true">/</span> <a href="/breaches/case-files/">Case Files</a> <span aria-hidden="true">/</span> <span aria-current="page">PowerSchool, 2024: one contractor password and 71 million school records</span>
+      </nav>
+
+      <header class="bx-head">
+        <div>
+          <span class="kicker">2024 · Education · Extortion</span>
+          <h1>PowerSchool, 2024: one contractor password and 71 million school records</h1>
+          <p class="meta">Case file · 14 min read · Published 16 December 2026</p>
+        </div>
+      </header><section class="story-feature" aria-label="Breach briefing"><div class="story-opening"><span class="story-eyebrow">CASE FILE</span><h2 id="powerschool-sis-data-breach">PowerSchool SIS data breach</h2><p>A hacker used a password-only contractor login on PowerSchool&#39;s support portal in Dec 2024, stealing data on 62 million students and 9.5 million teachers.</p><a class="story-jump" href="#timelineHeading">Follow the timeline ↓</a></div><figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure></section>
+
+      <dl class="cf-facts">
+        <div class="cf-fact"><dt>People affected</dt><dd>62.4 million students and 9.5 million teachers (71.9 million records across thousands of school districts)</dd></div>
+        <div class="cf-fact"><dt>When it happened</dt><dd>September – December 2024 (detected 28 December 2024)</dd></div>
+        <div class="cf-fact"><dt>Made public</dt><dd>7 January 2025</dd></div>
+        <div class="cf-fact"><dt>How they got in</dt><dd>Compromised contractor credentials with password-only access to the PowerSource customer-support portal, used to export PowerSchool SIS databases</dd></div>
+        <div class="cf-fact"><dt>Attributed to</dt><dd>Matthew D. Lane, sentenced in October 2025 to four years in federal prison</dd></div>
+        <div class="cf-fact"><dt>What it cost</dt><dd>$2.85 million ransom paid by PowerSchool; Lane ordered to pay $14.1 million restitution; ongoing school and parent civil litigation</dd></div>
+      </dl>
+      <p class="cf-exposed"><b>What was exposed:</b> Student and teacher names · Dates of birth · Home addresses and phone numbers · Social Security numbers and Canadian SINs · Medical alert and health information · Grades and disciplinary/guardian records</p>
+
+      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">The story</a><a href="#how">How it happened</a><a href="#motive">The motive</a><a href="#outcome">The outcome</a><a href="#cfEmail">Were you part of it?</a></nav><section class="story-timeline" data-story-timeline aria-labelledby="timelineHeading"><div class="story-section-heading"><span class="story-eyebrow">FOLLOW THE RECORD</span><h2 id="timelineHeading">How the story unfolded</h2><p>Open a step to read the detail. Missing dates stay unknown.</p></div><ol><li><details open><summary><span class="timeline-number">01</span>Reported incident</summary><p>September – December 2024 (detected 28 December 2024)</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li><li><details><summary><span class="timeline-number">02</span>Public disclosure</summary><p>7 January 2025</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li><li><details><summary><span class="timeline-number">03</span>Entry point</summary><p>Compromised contractor credentials with password-only access to the PowerSource customer-support portal, used to export PowerSchool SIS databases</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li><li><details><summary><span class="timeline-number">04</span>Response and consequences</summary><p>$2.85 million ransom paid by PowerSchool; Lane ordered to pay <nav class="bx-story-nav" aria-label="In this story"><a href="#story">The story</a><a href="#how">How it happened</a><a href="#motive">The motive</a><a href="#outcome">The outcome</a><a href="#cfEmail">Were you part of it?</a></nav>4.1 million restitution; ongoing school and parent civil litigation</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li></ol></section>
+      <section class="bx-story-section"><h2 id="story">The story behind the breach</h2><p>The PowerSchool data breach 2024 stands as the largest K-12 education data compromise in North American history. Between December 19 and December 28, 2024, an intruder systematically extracted Student Information System (SIS) database tables from thousands of school districts across the United States, Canada, and other countries.</p>
+<p>Federal prosecutors reported that the stolen archives contained personally identifying information for more than 60 million students and 10 million teachers, while subsequent incident tallies placed the PowerSchool breach 62 million students figure at approximately 62.4 million students and 9.5 million teachers across more than 6,500 school districts.</p>
+<p>In Canada alone, the compromise exposed records for more than 2.7 million current and former students across eight provinces and territories. At the center of the intrusion was a single operational failure: a password-only administrative path into PowerSource, PowerSchool’s remote customer-support and maintenance portal, that lacked multi-factor authentication (MFA).</p>
+<p>Federal investigators traced the attack to Matthew Lane PowerSchool hacker , a 19-year-old Assumption University student from Sterling, Massachusetts, who used stolen contractor credentials to enter the portal and stage the extracted databases on a leased server in Ukraine.</p>
+<p>PowerSchool, headquartered in Folsom, California, quietly made a $2.85 million PowerSchool ransom payment in Bitcoin in late December 2024 after receiving video footage purporting to show the stolen files being deleted. The deletion promise proved hollow five months later when extortionists began threatening individual school districts directly with the same stolen records.</p></section>
+      <section class="bx-story-section"><h2 id="how">How did it happen?</h2><p>Compromised contractor credentials with password-only access to the PowerSource customer-support portal, used to export PowerSchool SIS databases</p>
+<p>The PowerSource support portal vector The PowerSource support portal hack did not rely on a zero-day software vulnerability or complex malware. Instead, the attacker logged into PowerSource, PowerSchool’s remote customer-support and maintenance portal, using compromised credentials belonging to a contract employee. Because the targeted administrative pathway inside PowerSource relied on password-only authentication without MFA enforced, a single stolen username and password granted direct entry.</p>
+<p>Once inside PowerSource, the intruder abused PowerSchool’s own built-in export maintenance utility. Designed to help support staff pull diagnostic data for troubleshooting, the utility allowed the attacker to query and systematically extract SIS database tables across thousands of hosted district environments. The exported archives were then transferred off PowerSchool’s network to a computer server that Lane leased in Ukraine.</p></section>
+      <section class="bx-story-section"><h2 id="motive">What was the motive?</h2><p>Financial extortion: the attacker stole K-12 databases to demand $2.85 million in Bitcoin from PowerSchool, followed by secondary extortion demands against individual school districts.</p><p class="bx-check-note">Claims and demands are reported as such; they do not establish every attacker's intention.</p></section>
+      <section class="bx-story-section"><h2 id="outcome">What was the outcome?</h2><p>$2.85 million ransom paid by PowerSchool; Lane ordered to pay $14.1 million restitution; ongoing school and parent civil litigation</p>
+<p>Federal investigation and criminal sentencing The FBI’s Boston Division and the U.S. Attorney’s Office for the District of Massachusetts traced the server infrastructure in Ukraine and the extortion demands back to Lane, with investigative assistance from the Assumption University Police Department.</p>
+<p>In May 2025, Lane agreed to plead guilty to cyber extortion conspiracy, cyber extortion, unauthorized access to protected computers, and aggravated identity theft, formally entering his plea in June 2025. In mid-October 2025, U.S. District Judge Margaret R. Guzman sentenced Lane to four years in federal prison, followed by three years of supervised release.</p>
+<p>The court also ordered him to pay a $25,000 fine and nearly $14.1 million in restitution. PowerSchool issued a statement thanking prosecutors and law enforcement for bringing Lane to justice, though cybersecurity experts noted that sentencing one perpetrator could not undo the exposure of tens of millions of records.</p>
+<p>Reported scale: 62.4 million students and 9.5 million teachers (71.9 million records across thousands of school districts).</p></section>
+      <details class="bx-full-story"><summary>Read the full account and timeline · 14 min</summary><p>The <strong>PowerSchool data breach 2024</strong> stands as the largest K-12 education data compromise in North American history. Between December 19 and December 28, 2024, an intruder systematically extracted Student Information System (SIS) database tables from thousands of school districts across the United States, Canada, and other countries. Federal prosecutors reported that the stolen archives contained personally identifying information for more than 60 million students and 10 million teachers, while subsequent incident tallies placed the <strong>PowerSchool breach 62 million students</strong> figure at approximately 62.4 million students and 9.5 million teachers across more than 6,500 school districts. In Canada alone, the compromise exposed records for more than 2.7 million current and former students across eight provinces and territories.</p>
+<p>At the center of the intrusion was a single operational failure: a password-only administrative path into PowerSource, PowerSchool’s remote customer-support and maintenance portal, that lacked multi-factor authentication (MFA). Federal investigators traced the attack to <strong>Matthew Lane PowerSchool hacker</strong>, a 19-year-old Assumption University student from Sterling, Massachusetts, who used stolen contractor credentials to enter the portal and stage the extracted databases on a leased server in Ukraine. PowerSchool, headquartered in Folsom, California, quietly made a <strong>$2.85 million PowerSchool ransom payment</strong> in Bitcoin in late December 2024 after receiving video footage purporting to show the stolen files being deleted. The deletion promise proved hollow five months later when extortionists began threatening individual school districts directly with the same stolen records.</p>
+<h2 id="timeline-of-intrusion-discovery-and-fallout">Timeline of intrusion, discovery, and fallout</h2>
+<h3>Initial access and silent staging</h3>
+<p>Matthew D. Lane’s federal case linked his activities to two separate cyber extortion schemes in 2024. Between April and May 2024, Lane conspired with others to extort $200,000 from a telecommunications provider—widely identified in breach reporting as AT&amp;T—by threatening to leak previously stolen customer records while claiming to represent a known hacking group.</p>
+<p>Later that year, Lane turned his attention to PowerSchool. While federal prosecutors described the PowerSchool intrusion window broadly as spanning August through December 2024, PowerSchool’s disclosures and subsequent reporting pinpointed the initial unauthorized login to September 2024. For roughly three months, the intrusion remained undetected. The mass exfiltration took place during a concentrated nine-day window from December 19 to December 28, 2024, as school districts entered winter break.</p>
+<h3>Detection, ransom, and delayed disclosure</h3>
+<p>PowerSchool detected the unauthorized data exports on December 28, 2024. Around the same period in late December, the company received an extortion demand for approximately $2.85 million in Bitcoin, accompanied by threats to leak the student and teacher records worldwide if the demand went unpaid. PowerSchool paid the ransom after receiving video footage that purported to show the stolen archives being erased.</p>
+<p>Affected school districts were not notified until January 7, 2025, ten days after the company discovered the exfiltration. Depending on what local school boards stored in their SIS environments, the exposed fields included full names, dates of birth, home addresses, phone numbers, email addresses, parent and guardian contact details, grades, medical alert notes (such as allergies, prescriptions, and health conditions), passwords, U.S. Social Security numbers, and Canadian Social Insurance Numbers. The ten-day gap between detection and notification later drew multiple negligence lawsuits alleging that PowerSchool failed to provide timely notice to impacted users.</p>
+<h3>Secondary extortion and federal prosecution</h3>
+<p>Any assumption that the <strong>PowerSchool ransom payment</strong> had neutralized the threat collapsed in May 2025. Extortionists holding copies of the stolen SIS databases began emailing individual school districts in the United States and Canada directly, demanding separate payments to prevent the local publication of student files.</p>
+<p>Federal investigators, assisted by the Assumption University Police Department, traced the server infrastructure and extortion demands to Lane. On May 20, 2025, the U.S. Attorney’s Office for the District of Massachusetts announced that Lane had agreed to plead guilty to cyber extortion conspiracy, cyber extortion, unauthorized access to protected computers, and aggravated identity theft. He formally entered his guilty plea in June 2025. On October 14, 2025, U.S. District Judge Margaret R. Guzman sentenced Lane—then 20 years old—to four years in federal prison, three years of supervised release, a $25,000 fine, and $14,075,540.58 in restitution. Civil class-action litigation and state inquiries, including an ongoing investigation by North Carolina Attorney General Jeff Jackson into PowerSchool’s role in the breach, continued well after the criminal sentencing.</p>
+<h2 id="how-the-breach-happened">How the breach happened</h2>
+<h3>The PowerSource support portal vector</h3>
+<p>The <strong>PowerSource support portal hack</strong> did not rely on a zero-day software vulnerability or complex malware. Instead, the attacker logged into PowerSource—PowerSchool’s remote customer-support and maintenance portal—using compromised credentials belonging to a contract employee. Because the targeted administrative pathway inside PowerSource relied on password-only authentication without MFA enforced, a single stolen username and password granted direct entry.</p>
+<p>Once inside PowerSource, the intruder abused PowerSchool’s own built-in export maintenance utility. Designed to help support staff pull diagnostic data for troubleshooting, the utility allowed the attacker to query and systematically extract SIS database tables across thousands of hosted district environments. The exported archives were then transferred off PowerSchool’s network to a computer server that Lane leased in Ukraine.</p>
+<h3>Architectural and operational weaknesses</h3>
+<p>Two structural weaknesses magnified the blast radius of a single compromised contractor account. First, PowerSource concentrated broad, cross-tenant administrative tooling behind an unsegmented support pathway lacking MFA or strict IP-based access controls. Prior to the incident, PowerSchool had conducted security audits, assured districts that its networks were secure, and publicly touted K-12 cybersecurity at the White House. Yet as K12 Security Information eXchange co-founder Doug Levin noted, schools are only as strong as their weakest link—and in this case, that link was a trusted third-party vendor.</p>
+<p>Second, school districts had accumulated decades of historical student and staff records inside their SIS instances. Many U.S. and Canadian boards discovered after January 2025 that their PowerSchool databases still held sensitive rows for alumni who had graduated years earlier, leaving former students exposed with no straightforward way for districts to reach them. Because minors’ records—dates of birth, Social Security numbers, medical histories, and guardian contacts—remain unchanged for years before a child ever applies for credit, the stolen dataset carried long-term value for synthetic identity fraud. Following the breach, PowerSchool disabled the compromised support pathway, enforced mandatory MFA and IP restrictions across PowerSource, added time-based access controls, and offered two years of complimentary Experian identity and credit monitoring.</p>
+<h3>Verifiable evidence and unconfirmed gaps</h3>
+<p>Core facts of the intrusion are established across U.S. Department of Justice charging documents, Lane’s plea agreement, PowerSchool’s January 2025 disclosures, and state attorney general updates. However, several details remain unconfirmed or actively disputed in the public record:</p>
+<ul>
+<li><strong>Origin of the stolen credentials:</strong> Court filings and company disclosures confirm that Lane used stolen credentials belonging to a contract employee, but the public record does not establish how those credentials were originally obtained.</li>
+<li><strong>Co-conspirators and group affiliation:</strong> Prosecutors noted that Lane claimed to represent a notorious hacking group during his 2024 telecommunications extortion and that the PowerSchool ransom demand came from the same purported group, yet Lane was the sole defendant named in the Massachusetts charging documents.</li>
+<li><strong>Initial victim identification and negligence claims:</strong> PowerSchool was not named in the initial May 2025 federal filings before being confirmed as the second victim. Meanwhile, allegations that PowerSchool acted negligently or delayed district notifications remain contested in civil lawsuits and state regulatory inquiries.</li>
+</ul>
+
+<h2 id="why-it-happened-and-attacker-motive">Why it happened and attacker motive</h2>
+<h3>Financial extortion and the illusion of a hacking collective</h3>
+<p>Federal investigators found no evidence of state-sponsored espionage behind the <strong>PowerSchool data breach 2024</strong>. Instead, prosecutors and FBI officials attributed the intrusion to straightforward financial greed and a desire for notoriety. In announcing the charges, FBI Acting Special Agent in Charge Kimberly Milka stated that 19-year-old college student Matthew D. Lane "apparently thought he found a way to get rich quick". U.S. Attorney Leah B. Foley offered a similar assessment, noting that Lane stole private records on millions of children and educators "all to put a notch in his hacking belt".</p>
+<p>Court filings show that the <strong>Matthew Lane PowerSchool hacker</strong> case was not an isolated impulse, but the second step in an escalating extortion pattern. Between April and May 2024, Lane conspired with others to extort $200,000 from a telecommunications provider—widely identified in breach reporting as AT&amp;T—using previously stolen customer data. During those negotiations, Lane posed as a member of a notorious hacking group and warned the company against stalling: "We are the only ones with a copy of this data now. Stop this nonsense [or] your executives and employees will see the same fate". When PowerSchool received its $2.85 million Bitcoin extortion demand later that year, the threat came from that same purported hacking collective.</p>
+<h3>Systemic incentives in K-12 cloud platforms</h3>
+<p>While Lane’s motive was personal profit, the scale of the <strong>PowerSchool breach 62 million students</strong> compromise was driven by how the education sector stores data. PowerSchool operates the dominant Student Information System across North America, concentrating records for more than 6,500 school districts inside a single vendor ecosystem. As K12 Security Information eXchange co-founder Doug Levin observed, school districts rely heavily on outside software suppliers, meaning "schools are only as strong as their weakest link".</p>
+<p>For an extortionist, K-12 databases carry distinct leverage. Unlike retail payment cards that can be canceled overnight, school records contain permanent identifiers on minors—dates of birth, home addresses, guardian contacts, medical alerts, and Social Security or Social Insurance numbers—that remain valuable for synthetic identity fraud for more than a decade before a child ever applies for credit. Furthermore, many U.S. and Canadian school boards had retained historical database rows for alumni who graduated years earlier, expanding the volume of exposed records without giving districts a reliable way to notify former students.</p>
+<h3>Why the ransom failed to stop secondary extortion</h3>
+<p>PowerSchool’s decision to make the <strong>$2.85 million PowerSchool ransom payment</strong> in late December 2024 rested on video footage purporting to show the stolen archives being erased. That premise collapsed in May 2025, when extortionists holding copies of the stolen databases began emailing individual school districts in the United States and Canada directly, demanding separate payments to prevent local leaks. The secondary demands underscored a central reality of cyber extortion: paying a ransom buys no verifiable guarantee that copied data has been destroyed.</p>
+<h2 id="what-happened-next-investigation-regulatory-response-and-aftermath">What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Federal investigation and criminal sentencing</h3>
+<p>The FBI’s Boston Division and the U.S. Attorney’s Office for the District of Massachusetts traced the server infrastructure in Ukraine and the extortion demands back to Lane, with investigative assistance from the Assumption University Police Department. In May 2025, Lane agreed to plead guilty to cyber extortion conspiracy, cyber extortion, unauthorized access to protected computers, and aggravated identity theft, formally entering his plea in June 2025.</p>
+<p>In mid-October 2025, U.S. District Judge Margaret R. Guzman sentenced Lane to four years in federal prison, followed by three years of supervised release. The court also ordered him to pay a $25,000 fine and nearly $14.1 million in restitution. PowerSchool issued a statement thanking prosecutors and law enforcement for bringing Lane to justice, though cybersecurity experts noted that sentencing one perpetrator could not undo the exposure of tens of millions of records.</p>
+<h3>State regulatory inquiries and shifting oversight</h3>
+<p>Criminal prosecution of the intruder did not end scrutiny of the vendor. On May 21, 2025—one day after the federal plea deal was announced—North Carolina Attorney General Jeff Jackson confirmed that his office’s investigation into PowerSchool’s own role in the breach remained active.</p>
+<p>The incident also arrived amid a broader shift in public-sector cybersecurity governance. According to Levin, federal support from the White House and the Cybersecurity and Infrastructure Security Agency had pulled back, leaving states and local districts to shoulder more of the regulatory burden. In response to vendor-driven breaches, state governments have moved toward stricter incident-reporting deadlines and formal cybersecurity standards that apply not only to public agencies, but also to the commercial software suppliers holding their data.</p>
+<h3>Civil litigation, remediation, and record revisions</h3>
+<p>PowerSchool faced multiple civil class-action lawsuits from parents, educators, and school districts alleging negligence during the <strong>PowerSource support portal hack</strong> and claiming the company failed to provide timely notice after detecting the exports. Those lawsuits remained active through 2026 and are separate from an earlier $17.25 million settlement involving PowerSchool’s Naviance tracking practices. To mitigate harm to victims, PowerSchool assisted districts with state breach notifications and offered two years of complimentary Experian identity and credit monitoring to affected adults and minors, with North Carolina officials urging residents to enroll before the July 31, 2025 deadline.</p>
+<p>As court filings and company disclosures unfolded, several key figures in the public record were refined:</p>
+<ul>
+<li><strong>Victim identification:</strong> Initial May 2025 federal charging documents referred only to an unnamed "software and cloud storage company" serving school systems before PowerSchool was publicly confirmed as the second victim.</li>
+<li><strong>Total record counts:</strong> Early federal filings cited personally identifying information for "more than 60 million students and 10 million teachers", while subsequent incident disclosures placed the totals at approximately 62.4 million students and 9.5 million teachers across more than 6,500 districts.</li>
+</ul>
+<h3>Architectural fixes and sector-wide data retention shifts</h3>
+<p>No executive departures or leadership shake-ups at PowerSchool are documented in the public record, but the breach fundamentally shook district trust in major education technology vendors. Technically, PowerSchool disabled the compromised support pathway, enforced mandatory multi-factor authentication and IP restrictions across PowerSource, added extra security layers, and implemented time-based access controls. Across the K-12 sector, administrators began auditing vendor remote-support portals, purging unnecessary Social Security number fields from student databases, and re-evaluating how long schools should retain decades-old student records.</p>
+
+<h2 id="practical-lessons-for-security-teams-and-affected-individuals">Practical lessons for security teams and affected individuals</h2>
+<h3>Audit vendor remote-support portals and enforce strict access controls</h3>
+<p>The <strong>PowerSource support portal hack</strong> demonstrated that a school district's internal defenses mean little if a major software supplier leaves an administrative path unguarded. Even though PowerSchool had previously completed security audits and promoted K-12 cybersecurity at the White House, a single password-only pathway without multi-factor authentication (MFA) allowed an intruder with stolen contractor credentials to query and export thousands of district databases. As K12 Security Information eXchange co-founder Doug Levin noted, schools rely heavily on outside suppliers and are "only as strong as their weakest link". Following the <strong>PowerSchool data breach 2024</strong>, security teams across the education sector treated the incident as an urgent mandate to audit vendor remote-support portals, require mandatory MFA, and lock down administrative tooling with IP restrictions and time-based access controls.</p>
+<h3>Purge legacy student records and unnecessary tax identifiers</h3>
+<p>The <strong>PowerSchool breach 62 million students</strong> exposure—spanning roughly 62.4 million students and 9.5 million teachers across more than 6,500 districts—was magnified by decades of accumulated data. Many U.S. and Canadian school boards discovered after January 2025 that their hosted environments still held sensitive rows for alumni who had graduated years earlier, leaving districts with no straightforward way to contact former students. Security teams should purge unnecessary Social Security number and Social Insurance number fields from student databases and either delete or archive older records offline so they are not exposed on internet-facing systems. For families, the lesson is equally clear: because minors' dates of birth, home addresses, and tax identifiers stay unchanged for years before a child applies for credit, exposed student files remain useful for synthetic identity fraud for more than a decade.</p>
+<h3>Reject ransom deletion assurances and tighten vendor accountability</h3>
+<p>Sentencing the <strong>Matthew Lane PowerSchool hacker</strong> to four years in federal prison and nearly $14.1 million in restitution did not erase the stolen records—as Levin put it, "there's no putting the genie back in the bottle". PowerSchool's <strong>$2.85 million PowerSchool ransom payment</strong> in Bitcoin, made after receiving video footage purporting to show the archives being erased, failed to stop extortionists from threatening individual U.S. and Canadian school boards directly in May 2025. Organizations and families alike should treat any promise of hacker deletion as unverifiable and assume copied data remains in circulation.</p>
+<h2 id="concrete-remediation-steps-for-people-whose-records-were">Concrete remediation steps for people whose records were exposed</h2>
+<h3>Confirm exposure with your local school district</h3>
+<p>Because exposed data fields varied depending on what each local school board stored, individuals who suspect their records were caught in the <strong>PowerSchool data breach 2024</strong> should contact their local school district directly to confirm whether a specific student's or staff member's file was compromised. Families with older children or alumni who attended affected districts in the United States or across impacted Canadian provinces and territories should also check with former school boards, as decades-old records were swept into the exports.</p>
+<h3>Enroll in complimentary identity and credit monitoring</h3>
+<p>PowerSchool offered two years of complimentary Experian identity monitoring and credit monitoring to affected adults and minors, and assisted districts with formal state breach notifications. State officials, including North Carolina Attorney General Jeff Jackson, urged affected students and staff to sign up for those free identity protection services ahead of the July 31, 2025 enrollment deadline. Anyone who missed an initial vendor window or lives in a jurisdiction with separate district notices should review their school board's latest breach advisory for active monitoring codes.</p>
+<h3>Place free security freezes to protect minors and adults</h3>
+<p>Credit monitoring detects misuse after it begins, whereas a security freeze helps block unauthorized credit lines before they open. State consumer protection guidance, including resources highlighted by the North Carolina Department of Justice alongside its PowerSchool update, advises affected residents to place a free security freeze on their credit files. Parents and guardians should take extra care to check whether their children's Social Security numbers or Social Insurance numbers were among the fields retained by their district, since minor identities can sit unmonitored for years.</p>
+<h3>Reset reused passwords and watch for targeted extortion</h3>
+<p>Court filings confirm that passwords were among the categories of student and teacher data accessed in the PowerSchool network. Anyone who used the same password for a school portal and a personal email, banking, or cloud account should change those passwords immediately and turn on MFA wherever available. Finally, families and school employees should treat unexpected emails demanding payment or threatening to leak student files with skepticism, as secondary extortion campaigns using the stolen data continued months after the initial <strong>PowerSchool ransom payment</strong>.</p></details>
+
+      <!-- After the reporting, not before it. Somebody who has just read how a
+           breach unfolded is far likelier to want the check than someone who
+           landed here and was asked for an address in the first screen. -->
+      <form class="bx-check" data-breach-check data-targets="[]">
+        <h2 id="were-you-part-of-this-breach">Were you part of this breach?</h2>
+        <label for="cfEmail">Check your email for this incident</label>
+        <div class="bx-check-row">
+          <input id="cfEmail" type="email" disabled inputmode="email" autocomplete="email"
+                 placeholder="you@example.com" required aria-describedby="cfEmailNote">
+          <button class="btn btn-sm" type="submit" disabled>Check my address</button>
+        </div>
+        <p class="bx-check-note" id="cfEmailNote">Only a result for this incident is shown. On submission, your email is sent through MyRecon to XposedOrNot for a breach lookup. MyRecon does not save this check to your history. Some incidents have no searchable email records.</p>
+        <p class="bx-check-result" role="status" aria-live="polite" hidden></p>
+        <noscript><p>Enable JavaScript to check your email here.</p></noscript>
+      </form>
+
+      <h2 id="questions-people-ask">Questions people ask</h2>
+      <div class="bx-faq">
+        <h3>How did the December 2024 PowerSchool data breach happen?</h3>
+        <p>PowerSchool confirmed that an unauthorized actor used compromised contractor credentials to log into its PowerSource customer-support portal—a maintenance system that lacked multi-factor authentication (MFA). From there, the attacker used PowerSchool's built-in export tools to download Student Information System (SIS) tables across thousands of K-12 districts.</p>
+
+        <h3>How many students and teachers were affected?</h3>
+        <p>U.S. Department of Justice filings and investigative reporting placed the total affected population at roughly 62.4 million students and 9.5 million teachers across more than 6,500 school districts in the United States, Canada, and internationally.</p>
+
+        <h3>Who was behind the PowerSchool hack and what happened to him?</h3>
+        <p>Federal investigators identified Matthew D. Lane, a 19-to-20-year-old college student in Massachusetts. Lane pleaded guilty in mid-2025 to cyber extortion conspiracy, unauthorized access, and aggravated identity theft, and in October 2025 was sentenced to four years in federal prison plus roughly $14.1 million in restitution.</p>
+
+        <h3>Did paying the ransom keep the PowerSchool data deleted?</h3>
+        <p>No. Although PowerSchool paid a $2.85 million Bitcoin ransom after receiving video assurances of deletion, the stolen databases were not destroyed; in May 2025, threat actors used the exfiltrated files to contact and extort individual school districts directly.</p>
+      </div>
+
+      <!-- After the questions, before the sources. A case file explains a
+           breach that is over; the one thing it cannot do is tell the reader
+           about the next one. The note keeps the app's two alerts apart: only
+           the per-address one sends anything. -->
+      <aside class="bx-offer">
+        <h3>Hear about the next breach</h3>
+        <p>MyRecon for Android checks once a day for newly published breaches and tells you who was hit and how many accounts were exposed. Enable breach alerts in the app to follow new reports.</p>
+        <p class="bx-offer-note">A separate switch can watch your own address as well. That check has to send the address to a breach lookup service, and the app says so before you turn it on.</p>
+        <p><a class="btn btn-sm" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dcase_file%26utm_campaign%3Dbreach_alerts" target="_blank" rel="noopener">Get breach alerts on Android →</a></p>
+      </aside>
+
+      <h2 id="story-sources">Sources</h2>
+      <ul class="cf-sources">
+        <li><a href="https://www.justice.gov/usao-ma/pr/worcester-college-student-sentenced-four-years-prison-cyber-extortions" target="_blank" rel="noopener nofollow">U.S. DOJ District of Massachusetts, Matthew Lane sentencing release, October 2025</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.justice.gov/usao-ma/pr/worcester-college-student-plead-guilty-cyber-extortions" target="_blank" rel="noopener nofollow">U.S. DOJ District of Massachusetts, guilty plea announcement, May 2025</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.cbc.ca/news/canada/powerschool-hack-sentencing-9.6939040" target="_blank" rel="noopener nofollow">CBC News, &quot;Hacker behind massive PowerSchool breach sentenced to 4 years&quot;, October 2025</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.k12dive.com/news/powerschool-hacker-sentencing-lessons-learned-data-breach/803053/" target="_blank" rel="noopener nofollow">K-12 Dive, &quot;PowerSchool hacker sentencing and lessons learned&quot;, October 2025</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://ncdoj.gov/attorney-general-jackson-provides-update-on-powerschool-breach-and-investigations/" target="_blank" rel="noopener nofollow">North Carolina Department of Justice update on PowerSchool breach, 2025</a>, Primary or investigative reporting on the incident.</li>
+      </ul>
+      <h2 id="read-next">Read next</h2>
+      <ul class="bx-related">
+        <li><a href="/breaches/case-files/star-health-2024.html">Star Health, 2024: a data leak with a customer service bot</a></li>
+        <li><a href="/breaches/case-files/national-public-data-2024.html">National Public Data, 2024: a company you never used, holding everything about you</a></li>
+        <li><a href="/breaches/case-files/vtech-2015.html">VTech, 2015: six million children in a toy company's database</a></li>
+        <li><a href="/breaches/case-files/okta-support-2023.html">Okta, 2023: the breach arrived through the help desk, inside debugging files</a></li>
+        <li><a href="/breaches/case-files/moveit-2023.html">MOVEit, 2023: one file transfer product, 2,700 organisations</a></li>
+      </ul>
+
+      <p class="bx-method">Case files are written from the public record: regulatory findings, court filings, company disclosures and contemporaneous reporting, cited above. Figures are the ones the organisation or its regulator finally settled on, which is often not the number first reported, where that differs, the page says so. Disputed accounts are marked as disputed rather than resolved in either direction.</p>
+
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/breaches/case-files/">← All case files</a> <a class="btn btn-ghost" href="/breaches/">Breach archive →</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/env.js?v=10" defer></script>
+  <script src="/assets/js/config.js?v=78156bad7a" defer></script>
+  <script src="/assets/js/breach-check.js?v=fb9bb3c072" defer></script>
+  <script src="/assets/js/consent.js?v=10" defer></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+<script src="/assets/js/article-story.js" defer></script>
+</body>
+</html>

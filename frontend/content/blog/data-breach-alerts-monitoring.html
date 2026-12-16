@@ -5,58 +5,99 @@
   "description": "Set up breach alerts for your own email addresses. Compare personal alerts, service notices and public feeds with a 69-record catalogue analysis.",
   "category": "Breach response",
   "datePublished": "2026-12-11",
-  "dateModified": "2026-12-12",
-  "siteVariant": "myosint"
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "data breach alert services",
+    "free email breach monitoring",
+    "Have I Been Pwned Notify Me",
+    "Mozilla Monitor vs password manager breach alerts",
+    "how fast do breach alerts arrive"
+  ],
+  "siteVariant": "myosint",
+  "faq": [
+    {
+      "question": "How fast do breach alerts arrive after a company is hacked?",
+      "answer": "Understanding how fast do breach alerts arrive depends on when stolen records become visible. Mozilla Monitor sends notifications as soon as a breach is discovered, verified, and added to its database, but it can take months or years for credentials stolen in an intrusion to appear on the dark web and reach public monitoring feeds. Breaches whose stolen data is never leaked or sold publicly will not trigger a public aggregator alert at all."
+    },
+    {
+      "question": "What is the difference in Mozilla Monitor vs password manager breach alerts?",
+      "answer": "Comparing Mozilla Monitor vs password manager breach alerts comes down to email matching versus password matching. Mozilla Monitor checks your email address against public breaches back to 2007 without knowing your passwords, using a k-Anonymity technique to keep your data anonymous. Password managers such as Apple Passwords, Google Password Manager, and 1Password Watchtower check your stored passwords against Pwned Passwords via k-anonymity, allowing them to flag a compromised password even when your current email address never appeared in an indexed email dump."
+    },
+    {
+      "question": "Can I use free email breach monitoring if I do not use Firefox?",
+      "answer": "Yes. Mozilla Monitor works on all browsers, including Chrome and Safari, and Have I Been Pwned Notify Me operates independently of your browser by sending alerts straight to your verified email inbox."
+    }
+  ]
 }
 -->
-<p class="lead">Use three sources for different jobs. Enable alerts for an email address you control, keep security notices working on important accounts, and pick one public incident feed for context. A public feed can tell you there was an incident while a service notice can tell you what happened to your account. If the two arrive months apart, they can both be doing their jobs.</p>
+<p class="lead">Relying on a single inbox notification leaves blind spots because no public tracker sees every leak, and many stolen databases never reach public catalogues at all. Effective personal monitoring combines three layers—an independent public breach monitor for every active email address, direct security alerts from high-consequence accounts, and password-manager compromise checks—so you know what <strong>data breach alert services</strong> actually cover and where their visibility stops.</p>
+<h2>How data breach alert services actually work</h2>
+<p>A data breach occurs when personal or private information is exposed, stolen, or copied without permission during cyberattacks on websites, apps, or databases, or when login credentials are posted publicly by accident. Depending on what attackers reach, a breach may expose email addresses and passwords or more sensitive records such as credit card numbers, passport numbers, and social security numbers. Even an incident from years ago on an abandoned account remains relevant because stolen credentials can take years to surface on the dark web, and attackers rely on people reusing the same password across multiple services.</p>
+<p>Local endpoint tools do not close this gap. Antivirus software scans your computer for malicious code, but it cannot stop attackers from breaching a remote website, prevent someone who already holds your password from logging in, or reliably catch every phishing message.</p>
+<p>Because no single tool covers every exposure path, practitioners separate monitoring into three distinct layers:</p>
+<ul>
+<li><strong>Public breach aggregators:</strong> Independent services that watch public breach catalogues and notify you when a verified dump containing your email address is ingested.</li>
+<li><strong>Direct vendor and financial alerts:</strong> Security notifications sent straight from banks, tax portals, healthcare providers, and primary cloud identity providers.</li>
+<li><strong>Password-manager compromise checks:</strong> Built-in alerts that check your saved credentials against known leaked passwords.</li>
+</ul>
+<h2>Free email breach monitoring: Have I Been Pwned Notify Me and Mozilla Monitor</h2>
+<p>For most individuals and OSINT analysts tracking personal exposure, <strong>free email breach monitoring</strong> starts with two closely linked services built on the same underlying breach catalogue.</p>
+<h3>Have I Been Pwned Notify Me</h3>
+<p><strong>Have I Been Pwned Notify Me</strong> watches for your email address across new data breaches and sends an alert when your data appears. Setup takes three steps: enter the email address you want to monitor, complete the bot check and agree to the Terms of Use and Privacy Policy, and click the verification link sent to your inbox. Once you click that link, you are redirected to your dashboard with notifications enabled. Beyond individual inbox alerts, Have I Been Pwned also maintains an Email Search, Domain Search, Passwords lookup, API, CLI, NIST Compliance tools, and an Opt Out page for users who do not want their address searchable.</p>
+<h3>Mozilla Monitor and what changed</h3>
+<p>Mozilla Monitor is a free service from Mozilla that tracks known data breaches back to 2007 using the Have I Been Pwned database. It works on any browser, including Chrome and Safari, not just Firefox. While anyone can run a one-off search on publicly available breaches without signing in, receiving ongoing alerts, detailed breach reports, and results from sensitive site breaches—which are withheld from public search for privacy reasons—requires creating a Mozilla account at <code>monitor.mozilla.org</code> and verifying your email.</p>
+<p>It is worth separating Mozilla's breach alerts from its former data-broker removal tier. Mozilla Monitor's free, HIBP-backed breach alerts remain active following Mozilla's December 17, 2025 retirement of its paid Monitor Plus data-broker tier. Data brokers collect and sell personal profiles compiled from public records, apps, loyalty programs, and web trackers, and removing yourself manually requires submitting separate opt-out requests to each site, with no guarantee your profile will not reappear later from new records.</p>
+<h2>What public breach catalogues cover—and how fast do breach alerts arrive?</h2>
+<p>Understanding <strong>how fast do breach alerts arrive</strong> requires looking at the pipeline between an intrusion and a public dump.</p>
+<h3>Why breach notifications can take months or years</h3>
+<p>Mozilla Monitor sends notifications as soon as a breach is discovered, verified, and added to its database. However, it can take months or years for credentials stolen in a breach to surface on the dark web. Public breach catalogue records reflect substantial lag between the date an incident occurs, the date an organization discloses it, and the date stolen records finally reach public monitoring feeds.</p>
+<h3>Coverage blind spots and unrecognized breach names</h3>
+<p>Public aggregators also have hard visibility limits. A breach will not appear in Mozilla Monitor if it has not been discovered yet or if Have I Been Pwned has not been granted access to the breach details. Incidents whose stolen data is never leaked or sold publicly will never trigger a public aggregator alert at all.</p>
+<p>When an alert does arrive, the named organization may look completely unfamiliar for several reasons:</p>
+<ul>
+<li><strong>Rebrands and forgotten accounts:</strong> The site may have been sold or renamed, it may be an old account you forgot creating, or someone else may have registered an account using your address.</li>
+<li><strong>Combolists:</strong> Attackers often merge emails and passwords from many separate leaks into a single combined list.</li>
+<li><strong>Breached data aggregators:</strong> Companies that compile public records and buy customer lists get breached too—such as the 2018 Apollo breach, which exposed names, job titles, employers, social media handles, phone numbers, and email addresses for 200 million contacts across 10 million companies.</li>
+</ul>
+<h2>Mozilla Monitor vs password manager breach alerts</h2>
+<p>Comparing <strong>Mozilla Monitor vs password manager breach alerts</strong> comes down to what each tool indexes. Mozilla Monitor and Have I Been Pwned Notify Me watch public breach catalogues for your email address. Mozilla Monitor does not know your passwords and uses a k-Anonymity technique to keep your data anonymous when transferring breach information.</p>
+<p>Password managers—including Apple Passwords, Google Password Manager, and 1Password Watchtower, alongside Firefox Password Manager's breached-website alerts—monitor your stored passwords against Pwned Passwords using k-anonymity. That difference matters in practice: a password manager can flag a compromised password even when your current email address never appeared in an indexed email dump.</p>
 
-<h2>Pick an alert based on the decision you need to make</h2>
-<table>
-<thead><tr><th scope="col">Question</th><th scope="col">First place to look</th><th scope="col">What you learn</th></tr></thead>
-<tbody>
-<tr><td>Does the address I use for signing in appear in a known breach?</td><td>A personal alert tied to an address you control</td><td>Whether the provider found that address in an incident it covers</td></tr>
-<tr><td>Did a service reset my sessions or ask me to change a password?</td><td>The service's official account page or incident notice</td><td>Service-specific actions and any confirmed effect on your account</td></tr>
-<tr><td>Which incidents were recently added to a public catalogue?</td><td>A dated incident feed or changelog</td><td>What the feed learned, added or updated</td></tr>
-<tr><td>Why are different headlines giving different dates?</td><td>The provider's incident record and original disclosure</td><td>Which date means intrusion, discovery, disclosure or catalogue entry</td></tr>
-</tbody>
-</table>
-<p>Set alerts up before an incident. The best time to confirm a recovery address is when you are already signed in with a working second factor. Do this for your primary mailbox before setting up alerts for older inboxes. Losing the primary mailbox may cut off password resets for dozens of other services. A beautiful collection of breach newsletters cannot substitute for access to that mailbox.</p>
+<h2>Step-by-step verification workflows before an incident hits</h2>
+<p>Setting up <strong>data breach alert services</strong> takes only a few minutes, but verifying that every layer actually works before a real incident saves guesswork later.</p>
+<h3>Confirming Have I Been Pwned Notify Me and Mozilla Monitor setup</h3>
+<p>Start by enrolling every email address you actively use in <strong>Have I Been Pwned Notify Me</strong>. Enter the address, complete the bot check, accept the Terms of Use and Privacy Policy, and click the confirmation link sent to your inbox so your dashboard shows notifications enabled. If you skip that confirmation click, no alerts will fire.</p>
+<p>Next, sign up for a Mozilla account at <code>monitor.mozilla.org</code> and verify your email address there as well. While anyone can run a one-off public search without signing in, verified accounts receive ongoing alerts, detailed reports, and notifications for sensitive site breaches that are withheld from public search for privacy reasons.</p>
+<p>At the same time, check your notification settings at banks, tax portals, healthcare providers, and primary cloud identity providers. Keep marketing opt-outs separate from security contact preferences so statutory breach notices and anomalous login alerts still arrive directly.</p>
+<h3>Testing password-manager checks and auditing your alert path</h3>
+<p>You can verify your monitoring workflow safely without waiting for an incident by confirming your <strong>Have I Been Pwned Notify Me</strong> address verification and running the built-in password-checkup alerts in your password manager—such as Apple Passwords, Google Password Manager, or 1Password Watchtower. Check that your inbox filters are not routing security notices into spam or promotions folders, and confirm that every active address you rely on is covered.</p>
+<h2>Common pitfalls and false-positive traps</h2>
+<p>Even a well-configured alert stack can mislead you if you misread what a notification means or trust a spoofed message.</p>
+<h3>Phishing lures disguised as breach warnings</h3>
+<p>Cybercriminals routinely imitate breach warnings to trick people into handing over credentials. Whenever a real alert arrives, verify the sender on the vendor's official domain to rule out CISA-warned phishing lures. For Mozilla Monitor, check the sender field carefully: genuine alerts always come from <code>breach-alerts@mozilla.com</code>, and Mozilla will never ask you to enter your login credentials or password inside an email. Most legitimate services follow the same rule, so if a message prompts you to sign in, open a new browser tab and navigate directly to the site's official address instead of clicking links in the email.</p>
+<h3>Misreading combolists, old breaches, and data-broker profiles</h3>
+<p>Receiving an alert for a company you do not recognize is rarely a false positive. An unfamiliar name can mean the site changed names or was sold, you forgot about an old account, or someone else registered an account using your email address. It can also point to a combolist—a single file assembled by merging emails and passwords from many separate breaches—or a breached data aggregator that bought your details from another company you used.</p>
+<p>Another common trap is assuming <strong>free email breach monitoring</strong> prevents attacks or handles data-broker exposure on its own. No monitoring service can stop a website from being breached. Meanwhile, requesting removal from data-broker sites only asks each broker to delete your current profile; because those sites compile public records and purchase data from apps, loyalty programs, and trackers, your information can reappear later from a new source unless you repeat opt-out requests periodically.</p>
+<h2>Concrete cleanup and mitigation actions after an alert</h2>
+<p>When a breach notification arrives, speed matters more than figuring out how the original intrusion happened.</p>
+<h3>Rotating reused passwords and enabling phishing-resistant MFA</h3>
+<p>Change the password on the affected account immediately, even if the breach occurred years ago on an old or abandoned service, because stolen credentials can take years to surface on the dark web. Because attackers rely on people reusing passwords across websites, replace any identical or similar passwords on every other account that shared that credential. Create strong, unique passwords for each login, store them in a password manager or another secure place only you can access, and enable phishing-resistant multi-factor authentication (MFA).</p>
+<h3>Financial checks and reducing your data-broker footprint</h3>
+<p>If a breach exposes financial details such as credit card numbers or social security numbers, monitor your financial accounts and credit reports closely for unauthorized purchases, loans, or suspicious activity. Whenever a company where you hold an account contacts you directly about a security incident, read its notice carefully and follow its recommended steps. To shrink your exposure to future aggregator breaches—like the 2018 Apollo incident—visit data-broker sites that list your details and submit separate removal or opt-out requests to each one.</p>
+<h2>Frequently asked questions</h2>
+<h3>How fast do breach alerts arrive after a company is hacked?</h3>
+<p>Understanding <strong>how fast do breach alerts arrive</strong> depends on when stolen records become visible. Mozilla Monitor sends notifications as soon as a breach is discovered, verified, and added to its database, but it can take months or years for credentials stolen in an intrusion to appear on the dark web and reach public monitoring feeds. Breaches whose stolen data is never leaked or sold publicly will not trigger a public aggregator alert at all.</p>
+<h3>What is the difference in Mozilla Monitor vs password manager breach alerts?</h3>
+<p>Comparing <strong>Mozilla Monitor vs password manager breach alerts</strong> comes down to email matching versus password matching. Mozilla Monitor checks your email address against public breaches back to 2007 without knowing your passwords, using a k-Anonymity technique to keep your data anonymous. Password managers such as Apple Passwords, Google Password Manager, and 1Password Watchtower check your stored passwords against Pwned Passwords via k-anonymity, allowing them to flag a compromised password even when your current email address never appeared in an indexed email dump.</p>
+<h3>Can I use free email breach monitoring if I do not use Firefox?</h3>
+<p>Yes. Mozilla Monitor works on all browsers, including Chrome and Safari, and <strong>Have I Been Pwned Notify Me</strong> operates independently of your browser by sending alerts straight to your verified email inbox.</p>
 
-<h2>Start with one alert for your own address</h2>
-<p>Open <a href="https://haveibeenpwned.com/notifyme">Have I Been Pwned notifications</a> independently, enter an address you control, and complete the verification step it sends. Mozilla offers another interface for checking and monitoring an email address, with its setup and account requirements documented in <a href="https://support.mozilla.org/en-US/kb/get-started-firefox-monitor">Mozilla Monitor support</a>. Check each service's documentation as you choose. Mozilla Monitor uses Have I Been Pwned breach data, so two notifications based on the same record can be two presentations of one discovery. One service is sufficient to start.</p>
-<p>Use address ownership as your boundary. A family account you co-manage may have more than one person who can read its mail. Discuss who should receive notifications and who can make changes. For separate addresses, send each person to the official signup page to manage their own subscription. Never send a password or a recovery code to an alert provider to look for it in a breach.</p>
-<p>Use your real sign-in address as recorded on each service. If you signed up for a shopping account through a relay address, the merchant may have stored only the relay. A search for your primary address cannot tell you whether that relay was exposed. Check the account or relay settings you control. Decide whether an alert for the relay can reach you and whether it is worth keeping the alias active for notifications. Keep only a list of where an alias is used. You can track that without writing down any passwords.</p>
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://haveibeenpwned.com/NotifyMe" rel="noopener noreferrer">Have I Been Pwned: Have I Been Pwned Notify Me</a></li>
+  <li><a href="https://support.mozilla.org/en-US/kb/mozilla-monitor-faq" rel="noopener noreferrer">Mozilla Support: Mozilla Monitor FAQ</a></li>
+  <li><a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" rel="noopener noreferrer">CISA: Recognize and Report Phishing</a></li>
+  <li><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">Creative Commons: Creative Commons Attribution 4.0 International (CC BY 4.0)</a></li>
+</ul>
 
-<h2>Add a direct channel for accounts with consequences</h2>
-<p>Open the official security settings for your email provider, payment accounts and any account that handles work, school or medical information. Find the security inbox, notification preferences or account activity view. Confirm that alerts land where you'll actually see them. If your recovery email is an account you plan to close, fix that now. A breach alert arriving at an abandoned mailbox is filing paperwork on a remote island.</p>
-<p>Some service notices are general announcements. Some specify what account information was involved. Read for actionable details, including whether the provider reset sessions, rotated a key, or recommends a password change. If a notice includes a link, sign into the official app or navigate from a saved URL to confirm the situation. A fake notification can copy a real incident's name and timing. Its URL may be the only field the sender needed to change.</p>
-<p>For important services, know how to reach a human or official help form without using the details supplied in the message. Save names and locations of official support pages. An account known only as “the app with the blue icon” is much harder to secure while you're looking at three other apps with blue icons.</p>
-
-<h2>Use public feeds for context and follow-up</h2>
-<p>Browse the <a href="/breaches/">MyRecon breach archive</a> for affected data categories and related incident records. A public feed is useful when you want to make sense of a headline or understand why a particular kind of phishing might follow an incident. It cannot tell you whether your email was among the affected records, and repeated headlines do not automatically imply separate incidents.</p>
-<p>A primary disclosure from the affected organization can put the affected system and dates in context. A notice from a national cybersecurity authority may offer broader advice about a class of attacks. If you follow both, keep track of the scope. A patch warning applies to a particular product and version, for example. A public breach record applies to an incident the feed covers. A personal notice concerns a record matched to your account or address. The three can relate to the same week without making the same claim.</p>
-<p>Schedule a feed review that matches your needs. For a personal account, reviewing one trusted feed weekly may be useful context. For urgent account events, let verified notifications come to you. A public feed subscription is more manageable when you can explain one action it would cause you to take. “Read every security headline before breakfast” tends to become “mark all as read before coffee.”</p>
-
-<h2>What 69 catalogue records show about alert timing</h2>
-<p>We compared <code>breach_date</code> and the UTC calendar date of <code>added_date</code> across the 69 distinct incident records in the MyRecon JSON catalogue downloaded on December 11, 2026. The file identified its generation date as December 10, 2026. We used one record per incident <code>name</code> and counted whole calendar days. The sample is the set of records in that file, including historical incidents. It does not sample all breaches or record when anyone received a notification.</p>
-<table>
-<thead><tr><th scope="col">Incident date to source catalogue entry</th><th scope="col">Records</th><th scope="col">How to read it</th></tr></thead>
-<tbody>
-<tr><td>0 to 30 calendar days</td><td>27</td><td>The entry was added within about a month</td></tr>
-<tr><td>31 to 365 calendar days</td><td>31</td><td>At least a month elapsed between the two recorded dates</td></tr>
-<tr><td>366 or more calendar days</td><td>11</td><td>The date difference exceeded one year</td></tr>
-</tbody>
-</table>
-<p>The median gap was <strong>48 calendar days</strong>. Twenty-two of the 69 incident records listed passwords as one of the exposed categories. That last number counts incidents with a password classification in this file. It does not mean 22 passwords, 22 accounts, or that passwords appeared in 22 percent of breaches. If your personal alert mentions a password, review the named account and any reuse before spending time on a headline with a bigger affected-account count.</p>
-<p>To reproduce the timing calculation, download <a href="/data/v1/breaches.json">the catalogue JSON</a>, record its generation date, count unique incident names and subtract the incident date from the first 10 characters of <code>added_date</code> parsed as a date. Sort the resulting day counts and take the middle observation for an odd sample size. The live feed updates, so a future download can give different figures. The underlying breach classifications and dates come from <a href="https://haveibeenpwned.com/">Have I Been Pwned</a> and are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Our groupings and interpretation are calculations from that snapshot.</p>
-
-<h2>Decide what to do when an alert arrives</h2>
-<p>If the date looks years out of place, <a href="/blog/breach-date-vs-disclosure-date.html">compare the incident, disclosure, catalogue and alert dates</a>. You can also <a href="/guides/check-email-data-breach.html">check your own email</a> and compare the result with the company notice.</p>
-<p>First confirm the alert independently and write down the service, the address affected and the data categories listed. Open the service's security settings and read any current advice there. If credentials are involved, change the affected password, review account recovery and sign-in activity, and replace the same password anywhere else you used it. Prioritize the email account and any account that can move money or reset access elsewhere.</p>
-<p>For a notice listing email or phone numbers only, look for targeted follow-up. Someone may know you used the service and use that to make a fake support message sound convincing. Treat contact information in a message as a claim. Verify the official support route independently. Check financial or identity incidents through the appropriate official provider or authority where you live. Timing and available remedies vary.</p>
-<p>If a service offers secure alerts for account changes, turn them on. Then decide how you want to record the event. A short note such as “April store, relay address, no password listed, removed old saved card, monitored for impersonation” gives you enough history to recognize the next message. Keep it in an account you control. Incident details do not belong in a public spreadsheet or the replies under an announcement.</p>
-
-<h2>Test your setup without waiting for an incident</h2>
-<p>In a quiet moment, run a ten-minute drill. Find your alert confirmation message and confirm you recognize who sent it. Locate the account security screen from your own bookmark. Check that any recovery number still belongs to you and that you can get to your password manager without relying on a second device you no longer have. Finally, practice the first sentence you would use with support: “I received a breach notice claiming to be from your service. Can you tell me whether there is a notice in my account?”</p>
-<p>Change one thing after the drill if something is unclear. Perhaps two services send alerts to an unused inbox, or a recovery method relies on a broken phone. Fix the path from receiving an alert to taking action. That path is the part you control, even if the catalogue is years behind the original incident.</p>
+<p>Check whether an email address appears in documented incidents with the <a href="/reverse-email-lookup.html">MyRecon reverse email lookup and breach checker</a>, or review your broader exposure in the <a href="/digital-footprint-checker.html">digital footprint checker</a>.</p>

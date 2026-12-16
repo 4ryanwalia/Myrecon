@@ -1,10 +1,10 @@
 <!--
 {
   "headline": "First American, 2019: 885 million documents behind a number you could count up",
-  "seoTitle": "First American Data Leak 2019: 885 Million Files",
+  "seoTitle": "First American Data Leak 2019: 885 Million Files | MyRecon",
   "subject": "First American Financial document exposure",
   "kicker": "2019 · Title insurance",
-  "description": "Sixteen years of mortgage paperwork, bank details, Social Security numbers, wire receipts, sat behind sequential document IDs in a URL, with no login of any kind.",
+  "description": "Sixteen years of mortgage records, bank details, SSNs, and wire receipts sat behind sequential document IDs in a URL with no login required.",
   "cardBlurb": "The company's own penetration test had found the flaw months earlier. The finding was logged, rated low, and not fixed.",
   "records": "About 885 million documents, the oldest dating to 2003",
   "occurred": "Documents were reachable from at least 2003 until May 2019",
@@ -22,7 +22,7 @@
   ],
   "sortDate": "2019-05-24",
   "published": "2026-09-15",
-  "updated": "2026-11-28",
+  "updated": "2026-12-16",
   "related": [
     "optus-2022",
     "equifax-2017",
@@ -48,70 +48,107 @@
   ],
   "sources": [
     {
-      "label": "New York Department of Financial Services, consent order with First American Title Insurance Company, November 2023"
+      "label": "New York State Department of Financial Services (NYDFS), $1 Million Cybersecurity Consent Order with First American (28 November 2023)",
+      "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202311281",
+      "note": "Consent order under 23 NYCRR Part 500 resolving EaglePro access-control and governance violations"
     },
     {
-      "label": "New York Department of Financial Services, statement of charges under 23 NYCRR Part 500, July 2020"
+      "label": "US Securities and Exchange Commission (SEC), Order Instituting Cease-and-Desist Proceedings Against First American (14 June 2021)",
+      "url": "https://www.sec.gov/files/litigation/admin/2021/34-92176.pdf",
+      "note": "Administrative order ($487,616 penalty) documenting internal Jan 2019 penetration test skipped in May 2019 disclosures"
     },
     {
-      "label": "US Securities and Exchange Commission, administrative proceeding regarding disclosure controls, 2024",
-      "url": "https://www.sec.gov/newsroom/press-releases/2021-102",
-      "note": "SEC Press Release 2021-102, checked 28 November 2026"
-    },
-    {
-      "label": "Contemporaneous reporting, KrebsOnSecurity, May 2019",
+      "label": "KrebsOnSecurity, First American Financial Corp. Leaked Hundreds of Millions of Title Insurance Records (24 May 2019)",
       "url": "https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/",
-      "note": "May 2019 report, checked 28 November 2026"
+      "note": "Original investigative disclosure of the 885 million EaglePro document URLs"
+    },
+    {
+      "label": "KrebsOnSecurity, SEC Investigating Data Leak at First American Financial Corp. (August 2019)",
+      "url": "https://krebsonsecurity.com/2019/08/sec-investigating-data-leak-at-first-american-financial-corp/",
+      "note": "Follow-up investigation into disclosure controls and executive awareness"
     }
+  ],
+  "motive": "Exposure caused by an unauthenticated Insecure Direct Object Reference (IDOR) flaw in EaglePro rather than a targeted external intrusion.",
+  "keywords": [
+    "First American data breach 2019",
+    "First American 885 million documents IDOR",
+    "First American NYDFS $1 million consent order",
+    "First American SEC $487,616 penalty",
+    "First American EaglePro Brian Krebs",
+    "First American title insurance data leak"
   ]
 }
 -->
-<p class="lead">There was no intrusion, no malware, no stolen password and no attacker. The documents were served to anyone who asked for them, and asking meant editing a number at the end of a web address. Behind that number sat roughly 885 million files: the paperwork of American house purchases going back to 2003.</p>
+<p>In May 2019, First American Financial Corporation—the second-largest title insurance provider in the United States—left roughly 885 million real estate and mortgage records exposed on the open internet. Anyone with a web browser and a single document link from the company's proprietary EaglePro application could view bank account numbers, wire transfer receipts, mortgage and tax files, Social Security numbers, and driver's license images belonging to homebuyers, sellers, and small businesses going back to 2003. No username, password, or session token stood in the way.</p>
+<p>The <strong>First American data breach 2019</strong> was not the work of a ransomware syndicate or a zero-day exploit. Instead, the <strong>First American title insurance data leak</strong> stemmed from a predictable, unauthenticated URL numbering flaw—known as an Insecure Direct Object Reference—paired with broken internal escalation. Even more damaging for the Santa Ana, California company, its own security staff had documented the exact vulnerability four months earlier, only for a clerical error and siloed reporting to keep top executives in the dark until a journalist called.</p>
+<h2>Timeline of the Exposure and Discovery</h2>
+<h3>2003–2014: The Archive and the Defect</h3>
+<p>First American's Title Insurance and Services segment—which generated 91.5% of the company's consolidated revenue in 2019—collected vast amounts of non-public personal information from property buyers and sellers during closings. In 2013, the company launched EaglePro to transmit images of those title and escrow documents to customers via unique web addresses. According to a subsequent Securities and Exchange Commission (SEC) order, the vulnerability that exposed those files was embedded in EaglePro as early as 2014. Because the repository held records stretching back 16 years—with the earliest accessible file, numbered <code>000000075</code>, tied to a 2003 transaction—a decade and a half of closing packets sat behind sequential URLs.</p>
+<h3>December 2018 – January 2019: The Unescalated Penetration Test</h3>
+<p>Between December 2018 and January 2019, First American's internal information security team conducted a manual penetration test on the internet-facing EaglePro application. In a report finalized on January 11, 2019, testers flagged a "serious" level 3 vulnerability: replacing a document ID in an EaglePro URL with another sequential number granted unauthenticated access to unrelated document sessions. The report also warned that public search engines were returning and indexing viewable title documents.</p>
+<p>Testers shared the January 2019 report with security managers, vulnerability remediation management (VRM) staff, and the EaglePro Accountable Remediation Owner. Under company policy, a level 3 flaw required remediation within 45 days. However, a clerical error logged the bug into First American's automated VRM tracking system as a level 2 ("low risk") issue, stretching the deadline to 90 days—May 8, 2019. That deadline passed without a fix, and the remediation owner never requested a waiver or risk acceptance from the Chief Information Security Officer (CISO).</p>
+<h3>May 24–28, 2019: External Disclosure and Delayed Executive Awareness</h3>
+<p>The public <strong>First American EaglePro Brian Krebs</strong> story began when Seattle real estate developer Ben Shoval received an EaglePro link from an April 2019 transaction. Curious about the nine-digit record number, Shoval incremented and decremented the digits and immediately pulled up other customers' closing files. After failing to get traction with First American directly, he contacted cybersecurity journalist Brian Krebs.</p>
+<p>On the morning of May 24, 2019, Krebs emailed First American's investor relations team to warn that the website was leaking hundreds of millions of sensitive records. Only then did the company's CISO learn of the January 2019 penetration test and the missed remediation; the Chief Information Officer learned the next day. By 2:00 p.m. ET on May 24, First American shut down external access to the application. That evening, KrebsOnSecurity published its report, quoting a company statement that attributed the exposure to a "design defect".</p>
+<p>On May 28, 2019—the first trading day after the article—First American furnished a Form 8-K stating there was "[n]o preliminary indication of large-scale unauthorized access to customer information". Despite meeting with the CISO and CIO between May 24 and May 28, senior executives responsible for public disclosures, including the CEO and CFO, were never told about the January 2019 report before issuing the May 24 press statement or the May 28 Form 8-K.</p>
+<h3>2020–2023: Regulatory Reckoning</h3>
+<p>Regulatory investigations followed quickly. In July 2020, the New York State Department of Financial Services (NYDFS) brought its first-ever enforcement action under New York's Cybersecurity Regulation (23 NYCRR Part 500). On June 14, 2021, the SEC issued a cease-and-desist order imposing the <strong>First American SEC $487,616 penalty</strong> for violating Exchange Act Rule 13a-15(a), citing the company's complete lack of cybersecurity disclosure controls as of May 24, 2019. Finally, on November 28, 2023, the <strong>First American NYDFS $1 million consent order</strong> required First American Title Insurance Company to pay a $1 million penalty and overhaul its data classification, access controls, and risk-assessment governance.</p>
+<h2>How the breach happened</h2>
+<h3>The Technical Vector: Sequential URL Enumeration (IDOR)</h3>
+<p>The core mechanism behind the <strong>First American 885 million documents IDOR</strong> was a textbook Insecure Direct Object Reference combined with missing authorization checks. When First American personnel generated an EaglePro package, the application pulled document images from a central digital repository and served them through URLs containing a sequential nine-digit document identifier. Because the server did not verify whether the requester was authenticated or authorized to view a specific record ID, changing a single digit in a valid URL returned the adjacent customer's document in real time—up to and including post-dated forms for upcoming closings.</p>
+<h3>Operational and Governance Failures</h3>
+<p>The technical flaw persisted because three operational safeguards failed simultaneously:</p>
+<ul>
+<li><strong>Unsecured Sharing Defaults:</strong> EaglePro allowed staff to send "unsecure" document packages that required no password and could be forwarded freely to third parties, leaving those URLs open to caching by public search engines.</li>
+<li><strong>Flawed Manual Data Classification:</strong> Employees were expected to manually tag repository images containing non-public personal information with an "SEC" (secure) legend. A 2018 internal analysis found that this manual process led to misclassifications, leaving tens of millions of sensitive images untagged.</li>
+<li><strong>Broken Escalation and Governance:</strong> As NYDFS investigators later concluded, First American lacked effective governance, identity management, and risk-assessment procedures. Misclassifying the January 2019 penetration-test finding in the VRM system, missing the May 8 remediation deadline, and withholding the report from disclosure officers turned a solvable software bug into a multi-year regulatory case.</li>
+</ul>
+<h3>Disputed Scope and Unconfirmed Impact</h3>
+<p>Several key figures surrounding the incident remain disputed or unconfirmed across public filings and reporting:</p>
+<ul>
+<li><strong>Total Exposed Records:</strong> KrebsOnSecurity reported approximately 885 million exposed files (with URLs climbing past <code>885,000,000+</code> on May 24, 2019), whereas the SEC order described the repository as holding "over 800 million" or "approximately 800 million" document images. First American declined to confirm an exact total.</li>
+<li><strong>Duration of Public Exposure:</strong> While the SEC determined the EaglePro defect dated back to 2014, archive.org snapshots showed documents publicly accessible since at least March 2017. First American never disclosed how long the portal had remained exposed.</li>
+<li><strong>Extent of Unauthorized Access:</strong> First American reported on June 18, 2019, that an outside forensic firm—working under company guidance—found only 484 files likely accessed without authorization, and that just 14 of 211 reviewed files (6.6%) contained non-public personal information. However, Krebs noted that while he had no evidence of mass harvesting, low-and-slow scraping or search-engine caching—which the SEC and January 2019 pentest both confirmed—made it impossible to rule out broader third-party collection.</li>
+<li><strong>Early Knowledge of Exposed PII:</strong> The January 2019 penetration-test report stated that "[n]o NPI was discovered in the documents that were reviewed for this report," though testers explicitly cautioned that it was unknown whether other exposed files contained sensitive personal data and urged the application owner to investigate.</li>
+</ul>
 
-<h2>What happened</h2>
+<h2>Why it happened and attacker motive</h2>
+<h3>No Extortion Gang—Just an Open Door</h3>
+<p>Unlike many major breaches of its era, the <strong>First American data breach 2019</strong> was not triggered by a ransomware crew, an extortion demand, or a state-backed espionage campaign. The exposure came to light because a Seattle real estate developer, Ben Shoval, noticed a nine-digit document number in an EaglePro link, incremented the digits, and realized he could read other customers' files. When he struggled to get a response from First American, he took the flaw to cybersecurity journalist Brian Krebs—setting off the <strong>First American EaglePro Brian Krebs</strong> disclosure.</p>
+<p>Krebs reported that he had no evidence showing fraudsters already knew about the open portal or had mass-harvested the archive. At the same time, he noted that a low-and-slow or distributed scraping script would have been straightforward even for a novice attacker to run.</p>
+<h3>The Economic Pull: Business Email Compromise and Wire Fraud</h3>
+<p>Had criminals found the <strong>First American title insurance data leak</strong> before it was shut down, the primary motive would have been direct financial theft. Title and escrow firms act as the neutral hub of a property sale, collecting Social Security numbers, driver's license images, bank statements, tax files, wire receipts, and even internal corporate records from small businesses.</p>
+<p>According to Krebs, that trove—which included post-dated forms for upcoming closings—would have served as a ready-made feed for Business Email Compromise (BEC) scams. The FBI ranks BEC as the most costly form of cybercrime. By pulling live closing packets containing the names, email addresses, and phone numbers of buyers and closing agents, scammers could craft convincing phishing lures to impersonate title officers and redirect real estate wire transfers into fraudulent accounts.</p>
+<h3>Systemic Incentives: Obscurity, Classification Gaps, and Siloed Risk</h3>
+<p>The <strong>First American 885 million documents IDOR</strong> persisted for years because of internal engineering and governance choices rather than external sophistication. Legacy design in EaglePro relied on "security through obscurity"—assuming a nine-digit URL identifier was enough—instead of enforcing server-side, per-object authorization checks. Staff could also send "unsecure" document packages without password protection, leaving sensitive images exposed to caching by public search engines.</p>
+<p>Regulators later traced these technical gaps to broader operational neglect. New York investigators found that First American failed to maintain effective governance, data classification, access controls, identity management, and risk-assessment procedures. When internal security testers actually caught the EaglePro flaw in January 2019, weak escalation rules allowed it to be misclassified as a lower-severity issue, miss its remediation deadline under vulnerability management policies, and sit unreported to top executives.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Forensic Triage, Narrowed Counts, and Unanswered Log Questions</h3>
+<p>First American disabled external access to the EaglePro portal by 2:00 p.m. ET on May 24, 2019, and brought in an outside forensic firm to review system logs "based on guidance from the company". On June 18, 2019, First American announced that the review had identified 484 files likely accessed without authorization, and that only 14 of the first 211 files examined (6.6%) contained non-public personal information.</p>
+<p>On July 16, 2019, First American issued a revised final count, stating its completed investigation had identified just 32 consumers whose non-public personal information was likely accessed without authorization, and offered those individuals complimentary credit monitoring. Yet First American declined to answer basic forensic questions: how long the defect had been exposed, how far back the company retained web access logs, or how far back its log review actually reached.</p>
+<h3>Class Action Litigation and the SEC Disclosure-Controls Ruling</h3>
+<p>Within days of the May 2019 report, First American was hit with a consumer class action lawsuit alleging the company had "failed to implement even rudimentary security measures". By August 2019, the U.S. Securities and Exchange Commission (SEC) had opened a non-public, fact-finding inquiry and contacted Shoval to preserve and share evidence.</p>
+<p>On June 14, 2021, the SEC issued a cease-and-desist order imposing the <strong>First American SEC $487,616 penalty</strong> for violating Exchange Act Rule 13a-15(a), which First American accepted without admitting or denying the findings. The SEC's case centered on internal communication silos: although First American's Chief Information Security Officer learned of the missed January 2019 penetration-test report on the morning of May 24—and the Chief Information Officer learned on May 25—neither executive briefed the CEO or CFO before the company issued its May 24 press statement or furnished its May 28 Form 8-K claiming there was no preliminary indication of large-scale unauthorized access. As of May 24, 2019, the SEC concluded, First American had no cybersecurity disclosure controls and procedures in place.</p>
+<h3>New York's First Part 500 Enforcement Action and Consent Order</h3>
+<p>State insurance regulators moved in parallel. In July 2020, the New York State Department of Financial Services (NYDFS) brought its first-ever enforcement action under New York's Cybersecurity Regulation (23 NYCRR Part 500), which had taken effect in March 2017.</p>
+<p>That proceeding concluded on November 28, 2023, with the <strong>First American NYDFS $1 million consent order</strong>. Under the settlement, First American Title Insurance Company agreed to pay a $1 million penalty to New York State to resolve violations tied to the May 2019 exposure of consumers' non-public information.</p>
+<h3>Architectural and Governance Overhauls</h3>
+<p>Beyond the financial penalties, the 2023 NYDFS settlement legally required First American to implement sweeping remedial measures across its data classification, access controls, identity management, and risk-assessment governance. Taken together, the SEC and NYDFS orders established a clear industry baseline: web portals must enforce per-object authorization rather than relying on obscure URLs, and internal audit findings must reach corporate disclosure committees before public statements are made.</p>
 
-<p>First American Financial is one of the largest title insurance companies in the United States. In a US property transaction, the title company is the entity that verifies ownership, insures against defects in the chain of title, and holds and disburses the money at closing. To do that it accumulates the complete documentary record of the sale, and it keeps it.</p>
-
-<p>The company ran a system for sharing those documents with the parties to a transaction, buyers, sellers, agents, lenders. A link was emailed out, and clicking it opened the relevant file. The links were built around a sequential document identifier. Change the digits and you got a different document. There was no login, no token, no expiry and no check of any kind that the person following the link had any connection to the paperwork that came back.</p>
-
-<p>In May 2019 a real estate developer who had noticed this passed it to the security journalist Brian Krebs, who confirmed it and published. Spot checks of the retrievable documents found bank account numbers and statements, mortgage and tax records, wire transfer receipts, driver's licence images and Social Security numbers. The oldest records reached back to 2003. First American took the system offline the same day.</p>
-
-<div class="callout">
-  <p><strong>Two controls, one of them missing everywhere.</strong> Authentication asks who you are. Authorisation asks whether this particular record is yours. Applications routinely get the first right and skip the second, because the second has to be enforced per object, on every request, forever, and because during development the only records anyone tests with are their own. That is the flaw class here, and it is the same one that produced the Optus breach three years later: not a broken lock, but a door that was never fitted with one.</p>
-</div>
-
-<h2>The finding that was already in the building</h2>
-
-<p>The part of this case that outlives the technical detail is what regulators established afterwards. First American's own penetration testing had identified this vulnerability in December 2018, roughly six months before it became public. The issue was documented internally. It was classified as low severity. The remediation was not completed.</p>
-
-<p>Nobody hid anything. The security function did its job and found the problem; the finding then moved through a triage process that assigned it a rating, and the rating determined the urgency, and the urgency determined that other work came first. That is how almost every long-lived vulnerability survives: not through negligence anyone would recognise as negligence at the time, but through a severity rating that was defensible on the form and wrong about the world.</p>
-
-<p>What made the rating wrong was context the rating did not capture. The exploit was trivial, no skill, no tooling, no credential. The exposure was unbounded, every document in the system, not a sample. And the data was of the most durable kind: a Social Security number disclosed in 2019 is still a Social Security number today. Severity scoring that weighs technical complexity heavily and data sensitivity lightly will systematically underrate exactly this shape of problem.</p>
-
-<h2>The timeline</h2>
-
-<ol class="cf-timeline">
-  <li><b>2003 onwards</b>: Documents accumulate in the sharing system, reachable by sequential identifier.</li>
-  <li><b>December 2018</b>: First American's own penetration test identifies the vulnerability. It is rated low severity and not remediated.</li>
-  <li><b>May 2019</b>: A real estate developer notices the behaviour and reports it; the story is published on 24 May 2019.</li>
-  <li><b>24 May 2019</b>: The system is taken offline; the company begins an external review.</li>
-  <li><b>July 2020</b>: The New York Department of Financial Services files the first ever charges under its cybersecurity regulation, Part 500.</li>
-  <li><b>November 2023</b>: The matter settles for a US$1 million penalty and a set of remediation commitments.</li>
-  <li><b>2024</b>: A separate SEC proceeding concludes over the adequacy of the company's disclosure controls at the time of the incident.</li>
-</ol>
-
-<h2>What it changed</h2>
-
-<p>The regulatory significance outran the technical one. New York's Part 500 cybersecurity regulation had been in force since 2017 but had never been enforced; this was the case the department chose to bring first.</p>
-
-<p>That choice sent a clearer message than the eventual penalty did, a US$1 million settlement is not material to a company of this size, but establishing that a state financial regulator will bring charges over an unfixed web vulnerability changed how boards in the sector treated the regulation.</p>
-
-<p>The SEC's separate action pushed on a different and increasingly consequential point: not whether the company was breached, but whether what it told investors about the incident was supported by what it knew internally. When a company's own testing has already flagged the flaw, statements implying surprise become a securities question as well as a security one. That linkage, internal findings as evidence against later public statements, is now a standard feature of US breach enforcement, and this case is one of the places it was established.</p>
-
-<h2>If you bought a home in the US before 2019</h2>
-
-<p>There is no notification to wait for and no list to check. The exposure was defined by document numbers, not by a customer list, and a large share of the people whose paperwork sat in that system never had an account or a direct relationship with the company at all, they were simply the other side of a transaction it handled.</p>
-
-<p>The practical exposure is the same one the case files on Equifax and the OPM describe, for the same reason: the data that leaked does not expire. A Social Security number, a date of birth and a bank account number are as useful to a fraudster now as they were in 2019. A credit freeze at each of the three bureaus is the countermeasure that matches that permanence, it is free, it is reversible, and unlike monitoring it prevents rather than reports.</p>
-
-<p>One exposure here is more specific and worth naming. Wire transfer receipts and closing documents are the raw material of real estate wire fraud, in which a buyer receives convincing instructions to send their deposit to the wrong account, referencing a genuine transaction with correct names, amounts and dates. If you are closing on a property, confirm wire instructions by calling a number you sourced yourself, never one contained in the email carrying the instructions.</p>
+<h2>Practical Lessons for Security Teams and Affected Individuals</h2>
+<h3>Enforce Per-Object Authorization, Not Obscure URLs</h3>
+<p>The <strong>First American 885 million documents IDOR</strong> showed what happens when an organization relies on nine-digit sequential identifiers instead of server-side authorization checks. Any web application serving sensitive files must verify both user identity and per-document permissions on every request. Allowing staff to send "unsecure" sharing links without password protection—as EaglePro did—breaks that boundary and exposes private records to caching by public search engines. Manual data classification also fails at scale: First American expected employees to tag non-public personal information with an "SEC" legend by hand, yet its own 2018 internal analysis found tens of millions of sensitive images left untagged.</p>
+<h3>Fix Vulnerability Escalation and Disclosure Controls</h3>
+<p>Finding a flaw during a penetration test accomplishes little if ticketing errors and silent deadlines keep it unpatched. In the <strong>First American data breach 2019</strong>, a clerical mistake downgraded a level 3 vulnerability to level 2 in the tracking system, stretching the remediation deadline from 45 days to 90 days—and when May 8, 2019 passed without a fix, the remediation owner never sought a waiver from the Chief Information Security Officer.</p>
+<p>Security findings must also reach corporate disclosure officers before public statements are issued. The <strong>First American SEC $487,616 penalty</strong> under Exchange Act Rule 13a-15(a) stemmed directly from internal communication silos: although the CISO and CIO learned of the missed January 2019 penetration-test report before First American furnished its May 28 Form 8-K, neither briefed the CEO or CFO. In parallel, the <strong>First American NYDFS $1 million consent order</strong> under 23 NYCRR Part 500 made clear that regulators expect documented governance, identity management, access controls, and risk-assessment procedures rather than reactive fixes after a journalist calls.</p>
+<h3>Treat Real Estate Links With Skepticism</h3>
+<p>The <strong>First American EaglePro Brian Krebs</strong> disclosure demonstrated that even routine closing packets from a major title insurer can sit behind unauthenticated links. Because title and escrow files bundle Social Security numbers, bank account numbers, wire receipts, tax records, and driver's license images into a single packet, buyers and sellers should treat any exposed closing record as ready-made material for Business Email Compromise (BEC) wire fraud.</p>
+<h2>Concrete Remediation Steps for Exposed Individuals</h2>
+<h3>1. Monitor Bank Accounts Used for Closing Wires</h3>
+<p>Anyone who closed a real estate or mortgage transaction through First American before May 24, 2019—when the company disabled external access to the <strong>First American title insurance data leak</strong>—should closely watch the bank accounts tied to those closings. Because the exposed archive included bank account numbers, bank statements, and wire transaction receipts, review statements regularly for unfamiliar transfers or unauthorized account activity.</p>
+<h3>2. Keep Credit Freezes Active and Use Offered Monitoring</h3>
+<p>Following its investigation, First American offered complimentary credit monitoring to the consumers it notified. Even if you never received a notification letter—given that First American did not disclose how far back its web access logs reached—keeping credit freezes active across your credit files helps prevent criminals from opening new lines of credit with exposed Social Security numbers and driver's license details.</p>
+<h3>3. Verify Wire Instructions by Voice Before Any Future Closing</h3>
+<p>According to KrebsOnSecurity and the FBI, BEC scammers impersonate real estate agents, title companies, and escrow firms to trick buyers into wiring closing funds to fraudulent accounts. Because leaked closing packets contained the names, email addresses, and phone numbers of buyers and closing agents—along with post-dated forms for upcoming closings—never act on emailed wiring changes alone. Before sending any earnest money or closing wire, call your title officer, escrow agent, or attorney at a known, independently verified phone number to confirm the routing and account numbers aloud.</p>
+<h3>4. Watch for Targeted Phishing and Impersonation</h3>
+<p>Armed with even a single exposed closing link, scammers gain convincing templates for phishing lures tailored to a real property transaction. Treat unexpected emails, texts, or phone calls referencing past or upcoming real estate deals with caution, and verify any request for personal documents or payment details directly through established company channels.</p>

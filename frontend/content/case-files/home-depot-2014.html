@@ -13,73 +13,154 @@
   "vector": "Stolen third-party vendor credentials, privilege escalation, then memory-scraping malware on self-checkout point-of-sale terminals",
   "actor": "Never publicly attributed to named individuals",
   "cost": "Around $179 million in settlements and costs disclosed across consumer, financial institution and multistate agreements",
-  "exposed": ["Payment card numbers", "Card expiry dates", "Cardholder names", "Email addresses"],
+  "exposed": [
+    "Payment card numbers",
+    "Card expiry dates",
+    "Cardholder names",
+    "Email addresses"
+  ],
   "sortDate": "2014-09-08",
   "published": "2026-09-14",
-  "updated": "2026-09-14",
-  "related": ["target-2013", "tjx-2007", "heartland-2008"],
+  "updated": "2026-12-16",
+  "related": [
+    "target-2013",
+    "tjx-2007",
+    "heartland-2008"
+  ],
   "faq": [
-    { "q": "How is this different from the Target breach?", "a": "It is almost the same breach, one year later, at a larger scale. Both started with a third-party vendor's credentials. Both ended with memory-scraping malware on point-of-sale terminals. Home Depot ran longer, five months against roughly three weeks, and took more cards. The uncomfortable implication is that a whole industry watched Target happen, and the same attack still worked." },
-    { "q": "Why were only self-checkout terminals affected?", "a": "The malware was deployed to the self-checkout systems in US and Canadian stores, which were on a segment the attackers could reach and which were individually addressable in a way the staffed lanes were not. It is a useful illustration that network segmentation is not binary: a network can be segmented well enough to limit a breach and badly enough to have one." },
-    { "q": "What is memory-scraping malware?", "a": "Card data is encrypted on the magnetic stripe reader and encrypted again in the database, but for a fraction of a second while the terminal processes the transaction, the full card details exist in the terminal's memory in plain text. Memory-scraping malware sits on the terminal and reads that moment, repeatedly, for every transaction. It defeats encryption by simply waiting for the point at which encryption cannot apply." },
-    { "q": "Did chip cards fix this?", "a": "Largely, for this specific crime. The stolen data was useful because it could be encoded onto a blank magnetic stripe card and used in a shop. A chip generates a unique code per transaction, so copied data cannot be replayed. The US liability shift in October 2015, driven substantially by Target and Home Depot, pushed chip terminals out across the country, and card-present counterfeit fraud fell sharply afterwards. Card-not-present fraud online rose instead." }
+    {
+      "q": "How is this different from the Target breach?",
+      "a": "It is almost the same breach, one year later, at a larger scale. Both started with a third-party vendor's credentials. Both ended with memory-scraping malware on point-of-sale terminals. Home Depot ran longer, five months against roughly three weeks, and took more cards. The uncomfortable implication is that a whole industry watched Target happen, and the same attack still worked."
+    },
+    {
+      "q": "Why were only self-checkout terminals affected?",
+      "a": "The malware was deployed to the self-checkout systems in US and Canadian stores, which were on a segment the attackers could reach and which were individually addressable in a way the staffed lanes were not. It is a useful illustration that network segmentation is not binary: a network can be segmented well enough to limit a breach and badly enough to have one."
+    },
+    {
+      "q": "What is memory-scraping malware?",
+      "a": "Card data is encrypted on the magnetic stripe reader and encrypted again in the database, but for a fraction of a second while the terminal processes the transaction, the full card details exist in the terminal's memory in plain text. Memory-scraping malware sits on the terminal and reads that moment, repeatedly, for every transaction. It defeats encryption by simply waiting for the point at which encryption cannot apply."
+    },
+    {
+      "q": "Did chip cards fix this?",
+      "a": "Largely, for this specific crime. The stolen data was useful because it could be encoded onto a blank magnetic stripe card and used in a shop. A chip generates a unique code per transaction, so copied data cannot be replayed. The US liability shift in October 2015, driven substantially by Target and Home Depot, pushed chip terminals out across the country, and card-present counterfeit fraud fell sharply afterwards. Card-not-present fraud online rose instead."
+    }
   ],
   "sources": [
-    { "label": "The Home Depot Inc. data breach notification and investor disclosures, 2014–2015", "url": "https://ir.homedepot.com/" },
-    { "label": "In re: The Home Depot Inc. Customer Data Security Breach Litigation, N.D. Ga.", "note": "consumer and financial institution settlements" },
-    { "label": "Multistate attorneys general settlement with Home Depot, November 2020", "note": "$17.5 million" },
-    { "label": "Contemporaneous reporting by Brian Krebs, KrebsOnSecurity, September 2014", "note": "the initial identification of the breach through bank card data" }
+    {
+      "label": "The Home Depot Inc., Official Breach Investigation Updates and Investor Relations",
+      "url": "https://ir.homedepot.com/",
+      "note": "November 2014 corporate confirmation of 56 million payment cards and 53 million email addresses"
+    },
+    {
+      "label": "New Jersey Attorney General, $17.5 Million Multistate Settlement with Home Depot (November 2020)",
+      "url": "https://www.njoag.gov/ag-grewal-announces-settlement-with-home-depot-over-data-breach-that-compromised-personal-data-of-millions-nj-to-receive-more-than-579000-share-of-17-5-million-settlement/",
+      "note": "46-state AG settlement documenting vendor credential abuse, lack of segmentation, and mandatory security reforms"
+    },
+    {
+      "label": "Connecticut Attorney General, Multistate Settlement Over 2014 Home Depot Data Breach (November 2020)",
+      "url": "https://portal.ct.gov/ag/press-releases/2020-press-releases/ct-announces-multistate-settlement-over-2014-home-depot-data-breach",
+      "note": "State enforcement detailing POS malware timeline from April to September 2014"
+    },
+    {
+      "label": "KrebsOnSecurity, Home Depot Confirms Breach, 56 Million Cards (2014)",
+      "url": "https://krebsonsecurity.com/2014/09/home-depot-hit-by-same-malware-as-target/",
+      "note": "Investigative reporting linking Home Depot POS dumps to Target-style BlackPOS carding shops"
+    }
+  ],
+  "motive": "Financial payment-card theft via RAM-scraping BlackPOS malware deployed across US and Canadian self-checkout terminals for dark-web carding resale.",
+  "keywords": [
+    "Home Depot data breach 2014",
+    "Home Depot 56 million credit cards breach",
+    "Home Depot BlackPOS malware third party vendor",
+    "Home Depot $17.5 million state AG settlement",
+    "Home Depot $19.5 million class action settlement",
+    "was my card in Home Depot 2014 breach"
   ]
 }
 -->
-<p class="lead">Home Depot did not learn about its breach from its own systems. It learned about it the way Target had a year earlier: banks noticed that a batch of stolen cards appearing for sale online all had one shop in common, and a journalist called the company for comment.</p>
+<p>Between April and September 2014, intruders inside The Home Depot's corporate and store networks siphoned payment card data from self-checkout registers across the United States and Canada. Confirmed by the retailer in September 2014 and quantified by forensic investigators two months later, the <strong>Home Depot data breach 2014</strong> compromised roughly 56 million unique payment card numbers along with a separate file containing approximately 53 million customer email addresses, though later multistate regulatory filings cited approximately 40 million affected customers nationwide.</p>
+<p>The breach did not start with an exotic perimeter exploit, but with valid credentials stolen from a third-party vendor whose account lacked multi-factor authentication and was not tightly restricted to isolated vendor subnets. Once inside, the attackers exploited a Windows privilege-escalation flaw, deployed memory-scraping malware onto self-checkout terminals, and harvested unencrypted magnetic-stripe data for nearly five months before banks and investigators traced the fraud back to Home Depot stores.</p>
+<h2>Timeline of intrusion and discovery</h2>
+<h3>Spring and summer 2014: Five months in the self-checkout lanes</h3>
+<p>The intrusion began in April 2014 when attackers used stolen credentials from a third-party HVAC and facilities vendor to enter Home Depot's corporate network. According to the Connecticut Attorney General's office, the resulting malware captured payment card information from shoppers who used self-checkout lanes at U.S. stores between April 10 and September 13, 2014. Because the operation ran across the peak spring and summer home-improvement season—nearly five times longer than Target's three-week point-of-sale breach in late 2013—Home Depot ultimately surpassed Target in total payment cards compromised.</p>
+<p>During that summer, the attackers' tooling evolved ahead of commercial defenses. An Internet lookup of a unique malware hash signature cited by Trend Micro indicated that the updated BlackPOS variant was created on June 22, 2014, yet as late as August 15, 2014, only one of more than two-dozen anti-malware tools (McAfee) flagged it as malicious. Trend Micro first spotted the new retail-targeting variant in the wild on August 22, 2014, and published its technical analysis on August 29.</p>
+<h3>September 2014: Banks trace the fraud and Home Depot confirms</h3>
+<p>The breach surfaced publicly not through internal detection, but through fraud pattern analysis by issuing banks. Multiple banks traced a wave of fraudulent charges back to debit and credit cards that had all been used at Home Depot locations since May 2014, after stolen card batches began appearing on the underground cybercrime shop Rescator[dot]cc under the label "American Sanctions".</p>
+<p>On September 2, 2014, security journalist Brian Krebs reported that Home Depot was working with law enforcement to investigate "unusual activity". Five days later, on September 7, KrebsOnSecurity reported that a source close to the investigation linked infected Home Depot registers to a new variant of BlackPOS, while noting that Home Depot had not yet confirmed the breach. Home Depot officially confirmed the intrusion on September 8, 2014, and rolled out end-to-end payment encryption across all U.S. stores by the end of that month.</p>
+<h3>November 2014 to 2020: Forensic tallies, lawsuits, and state settlements</h3>
+<p>By November 2014, forensic investigators finalized the scope of the <strong>Home Depot 56 million credit cards breach</strong> alongside the 53 million exposed email addresses. That figure remains slightly higher than the estimate in later state enforcement announcements; the Connecticut Attorney General's November 2020 press release, for example, states that the breach exposed the payment card information of approximately 40 million customers nationwide. Total gross breach costs reported in Home Depot's SEC filings reached $179 million to $298 million before insurance offsets.</p>
+<p>Litigation and regulatory enforcement stretched across the following six years:</p>
+<ul>
+<li><strong>March 2016:</strong> Home Depot agreed to the <strong>Home Depot $19.5 million class action settlement</strong> in the U.S. District Court for the Northern District of Georgia, comprising a $13 million reimbursement fund for consumers with documented losses (whose claims period closed in 2016) and $6.5 million for 18 months of identity protection.</li>
+<li><strong>2017:</strong> The retailer reached a $25 million to $27.25 million settlement with financial institutions over card-reissuance losses.</li>
+<li><strong>November 24, 2020:</strong> Forty-five states and the District of Columbia announced the <strong>Home Depot $17.5 million state AG settlement</strong>, including $1,093,196.25 for Connecticut and $579,623 for New Jersey, alongside mandatory security reforms.</li>
+</ul>
+<p>For shoppers still asking, "<strong>was my card in Home Depot 2014 breach</strong>," any payment card swiped during the 2014 window has long since expired, though consumers whose email addresses appeared in the 53-million-email file face lingering risks of retail-themed phishing and should ensure old Home Depot passwords are not reused elsewhere.</p>
+<h2>How the breach happened</h2>
+<h3>The third-party vendor entry point</h3>
+<p>Forensic findings from November 2014 and the November 2020 multistate settlement trace the initial compromise to a third-party HVAC and facilities supplier. Attackers obtained valid login credentials for that vendor's account and used them to walk directly into Home Depot's corporate network in April 2014.</p>
+<p>Two operational weaknesses turned a single supplier's compromised login into an enterprise-wide intrusion: the vendor account did not require multi-factor authentication, and network architecture failed to confine vendor access to isolated subnets. The corrective mandates in the 2020 settlement reflect those exact gaps, requiring Home Depot to prohibit default, group, shared, or generic passwords across individual, service, and vendor accounts; enforce strong password rotation; adopt two-factor authentication for system administrators and remote network access; and map and restrict connections between internal networks and the cardholder data environment.</p>
+<h3>Privilege escalation and lateral movement</h3>
+<p>Once inside the corporate perimeter, the intruders did not stay restricted to facilities systems. They exploited a Windows operating-system privilege-escalation vulnerability—a zero-day flaw at the time of early exploitation—to gain elevated domain rights and move laterally into the store point-of-sale environment.</p>
+<p>Broader industry practices in 2014 amplified the payoff. U.S. merchants still relied almost entirely on cloneable magnetic-stripe cards rather than EMV chip-and-PIN terminals, making high-volume big-box retailers attractive targets for financially motivated Eastern European carding groups. Home Depot accelerated its EMV chip-card rollout across 2015 only after the breach.</p>
+<h3>Memory-scraping malware on self-checkout registers</h3>
+<p>The <strong>Home Depot BlackPOS malware third party vendor</strong> intrusion culminated on self-checkout kiosks running Microsoft Windows across thousands of stores. Because magnetic-stripe data sat briefly unencrypted in register RAM during swipe authorization before transmission, the malware scraped Track 1 and Track 2 card data directly from physical memory.</p>
+<p>Trend Micro's August 2014 analysis of the updated BlackPOS variant detailed how the payload operated: it captured card data from physical memory, disguised itself as a component of the antivirus product running on the register, and staged harvested data onto a compromised internal server first, where a separate piece of malware uploaded batches via FTP for exfiltration.</p>
+<h3>Attribution, code lineage, and unconfirmed links</h3>
+<p>Several technical and underground-market clues pointed investigators toward the same operators behind the 2013 Target breach, though formal attribution remained unconfirmed in early reporting. Stolen Home Depot cards first surfaced on Rescator[dot]cc—the same carding shop that sold millions of Target cards—and the new BlackPOS variant contained five links to websites featuring anti-American commentary and imagery concerning conflicts in Ukraine, Syria, Egypt, and Libya.</p>
+<p>Even the malware's exact code lineage carries a slight nuance across the record. KrebsOnSecurity's investigative source identified the register payload as a new variant of BlackPOS (also known as "Kaptoxa"), whereas Home Depot's later forensic summary described it as custom memory-scraping malware related to BlackPOS or FrameworkPOS.</p>
 
-<h2>What happened</h2>
+<h2>Why it happened and attacker motive</h2>
+<h3>Monetizing cloneable magnetic-stripe cards</h3>
+<p>The <strong>Home Depot BlackPOS malware third party vendor</strong> intrusion was driven first and foremost by cash. In 2014, U.S. retailers still relied almost entirely on cloneable magnetic-stripe payment cards rather than EMV chip-and-PIN terminals, giving financially motivated Eastern European carding groups a direct way to turn stolen register data into counterfeit cards and fraudulent purchases.</p>
+<p>There is no evidence in the investigative or regulatory record of ransomware or extortion demands against the retailer. Instead, the attackers harvested Track 1 and Track 2 data—including cardholder names, card numbers, expiration dates, and security codes—and moved the stolen batches onto underground carding markets for resale. On Rescator[dot]cc, the same illicit marketplace that had fenced millions of payment cards from the December 2013 Target breach, Home Depot batches were sorted and sold by issuing bank and ZIP code. In the days leading up to September 7, 2014, Rescator pushed out nine large batches of stolen cards under the label "American Sanctions," the same tag used on two earlier batches that originally alerted banks to fraud patterns tied to Home Depot stores.</p>
+<h3>Political grievance alongside criminal profit</h3>
+<p>While profit explained the theft, forensic analysis of the malware and its distribution network revealed an ideological undercurrent. The updated BlackPOS variant carried five embedded links to websites featuring anti-American commentary and imagery focused on U.S. involvement in foreign conflicts, particularly in Ukraine, Syria, Egypt, and Libya. One linked image showed four Molotov cocktails bearing the flags of those four countries next to a matchbox decorated with an American flag and a match ready to strike; another depicted fighting between Ukrainian forces and pro-Russian separatists.</p>
+<p>Earlier reporting by KrebsOnSecurity had traced Rescator's online personas—spanning the Lampeduza cybercrime forum and the Jabber server and blog domain kaddafi[dot]me—to a young programmer in Odessa, Ukraine, whose domains hosted anti-American propaganda. Pairing the "American Sanctions" sales label with anti-U.S. imagery inside the code suggested the operators mixed geopolitical resentment with commercial carding.</p>
+<h3>Systemic retail incentives and security gaps</h3>
+<p>Big-box retail in 2014 also presented structural weaknesses that kept the operation running for nearly five months. Because magnetic-stripe data sat unencrypted in register memory during swipe authorization, memory-scraping malware could capture card details before transmission. At the same time, Home Depot's third-party vendor account lacked multi-factor authentication and was not confined to isolated vendor subnets, allowing stolen supplier credentials to become a bridge into the corporate network. Commercial detection lagged as well: an August 15, 2014 check of the June 22, 2014 BlackPOS hash showed only one of more than two-dozen anti-malware tools—McAfee—flagged it as malicious.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Multistate investigation and the $17.5 million settlement</h3>
+<p>In the wake of the <strong>Home Depot data breach 2014</strong>, 45 states and the District of Columbia opened a multistate investigation into how intruders bypassed Home Depot's defenses and planted malware on self-checkout kiosks. Connecticut co-led the inquiry with Texas and Illinois, assisted by New Jersey on the Executive Committee and nine other states, culminating in the <strong>Home Depot $17.5 million state AG settlement</strong> announced on November 24, 2020.</p>
+<p>Under the financial terms, Connecticut collected $1,093,196.25 and New Jersey received $579,623. State attorneys general framed the agreement alongside other multistate retail and corporate privacy actions—including investigations into Target, Uber, Anthem ($39.5 million), and Equifax ($600 million)—as part of a broader push to hold companies accountable for point-of-sale and consumer-data safeguards.</p>
+<h3>Mandatory leadership and architectural reforms</h3>
+<p>Beyond the monetary payout, the November 2020 settlement legally required Home Depot to overhaul its security governance and network architecture. At the leadership level, the company agreed to establish an Information Security Program headed by a duly qualified Chief Information Security Officer—or dedicated executive—tasked with advising the CEO and Board of Directors on security posture and risks, backed by dedicated implementation resources.</p>
+<p>Architecturally, the agreement mandated concrete fixes for the exact weaknesses exploited in 2014:</p>
+<ul>
+<li><strong>Network mapping and segmentation:</strong> Home Depot had to scan and map connections between its cardholder data environment and the wider corporate network, and deploy firewall policies and tools to restrict traffic between internal systems and cardholder environments.</li>
+<li><strong>Vendor and access controls:</strong> The company agreed to enforce strict vendor account management, require complex passwords with regular rotation, prohibit default, group, shared, or generic passwords across individual, service, and vendor accounts, and adopt two-factor authentication for system administrators and remote network access.</li>
+<li><strong>Encryption, monitoring, and testing:</strong> The settlement required encryption of personal data on laptops, portable devices, and public wireless networks, transaction-level encryption to devalue payment card data in stores, logging and monitoring, file integrity monitoring, intrusion detection, risk assessments, regular penetration testing, staff privacy training, and a post-settlement security assessment.</li>
+</ul>
+<p>On the operational front, Home Depot had already deployed end-to-end payment encryption across all U.S. stores by September 2014 and accelerated its EMV chip-card rollout across 2015.</p>
+<h3>Class action, bank settlements, and gross financial toll</h3>
+<p>Private litigation ran parallel to state enforcement. In March 2016, Home Depot resolved the consolidated U.S. consumer lawsuit in the Northern District of Georgia through the <strong>Home Depot $19.5 million class action settlement</strong>, creating a $13 million reimbursement fund for shoppers with documented losses alongside $6.5 million for 18 months of identity protection, separate from the one year of post-breach credit monitoring Home Depot had offered earlier. The consumer claims filing window closed in 2016.</p>
+<p>Financial institutions pursued separate recovery after issuing banks had to replace tens of millions of compromised cards nationwide. In 2017, Home Depot reached a $25 million to $27.25 million settlement with banks over card-reissuance losses. Across its SEC filings, Home Depot reported total gross breach costs of $179 million to $298 million before insurance offsets.</p>
+<h3>Verified record revisions and shopper guidance</h3>
+<p>Public figures from the <strong>Home Depot 56 million credit cards breach</strong> reflect a notable divergence between early forensic counts and later state enforcement filings. In November 2014, forensic investigators finalized the scope at roughly 56 million unique payment card numbers and approximately 53 million customer email addresses. Six years later, the Connecticut Attorney General's November 2020 announcement cited approximately 40 million affected customers nationwide, while the New Jersey Attorney General's release stated that intruders obtained payment card data for "more than 40 million individuals" along with 53 million consumer email addresses and passwords. (The sources do not explicitly reconcile the 56 million card count with the 40 million customer figure, which reflects unique payment cards versus individual U.S. shoppers.)</p>
+<p>For consumers still asking, "<strong>was my card in Home Depot 2014 breach</strong>," any payment card swiped between April and September 2014 has long since expired. Shoppers whose email addresses appeared in the 53-million-email file, however, remain advised to watch for retail-themed phishing and confirm that any old Home Depot password is not reused on active accounts.</p>
 
-<p>In April 2014, attackers obtained the credentials of a third-party vendor with access to Home Depot's network. Vendor accounts of this kind exist everywhere in retail, for refrigeration monitoring, for point-of-sale support, for logistics, and they typically have narrow legitimate purposes and broad practical reach.</p>
-
-<p>Those credentials alone would not have been enough. The attackers used a Windows vulnerability to escalate their privileges, moved through the corporate network, and eventually reached the environment serving self-checkout terminals in US and Canadian stores. There they deployed custom memory-scraping malware built for the specific point-of-sale software Home Depot used.</p>
-
-<p>From April to early September, every card swiped at an affected self-checkout was captured in the instant it was readable. Fifty-six million cards were taken, along with fifty-three million email addresses that were disclosed weeks later as a separate finding.</p>
-
-<div class="callout">
-  <p><strong>The warnings were internal and documented.</strong> Reporting after the breach, later echoed in litigation, described years of concern raised by Home Depot's own security staff about outdated antivirus software on store systems, the absence of network segmentation between corporate and payment environments, and infrequent vulnerability scanning. This is the most common shape of a large breach: not an absence of knowledge, but a backlog of known problems with no forcing function. The forcing function arrived in September.</p>
-</div>
-
-<h2>Five months is the number that matters</h2>
-
-<p>Fifty-six million cards is the headline. The duration is the operational finding. Memory-scraping malware running on retail terminals is not stealthy in any deep sense, it writes files, it stages collected data somewhere, and it periodically sends that data out of the network to a destination that has no business receiving anything from a till.</p>
-
-<p>Detecting it requires monitoring that most retailers did not have on store networks in 2014: file integrity checking on terminals, egress filtering so that a checkout cannot connect to arbitrary internet addresses, and someone reviewing the alerts. Home Depot's detection eventually came from outside, through the card networks, which is how the majority of card breaches of that era were found.</p>
-
-<h2>The timeline</h2>
-
-<ol class="cf-timeline">
-  <li><b>April 2014</b>: Attackers use stolen vendor credentials to enter the network and escalate privileges.</li>
-  <li><b>April – September 2014</b>: Memory-scraping malware harvests card data from self-checkout terminals across US and Canadian stores.</li>
-  <li><b>2 September 2014</b>: Banks and researchers link a large batch of cards for sale to Home Depot; the story breaks publicly.</li>
-  <li><b>8 September 2014</b>: Home Depot confirms the breach.</li>
-  <li><b>18 September 2014</b>: The company puts the figure at 56 million cards and says the malware has been removed.</li>
-  <li><b>6 November 2014</b>: Home Depot discloses that 53 million email addresses were also taken.</li>
-  <li><b>October 2015</b>: The US card liability shift takes effect, accelerating chip adoption.</li>
-  <li><b>2016 – 2020</b>: Settlements conclude: $19.5 million for consumers, $25 million for financial institutions, and $17.5 million with state attorneys general.</li>
-</ol>
-
-<h2>What it changed</h2>
-
-<p><strong>It ended the argument about chip cards in the United States.</strong> Target made the case; Home Depot made it impossible to defer. The October 2015 liability shift moved responsibility for counterfeit fraud to whichever party had not adopted chip technology, and terminals were replaced nationwide within a couple of years.</p>
-
-<p><strong>Point-to-point encryption became standard in retail.</strong> If card data is encrypted inside the reader itself and only decrypted at the payment processor, there is no plain-text moment in terminal memory to scrape. Home Depot deployed it during its response, as did most large US retailers over the following two years.</p>
-
-<p><strong>Vendor access got inventoried.</strong> Two consecutive mega-breaches through supplier credentials made it very hard to argue that third-party accounts were a minor administrative matter. Segmenting vendor access, time-limiting it, and requiring multi-factor authentication on it became standard retail practice.</p>
-
-<p><strong>Boards started reading their own security backlogs.</strong> The most damaging material in the litigation was not technical. It was evidence that the risks were known and documented internally. Directors' duties in relation to cybersecurity oversight have been tested repeatedly since, and this case is part of why.</p>
-
-<h2>If your card was in it</h2>
-
-<ol class="bx-actions">
-  <li><strong>Cards from 2014 are long expired; the email address is not.</strong> Fifty-three million addresses tied to a known retail customer base still circulate and still get phished.</li>
-  <li><strong>Card-present fraud is the bank's problem, and it should stay that way.</strong> Report unrecognised transactions rather than absorbing small ones, a charge you ignore is a test for a larger one.</li>
-  <li><strong>Use a chip or a phone wallet in shops wherever you have the choice.</strong> A tokenised wallet transaction gives the merchant nothing worth stealing in the first place.</li>
-  <li><strong>If you run a shop, ask where card data exists in plain text.</strong> That list is short, and every item on it is the entire attack surface for this class of breach.</li>
-</ol>
+<h2>Practical lessons from the 2014 intrusion</h2>
+<h3>For security teams: closing the vendor-to-register path</h3>
+<p>The <strong>Home Depot BlackPOS malware third party vendor</strong> intrusion demonstrated how a single unguarded supplier account can expose an entire retail fleet. Attackers did not break through a hardened perimeter firewall; they walked in using valid credentials stolen from a third-party HVAC and facilities vendor whose account lacked multi-factor authentication and was not confined to isolated vendor subnets.</p>
+<p>Four operational lessons stand out from the forensic record and the subsequent <strong>Home Depot $17.5 million state AG settlement</strong>:</p>
+<ul>
+<li><strong>Lock down every third-party and service account.</strong> Prohibiting default, group, shared, or generic passwords across individual, service, and vendor accounts—paired with complex password rotation and two-factor authentication for remote network access and system administrators—cuts off the exact entry path used in April 2014.</li>
+<li><strong>Isolate the cardholder data environment.</strong> Mapping every connection between corporate networks and payment environments, then restricting traffic with strict firewall rules, prevents a facilities login from reaching store registers.</li>
+<li><strong>Devalue card data before it hits memory.</strong> Because magnetic-stripe data sat unencrypted in register RAM during swipe authorization, memory-scraping malware could harvest Track 1 and Track 2 details cleanly. Deploying transaction-level encryption and EMV chip-card terminals removes unencrypted card data from point-of-sale memory.</li>
+<li><strong>Do not rely on antivirus signatures alone.</strong> An August 15, 2014 check of the updated BlackPOS hash created on June 22, 2014 found that only one of more than two-dozen anti-malware tools—McAfee—flagged it as malicious, while the payload disguised itself as an antivirus component and staged stolen data on an internal server for FTP upload. Effective defense requires file integrity monitoring, intrusion detection, centralized logging, regular penetration testing, and a qualified Chief Information Security Officer reporting directly to senior executives and the Board.</li>
+</ul>
+<h3>For affected shoppers: why old breaches still linger</h3>
+<p>For consumers, the <strong>Home Depot data breach 2014</strong> is a reminder that payment card compromises rarely stay confined to plastic. While the <strong>Home Depot 56 million credit cards breach</strong> grabbed headlines for its scale across U.S. and Canadian stores, attackers also walked away with a separate file of approximately 53 million customer email addresses—along with passwords, according to the New Jersey Attorney General's office. Payment cards expire and get replaced, but email addresses and recycled passwords often stay in circulation for years.</p>
+<h2 id="if-your-card-was-in-it">Concrete remediation steps for exposed records</h2>
+<h3>Check whether your payment card or email was exposed</h3>
+<p>Shoppers still asking, "<strong>was my card in Home Depot 2014 breach</strong>," can look at two timeframes. The intrusion targeted shoppers who swiped payment cards at self-checkout lanes in U.S. and Canadian stores between April 10 and September 13, 2014. Because the operation ran nearly five months across peak spring and summer retail volume, issuing banks replaced tens of millions of compromised cards nationwide. Any physical payment card exposed in 2014 has long since expired and cannot be cloned or swiped today.</p>
+<p>Your email address, however, carries a longer tail. If you shopped at Home Depot or used an online account around 2014, assume your email address may have been part of the 53-million-email file.</p>
+<h3>Lock down reused passwords and watch for phishing</h3>
+<p>If your records were swept up in 2014, focus your cleanup on credentials and inbox hygiene rather than expired card numbers:</p>
+<ul>
+<li><strong>Retire any password from that era.</strong> Confirm that any password you used on a Home Depot account in 2014 is not still active on your current email, banking, or retail logins. Use a unique password for every account so a decade-old leak cannot be replayed elsewhere.</li>
+<li><strong>Treat retail-themed outreach with skepticism.</strong> Because 53 million email addresses were compromised, watch for phishing messages posing as Home Depot order confirmations, account verification prompts, or breach-refund notices. Never click links in unsolicited messages asking for login credentials or payment details.</li>
+<li><strong>Verify account security on active profiles.</strong> If you still maintain a Home Depot account—or any retail account tied to the same email address—update the password and enable two-factor authentication if available.</li>
+</ul>
+<h3>Understand what settlements and monitoring covered</h3>
+<p>If you see claims online promising new payouts from the 2014 incident, check the dates before clicking. Home Depot previously offered one year of post-breach credit monitoring, and the <strong>Home Depot $19.5 million class action settlement</strong>—which set up a $13 million fund for documented consumer losses alongside $6.5 million for 18 months of credit monitoring—closed its claims filing period in 2016. The November 2020 multistate agreement resolved state enforcement claims for $17.5 million paid to 45 states and the District of Columbia while binding Home Depot to long-term security reforms, rather than issuing new consumer checks.</p>

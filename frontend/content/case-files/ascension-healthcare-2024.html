@@ -1,0 +1,146 @@
+<!--
+{
+  "headline": "Ascension, 2024: 5.6 million patients and a month on paper charts",
+  "seoTitle": "Ascension Healthcare Breach 2024: Black Basta | MyRecon",
+  "subject": "Ascension Health ransomware attack",
+  "kicker": "2024 · Healthcare · Ransomware",
+  "description": "A May 2024 Black Basta ransomware attack forced Ascension hospitals back to paper charts and exposed sensitive records for 5,599,699 patients and employees.",
+  "cardBlurb": "One malicious file downloaded by an employee forced one of America's largest hospital systems to divert ambulances and revert to paper records for five weeks.",
+  "records": "5,599,699 patients and employees",
+  "peopleCount": 5599699,
+  "occurred": "8 May 2024 (detected)",
+  "disclosed": "8 May 2024; 5.6M total filed December 2024",
+  "vector": "Employee accidentally downloaded a malicious file, enabling Black Basta ransomware deployment and file server exfiltration",
+  "actor": "Attributed by researchers and reporting to the Black Basta ransomware group",
+  "cost": "Weeks of EHR downtime, ambulance diversions, lost clinical revenue, and multiple federal class-action lawsuits",
+  "motive": "Double-extortion ransomware by Black Basta, encrypting hospital IT systems while stealing file-server data to demand ransom.",
+  "exposed": [
+    "Names and dates of birth",
+    "Addresses and phone numbers",
+    "Social Security numbers",
+    "Medical treatment and clinical notes",
+    "Insurance policy and claim details",
+    "Payment and financial account information"
+  ],
+  "sortDate": "2024-05-08",
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "related": [
+    "change-healthcare-2024",
+    "anthem-2015",
+    "wannacry-2017"
+  ],
+  "faq": [
+    {
+      "q": "How did the May 2024 Ascension ransomware attack start?",
+      "a": "Ascension disclosed in June 2024 that an employee accidentally downloaded a malicious file that the individual believed was legitimate, giving threat actors initial access to the network. Security reporting and threat intelligence linked the intrusion and encryption to the Russian-speaking Black Basta ransomware group."
+    },
+    {
+      "q": "How many people were affected by the Ascension data breach?",
+      "a": "In December 2024, Ascension filed an updated breach report with the U.S. Department of Health and Human Services Office for Civil Rights (HHS OCR) confirming that 5,599,699 individuals—roughly 5.6 million patients and employees—had personal, medical, or financial information exposed."
+    },
+    {
+      "q": "Were Ascension's Electronic Health Record (EHR) systems breached?",
+      "a": "Ascension stated that its forensic investigation found no evidence that attackers exfiltrated data directly from its core EHR systems. Instead, the stolen data came from shared network file servers and specific internal storage repositories used across its health ministries, though the EHR itself had to be taken offline for weeks."
+    },
+    {
+      "q": "How long did Ascension hospitals operate on paper downtime procedures?",
+      "a": "Ascension detected the intrusion on 8 May 2024 and took its EHR, MyChart patient portal, and ordering systems offline immediately. Full EHR restoration across roughly 140 hospitals in 19 states and Washington, D.C., was not completed until 14 June 2024, more than five weeks later."
+    }
+  ],
+  "sources": [
+    {
+      "label": "The HIPAA Journal, \"Ascension Cyberattack Affects 5.6 Million Individuals\", December 2024",
+      "url": "https://www.hipaajournal.com/ascension-cyberattack-2024/",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "Cybersecurity Dive, \"Ascension cyberattack exposes data of 5.6M patients\", December 2024",
+      "url": "https://www.cybersecuritydive.com/news/ascension-cyberattack-data-breach/736183/",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "Becker's Hospital Review, \"Ascension ransomware attack affects 5.6 million\", December 2024",
+      "url": "https://www.beckershospitalreview.com/healthcare-information-technology/cybersecurity/ascension-ransomware-attack-affects-5-million/",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "Forbes, \"Massive Health Care Data Breach Threatens Millions\", December 2024",
+      "url": "https://www.forbes.com/sites/steveweisman/2024/12/23/massive-health-care-data-breach-threatens-millions/",
+      "note": "Primary or investigative reporting on the incident."
+    }
+  ],
+  "keywords": [
+    "Ascension healthcare data breach 2024",
+    "Ascension ransomware attack",
+    "Ascension Black Basta",
+    "Ascension 5.6 million patients breach",
+    "Ascension cyberattack"
+  ]
+}
+-->
+<p>On May 8, 2024, Ascension—one of the largest nonprofit and Catholic health systems in the United States—detected unusual activity inside its corporate and clinical network, triggering an <strong>Ascension ransomware attack</strong> that forced hospitals across the country onto paper charts for more than a month. To contain the intrusion, the St. Louis-based organization disconnected its electronic health record (EHR) platform, MyChart patient portals, electronic medication-ordering tools, and phone systems, prompting emergency rooms to divert ambulances and clinicians to postpone elective procedures.</p>
+<p>Seven months later, federal and state regulatory filings revealed the full scope of the <strong>Ascension healthcare data breach 2024</strong>: <strong>5,599,699</strong> current and former patients, senior living residents, guarantors, and employees had personal, medical, financial, and government identification records exposed. The core operational failure traced back to a single employee accidentally downloading a malicious file disguised as legitimate software—an entry point that allowed attackers to move laterally to seven shared network servers holding unsegmented clinical, billing, and human resources exports.</p>
+<h2>Timeline of Intrusion, Disruption, and Discovery</h2>
+<h3>May 2024: Detection, Clinical Shutdown, and Paper Charts</h3>
+<p>Ascension detected anomalous network activity on Wednesday, May 8, 2024, and publicly confirmed the following day that it was investigating a suspected cyberattack disrupting clinical operations. The health system immediately activated incident response protocols, engaged Google-owned cybersecurity firm Mandiant, notified federal authorities including the FBI and CISA, and advised business associates to temporarily disconnect from its systems. By May 13, Ascension confirmed the incident was a ransomware attack affecting operations across its hospital network. Across facilities in states including Texas, Florida, Michigan, Indiana, Illinois, Kansas, and Wisconsin, care teams reverted to handwritten paper charting, faxed prescriptions, and manual laboratory specimen tracking.</p>
+<p>Public updates offered slightly varying facility counts over the course of the year—May disclosures cited 142 hospitals, 40 senior living facilities, and more than 2,600 care sites across 19 states and the District of Columbia, whereas a July update cited 140 hospitals in 18 states and D.C. and a September summary cited 136 hospitals. Regardless of the exact facility count, clinical strain mounted quickly. By May 30, with critical systems still offline at some hospitals after more than three weeks, a nursing union petitioned Ascension for immediate safety measures, including a 4:1 nurse-to-patient ratio and reduced elective admissions. Nurses reported caring for five to six patients simultaneously while relying on patients to recall their own medication lists, and routine lab turnarounds stretched from 30–60 minutes to several hours. Meanwhile, the first federal class-action lawsuits were filed on May 12 in Illinois and May 13 in Texas, just days after the initial outage.</p>
+<h3>June 2024: Rolling Recovery and Initial Vector Disclosure</h3>
+<p>Restoration progressed on a rolling, market-by-market basis. Ascension restored EHR access in its first market by May 24 and brought five markets—Alabama, Austin, Florida, Tennessee, and Maryland—along with Ascension Rx pharmacies back online by June 5. Full EHR access across all remaining hospital markets was not completed until June 14, 2024, leaving clinicians on manual workarounds for roughly five to six weeks. Also in June, Ascension confirmed that attackers had stolen patient data and disclosed that the intrusion began when an employee accidentally downloaded a malicious file.</p>
+<h3>July–December 2024: Regulatory Filings and the 5.6 Million Tally</h3>
+<p>To meet the 60-day reporting deadline under the HIPAA Breach Notification Rule while forensic review was still underway, Ascension submitted an interim report to the U.S. Department of Health and Human Services Office for Civil Rights (OCR) on July 3, 2024, using a standard 500-individual placeholder. The operational and financial toll became clearer on September 17, 2024, when Ascension's fourth-quarter fiscal year 2024 results showed an $1.8 billion operating margin loss and a $1.1 billion net loss, with facility volumes down 8% to 12% in May and June due to postponed procedures and revenue-cycle delays.</p>
+<p>On December 19 and 20, 2024, after months of programmatic file-by-file review, Ascension updated its HHS OCR filing and notified the Maine Attorney General that the <strong>Ascension 5.6 million patients breach</strong> affected exactly 5,599,699 individuals. Individual notification letters began mailing in late December, with deliveries extending into January 2025 alongside an offer of 24 months of complimentary credit and identity monitoring through IDX. While news outlets including <em>The HIPAA Journal</em> and <em>Cybersecurity Dive</em> rank the incident as the third-largest healthcare data breach reported to OCR in 2024—behind Change Healthcare (100 million records) and Kaiser Foundation Health Plan (13.4 million records)—some secondary summaries have mischaracterized it as the year's second-largest breach.</p>
+<h2>How the breach happened</h2>
+<h3>Initial Access Vector and Attribution</h3>
+<p>Ascension's forensic investigation traced the intrusion to a single user-level action: an employee unknowingly downloaded a malicious file while believing it to be legitimate software. Ascension stated it was satisfied there was no malicious intent and characterized the download as an honest mistake. From that initial endpoint foothold, the intruders moved laterally across the corporate network and deployed ransomware to encrypt files.</p>
+<p>Officially, Ascension has not publicly named the ransomware group responsible for the <strong>Ascension cyberattack</strong>. However, CNN reported that four separate sources identified the incident as an <strong>Ascension Black Basta</strong> attack, and independent security researchers and journalists likewise attributed the intrusion to Black Basta, a Russian-speaking Ransomware-as-a-Service (RaaS) syndicate active since 2022 that pairs file encryption with bulk data theft for extortion. Two days after Ascension detected the breach, the FBI, CISA, HHS, and MS-ISAC issued a joint cybersecurity advisory warning the healthcare sector about Black Basta's escalating targeting and updated tactics.</p>
+<h3>Architectural and Operational Weaknesses</h3>
+<p>Rather than breaching Ascension's core EHR software directly, the attackers pivoted laterally to seven out of roughly 25,000 servers across the enterprise. Those seven compromised servers functioned as shared network file drives and administrative document repositories containing exported clinical, billing, and human resources spreadsheets and scans.</p>
+<p>Ascension emphasized in its December 19 update that it found no evidence the attackers accessed or exfiltrated data from its core EHR or other clinical systems where complete medical histories reside. Even so, the administrative file-server exports contained a wide array of sensitive records:</p>
+<ul>
+<li><strong>Personal and government IDs:</strong> Full names, addresses, phone numbers, dates of birth, Social Security numbers, tax IDs, driver's license numbers, and passport numbers.</li>
+<li><strong>Medical and insurance data:</strong> Medical record numbers, dates of service, lab test types, procedure codes, diagnosis notes, prescription details, Medicaid/Medicare IDs, policy numbers, and insurance claims.</li>
+<li><strong>Financial data:</strong> Credit card numbers and bank account numbers.</li>
+</ul>
+<p>Federal class-action lawsuits filed in the wake of the breach alleged that Ascension failed to implement adequate endpoint application controls, lacked sufficient network segmentation around shared file servers, and failed to encrypt sensitive data at rest. Those legal claims remain unproven allegations; as <em>The HIPAA Journal</em> noted, encryption of data at rest is not strictly mandatory under HIPAA if equivalent compensating safeguards are in place, and a successful intrusion does not automatically establish legal negligence.</p>
+<h3>Verifiable Source Evidence and Unresolved Gaps</h3>
+<p>The documented record of the breach rests on Ascension's public cybersecurity updates between May and December 2024, its Q4 FY2024 financial disclosures, HHS OCR breach portal data, Maine Attorney General filings, and reporting from <em>The HIPAA Journal</em>, <em>Cybersecurity Dive</em>, and <em>Becker's Hospital Review</em>. Several operational details remain unconfirmed in those public records: Ascension has stated it cannot determine exactly which data types were compromised for each specific individual—advising all 5.6 million recipients to assume every listed category may have been exposed—and the public filings do not disclose whether a ransom demand was issued or paid.</p>
+
+<h2>Why it happened and attacker motive</h2>
+<h3>Financial extortion over espionage</h3>
+<p>There is no evidence in public disclosures or regulatory filings that the <strong>Ascension cyberattack</strong> was driven by espionage or state-sponsored intelligence gathering. Instead, the intrusion followed a standard criminal extortion model. Security researchers and journalists attributed the <strong>Ascension Black Basta</strong> incident to a Russian-speaking Ransomware-as-a-Service (RaaS) syndicate active since 2022. Rather than relying on file encryption alone, Black Basta and similar ransomware groups pair network lockouts with bulk data theft, using stolen records as leverage to coerce organizations into paying multi-million-dollar ransoms.</p>
+<p>Whether the intruders issued a formal ransom demand or received payment from Ascension has not been disclosed in the health system's public updates or state filings. What is clear from the operational disruption is how the attackers sought maximum pressure: by forcing a sprawling hospital network offline, they threatened both daily clinical continuity and the organization's revenue stream.</p>
+<h3>Why healthcare systems are prime targets</h3>
+<p>Healthcare organizations remain frequent targets for extortion crews because of what their files contain and how quickly downtime disrupts care. Medical records combine clinical histories with billing details and Protected Health Information (PHI), giving stolen files high value in ransomware extortion.</p>
+<p>At the same time, hospitals have little tolerance for prolonged IT outages. Disconnecting electronic health records (EHRs) and medication-ordering systems immediately forced emergency departments to divert ambulances, delayed lab results, and pushed clinicians onto handwritten charts. That operational strain hit Ascension at a vulnerable financial moment. The health system was still recovering from nearly $3 billion in losses the prior year during the post-pandemic rebound, and had narrowed its operating loss to $332 million across the 10 months ending April 30, 2024. Weeks of cancelled procedures and stalled billing during May and June erased much of that momentum. Compounding the pressure, Ascension had already been disrupted earlier in the year by the February 2024 ransomware attack on claims processor Change Healthcare.</p>
+<h3>The human entry point and security gaps</h3>
+<p>On a technical level, the <strong>Ascension ransomware attack</strong> succeeded because a single user-level mistake bypassed perimeter defenses. Ascension's investigation found that an employee unknowingly downloaded a malicious file while believing it was legitimate software, an act the health system characterized as an honest mistake without malicious intent.</p>
+<p>As security analyses of healthcare breaches note, automated endpoint and email security tools are constrained by how they are configured and how frequently their threat signatures are updated. When deceptive software slips past those automated filters, organizations depend on staff to spot and report suspicious files before execution. Once the file ran inside Ascension's environment, the absence of tighter containment allowed the intruders to move laterally from a user workstation to seven shared network servers holding unsegmented administrative, billing, and clinical exports.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Forensic review and verified record revisions</h3>
+<p>Immediately after detecting the intrusion on May 8, 2024, Ascension brought in Google-owned incident-response firm Mandiant to investigate and assist with remediation, while coordinating with the FBI, the Cybersecurity and Infrastructure Security Agency (CISA), and the Health Information Sharing and Analysis Center (Health-ISAC).</p>
+<p>Because the HIPAA Breach Notification Rule requires covered entities to notify federal regulators within 60 days of discovering a breach, Ascension submitted an interim report to the U.S. Department of Health and Human Services Office for Civil Rights (OCR) on July 3, 2024. With forensic analysis still incomplete, Ascension used the standard 500-individual placeholder to satisfy the deadline and trigger a listing on the public OCR portal.</p>
+<p>Determining the true scope required months of programmatic, file-by-file inspection across the seven compromised servers. On December 19 and 20, 2024, Ascension filed its verified revision with HHS OCR and the Maine Attorney General, confirming that the <strong>Ascension 5.6 million patients breach</strong> affected exactly 5,599,699 current and former patients, senior living residents, and employees. Official OCR portal data and reporting by <em>The HIPAA Journal</em> and <em>Cybersecurity Dive</em> rank the <strong>Ascension healthcare data breach 2024</strong> as the third-largest healthcare breach reported to federal regulators that year—behind Change Healthcare (100 million records) and Kaiser Foundation Health Plan (13.4 million)—though some secondary summaries have misstated its rank as second-largest.</p>
+<p>Because Ascension could not map which specific data categories were stolen for each individual, it began mailing notification letters in late December 2024—with deliveries extending into January 2025—advising all 5.6 million recipients to assume every exposed category, from Social Security numbers to medical record numbers and credit card details, could have been compromised.</p>
+<h3>Regulatory response and financial fallout</h3>
+<p>Federal authorities responded quickly to the broader threat even before Ascension's forensic tally was finished. On May 10, 2024—two days after Ascension spotted the intrusion—the FBI, CISA, HHS, and the Multi-State Information Sharing and Analysis Center (MS-ISAC) issued a joint cybersecurity advisory warning the healthcare sector about Black Basta's escalating targeting, updated tactics, and indicators of compromise. To date, however, the public record in these sources reflects no finalized OCR enforcement fines or formal regulatory rulings against Ascension.</p>
+<p>Financially, the fallout was severe. In its fourth-quarter fiscal year 2024 results released on September 17, 2024, Ascension reported a $1.8 billion operating margin loss and a nearly $1.1 billion net loss. Facility volumes fell 8% to 12% in May and June as elective procedures were postponed, and revenue-cycle disruptions forced Ascension to secure advance payments from commercial payers and the Centers for Medicare and Medicaid Services (CMS) to stabilize cash flow.</p>
+<p>Ascension also revised its victim-support program. After initially offering free credit monitoring in July 2024 through a dedicated call center to any concerned patient or staff member, the health system rolled out a new two-year identity protection package via IDX in December—meaning individuals who signed up in July had to re-enroll to receive the full two-year coverage.</p>
+<h3>Litigation, operational changes, and open questions</h3>
+<p>Legal action began almost immediately. The first federal class-action lawsuits were filed on May 12, 2024, in the Northern District of Illinois and May 13, 2024, in the Western District of Texas, followed by dozens more nationwide. Plaintiffs alleged negligence, negligence per se, breach of implied contract, unjust enrichment, and state consumer-fraud violations—arguing Ascension failed to encrypt data at rest or adequately segment its shared servers. Those lawsuits seek monetary damages, injunctive relief, and at least five years of credit monitoring, though no settlements or court rulings have been reported in the available sources.</p>
+<p>On the operational front, Ascension stated it worked with third-party specialists to remediate affected systems and confirmed it diversified its claims clearinghouse after the earlier Change Healthcare breach to reduce single-point-of-failure risk. Public disclosures do not, however, detail executive leadership changes or specific internal network-architecture overhauls implemented after the May intrusion.</p>
+
+<h2>Practical lessons for security teams and patients</h2>
+<h3>Human defenses and endpoint containment</h3>
+<p>The <strong>Ascension ransomware attack</strong> underscores how easily a sprawling hospital network can be compromised by a single user-level mistake. Ascension's forensic review traced the intrusion to an employee who unknowingly downloaded a malicious file while believing it was legitimate software. Automated endpoint and email security tools are inherently limited by how they are configured and how frequently their threat signatures are updated, meaning deceptive files can still slip past detection. When that happens, organizations rely on staff to recognize suspicious attachments or downloads and report them before they execute or spread.</p>
+<p>Containing what happens after a file executes is equally important. In Ascension's case, the attackers used that initial endpoint foothold to move laterally to seven out of roughly 25,000 servers used for daily administrative tasks. Federal class-action lawsuits filed after the breach alleged that Ascension lacked sufficient network segmentation around those shared file servers and failed to encrypt sensitive data at rest. While encryption at rest is not strictly mandatory under HIPAA if equivalent safeguards are in place—and a successful intrusion does not automatically prove negligence—the exposure of millions of records from just seven servers highlights the risk of leaving unsegmented, unencrypted exports on routine file shares.</p>
+<h3>Planning for multi-week downtime and vendor risk</h3>
+<p>Disconnecting electronic health records (EHRs), patient portals, phone systems, and electronic prescribing tools forced Ascension hospitals onto handwritten paper charts for five to six weeks. During that period, clinicians faced hours-long delays for routine lab results and medical images, emergency rooms diverted ambulances, and nurses at Ascension Providence Rochester Hospital in Michigan petitioned management for immediate staffing and safety measures. Healthcare security and operations teams must plan for prolonged outages—not just brief system reboots—by drilling manual workflows, pharmacy backups, and diversion protocols.</p>
+<p>The year's events also showed the value of reducing single points of failure across third-party vendors. After being disrupted earlier in 2024 by the Change Healthcare attack, Ascension took steps to diversify its claims clearinghouse to better insulate its revenue cycle from future outages. For patients, the <strong>Ascension Black Basta</strong> incident—attributed to the Russian-speaking group by CNN sources and researchers, alongside a joint FBI, CISA, HHS, and MS-ISAC advisory—carries a clear takeaway: even when core EHR systems remain untouched, administrative file servers can still hold years of sensitive medical, billing, and government identification data.</p>
+<h2>Concrete remediation steps for exposed individuals</h2>
+<h3>Enrolling—or re-enrolling—in identity protection</h3>
+<p>Because Ascension cannot determine which specific data types were compromised for each person in the <strong>Ascension 5.6 million patients breach</strong>, anyone who receives a notification letter should assume that every listed category of personal, medical, financial, insurance, and government identification data may have been exposed. Ascension began mailing individual notices on December 19, 2024, with deliveries expected to extend into January 2025.</p>
+<p>As a first step, affected patients, senior living residents, guarantors, and employees should enroll in the complimentary two-year credit monitoring and identity theft protection service provided through IDX at <code>https://response.idx.us/ascension/</code>. Individuals who already signed up for credit monitoring in July 2024 under Ascension's initial call-center offer must enroll again in the December IDX package to receive the full two-year coverage. Anyone with questions about eligibility or the enrollment process can contact Ascension's dedicated helpline at <code>(866) 724-3233</code>, which operates from 8:00 a.m. to 8:00 p.m..</p>
+<h3>Monitoring medical, insurance, and financial statements</h3>
+<p>Credit monitoring alone does not catch every form of misuse, particularly when healthcare and payment records are involved. Because the <strong>Ascension healthcare data breach 2024</strong> exposed credit card details and bank account numbers alongside personal identifiers, affected individuals should closely review their financial account statements for unauthorized transactions or unfamiliar activity.</p>
+<p>Equally important, patients should regularly check their health insurance Explanation of Benefits (EOB) statements for signs of medical identity theft or fraudulent billing. The compromised servers held Medicaid and Medicare IDs, policy numbers, insurance claims, medical record numbers, dates of service, lab test types, and procedure codes. Unfamiliar appointments, procedures, or prescriptions on an EOB can be an early indicator that stolen insurance details are being misused. Finally, because Social Security numbers, tax IDs, driver's license numbers, and passport numbers were also among the exposed records—and class-action filings warn of multi-year identity theft risks following the <strong>Ascension cyberattack</strong>—affected individuals should maintain regular monitoring of their accounts and insurance statements well beyond the initial notification window.</p>

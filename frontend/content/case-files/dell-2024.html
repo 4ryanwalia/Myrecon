@@ -1,0 +1,143 @@
+<!--
+{
+  "headline": "Dell, 2024: 49 million customer records scraped from a partner API",
+  "seoTitle": "Dell Data Breach 2024: 49M Records Scraped | MyRecon",
+  "subject": "Dell customer portal data breach",
+  "kicker": "2024 · API abuse · Hardware",
+  "description": "An attacker created fake partner accounts on a Dell portal in 2024 and scraped 49 million customer records at 5,000 requests/min via an unthrottled API.",
+  "cardBlurb": "No exploit was needed. An automated reseller signup and an API with no rate limit let one actor enumerate seven-digit hardware service tags for three weeks.",
+  "records": "Approximately 49 million customer and hardware order records (2017–2024)",
+  "peopleCount": 49000000,
+  "occurred": "April 2024 (approximately 3 weeks of scraping)",
+  "disclosed": "9 May 2024 (customer notifications)",
+  "vector": "Lax partner onboarding approval combined with an unrate-limited order-lookup API allowing sequential 7-digit Dell Service Tag brute-forcing",
+  "actor": "Threat actor using the handle \"Menelik\" on BreachForums",
+  "cost": "Notification of ~49M customers, API architecture hardening, and consumer class-action filings",
+  "motive": "Data monetization and notoriety: Menelik advertised the 49M-record database on BreachForums on 28 April 2024 before emailing Dell directly about the flaw.",
+  "exposed": [
+    "Customer names",
+    "Physical street addresses",
+    "Dell hardware and order details",
+    "Service tags, warranty, and purchase dates"
+  ],
+  "sortDate": "2024-05-09",
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "related": [
+    "optus-2022",
+    "twitter-2022",
+    "facebook-scrape-2021"
+  ],
+  "faq": [
+    {
+      "q": "How did the attacker steal 49 million records from Dell in 2024?",
+      "a": "A threat actor calling himself Menelik registered multiple fake reseller accounts through an automated Dell partner portal signup form that lacked rigorous verification. Once approved within 48 hours, he wrote a script to sequentially brute-force seven-digit Dell Service Tags against an order-lookup API at roughly 5,000 requests per minute for three weeks."
+    },
+    {
+      "q": "Were credit cards, passwords, or email addresses leaked in the Dell breach?",
+      "a": "No. Dell stated in its May 2024 customer breach notices that the compromised database did not include financial or payment information, email addresses, telephone numbers, passwords, or other sensitive credentials—only names, physical addresses, and hardware order details."
+    },
+    {
+      "q": "Why did Dell wait until May 2024 to notify customers?",
+      "a": "Menelik claimed to have emailed Dell repeatedly about the API flaw after completing the scrape and posted the database for sale on BreachForums on 28 April 2024. Dell investigated, patched the API rate-limiting and onboarding weaknesses, and began sending individual email notices on 9 May 2024."
+    },
+    {
+      "q": "What is the real risk to Dell customers whose physical address and hardware order leaked?",
+      "a": "Because attackers know the exact Dell laptop, server, or workstation model, purchase date, and home or office address, victims face highly convincing targeted phishing, tech-support impersonation, and warranty-renewal scams referencing real service tags."
+    }
+  ],
+  "sources": [
+    {
+      "label": "BleepingComputer, \"Dell warns of data breach, 49 million customers allegedly affected\", 9 May 2024",
+      "url": "https://www.bleepingcomputer.com/news/security/dell-warns-of-data-breach-49-million-customers-allegedly-affected/",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "BleepingComputer, \"Dell API abused to steal 49 million customer records\", 10 May 2024",
+      "url": "https://www.bleepingcomputer.com/news/security/dell-api-abused-to-steal-49-million-customer-records-in-data-breach/",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "Bitdefender HotforSecurity, \"Computer maker Dell discloses data breach\", May 2024",
+      "url": "https://www.bitdefender.com/en-au/blog/hotforsecurity/computer-maker-dell-discloses-data-breach-49-million-customers-potentially-affected",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "Impart Security, \"Breaking Down the Dell Data Breach\", May 2024",
+      "url": "https://www.impart.ai/blog/breaking-down-the-dell-data-breach-why-api-rate-limiting-isnt-enough",
+      "note": "Primary or investigative reporting on the incident."
+    }
+  ],
+  "keywords": [
+    "Dell data breach 2024",
+    "Dell 49 million customers breach",
+    "Dell partner portal API hack",
+    "Menelik Dell BreachForums",
+    "Dell service tag leak"
+  ]
+}
+-->
+<p>In early May 2024, Dell Technologies began notifying customers of a security incident that exposed a database containing roughly 49 million customer and hardware purchase records spanning 2017 through 2024. Unlike intrusions driven by ransomware, malware, or employee phishing, the <strong>Dell data breach 2024</strong> stemmed from two overlapping control failures: an automated partner registration workflow that approved unverified business accounts within 48 hours, and a business-to-business order-lookup API that lacked both object-level authorization and request rate limiting.</p>
+<p>The <strong>Dell 49 million customers breach</strong> affected a broad mix of individual consumers, small-to-midsize businesses, enterprise buyers, channel partners, and educational institutions, with records allegedly concentrated in the United States, China, Australia, India, and Canada. While Dell stated that payment card numbers, email addresses, telephone numbers, passwords, and Social Security numbers were not exposed, the leaked records paired real names and physical addresses with exact hardware models, purchase dates, warranty status, and seven-character Service Tags.</p>
+<h2>Timeline of Intrusion and Discovery</h2>
+<h3>Unvetted onboarding and automated scraping (March–April 2024)</h3>
+<p>According to statements the threat actor "Menelik" gave to BleepingComputer, the intrusion began after the attacker located a Dell portal built for partners, resellers, and retailers to look up customer order details. By submitting fabricated company information through the portal's online application form, Menelik obtained approval for multiple partner accounts in 24 to 48 hours without human identity or business verification.</p>
+<p>Once authenticated, the attacker built an automated script to submit seven-character Dell Service Tags to the portal's lookup endpoint. Menelik told BleepingComputer the scraping began in March, while investigative reporting also points to a three-week harvesting window in April 2024 during which the script ran at roughly 5,000 requests per minute without triggering a block.</p>
+<h3>Disclosure emails, BreachForums listing, and disputed detection (April 12–28, 2024)</h3>
+<p>On April 12 and April 14, 2024, after already harvesting the 49 million records, Menelik allegedly emailed Dell's security team to report the portal flaw. Menelik claimed Dell never responded to those messages and did not patch the endpoint until roughly two weeks later—around the time the stolen database appeared for sale.</p>
+<p>On April 28, 2024, Menelik listed the 49 million-record dataset for sale on the BreachForums hacking forum, an incident first reported by Daily Dark Web. The <strong>Menelik Dell BreachForums</strong> post was quickly removed; BleepingComputer noted that forum moderators soon took down the listing, though its disappearance also raised the possibility that another threat actor had purchased the database.</p>
+<p>Dell later confirmed to BleepingComputer that it received the attacker's emails, but disputed the claim that those messages alerted the company to the problem. Dell stated it was already aware of the activity, investigating the incident, and taking containment steps—while engaging a third-party forensics firm and notifying law enforcement—before the threat actor's emails arrived.</p>
+<h3>Public notification and legal fallout (May 8–10, 2024)</h3>
+<p>Dell began emailing breach notifications to affected customers around May 8 and May 9, 2024, and the company subsequently tightened partner registration screening and added strict rate limiting and access controls to the order-lookup endpoint. Several consumer class-action lawsuits were later filed in U.S. federal court following the disclosure.</p>
+<h2>How the breach happened</h2>
+<h3>Automated partner registration without verification</h3>
+<p>The <strong>Dell partner portal API hack</strong> did not rely on stolen employee credentials or a software exploit. Instead, the portal allowed prospective resellers and retailers to apply online through an automated onboarding workflow. Menelik demonstrated that entering invented company details and a stated reason for becoming a partner was enough to receive "authorized" portal access within one to two days. Because Dell did not enforce rigorous business validation or manual identity checks at onboarding, an external attacker was able to cross the authentication boundary as a trusted channel partner.</p>
+<h3>Broken Object Level Authorization and the Service Tag endpoint</h3>
+<p>Inside the portal, the core architectural weakness lay in an order-lookup API endpoint that accepted a seven-character alphanumeric Dell Service Tag—the hardware serial identifier printed on Dell laptops, desktops, monitors, and servers—and returned the corresponding customer name, physical shipping address, customer number, order number, item description, order date, and warranty status.</p>
+<p>From an application-security standpoint, the endpoint conflated authentication with authorization. Although the portal verified that Menelik's newly registered accounts held valid session credentials, the API never checked whether the requesting partner ID had actually sold, serviced, or been assigned to the queried Service Tag. That gap is a textbook example of Broken Object Level Authorization (BOLA), ranked first on the OWASP API Security Top 10. Because Service Tags could be enumerated sequentially, any authenticated partner account could query the entire customer order database. This <strong>Dell service tag leak</strong> mirrored earlier high-profile API scraping incidents at Facebook, Twitter, and Trello, where exposed lookup endpoints allowed mass data harvesting.</p>
+<h3>Absence of rate limiting and behavioral controls</h3>
+<p>Operational monitoring failed alongside authorization. The order-lookup endpoint enforced neither per-host rate limiting nor automated behavioral anomaly blocking. As a result, a small cluster of newly created partner accounts was able to fire roughly 5,000 sequential requests per minute for three weeks—totaling tens of millions of queries—without triggering automated throttling, CAPTCHA challenges, or fraud-team revocation.</p>
+<h3>Verifiable evidence, unconfirmed claims, and disputed risk</h3>
+<p>Several details of the breach remain either unconfirmed by Dell or contested between the company, the attacker, and security observers:</p>
+<ul>
+<li><strong>Total victim count and data match:</strong> Dell declined to disclose how many customers were affected, citing an active law enforcement investigation. While BleepingComputer could not independently verify that Menelik's 49 million-record dataset was identical to the database Dell disclosed, the fields advertised in the forum listing matched Dell's official breach notice.</li>
+<li><strong>Segment and hardware breakdown:</strong> The dataset breakdown—7 million personal purchases, 11 million consumer-segment business purchases, and the remainder tied to enterprise, partner, or school orders—comes from Menelik's forum listing rather than Dell's disclosures. Menelik also provided BleepingComputer with a hardware breakdown led by 22,406,133 monitors, 11,257,567 Inspiron notebooks, 5,177,626 OptiPlex systems, and 4,130,510 Latitude laptops, alongside PowerEdge servers and Precision, XPS, Alienware, Chromebook, and Vostro devices.</li>
+<li><strong>Risk assessment:</strong> Dell's breach notice stated the company did not "believe there is significant risk to our customers" because financial data, emails, and phone numbers were absent. Security researchers and affected customers pushed back on that framing. Researchers warned that pairing real names and street addresses with exact hardware models, Service Tags, and warranty expiration dates provides convincing pretexting material for tech-support scams, fraudulent warranty-renewal invoices, corporate IT spear-phishing, and even physical mailings containing malicious USB drives or DVDs. Customers also criticized Dell's notification emails for omitting when the breach occurred and where the data had surfaced.</li>
+</ul>
+
+<h2>Why it happened and attacker motive</h2>
+<h3>Direct monetization on BreachForums</h3>
+<p>The most visible driver behind the <strong>Dell data breach 2024</strong> was financial gain through the underground data-brokerage market. On April 28, 2024, the threat actor using the handle "Menelik" put the scraped 49 million-record dataset up for sale on the BreachForums hacking forum, a listing first documented by Daily Dark Web. Although forum moderators soon removed the <strong>Menelik Dell BreachForums</strong> post, BleepingComputer noted that the listing's disappearance could also mean another threat actor had already purchased the database.</p>
+<p>At first glance, a dataset without payment card numbers, passwords, Social Security numbers, email addresses, or phone numbers might appear to carry limited resale value. In practice, pairing real names and physical street addresses with exact hardware models, order dates, warranty status, and seven-character Service Tags gives buyers unusually specific pretexting material. Security researchers warned that scammers and fraudsters can use the <strong>Dell service tag leak</strong> to run convincing tech-support scams, send bogus warranty-renewal invoices, or launch spear-phishing campaigns against corporate IT procurement teams. Because physical addresses were exposed, experts also cautioned that attackers could track victims on social media to gather additional contact details or mail tampered hardware, gift cards, or infected USB thumb drives and DVDs designed to install malware. Once the listing vanished from public view, observers noted there was a strong chance a buyer would attempt to monetize the records through targeted follow-on attacks.</p>
+<h3>Vulnerability disclosure claims versus criminal leverage</h3>
+<p>Menelik's own statements complicated the picture of pure financial opportunism—though only up to a point. The attacker told BleepingComputer they emailed Dell's security team on April 12 and April 14, 2024, to report the portal flaw and shared copies of those emails with the outlet. Menelik claimed Dell never replied and did not fix the bug for roughly two weeks, around the time the stolen database appeared on BreachForums.</p>
+<p>Yet Menelik had already scraped all 49 million records before sending the first disclosure email. Dell flatly rejected any characterization of the actor as a well-meaning researcher, telling BleepingComputer: "Let's keep in mind, this threat actor is a criminal and we have notified law enforcement". Dell also maintained that it had already detected the activity and begun containment before the attacker's emails reached the company. Taken together, the sequence of events points to an opportunistic data broker who harvested an entire customer database first, contacted the vendor afterward, and moved to sell the records on a cybercrime forum when no payout or response materialized.</p>
+<h3>Systemic incentives and industry-wide API scraping</h3>
+<p>The <strong>Dell partner portal API hack</strong> also happened because of structural incentives inside modern enterprise software. Companies routinely build business-to-business portals so resellers, retailers, and channel partners can look up customer orders and warranty details quickly, but commercial pressure to keep onboarding frictionless often leaves verification thin. In Dell's case, submitting fabricated company details and a stated business reason through an online application form was enough to obtain "authorized" partner access within 24 to 48 hours.</p>
+<p>From an attacker's perspective, unthrottled APIs offer a far higher return on effort than breaking into corporate networks with malware or phishing. BleepingComputer placed the <strong>Dell 49 million customers breach</strong> alongside a pattern of large-scale API scraping incidents: in 2021, threat actors abused a Facebook API bug to link phone numbers to more than 500 million accounts and later exploited a Twitter API bug to link millions of phone numbers and email addresses; more recently, a Trello API flaw exposed 15 million accounts. Across all of those cases, easy API access and missing per-host request limits let scrapers extract massive datasets at low cost and resell them on hacking forums.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Containment, forensics, and architectural changes</h3>
+<p>Dell stated that it had detected the unauthorized scraping, launched its incident response procedures, and taken containment steps before receiving Menelik's April emails. To investigate the intrusion, the company engaged an external third-party forensics firm and notified law enforcement. Because the matter became an active law enforcement investigation, Dell declined to answer BleepingComputer's follow-up questions about how the breach occurred or how many customers were affected.</p>
+<p>On the engineering and operational side, Dell moved to close the specific gaps that enabled the scraping. In the aftermath of the incident, the company tightened partner registration screening and implemented strict rate limiting and access controls on the order-lookup endpoint. Security practitioners pointed to the episode as a clear example of why partner vetting, per-tenant object-level authorization, and automated volumetric throttling must work together rather than relying on basic portal authentication alone.</p>
+<h3>Customer notifications and public pushback</h3>
+<p>Dell began emailing breach notifications to affected customers around May 8 and May 9, 2024. In those notices, the company described the exposed portal as holding "limited types of customer information related to purchases from Dell" and stated it did not "believe there is significant risk to our customers given the type of information involved". Dell also instructed customers who noticed suspicious account or purchase activity to contact its security email address.</p>
+<p>That framing drew immediate pushback from security researchers and affected buyers. Security advisories urged customers to treat unsolicited calls, emails, or postal letters referencing past Dell orders and Service Tags with skepticism and to verify any outreach directly with Dell. Affected recipients posting on BleepingComputer's forums criticized the company for claiming no highly sensitive data was accessed while confirming that names and home addresses had been exposed. Customers also faulted the notification emails for arriving from a no-reply address and omitting basic context, including when the breach occurred and where the stolen records had surfaced.</p>
+<h3>Litigation, regulatory status, and unconfirmed record revisions</h3>
+<p>Following the May 2024 disclosure, several consumer class-action lawsuits were filed in U.S. federal court. Beyond those initial federal filings and the active law enforcement investigation, the available sources do not document any subsequent regulatory rulings, government fines, class-action settlements, or executive and leadership changes at Dell.</p>
+<p>Similarly, no verified revisions to the victim count appear in the reporting. Dell refused to disclose how many customers were impacted, citing its ongoing investigation, which left the 49 million figure—along with the hardware and geographic breakdowns—anchored solely to Menelik's deleted BreachForums listing. While BleepingComputer noted that the data fields advertised in the forum post matched Dell's official breach notice, reporters could not independently verify that the database offered for sale was identical to the dataset Dell disclosed.</p>
+
+<h2>Practical lessons for security teams and affected individuals</h2>
+<h3>Security teams: close the gap between authentication and authorization</h3>
+<p>The <strong>Dell partner portal API hack</strong> demonstrated that verifying a user's login is not the same as verifying what that user is allowed to see. Dell's portal authenticated the fake reseller accounts created by Menelik, yet the order-lookup endpoint never checked whether the requesting partner ID had actually sold, serviced, or been assigned to the queried seven-character Service Tag. For application-security teams, the <strong>Dell data breach 2024</strong> reinforces a core architectural rule: every business-to-business lookup endpoint needs per-tenant, object-level authorization so one authenticated partner cannot enumerate another customer's records.</p>
+<h3>Security teams: treat onboarding and rate limits as core defenses</h3>
+<p>The <strong>Dell 49 million customers breach</strong> also showed how weak onboarding and missing traffic controls compound each other. Because prospective resellers could apply online with fabricated company details and receive approval in 24 to 48 hours without human identity or business validation, an outsider crossed the trust boundary almost effortlessly. Once inside, the lack of per-host request limits allowed a script to fire 5,000 sequential Service Tag queries per minute for three weeks without triggering a block—echoing earlier mass-scraping incidents at Facebook, Twitter, and Trello. Engineering teams running partner portals should pair strict business vetting at registration with automated throttling, CAPTCHA challenges, and rapid fraud-team revocation when newly created accounts make high-volume sequential queries.</p>
+<p>When a breach does occur, transparent communication matters just as much as technical containment. Customers who received Dell's May 2024 notice criticized the email for arriving from a no-reply address, downplaying the exposure of home addresses, and omitting both when the scraping happened and where the data had surfaced—namely the <strong>Menelik Dell BreachForums</strong> listing.</p>
+<h3>Affected individuals: why hardware metadata and street addresses still matter</h3>
+<p>For buyers, the <strong>Dell service tag leak</strong> is a reminder that a breach does not need credit card numbers or passwords to create real risk. Pairing real names and physical addresses with exact hardware models, purchase dates, and warranty status gives scammers credible details to build pretexting attacks. Security researchers warned that attackers can cross-reference exposed names and addresses on social media to gather phone numbers or email addresses for targeted phishing, or target corporate IT procurement teams listed among the business, enterprise, and school records. Because the BreachForums listing disappeared and may have been purchased by another actor, exposed buyers should assume the metadata is still circulating.</p>
+<h2>Concrete remediation steps for exposed customers</h2>
+<h3>Verify any Dell-related outreach directly</h3>
+<p>If you purchased a Dell monitor, laptop, desktop, or server between 2017 and 2024—or received Dell's May 2024 breach notice—treat any unexpected call, email, text, or postal letter referencing your order details or Service Tag with skepticism. Attackers holding genuine purchase metadata can craft convincing tech-support pitches or ask you to install software or reset passwords. Instead of replying to or clicking links in an unsolicited message, contact Dell directly through its official support channels to confirm whether the outreach is legitimate.</p>
+<h3>Reject unsolicited physical media and bogus invoices</h3>
+<p>Because physical shipping addresses were exposed without email addresses, security experts specifically warned about offline scams. Never plug in unexpected USB thumb drives, insert unsolicited DVDs, or trust tampered gift items or hardware arriving by mail, as threat actors have used physical mailings in past campaigns to install malware. Corporate IT teams and individual buyers should also scrutinize any unexpected warranty-renewal invoices that cite real Dell Service Tags or expiration dates before approving payment.</p>
+<h3>Monitor accounts and layer on scam defenses</h3>
+<p>Check your Dell account and purchase history regularly for unfamiliar activity; if you spot anything suspicious, report it to <code>security@dell.com</code>, the address Dell provided in its customer notices. Finally, consider adding endpoint security software, a dedicated scam-checking tool, and a digital identity protection service that alerts you to future leaks and helps reduce lingering privacy exposure.</p>

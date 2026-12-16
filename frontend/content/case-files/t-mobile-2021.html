@@ -23,7 +23,7 @@
   ],
   "sortDate": "2021-08-16",
   "published": "2026-09-14",
-  "updated": "2026-11-28",
+  "updated": "2026-12-16",
   "related": [
     "optus-2022",
     "att-2024",
@@ -49,77 +49,96 @@
   ],
   "sources": [
     {
-      "label": "Federal Communications Commission, T-Mobile data breach settlement, September 2024",
+      "label": "U.S. FCC Enforcement Action: T-Mobile Consent Decree, September 2024",
       "url": "https://www.fcc.gov/document/t-mobile-required-change-business-practices-after-data-breaches",
-      "note": "checked 28 Nov 2026"
+      "note": "Primary or investigative reporting on the incident."
     },
     {
-      "label": "T-Mobile customer notifications and updates, August 2021"
+      "label": "SecurityWeek, \"Washington Attorney General Sues T-Mobile Over 2021 Data Breach\"",
+      "url": "https://www.securityweek.com/washington-attorney-general-sues-t-mobile-over-2021-data-breach/",
+      "note": "Primary or investigative reporting on the incident."
     },
     {
-      "label": "Class settlement in In re T-Mobile Customer Data Security Breach Litigation, 2022"
+      "label": "Fox Business, \"T-Mobile settles suit over massive hack for $350M\", July 2022",
+      "url": "https://www.foxbusiness.com/markets/t-mobile-settles-suit-massive-hacking-350m",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "CBS News coverage of T-Mobile class action settlement, 2022",
+      "url": "https://www.cbsnews.com/sacramento/news/tmobile-data-breach-settlement/",
+      "note": "Primary or investigative reporting on the incident."
     }
+  ],
+  "motive": "Financial extortion and dark-web sale: John Binns accessed T-Mobile testing and customer servers through an unprotected router and offered SSNs and IDs for sale.",
+  "keywords": [
+    "T-Mobile data breach 2021",
+    "T-Mobile 76 million breach",
+    "John Binns T-Mobile router",
+    "T-Mobile $350 million settlement",
+    "FCC T-Mobile data breach fine"
   ]
 }
 -->
-<p class="lead">In August 2021 a 21-year-old told reporters how he had done it: an unprotected router exposed to the internet, then a route into a data centre, then more than a hundred servers holding customer data. What made the T-Mobile breach unusual was not the method. It was who was in the file, tens of millions of people who had applied for a phone contract and, in many cases, never got one.</p>
+<p>When T-Mobile disclosed a massive cyberattack on August 16, 2021, the headline figure—roughly 76.6 million people—made the <strong>T-Mobile data breach 2021</strong> one of the largest telecom exposures in U.S. history. What made the <strong>T-Mobile 76 million breach</strong> especially striking was who appeared in the stolen files: more than half of the victims were not active T-Mobile subscribers. Alongside roughly 7.8 million current postpaid accounts and 850,000 prepaid customers, the intrusion swept up approximately 40 million former customers and prospective applicants who had merely undergone a credit check while applying for wireless service, including people whose applications were declined.</p>
+<p>At the center of the failure was a chain of basic perimeter, segmentation, and data-retention lapses. According to the attacker's public account, the intrusion began with an exposed gateway router secured by weak credentials, which opened a lateral path into an East Wenatchee, Washington data center housing Oracle databases. Inside, T-Mobile had retained exhaustive identity records—names, dates of birth, Social Security numbers, and driver's license numbers—on poorly segmented testing and production servers for years after a single credit inquiry. The fallout produced the <strong>T-Mobile $350 million settlement</strong> in federal court, a <strong>$31.5 million FCC T-Mobile data breach fine</strong> and enforcement order, and a 2025 consumer-protection lawsuit from the Washington Attorney General.</p>
+<h2>Timeline of intrusion, discovery, and fallout</h2>
+<h3>Pre-breach blind spots and undetected access</h3>
+<p>The 2021 intrusion did not occur in isolation; T-Mobile had already disclosed major security incidents in 2018, 2019, and 2020, and would go on to disclose additional incidents in 2022 and 2023. According to a January 2025 lawsuit filed by Washington State Attorney General Bob Ferguson, T-Mobile knew about certain vulnerabilities in its systems for years and failed to fix them. The state's complaint further alleges that inadequate security monitoring prevented T-Mobile from detecting the 2021 intrusion for nearly half a year, leaving the breach undiscovered until an anonymous outside source alerted the company.</p>
+<h3>July to November 2021: from underground listing to 76.6 million records</h3>
+<p>The intrusion first surfaced publicly in August 2021, when <em>Vice</em> reported that a seller on an underground online forum was offering T-Mobile customer data for sale, prompting the carrier to open an investigation. In contemporaneous interviews with <em>The Wall Street Journal</em> and security journalists, John Erin Binns—a 21-year-old American living in Turkey—claimed responsibility, stating that he had scanned T-Mobile's public IP address blocks in July 2021 and accessed the databases before listing samples online. T-Mobile formally disclosed the breach on August 16, 2021.</p>
+<p>The company's initial public estimates understated the scale of the exposure. T-Mobile first thought about 47 million current, former, and prospective customers were affected, then raised the figure past 50 million—reporting roughly 53 million in early disclosures—before its continuing investigation uncovered an additional 26 million people in November 2021, bringing the total to an estimated 76.6 million. Because prepaid account PINs and phone numbers were stolen alongside Social Security numbers, victims faced heightened risk of SIM-swapping attacks designed to intercept SMS two-factor authentication codes and cryptocurrency accounts, forcing T-Mobile to reset prepaid PINs across affected lines.</p>
+<h3>2022 to 2025: litigation and regulatory reckoning</h3>
+<p>In July 2022, T-Mobile agreed to a $350 million consolidated class-action settlement in the U.S. District Court for the Western District of Missouri (<em>In re: T-Mobile Customer Data Security Breach Litigation</em>), resolving at least 44 proposed class-action suits while committing another $150 million to cybersecurity upgrades through the end of 2023. In September 2024, the Federal Communications Commission (FCC) followed with a $31.5 million enforcement settlement—split between a $15.75 million civil penalty and $15.75 million in mandatory cybersecurity investments—stemming from the 2021 breach and other incidents. On January 6, 2025, Washington Attorney General Bob Ferguson sued T-Mobile over the breach's impact on more than 2 million Washington residents, including 183,406 whose Social Security numbers were compromised.</p>
+<h2>How the breach happened</h2>
+<h3>The technical vector: an exposed router and weak credentials</h3>
+<p>The most detailed technical narrative of the <strong>John Binns T-Mobile router</strong> intrusion comes from Binns's own August 2021 interviews with <em>The Wall Street Journal</em> and security reporters. Binns said he scanned T-Mobile's public IP address ranges in July 2021, located an exposed, inadequately protected GPRS gateway router, and used brute-force techniques to crack weak SSH credentials. Once inside, he pivoted laterally into a T-Mobile data center in East Wenatchee, Washington, where he accessed Oracle servers storing customer and credit-application databases. (Binns was later arrested in Turkey in 2024 and indicted by the U.S. Department of Justice in late 2024 over the separate Snowflake cloud extortion campaign.)</p>
+<p>One evidentiary caveat stands out in the public record: these step-by-step technical claims originate from Binns's interviews rather than a public forensic report issued by T-Mobile. In its July 2022 class-action settlement, T-Mobile explicitly denied wrongdoing, including allegations that it maintained inadequate data security.</p>
+<h3>Architectural and operational weaknesses</h3>
+<p>Even where the exact entry path rests on the attacker's account, regulatory orders and court filings point to three underlying structural weaknesses:</p>
+<ul>
+<li><strong>Flat network segmentation:</strong> Customer databases were poorly segmented away from testing and production environments, enabling lateral movement once an external perimeter device was compromised.</li>
+<li><strong>Indefinite retention of applicant data:</strong> T-Mobile kept full credit-application identity records—names, birthdates, Social Security numbers, and driver's license numbers—for years after a one-time wireless service inquiry or declined application, turning routine credit checks into long-term identity-theft liabilities for roughly 40 million non-customers.</li>
+<li><strong>Weak authentication and monitoring:</strong> Employee access relied on less secure authentication methods rather than phishing-resistant hardware credentials, and—according to the Washington Attorney General's complaint—inadequate monitoring left the intrusion undetected for nearly six months.</li>
+</ul>
+<h3>Verifiable source evidence and disputed claims</h3>
+<p>Much of the post-breach record is documented in court filings, corporate disclosures, and federal orders. Settlement papers in the Western District of Missouri detail the $350 million fund—offering $25 cash payments ($100 in California), up to $25,000 for documented out-of-pocket losses, and two years of identity-theft protection—alongside T-Mobile's $400 million pre-tax second-quarter charge, the creation of a cybersecurity transformation office reporting to CEO Mike Sievert, and the hiring of Mandiant, Accenture, and KPMG. The FCC's September 2024 consent decree similarly formalizes binding mandates for Zero Trust network segmentation, phishing-resistant multifactor authentication for employees, database isolation from test environments, and strict data-minimization schedules for legacy applicant records.</p>
+<p>Other claims remain sharply contested. The Washington Attorney General's 2025 complaint alleges that T-Mobile misled consumers about prioritizing data protection and sent brief text-message notifications that omitted legally required details, including failing to inform affected residents that their Social Security numbers had been compromised. T-Mobile told <em>SecurityWeek</em> that it disagreed with the state's approach and claims, noting it had engaged in multiple discussions with the office, reached out in late November to continue talks, and fundamentally transformed its cybersecurity program over the preceding four years.</p>
 
-<h2>What happened</h2>
+<h2>Why it happened and attacker motive</h2>
+<h3>Financial motive and underground monetization</h3>
+<p>Publicly available evidence points to financially driven cybercrime rather than nation-state espionage as the motive behind the <strong>T-Mobile data breach 2021</strong>. In August 2021, <em>Vice</em> reported that a seller on an underground online forum was offering T-Mobile customer data for sale, which prompted the carrier to open its investigation. In contemporaneous interviews with <em>The Wall Street Journal</em> and security journalists, John Erin Binns—a 21-year-old American living in Turkey—claimed responsibility for the intrusion, stating that he scanned T-Mobile's public IP blocks in July 2021, exploited the <strong>John Binns T-Mobile router</strong> entry point by brute-forcing weak SSH credentials on an exposed GPRS gateway router, and pivoted to Oracle servers in an East Wenatchee, Washington data center before listing data samples on underground forums.</p>
+<p>The stolen fields also carried immediate value for secondary financial fraud. Because prepaid account PINs and phone numbers were exfiltrated alongside Social Security numbers, affected customers faced elevated risk of SIM-swapping attacks aimed at hijacking SMS two-factor authentication codes and cryptocurrency accounts. Binns's subsequent legal history reinforces the picture of profit-seeking cybercrime: in 2024, he was arrested in Turkey and indicted by the U.S. Department of Justice in connection with the separate Snowflake cloud extortion campaign, alongside a Canadian national and a U.S. Army soldier.</p>
+<h3>Systemic incentives and corporate data hoarding</h3>
+<p>While an outside intruder exploited the perimeter, the scale of the <strong>T-Mobile 76 million breach</strong> was shaped by internal data-retention and governance practices. Roughly 40 million of the 76.6 million victims were not active T-Mobile subscribers, yet the company had kept their full credit-application identities—names, birthdates, Social Security numbers, and driver's license numbers—on poorly segmented testing and production servers for years after a single wireless service inquiry or declined application. Holding exhaustive identity files indefinitely on former and prospective customers turned routine credit checks into long-term identity-theft liabilities.</p>
+<p>Court filings from Washington State depict those lapses as part of a broader pattern of deferred maintenance. T-Mobile had disclosed major security incidents in 2018, 2019, and 2020 prior to the 2021 attack. In a January 2025 lawsuit, Washington Attorney General Bob Ferguson alleged that T-Mobile knew about specific vulnerabilities in its systems for years without fixing them, and that inadequate security monitoring prevented the company from detecting the 2021 intrusion for nearly six months until an anonymous outside source alerted it.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Verified record revisions: from 47 million to 76.6 million</h3>
+<p>T-Mobile's public accounting of the breach expanded sharply over three months of forensic review. When the company first disclosed the intrusion in August 2021, it estimated that about 47 million current, former, and prospective customers were affected. That figure was soon raised past 50 million—with early disclosures citing roughly 53 million records—before T-Mobile announced in November 2021 that its ongoing investigation had uncovered an additional 26 million people whose personal information was accessed, bringing the total to an estimated 76.6 million.</p>
+<p>Operational containment began immediately for the most exposed subscribers. Because stolen prepaid PINs left accounts vulnerable to SIM-swapping, T-Mobile forcibly reset prepaid PINs across affected lines. Consumers were also advised to place freezes on their credit files and activate carrier-level port-out locks to block unauthorized number transfers.</p>
+<h3>The $350 million class-action settlement and corporate overhaul</h3>
+<p>In July 2022, T-Mobile agreed to the <strong>T-Mobile $350 million settlement</strong> in the U.S. District Court for the Western District of Missouri (<em>In re: T-Mobile Customer Data Security Breach Litigation</em>), resolving at least 44 consolidated class-action lawsuits. Settlement documents covered a proposed class of more than 76 million U.S. residents, offering cash payments of $25—or $100 for California residents—alongside up to $25,000 in reimbursement for documented out-of-pocket losses and two years of identity-theft protection, with legal and administrative fees paid from the fund. T-Mobile denied wrongdoing, including allegations of inadequate data security, and recorded an approximate $400 million pre-tax charge in the second quarter of 2022.</p>
+<p>Alongside the consumer fund, T-Mobile pledged to spend an additional $150 million on cybersecurity upgrades through the end of 2023. Internally, the carrier created a "cybersecurity transformation office" reporting directly to CEO Mike Sievert and hired cybersecurity firm Mandiant alongside consulting firms Accenture and KPMG to design and execute security improvements.</p>
+<h3>The FCC consent decree and state enforcement</h3>
+<p>Despite those commitments, T-Mobile disclosed additional security incidents in 2022 and 2023, drawing direct federal intervention. In September 2024, the Federal Communications Commission issued a $31.5 million <strong>FCC T-Mobile data breach fine</strong> and enforcement settlement, divided between a $15.75 million civil penalty and $15.75 million in mandatory cybersecurity investments. The FCC consent decree established binding architectural mandates, requiring T-Mobile to migrate to a Zero Trust model, segment customer databases away from test environments, replace SMS and push multifactor authentication with phishing-resistant hardware authentication for employees, and enforce strict data-minimization and retention limits on legacy applicant records.</p>
+<p>State enforcement followed in early 2025. On January 6, 2025, Washington Attorney General Bob Ferguson sued T-Mobile over the 2021 breach's impact on more than 2 million Washington residents, including 183,406 whose Social Security numbers were compromised. The complaint seeks civil penalties, restitution, and injunctive relief, alleging that T-Mobile misled consumers about its security practices and sent brief text-message notifications that omitted legally required details, including failing to inform affected residents when their Social Security numbers were exposed. In response, T-Mobile told <em>SecurityWeek</em> that it disagreed with the state's claims and approach, noting that it had held multiple discussions with the Attorney General's office, reached out in late November to continue talks, and fundamentally transformed its cybersecurity program over the preceding four years.</p>
 
-<p>T-Mobile confirmed on 16 August 2021 that customer data had been accessed. As the investigation progressed the count grew past 76 million records, broken into categories that matter:</p>
-
-<ol class="cf-timeline">
-  <li><b>Around 7.8 million current postpaid customers</b>, with names, dates of birth, Social Security numbers and driver's licence or identification numbers.</li>
-  <li><b>Around 40 million former and prospective customers</b>: people who had applied for credit with T-Mobile, whether or not they ever became customers, with the same categories of data.</li>
-  <li><b>Around 850,000 prepaid customers</b>, with names, phone numbers and account PINs.</li>
-</ol>
-
-<p>The middle group is the one worth pausing on. If you walked into a store in 2015, asked about a contract, had your credit checked and then walked out, you were in this breach. You had no relationship with the company, no account to log into, and no particular reason to be watching for a notification.</p>
-
-<div class="callout">
-  <p><strong>The retention question.</strong> Nothing about processing a credit application in 2015 requires holding the applicant's Social Security number in 2021. Data that is kept because deleting it was never anyone's job is the most common form of unnecessary exposure in this archive, and it is the one that costs nothing to fix except the discipline of deciding when records expire.</p>
-</div>
-
-<h2>The SIM-swap angle</h2>
-
-<p>The account PINs exposed for prepaid customers deserve their own note, because they sit at the centre of a specific and damaging fraud.</p>
-
-<p>A SIM swap works like this: the attacker contacts the carrier posing as the customer, passes whatever verification the carrier uses, and has the phone number moved to a SIM they control. From that moment, every SMS verification code goes to them. Bank accounts, email accounts and cryptocurrency exchanges that rely on SMS as a second factor fall in sequence.</p>
-
-<p>The account PIN is the control designed to stop exactly that. Leaking PINs alongside names and phone numbers hands over both the target and the key, which is why those customers were forced through a reset immediately.</p>
-
-<h2>The pattern, which is the real story</h2>
-
-<p>T-Mobile disclosed security incidents in 2018, 2019, 2020, 2021 and again in January 2023, when an API was abused to pull data on 37 million accounts.</p>
-
-<p>That repetition is why the US Federal Communications Commission's September 2024 settlement was structured the way it was: a $31.5 million resolution split evenly between a penalty and a commitment to spend on specific security improvements, zero-trust architecture, phishing-resistant multi-factor authentication, and better data inventory and segmentation.</p>
-
-<p>Regulators tend to treat a first breach as an incident and a fifth as a governance failure. The remedy shifts accordingly, from a fine towards a supervised programme of work with deadlines.</p>
-
-<h2>The timeline</h2>
-
-<ol class="cf-timeline">
-  <li><b>Early August 2021</b>: An internet-exposed router provides a foothold; lateral movement reaches servers holding customer records.</li>
-  <li><b>16 August 2021</b>: T-Mobile confirms unauthorised access.</li>
-  <li><b>Late August 2021</b>: The scope is revised upward repeatedly, past 76 million records; prepaid PINs are reset.</li>
-  <li><b>July 2022</b>: A $350 million class settlement is announced, alongside a commitment to spend $150 million on data security.</li>
-  <li><b>January 2023</b>: A separate incident: an API is abused to obtain data on 37 million accounts.</li>
-  <li><b>September 2024</b>: The FCC settles its investigations into the 2021 and later breaches for $31.5 million, half of it earmarked for security investment.</li>
-</ol>
-
-<h2>What it changed</h2>
-
-<p><strong>Applicant data entered the conversation.</strong> Breach notifications had historically been framed around customers. This case made "and everyone who ever applied" a standard question, and it put retention schedules for credit-check data under regulatory scrutiny.</p>
-
-<p><strong>Carrier security became an FCC enforcement priority.</strong> The 2024 settlement was one of several actions signalling that telecommunications data, which underpins phone-based authentication for everything else, would be regulated as critical rather than commercial.</p>
-
-<p><strong>SMS authentication lost more ground.</strong> Each carrier breach that exposes PINs or enables SIM swaps strengthens the case that a phone number is an identifier, not an authenticator. The move to passkeys and app-based factors is downstream of exactly this.</p>
-
-<h2>If you ever applied to T-Mobile</h2>
-
-<ol class="bx-actions">
-  <li><strong>Freeze your credit files.</strong> Social Security numbers and licence numbers in this breach map directly onto new-account fraud.</li>
-  <li><strong>Set a port-out PIN and account lock with your current carrier</strong>, whoever that is. It is free and it is the single best defence against SIM swapping.</li>
-  <li><strong>Move critical accounts off SMS codes</strong>-<a href="/guides/two-factor-authentication.html">the practical hierarchy of second factors</a>.</li>
-  <li><strong>Check your exposure across the other carrier breaches too.</strong> Anyone who has changed provider a few times is likely to appear in more than one, <a href="/breaches/">the archive tracks them as they are confirmed</a>.</li>
-</ol>
+<h2>Practical lessons for security teams and affected individuals</h2>
+<h3>For security teams: retention, segmentation, and perimeter hygiene</h3>
+<p>The <strong>T-Mobile 76 million breach</strong> demonstrated that retaining personal data indefinitely turns routine business workflows into long-term liabilities. Roughly 40 million of the 76.6 million people exposed in the <strong>T-Mobile data breach 2021</strong> were not active subscribers; they were former customers and prospective applicants whose names, birthdates, Social Security numbers, and driver's license numbers remained on poorly segmented testing and production servers for years after a single wireless inquiry or declined application. Enforcing strict data-minimization and retention schedules—later mandated by the September 2024 <strong>FCC T-Mobile data breach fine</strong> and consent decree—limits how much damage a single intrusion can cause.</p>
+<p>The technical entry point described by the intruder also points to basic perimeter and segmentation failures. In interviews, John Erin Binns said the <strong>John Binns T-Mobile router</strong> compromise began with an exposed GPRS gateway router protected by weak SSH credentials, which he brute-forced to pivot laterally into an East Wenatchee, Washington data center housing Oracle customer and credit-application databases. Under the FCC's $31.5 million enforcement order, T-Mobile committed to migrating to a Zero Trust architecture, isolating customer databases from test environments, and replacing SMS and push multifactor authentication with phishing-resistant hardware authentication for employees.</p>
+<p>Finally, security teams cannot rely on outside tips to discover intrusions or downplay notifications once a breach occurs. T-Mobile disclosed major security incidents in 2018, 2019, and 2020 before 2021, and again in 2022 and 2023. In a January 2025 lawsuit, Washington Attorney General Bob Ferguson alleged that T-Mobile knew about certain vulnerabilities for years without fixing them, lacked adequate monitoring to detect the 2021 intrusion for nearly six months until an anonymous outside source alerted it, and sent brief text-message notices that omitted legally required details such as Social Security number compromises. T-Mobile told <em>SecurityWeek</em> that it disagreed with the state's claims and approach, noting it had transformed its cybersecurity program over the preceding four years.</p>
+<h3>For affected individuals: assuming exposure even without an active account</h3>
+<p>For consumers, the <strong>T-Mobile 76 million breach</strong> proved that you do not need an active service plan to be swept into a carrier's breach. Anyone who underwent a credit check while applying for T-Mobile wireless service—even if the application was declined—had sensitive identity records stored on T-Mobile systems.</p>
+<p>The combination of stolen data fields also heightened the risk of targeted account takeovers. Because prepaid account PINs and phone numbers were stolen alongside Social Security numbers, victims faced an elevated risk of SIM-swapping attacks aimed at hijacking SMS two-factor authentication codes and cryptocurrency accounts.</p>
+<h2>Concrete remediation steps for people whose records were exposed</h2>
+<h3>Lock down credit files and wireless accounts</h3>
+<ul>
+<li><strong>Freeze your credit files:</strong> Because names, dates of birth, Social Security numbers, and driver's license numbers were exposed in the <strong>T-Mobile data breach 2021</strong>, affected individuals were urged to place freezes on their credit files.</li>
+<li><strong>Enable carrier-level port-out locks:</strong> To guard against SIM-swapping attacks targeting phone numbers, SMS two-factor codes, and cryptocurrency accounts, affected individuals were urged to activate carrier-level port-out locks on their wireless accounts.</li>
+<li><strong>Verify and update account PINs:</strong> Because stolen prepaid PINs left accounts vulnerable to unauthorized transfers, T-Mobile forcibly reset prepaid PINs across affected lines; customers should ensure their wireless account PINs are unique and updated.</li>
+</ul>
+<h3>Claim settlement benefits and verify what was exposed</h3>
+<ul>
+<li><strong>Review eligibility under the T-Mobile $350 million settlement:</strong> The <strong>T-Mobile $350 million settlement</strong> in the U.S. District Court for the Western District of Missouri covered a proposed class of more than 76 million U.S. residents. Settlement terms included cash payments of $25 ($100 for California residents), up to $25,000 in reimbursement for documented out-of-pocket losses, and two years of identity-theft protection.</li>
+<li><strong>Do not rely solely on brief text alerts:</strong> Washington's Attorney General alleged that T-Mobile's text-message notifications omitted critical details and failed to tell some affected residents that their Social Security numbers had been compromised. Anyone who applied for T-Mobile service or held an account should review formal breach notices carefully, monitor financial accounts and credit reports for unauthorized activity, and keep records of any out-of-pocket expenses tied to the exposure.</li>
+</ul>

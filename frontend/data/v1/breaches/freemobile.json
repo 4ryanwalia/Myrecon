@@ -1,0 +1,105 @@
+{
+  "api_version": 1,
+  "generated": "2026-12-16",
+  "documentation": "https://www.myrecon.xyz/developers.html",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": {
+    "required": true,
+    "source": "Have I Been Pwned",
+    "source_url": "https://haveibeenpwned.com/",
+    "distributor": "MyRecon",
+    "distributor_url": "https://www.myrecon.xyz",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+  },
+  "breach": {
+    "name": "FreeMobile",
+    "title": "Free",
+    "slug": "freemobile",
+    "url": "https://www.myrecon.xyz/breaches/freemobile.html",
+    "domain": "free.fr",
+    "breach_date": "2024-10-17",
+    "added_date": "2025-05-27T07:03:21Z",
+    "accounts": 13926173,
+    "data_classes": [
+      "Bank account numbers",
+      "Dates of birth",
+      "Genders",
+      "Names",
+      "Phone numbers",
+      "Physical addresses"
+    ],
+    "verified": true,
+    "sensitive": false,
+    "stealer_log": false,
+    "logo": "https://logos.haveibeenpwned.com/FreeMobile.png",
+    "severity": 73,
+    "band": "Severe",
+    "data_provider": null,
+    "summary": "In October 2024, French ISP \"Free\" suffered a data breach which was subsequently posted for sale and later, leaked publicly. The data included 14M unique email addresses along with names, physical addresses, phone numbers, genders, dates of birth and for many records, IBAN bank account numbers. Free advised that the numbers were \"not enough to make a direct debit from a bank\".",
+    "story": {
+      "background": [
+        "In October 2024, French ISP \"Free\" suffered a data breach which was subsequently posted for sale and later, leaked publicly. The data included 14M unique email addresses along with names, physical addresses, phone numbers, genders, dates of birth and for many records, IBAN bank account numbers. Free advised that the numbers were \"not enough to make a direct debit from a bank\"."
+      ],
+      "how": [
+        "The published account does not explain the exact way the data was obtained."
+      ],
+      "motive": [
+        "In October 2024, French ISP \"Free\" suffered a data breach which was subsequently posted for sale and later, leaked publicly."
+      ],
+      "outcome": [
+        "Have I Been Pwned lists 13,926,173 email addresses in this breach record. An address total measures the source record's coverage.",
+        "The reported exposed data includes Bank account numbers, Dates of birth, Genders, Names, Phone numbers, Physical addresses."
+      ],
+      "editorial": [
+        "What happened: In October 2024, major French telecom and ISP Free and its mobile subsidiary Free Mobile (free.fr) suffered one of France's largest consumer telecom breaches.",
+        "A hacker using the alias drussellx offered data for roughly 19 million customer accounts for auction before leaking it publicly, while France's CNIL regulator later established that records across nearly 24 million subscriber contracts (including former customers) had been accessed.",
+        "When Have I Been Pwned (HIBP) indexed the breach on 27 May 2025 (with a breach date of 17 October 2024), it verified 13,926,173 unique email addresses alongside names, dates of birth, genders, phone numbers, physical addresses, and IBAN bank account numbers for roughly 5 million subscribers. Passwords, payment cards, SMS messages, emails, and voicemails were not compromised.",
+        "How it happened (technical root cause): According to CNIL's formal enforcement investigation, the attacker infiltrated Free's internal subscriber management tool between late September and October 2024 using compromised remote-access employee VPN credentials.",
+        "CNIL cited Free and Free Mobile under GDPR Article 32 for weak authentication procedures on employee remote-access VPNs and ineffective detection of abnormal system activity, allowing the intrusion to go unnoticed until the attacker contacted the company. CNIL also cited Free Mobile under Article 5(1)(e) for retaining former subscriber records longer than necessary.",
+        "Why it happened (motive and threat actor context): Threat actor drussellx sought direct financial gain through cybercrime forum auctioning and extortion. Although Free publicly noted an IBAN alone is insufficient to authorize direct bank debits without a signed mandate, pairing IBANs with names, dates of birth, phone numbers, and street addresses creates high-trust inputs for SEPA mandate fraud and banking phishing.",
+        "What happened next (timeline and remediation): Free confirmed the breach in October 2024, filed police complaints, and notified subscribers, though CNIL later fined Free Mobile 27 million EUR and parent Free 15 million EUR (42 million EUR total) in January 2026 after more than 2,500 user complaints, citing security, retention, and generic Article 34 notification failings (specifically noting the initial emails omitted clear guidance on IBAN exposure risks).",
+        "CNIL also ordered technical security and data-retention remediation under threat of daily penalty payments, while Free announced plans to appeal the fine before the Conseil d'Etat and advised subscribers to monitor bank statements for unauthorized SEPA debits."
+      ]
+    },
+    "check_targets": [
+      {
+        "name": "FreeMobile",
+        "breach_date": "2024-10-17"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Bank account numbers",
+        "why": "Enables direct-debit fraud and gives a caller the detail needed to sound like the bank."
+      },
+      {
+        "name": "Physical addresses",
+        "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
+      },
+      {
+        "name": "Phone numbers",
+        "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+      },
+      {
+        "name": "Dates of birth",
+        "why": "One of the three things call centres ask to verify identity, and it never changes."
+      },
+      {
+        "name": "Names",
+        "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+      },
+      {
+        "name": "Genders",
+        "why": "Small on its own; useful to anyone assembling a fuller profile."
+      }
+    ],
+    "actions": [
+      "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+      "Check statements for the months after the breach date and ask your bank for a replacement card if the number was full.",
+      "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
+      "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+    ],
+    "scale_line": "The address count is about 52% of the population of Australia."
+  }
+}

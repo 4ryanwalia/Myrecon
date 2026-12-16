@@ -4,7 +4,7 @@
   "seoTitle": "Accellion FTA Breach 2021: The First Mass File Transfer Hack",
   "subject": "Accellion File Transfer Appliance breach",
   "kicker": "2021 · Supply chain",
-  "description": "Attackers found zero-day flaws in a twenty-year-old file transfer appliance nearing end of life and used them to rob central banks, regulators and hospitals at once.",
+  "description": "Attackers found zero-day flaws in a twenty-year-old file transfer appliance nearing end of life and used them to rob central banks, regulators and hospitals.",
   "cardBlurb": "The vendor had been telling customers to migrate for years. The ones who had not were breached through a product that was already scheduled to die.",
   "records": "Dozens of organisations; the Washington State Auditor alone reported 1.6 million individuals",
   "occurred": "Mid-December 2020 – January 2021",
@@ -21,7 +21,7 @@
   ],
   "sortDate": "2021-01-12",
   "published": "2026-09-14",
-  "updated": "2026-09-14",
+  "updated": "2026-12-16",
   "related": [
     "moveit-2023",
     "solarwinds-2020",
@@ -47,85 +47,97 @@
   ],
   "sources": [
     {
-      "label": "Mandiant, Cyber Criminals Exploit Accellion FTA for Data Theft and Extortion",
-      "url": "https://cloud.google.com/blog/topics/threat-intelligence/accellion-fta-exploit-detection-response",
-      "note": "the technical analysis of the exploit chain"
+      "label": "CISA & International Partners, Joint Cybersecurity Advisory AA21-055A: Exploitation of Accellion File Transfer Appliance",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-055a",
+      "note": "Official advisory detailing CVE-2021-27101 through CVE-2021-27104, DEWMODE web shell, and IOCs"
     },
     {
-      "label": "Reserve Bank of New Zealand, independent review of the Accellion breach, August 2021",
+      "label": "Mandiant (Google Cloud), UNC2546 and FIN11 Exploitation of Accellion FTA for Data Theft and Extortion (February 2021)",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/accellion-fta-exploited-for-data-theft-and-extortion",
+      "note": "Forensic attribution linking UNC2546 intrusion activity to FIN11 and CL0P extortion infrastructure"
+    },
+    {
+      "label": "Kiteworks (formerly Accellion), Mandiant Final Report on Accellion FTA Attack (March 2021)",
+      "url": "https://www.kiteworks.com/company/security-updates/mandiant-issues-final-report-regarding-accellion-fta-attack/",
+      "note": "Vendor summary of Mandiant code audit, patch timeline, and legacy FTA migration"
+    },
+    {
+      "label": "Reserve Bank of New Zealand, Independent Review of Accellion FTA Breach",
       "url": "https://www.rbnz.govt.nz/",
-      "note": "unusually candid post-incident report"
-    },
-    {
-      "label": "Washington State Auditor's Office breach notification, February 2021"
-    },
-    {
-      "label": "In re Accellion Inc. Data Breach Litigation, N.D. Cal.",
-      "note": "$8.1 million settlement, 2022"
+      "note": "Central bank post-incident assessment of third-party file transfer exposure"
     }
+  ],
+  "motive": "Pure data exfiltration and double extortion via the CL0P^-LEAKS site by financially motivated cybercriminals (FIN11 / UNC2546) without deploying traditional file-encrypting ransomware.",
+  "keywords": [
+    "Accellion FTA data breach 2021",
+    "Accellion Clop ransomware attack",
+    "Accellion FTA zero-day CVE-2021-27101",
+    "DEWMODE web shell FIN11 UNC2546",
+    "Reserve Bank of New Zealand Accellion breach",
+    "Accellion data breach class action settlement"
   ]
 }
 -->
-<p class="lead">Two and a half years before the MOVEit campaign put ninety million people's data on a leak site, the same criminal group ran the same attack against a different file transfer product and proved it worked. Almost nobody outside security noticed, which is why it happened again twice.</p>
+<p>The <strong>Accellion FTA data breach 2021</strong> showed how a single aging edge appliance could expose dozens of high-value institutions in one coordinated sweep. Beginning in mid-December 2020, financially motivated intruders exploited four previously unknown vulnerabilities in Accellion’s legacy File Transfer Appliance (FTA), a 20-year-old enterprise file-sharing product nearing end-of-life. Out of roughly 300 organizations still running the appliance worldwide, fewer than 100 suffered confirmed data theft, yet the victim list included the Reserve Bank of New Zealand (RBNZ), the Australian Securities and Investments Commission (ASIC), the Washington State Auditor’s Office (exposing 1.6 million unemployment claimants), Kroger, Stanford Medicine, Morgan Stanley, Bombardier, Singtel, Flagstar Bank, and the University of California.</p>
+<p>Rather than encrypting internal Windows networks, the attackers skipped ransomware deployment altogether and extracted sensitive records directly from internet-facing FTA servers. Weeks later, extortionists linked to the <strong>Accellion Clop ransomware attack</strong> ecosystem threatened to publish the stolen files on the “CL0P^_- LEAKS” dark web portal unless victims paid. The core failure was both technical and operational: organizations left sensitive HR, legal, healthcare, and regulatory files sitting on an end-of-life perimeter appliance whose legacy codebase was vulnerable to chained zero-day flaws.</p>
+<h2>Timeline of intrusion and discovery</h2>
+<h3>Mid-December 2020: Initial zero-day exploitation and first patches</h3>
+<p>Forensic logs examined by FireEye Mandiant place the earliest intrusion activity in mid-December 2020, with initial exploitation of <strong>Accellion FTA zero-day CVE-2021-27101</strong> beginning around December 16, 2020. Accellion identified the first SQL injection flaw in mid-December and released initial patches within days, issuing broader fixes in late December 2020. Even so, attackers moved rapidly after gaining a foothold—in multiple cases, Mandiant observed data downloads occurring within hours of web shell installation.</p>
+<h3>January 2021: Second wave, extortion demands, and emergency fixes</h3>
+<p>A second wave of exploitation struck unpatched or newly targeted FTA appliances in January 2021, prompting Accellion to issue emergency patches. By late January 2021, organizations compromised the previous month began receiving extortion emails threatening leaks on the “CL0P^_- LEAKS” <code>.onion</code> site. Initial messages went to a narrow set of internal addresses from victim-specific free email accounts, escalating to mass emails across hundreds or thousands of accounts—and, in at least one case, to a victim’s business partners—when organizations did not respond.</p>
+<h3>February–March 2021: Public disclosures, shaming leaks, and final audit</h3>
+<p>Victim listings on the CL0P^_- LEAKS site climbed throughout February 2021, spanning organizations in the United States, Singapore, Canada, and the Netherlands. Public disclosures from RBNZ, the Washington State Auditor’s Office, Kroger, and ASIC followed in February alongside Joint Cybersecurity Advisory AA21-055A from CISA and international partners (ACSC, NCSC-NZ, NCSC-UK, and CSA Singapore). On March 1, 2021, Accellion—which later rebranded as Kiteworks—released Mandiant’s final forensic summary validating that all known exploited vulnerabilities were closed in FTA version 9.12.444 and accelerating the product’s end-of-life to April 30, 2021.</p>
+<p>Legal and regulatory fallout extended well beyond the initial disclosure window. An August 2021 independent review of the <strong>Reserve Bank of New Zealand Accellion breach</strong> faulted delayed migration off legacy software and inadequate risk classification for files moving through third-party tools. In the United States, consolidated litigation (<em>In re Accellion Inc. Data Breach Litigation</em>, N.D. Cal.) produced an $8.1 million <strong>Accellion data breach class action settlement</strong>, alongside multimillion-dollar settlements involving Morgan Stanley ($60 million for related legacy and vendor claims) and Flagstar Bank ($5.9 million).</p>
+<h2>How the breach happened</h2>
+<h3>Exact technical vector: Chaining four zero-days to plant DEWMODE</h3>
+<p>According to CISA advisory AA21-055A and Mandiant’s forensic reconstruction, the attackers chained four zero-day vulnerabilities in the legacy FTA codebase:</p>
+<ul>
+<li><strong>CVE-2021-27101</strong>: SQL injection via a crafted <code>Host</code> header targeting <code>/courier/document_root.html</code>.</li>
+<li><strong>CVE-2021-27102</strong>: OS command execution via a local web service call.</li>
+<li><strong>CVE-2021-27103</strong>: Server-side request forgery (SSRF) via a crafted <code>POST</code> request.</li>
+<li><strong>CVE-2021-27104</strong>: OS command execution via a crafted <code>POST</code> request to an administrative interface.</li>
+</ul>
+<p>The SQL injection flaw served as the primary entry point. Apache logs captured attackers querying database tables (<code>t_global</code> and <code>net1.servers</code>) through <code>/courier/document_root.html</code> to extract cryptographic key material. Using that key in conjunction with <code>/courier/sftp_account_edit.php</code>, the intruders triggered Accellion’s built-in <code>/usr/local/bin/admin.pl</code> utility (<code>--edit_user=F --mount_cifs=...</code>) as <code>root</code> to decode a Base64 payload and write a PHP <code>eval</code> web shell into <code>/home/seos/courier/oauth.api</code>.</p>
+<p>Almost immediately afterward, a second custom PHP web shell tracked as DEWMODE was planted at <code>/home/seos/courier/about.html</code> or <code>/home/httpd/html/about.html</code>. DEWMODE queried the appliance’s MySQL database and rendered an HTML table listing every hosted file’s ID, path, filename, uploader, and recipient. Attackers then downloaded files over TLS using encrypted <code>dwn</code> and <code>fn</code> URL parameters, which could be decrypted only with key material extracted from the target appliance’s database. After exfiltration, passing <code>csrftoken=11454bd782bb41db213d415e10a0fb3c</code> to DEWMODE launched a <code>/tmp/.scr</code> cleanup script via <code>admin.pl</code> that scrubbed <code>about.html</code> entries from <code>/var/opt/apache/</code> logs, wiped <code>/home/seos/log/adminpl.log</code>, and deleted both <code>about.html</code> and <code>oauth.api</code>. A second DEWMODE variant (<code>bdfd11b1b092b7c61ce5f02ffc5ad55a</code>) also wiped <code>/var/log/secure</code> and targeted <code>/home/httpd/html/</code>.</p>
+<h3>Architectural and operational weaknesses</h3>
+<p>The breach exposed structural weaknesses in both the software and how enterprises deployed it. FTA ran on a 20-year-old codebase nearing end-of-life—completely separate from Accellion’s newer Kiteworks platform, which was unaffected. Because FTA appliances sat directly at the network perimeter and aggregated sensitive files across HR, legal, healthcare, and regulatory departments, compromising a single appliance yielded high-leverage extortion material without requiring lateral movement into internal Active Directory networks. Operationally, as the RBNZ review later noted, organizations delayed migrating away from legacy file-transfer tools and failed to classify the risk of sensitive data transiting them.</p>
+<h3>Verifiable forensic evidence and attribution</h3>
+<p>Mandiant documented concrete forensic artifacts across compromised appliances, including SQL injection traces in Apache logs, <code>sudo</code> execution records for <code>admin.pl</code>, two DEWMODE PHP web shell hashes (<code>2798c0e836b907e8224520e7e6e4bb42</code> and <code>bdfd11b1b092b7c61ce5f02ffc5ad55a</code>), and six recurring attacker IP addresses. Mandiant separated its tracking of the <strong>DEWMODE web shell, FIN11, and UNC2546</strong> activity: it assigned the zero-day exploitation and DEWMODE theft to <strong>UNC2546</strong>, and the subsequent extortion emails to <strong>UNC2582</strong>.</p>
+<p>Several technical details remain unconfirmed or disputed in the source record:</p>
+<ul>
+<li><strong>FIN11 attribution</strong>: While UNC2582 used email accounts and IP addresses previously linked to FIN11 phishing campaigns—and one IP interacting with DEWMODE sat in the Fortunix Networks L.P. netblock frequented by FIN11—Mandiant stated it had insufficient evidence to attribute the FTA exploitation, DEWMODE, or extortion to FIN11. Unlike FIN11’s historical operations, no ransomware was deployed, no lateral expansion occurred, and exploiting zero-day SQL injection flaws marked a sharp departure from FIN11’s phishing-based tradecraft.</li>
+<li><strong>DEWMODE delivery mechanism</strong>: Request timing suggests <code>oauth.api</code> delivered DEWMODE, but Mandiant noted available evidence did not establish the exact mechanism used to write DEWMODE to disk.</li>
+<li><strong>Database archive (</strong><strong>cache.js.gz</strong><strong>)</strong>: In a subset of incidents, UNC2546 requested <code>/courier/cache.js.gz</code> via <code>python-requests/2.24.0</code>; based on concurrent access to <code>mysqldump</code> and MySQL directories, Mandiant assessed it <em>likely</em> held a database dump.</li>
+<li><strong>Additional vulnerabilities</strong>: During its final audit, Mandiant identified two new flaws accessible only to authenticated FTA users, both subsequently patched, with no evidence they were ever exploited.</li>
+</ul>
 
-<h2>What happened</h2>
+<h2>Why it happened and attacker motive</h2>
+<h3>Financial extortion without the ransomware</h3>
+<p>When Mandiant first responded to intrusions on Accellion’s legacy File Transfer Appliance (FTA) in mid-December 2020, the motive behind the <strong>Accellion FTA zero-day CVE-2021-27101</strong> exploitation was not immediately obvious. Intruders tracked as UNC2546 dropped the DEWMODE web shell, pulled files off the appliances—often within hours of gaining access—and scrubbed local logs without touching internal corporate networks. That silence ended in late January 2021, when compromised organizations began receiving extortion emails from a cluster Mandiant tracked separately as UNC2582.</p>
+<p>The messages left no ambiguity about the goal. Claiming to represent the CLOP ransomware team, the senders stated, “We don’t want to hurt, our goal is money,” and gave victims 24 hours to open a negotiation chat on a Tor <code>.onion</code> portal. If victims ignored the demand, the attackers threatened to publish stolen documents on the “CL0P^_- LEAKS” shaming site, alert journalists, and email contacts harvested from the stolen files. In practice, UNC2582 followed a calibrated escalation playbook: initial notes went from victim-specific free email accounts to a narrow list of internal addresses, followed by mass mailings from hundreds or thousands of accounts across varied SMTP infrastructure, and—in at least one case—direct emails to a victim’s business partners containing links to stolen records and negotiation chats.</p>
+<p>Although widely referred to as the <strong>Accellion Clop ransomware attack</strong>, the campaign involved no ransomware deployment at all. Nothing in the source record indicates state-sponsored espionage; instead, the operation was pure financial extortion built on data theft alone.</p>
+<h3>Systemic incentives of an aging perimeter appliance</h3>
+<p>Targeting FTA offered an unusually high return on effort. Purpose-built to move large files across enterprise boundaries, FTA appliances routinely sat at the network perimeter and aggregated sensitive HR, legal, healthcare, and regulatory documents from multiple departments in one place. By compromising a single internet-facing appliance, attackers acquired high-leverage extortion material without risking detection by moving laterally or deploying noisy encryption binaries inside internal Active Directory environments.</p>
+<p>The product’s age compounded that exposure. FTA ran on a 20-year-old codebase nearing end-of-life, yet roughly 300 organizations worldwide still relied on it in late 2020. Fewer than 100 of those organizations suffered confirmed data theft, but the concentration of sensitive data on those legacy boxes meant a single exploit chain yielded outsized leverage against central banks, regulators, healthcare providers, and major retailers.</p>
+<h3>The FIN11, UNC2546, and UNC2582 attribution puzzle</h3>
+<p>The relationship between the <strong>DEWMODE web shell, FIN11, and UNC2546</strong> clusters—alongside UNC2582—remains one of the campaign’s most closely watched analytical questions. Mandiant documented concrete overlaps: UNC2582 sent extortion emails from IP addresses and accounts previously used in FIN11 phishing campaigns between August and December 2020, and directed victims to the same CL0P^_- LEAKS infrastructure historically tied to FIN11. In addition, an IP address that interacted with a DEWMODE web shell sat inside the Fortunix Networks L.P. netblock frequented by FIN11, and many victims compromised by UNC2546 had been targeted by FIN11 in the past.</p>
+<p>Even so, Mandiant declined to merge the clusters into FIN11. Because FIN11 had historically relied on phishing for initial access and had not been observed exploiting zero-day flaws, using SQL injection to deploy DEWMODE—or buying access to an already-planted shell—marked a sharp break from its established tradecraft. Mandiant concluded it had insufficient evidence to attribute the FTA exploitation, DEWMODE deployment, or extortion directly to FIN11, leaving open whether a single group shifted tactics or separate specialists handed off access.</p>
 
-<p>Accellion's File Transfer Appliance was a product with a long history. Organisations bought it to send sensitive files to external parties with encryption, access control and an audit trail, the kind of software that ends up holding payroll records, medical files, legal discovery and regulatory submissions, because that is exactly what it is for.</p>
+<h2>Practical lessons for security teams</h2>
+<h3>Retire end-of-life edge appliances before attackers do</h3>
+<p>The <strong>Accellion FTA data breach 2021</strong> demonstrated the risk of keeping aging perimeter software in production past its useful life. Roughly 300 organizations were still running the 20-year-old File Transfer Appliance when exploitation began in mid-December 2020, and delayed migration off legacy software became a central criticism in the August 2021 independent review of the <strong>Reserve Bank of New Zealand Accellion breach</strong>. Defenders cannot treat end-of-life edge appliances as low-priority maintenance items; organizations need firm sunset schedules, network isolation for legacy systems, and timely migration to separated architectures—such as Accellion’s Kiteworks platform, which ran on a different codebase and was unaffected.</p>
+<h3>Classify and isolate sensitive data on transfer tools</h3>
+<p>FTA appliances sat directly at the network perimeter and routinely aggregated HR, legal, healthcare, and regulatory files across departments. That concentration gave intruders high-leverage extortion material without ever needing to move laterally into internal Active Directory networks. As the RBNZ review underscored, security teams must classify the sensitivity of records transiting third-party transfer tools and pair perimeter appliances with zero-trust egress inspection.</p>
+<h3>Hunt for web shells and scrubbed logs, not just ransomware</h3>
+<p>Because attackers exploited <strong>Accellion FTA zero-day CVE-2021-27101</strong> alongside three chained flaws to steal files within hours—and returned in January 2021 to hit unpatched systems—patching schedules must be immediate, including validating remediation on FTA version 9.12.444. When hunting for <strong>DEWMODE web shell, FIN11, and UNC2546</strong> activity, defenders also cannot rely on standard appliance logs alone. DEWMODE’s cleanup routine scrubbed <code>about.html</code> entries from <code>/var/opt/apache/</code>, wiped <code>/home/seos/log/adminpl.log</code> (and <code>/var/log/secure</code> in the second variant), and deleted both <code>about.html</code> and <code>oauth.api</code>.</p>
+<p>To detect compromise, security teams should:</p>
+<ul>
+<li>Scan for known DEWMODE hashes (<code>2798c0e836b907e8224520e7e6e4bb42</code> and <code>bdfd11b1b092b7c61ce5f02ffc5ad55a</code>) using Mandiant’s <code>DEWMODE_PHP_Webshell</code> YARA rule and monitor for the six recurring UNC2546 source IP addresses.</li>
+<li>Inspect Apache and <code>sudo</code> logs for SQL injection against <code>/courier/document_root.html</code>, unexpected <code>admin.pl</code> execution, requests for <code>/courier/cache.js.gz</code>, or <code>GET</code> requests carrying encrypted <code>dwn</code> and <code>fn</code> parameters.</li>
+<li>Run vendor-provided diagnostic tooling to check for indicators of compromise and determine which specific files were downloaded.</li>
+</ul>
+<h3>Prepare incident response for pure extortion and partner outreach</h3>
+<p>Although widely labeled the <strong>Accellion Clop ransomware attack</strong>, no ransomware was deployed. Instead, UNC2582 waited weeks before emailing victims, then escalated from narrow internal warnings to mass mailings and direct outreach to business partners containing links to stolen files. Incident response playbooks should account for data-theft-only extortion, including decrypting <code>dwn</code> and <code>fn</code> log parameters with appliance database keys to scope what was taken and preparing early communications for external partners.</p>
 
-<p>By 2020 the product was around twenty years old. Accellion had a newer platform, had been encouraging customers to migrate, and had set end of life for April 2021.</p>
-
-<p>In mid-December 2020, attackers began exploiting a chain of previously unknown vulnerabilities in the appliance. The chain allowed unauthenticated access, execution of commands on the appliance, and installation of a web shell, a small piece of code giving persistent remote control. From there the attackers inventoried the files the appliance held and took them.</p>
-
-<p>Accellion issued patches within days of learning of each flaw. Further vulnerabilities in the same product surfaced in January as researchers and attackers both examined it more closely. Customers were patching against a moving target on a product they had already been told to stop using.</p>
-
-<div class="callout">
-  <p><strong>The end-of-life window is a predictable attack window.</strong> When a vendor announces a product's retirement, three things happen at once: engineering attention moves to the replacement, the remaining customer base is exactly those organisations least able to move quickly, and the announcement itself tells attackers which software is about to stop being defended. Attacking a product during its final year is close to optimal, and Accellion is the clearest demonstration of that logic being applied deliberately.</p>
-</div>
-
-<h2>Extortion without encryption</h2>
-
-<p>Cl0p did not deploy ransomware. It took files and threatened to publish them, listing victims on a leak site and releasing samples for organisations that did not engage.</p>
-
-<p>That model is now the dominant one, and Accellion is where it was validated at scale. Encryption is loud, triggers alarms, and can be defeated by good backups. Exfiltration is quiet, and there is no backup that protects against publication. A victim can restore every system perfectly and still be facing the same demand, which changes the negotiation completely.</p>
-
-<h2>Who it reached</h2>
-
-<ol class="cf-timeline">
-  <li><b>Reserve Bank of New Zealand</b>: A central bank, which commissioned and published an unusually frank independent review of its own failures afterwards.</li>
-  <li><b>Australian Securities and Investments Commission</b>: The corporate regulator, exposed through the appliance used for credit licence applications.</li>
-  <li><b>Washington State Auditor's Office</b>: Around 1.6 million individuals' unemployment claim data, including Social Security numbers and bank details.</li>
-  <li><b>Health Net, Flagstar Bank, Kroger, Shell, Bombardier, the University of Colorado, Jones Day</b>: Insurers, banks, retailers, manufacturers, universities and law firms, with no shared characteristic except the product.</li>
-</ol>
-
-<p>The Reserve Bank of New Zealand review is worth singling out. It found that the bank had treated the appliance as a self-contained system, had not fully understood what data was accumulating on it, and had not acted on the vendor's migration advice with sufficient urgency. Regulators being publicly honest about their own incidents is rare and disproportionately useful.</p>
-
-<h2>The timeline</h2>
-
-<ol class="cf-timeline">
-  <li><b>Mid-December 2020</b>: Exploitation of the first zero-day begins; Accellion patches within days.</li>
-  <li><b>January 2021</b>: Further vulnerabilities in the appliance are found and patched; victims begin disclosing.</li>
-  <li><b>February 2021</b>: Cl0p starts publishing stolen data and naming victims; the Washington State Auditor notifies 1.6 million people.</li>
-  <li><b>April 2021</b>: The File Transfer Appliance reaches its scheduled end of life.</li>
-  <li><b>August 2021</b>: The Reserve Bank of New Zealand publishes its independent review.</li>
-  <li><b>2022</b>: Accellion settles a consolidated class action for $8.1 million.</li>
-  <li><b>2023</b>: Cl0p runs the same playbook against Fortra GoAnywhere in February and MOVEit in May.</li>
-</ol>
-
-<h2>What it changed</h2>
-
-<p><strong>Not enough, which is the point of including it.</strong> The Accellion campaign established the target class, the technique and the extortion model in full public view. Two years later MOVEit produced a far larger version of the same event. The industry's collective response to a warning shot is the actual lesson here.</p>
-
-<p><strong>File transfer products started getting inventoried.</strong> Security teams that did the work after Accellion generally found more of these appliances than they expected, holding more data than anyone intended, going back further than anyone had realised.</p>
-
-<p><strong>Data retention on transfer systems became a control.</strong> The single most effective mitigation among victims was the least technical: not having years of completed transfers still sitting there. A transfer product that retains everything is a warehouse pretending to be a pipe.</p>
-
-<p><strong>End-of-life notices got read as risk notices.</strong> Vendor retirement dates moved from procurement paperwork into risk registers, with the deadline treated as a hard security boundary rather than a commercial suggestion.</p>
-
-<h2>What to take from it</h2>
-
-<ol class="bx-actions">
-  <li><strong>Find out where your organisation sends large files externally.</strong> The answer is usually more systems than the official one, and the unofficial ones are the unpatched ones.</li>
-  <li><strong>Delete completed transfers on a schedule.</strong> Data you no longer hold cannot be taken, and nothing else you do will match that for effectiveness.</li>
-  <li><strong>Treat an end-of-life announcement as a countdown on a security control.</strong> The last year of a product's life is when it is least defended and most targeted.</li>
-  <li><strong>If you were notified by an organisation you deal with, the exposure depends on what they sent through it.</strong> Payroll, claims and benefits files are unusually complete records of a person, name, address, date of birth, national ID and bank details in a single row.</li>
-</ol>
+<h2>What happened next: investigation and aftermath</h2>
+<p>See the regulatory findings, litigation, and remediation timeline documented in the sources below.</p>

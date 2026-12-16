@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -52,7 +52,15 @@
           "Have I Been Pwned lists 269,727 email addresses in this breach record. An address total measures the source record's coverage.",
           "The reported exposed data includes Dates of birth, Email addresses, Geographic locations, Passwords, Purchases, Social media profiles, Usernames."
         ],
-        "editorial": []
+        "editorial": [
+          "What happened: On 11 December 2026, British esports organization Fnatic (fnatic.com) confirmed that it had suffered a data breach exposing personal information from fan and user accounts spanning 2021 through December 2026. An extortion group calling itself The Cabal claimed responsibility and published a 149.5 MB archive containing more than 305,000 user account rows (including historical and deleted accounts).",
+          "Just one day later, on 12 December 2026, Have I Been Pwned (HIBP) indexed 269,727 unique email addresses across seven data classes: dates of birth, email addresses, geographic locations (countries), passwords (hashed passwords for a subset of accounts), membership purchases, linked social media profiles, and usernames.",
+          "How it happened (technical root cause): In its official public statement on X, Fnatic attributed the breach to a sophisticated, AI-assisted cyber attack impacting multiple online services.",
+          "Beyond stating that it secured its systems and patched the underlying vulnerabilities, Fnatic did not publish a technical post-mortem identifying the exact application bug, API endpoint, or credential vector exploited by the attackers' automated tools, nor did public disclosures specify the password hashing algorithm used.",
+          "Why it happened (motive and threat actor context): The Cabal, the same extortion group linked to the December 2026 DoorDash claim, targeted recognizable consumer and gaming platforms for extortion leverage and leak-site notoriety, releasing the 149.5 MB archive publicly. Pairing esports usernames, linked social media accounts, birth dates, purchase histories, and hashed passwords creates risks for account takeover via credential stuffing and targeted gaming/merchandise phishing.",
+          "What happened next (timeline and remediation): Fnatic confirmed the breach on 11 December 2026, reported the incident to relevant data protection authorities, patched affected services, and urged users to reset passwords on Fnatic and any platforms where credentials were reused. HIBP ingested all 269,727 unique email addresses on 12 December 2026.",
+          "Because the 149.5 MB archive spanned active, historical, and deleted fan accounts dating back to 2021 and linked esports usernames to birth dates, countries, purchase histories, and social media profiles, security advisories urged gamers to enable app-based two-factor authentication across connected Discord, Steam, Twitch, and social accounts, audit and rotate reused passwords immediately with a password manager, and treat fake merchandise or tournament prize messages as targeted phishing."
+        ]
       },
       "check_targets": [
         {
@@ -130,7 +138,16 @@
           "Have I Been Pwned lists 330,428 email addresses in this breach record. An address total measures the source record's coverage.",
           "The reported exposed data includes Display names, Email addresses, Usernames."
         ],
-        "editorial": []
+        "editorial": [
+          "What happened: In early December 2026, just days after the bf.st incarnation of BreachForums leaked, a rival cybercrime forum published a database dump from the competing breached.st incarnation of BreachForums.",
+          "Have I Been Pwned (HIBP) indexed the dataset on 10 December 2026 with a breach date of 3 December 2026, verifying 330,428 unique email addresses alongside usernames and display names, with account creation timestamps running through early December 2026. Unlike the 711,462-email bf.st leak, the breached.st dump did not contain Argon2 or other password hashes, forum post bodies, private messages, phone numbers, or financial details.",
+          "Even so, it directly linked clear-text email addresses to forum usernames and display names. How it happened (technical root cause): Neither the breached.st administrators nor the rival forum that published the dump disclosed the exact vulnerability, server misconfiguration, or insider leak used to extract the user table.",
+          "The presence of account creation timestamps extending right into early December 2026 indicates a fresh extraction immediately preceding public distribution rather than a stale archival backup. Why it happened (motive and threat actor context): The dump occurred amidst an active turf war between rival factions fighting over the BreachForums brand following the 1 December 2026 leak of bf.st by breached.st administrator diencracked.",
+          "Publishing the breached.st membership list served as retaliatory disruption and public unmasking. Because many cybercriminal actors, forum visitors, and threat researchers register with identifiable or reused email addresses, pairing handles with email addresses enables doxxing, extortion threats, and law enforcement attribution.",
+          "What happened next (timeline and remediation): After circulating on a rival forum in early December 2026, HIBP loaded all 330,428 unique email addresses on 10 December 2026. According to GBlock's reporting on HIBP's metrics, a substantial share of the exposed email addresses had already appeared in prior unrelated data breaches, highlighting widespread credential and email reuse among forum registrants.",
+          "Security analysts noted that even without password hashes in this release, pairing clear-text email addresses with usernames and display names exposes users to targeted phishing, doxxing, and extortion threats referencing forum activity, as well as automated credential-stuffing checks against older breached password corpora.",
+          "Affected individuals who reused passwords linked to that email address should rotate them, enable multi-factor authentication, and audit any overlapping older breaches flagged by HIBP."
+        ]
       },
       "check_targets": [
         {
@@ -193,7 +210,15 @@
           "Have I Been Pwned lists 273,905,108 email addresses in this breach record. An address total measures the source record's coverage.",
           "The reported exposed data includes Email addresses, Names, Phone numbers, Physical addresses."
         ],
-        "editorial": []
+        "editorial": [
+          "What happened: In November 2026, U.S. food and local delivery platform DoorDash (doordash.com) uncovered a major intrusion that exposed consumer and driver (Dasher) contact records. DoorDash disclosed on 3 December 2026 that unauthorized actors probed and accessed systems between 22 October and 25 November 2026. A threat group calling itself The Cabal claimed responsibility, publishing a 6.9-million-row consumer sample from a claimed 300M+ row corpus.",
+          "On 7 December 2026, Have I Been Pwned (HIBP) indexed 273,905,108 unique email addresses allegedly obtained in the incident across four data classes: email addresses, names, phone numbers, and physical delivery addresses.",
+          "DoorDash's Dasher advisory also noted exposure of delivery statistics, initial delivery dates, and referral bonus details for a smaller group of drivers, while stressing that passwords, payment cards, full bank account numbers, and government IDs were not accessed. This incident is distinct from DoorDash's separate October 2025 social-engineering breach.",
+          "How it happened (technical root cause): DoorDash explicitly attributed the intrusion to threat actors leveraging automated AI tools to probe systems, identify vulnerabilities, and navigate internal access between October 22 and November 25. Beyond confirming automated AI-assisted discovery and subsequent patching, DoorDash did not publicly name the specific application flaw, endpoint, or credential exploited.",
+          "Why it happened (motive and threat actor context): The Cabal sought extortion leverage and underground notoriety, releasing a 6.9-million-row consumer sample and claiming a 300M+ row archive. Real-world delivery addresses, drop-off details, order contexts, and Dasher referral metrics equip scammers for fake failed-delivery texts, refund phishing, and driver payout or account-takeover scams.",
+          "What happened next (timeline and remediation): DoorDash shut down the unauthorized access, patched the vulnerable systems, engaged independent cybersecurity firms, notified law enforcement, and began directly notifying affected users as required, while also facing preliminary class-action lawsuits. HIBP loaded the 273.91 million unique email addresses on 7 December 2026.",
+          "Security guidance advised both consumers and Dashers to verify which DoorDash incident notice (the October 2025 social-engineering incident versus the October-November 2026 AI-assisted intrusion) applies inside the official app, refuse to share sign-in codes during unsolicited support calls, ignore fake failed-delivery or referral-bonus payout links, rotate any reused passwords elsewhere, and monitor bank and card statements independently for unfamiliar charges."
+        ]
       },
       "check_targets": [
         {
@@ -270,7 +295,15 @@
           "Have I Been Pwned lists 1,683,676 email addresses in this breach record. An address total measures the source record's coverage.",
           "The reported exposed data includes Appointments, Customer feedback, Email addresses, Health insurance information, Names, Personal health data, Phone numbers, Support tickets, Survey results."
         ],
-        "editorial": []
+        "editorial": [
+          "In early December 2026, U.S. outpatient mental and behavioral health provider LifeStance Health suffered a high-profile data extortion incident attributed to the Redwire group. On December 2, 2026, Have I Been Pwned (HIBP) indexed the published dataset with a breach date of December 1, 2026, confirming 1,683,676 unique email addresses belonging to patients and staff.",
+          "The leaked material contained names, email addresses, phone numbers, healthcare provider names, insurance carriers, appointment dates, and hundreds of thousands of survey responses, patient reviews, and customer support tickets, some holding sensitive personal health details. Because the dataset implicates mental healthcare relationships, HIBP flagged LifeStance as a sensitive breach, restricting public lookup searches to verified email owners.",
+          "Regarding how the breach occurred, LifeStance stated in disclosures reported by CyberInsider and Becker's Hospital Review that an unauthorized third party gained access to certain company marketing and patient-engagement data, reportedly linked to a third-party marketing vendor rather than LifeStance's core clinical infrastructure.",
+          "LifeStance emphasized that its core electronic health records (EHR) systems, Social Security numbers, financial account details, and insurance policy numbers were not accessed or compromised, and that clinical operations continued without disruption. However, neither LifeStance nor independent forensic investigators have published a full technical root-cause report detailing the exact credential, API, or vendor vulnerability used to extract the files.",
+          "The motive behind the attack was direct financial extortion using high-pressure psychological leverage. Unlike traditional ransomware gangs that encrypt hospital servers to halt operations, Redwire deployed a pure data-theft extortion model.",
+          "Seeking to force a ransom payment after claiming LifeStance declined to pay, Redwire bypassed the company and sent direct emails to LifeStance patients notifying them of the theft and linking to a dark-web or public leak site hosting the stolen records. Security outlets and HIBP noted that Redwire claimed over 2 million records, compared with HIBP's deduplicated count of roughly 1.68 million unique email addresses.",
+          "Following public exposure, cybersecurity researchers, healthcare IT outlets, and HIBP warned recipients not to click links or download files from the extortion emails, noting the severe risk of secondary phishing, medical fraud, and emotional distress. LifeStance initiated an investigation with external specialists and coordinated legal and regulatory response steps while maintaining clinical care."
+        ]
       },
       "check_targets": [
         {
@@ -358,7 +391,17 @@
           "Have I Been Pwned lists 711,462 email addresses in this breach record. An address total measures the source record's coverage.",
           "The reported exposed data includes Email addresses, Forum posts, Passwords, Private messages, Usernames."
         ],
-        "editorial": []
+        "editorial": [
+          "What happened: On 1 December 2026, a recent incarnation of the cybercrime forum BreachForums operating on the domain bf.st suffered a public leak of its database and forum source code.",
+          "When Have I Been Pwned (HIBP) indexed the dump the following day on 2 December 2026, it identified 711,462 unique email addresses across five data classes: email addresses, forum posts, passwords (stored as Argon2 hashes), private messages, and usernames.",
+          "Analysis by Ransomnews showed the 1.5 GB archive held MyBB forum source code and a MariaDB database containing more than 342,000 registered accounts and 1.3 million posts, with database snapshots dating back to 11 August 2026.",
+          "Critically, HIBP emphasized that the 711,462 email count combined registered forum accounts with third-party email addresses embedded in leaked forum posts, sample dumps, and private messages, meaning many people who never visited BreachForums appeared in the dataset.",
+          "How it happened (technical root cause): Public reporting by SOCRadar and Ransomnews attributed the release to a rival forum administrator operating under the handle diencracked, who leaked both the MyBB source code and the MariaDB backup. However, independent researchers did not confirm the exact technical intrusion path or insider transfer used to acquire the August 11 snapshot before its December 1 public release.",
+          "For registered accounts, passwords were protected using Argon2, a modern memory-hard hashing algorithm resistant to fast GPU cracking unless weak or reused passwords were chosen. Why it happened (motive and threat actor context): The leak stemmed from factional cybercrime rivalry.",
+          "Diencracked, linked to the competing breached.st forum, published the bf.st archive in retaliation against what they labeled a clone forum, aiming to discredit rival operators and expose user OpSec failures. What happened next (timeline and remediation): Within 24 hours of the 1 December 2026 leak, HIBP loaded the 711,462 unique email addresses on 2 December 2026.",
+          "Threat intelligence researchers at SOCRadar analyzed the dump to study forum member OpSec, IP correlation, and credential reuse, while defenders emphasized the sharp difference between registered forum accounts and collateral mentions: an individual whose email appeared only inside a leaked forum post or private message has no evidence from this dump that a password of theirs was exposed, whereas registered members who reused passwords across external services face credential-stuffing and targeted extortion risks and must rotate reused credentials immediately.",
+          "Researchers also cautioned against assuming forum membership solely from an email match."
+        ]
       },
       "check_targets": [
         {
@@ -428,7 +471,17 @@
           "Have I Been Pwned lists 576,724 email addresses in this breach record. An address total measures the source record's coverage.",
           "The reported exposed data includes Email addresses, Names."
         ],
-        "editorial": []
+        "editorial": [
+          "What happened: In November 2026, French-German public cultural broadcaster ARTE (arte.tv) suffered a cyberattack targeting several subsidiary digital platforms operated by ARTE France Developpement and ARTE Education. On 11 November 2026 (the breach date recorded by Have I Been Pwned), user data appeared on a public hacking forum.",
+          "When HIBP indexed the leaked dataset on 2 December 2026, it verified 576,724 unique email addresses, with approximately 20% of entries paired with the account holder's name. In its official 17 November 2026 advisory, ARTE confirmed that its flagship streaming site arte.tv was not affected; instead, the breach hit specialized services including ARTE VOD, Educ'ARTE, ARTE CAMPUS, Mediatheque Numerique, Ma petite mediatheque, and ARTE Distribution.",
+          "Because library and school portals enroll users automatically or via institutional licenses, teachers, students, and public library patrons appeared in the dataset without necessarily holding an ARTE.tv login. ARTE confirmed that neither passwords nor payment or banking details were compromised.",
+          "How it happened (technical root cause): ARTE disclosed that unauthorized access hit systems supporting its subsidiary VOD, educational, and library platforms and engaged external cybersecurity specialists to secure the affected environment. However, neither ARTE nor public reporting disclosed the specific technical entry vector, such as whether an external vendor integration, unpatched web application, or compromised staff account enabled the extraction.",
+          "Why it happened (motive and threat actor context): No named threat actor or ransomware group publicly claimed responsibility for the November 2026 dump, and HIBP lists no confirmed motive for the initial forum publication.",
+          "However, ARTE's follow-up warnings documented rapid monetization via targeted phishing: scammers immediately spun up lookalike domains such as annulation-arteplus.com and annulationplusarte.com to send fraudulent emails urging recipients to cancel a fictitious 29.99 EUR annual ARTE+ subscription and harvest payment card credentials.",
+          "What happened next (timeline and remediation): On 17 November 2026, ARTE published an English and French incident advisory, began individually notifying impacted account holders by email, secured the compromised subsidiary systems, and reported the incident to France's data protection regulator, the CNIL. HIBP added the 576,724 addresses on 2 December 2026 so library and school users could verify exposure independently.",
+          "Because institutional library or school subscriptions such as Educ'ARTE and Mediatheque Numerique can enroll users without requiring an ARTE.tv login, ARTE advised users receiving notifications to verify which subsidiary service they used and to sign in only through official bookmarks or school and library portals rather than clicking email links.",
+          "Although no passwords were exposed in the ARTE dataset, any password reused across unrelated websites should be rotated as a general precaution."
+        ]
       },
       "check_targets": [
         {
@@ -488,7 +541,15 @@
           "Have I Been Pwned lists 137,535 email addresses in this breach record. An address total measures the source record's coverage.",
           "The reported exposed data includes Email addresses, Names, Phone numbers, Physical addresses, Purchases."
         ],
-        "editorial": []
+        "editorial": [
+          "What happened: On 22 November 2026, French sporting goods retailer Decathlon (decathlon.fr) suffered a third-party supply-chain data breach affecting customers' online orders and home deliveries stretching back to 2021. Early on 23 November 2026, a threat actor using the handle 4me1 listed the files on a popular hacking forum, encompassing roughly 163,000 delivery contact entries and over 250,000 order items.",
+          "When Have I Been Pwned (HIBP) indexed the breach on 29 November 2026, it verified 137,535 unique email addresses across five data classes: email addresses, names, phone numbers, physical addresses, and purchases (order and delivery tracking details). Reporting by Anadolu Agency noted that roughly 4,100 records also included customer delivery notes containing building entry or intercom codes.",
+          "Decathlon confirmed that passwords, full payment card numbers, and banking details were untouched. How it happened (technical root cause): Decathlon stated that its internal storefront systems were not compromised; instead, the breach occurred at an unnamed external service provider managing home-delivery data for decathlon.fr.",
+          "Because five years of historical order and delivery instructions (dating back to 2021) remained stored with that vendor, a single external breach exposed a multi-year delivery archive. Neither Decathlon nor the vendor published the specific vulnerability exploited.",
+          "Why it happened (motive and threat actor context): Threat actor 4me1 monetized the stolen retail order tables on a cybercrime forum during the late-November Black Friday shopping period, maximizing urgency for criminal buyers. Real names, home addresses, order items, and phone numbers give scammers high-conversion pretexts for fake redelivery-fee SMS messages, customs payment traps, and courier phishing scams.",
+          "What happened next (timeline and remediation): Decathlon immediately cut off the unauthorized access path upon discovery, confirmed the incident publicly, notified France's data protection regulator (CNIL), and began emailing affected customers directly. HIBP added the 137,535 unique emails on 29 November 2026.",
+          "French cybersecurity advisories warned shoppers who ordered from decathlon.fr between 2021 and November 2026 to ignore SMS or email notices demanding small redelivery fees, verify order statuses exclusively inside their Decathlon account, treat phone callers quoting past purchases or home addresses as unverified, and ask building managers to change gate or intercom codes if static entry instructions had been entered into checkout delivery-note fields (affecting roughly 4,100 leaked records)."
+        ]
       },
       "check_targets": [
         {
@@ -558,7 +619,16 @@
           "Have I Been Pwned lists 355,051 email addresses in this breach record. An address total measures the source record's coverage.",
           "The reported exposed data includes Email addresses."
         ],
-        "editorial": []
+        "editorial": [
+          "What happened: On 6 September 2026, UK education software provider Bromcom (bromcom.com) detected a data breach after school customers reported technical issues accessing its Single Sign-On (SSO) service. The incident exposed 355,051 unique email addresses belonging to staff and pupils across UK schools, alongside SSO registration reference numbers, SSO provider identifiers (such as Microsoft or Google), and registration or last sign-in timestamps.",
+          "Bromcom's official FAQ confirmed that no passwords, authentication tokens, grades, attendance logs, or core Management Information System (MIS) student records were compromised, and the breach did not grant access to Microsoft or Google accounts. How it happened (technical root cause): According to Bromcom's FAQ and reporting by The Register, attackers exploited a legacy SSO registration component inside Bromcom's Communications Server environment.",
+          "Although that older component had been superseded, it remained active because another internal system still depended on it. Because the legacy component handled only SSO registration links rather than storing passwords or live session tokens, the technical blast radius was confined to account metadata rather than core school databases.",
+          "Why it happened (motive and threat actor context): No named cybercrime group claimed responsibility and the attacker's identity remains unknown.",
+          "Security analysts at TechRadar warned that even without passwords, knowing a UK teacher or pupil's school email address, SSO provider (Microsoft or Google), registration timestamp, and real SSO registration reference number equips scammers for highly targeted school-portal credential phishing and fake IT help-desk lures during term time.",
+          "What happened next (timeline and remediation): Bromcom disabled and removed the legacy SSO component, enforced stricter school and account authorization checks, restricted self-service removal functions, and expanded security audit logging. Acting as a data processor under UK GDPR, Bromcom deferred statutory individual notification decisions to the affected schools and multi-academy trusts.",
+          "On 23 November 2026, Have I Been Pwned (HIBP) indexed all 355,051 unique email addresses.",
+          "Because no passwords or authentication tokens leaked, immediate mass password resets were unnecessary for this breach alone; however, UK schools, teachers, and students were advised to verify multi-factor authentication on Microsoft and Google school accounts, navigate directly to school portals rather than email links, and treat unexpected password-expiry or re-verification emails citing SSO reference numbers or registration dates as phishing."
+        ]
       },
       "check_targets": [
         {
@@ -624,7 +694,15 @@
           "Have I Been Pwned lists 724,323 email addresses in this breach record. An address total measures the source record's coverage.",
           "The reported exposed data includes Dates of birth, Driver's licenses, Email addresses, Government issued IDs, IP addresses, Names, Partial credit card data, Passport numbers, Passwords, Payment histories, Physical addresses, Places of birth, Social media profiles, Usernames."
         ],
-        "editorial": []
+        "editorial": [
+          "In November 2026, independent digital music distributor Too Lost (toolost.com), which distributes tracks to major streaming platforms and administers artist royalty payouts, suffered a data breach exposing records for artists, collaborators, and fans. On November 20, 2026, Have I Been Pwned (HIBP) indexed 724,323 unique email addresses with an incident date of November 2, 2026, and updated the entry on December 2, 2026.",
+          "Although not all fields were present in every record, the combined corpus exposed 14 data classes: names, usernames, email addresses, physical addresses, IP addresses, dates and places of birth, social media profiles, bcrypt password hashes, artist payout and payment histories, partial credit card data (card type and last four digits), and, for a subset of KYC-verified users, government-issued IDs including passport, driver's license, and national ID numbers.",
+          "Neither Too Lost nor independent researchers have publicly documented the exact technical vulnerability or credential compromise exploited on November 2, 2026. On authentication protection, Too Lost stored passwords using bcrypt, a strong salted hashing function that resists rapid offline cracking unless passwords are weak or reused.",
+          "However, storing sensitive Know Your Customer (KYC) identity documents and artist payout ledgers alongside everyday web-platform records magnified the downstream exposure when unauthorized extraction occurred. No major named ransomware cartel claimed credit for the November 2026 Too Lost breach, and the identity of the unauthorized party remains unconfirmed.",
+          "Given the presence of royalty payout histories, bank-linked artist accounts, and government ID numbers, analysts noted the data provides high value for identity fraud, account takeover, payout-redirection scams, and targeted phishing impersonating royalty or copyright-strike notices.",
+          "In response, Too Lost stated that its investigation remained ongoing, confirmed it engaged external forensic specialists, took steps to secure affected systems and compromised credentials, and worked with advisors to coordinate notifications and support for impacted individuals. The November incident also renewed community scrutiny following a separate, earlier disclosure regarding historical 2025 web-application unauthorized access.",
+          "Have I Been Pwned indexed the dataset under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/TooLost), giving independent artists and fans visibility into exposure. Security analysts advised affected users to rotate reused passwords, enable MFA, inspect royalty payout routing directly inside toolost.com, place credit freezes if passports or driver's licenses were uploaded for KYC checks, and treat urgent royalty-payout or copyright-strike emails with extreme caution."
+        ]
       },
       "check_targets": [
         {
@@ -736,7 +814,16 @@
           "Have I Been Pwned lists 3,609,421 email addresses in this breach record. An address total measures the source record's coverage.",
           "The reported exposed data includes Academic records, Castes, Email addresses, Genders, Names, Phone numbers."
         ],
-        "editorial": []
+        "editorial": [
+          "What happened: On 14 November 2026, a database containing 22 million records allegedly exfiltrated from Indian education and career-counseling portal Careers360 (careers360.com, operated by Pathfinder Publishing) appeared on a public hacking forum.",
+          "Six days later, on 20 November 2026, Have I Been Pwned (HIBP) verified and indexed 3,609,421 unique email addresses across six sensitive data classes: academic records (entrance exam ranks and marks such as JEE and NEET), castes (reservation categories), email addresses, genders, names, and phone numbers. The 22-million-row count reflects repeated student entries generated across college-predictor and rank-estimator tools.",
+          "Passwords were not present in the leaked archive. How it happened (technical root cause): Careers360 had not released a forensic post-mortem or public confirmation detailing the entry vector by late November 2026, and the forum poster did not disclose how the files were acquired.",
+          "The schema of the exposed tables closely mirrors inputs submitted to Careers360's online rank and college predictor forms, indicating long-term retention of unsegregated student submissions in an accessible backend store, though whether an exposed API, database misconfiguration, or stolen credential enabled bulk extraction remains unconfirmed.",
+          "Why it happened (motive and threat actor context): An unidentified threat actor offered the dataset on a cybercrime forum for financial gain and lead-broker monetization. In India's high-stakes college admissions market, verified student records combining phone numbers, reservation caste categories, and exact entrance exam ranks are prime fuel for unscrupulous coaching lead brokers and fraudulent admission-counseling scams demanding fake seat-booking fees.",
+          "What happened next (timeline and remediation): HIBP loaded the 3.61 million unique addresses on 20 November 2026, followed by Mozilla Monitor and independent threat trackers issuing warnings to students and parents against WhatsApp or phone-based counseling fraud. No public regulatory fine or official vendor post-mortem had been reported by late November 2026.",
+          "Security analysts advised students who entered scores into Careers360 predictor tools to alert parents that callers reciting exact JEE or NEET ranks, phone numbers, or caste categories may be working from this leaked dataset, avoid paying any seat-lock or counseling fee via UPI links or cold calls, verify admissions strictly through official portals such as JoSAA or MCC, and filter unsolicited coaching or scholarship SMS and WhatsApp messages.",
+          "Because passwords were absent from the dump, password resets are unnecessary unless credentials were reused elsewhere."
+        ]
       },
       "check_targets": [
         {

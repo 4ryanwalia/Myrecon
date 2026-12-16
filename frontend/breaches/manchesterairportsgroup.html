@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manchester Airports Group Data Breach: 9M Email Addresses</title>
+  <meta name="description" content="HIBP records the Manchester Airports Group breach on 27 August 2026 and lists 8,849,657 email addresses. Reported data includes browser user agent details,…">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/breaches/manchesterairportsgroup.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Manchester Airports Group Data Breach">
+  <meta property="og:description" content="HIBP records the Manchester Airports Group breach on 27 August 2026 and lists 8,849,657 email addresses. Reported data includes browser user agent details,…">
+  <meta property="og:url" content="https://www.myrecon.xyz/breaches/manchesterairportsgroup.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manchester Airports Group Data Breach">
+  <meta name="twitter:description" content="HIBP records the Manchester Airports Group breach on 27 August 2026 and lists 8,849,657 email addresses. Reported data includes browser user agent details,…">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/breaches.css?v=1a8ae53d15">
+  <link rel="stylesheet" href="/assets/css/breach-story.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Manchester Airports Group Data Breach: 8,849,657 email addresses listed","description":"HIBP records the Manchester Airports Group breach on 27 August 2026 and lists 8,849,657 email addresses. Reported data includes browser user agent details, email addresses, geographic locations.","citation":{"@type":"CreativeWork","name":"Manchester Airports Group entry in Have I Been Pwned","url":"https://haveibeenpwned.com/Breach/ManchesterAirportsGroup"},"author":{"@type":"Organization","name":"MyRecon","url":"https://www.myrecon.xyz/about.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"mainEntityOfPage":"https://www.myrecon.xyz/breaches/manchesterairportsgroup.html","image":"https://logos.haveibeenpwned.com/ManchesterAirportsGroup.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"The Breach Files","item":"https://www.myrecon.xyz/breaches/"},{"@type":"ListItem","position":3,"name":"Manchester Airports Group","item":"https://www.myrecon.xyz/breaches/manchesterairportsgroup.html"}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="MyRecon: The Breach Files" href="https://www.myrecon.xyz/breaches/feed.xml">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+<link rel="stylesheet" href="/assets/css/story-experience.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <article class="article breach-article">
+      <nav class="breadcrumb bx-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/breaches/">The Breach Files</a> <span aria-hidden="true">/</span> <span aria-current="page">Manchester Airports Group</span>
+      </nav>
+
+      <header class="bx-head">
+
+        <div>
+          <span class="kicker">2026 · Data breach</span>
+          <h1>Manchester Airports Group</h1>
+
+          <p class="meta">Incident date in HIBP <time datetime="2026-08-27">27 August 2026</time> · Added to HIBP <time datetime="2026-09-02">2 September 2026</time> · magairports.com</p>
+        </div>
+      </header><section class="story-feature" aria-label="Breach briefing"><div class="story-opening"><span class="story-eyebrow">THE HUMAN IMPACT</span><h2 id="behind-the-reported-breach">Behind the reported breach</h2><p>In August 2026, Manchester Airports Group (MAG) disclosed a data breach impacting their services .</p><a class="story-jump" href="#story">Follow the story <span aria-hidden="true">↓</span></a></div><figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure></section>
+
+      <div class="bx-stats">
+        <div class="bx-stat"><b>8,849,657</b><span>Email addresses in HIBP</span></div>
+        <div class="bx-stat sev-severe"><b>62/100</b><span>Severe severity</span></div>
+        <div class="bx-stat"><b>8</b><span>Types of data</span></div>
+        <div class="bx-stat"><b>Verified</b><span>By HIBP</span></div>
+      </div>
+
+      <p class="lead">HIBP records the Manchester Airports Group breach on 27 August 2026 and lists 8,849,657 email addresses. Reported data includes browser user agent details, email addresses, geographic locations.</p>
+
+      <!-- Above the fold on purpose. Someone arriving from "was my email in
+           the X breach" wants the answer, not a link to it further down. -->
+      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">What happened</a><a href="#how">How</a><a href="#motive">Why</a><a href="#outcome">What happened next</a><a href="#bxEmail">Were you part of it?</a></nav>
+      <!-- Sensitive entries (HIBP IsSensitive: adult sites, political
+           correspondence, health-adjacent data) get no lookup. A form that
+           answers for any typed address would tell a stranger whether someone
+           was on, say, an adult site. HIBP shows these only to a verified owner. -->
+      <form class="bx-check" data-breach-check data-targets="[{&quot;name&quot;:&quot;ManchesterAirportsGroup&quot;,&quot;breach_date&quot;:&quot;2026-08-27&quot;}]">
+        <h2 id="was-your-email-in-this-breach">Was your email in this breach?</h2>
+        <label for="bxEmail">Check your email for Manchester Airports Group</label>
+        <div class="bx-check-row">
+          <input id="bxEmail" type="email" disabled inputmode="email" autocomplete="email"
+                 placeholder="you@example.com" required aria-describedby="bxEmailNote">
+          <button class="btn btn-sm" type="submit" disabled>Check my address</button>
+        </div>
+        <p class="bx-check-note" id="bxEmailNote">Only a result for this incident is shown. On submission, your email is sent through MyRecon to XposedOrNot for a breach lookup. MyRecon does not save this check to your history. Provider coverage can be incomplete.</p>
+        <p class="bx-check-result" role="status" aria-live="polite" hidden></p>
+        <noscript><p>Enable JavaScript to check your email here.</p></noscript>
+      </form>
+
+      <section class="bx-tale" data-story-timeline aria-label="The story of the Manchester Airports Group breach">
+        <span class="bx-byline">The story, in plain words</span>
+<h2 id="story">What happened</h2>
+<h3>Incident overview and timeline</h3>
+<p>On August 27, 2026, Manchester Airports Group (MAG), the United Kingdom's largest airport operator, publicly disclosed that an unauthorized third party had accessed and stolen customer data. The <strong>manchester airports group data breach 2026</strong> affected travelers who used ancillary services across all three of the group's hubs: Manchester, London Stansted, and East Midlands airports. In its official statement issued at 11:48 BST, MAG confirmed that the stolen records came from car park, lounge, and Fast Track bookings, as well as in-airport Wi-Fi registrations.</p>
+<p>The company stated that it immediately contained the risk, engaged specialist advisors, notified relevant authorities, and temporarily suspended its online Manage My Booking service as a precaution. Throughout the incident, MAG emphasized that airport operations continued normally and that passenger safety and aviation security were never compromised.</p>
+<p>Three days later, on August 30, 2026, BleepingComputer reported that a financially motivated data-extortion group called FulcrumSec had claimed responsibility for the <strong>manchester airport fulcrumsec hack</strong>. FulcrumSec, active since 2025, shared sample files with journalists to back up its claim and stated that MAG appeared unwilling to meet its extortion demand. MAG later confirmed that the stolen data sat in a database hosted by a third party and that the attackers had issued a ransom demand. When MAG refused to pay, FulcrumSec published the stolen archive on its leak site on September 3, 2026. One day earlier, on September 2, 2026, the breach notification service Have I Been Pwned (HIBP) had already indexed the leaked dataset.</p>
+<h3>Scale and Have I Been Pwned record context</h3>
+<p>Initial public figures varied slightly depending on whether they came from the airport operator, the extortion group, or breach-tracking databases. A MAG spokesperson told the <em>Manchester Evening News</em> that around 8.7 million customers were affected, noting that only email addresses were exposed for the "vast majority". FulcrumSec similarly claimed its dump covered roughly 8.7 million individuals. When Have I Been Pwned parsed the leaked files, however, it cataloged <strong>8.8 million</strong> affected addresses, specifically indexing 8,849,657 unique email addresses under a breach date of August 27, 2026. That scale makes the <strong>mag data breach 8.8 million</strong> incident the largest known customer data breach affecting a British airport operator.</p>
+<p>Reported file sizes also differed across accounts. FulcrumSec initially told BleepingComputer it had stolen roughly 86 GB of compressed data, including a 21.5 GB Manchester customer export. After publishing the leak, the group said the extracted files totaled roughly 640 GB, while SecurityWeek reported the published uncompressed dataset at roughly 550 GB.</p>
+<p>Inside the archive, FulcrumSec claimed to hold 2,482,763 purchase records, 461,433 SMS messages tied to bookings, car parks, and vehicle registrations, and 108,077 unique UK vehicle registration plates, alongside nearly 200,000 records for upcoming travel during the rest of 2026. While BleepingComputer could not independently verify the full archive size or the upcoming-travel count, it validated one sample record against a traveler's known Manchester Airport purchase history. Anyone asking "<strong>was my email in manchester airports breach</strong>" can check the Have I Been Pwned database, where the <strong>stansted east midlands airport breach</strong> records are searchable under the Manchester Airports Group entry.</p>
+<h3>Exposed data categories</h3>
+<p>MAG's public disclosure listed four exposed data types: email addresses, phone numbers, vehicle registrations, and postcodes. Both MAG and BleepingComputer confirmed that bank account details and payment card numbers were not exposed, as neither MAG nor the compromised system stored that financial data. Passport information was also absent from the affected systems.</p>
+<p>Still, independent analysis of the leaked files showed a wider range of personal and behavioral metadata than MAG initially detailed. Have I Been Pwned recorded eight compromised data classes: names, email addresses, phone numbers, vehicle registration plates, purchases, geographic locations, IP addresses, and browser user-agent details. Samples reviewed by BleepingComputer also contained booking references, selected airports and products, prices, discounts, booking statuses, parking dates and times, scheduled arrival times, terminal numbers, historical total spending, apparent trip purposes, device details, and marketing classifications. Because a typical UK small-user postcode covers roughly 15 addresses, and sometimes just one, combining postcodes with license plates and travel histories creates clear risks for targeted phishing and impersonation scams.</p>
+<figure class="bx-tl"><svg viewBox="0 0 760 210" role="img" aria-label="Timeline: 27 August 2026: Incident date recorded in HIBP · 31 August 2026: FulcrumSec claims 86 GB data theft · 2 September 2026: 8.85M customer emails added to HIBP · 2 September 2026: MAG publishes cybersecurity notice" xmlns="http://www.w3.org/2000/svg"><line x1="74" y1="104" x2="686" y2="104" class="bx-tl-line"/><g><circle cx="74" cy="104" r="7" class="bx-tl-dot"/><text x="74" y="84" text-anchor="middle" class="bx-tl-date">27 August 2026</text><text x="74" y="47" text-anchor="middle" class="bx-tl-label">Incident date</text><text x="74" y="64" text-anchor="middle" class="bx-tl-label">recorded in HIBP</text></g><g><circle cx="278" cy="104" r="7" class="bx-tl-dot"/><text x="278" y="136" text-anchor="middle" class="bx-tl-date">31 August 2026</text><text x="278" y="156" text-anchor="middle" class="bx-tl-label">FulcrumSec</text><text x="278" y="173" text-anchor="middle" class="bx-tl-label">claims 86 GB</text><text x="278" y="190" text-anchor="middle" class="bx-tl-label">data theft</text></g><g><circle cx="482" cy="104" r="7" class="bx-tl-dot"/><text x="482" y="84" text-anchor="middle" class="bx-tl-date">2 September 2026</text><text x="482" y="30" text-anchor="middle" class="bx-tl-label">8.85M customer</text><text x="482" y="47" text-anchor="middle" class="bx-tl-label">emails added to</text><text x="482" y="64" text-anchor="middle" class="bx-tl-label">HIBP</text></g><g><circle cx="686" cy="104" r="7" class="bx-tl-dot"/><text x="686" y="136" text-anchor="middle" class="bx-tl-date">2 September 2026</text><text x="686" y="156" text-anchor="middle" class="bx-tl-label">MAG publishes</text><text x="686" y="173" text-anchor="middle" class="bx-tl-label">cybersecurity</text><text x="686" y="190" text-anchor="middle" class="bx-tl-label">notice</text></g></svg><ol class="bx-tl-list"><li><b>27 August 2026</b> Incident date recorded in HIBP</li><li><b>31 August 2026</b> FulcrumSec claims 86 GB data theft</li><li><b>2 September 2026</b> 8.85M customer emails added to HIBP</li><li><b>2 September 2026</b> MAG publishes cybersecurity notice</li></ol><figcaption>Timeline in date order; the spacing is not to scale. Dates come from the sources listed below.</figcaption></figure><h2 id="how">How it happened</h2>
+<h3>Technical entry point and claimed credential exposure</h3>
+<p>Unlike traditional ransomware gangs that lock up internal corporate networks, FulcrumSec focuses exclusively on exfiltrating sensitive data and threatening public release. In MAG's case, the attackers did not compromise core flight operations or physical aviation security systems. Instead, MAG confirmed that the exposed records resided in a database hosted by a third party.</p>
+<p>Based on FulcrumSec's own statements to reporters, the intrusion did not involve infostealer malware, credential stuffing, or automated public web scraping. Rather, the attackers claimed they exploited exposed access keys left in public-facing web code. FulcrumSec told BleepingComputer it entered using airport-specific Iterable API credentials found in client-side JavaScript. In separate comments to SecurityWeek, the group described the entry point as admin keys left in plain sight within the frontend JavaScript of each airport's website, across each root domain. FulcrumSec also claimed to have exfiltrated the MAG platform's configuration alongside the customer records.</p>
+<h3>Confirmed unknowns and unverified claims</h3>
+<p>Despite the size of the leak, several key facts remain unconfirmed in the public record. First, MAG has not publicly verified the root cause of the intrusion. When BleepingComputer asked the company to respond to FulcrumSec's claims about exposed Iterable API credentials, the 86 GB compressed dataset, and future-travel records, a MAG spokesperson declined to address those specifics.</p>
+<p>Second, neither BleepingComputer nor SecurityWeek could independently verify how FulcrumSec gained access, whether exposed frontend JavaScript keys were truly the entry vector, or whether a third-party database misconfiguration contributed to the breach. Third, the exact timeline of the intrusion before MAG's August 27, 2026 disclosure is unknown. While Have I Been Pwned records August 27, 2026 as the breach date, that reflects the public disclosure rather than a confirmed date of initial unauthorized access. Finally, the exact ransom sum demanded, the details of any private negotiations, and the real-world identities of the operators behind FulcrumSec remain undisclosed.</p>
+
+<h2 id="motive">Why it happened</h2>
+<h3>Financial extortion over encryption</h3>
+<p>The <strong>manchester airport fulcrumsec hack</strong> was driven by direct financial extortion rather than espionage or operational sabotage. FulcrumSec is a financially motivated data-extortion group that has been active since 2025. Unlike traditional ransomware gangs that encrypt corporate servers to halt business operations, FulcrumSec focuses on quietly stealing sensitive databases and threatening to publish them unless the victim pays. The group has used this same pay-or-leak model against other large organizations, previously claiming attacks on LexisNexis, Novo Nordisk, Global Schools Group, and Avnet.</p>
+<p>In the <strong>manchester airports group data breach 2026</strong>, the attackers followed that familiar playbook. After claiming the intrusion in late August 2026, FulcrumSec listed Manchester Airports Group (MAG) on its extortion portal and demanded a ransom to keep the stolen traveler records private. MAG confirmed that it received a ransom demand from the attackers. When the airport operator refused to pay, FulcrumSec told BleepingComputer that MAG appeared unwilling to meet its demands and proceeded to dump the archive online.</p>
+<h3>Secondary abuse, credential risk, and unconfirmed economics</h3>
+<p>While the primary extortion motive is clear, several questions about how the attackers might have monetized the haul remain unconfirmed in the public record. The sources do not establish whether FulcrumSec sold copies of the database privately to data brokers before publishing it on its leak site, nor do they confirm whether any exposed API or administrator keys were traded or reused elsewhere. Likewise, MAG and the press have not disclosed the size of the ransom demand or any details of private communications with the group, and the real-world individuals behind the FulcrumSec brand remain unidentified.</p>
+<p>What security analysts do confirm is that once the <strong>mag data breach 8.8 million</strong> dataset went public, its value shifted from extortion leverage to downstream fraud. Even without payment card numbers or passport records, a database linking names, phone numbers, home postcodes, vehicle registration plates, and specific booking histories gives scammers high-confidence material for social engineering. Cybersecurity agencies, Bitdefender, and RH-ISAC warned that criminals routinely use these authentic travel details to craft convincing parking-penalty texts, airport refund lures, and impersonation calls. Have I Been Pwned also advised anyone whose records were exposed to update reused passwords and turn on two-factor authentication to reduce the risk of credential-reuse attacks on other accounts.</p>
+<h2 id="outcome">What happened next</h2>
+<h3>Discovery, containment, and public disclosure</h3>
+<p>MAG publicly disclosed the <strong>stansted east midlands airport breach</strong> on August 27, 2026, at 11:48 BST. The exact date when attackers first accessed the third-party database before that disclosure is not confirmed in the public record. In its initial statement, MAG said it had immediately contained the risk, brought in specialist external advisors, and notified relevant authorities. As a precaution, the company temporarily suspended its online Manage My Booking service. Throughout the incident, MAG stressed that flight operations, passenger safety, physical aviation security, and customer parking services continued without disruption.</p>
+<p>Over the next several days, the public picture expanded rapidly. On August 28, 2026, Bitdefender published an advisory warning travelers about phishing risks tied to the 8.7 million customer figure MAG had shared with local media. On August 30, 2026, BleepingComputer reported that FulcrumSec had claimed the breach and shared sample records showing deeper booking and metadata fields than MAG's initial statement mentioned. MAG then confirmed it had contacted affected customers, including passengers with upcoming bookings, to warn them about follow-up scams and clarify that the company would never unexpectedly ask for passwords, banking details, or payment cards.</p>
+<h3>Leak publication and regulatory notifications</h3>
+<p>Once it became clear MAG would not pay the ransom, the stolen archive entered public circulation. On September 2, 2026, Have I Been Pwned parsed the leaked files and indexed 8,849,657 unique email addresses under a breach date of August 27, 2026. One day later, on September 3, 2026, FulcrumSec formally published the full dataset on its leak site, with SecurityWeek reporting roughly 550 GB of uncompressed files and FulcrumSec telling BleepingComputer the extracted export totaled around 640 GB.</p>
+<p>On the regulatory front, MAG confirmed that it informed and was working with relevant UK authorities, including the Information Commissioner's Office (ICO) and law enforcement. Beyond those initial notifications, the public record does not yet show any formal ICO investigation findings, regulatory fines, or civil legal actions stemming from the breach. Whether any regulatory or legal proceedings are underway privately remains unknown.</p>
+<h3>Current status and traveler precautions</h3>
+<p>Today, airport operations and parking services across Manchester, London Stansted, and East Midlands airports continue normally. The leaked records remain cataloged in Have I Been Pwned under CC BY 4.0 attribution, giving anyone wondering "<strong>was my email in manchester airports breach</strong>" a direct way to check their exposure across MAG's services.</p>
+<p>For affected passengers, the primary ongoing risk is targeted fraud rather than direct financial theft from MAG's systems. Security guidance from MAG, the UK National Cyber Security Centre, Bitdefender, and Have I Been Pwned points to four practical steps:</p>
+<ul>
+<li><strong>Verify messages independently:</strong> Check any parking dispute, refund notice, or booking update by logging into official airport portals directly rather than clicking links in texts or emails.</li>
+<li><strong>Scrutinize inbound calls:</strong> Treat unexpected callers who quote exact airport visit dates, terminal numbers, or vehicle registration plates as unverified, and never share passwords or payment details.</li>
+<li><strong>Check parking-app logins:</strong> Review related travel and parking accounts for unauthorized activity, especially if you reused an email and password combination.</li>
+<li><strong>Strengthen account security:</strong> Change any reused passwords immediately and enable multi-factor authentication wherever supported.</li>
+</ul>
+
+<h2 id="for-you">What it means for you</h2>
+<p>If you booked car parking, reserved a lounge, bought a Fast Track pass, or signed into airport Wi-Fi at Manchester, London Stansted, or East Midlands airports, your personal details may be sitting in the leaked archive. The <strong>manchester airports group data breach 2026</strong> did not expose bank accounts, payment card numbers, or passport records. Even so, the <strong>mag data breach 8.8 million</strong> leak handed scammers a detailed mix of contact, vehicle, and travel data that calls for targeted precautions.</p>
+<h3>How to verify exposure safely</h3>
+<p>Anyone asking "<strong>was my email in manchester airports breach</strong>" can check safely through Have I Been Pwned, which indexed 8,849,657 unique email addresses from the <strong>stansted east midlands airport breach</strong> on September 2, 2026. Enter your email address directly on the official Have I Been Pwned website rather than clicking links in unsolicited messages or hunting down copies of the 550 GB to 640 GB dump yourself.</p>
+<p>For the vast majority of affected customers, a MAG spokesperson told local media that only email addresses were exposed. If you used car parks, Fast Track, or lounges, check your inbox for an official notice from Manchester Airports Group, as the company confirmed it contacted affected customers, including travelers with upcoming bookings. Any time you want to check a booking or confirm an alert, navigate to the official airport website or use established contact numbers directly instead of replying to or clicking links inside unexpected messages.</p>
+<h3>Protective steps tailored to the exposed data</h3>
+<p>Because the <strong>manchester airport fulcrumsec hack</strong> exposed specific personal and behavioral metadata rather than payment cards, your defenses should match what was actually leaked:</p>
+<ul>
+<li><strong>Email addresses and reused passwords:</strong> Have I Been Pwned advises affected users to change any compromised password immediately across every account where it was reused and to turn on two-factor authentication wherever supported. Review your airport parking apps and related travel accounts for unfamiliar logins or unauthorized activity.</li>
+<li><strong>Phone numbers, postcodes, and names:</strong> Unlike US ZIP codes, a typical UK small-user postcode covers roughly 15 addresses, and some are assigned to a single property. Treat inbound calls or texts quoting your name, postcode, or airport visit dates as unverified, and remember that MAG stated it will never contact customers unexpectedly to ask for passwords, banking information, or payment-card details.</li>
+<li><strong>Vehicle registration plates and parking history:</strong> FulcrumSec claimed the stolen archive contained 108,077 unique UK vehicle registration plates, over 2.48 million purchase records, and 461,433 booking and car-park SMS messages. If you receive a parking-penalty notice, refund alert, or booking update mentioning your license plate or terminal, log in directly to the official airport portal to verify it before taking any action.</li>
+<li><strong>IP addresses and browser user-agent details:</strong> Have I Been Pwned confirmed that IP addresses and browser user-agent strings were among the eight compromised data classes. Keeping your devices and browsers updated alongside unique passwords reduces the risk of attackers pairing technical fingerprints with your contact profile.</li>
+</ul>
+<h3>Common post-breach traps to avoid</h3>
+<p>The primary danger following this breach is not direct card theft from MAG's systems, but convincing social engineering. The UK National Cyber Security Centre warns that criminals routinely exploit leaked breach records to make fraudulent emails, texts, and calls appear legitimate, steering victims toward fake login or payment pages.</p>
+<p>Watch out for three specific traps highlighted by MAG, Bitdefender, and security analysts:</p>
+<ul>
+<li><strong>Fake parking-penalty texts and refund lures:</strong> Scammers can cite your real vehicle registration plate, parking dates, or lounge purchase to demand an urgent fee or offer a bogus refund.</li>
+<li><strong>Impersonation calls from airport support:</strong> Treat any caller who recites your past terminal, scheduled arrival time, or home postcode as unverified, and end the call if they ask for card numbers, bank details, or account passwords.</li>
+<li><strong>Fake breach-check portals:</strong> Avoid entering your email address, booking reference, or password into unfamiliar websites claiming to check whether your data was leaked; rely only on official airport channels or Have I Been Pwned.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+  <li><a href="https://haveibeenpwned.com/Breach/ManchesterAirportsGroup" target="_blank" rel="noopener">Have I Been Pwned: Manchester Airports Group Breach Record</a>. Supports: 8,849,657 unique email addresses, August 27, 2026 breach date, September 2, 2026 added date, and eight exposed data classes. Read 16 December 2026.</li>
+  <li><a href="https://mediacentre.magairports.com/mag-statement-on-cyber-security-incident/" target="_blank" rel="noopener">Manchester Airports Group: MAG Statement on Cyber Security Incident</a>. Supports: Official confirmation that passenger safety and aviation security were uncompromised and scope of ancillary travel service data. Read 16 December 2026.</li>
+  <li><a href="https://www.bleepingcomputer.com/news/security/fulcrumsec-claims-manchester-airports-hack-theft-of-86-gb-of-data/" target="_blank" rel="noopener">BleepingComputer: FulcrumSec claims Manchester Airports hack, theft of 86 GB of data</a>. Supports: FulcrumSec attribution, 86 GB data theft claim, and exposed admin/API credential allegation. Read 16 December 2026.</li>
+  <li><a href="https://www.securityweek.com/manchester-airports-group-data-on-8-8-million-people-leaked-after-ransom-refusal/" target="_blank" rel="noopener">SecurityWeek: Manchester Airports Group data on 8.8 million people leaked after ransom refusal</a>. Supports: Ransom refusal, public release of traveler records, and absence of payment card data. Read 16 December 2026.</li>
+  <li><a href="https://www.bitdefender.com/en-au/blog/hotforsecurity/manchester-airports-group-data-breach-8-7-million" target="_blank" rel="noopener">Bitdefender: Manchester Airports Group Data Breach Impacts 8.7 Million Customers</a>. Supports: Breakdown of parking, Fast Track, lounge, and vehicle plate exposure plus travel phishing risks. Read 16 December 2026.</li>
+</ul>
+      </section>
+      <section class="bx-editorial">
+        <span class="bx-byline">MyRecon's take</span>
+<p>In late August 2026, Manchester Airports Group (MAG), the operator of Manchester, London Stansted, and East Midlands airports in the United Kingdom, suffered a major data breach affecting millions of travelers. On September 2, 2026, Have I Been Pwned (HIBP) indexed 8,849,657 unique email addresses from the leaked files with a breach date of August 27, 2026. Compromised records covered customers who used airport ancillary services including car parking, Fast Track security passes, lounge bookings, and airport Wi-Fi portals. Exposed data classes included names, email addresses, phone numbers, geographic locations, IP addresses, browser user-agent details, purchase histories, and vehicle registration plates. MAG and security analysts confirmed that bank details, payment card numbers, and passport information were not stored in the compromised systems.</p>
+
+<p>According to reporting by BleepingComputer and SecurityWeek, the extortion group FulcrumSec claimed responsibility for the breach and asserted that it entered MAG's systems using exposed administrator or API credentials. The group claimed to have exfiltrated approximately 86 GB of compressed customer databases (expanding to hundreds of gigabytes uncompressed) before MAG's security teams detected and contained the unauthorized access. MAG stated in its official Media Centre disclosure that passenger safety, flight operations, and physical aviation security systems remained completely unaffected throughout the incident.</p>
+
+<p>FulcrumSec's motive was financial extortion under a pay-or-leak model. After claiming the intrusion in late August 2026, the group listed MAG on its extortion portal and demanded a ransom to prevent publication of the traveler database. When MAG declined to pay the extortion demand, FulcrumSec published the stolen dataset publicly, leading to rapid indexing by threat intelligence trackers and HIBP on September 2, 2026.</p>
+
+<p>In its response, MAG notified relevant UK authorities and regulators, including the Information Commissioner's Office (ICO) and law enforcement, engaged external cybersecurity investigators, and published an official Media Centre advisory warning travelers about potential follow-up phishing. Cybersecurity agencies, Bitdefender, and RH-ISAC warned that vehicle registration numbers, phone numbers, home postcodes, parking dates, and lounge purchases give scammers authentic travel details to craft convincing parking-penalty texts, airport refund lures, and impersonation calls. For affected passengers, standard precautions include verifying any booking or parking dispute directly inside official airport portals rather than through SMS links, checking for unauthorized parking-app logins where passwords were reused, and treating inbound calls quoting exact airport visit dates or license plates as unverified. Have I Been Pwned catalogs the breach record under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/ManchesterAirportsGroup) so travelers can check exposure across Manchester, Stansted, and East Midlands services.</p>
+      </section>
+
+      <h2 id="record">The record in Have I Been Pwned</h2>
+      <div class="bx-source">
+        <p>In August 2026, Manchester Airports Group (MAG) disclosed a data breach impacting their services . The incident was later claimed by the FulcrumSec hacking group , who subsequently published email addresses and phone numbers relating to 8.8M customers of Manchester, Stansted and East Midlands airports.</p>
+<p>The data contained personal information relating to airport services, including vehicle registrations and parking history, Fast Track purchases and lounge bookings. In their disclosure notice , MAG advised that &quot;at no point has passenger safety or aviation security been compromised&quot;.</p>
+        <p class="bx-credit">Breach description from the <a href="https://haveibeenpwned.com/Breach/ManchesterAirportsGroup" target="_blank" rel="noopener">Have I Been Pwned record for Manchester Airports Group</a>, used under a <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 licence</a>.</p>
+      </div>
+      <p><a class="btn btn-ghost btn-sm" href="https://mediacentre.magairports.com/mag-statement-on-cyber-security-incident/" target="_blank" rel="noopener nofollow">Read the original disclosure ↗</a></p>
+
+
+      <h2 id="what-was-exposed-and-why-it-matters">What was exposed, and why it matters</h2>
+      <div class="story-exposure">
+        <details><summary>Browser user agent details<span aria-hidden="true">+</span></summary><p>Adds detail to a profile that can be assembled from several breaches at once.</p></details>
+        <details><summary>Email addresses<span aria-hidden="true">+</span></summary><p>An exposed address may be used in phishing attempts. Treat unexpected messages with caution.</p></details>
+        <details><summary>Geographic locations<span aria-hidden="true">+</span></summary><p>Where the account was used, which narrows a person down further than most people expect.</p></details>
+        <details><summary>IP addresses<span aria-hidden="true">+</span></summary><p>Approximate location at the time of use, and a way to correlate accounts across services.</p></details>
+        <details><summary>Names<span aria-hidden="true">+</span></summary><p>Turns an anonymous address into an identified person, which is what makes targeted phishing possible.</p></details>
+        <details><summary>Phone numbers<span aria-hidden="true">+</span></summary><p>Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely.</p></details>
+        <details><summary>Purchases<span aria-hidden="true">+</span></summary><p>What was bought and when, detail that makes an impersonation convincing.</p></details>
+        <details><summary>Vehicle registration plates<span aria-hidden="true">+</span></summary><p>Adds detail to a profile that can be assembled from several breaches at once.</p></details>
+      </div>
+
+      <h2 id="what-to-do-if-you-were-in-it">What to do if you were in it</h2>
+      <fieldset class="story-checklist"><legend>Your next steps</legend><p>Tick off the actions you have taken. Progress lasts while this page is open.</p>
+        <label><input type="checkbox"><span>Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.</span></label>
+        <label><input type="checkbox"><span>Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly.</span></label>
+      <output aria-live="polite">0 actions completed</output></fieldset>
+
+      <!-- AdSense "low value content" (5th notice, 2026-11-17): a 60-page
+           archive that repeats the same promo blocks and a templated FAQ
+           (which only restated the stats bar) reads as scaled content. The
+           page-specific record carries the article now; the two offers are
+           one line each, and the FAQ is gone. Do not reintroduce shared
+           paragraphs here: tests/editorial-quality checks the overlap. -->
+      <p class="bx-check-note">Do not know where all your old accounts are? <a href="/contact.html#report">Ask about a personal report</a> (paid, only for identifiers you own). For alerts on the next breach, <a href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dbreach_page%26utm_campaign%3Dbreach_alerts" target="_blank" rel="noopener">MyRecon for Android</a> checks daily.</p>
+
+      <h2 id="read-next">Read next</h2>
+      <ul class="bx-related">
+        <li><a href="/guides/how-to-spot-phishing.html">How to spot the phishing that follows a breach</a></li>
+        <li><a href="/guides/how-data-brokers-work.html">How data brokers turn a leak into a profile</a></li>
+        <li><a href="/guides/two-factor-authentication.html">Why SMS two-factor is the weakest kind</a></li>
+        <li><a href="/guides/check-email-data-breach.html">How to check whether your email is in a breach</a></li>
+      </ul>
+
+
+      <h2 id="also-in-the-archive">Also in the archive</h2>
+      <ul class="bx-related"><li><a href="/breaches/mckesson.html">McKesson</a>: 6,404,340 email addresses listed</li><li><a href="/breaches/carhartt.html">Carhartt</a>: 12,933,413 email addresses listed</li><li><a href="/breaches/sharecare.html">Sharecare</a>: 318,185 email addresses listed</li></ul>
+      <p class="bx-crumb" style="margin-top:18px"><a href="/breaches/case-files/">Case Files: how the landmark breaches actually happened →</a></p>
+
+
+      <p class="bx-method">Description quoted from Have I Been Pwned (CC BY 4.0). Severity and advice are computed from the record; "MyRecon's take" is editorial opinion. The HIBP catalogue date does not establish when the data first became public. <a href="/breaches/#method">How these pages are made</a>.</p>
+
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/breaches/">← All breaches</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/env.js?v=10" defer></script>
+  <script src="/assets/js/config.js?v=78156bad7a" defer></script>
+  <script src="/assets/js/breach-check.js?v=fb9bb3c072" defer></script>
+  <script src="/assets/js/consent.js?v=10" defer></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+<script src="/assets/js/article-story.js" defer></script>
+</body>
+</html>

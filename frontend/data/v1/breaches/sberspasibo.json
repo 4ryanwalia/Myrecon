@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -50,14 +50,13 @@
         "The reported exposed data includes Bank card numbers, Dates of birth, Email addresses, Loyalty program details, Phone numbers."
       ],
       "editorial": [
-        "The detail worth understanding here is how the card numbers were stored: as unsalted SHA-1 hashes. That sounds protective, and for passwords it would at least slow an attacker down. For card numbers it does very little.",
-        "A card number is a short string with a known structure: the first six digits identify the issuer, the last digit is a checksum, and only the digits in between vary. That is a small enough space to hash every possibility and match the results, so a hashed card number should be treated as an exposed one.",
-        "The rest of the record is a loyalty program's view of a person: phone number, date of birth, email, membership dates and which partner offers they redeemed bonus points on. Loyalty data looks trivial but it is behavioural, and it is the kind of detail that makes a fake bank call sound real (\"we noticed an unusual redemption on your Spasibo account\").",
-        "The data was published in March 2023 and reached Have I Been Pwned in November 2026, so it has had years to be used. If you are a Sberbank customer in this set, the card you held then should be reissued if it has not been already.",
-        "The record counts 48 million users but only 3.3 million unique email addresses, which tells you that most people in the loyalty programme are identified by phone number rather than email.",
-        "For them, the realistic follow-up is a call or text rather than a phishing email, and phone numbers attached to a date of birth are the details a fake bank security service asks a customer to confirm before talking them into a \"safe account\" transfer.",
-        "The gap between the March 2023 publication and the November 2026 HIBP date also limits what checking an email can tell you.",
-        "Anyone who was a Spasibo member in 2023, whether or not their email appears here, should treat calls that mention bonus points or partner offers as unverified, and should call the bank back on the number printed on the card rather than on any number given during the call."
+        "In March 2023, a massive database allegedly stolen from SberSpasibo (spasibosberbank.ru), the retail loyalty program of Russia's largest bank Sberbank, was published online.",
+        "Because most Russian loyalty members registered using mobile phone numbers rather than email, the initial March 9, 2023 leak contained roughly 48 million user records (expanding to over 51 million unique phone numbers after a second 4.5-million-row batch surfaced on March 23, 2023), while containing 3,288,711 unique email addresses when Have I Been Pwned (HIBP) indexed the dataset on November 11, 2026.",
+        "Exposed data classes included phone numbers, dates of birth, email addresses, loyalty program membership dates and partner point-redemption histories, and bank card numbers stored as unsalted SHA-1 hashes. Neither Sberbank nor the leakers published a verified technical explanation of how the 13 GB Users file and 820 MB Orders file were extracted, leaving the initial intrusion vector unconfirmed.",
+        "What data leak intelligence firm DLBI and founder Ashot Oganesyan documented immediately on Habr was a major cryptographic weakness in how payment card numbers were stored: SberSpasibo hashed 16-digit bank card numbers using unsalted SHA-1. Because the first six digits of a card are public Bank Identification Numbers (BINs) identifying Sberbank issuers and the final digit is a Luhn checksum, only nine digits vary meaningfully.",
+        "DLBI warned that an attacker could precompute or brute-force all valid Sberbank card combinations against unsalted SHA-1 hashes in roughly one hour, effectively turning the hashed card column into plaintext card numbers. No named ransomware syndicate or verified individual claimed responsibility for the March 2023 release, and no ransom demand was publicly documented.",
+        "Throughout 2022 and 2023, large Russian consumer datasets regularly leaked on Telegram channels and cybercrime forums driven by a mix of politically motivated leak groups, data brokers, and insider leaks. Downstream, the combination of phone numbers, birth dates, and specific store redemption histories provides potent pretexts for bank-impersonation phone scams.",
+        "When the leak surfaced in March 2023, SberSpasibo representatives told reporters they were investigating the authenticity of the files and cautioned that threat actors often repackage older or aggregated datasets. Over three and a half years elapsed before HIBP verified and indexed the 3.29 million email records on November 11, 2026."
       ]
     },
     "check_targets": [

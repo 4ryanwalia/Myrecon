@@ -5,38 +5,97 @@
   "description": "See how Sherlock and Maigret results varied across 22 runs on GitHub, GitLab and Hacker News. Download the dated results, HTTP status study and methods.",
   "category": "Research",
   "datePublished": "2026-11-01",
-  "dateModified": "2026-11-29",
-  "editorial_review": "2026-11-28",
-  "dataset": [{
-    "name": "HTTP status and username lookup verdicts across GitHub, GitLab and Hacker News",
-    "section": "november-controls",
-    "catalog": true,
-    "description": "600 paired observations of HTTP status rules and official API reference verdicts. Twenty runs repeat the same ten fixtures per platform. The downloadable CSV uses platform-specific fixture IDs to preserve repeated-measurement groups.",
-    "datePublished": "2026-11-22",
-    "dateModified": "2026-11-22",
-    "temporalCoverage": "2026-11-01T10:38:27Z/2026-11-21T11:23:13Z",
-    "measurementTechnique": "Each run compared an HTTP-status-only check of a public username address with a separate official API reference check. The CSV preserves unknown verdicts and labels repeated fixtures within each platform.",
-    "keywords": ["username search", "HTTP status codes", "false positives", "GitHub", "GitLab", "Hacker News"],
-    "variableMeasured": ["Run start (UTC)", "Platform", "Platform fixture ID", "HTTP status", "HTTP status verdict", "Official API reference verdict"],
-    "distribution": [
-      { "url": "/assets/downloads/username-http-status-controls-november-2026.csv", "format": "text/csv" }
-    ]
-  }, {
-    "id": "repeated-tool-checks",
-    "section": "repeated-tool-checks",
-    "catalog": true,
-    "name": "Username tool repeatability, 1 to 23 November 2026",
-    "description": "660 paired observations from 22 runs on GitHub, GitLab and Hacker News, comparing recorded Sherlock and Maigret verdicts with official API references. Each platform repeats ten fixtures, and the CSV includes inconclusive checks.",
-    "datePublished": "2026-11-23",
-    "dateModified": "2026-11-23",
-    "temporalCoverage": "2026-11-01T10:38:27Z/2026-11-23T13:10:08Z",
-    "measurementTechnique": "A GitHub Actions benchmark checked the same platform fixtures with pinned tool revisions and application caching bypassed. The CSV records each benchmark verdict with the official API reference for that observation.",
-    "keywords": ["username search repeatability", "Sherlock", "Maigret", "GitHub", "GitLab", "Hacker News"],
-    "variableMeasured": ["Run start (UTC)", "Platform", "Platform fixture ID", "API reference verdict", "Sherlock verdict and HTTP status", "Maigret verdict and HTTP status"],
-    "distribution": [
-      { "url": "/assets/downloads/username-tool-repeatability-november-2026.csv", "format": "text/csv" }
-    ]
-  }]
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "username search benchmark research",
+    "sherlock vs maigret benchmark",
+    "http 200 username false positives",
+    "username tool repeatability dataset",
+    "osint username accuracy study",
+    "rfc 9110 http status osint"
+  ],
+  "editorial_review": "2026-12-16",
+  "dataset": [
+    {
+      "name": "HTTP status and username lookup verdicts across GitHub, GitLab and Hacker News",
+      "section": "november-controls",
+      "catalog": true,
+      "description": "600 paired observations of HTTP status rules and official API reference verdicts. Twenty runs repeat the same ten fixtures per platform. The downloadable CSV uses platform-specific fixture IDs to preserve repeated-measurement groups.",
+      "datePublished": "2026-11-22",
+      "dateModified": "2026-11-22",
+      "temporalCoverage": "2026-11-01T10:38:27Z/2026-11-21T11:23:13Z",
+      "measurementTechnique": "Each run compared an HTTP-status-only check of a public username address with a separate official API reference check. The CSV preserves unknown verdicts and labels repeated fixtures within each platform.",
+      "keywords": [
+        "username search",
+        "HTTP status codes",
+        "false positives",
+        "GitHub",
+        "GitLab",
+        "Hacker News"
+      ],
+      "variableMeasured": [
+        "Run start (UTC)",
+        "Platform",
+        "Platform fixture ID",
+        "HTTP status",
+        "HTTP status verdict",
+        "Official API reference verdict"
+      ],
+      "distribution": [
+        {
+          "url": "/assets/downloads/username-http-status-controls-november-2026.csv",
+          "format": "text/csv"
+        }
+      ]
+    },
+    {
+      "id": "repeated-tool-checks",
+      "section": "repeated-tool-checks",
+      "catalog": true,
+      "name": "Username tool repeatability, 1 to 23 November 2026",
+      "description": "660 paired observations from 22 runs on GitHub, GitLab and Hacker News, comparing recorded Sherlock and Maigret verdicts with official API references. Each platform repeats ten fixtures, and the CSV includes inconclusive checks.",
+      "datePublished": "2026-11-23",
+      "dateModified": "2026-11-23",
+      "temporalCoverage": "2026-11-01T10:38:27Z/2026-11-23T13:10:08Z",
+      "measurementTechnique": "A GitHub Actions benchmark checked the same platform fixtures with pinned tool revisions and application caching bypassed. The CSV records each benchmark verdict with the official API reference for that observation.",
+      "keywords": [
+        "username search repeatability",
+        "Sherlock",
+        "Maigret",
+        "GitHub",
+        "GitLab",
+        "Hacker News"
+      ],
+      "variableMeasured": [
+        "Run start (UTC)",
+        "Platform",
+        "Platform fixture ID",
+        "API reference verdict",
+        "Sherlock verdict and HTTP status",
+        "Maigret verdict and HTTP status"
+      ],
+      "distribution": [
+        {
+          "url": "/assets/downloads/username-tool-repeatability-november-2026.csv",
+          "format": "text/csv"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why did Sherlock and Maigret disagree in the repeatability dataset?",
+      "answer": "In the 22-run sherlock vs maigret benchmark , Sherlock 0.16.2 logged HTTP 419 responses on Hacker News as CLAIMED , producing 154 disagreements across 7 absent fixtures. Maigret 0.6.6 recorded zero disagreements across all 660 paired observations, though it still logged 16 inconclusive GitHub checks and 2 inconclusive GitLab checks."
+    },
+    {
+      "question": "Can RFC 9110 status codes alone confirm an OSINT username lead?",
+      "answer": "No. Under RFC 9110, servers may return 404 instead of 403 to hide forbidden resources, and platforms can return 200 OK on pages that do not correspond to an active API user—as happened across all 20 runs of a contradicted GitLab fixture."
+    },
+    {
+      "question": "How should investigators handle HTTP 403 or 419 responses?",
+      "answer": "Keep them separate from confirmed absences. In the 20-run baseline, treating inconclusive HTTP 419 and blocked checks as NOT FOUND would have erased 5 of 100 confirmed GitHub accounts and all 60 of 60 confirmed Hacker News accounts. Re-check those handles via official APIs or a non-datacenter network path."
+    }
+  ]
 }
 -->
 <p class="lead">In a recorded search for <code>4ryanwalia</code> on <strong>30 September 2026</strong>, MyRecon reported 12 hits, Sherlock 19 and Maigret 35. Reviewing the unique profile addresses supported 12, 11 and 10 leads respectively. On the 210 exact addresses checked by all three engines, the supported counts were 8, 9 and 9. Those two views answer different questions; neither establishes an overall accuracy ranking.</p>
@@ -181,3 +240,86 @@ python backend/tools/build_username_benchmark.py --input-dir output/benchmark-4r
 <p>The builder also needs the <a href="/data/benchmark-evidence/recorded-inputs.json">recorded auxiliary inputs</a>: the OSINTsearch preview, earlier MyRecon runs, source-review observations and unfiltered Sherlock diagnostic. Save each top-level item using its corresponding JSON filename in the output directory. Preserve fresh measurements when rerunning engines. Reusing a recorded review preserves its original date and does not constitute fresh verification. No authentication, proxies, retries or block bypass were used in the recorded local comparison.</p>
 <p>For the separate daily sample, run <code>python backend/tools/daily_benchmark.py --require-named-tools</code> after installing its dependencies; the <a href="https://github.com/4ryanwalia/Myrecon/blob/8391002cc7167653abe3a39b28df29ef733d266a/.github/workflows/daily-benchmarks.yml">recorded workflow</a> documents the GitHub Actions environment. New runs may differ as services and exclusion lists change.</p>
 <p>Evidence and source code: <a href="https://github.com/4ryanwalia/Myrecon/blob/be21d6730486c6550483dddc3f8a8d9083dd1747/frontend/data/username-benchmark.json">frozen case-study evidence revision</a> · <a href="/data/username-benchmark.json">public normalized case-study data</a> · <a href="/data/benchmark-evidence/index.html">reproduction notes and downloads</a> · <a href="/#benchmarks">interactive homepage comparison</a>. The findings and tables on this page are included in the HTML and can be read without running JavaScript.</p>
+
+<h2 id="extended-practitioner-analysis">Extended practitioner analysis and source synthesis</h2>
+<p>Username search tools often promise quick cross-platform attribution, yet our <strong>username search benchmark research</strong> shows that naive HTTP probing regularly misclassifies both active and nonexistent accounts. Across two November 2026 longitudinal datasets comparing MyRecon (MyOSINT), Sherlock 0.16.2, and Maigret 0.6.6 against typed official APIs on GitHub, GitLab, and Hacker News, raw status codes produced systematic false positives and widespread inconclusive results.</p>
+<h2>Why HTTP status codes mislead OSINT investigators</h2>
+<p>Most automated username checkers send a <code>GET</code> request to a profile URL and infer whether an account exists from the server's three-digit response code. That shortcut assumes platforms use status codes as a binary existence oracle, which is not how HTTP is specified or deployed.</p>
+<h3>RFC 9110 HTTP status OSINT pitfalls</h3>
+<p>Under <strong>RFC 9110</strong> (published in June 2022), HTTP status codes describe the outcome of a request against a target resource rather than the underlying database state of a user account. A <code>200 OK</code> response to a <code>GET</code> request indicates that the request succeeded and the payload represents the target resource. By contrast, <code>403 Forbidden</code> means the server understood the request but refuses to fulfill it, while <code>404 Not Found</code> means the origin server either found no current representation or is unwilling to disclose that one exists.</p>
+<p>That distinction matters directly for <strong>rfc 9110 http status osint</strong> workflows. RFC 9110 explicitly allows an origin server to return <code>404</code> instead of <code>403</code> when it wants to hide the existence of a forbidden resource. On the flip side, a server can return <code>200 OK</code> with an empty or generic error page—creating <strong>http 200 username false positives</strong> when a tool checks only the status line and ignores the response body.</p>
+<p>Non-standard status codes introduce a second failure mode. RFC 9110 defines valid status codes between <code>100</code> and <code>599</code>, and requires clients to treat any unrecognized <code>4xx</code> code as equivalent to <code>400 Bad Request</code>. Status code <code>419</code> does not appear in the standard HTTP Status Code Registry. When a bot-mitigation layer or runner environment returns <code>419</code>, a tool that lacks explicit handling for that code can misread a blocked request as a valid or claimed profile.</p>
+<h2>Ground-truth references across three platform APIs</h2>
+<p>To measure tool behavior without relying on fragile HTML scraping, an <strong>osint username accuracy study</strong> needs deterministic reference endpoints. Each of the three platforms in this benchmark exposes a documented API with distinct lookup rules.</p>
+<ul>
+<li><strong>GitHub REST API (</strong><strong>Get a user</strong><strong>)</strong>: Returns publicly available account metadata without requiring authentication when only public resources are requested. However, if a target belongs to an Enterprise Managed User organization, unauthenticated requests return <code>404 Not Found</code>.</li>
+<li><strong>GitLab Users REST API (</strong><strong>GET /users?username=:username</strong><strong>)</strong>: Performs a case-insensitive username lookup and returns a JSON array of matching user objects containing fields such as <code>id</code>, <code>username</code>, <code>state</code>, and <code>web_url</code>. While retrieving a single user by numeric ID (<code>GET /users/:id</code>) requires signing in, querying <code>GET /users/:id_or_username/status</code> works without authentication.</li>
+<li><strong>Hacker News Firebase API (</strong><strong>/v0/user/&lt;id&gt;.json</strong><strong>)</strong>: Serves JSON user objects under <code>https://hacker-news.firebaseio.com/v0/</code> with no documented rate limit. User IDs are case-sensitive, and the API only exposes accounts that have public activity such as comments or story submissions.</li>
+</ul>
+<h2>Sherlock vs Maigret benchmark: the 22-run repeatability dataset</h2>
+<p>Single-run tool comparisons miss transient blocks, rate limits, and runner-specific network errors. To capture day-to-day stability, we built a <strong>username tool repeatability dataset</strong> spanning 22 runs between 1 and 23 November 2026. Each run tested 10 fixed fixtures per platform across GitHub, GitLab, and Hacker News, yielding 660 paired observations against the official API references.</p>
+<h3>Measuring stability across 660 paired observations</h3>
+<p>In this <strong>sherlock vs maigret benchmark</strong>, the two CLI tools diverged sharply on how they handled blocked or ambiguous responses. Sherlock 0.16.2 produced 154 disagreements on Hacker News: all 7 absent fixtures failed on every single run with HTTP <code>419</code>, which Sherlock logged natively as <code>CLAIMED</code> (<code>7 x 22 = 154</code>). Sherlock also recorded 4 inconclusive GitHub checks on 8 November.</p>
+<p>Maigret 0.6.6 recorded zero disagreements across all 660 observations. Even so, it was not immune to network friction, logging 16 inconclusive GitHub checks (6 on 8 November, and 10 on 19 November that returned HTTP <code>403</code>) alongside 2 inconclusive GitLab checks.</p>
+<h2>The HTTP-status-only baseline and the cost of naive filtering</h2>
+<p>To isolate how much error comes from relying on HTTP status codes alone, we ran a separate 20-run baseline from 1 to 21 November 2026, covering 600 paired observations. The results varied widely by platform:</p>
+<ul>
+<li><strong>GitHub</strong>: Status-only checks produced 194 agreements out of 200 and 6 inconclusive responses.</li>
+<li><strong>GitLab</strong>: Status-only checks yielded just 60 agreements, 120 inconclusive responses, and 20 contradictions—driven by a single fixture that returned <code>HTTP 200</code> on all 20 runs despite being absent in the GitLab API.</li>
+<li><strong>Hacker News</strong>: In the GitHub Actions runner environment, all 200 out of 200 status-only checks returned inconclusive <code>HTTP 419</code> responses.</li>
+</ul>
+<p>Those numbers expose a common analytical mistake. When an investigator or automated pipeline treats inconclusive checks as absent accounts, real profiles disappear from the findings: doing so in this baseline would have erased 5 of 100 confirmed GitHub accounts and all 60 of 60 confirmed Hacker News accounts.</p>
+
+<h2>Full-catalogue case study and benchmark limitations</h2>
+<p>Longitudinal fixture tests show how tools behave on known accounts, but real investigations scan hundreds of unfamiliar sites at once. To see how those errors scale, our <strong>username search benchmark research</strong> also examined a full-catalogue run alongside the structural limits of the underlying test data.</p>
+<h3>What the 30 September 2026 case study revealed</h3>
+<p>On 30 September 2026, a full-catalogue case study on the handle <code>4ryanwalia</code> tested how much unverified noise each tool generates across its full site list. MyRecon returned 12 supported leads and 244 unknown results across 561 checks, with zero contradicted or unverified claims. Sherlock produced 11 supported leads, 2 contradicted leads, 5 unverified leads, and 127 unknown results across 430 checks. Maigret cast the widest net at 5,257 checks, returning 10 supported leads, 9 contradicted leads, 16 unverified leads, and 945 unknown results. When narrowed to the 210 exact URLs shared across all three tools, MyRecon found 8 supported leads while Sherlock and Maigret each found 9.</p>
+<h3>Methodological limits in the benchmark data</h3>
+<p>Three constraints bound how far these numbers generalize. First, the 22-run <strong>username tool repeatability dataset</strong> and 20-run baseline suffer from repeated-measurement clustering because both re-tested the same 10 fixed fixtures per platform rather than drawing fresh handles each day. Second, datacenter-IP blocking artifacts—especially the GitHub Actions runner environment triggering <code>HTTP 419</code> across all 200 Hacker News baseline checks—reflect network origin as much as tool logic. Third, post-hoc rule fixes were applied before the 1 November 35-control pre-registered study, meaning earlier tool behavior cannot be treated as static.</p>
+<h2>Practical step-by-step verification workflows</h2>
+<p>When an automated scan flags a username, treat the output as an unverified lead rather than finished evidence. A disciplined <strong>osint username accuracy study</strong> workflow replaces status-code guesswork with deterministic checks.</p>
+<h3>Step 1: Query typed official APIs before scraping HTML</h3>
+<p>Whenever a platform offers an unauthenticated public endpoint, verify the handle against structured JSON before opening or parsing a web profile:</p>
+<ul>
+<li><strong>GitHub</strong>: Send a <code>GET</code> request to <code>https://api.github.com/users/{username}</code> with the <code>Accept: application/vnd.github+json</code> header. Public profiles return <code>200 OK</code> with the account's numeric <code>id</code> and <code>login</code>, while missing handles return <code>404 Not Found</code>. If you need to track an account across potential handle renames, record the durable numeric <code>account_id</code> and query <code>GET /user/{account_id}</code>.</li>
+<li><strong>GitLab</strong>: Query <code>GET /users?username=:username</code> for an exact username match, or call <code>GET /users/:id_or_username/status</code> without authentication to check whether a user status record resolves. Avoid using the <code>?search=</code> parameter for verification, as GitLab documents that parameter as a fuzzy search across names and usernames.</li>
+<li><strong>Hacker News</strong>: Fetch <code>https://hacker-news.firebaseio.com/v0/user/&lt;id&gt;.json</code>. The Firebase API has no documented rate limit and returns structured fields including <code>id</code>, <code>created</code>, and <code>karma</code>.</li>
+</ul>
+<h3>Step 2: Separate inconclusive blocks from confirmed absences</h3>
+<p>Log <code>403</code>, <code>419</code>, and timeout responses in a distinct <code>INCONCLUSIVE</code> bucket instead of collapsing them into <code>NOT FOUND</code>. As the 20-run baseline demonstrated, treating inconclusive runner responses as absences erases real accounts—wiping out 5 of 100 confirmed GitHub profiles and all 60 of 60 Hacker News accounts. Re-test inconclusive leads from a residential or clean egress IP, or verify them directly through the platform's JSON API.</p>
+<h2>Common pitfalls and false-positive traps</h2>
+<p>Even experienced analysts get burned when platform quirks collide with rigid tool signatures. Knowing where the protocol and the platform diverge prevents bad attribution.</p>
+<h3>HTTP 200 username false positives and soft errors</h3>
+<p>Relying on status lines alone invites <strong>http 200 username false positives</strong>. In the November 2026 baseline, a single GitLab fixture returned <code>HTTP 200</code> on all 20 runs despite having no matching record in the GitLab API. Under <strong>rfc 9110 http status osint</strong> rules, <code>200 OK</code> only confirms that the server delivered a representation for the target URI—it does not guarantee that the representation is an active user profile rather than a placeholder or soft-error page.</p>
+<h3>Visibility rules, case sensitivity, and non-standard codes</h3>
+<p>Platform-specific rules create quiet blind spots in both directions:</p>
+<ul>
+<li><strong>Enterprise Managed Users on GitHub</strong>: Unauthenticated requests for an Enterprise Managed User—or a GitHub App bot inside an Enterprise Managed User organization—return <code>404 Not Found</code> unless the caller authenticates with access to that organization.</li>
+<li><strong>Activity thresholds and case sensitivity on Hacker News</strong>: User IDs in <code>/v0/user/</code> are case-sensitive, and the API only exposes accounts that have public activity such as comments or story submissions. A valid, silent account will not appear in the Firebase API.</li>
+<li><strong>Unrecognized client errors</strong>: Because <strong>RFC 9110</strong> defines <code>200</code> and <code>404</code> as heuristically cacheable by default, intermediate caches can also serve stale existence results unless explicit cache controls are respected. Meanwhile, non-standard codes like <code>419</code> fall outside the standard registry, which caused Sherlock 0.16.2 to log all 7 absent Hacker News fixtures as <code>CLAIMED</code> in the <strong>sherlock vs maigret benchmark</strong>.</li>
+</ul>
+<h2>Concrete cleanup and mitigation actions</h2>
+<h3>Hardening tool rules and runner environments</h3>
+<p>Investigators and tool maintainers can eliminate most of these errors with three targeted fixes grounded in our benchmark data:</p>
+<ul>
+<li><strong>Reject status-only matching on non-standard codes</strong>: Update tool signatures so unrecognized <code>4xx</code> codes such as <code>419</code> map to <code>INCONCLUSIVE</code> rather than <code>CLAIMED</code>, preventing runner blocks from generating 154 false positives.</li>
+<li><strong>Require JSON or DOM confirmation alongside HTTP 200</strong>: Pair <code>200 OK</code> status checks with positive field validation—such as verifying a non-empty JSON user object on GitLab or matching expected profile metadata—to catch soft-200 contradictions.</li>
+<li><strong>Audit CI runner egress IPs</strong>: Do not run production OSINT benchmarks or automated sweeps solely from shared cloud runners like GitHub Actions without accounting for datacenter-IP throttling and <code>403</code> or <code>419</code> blocks.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>Why did Sherlock and Maigret disagree in the repeatability dataset?</h3>
+<p>In the 22-run <strong>sherlock vs maigret benchmark</strong>, Sherlock 0.16.2 logged HTTP <code>419</code> responses on Hacker News as <code>CLAIMED</code>, producing 154 disagreements across 7 absent fixtures. Maigret 0.6.6 recorded zero disagreements across all 660 paired observations, though it still logged 16 inconclusive GitHub checks and 2 inconclusive GitLab checks.</p>
+<h3>Can RFC 9110 status codes alone confirm an OSINT username lead?</h3>
+<p>No. Under RFC 9110, servers may return <code>404</code> instead of <code>403</code> to hide forbidden resources, and platforms can return <code>200 OK</code> on pages that do not correspond to an active API user—as happened across all 20 runs of a contradicted GitLab fixture.</p>
+<h3>How should investigators handle HTTP 403 or 419 responses?</h3>
+<p>Keep them separate from confirmed absences. In the 20-run baseline, treating inconclusive <code>HTTP 419</code> and blocked checks as <code>NOT FOUND</code> would have erased 5 of 100 confirmed GitHub accounts and all 60 of 60 confirmed Hacker News accounts. Re-check those handles via official APIs or a non-datacenter network path.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://www.rfc-editor.org/info/rfc9110/" rel="noopener noreferrer">IETF: RFC 9110: HTTP Semantics</a></li>
+  <li><a href="https://docs.github.com/en/rest/users/users#get-a-user" rel="noopener noreferrer">GitHub Docs: GitHub REST API: Users Endpoint</a></li>
+  <li><a href="https://docs.gitlab.com/api/users/" rel="noopener noreferrer">GitLab Docs: GitLab Users REST API</a></li>
+  <li><a href="https://github.com/HackerNews/API#users" rel="noopener noreferrer">Hacker News / Y Combinator: Hacker News Firebase API Documentation</a></li>
+</ul>
+
+<p>Audit public handles across platforms in your browser using the <a href="/username-checker.html">MyRecon username checker</a> or run a <a href="/reverse-username-lookup.html">reverse username lookup</a>.</p>

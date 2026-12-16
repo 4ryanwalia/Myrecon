@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "All rights reserved. Index may be used to link to the articles.",
   "attribution": {
@@ -9,37 +9,61 @@
     "author_url": "https://www.myrecon.xyz",
     "notice": "Case file summaries are original MyRecon writing. This index may be used to link to them. Reproducing the article text requires a visible credit and a link to the article it came from."
   },
-  "count": 60,
+  "count": 66,
   "case_files": [
     {
       "slug": "irhythm-2026",
       "url": "https://www.myrecon.xyz/breaches/case-files/irhythm-2026.html",
       "headline": "iRhythm 2026: June access, October notifications",
       "subject": "iRhythm 2026 data breach",
-      "description": "iRhythm reported third-party application access in June 2026 and began notices in October. Review the confirmed timeline, exposed data and remaining unknowns.",
+      "description": "iRhythm disclosed June 2026 third-party SaaS access from social engineering and notified 8.2 million patients in October. Review the confirmed timeline.",
       "occurred": "3–8 June 2026",
-      "disclosed": "June 2026; notification update 2 October 2026",
-      "people_count": 0,
-      "vector": "Unauthorized access to third-party-hosted business applications; entry method not disclosed in the reviewed update",
+      "disclosed": "SEC Form 8-K filed 15 June 2026; patient notifications began 2 October 2026",
+      "people_count": 8179772,
+      "vector": "Social engineering targeting third-party-hosted business applications",
       "exposed": [
         "Patient names",
-        "Contact information",
-        "Patient account numbers",
-        "Device serial numbers",
-        "Insurance numbers",
+        "Home addresses",
+        "Email addresses",
+        "Phone numbers",
+        "Dates of birth",
+        "Health insurance numbers",
         "Dates of service",
-        "Dates of birth"
+        "Patient account numbers",
+        "Device serial numbers"
       ],
       "published": "2026-10-25",
-      "updated": "2026-10-25",
-      "reading_minutes": 2
+      "updated": "2026-12-16",
+      "reading_minutes": 13
+    },
+    {
+      "slug": "powerschool-2024",
+      "url": "https://www.myrecon.xyz/breaches/case-files/powerschool-2024.html",
+      "headline": "PowerSchool, 2024: one contractor password and 71 million school records",
+      "subject": "PowerSchool SIS data breach",
+      "description": "A hacker used a password-only contractor login on PowerSchool's support portal in Dec 2024, stealing data on 62 million students and 9.5 million teachers.",
+      "occurred": "September – December 2024 (detected 28 December 2024)",
+      "disclosed": "7 January 2025",
+      "people_count": 71900000,
+      "vector": "Compromised contractor credentials with password-only access to the PowerSource customer-support portal, used to export PowerSchool SIS databases",
+      "exposed": [
+        "Student and teacher names",
+        "Dates of birth",
+        "Home addresses and phone numbers",
+        "Social Security numbers and Canadian SINs",
+        "Medical alert and health information",
+        "Grades and disciplinary/guardian records"
+      ],
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "star-health-2024",
       "url": "https://www.myrecon.xyz/breaches/case-files/star-health-2024.html",
       "headline": "Star Health, 2024: a data leak with a customer service bot",
       "subject": "Star Health customer data leak",
-      "description": "Policy documents and medical reports belonging to Star Health customers were served on demand by Telegram chatbots, a leak distributed as a self-service product rather than a file.",
+      "description": "In 2024, policy papers and medical reports on 31M Star Health customers were served via Telegram chatbots by hacker xenZen, prompting a High Court suit.",
       "occurred": "Publicly surfaced August–September 2024",
       "disclosed": "September 2024",
       "people_count": 31000000,
@@ -55,15 +79,15 @@
         "Claim records"
       ],
       "published": "2026-09-15",
-      "updated": "2026-11-28",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 12
     },
     {
       "slug": "national-public-data-2024",
       "url": "https://www.myrecon.xyz/breaches/case-files/national-public-data-2024.html",
       "headline": "National Public Data, 2024: a company you never used, holding everything about you",
       "subject": "National Public Data breach",
-      "description": "A background-check broker most people had never heard of leaked a file advertised at 2.9 billion records, including Social Security numbers, then went bankrupt.",
+      "description": "Background-check broker National Public Data leaked an archive advertised at 2.9 billion rows with Social Security numbers in 2024, then filed for bankruptcy.",
       "occurred": "Late 2023 – April 2024",
       "disclosed": "Offered for sale April 2024; published broadly in August 2024",
       "people_count": 134000000,
@@ -76,8 +100,8 @@
         "Relatives and associates"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "att-2024",
@@ -96,8 +120,28 @@
         "Cell site identifiers for some records"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
+    },
+    {
+      "slug": "cdk-global-2024",
+      "url": "https://www.myrecon.xyz/breaches/case-files/cdk-global-2024.html",
+      "headline": "CDK Global, 2024: the ransomware attack that halted 15,000 car dealerships",
+      "subject": "CDK Global ransomware cyberattack",
+      "description": "The June 2024 BlackSuit ransomware attack forced CDK Global offline, disrupting 15,000 North American car dealerships and triggering SEC filings and lawsuits.",
+      "occurred": "18 – 19 June 2024",
+      "disclosed": "19 June 2024",
+      "people_count": 0,
+      "vector": "Ransomware intrusion into CDK Global corporate IT and data centre systems, followed by a second breach during initial restoration on 19 June",
+      "exposed": [
+        "Dealership CRM and sales workflow availability",
+        "Customer names, addresses, and contact details (in affected dealer records)",
+        "Financing and transaction records",
+        "Employee and portal data"
+      ],
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "snowflake-2024",
@@ -117,15 +161,80 @@
         "Banking data for some victims"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
+    },
+    {
+      "slug": "ticketmaster-2024",
+      "url": "https://www.myrecon.xyz/breaches/case-files/ticketmaster-2024.html",
+      "headline": "Ticketmaster, 2024: 560 million records taken from a cloud warehouse",
+      "subject": "Ticketmaster Snowflake data breach",
+      "description": "Live Nation disclosed in May 2024 that Ticketmaster data in a Snowflake cloud database was stolen by ShinyHunters, who listed 560M records for $500,000.",
+      "occurred": "2 April – 18 May 2024 (per indictment/reporting); identified 20 May 2024",
+      "disclosed": "31 May 2024 (SEC Form 8-K)",
+      "people_count": 560000000,
+      "vector": "Stolen credentials from infostealer malware used to access a third-party Snowflake cloud database tenant without MFA",
+      "exposed": [
+        "Names",
+        "Email addresses",
+        "Phone numbers",
+        "Mailing addresses",
+        "Ticket order and event history",
+        "Last four digits and expiration dates of payment cards",
+        "Encrypted credit card numbers (for some records)"
+      ],
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "reading_minutes": 13
+    },
+    {
+      "slug": "dell-2024",
+      "url": "https://www.myrecon.xyz/breaches/case-files/dell-2024.html",
+      "headline": "Dell, 2024: 49 million customer records scraped from a partner API",
+      "subject": "Dell customer portal data breach",
+      "description": "An attacker created fake partner accounts on a Dell portal in 2024 and scraped 49 million customer records at 5,000 requests/min via an unthrottled API.",
+      "occurred": "April 2024 (approximately 3 weeks of scraping)",
+      "disclosed": "9 May 2024 (customer notifications)",
+      "people_count": 49000000,
+      "vector": "Lax partner onboarding approval combined with an unrate-limited order-lookup API allowing sequential 7-digit Dell Service Tag brute-forcing",
+      "exposed": [
+        "Customer names",
+        "Physical street addresses",
+        "Dell hardware and order details",
+        "Service tags, warranty, and purchase dates"
+      ],
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "reading_minutes": 13
+    },
+    {
+      "slug": "ascension-healthcare-2024",
+      "url": "https://www.myrecon.xyz/breaches/case-files/ascension-healthcare-2024.html",
+      "headline": "Ascension, 2024: 5.6 million patients and a month on paper charts",
+      "subject": "Ascension Health ransomware attack",
+      "description": "A May 2024 Black Basta ransomware attack forced Ascension hospitals back to paper charts and exposed sensitive records for 5,599,699 patients and employees.",
+      "occurred": "8 May 2024 (detected)",
+      "disclosed": "8 May 2024; 5.6M total filed December 2024",
+      "people_count": 5599699,
+      "vector": "Employee accidentally downloaded a malicious file, enabling Black Basta ransomware deployment and file server exfiltration",
+      "exposed": [
+        "Names and dates of birth",
+        "Addresses and phone numbers",
+        "Social Security numbers",
+        "Medical treatment and clinical notes",
+        "Insurance policy and claim details",
+        "Payment and financial account information"
+      ],
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "change-healthcare-2024",
       "url": "https://www.myrecon.xyz/breaches/case-files/change-healthcare-2024.html",
       "headline": "Change Healthcare, 2024: one login, and American healthcare stopped billing",
       "subject": "Change Healthcare ransomware attack",
-      "description": "A remote access portal without multi-factor authentication let ransomware into the company that processes a third of American medical claims. 190 million people were in the data.",
+      "description": "A remote access portal without multi-factor authentication let ransomware into the company that processes a third of American medical claims.",
       "occurred": "February 2024",
       "disclosed": "21 February 2024",
       "people_count": 190000000,
@@ -140,15 +249,37 @@
         "Billing and claims data"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 15
+    },
+    {
+      "slug": "loandepot-2024",
+      "url": "https://www.myrecon.xyz/breaches/case-files/loandepot-2024.html",
+      "headline": "loanDepot, 2024: ALPHV ransomware, 16.9 million borrowers, and a $25M settlement",
+      "subject": "loanDepot ransomware data breach",
+      "description": "The Jan 2024 ALPHV ransomware attack hit loanDepot's mortgage portals, exposing 16.9 million people's SSNs and bank details, ending in a $25M settlement.",
+      "occurred": "3 – 5 January 2024",
+      "disclosed": "8 January 2024 (SEC 8-K); 16.9M count February 2024",
+      "people_count": 16924007,
+      "vector": "Unauthorized network intrusion and encryption of IT systems by ALPHV / BlackCat ransomware operators",
+      "exposed": [
+        "Names",
+        "Dates of birth",
+        "Mailing addresses and email addresses",
+        "Phone numbers",
+        "Social Security numbers",
+        "Financial account numbers"
+      ],
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "british-library-2023",
       "url": "https://www.myrecon.xyz/breaches/case-files/british-library-2023.html",
       "headline": "The British Library, 2023: the ransom was refused and the catalogue stayed dark",
       "subject": "British Library ransomware attack",
-      "description": "Rhysida exfiltrated around 600GB and auctioned it. The lasting damage was not the data leaving, it was that thirty years of accumulated systems could not simply be switched back on.",
+      "description": "Rhysida exfiltrated around 600GB and auctioned it. The lasting damage was not the leak, it was that thirty years of systems could not be switched back on.",
       "occurred": "Detected 28 October 2023",
       "disclosed": "31 October 2023",
       "people_count": 0,
@@ -159,8 +290,8 @@
         "Some user account data"
       ],
       "published": "2026-09-15",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "okta-support-2023",
@@ -178,8 +309,8 @@
         "Names and email addresses of support system users"
       ],
       "published": "2026-09-15",
-      "updated": "2026-11-28",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 9
     },
     {
       "slug": "23andme-2023",
@@ -200,15 +331,15 @@
         "Relationship labels between matched relatives"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 15
     },
     {
       "slug": "mgm-resorts-2023",
       "url": "https://www.myrecon.xyz/breaches/case-files/mgm-resorts-2023.html",
       "headline": "MGM Resorts, 2023: a ten-minute phone call to the help desk",
       "subject": "MGM Resorts cyberattack",
-      "description": "Attackers found an MGM employee on LinkedIn, called the IT help desk pretending to be them, and got a password reset. Slot machines and room keys stopped working for ten days.",
+      "description": "Attackers found an MGM employee on LinkedIn, called the IT help desk pretending to be them, and got a password reset.",
       "occurred": "September 2023",
       "disclosed": "11 September 2023",
       "people_count": 0,
@@ -221,15 +352,15 @@
         "A smaller set of Social Security and passport numbers"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "moveit-2023",
       "url": "https://www.myrecon.xyz/breaches/case-files/moveit-2023.html",
       "headline": "MOVEit, 2023: one file transfer product, 2,700 organisations",
       "subject": "MOVEit Transfer mass exploitation",
-      "description": "A zero-day in a file transfer product let one criminal group steal data from thousands of organisations over a single weekend, most of which had never heard of it.",
+      "description": "A zero-day SQL injection flaw (CVE-2023-34362) in MOVEit Transfer let Cl0p steal data from 2,700+ organisations and 93 million people in May 2023.",
       "occurred": "27 May 2023 onwards",
       "disclosed": "31 May 2023",
       "people_count": 90000000,
@@ -243,8 +374,8 @@
         "Health data, depending on the victim organisation"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "latitude-financial-2023",
@@ -265,15 +396,15 @@
         "Dates of birth"
       ],
       "published": "2026-09-15",
-      "updated": "2026-11-28",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "lastpass-2022",
       "url": "https://www.myrecon.xyz/breaches/case-files/lastpass-2022.html",
       "headline": "LastPass, 2022: the vaults were stolen, and then attacked offline",
       "subject": "LastPass data breach",
-      "description": "An engineer's home media server was the way into a password manager's cloud backups. Customer vaults were copied, and attackers have been cracking them ever since.",
+      "description": "An engineer's home media server was the way into a password manager's cloud backups. Customer vaults were copied and cracked offline ever since.",
       "occurred": "August and November 2022",
       "disclosed": "August 2022; full scope disclosed December 2022",
       "people_count": 25000000,
@@ -288,15 +419,15 @@
         "IP addresses"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-22",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "aiims-delhi-2022",
       "url": "https://www.myrecon.xyz/breaches/case-files/aiims-delhi-2022.html",
       "headline": "AIIMS Delhi, 2022: the hospital went back to paper, and the record stayed thin",
       "subject": "AIIMS Delhi ransomware attack",
-      "description": "Ransomware took India's flagship public hospital offline for weeks. What was taken, whether a ransom was demanded, and who was responsible were never established publicly.",
+      "description": "Ransomware took India's flagship public hospital offline for weeks. What was taken, whether a ransom was demanded, and who did it were never made public.",
       "occurred": "23 November 2022",
       "disclosed": "23 November 2022",
       "people_count": 0,
@@ -307,8 +438,8 @@
         "Clinical service availability"
       ],
       "published": "2026-09-15",
-      "updated": "2026-11-28",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 12
     },
     {
       "slug": "medibank-2022",
@@ -329,8 +460,8 @@
         "Health claims data including procedures and diagnoses"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "optus-2022",
@@ -353,15 +484,15 @@
         "Medicare numbers"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "uber-2022",
       "url": "https://www.myrecon.xyz/breaches/case-files/uber-2022.html",
       "headline": "Uber, 2022: multi-factor authentication held, and then somebody sent a WhatsApp message",
       "subject": "Uber 2022 internal systems breach",
-      "description": "A contractor's password was bought, their phone was buried in approval prompts, and a helpful message finished the job. The real prize was an admin credential sitting in a script.",
+      "description": "In Sept 2022, Lapsus$ bypassed Uber's MFA via push fatigue and WhatsApp pretexting, then found hardcoded admin secrets in a PowerShell script.",
       "occurred": "15 September 2022",
       "disclosed": "15 September 2022",
       "people_count": 0,
@@ -372,15 +503,15 @@
         "Internal vulnerability reports"
       ],
       "published": "2026-09-15",
-      "updated": "2026-11-28",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 12
     },
     {
       "slug": "twilio-0ktapus-2022",
       "url": "https://www.myrecon.xyz/breaches/case-files/twilio-0ktapus-2022.html",
       "headline": "0ktapus, 2022: one text message, one hundred and thirty companies",
       "subject": "0ktapus phishing campaign",
-      "description": "A single SMS phishing campaign harvested credentials and one-time codes from employees at more than 130 companies. Cloudflare was targeted with the same messages and lost nothing.",
+      "description": "In Aug 2022, Scattered Spider's 0ktapus SMS phishing hit Twilio staff, exposing 163 customer tenants and 1,900 Signal accounts while Cloudflare stopped it.",
       "occurred": "July – August 2022",
       "disclosed": "August 2022",
       "people_count": 0,
@@ -392,8 +523,8 @@
         "Phone numbers of 1,900 Signal users"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 10
     },
     {
       "slug": "twitter-2022",
@@ -411,8 +542,8 @@
         "The linked account handle and public profile data"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 3
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "t-mobile-2021",
@@ -433,8 +564,8 @@
         "Account PINs for some prepaid customers"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 12
     },
     {
       "slug": "kaseya-2021",
@@ -452,15 +583,15 @@
         "Operational downtime across unrelated industries"
       ],
       "published": "2026-09-15",
-      "updated": "2026-11-28",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "air-india-2021",
       "url": "https://www.myrecon.xyz/breaches/case-files/air-india-2021.html",
       "headline": "Air India, 2021: ten years of passengers, lost by a supplier",
       "subject": "Air India data breach",
-      "description": "Air India lost 4.5 million passengers' data, including passport details going back a decade, because the company that runs its reservation platform was breached.",
+      "description": "Air India lost 4.5 million passengers' data, including passport details going back a decade, when the firm running its reservation platform was breached.",
       "occurred": "February 2021",
       "disclosed": "21 May 2021",
       "people_count": 4500000,
@@ -475,15 +606,15 @@
         "Some payment card data, without CVV"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 3
+      "updated": "2026-12-16",
+      "reading_minutes": 12
     },
     {
       "slug": "colonial-pipeline-2021",
       "url": "https://www.myrecon.xyz/breaches/case-files/colonial-pipeline-2021.html",
       "headline": "Colonial Pipeline, 2021: one leaked password, and the fuel stopped",
       "subject": "Colonial Pipeline ransomware attack",
-      "description": "A disused VPN account with no second factor let ransomware into the company that supplies nearly half the US East Coast's fuel. The pipeline stopped for six days.",
+      "description": "A disused VPN account with no second factor let ransomware into the company that supplies nearly half the US East Coast's fuel.",
       "occurred": "6–7 May 2021",
       "disclosed": "8 May 2021",
       "people_count": 0,
@@ -493,8 +624,8 @@
         "Personal data of a small number of individuals"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "facebook-scrape-2021",
@@ -517,15 +648,15 @@
         "Some email addresses and dates of birth"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "mobikwik-2021",
       "url": "https://www.myrecon.xyz/breaches/case-files/mobikwik-2021.html",
       "headline": "MobiKwik, 2021: the breach that was denied while people searched their own KYC files",
       "subject": "MobiKwik alleged data leak",
-      "description": "Data said to cover 99 million MobiKwik users was offered for sale with a portal where anyone could look themselves up. The company called the reports baseless. The RBI ordered an audit.",
+      "description": "Data said to cover 99 million MobiKwik users appeared on a searchable dark-web portal in March 2021. The firm denied a breach while the RBI ordered an audit.",
       "occurred": "Reported from January 2021; the sale portal appeared in March 2021",
       "disclosed": "Never formally disclosed by the company",
       "people_count": 0,
@@ -538,15 +669,15 @@
         "Alleged KYC documents including Aadhaar and PAN card images"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "accellion-2021",
       "url": "https://www.myrecon.xyz/breaches/case-files/accellion-2021.html",
       "headline": "Accellion FTA, 2021: the rehearsal for MOVEit",
       "subject": "Accellion File Transfer Appliance breach",
-      "description": "Attackers found zero-day flaws in a twenty-year-old file transfer appliance nearing end of life and used them to rob central banks, regulators and hospitals at once.",
+      "description": "Attackers found zero-day flaws in a twenty-year-old file transfer appliance nearing end of life and used them to rob central banks, regulators and hospitals.",
       "occurred": "Mid-December 2020 – January 2021",
       "disclosed": "January 2021",
       "people_count": 0,
@@ -559,15 +690,15 @@
         "Government and central bank data"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 10
     },
     {
       "slug": "solarwinds-2020",
       "url": "https://www.myrecon.xyz/breaches/case-files/solarwinds-2020.html",
       "headline": "SolarWinds, 2020: 18,000 organisations installed the backdoor themselves",
       "subject": "SolarWinds supply chain attack",
-      "description": "Attackers compromised SolarWinds' build system and shipped a backdoor inside a signed software update. Around 18,000 customers installed it. Fewer than 100 were the point.",
+      "description": "Russian SVR hackers compromised SolarWinds' build pipeline in 2020, pushing the SUNBURST backdoor to 18,000 customers. The SEC dismissed its suit in Nov 2025.",
       "occurred": "September 2019 – June 2020",
       "disclosed": "8 December 2020",
       "people_count": 0,
@@ -579,8 +710,8 @@
         "Authentication tokens"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "clearview-ai-2020",
@@ -598,8 +729,8 @@
         "Clearview's own client list and search counts"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "capital-one-2019",
@@ -624,15 +755,15 @@
         "1 million Canadian Social Insurance numbers"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "first-american-2019",
       "url": "https://www.myrecon.xyz/breaches/case-files/first-american-2019.html",
       "headline": "First American, 2019: 885 million documents behind a number you could count up",
       "subject": "First American Financial document exposure",
-      "description": "Sixteen years of mortgage paperwork, bank details, Social Security numbers, wire receipts, sat behind sequential document IDs in a URL, with no login of any kind.",
+      "description": "Sixteen years of mortgage records, bank details, SSNs, and wire receipts sat behind sequential document IDs in a URL with no login required.",
       "occurred": "Documents were reachable from at least 2003 until May 2019",
       "disclosed": "24 May 2019",
       "people_count": 0,
@@ -646,15 +777,15 @@
         "Driver's licence images"
       ],
       "published": "2026-09-15",
-      "updated": "2026-11-28",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "collection-1-2019",
       "url": "https://www.myrecon.xyz/breaches/case-files/collection-1-2019.html",
       "headline": "Collection #1, 2019: 773 million addresses, and nobody was breached",
       "subject": "Collection #1 credential aggregate",
-      "description": "Collection #1 was not a hack. It was 87GB of everyone else's hacks, merged and deduplicated into a single file built for one purpose: automated login attempts.",
+      "description": "Collection #1 was not a hack. It was 87GB of everyone else's breaches, merged and deduplicated into a single file built for automated login attempts.",
       "occurred": "Circulating from late 2018",
       "disclosed": "17 January 2019",
       "people_count": 772904991,
@@ -664,8 +795,8 @@
         "Cracked plaintext passwords"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "marriott-starwood-2018",
@@ -688,8 +819,8 @@
         "Some encrypted payment cards"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "british-airways-2018",
@@ -710,15 +841,15 @@
         "CVV security codes"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "singhealth-2018",
       "url": "https://www.myrecon.xyz/breaches/case-files/singhealth-2018.html",
       "headline": "SingHealth, 2018: 1.5 million patients, taken on the way to one of them",
       "subject": "SingHealth cyberattack",
-      "description": "An advanced attacker spent months inside Singapore's largest health system, repeatedly and specifically seeking one patient's records. A million and a half others were taken en route.",
+      "description": "An APT compromised 1.5 million SingHealth patient records in 2018 to target Singapore's Prime Minister, leading to a public COI report and S$1M PDPC fines.",
       "occurred": "Initial compromise around August 2017; bulk exfiltration 27 June – 4 July 2018",
       "disclosed": "20 July 2018",
       "people_count": 1500000,
@@ -733,15 +864,15 @@
         "Outpatient dispensed medicines"
       ],
       "published": "2026-09-15",
-      "updated": "2026-11-28",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "cambridge-analytica-2018",
       "url": "https://www.myrecon.xyz/breaches/case-files/cambridge-analytica-2018.html",
       "headline": "Cambridge Analytica, 2018: the breach that was not a breach",
       "subject": "Facebook and Cambridge Analytica data scandal",
-      "description": "Data on 87 million Facebook users reached a political consultancy. Nothing was hacked. The platform handed it over through a documented feature working exactly as designed.",
+      "description": "Data on 87 million Facebook users reached a political consultancy. Nothing was hacked; the platform handed it over through a documented feature as designed.",
       "occurred": "2013 – 2015, disclosed publicly in March 2018",
       "disclosed": "17 March 2018",
       "people_count": 87000000,
@@ -754,15 +885,15 @@
         "Some private messages for a small subset"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "aadhaar-exposures-2018",
       "url": "https://www.myrecon.xyz/breaches/case-files/aadhaar-exposures-2018.html",
       "headline": "Aadhaar, 2018: what the reported exposures actually showed",
       "subject": "Aadhaar data exposure reports",
-      "description": "Reports of Aadhaar data being sold and leaked through third-party systems were denied by the authority as breaches of its database. Both positions can be true, and that is the lesson.",
+      "description": "Reports of Aadhaar data being sold and leaked through third-party systems were denied by the authority as breaches of its database.",
       "occurred": "Reported January – March 2018",
       "disclosed": "January 2018 onwards",
       "people_count": 0,
@@ -773,8 +904,8 @@
         "Addresses and other demographic details, as reported by journalists and researchers"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 15
     },
     {
       "slug": "uber-2016",
@@ -793,15 +924,15 @@
         "600,000 US driver's licence numbers"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "equifax-2017",
       "url": "https://www.myrecon.xyz/breaches/case-files/equifax-2017.html",
       "headline": "Equifax, 2017: 147 million people, one unpatched web form",
       "subject": "Equifax data breach",
-      "description": "The Equifax breach exposed 147.9 million people. A patch had been available for two months, and an expired certificate meant nobody saw the data leaving for 76 days.",
+      "description": "Equifax exposed 147.9 million people. A patch had been out for two months, and an expired certificate meant nobody saw the data leaving for 76 days.",
       "occurred": "13 May – 29 July 2017",
       "disclosed": "7 September 2017",
       "people_count": 147900000,
@@ -815,30 +946,30 @@
         "209,000 credit card numbers"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-22",
-      "reading_minutes": 7
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "notpetya-2017",
       "url": "https://www.myrecon.xyz/breaches/case-files/notpetya-2017.html",
       "headline": "NotPetya, 2017: the update that cost ten billion dollars",
       "subject": "NotPetya cyberattack",
-      "description": "A backdoored update to Ukrainian tax software destroyed the networks of shipping lines, drugmakers and food companies worldwide within hours. Damage is estimated at $10 billion.",
+      "description": "A backdoored update to Ukrainian tax software in June 2017 unleashed NotPetya wiper malware worldwide, causing $10B in damage and years of litigation.",
       "occurred": "27 June 2017",
       "disclosed": "27 June 2017",
       "people_count": 0,
       "vector": "Compromised update server for M.E.Doc, Ukrainian tax accounting software, then automatic spread using EternalBlue and stolen credentials",
       "exposed": [],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "wannacry-2017",
       "url": "https://www.myrecon.xyz/breaches/case-files/wannacry-2017.html",
       "headline": "WannaCry, 2017: the patch had been available for two months",
       "subject": "WannaCry ransomware outbreak",
-      "description": "A leaked intelligence-agency exploit turned ransomware into a worm that needed nobody to click anything. Microsoft had shipped the fix in March. The NHS lost 19,000 appointments in May.",
+      "description": "WannaCry spread via the leaked EternalBlue SMBv1 exploit in May 2017, hitting 200,000+ PCs and costing the NHS £92M before a $10 domain kill switch slowed it.",
       "occurred": "12 May 2017",
       "disclosed": "12 May 2017",
       "people_count": 0,
@@ -848,15 +979,15 @@
         "Clinical service availability"
       ],
       "published": "2026-09-15",
-      "updated": "2026-11-28",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 15
     },
     {
       "slug": "yahoo-2013-2014",
       "url": "https://www.myrecon.xyz/breaches/case-files/yahoo-2013-2014.html",
       "headline": "Yahoo, 2013–2014: three billion accounts, and three years of silence",
       "subject": "Yahoo data breaches",
-      "description": "Yahoo lost every account it had, three billion of them, in two separate intrusions, then disclosed them three years later in the middle of selling the company.",
+      "description": "Yahoo lost every account it had, three billion of them, in two intrusions, then disclosed them three years later in the middle of selling the firm.",
       "occurred": "August 2013 and late 2014",
       "disclosed": "September and December 2016; revised to 3 billion in October 2017",
       "people_count": 3000000000,
@@ -870,15 +1001,15 @@
         "Security questions and answers, some unencrypted"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "dropbox-2012",
       "url": "https://www.myrecon.xyz/breaches/case-files/dropbox-2012.html",
       "headline": "Dropbox, 2012: an employee reused a password, and 68 million accounts followed",
       "subject": "Dropbox data breach",
-      "description": "A Dropbox employee used their LinkedIn password on a corporate account. When LinkedIn was breached, so was Dropbox, 68 million credentials, revealed four years later.",
+      "description": "A Dropbox employee reused their LinkedIn password on a corporate account. When LinkedIn was breached, so was Dropbox: 68M credentials, revealed 4 years later.",
       "occurred": "Mid-2012",
       "disclosed": "Confirmed at the time as an email exposure; full scale revealed August 2016",
       "people_count": 68600000,
@@ -888,15 +1019,15 @@
         "Password hashes, about half bcrypt, about half salted SHA-1"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 3
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "myspace-2016",
       "url": "https://www.myrecon.xyz/breaches/case-files/myspace-2016.html",
       "headline": "MySpace, 2016: 360 million accounts from a website nobody used any more",
       "subject": "MySpace data breach",
-      "description": "The MySpace passwords were years old and the site was long abandoned. That is exactly why the breach worked, abandoned accounts still hold passwords people reuse.",
+      "description": "Around 360 million MySpace accounts from 2008 surfaced for sale in May 2016, showing how unsalted SHA-1 hashes from abandoned sites still power attacks.",
       "occurred": "Around 2008; surfaced May 2016",
       "disclosed": "May 2016",
       "people_count": 360000000,
@@ -907,15 +1038,15 @@
         "Unsalted SHA-1 password hashes"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 3
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "vtech-2015",
       "url": "https://www.myrecon.xyz/breaches/case-files/vtech-2015.html",
       "headline": "VTech, 2015: six million children in a toy company's database",
       "subject": "VTech data breach",
-      "description": "A breach of a children's tablet maker exposed 6.4 million child profiles, along with chat logs and photographs. The attacker's stated motive was to prove it was possible.",
+      "description": "A 2015 SQL injection breach at VTech exposed 6.4 million child profiles, photos, and chat logs, leading to the FTC's first COPPA connected-toy fine ($650k).",
       "occurred": "14 November 2015",
       "disclosed": "27 November 2015",
       "people_count": 6400000,
@@ -930,15 +1061,15 @@
         "Chat logs and photographs from Kid Connect"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "talktalk-2015",
       "url": "https://www.myrecon.xyz/breaches/case-files/talktalk-2015.html",
       "headline": "TalkTalk, 2015: a nineteen-year-old and a webpage nobody owned",
       "subject": "TalkTalk data breach",
-      "description": "TalkTalk lost 156,959 customers' data to a SQL injection attack on three webpages it had inherited in an acquisition and forgotten about. Teenagers found them.",
+      "description": "TalkTalk lost 156,959 customers' data to a SQL injection attack on three webpages it had inherited in an acquisition and forgotten about.",
       "occurred": "15 – 21 October 2015",
       "disclosed": "22 October 2015",
       "people_count": 156959,
@@ -953,15 +1084,15 @@
         "Bank account numbers and sort codes"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "ashley-madison-2015",
       "url": "https://www.myrecon.xyz/breaches/case-files/ashley-madison-2015.html",
       "headline": "Ashley Madison, 2015: when the data itself was the weapon",
       "subject": "Ashley Madison data breach",
-      "description": "The Impact Team did not sell the Ashley Madison data. They published it, 32 million people, a paid deletion service that did not delete, and consequences measured in lives.",
+      "description": "The Impact Team did not sell Ashley Madison data. They published it: 32 million people, a paid deletion service that failed, and fallout measured in lives.",
       "occurred": "July 2015",
       "disclosed": "19 July 2015; data published 18–20 August 2015",
       "people_count": 32000000,
@@ -975,15 +1106,15 @@
         "bcrypt password hashes, plus a weak legacy token"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 5
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "opm-2015",
       "url": "https://www.myrecon.xyz/breaches/case-files/opm-2015.html",
       "headline": "OPM, 2015: 21.5 million security clearance files, fingerprints included",
       "subject": "US Office of Personnel Management data breach",
-      "description": "The US government lost the background investigation files of 21.5 million people, every relationship, debt and indiscretion disclosed to get a security clearance.",
+      "description": "Cyberespionage intrusions into the US Office of Personnel Management exposed 21.5M clearance files and 5.6M fingerprints, ending in a $63M settlement.",
       "occurred": "2014 – April 2015",
       "disclosed": "June 2015",
       "people_count": 21500000,
@@ -1000,15 +1131,15 @@
         "Fingerprints"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "anthem-2015",
       "url": "https://www.myrecon.xyz/breaches/case-files/anthem-2015.html",
       "headline": "Anthem, 2015: 78.8 million health records and one query that looked wrong",
       "subject": "Anthem data breach",
-      "description": "A database administrator noticed a query running under his own name that he had not run. Behind it were 78.8 million member records, taken over the course of a year.",
+      "description": "A database administrator spotted a query running under his own name that he had not run. Behind it were 78.8 million member records taken over a full year.",
       "occurred": "February 2014 – January 2015",
       "disclosed": "4 February 2015",
       "people_count": 78800000,
@@ -1023,15 +1154,15 @@
         "Employment and income data"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "sony-pictures-2014",
       "url": "https://www.myrecon.xyz/breaches/case-files/sony-pictures-2014.html",
       "headline": "Sony Pictures, 2014: the breach that destroyed the computers on the way out",
       "subject": "Sony Pictures Entertainment hack",
-      "description": "Attackers took everything a film studio had, emails, salaries, medical records, unreleased films, then wiped the machines and published the contents week by week.",
+      "description": "In November 2014, Guardians of Peace stole executive emails, 47,000 employee records, and unreleased films from Sony Pictures, then wiped thousands of drives.",
       "occurred": "November 2014",
       "disclosed": "24 November 2014",
       "people_count": 47000,
@@ -1045,15 +1176,15 @@
         "Unreleased films"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 3
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "jpmorgan-2014",
       "url": "https://www.myrecon.xyz/breaches/case-files/jpmorgan-2014.html",
       "headline": "JPMorgan Chase, 2014: one server without two-factor authentication",
       "subject": "JPMorgan Chase data breach",
-      "description": "A bank spending a quarter of a billion dollars a year on security lost contact data for 83 million households because a single server had been missed in an upgrade.",
+      "description": "A bank spending $250M a year on security lost contact data for 83 million households because a single server was missed in an upgrade.",
       "occurred": "June – August 2014",
       "disclosed": "2 October 2014",
       "people_count": 83000000,
@@ -1066,8 +1197,8 @@
         "Internal customer categorisation"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "home-depot-2014",
@@ -1086,8 +1217,8 @@
         "Email addresses"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "ebay-2014",
@@ -1108,15 +1239,15 @@
         "Encrypted passwords"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 12
     },
     {
       "slug": "morrisons-2014",
       "url": "https://www.myrecon.xyz/breaches/case-files/morrisons-2014.html",
       "headline": "Morrisons, 2014: the auditor who published the payroll",
       "subject": "Morrisons payroll data leak",
-      "description": "A senior internal auditor with a grudge copied the payroll file of nearly 100,000 Morrisons staff and posted it online. The case ran to the UK Supreme Court and changed employer liability.",
+      "description": "A senior internal auditor leaked payroll data on 99,998 Morrisons staff in 2014. The case reached the UK Supreme Court in 2020 over employer liability.",
       "occurred": "January – March 2014",
       "disclosed": "13 March 2014",
       "people_count": 99998,
@@ -1130,15 +1261,15 @@
         "Salaries"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "target-2013",
       "url": "https://www.myrecon.xyz/breaches/case-files/target-2013.html",
       "headline": "Target, 2013: 40 million cards, and the air-conditioning contractor",
       "subject": "Target data breach",
-      "description": "Attackers entered Target's network through a refrigeration contractor's stolen login, then scraped 40 million card numbers from the tills during the Christmas rush.",
+      "description": "Hackers stole credentials from HVAC vendor Fazio Mechanical to enter Target's network in late 2013, scraping 40 million payment cards with BlackPOS.",
       "occurred": "27 November – 15 December 2013",
       "disclosed": "18 December 2013",
       "people_count": 70000000,
@@ -1154,15 +1285,15 @@
         "Email addresses"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "adobe-2013",
       "url": "https://www.myrecon.xyz/breaches/case-files/adobe-2013.html",
       "headline": "Adobe, 2013: 153 million records and the world's worst crossword",
       "subject": "Adobe data breach",
-      "description": "Adobe encrypted its passwords instead of hashing them, then stored every password hint in plain text beside them, turning the dump into a puzzle anyone could solve.",
+      "description": "Adobe encrypted passwords instead of hashing them, then stored password hints in plain text beside them, turning the dump into a puzzle anyone could solve.",
       "occurred": "Discovered September 2013",
       "disclosed": "3 October 2013",
       "people_count": 153000000,
@@ -1176,8 +1307,8 @@
         "Product source code"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "linkedin-2012",
@@ -1194,8 +1325,8 @@
         "Unsalted SHA-1 password hashes"
       ],
       "published": "2026-09-14",
-      "updated": "2026-09-14",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "sony-psn-2011",
@@ -1217,8 +1348,8 @@
         "Some card details on file"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 14
     },
     {
       "slug": "rockyou-2009",
@@ -1235,15 +1366,15 @@
         "Passwords in plain text"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 4
+      "updated": "2026-12-16",
+      "reading_minutes": 12
     },
     {
       "slug": "heartland-2008",
       "url": "https://www.myrecon.xyz/breaches/case-files/heartland-2008.html",
       "headline": "Heartland, 2008: 130 million cards from a company that had just passed its audit",
       "subject": "Heartland Payment Systems data breach",
-      "description": "Heartland was certified compliant with the card industry security standard. A SQL injection flaw let attackers plant a sniffer on the network that processed 100 million transactions a month.",
+      "description": "Heartland was certified PCI compliant when a SQL injection flaw let attackers plant a sniffer on the network processing 100 million cards a month.",
       "occurred": "December 2007 – 2008",
       "disclosed": "20 January 2009",
       "people_count": 130000000,
@@ -1254,8 +1385,8 @@
         "Magnetic stripe track data"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 3
+      "updated": "2026-12-16",
+      "reading_minutes": 13
     },
     {
       "slug": "tjx-2007",
@@ -1273,8 +1404,8 @@
         "Some driver's licence numbers and names"
       ],
       "published": "2026-09-14",
-      "updated": "2026-11-28",
-      "reading_minutes": 3
+      "updated": "2026-12-16",
+      "reading_minutes": 15
     }
   ]
 }

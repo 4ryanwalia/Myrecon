@@ -1,19 +1,7 @@
-<p>The passwords in this one were stored as PBKDF2 hashes, which is the thing
-most companies in this archive got wrong and Canadian Tire got right. It is
-worth saying plainly, because breach coverage rarely does: a strong, slow hash
-means the password field is the part of this file least likely to hurt you.</p>
+<p>What happened: On 2 October 2025, Canadian Tire Corporation (canadiantire.ca) detected unauthorized access inside a shared backend e-commerce database serving multiple retail banners: Canadian Tire, SportChek, Mark's / L'Equipeur, and Party City. When the leaked database surfaced online and was indexed by Have I Been Pwned (HIBP) on 25 February 2026, it totaled nearly 42 million records and 38,306,562 unique email addresses. HIBP verified eight exposed data classes: dates of birth (full DOBs for a subset of fewer than 150,000 accounts, birth years more broadly), email addresses, genders, names, partial credit card data (card type, expiry date, and masked card numbers), passwords stored as PBKDF2 hashes, phone numbers, and physical addresses. Canadian Tire confirmed that in-store point-of-sale transactions, Canadian Tire Bank data, and Triangle Rewards loyalty program records were unaffected.</p>
 
-<p>The part that will is the combination underneath it. Name, date of birth,
-address, phone number and the card type, expiry and last four digits, all in
-one row. The disclosure notes that bank account information was not affected,
-which is true and beside the point, nobody defrauds a retail customer by
-knowing their account number. They do it by calling with the last four digits
-of the card, the correct expiry, and the customer's own date of birth, which
-is a script this file writes for them.</p>
+<p>How it happened (technical root cause): Canadian Tire confirmed unauthorized access to its shared e-commerce customer database, but did not publish a technical post-mortem identifying the exact entry point. One engineering strength stood out: passwords were stored using PBKDF2, a slow, iterated key-derivation hash that significantly resists offline cracking for strong passwords. However, consolidating customer profiles across four major retail banners into one shared backend database enlarged the blast radius to tens of millions of shoppers.</p>
 
-<p>Masked card data is classified as low sensitivity because it cannot be used
-to transact. It can be used to be believed, and that is the attack that
-follows a retail breach.</p>
+<p>Why it happened (motive and threat actor context): No named extortion group claimed responsibility and no ransom demand was publicly confirmed. Even with PBKDF2-protected passwords and non-spendable masked card digits, pairing names, addresses, phone numbers, birth dates, and partial card metadata gives scammers high-credibility scripts for fake order-confirmation calls, tire warranty scams, and delivery smishing.</p>
 
-<p>The record also gives the size of the gap between breach and visibility. The breach date is October 2025, and the data reached HIBP in February 2026. That is a gap of roughly four months, and the first useful question for anyone in the file is not whether they were affected but which details were attached to their row: the date of birth and partial card data appear only for a subset.</p>
-<p>The company states that loyalty programme data was not affected, which matters because loyalty accounts are where points can be spent quickly by someone else. That leaves the familiar retail scripts: delivery problems, warranty claims on large purchases such as tyres or appliances, and refund offers that ask you to "confirm" the card you used. If a caller can quote the card type, expiry and last four digits, that is evidence they have this file, not evidence they work for the retailer.</p>
+<p>What happened next (timeline and remediation): Canadian Tire disclosed the incident in October 2025, secured the affected environment with external cybersecurity experts, notified privacy regulators, and offered credit monitoring to individuals whose full dates of birth were exposed. Nearly four months elapsed between the October breach and HIBP indexing in February 2026, while Canadian privacy attorneys initiated class-action proceedings. Although strong PBKDF2 hashing reduces offline password-cracking risk for complex passwords, security analysts advised customers who reused simple passwords across Canadian Tire, SportChek, Mark's, or Party City to rotate them, enable multi-factor authentication on other accounts, add verbal PINs with banks or mobile carriers where birth dates were exposed, and treat calls quoting masked last-four card digits as fraudulent.</p>

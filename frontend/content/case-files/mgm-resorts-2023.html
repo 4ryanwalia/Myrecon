@@ -1,10 +1,10 @@
 <!--
 {
   "headline": "MGM Resorts, 2023: a ten-minute phone call to the help desk",
-  "seoTitle": "MGM Resorts Hack 2023: Scattered Spider Explained",
+  "seoTitle": "MGM Resorts Hack 2023: Scattered Spider Explained | MyRecon",
   "subject": "MGM Resorts cyberattack",
   "kicker": "2023 · Hospitality",
-  "description": "Attackers found an MGM employee on LinkedIn, called the IT help desk pretending to be them, and got a password reset. Slot machines and room keys stopped working for ten days.",
+  "description": "Attackers found an MGM employee on LinkedIn, called the IT help desk pretending to be them, and got a password reset.",
   "cardBlurb": "No exploit, no malware on the way in. A phone call, a name from LinkedIn, and a help desk doing what help desks are measured on: being helpful quickly.",
   "records": "Personal data of customers who transacted with MGM before March 2019",
   "occurred": "September 2023",
@@ -12,76 +12,142 @@
   "vector": "Social engineering of the IT help desk to obtain a credential reset, then abuse of the identity provider",
   "actor": "Scattered Spider (UNC3944) working with the ALPHV/BlackCat ransomware operation",
   "cost": "MGM reported roughly $100 million in impact for the quarter, plus about $10 million in one-off costs",
-  "exposed": ["Names", "Contact details", "Dates of birth", "Driver's licence numbers", "A smaller set of Social Security and passport numbers"],
+  "exposed": [
+    "Names",
+    "Contact details",
+    "Dates of birth",
+    "Driver's licence numbers",
+    "A smaller set of Social Security and passport numbers"
+  ],
   "sortDate": "2023-09-11",
   "published": "2026-09-14",
-  "updated": "2026-09-14",
-  "related": ["twilio-0ktapus-2022", "lastpass-2022", "uber-2016"],
+  "updated": "2026-12-16",
+  "related": [
+    "twilio-0ktapus-2022",
+    "lastpass-2022",
+    "uber-2016"
+  ],
   "faq": [
-    { "q": "How did attackers get into MGM without hacking anything?", "a": "They identified an employee through public professional profiles, gathered enough detail to sound like that person, and called the internal IT help desk asking for account recovery. The help desk performed the reset. From there the attackers had a working corporate identity and went after the identity provider that sits behind every other system. The technical skill in this attack was almost entirely conversational." },
-    { "q": "Why did slot machines stop working?", "a": "They did not fail individually. MGM shut down large parts of its own network deliberately to stop the attackers moving further, and modern casino and hotel operations depend on that network for nearly everything, reservations, digital room keys, points of sale, gaming floor systems. The visible chaos was the containment decision, not the attack itself, and that trade-off is one every victim has to make quickly and with poor information." },
-    { "q": "Did MGM pay a ransom?", "a": "MGM has said publicly that it did not pay. Caesars Entertainment, targeted by the same crew shortly before, was widely reported to have paid approximately $15 million. The contrast is instructive: Caesars avoided the operational collapse, MGM avoided funding the group, and both ended up in regulatory filings and class actions regardless." },
-    { "q": "Who is Scattered Spider?", "a": "A loosely organised, largely English-speaking group, many members reportedly young, some teenagers, tracked under names including UNC3944 and Octo Tempest. Their signature is social engineering rather than exploitation: help desk impersonation, SIM swapping, and phishing that targets the account recovery process rather than the password. Several arrests have been made in the US and UK since 2024." }
+    {
+      "q": "How did attackers get into MGM without hacking anything?",
+      "a": "They identified an employee through public professional profiles, gathered enough detail to sound like that person, and called the internal IT help desk asking for account recovery. The help desk performed the reset. From there the attackers had a working corporate identity and went after the identity provider that sits behind every other system. The technical skill in this attack was almost entirely conversational."
+    },
+    {
+      "q": "Why did slot machines stop working?",
+      "a": "They did not fail individually. MGM shut down large parts of its own network deliberately to stop the attackers moving further, and modern casino and hotel operations depend on that network for nearly everything, reservations, digital room keys, points of sale, gaming floor systems. The visible chaos was the containment decision, not the attack itself, and that trade-off is one every victim has to make quickly and with poor information."
+    },
+    {
+      "q": "Did MGM pay a ransom?",
+      "a": "MGM has said publicly that it did not pay. Caesars Entertainment, targeted by the same crew shortly before, was widely reported to have paid approximately $15 million. The contrast is instructive: Caesars avoided the operational collapse, MGM avoided funding the group, and both ended up in regulatory filings and class actions regardless."
+    },
+    {
+      "q": "Who is Scattered Spider?",
+      "a": "A loosely organised, largely English-speaking group, many members reportedly young, some teenagers, tracked under names including UNC3944 and Octo Tempest. Their signature is social engineering rather than exploitation: help desk impersonation, SIM swapping, and phishing that targets the account recovery process rather than the password. Several arrests have been made in the US and UK since 2024."
+    }
   ],
   "sources": [
-    { "label": "MGM Resorts International Form 8-K filings, September and October 2023", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MGM&type=8-K", "note": "the source of the ~$100m impact figure" },
-    { "label": "MGM Resorts customer notification, October 2023" },
-    { "label": "Caesars Entertainment Form 8-K, September 2023" },
-    { "label": "CISA and FBI joint advisory AA23-320A on Scattered Spider", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a" }
+    {
+      "label": "MGM Resorts International, SEC Form 8-K (5 October 2023 Cybersecurity Financial Impact Filing)",
+      "url": "https://www.sec.gov/ixviewer/ix.html?doc=/Archives/edgar/data/789570/000119312523251667/d461062d8k.htm",
+      "note": "Official SEC filing estimating $100M Q3 Adjusted Property EBITDAR hit and confirming customer PII/SSN/passport theft"
+    },
+    {
+      "label": "CISA & FBI, Joint Cybersecurity Advisory AA23-320A: Scattered Spider TTPs (November 2023)",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a",
+      "note": "Federal advisory documenting help-desk MFA social engineering, Okta/Azure hijacking, and ALPHV deployment"
+    },
+    {
+      "label": "BleepingComputer, MGM Resorts Ransomware Attack Led to $100 Million Loss and Data Theft (October 2023)",
+      "url": "https://www.bleepingcomputer.com/news/security/mgm-resorts-ransomware-attack-led-to-100-million-loss-data-theft/",
+      "note": "Detailed reporting on 10-day Las Vegas Strip operational shutdown, guest data theft, and ransom refusal"
+    },
+    {
+      "label": "MGM Data Settlement Portal, $45 Million Consolidated Class Action Settlement (2019 & 2023 Breaches)",
+      "url": "https://mgmdatasettlement.com/",
+      "note": "Official court-approved $45 million settlement portal covering affected 2019 and September 2023 guests"
+    }
+  ],
+  "motive": "Ransomware extortion by Scattered Spider / ALPHV BlackCat exploiting social engineering against IT help desk staff to hijack Okta MFA.",
+  "keywords": [
+    "MGM Resorts cyberattack 2023",
+    "MGM Resorts Scattered Spider Okta",
+    "MGM Resorts $100 million SEC 8-K",
+    "MGM Resorts $45 million data breach settlement",
+    "MGM ALPHV BlackCat slot machines outage",
+    "was my data in MGM Resorts breach"
   ]
 }
 -->
-<p class="lead">On the Las Vegas Strip in September 2023, guests queued at reception because digital room keys had stopped working, slot machines sat dark, and staff wrote restaurant orders on paper. The intrusion that caused it did not involve a vulnerability. It involved a phone call to the IT help desk by somebody who had read an employee's LinkedIn profile.</p>
+<p>On September 10 and 11, 2023, a cyberattack forced MGM Resorts International to shut down core IT systems across its Las Vegas Strip and regional casino-resorts, triggering a roughly ten-day operational blackout. Digital hotel room keys stopped working, slot machines went dark or failed to dispense payouts, ATMs and restaurant point-of-sale terminals stalled, and front-desk staff reverted to pen and paper for guest check-ins. Unlike rival Caesars Entertainment—which reportedly paid around $15 million silently in a parallel attack weeks earlier—MGM refused to pay the ransom. In an <strong>MGM Resorts $100 million SEC 8-K</strong> filing on October 5, 2023, the company estimated a $100 million hit to third-quarter Adjusted Property EBITDAR alongside less than $10 million in one-time response expenses.</p>
+<p>The <strong>MGM Resorts cyberattack 2023</strong> also exposed personal records belonging to customers who had transacted with the company prior to March 2019, including names, contact details, dates of birth, and driver's license numbers, as well as Social Security numbers, passport numbers, and military identification numbers for a smaller subset of guests. Those disclosures, combined with an earlier July 2019 cloud breach, ultimately led to the <strong>MGM Resorts $45 million data breach settlement</strong> approved in 2025. At the center of the 2023 intrusion was an operational failure in identity verification: attackers spent roughly ten minutes researching an employee on LinkedIn, called MGM's outsourced IT help desk impersonating that worker, and talked support staff into resetting multi-factor authentication (MFA) and password credentials—handing <strong>MGM Resorts Scattered Spider Okta</strong> Super Administrator access to an affiliate of the ALPHV (BlackCat) ransomware gang.</p>
+<h2>Timeline of intrusion and discovery</h2>
+<h3>September 10–12, 2023: Intrusion, containment, and the casino floor shutdown</h3>
+<p>Scattered Spider (tracked as UNC3944) initiated the intrusion on September 10–11, 2023, after gaining access to MGM's Okta identity management tenant and federated Azure environment. As MGM detected the unauthorized activity and moved to contain it by severing Okta access and shutting down internal systems, the attackers deployed BlackCat ransomware across more than 100 ESXi hypervisors. The defensive shutdown and concurrent encryption knocked out MGM's main website, mobile applications, and online reservation systems, while triggering the widespread <strong>MGM ALPHV BlackCat slot machines outage</strong> and disabling credit card terminals and ATMs inside properties.</p>
+<p>MGM publicly disclosed a "cybersecurity issue" affecting certain U.S. systems on September 11 and September 12, 2023, stating that it had shut down systems promptly to mitigate risk to customer data. Days later, threat-intelligence reporting identified the perpetrators as Scattered Spider operating as an affiliate of the Russian-speaking ALPHV/BlackCat ransomware-as-a-service operation.</p>
+<h3>September 20 – October 5, 2023: Restoration and financial disclosure</h3>
+<p>By September 20, 2023, MGM had restored its primary guest-facing systems, though select back-office or remaining systems took additional days to return to normal. On October 5, 2023, MGM filed its Form 8-K with the U.S. Securities and Exchange Commission, quantifying the September disruption at approximately $100 million in lost Adjusted Property EBITDAR across its Las Vegas Strip Resorts and Regional Operations. September occupancy dipped to 88% compared to 93% in the prior-year period due to booking disruptions, though MGM forecast a rebound to 93% in October and record results in November around Formula 1. On October 5–6, MGM also began notifying affected individuals of the pre-March 2019 data theft and opened a dedicated support line (800-621-9437, engagement number B105892) with free credit monitoring.</p>
+<h3>November 2023 – 2025: Federal advisories, scrutiny, and settlement</h3>
+<p>In November 2023, CISA and the FBI published Joint Cybersecurity Advisory AA23-320A detailing Scattered Spider's tactics and urging organizations to enforce phishing-resistant FIDO2/WebAuthn hardware keys and strict callback or video verification for help-desk MFA resets. The Federal Trade Commission also opened an investigation into MGM's data security practices, sparking an ongoing legal dispute over the agency's Civil Investigative Demand (CID) authority. Meanwhile, consolidated federal litigation (<em>Tonya Owens, et al. v. MGM Resorts International et al.</em>) culminated in a $45 million class-action settlement covering both the July 2019 and September 2023 incidents; the U.S. District Court for the District of Nevada granted final approval on June 18, 2025, with cash payments distributed on December 12, 2025.</p>
+<h2>How the breach happened</h2>
+<h3>The ten-minute LinkedIn reconnaissance and help desk vector</h3>
+<p>According to threat-intelligence disclosures and CISA/FBI Joint Advisory AA23-320A, Scattered Spider did not rely on a software zero-day to breach MGM's perimeter. Instead, the English-speaking collective targeted hospitality and gaming operators during peak convention season, when every hour of hotel and casino-floor downtime translates into millions of dollars in lost revenue and heightened extortion leverage.</p>
+<p>Operators spent roughly ten minutes on LinkedIn identifying an MGM employee whose role could be leveraged for initial access. They then telephoned MGM's outsourced IT help desk, impersonated that employee, and persuaded support personnel to reset the target account's password and MFA enrollment. That single social-engineering exchange bypassed the technical protections meant to guard remote authentication.</p>
+<h3>Identity federation, Super Administrator escalation, and ESXi encryption</h3>
+<p>Once inside MGM's Okta identity tenant, the attackers exploited the trust architecture linking Okta to MGM's federated Microsoft Azure environment. Rather than stopping at standard user access, Scattered Spider escalated to Okta Super Administrator privileges and created backdoor identity providers to maintain persistence even if initial credentials were revoked.</p>
+<p>From that central identity plane, the intruders moved laterally across virtualization infrastructure, compromising more than 100 VMware ESXi hypervisors. When MGM's security teams attempted to cut off the attackers' Okta access, the operators retaliated by executing ALPHV/BlackCat ransomware across the compromised ESXi hosts, forcing MGM into a full-scale operational shutdown to contain the blast radius.</p>
+<h3>Verifiable evidence, disputed claims, and unconfirmed details</h3>
+<p>Several core facts are established in primary records: the $100 million Adjusted Property EBITDAR estimate, under $10 million in Q3 one-time remediation and legal costs, and the pre-March 2019 customer data exposure are documented in MGM's October 5, 2023 SEC Form 8-K; the help-desk social engineering, Okta Super Administrator abuse, and ESXi compromise are corroborated by CISA/FBI Advisory AA23-320A and threat-intelligence reporting; and the $45 million settlement terms—offering up to $15,000 for documented losses plus tiered flat payouts of roughly $75, $50, or $20—are confirmed in court settlement notices.</p>
+<p>At the same time, key aspects remain preliminary, unconfirmed, or contested:</p>
+<ul>
+<li><strong>Scope of financial and insurance impact:</strong> MGM emphasized in its Form 8-K that its Q3 financial figures were preliminary and that the "full scope of the costs and related impacts of this issue has not been determined," even though management expected cyber insurance to cover the losses.</li>
+<li><strong>Unaccessed systems and data:</strong> MGM stated it "does not believe" customer passwords, bank account numbers, or payment card data were stolen, nor that systems at The Cosmopolitan of Las Vegas were accessed, and reported no evidence of subsequent identity theft or fraud—claims framed as investigative beliefs rather than absolute certainties.</li>
+<li><strong>Exact victim count and Caesars comparison:</strong> Neither the Form 8-K nor the settlement portal specifies the exact headcount of affected guests, noting only that records belonged to "some" pre-March 2019 customers. Separately, the widely cited $15 million ransom figure for Caesars Entertainment remains a reported figure rather than an audited regulatory disclosure.</li>
+<li><strong>Regulatory dispute:</strong> The FTC's data-security inquiry remains tangled in an unresolved legal challenge over the agency's CID authority.</li>
+</ul>
+<p>For guests still asking <strong>was my data in MGM Resorts breach</strong>, the primary indicator documented by MGM is whether they transacted with the company prior to March 2019 and received an individual breach notice—though the June 3, 2025 deadline to file claims under the $45 million settlement has already passed.</p>
 
-<h2>What happened</h2>
+<h2>Why it happened and attacker motive</h2>
+<h3>Peak-season extortion economics and the Caesars contrast</h3>
+<p>The <strong>MGM Resorts cyberattack 2023</strong> was driven by financial extortion rather than nation-state espionage. Scattered Spider (tracked as UNC3944), an English-speaking collective of young Western cybercriminals, operated as an affiliate of the Russian-speaking ALPHV (BlackCat) ransomware-as-a-service gang. Both groups targeted major hospitality and gaming operators during peak convention season because every hour of hotel and casino-floor downtime costs millions of dollars in lost gaming and room revenue, maximizing pressure on executives to pay multimillion-dollar ransoms.</p>
+<p>That leverage played out differently at the two largest operators on the Las Vegas Strip. Weeks before hitting MGM, Scattered Spider compromised an outsourced vendor at rival Caesars Entertainment, which reportedly paid roughly $15 million quietly to keep systems running. MGM refused to pay. Instead, the company shut down core IT networks and absorbed a roughly ten-day public disruption—including the <strong>MGM ALPHV BlackCat slot machines outage</strong>, offline ATMs, stalled point-of-sale terminals, and paper check-ins—turning the divergence between MGM and Caesars into a central boardroom debate over extortion economics.</p>
+<h3>Outsourced help desks and centralized identity risk</h3>
+<p>Systemic operational incentives also shaped the attack path. Rather than hunting for unpatched software flaws, Scattered Spider exploited the trust placed in outsourced IT support and centralized cloud identity. By spending roughly ten minutes on LinkedIn to identify a target employee and persuading MGM's outsourced help desk to reset that worker's password and multi-factor authentication (MFA), the <strong>MGM Resorts Scattered Spider Okta</strong> intrusion bypassed perimeter defenses. Because Okta was federated to MGM's Azure environment, escalating to Okta Super Administrator privileges and creating backdoor identity providers gave the intruders broad control across the enterprise—and enabled them to retaliate by encrypting over 100 ESXi hypervisors when MGM tried to sever Okta access.</p>
+<h3>Insurance cushions and unquantified long-tail costs</h3>
+<p>Cybersecurity insurance shaped how MGM framed the financial hit. In its <strong>MGM Resorts $100 million SEC 8-K</strong> filing, management stated it expected cyber insurance to be sufficient to cover the operational disruption, less than $10 million in third-quarter one-time response costs, and future incident-related expenses. At the same time, the company acknowledged that the full scope of costs and related impacts had not yet been determined, leaving open how much of the long-tail financial burden would ultimately rest on insurers versus the business.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>SEC disclosures, operational recovery, and verified record revisions</h3>
+<p>MGM first disclosed a cybersecurity issue on September 11 and 12, 2023, stating it had shut down U.S. systems promptly to protect customer data. Primary guest-facing systems were restored by September 20, 2023, with remaining offline systems expected to resume normal operations within days.</p>
+<p>On October 5, 2023, MGM filed its Form 8-K with the U.S. Securities and Exchange Commission, formalizing its preliminary financial estimates and revising the public record on what had been taken. The filing projected an approximate $100 million negative impact on third-quarter 2023 Adjusted Property EBITDAR across its Las Vegas Strip Resorts and Regional Operations, alongside less than $10 million in one-time Q3 expenses for technology consulting, legal fees, and third-party advisors. September occupancy fell to 88%, down from 93% the year prior, due to website and mobile booking outages, though MGM forecast a rebound to 93% in October (compared to 94% the previous year) and record November results driven by Formula 1. Management cautioned that these figures were preliminary and could differ materially in its quarterly Form 10-Q and full earnings release.</p>
+<p>The October 5 filing also confirmed that attackers had stolen personal data belonging to some customers who transacted with MGM prior to March 2019. Exposed records varied by individual and included names, phone numbers, email addresses, postal addresses, genders, dates of birth, and driver's license numbers, plus Social Security numbers and passport numbers for a limited number of guests. Later court settlement notices added military identification numbers to the categories of exposed data across the consolidated incidents. MGM stated it did not believe passwords, bank account numbers, or payment card details were taken, did not believe systems or data at The Cosmopolitan of Las Vegas were accessed, and had found no evidence of identity theft or account fraud.</p>
+<h3>Regulatory scrutiny and industry-wide MFA hardening</h3>
+<p>The breach drew immediate federal attention. In November 2023, CISA and the FBI published Joint Cybersecurity Advisory AA23-320A detailing Scattered Spider's tactics, techniques, and procedures. The advisory pushed enterprises worldwide to replace vulnerable MFA workflows with phishing-resistant FIDO2/WebAuthn hardware keys and to enforce strict video or callback verification before help-desk staff process MFA resets.</p>
+<p>Separately, the Federal Trade Commission opened an investigation into MGM's data security practices, which sparked an ongoing legal dispute over the agency's Civil Investigative Demand (CID) authority. Inside MGM, the company reported in its Form 8-K that it was working with third-party experts on ongoing measures to strengthen system safeguards, though neither the filing nor other available public sources document specific executive leadership changes or detailed internal architecture overhauls.</p>
+<h3>The $45 million class-action settlement and guidance for guests</h3>
+<p>Consolidated federal litigation in the U.S. District Court for the District of Nevada (<em>Tonya Owens, et al. v. MGM Resorts International et al.</em>) combined claims from both the July 2019 cloud breach and the September 2023 incident. The resulting <strong>MGM Resorts $45 million data breach settlement</strong> established three primary benefit tracks for eligible class members:</p>
+<ul>
+<li><strong>Documented loss reimbursements:</strong> Up to $15,000.00 for verified financial losses tied to the incidents.</li>
+<li><strong>Tiered flat cash payments:</strong> Estimated payouts without documentation of $75.00 (Tier 1) for exposed Social Security or military identification numbers, $50.00 (Tier 2) for passport or driver's license numbers, and $20.00 (Tier 3) for names, addresses, or dates of birth.</li>
+<li><strong>Account protection:</strong> One year of Financial Account Monitoring for all claimants who filed a valid form.</li>
+</ul>
+<p>Court deadlines ran through mid-2025: opt-out and objection deadlines passed on May 19, 2025, the claim submission window closed on June 3, 2025, and the Court granted final approval at a hearing on June 18, 2025. Approved cash payouts were distributed on December 12, 2025, with monitoring enrollment emails scheduled to begin on December 16, 2025.</p>
+<p>For anyone still asking <strong>was my data in MGM Resorts breach</strong>, MGM's disclosures tie the 2023 theft to customers who transacted with the company prior to March 2019 and received individual breach notices. While MGM opened a dedicated support line (800-621-9437, engagement number B105892) and offered free credit monitoring in October 2023, guests with pre-March 2019 stays are advised to maintain credit freezes, review account statements, and ignore unsolicited messages or phishing attempts referencing loyalty stays.</p>
 
-<p>The attackers identified an MGM employee from public professional information, the kind of profile everyone in a corporate role maintains, and assembled enough personal and organisational detail to impersonate them convincingly. They then called MGM's internal IT support and asked for help getting back into their account.</p>
-
-<p>The help desk did what help desks exist to do. It verified the caller against the information it was trained to ask for, all of which the caller had, and reset the credentials. That included the multi-factor authentication enrolment, which is the step that matters: a password reset alone is manageable, but a reset that also re-enrols the second factor hands over the whole identity.</p>
-
-<p>With a valid employee identity the attackers went after the identity provider, the single system that issues access to everything else. Having a foothold there converts one employee's account into an ability to issue access at will, and it is why identity infrastructure has become the primary objective in intrusions of this kind rather than an obstacle on the way to one.</p>
-
-<p>ALPHV, the ransomware operation working with them, then deployed ransomware against part of the estate. MGM responded by shutting systems down.</p>
-
-<div class="callout">
-  <p><strong>The help desk is not a weak link by accident.</strong> It is measured on speed and on user satisfaction, staffed by people rewarded for unblocking colleagues, and its entire function is to restore access to people who have lost it. Every incentive in the role points towards saying yes. Meanwhile the information used to verify a caller, employee number, manager's name, date of birth, office location, is exactly the information that leaks, gets scraped from professional networks, or can be obtained from a previous breach. The verification step is asking for secrets that are not secret.</p>
-</div>
-
-<h2>Ten days of paper</h2>
-
-<p>The operational effect was the part the public saw. Room keys stopped working. Check-in ran on manual processes. Slot machines were taken offline, reservations could not be made online, and payouts were handled by hand. Guests filmed the queues.</p>
-
-<p>Almost all of that was self-inflicted, in the sense that MGM chose it. Faced with attackers holding valid identity credentials and moving through the network, the options are to shut things down and lose revenue, or to stay up and risk losing everything. MGM shut down. Recovery took roughly ten days and the company put the financial effect at around $100 million for the quarter.</p>
-
-<p>Caesars Entertainment had been hit by the same crew days earlier and made the other choice, reportedly paying about $15 million. It stayed open. Both companies ended up notifying customers and facing class actions.</p>
-
-<h2>The timeline</h2>
-
-<ol class="cf-timeline">
-  <li><b>Late August 2023</b>: Caesars Entertainment is compromised via a social engineering attack on an outsourced IT support vendor.</li>
-  <li><b>~8 September 2023</b>: The help desk call to MGM takes place; the attackers obtain a credential reset.</li>
-  <li><b>10 – 11 September 2023</b>: MGM detects the intrusion, shuts down major systems, and files an 8-K disclosure.</li>
-  <li><b>14 September 2023</b>: ALPHV publishes a statement about the attack, disputing parts of the public account.</li>
-  <li><b>20 September 2023</b>: MGM reports that its systems are largely restored.</li>
-  <li><b>October 2023</b>: MGM notifies customers that personal data, including driver's licence numbers and a smaller set of Social Security and passport numbers, was taken for customers who transacted before March 2019.</li>
-  <li><b>2024 onwards</b>: Arrests connected to Scattered Spider are announced in the US and UK; class actions consolidate.</li>
-</ol>
-
-<h2>What it changed</h2>
-
-<p><strong>Help desk verification was rebuilt across entire industries.</strong> The fixes that followed are unglamorous and effective: requiring a video call with an identity document, requiring a manager to approve resets out of band, imposing a mandatory delay on MFA re-enrolment, and refusing to perform resets for privileged accounts over the phone at all.</p>
-
-<p><strong>Identity providers became the crown jewels.</strong> Once single sign-on mediates access to every application, its administrative interface is the most valuable surface in the organisation. Separate, phishing-resistant, hardware-backed authentication for those administrative roles became a standard recommendation rather than a mature-programme nicety.</p>
-
-<p><strong>Everyone learned what their own containment decision costs.</strong> Most incident response plans in 2023 had no answer to "at what point do we take the revenue-generating systems offline, and who decides". MGM made that decision in public, expensively, and a great many tabletop exercises since have been built around it.</p>
-
-<p><strong>Youth stopped being a proxy for harmlessness.</strong> A group whose members included teenagers took a $14 billion company off the internet for ten days. The skills that mattered were research and confidence on the telephone, neither of which requires resources or experience.</p>
-
-<h2>If you stayed at an MGM property</h2>
-
-<ol class="bx-actions">
-  <li><strong>The exposure depends on when you transacted, not on whether you stayed recently.</strong> MGM's notification covered customers who dealt with it before March 2019, which surprised people who assumed older data had been deleted.</li>
-  <li><strong>Driver's licence and passport numbers are identity documents, not passwords.</strong> You cannot rotate them. Where your jurisdiction allows a credit freeze, that is the control that actually blocks their use.</li>
-  <li><strong>Expect hotel-themed phishing.</strong> A loyalty account, a stay history and a real name make a convincing "your recent booking" email, and these lists get resold for years.</li>
-  <li><strong>At work, ask what your own help desk requires to reset your MFA.</strong> If the answer is a set of facts about you that a stranger could find, that is the finding.</li>
-</ol>
+<h2>Practical lessons for security teams and affected individuals</h2>
+<h3>Hardening help-desk MFA resets and identity federation</h3>
+<p>The <strong>MGM Resorts Scattered Spider Okta</strong> intrusion demonstrated how quickly technical authentication controls can collapse when human verification at the IT help desk is weak. Scattered Spider operators spent roughly ten minutes on LinkedIn identifying an MGM employee, called the company's outsourced help desk impersonating that worker, and talked support staff into resetting the target account's password and multi-factor authentication (MFA). Once inside Okta and the federated Azure environment, the attackers escalated to Super Administrator privileges, created backdoor identity providers, and compromised more than 100 ESXi hypervisors.</p>
+<p>In response, CISA and FBI Joint Advisory AA23-320A pushed enterprises to replace vulnerable MFA workflows with phishing-resistant FIDO2/WebAuthn hardware keys and to enforce strict video or callback verification before help-desk personnel process MFA resets. Security teams must also plan for retaliatory encryption during containment: when MGM attempted to sever Okta access, the attackers deployed BlackCat ransomware, triggering the <strong>MGM ALPHV BlackCat slot machines outage</strong> and forcing a ten-day operational shutdown.</p>
+<h3>Reassessing extortion leverage, insurance, and data retention</h3>
+<p>In its <strong>MGM Resorts $100 million SEC 8-K</strong> filing, the company estimated that the <strong>MGM Resorts cyberattack 2023</strong> reduced third-quarter Adjusted Property EBITDAR by roughly $100 million and generated under $10 million in one-time response expenses, costs management expected cyber insurance to cover. Even with insurance, the divergence between MGM—which refused to pay and endured a public disruption—and Caesars Entertainment—which reportedly paid around $15 million quietly after Scattered Spider compromised an outsourced vendor—sparked a wider boardroom debate over extortion economics.</p>
+<p>The incident also underscored the long-tail liability of holding legacy guest records. Because attackers stole personal information belonging to customers who transacted with MGM prior to March 2019, that exposure ultimately fed into the <strong>MGM Resorts $45 million data breach settlement</strong> resolving consolidated litigation over both the July 2019 and September 2023 incidents.</p>
+<h2 id="if-you-stayed-at-an-mgm-property">Concrete remediation steps for exposed guests</h2>
+<h3>Confirming exposure and checking settlement status</h3>
+<p>For guests still asking <strong>was my data in MGM Resorts breach</strong>, MGM's disclosures tie the 2023 data theft to customers who transacted with the company prior to March 2019 and received an individual email notification. Affected individuals with questions about the 2023 incident can call MGM's dedicated support line at 800-621-9437 (referencing engagement number B105892) or visit <code>www.mgmresorts.com/importantinformation</code>.</p>
+<p>Under the <strong>MGM Resorts $45 million data breach settlement</strong>, the June 3, 2025 deadline to submit a claim and the May 19, 2025 deadlines to opt out or object have already passed. For class members who filed a timely and valid claim, approved cash payments were sent out on December 12, 2025, and enrollment emails for one year of Financial Account Monitoring began rolling out on December 16, 2025. Anyone with questions about a submitted claim or monitoring enrollment can contact the Settlement Administrator at <code>info@MGMDataSettlement.com</code> or 1-888-899-8358.</p>
+<h3>Locking down credit, accounts, and phishing defenses</h3>
+<p>Because the exposed records included names, phone numbers, email addresses, postal addresses, genders, dates of birth, and driver's license numbers—plus Social Security numbers, passport numbers, and military identification numbers for a smaller subset of guests—affected individuals face ongoing identity-theft risks. Guests whose records were compromised should take the following steps:</p>
+<ul>
+<li><strong>Maintain credit freezes and monitor reports:</strong> Customers who stayed at MGM properties prior to March 2019 and received breach notices should keep credit freezes active and regularly review account statements and free credit reports for unauthorized activity.</li>
+<li><strong>Activate monitoring services:</strong> Use the free credit monitoring and identity protection services MGM offered to notified individuals, or enroll in the Financial Account Monitoring provided through the settlement if you submitted a valid claim.</li>
+<li><strong>Screen loyalty-themed phishing:</strong> MGM warned impacted guests to stay alert for unsolicited communications involving their personal information, and security guidance advises ignoring phishing emails or calls that reference past loyalty stays.</li>
+<li><strong>Verify financial card status:</strong> MGM stated that its investigation found no indication that customer passwords, bank account numbers, or payment card details were stolen in the 2023 breach, nor any evidence of resulting identity theft or account fraud, though routine statement monitoring remains good practice.</li>
+</ul>

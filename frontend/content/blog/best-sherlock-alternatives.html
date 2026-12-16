@@ -5,160 +5,183 @@
   "description": "Compare 10 alternatives to the Sherlock Project username checker. Find a browser tool for a quick check, a local CLI for reports, or an Android app.",
   "category": "Username search",
   "datePublished": "2026-11-15",
-  "dateModified": "2026-11-29",
-  "editorial_review": "2026-11-15",
-  "keywords": ["sherlock alternative", "sherlock alternatives", "sherlock username search alternative", "sherlock online", "sherlock without python", "sherlock for android"],
-  "faq": [
-    {"question": "What is the best Sherlock alternative?", "answer": "MyRecon publishes this guide and ranks its browser preview first for a quick check of your own handle. Maigret is a fit when you need to keep a local report or filter a search by platform category."},
-    {"question": "Can I use Sherlock online without installing it?", "answer": "Sherlock itself is a command-line program. Browser tools such as MyRecon give you a similar search without installing anything, and on Android you can also run Sherlock inside Termux. WhatsMyName's web check also needs no install, but its site list has been frozen since the project was archived in November 2026."},
-    {"question": "Why does Sherlock show false positives?", "answer": "Some sites return the same success page for any handle, and some change their pages after the detection rule was written. A tool only stays accurate if its site rules are maintained and it can say unknown when a response is ambiguous."},
-    {"question": "Is Maigret better than Sherlock?", "answer": "Maigret offers a larger documented site catalogue and HTML or PDF reports. Sherlock suits a straightforward local list or spreadsheet export. Compare them on the same platforms before drawing conclusions about coverage."}
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "Sherlock alternatives",
+    "tools like Sherlock OSINT",
+    "browser username search without CLI",
+    "Maigret vs WhatsMyName vs Blackbird",
+    "Sherlock username checker alternatives",
+    "sherlock alternative",
+    "sherlock alternatives",
+    "sherlock username search alternative",
+    "sherlock online",
+    "sherlock without python",
+    "sherlock for android"
   ],
+  "editorial_review": "2026-12-16",
   "tools": [
-    {"name": "MyRecon", "url": "https://play.google.com/store/apps/details?id=com.Myrecon.osint", "description": "Android and browser username sweep with confidence labels, no Python required."},
-    {"name": "Maigret", "url": "https://github.com/soxoj/maigret", "description": "Open-source Sherlock successor with a far larger site list, parsing and reports."},
-    {"name": "WhatsMyName", "url": "https://whatsmyname.app/", "description": "Free browser username search built on a community site list, archived 9 November 2026."},
-    {"name": "Blackbird", "url": "https://github.com/p1ngul1n0/blackbird", "description": "Open-source CLI search by username or email."},
-    {"name": "Social Analyzer", "url": "https://github.com/qeeqbox/social-analyzer", "description": "Self-hosted profile finder with a local web interface."},
-    {"name": "Nexfil", "url": "https://github.com/thewhiteh4t/nexfil", "description": "Lightweight Python username finder built for speed."},
-    {"name": "Recon-ng", "url": "https://github.com/lanmaster53/recon-ng", "description": "Modular reconnaissance framework with a username profiler module."},
-    {"name": "Holehe", "url": "https://github.com/megadose/holehe", "description": "Checks email registration across sites when you have an address instead of a handle."},
-    {"name": "Instant Username Search", "url": "https://instantusername.com/", "description": "Fast availability checker in the browser."},
-    {"name": "Namechk", "url": "https://namechk.com/", "description": "Username and domain availability across many services."}
+    {
+      "name": "MyRecon",
+      "url": "https://play.google.com/store/apps/details?id=com.Myrecon.osint",
+      "description": "Android and browser username sweep with confidence labels, no Python required."
+    },
+    {
+      "name": "Maigret",
+      "url": "https://github.com/soxoj/maigret",
+      "description": "Open-source Sherlock successor with a far larger site list, parsing and reports."
+    },
+    {
+      "name": "WhatsMyName",
+      "url": "https://whatsmyname.app/",
+      "description": "Free browser username search built on a community site list, archived 9 November 2026."
+    },
+    {
+      "name": "Blackbird",
+      "url": "https://github.com/p1ngul1n0/blackbird",
+      "description": "Open-source CLI search by username or email."
+    },
+    {
+      "name": "Social Analyzer",
+      "url": "https://github.com/qeeqbox/social-analyzer",
+      "description": "Self-hosted profile finder with a local web interface."
+    },
+    {
+      "name": "Nexfil",
+      "url": "https://github.com/thewhiteh4t/nexfil",
+      "description": "Lightweight Python username finder built for speed."
+    },
+    {
+      "name": "Recon-ng",
+      "url": "https://github.com/lanmaster53/recon-ng",
+      "description": "Modular reconnaissance framework with a username profiler module."
+    },
+    {
+      "name": "Holehe",
+      "url": "https://github.com/megadose/holehe",
+      "description": "Checks email registration across sites when you have an address instead of a handle."
+    },
+    {
+      "name": "Instant Username Search",
+      "url": "https://instantusername.com/",
+      "description": "Fast availability checker in the browser."
+    },
+    {
+      "name": "Namechk",
+      "url": "https://namechk.com/",
+      "description": "Username and domain availability across many services."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are browser-based Sherlock alternatives safe for sensitive investigations?",
+      "answer": "Local tools give you tighter control over your traffic and logs, whereas hosted web checkers send your target username to a third-party server. If you run a local web GUI like Social-Analyzer, keep it bound to your own machine because it lacks built-in access control."
+    },
+    {
+      "question": "Why does WhatsMyName still matter if it was archived in November 2026?",
+      "answer": "Its final 691-site JSON dataset and schema remain hosted at their original URLs, so downstream tools like Blackbird, Naminter, Recon-ng, and SpiderFoot continue to function. However, because no one is updating those detections anymore, you must verify every hit manually."
+    },
+    {
+      "question": "Can I run Sherlock or its alternatives on Android without a PC?",
+      "answer": "Yes. FreeUsername offers an Android app that runs WhatsMyName, Sherlock, and Maigret checks directly on the device, and Sherlock itself can be installed inside Termux on Android if you prefer a local command-line workflow."
+    }
   ]
 }
 -->
-<p class="lead">If you use <a href="https://sherlockproject.xyz/">Sherlock Project</a> to check your own username, MyRecon gives you a browser preview with no installation. Maigret suits local searches that need a report. If you want to claim a new name, start with an availability checker and confirm it on the platform.</p>
-
-<div class="callout"><p><strong>Publisher disclosure:</strong> MyRecon publishes this list and ranks itself first, for readers who want Sherlock's result without installing Python or opening a terminal. For readers who are happy in a shell, Maigret is the stronger tool on raw coverage and we say so. Our detailed head-to-head is <a href="/vs/sherlock">MyRecon vs Sherlock</a>. No tool paid to appear and there are no affiliate links.</p></div>
-
-<h2 id="choose-a-username-search-workflow">Which Sherlock alternative fits your username search?</h2>
+<p class="lead">Sherlock remains one of the best-known command-line username checkers in open-source intelligence, but investigators regularly outgrow its terminal-only workflow and basic hit-or-miss output. Choosing the right <strong>Sherlock alternatives</strong> comes down to whether you need deeper profile extraction, email pivoting, lower false-positive rates, or a zero-install web interface.</p>
+<h2>Why Investigators Look for Sherlock Alternatives</h2>
+<p><strong>Sherlock</strong> checks a single username—or variations using its <code>{?}</code> placeholder for underscores, hyphens, and periods—across more than 400 social networks and exports results to plain text, CSV, or XLSX. That baseline works well for quick handle sweeps, especially when paired with <code>--proxy</code>, <code>--site</code>, or <code>--nsfw</code> flags.</p>
+<p>In practice, however, analysts look for <strong>tools like Sherlock OSINT</strong> for four concrete reasons:</p>
 <ul>
-  <li><strong>I want to check my own handle in a browser.</strong> <a href="/#tool=username">Open the free MyRecon username preview</a> and enter a handle you control. Open any reported match at its source. A matching handle can belong to someone else.</li>
-  <li><strong>I need to keep a local report.</strong> <a href="https://github.com/soxoj/maigret">Maigret</a> documents HTML reports, a local web interface and standalone Windows builds. <a href="https://github.com/sherlock-project/sherlock">Sherlock Project</a> documents CSV and XLSX exports. Compare the <a href="/blog/username-search-controlled-study-2026.html#results">same 35 controls run across three tools</a> to see where their recorded results differed.</li>
-  <li><strong>I want to register a handle.</strong> <a href="https://instantusername.com/">Instant Username Search</a> checks availability across platforms. The platform's own sign-up or rename screen determines whether you can claim the name. A <a href="/blog/username-looks-free-but-says-taken.html">name may be reserved even when its public profile is missing</a>.</li>
+<li><strong>Setup and environment friction:</strong> Sherlock requires Python and terminal configuration via <code>pipx</code>, <code>pip</code>, <code>uv</code>, <code>dnf</code>, or Docker. Community-maintained packages for ParrotOS and Ubuntu 24.04 have also been flagged as broken, pushing users back toward manual or containerized installs.</li>
+<li><strong>Username-only scope:</strong> Sherlock does not pivot on email addresses, leaving a gap when an investigation starts from an inbox rather than a handle.</li>
+<li><strong>Minimal metadata extraction:</strong> The tool confirms whether a profile URL appears to exist, but it does not pull bios, full names, locations, or linked accounts from matching pages.</li>
+<li><strong>False positives and anti-bot blocks:</strong> Sites that return soft-404 HTTP 200 shells or anti-bot challenges can trigger false matches or IP blocks, requiring manual verification or exclusion tuning.</li>
 </ul>
+<h2>Maigret vs WhatsMyName vs Blackbird: How the Core Engines Differ</h2>
+<p>When comparing <strong>Maigret vs WhatsMyName vs Blackbird</strong>, the real difference lies in how each project structures detection rules, what data it pulls back, and how actively those rules are maintained.</p>
+<p><strong>Maigret</strong> extends Sherlock's local-runner model to more than 3,000 site definitions, focusing on deep scraping, alias recursion, and structured reporting. <strong>WhatsMyName</strong>, by contrast, was never a standalone scanner; Micah "WebBreacher" Hoffman created it in 2015 as a community-maintained JSON ruleset (<code>wmn-data.json</code>) separating detection signatures from the tools that execute them. That ruleset became the upstream engine for web frontends like <code>whatsmyname.app</code> as well as frameworks such as Recon-ng and SpiderFoot.</p>
+<p>One critical timeline update affects every tool in this family: <strong>as of November 9, 2026, the WhatsMyName repository is archived and no longer maintained</strong>. Its final <code>wmn-data.json</code> release covers 691 sites and remains hosted at its existing URL so downstream tools keep functioning, but because websites change constantly, those static detections will lose accuracy over time and must be treated as leads rather than proof. <strong>Blackbird</strong> bridges the gap by pairing WhatsMyName's detection approach across more than 600 platforms with native email lookups, PDF/CSV/JSON exports, and optional AI-assisted profiling.</p>
+<h2>Top Sherlock Username Checker Alternatives</h2>
+<p>The first four <strong>Sherlock username checker alternatives</strong> below cover the strongest command-line upgrades, full-featured local suites, and zero-install web frontends.</p>
+<h3>1. Maigret</h3>
+<p><strong>Maigret</strong> is the closest direct successor for analysts who like Sherlock's CLI workflow but want far broader coverage and richer evidence. It checks more than 3,000 site definitions and extracts profile metadata—including bios, full names, locations, and linked accounts—directly from matching pages.</p>
+<p>When Maigret discovers new aliases inside a profile, it can launch recursive searches on those handles automatically. It also supports tagging sites by country or category and exporting findings as formatted HTML or PDF dossiers for case files.</p>
+<h3>2. Blackbird</h3>
+<p><strong>Blackbird</strong> stands out when you need both username and email enumeration in a single Python CLI. Built on WhatsMyName-style detection across more than 600 platforms, it keeps false positives low while supporting <code>--username</code> and <code>--email</code> queries out of the box.</p>
+<p>Beyond standard CSV and JSON outputs, Blackbird generates polished PDF reports (<code>--pdf</code>). It also includes a free AI engine (<code>--setup-ai</code> and <code>--ai</code>) that analyzes the list of matched sites to produce a behavioral and technical profile—sending only site names rather than sensitive data, subject to a fair daily limit—and embeds that summary into PDF exports. Linux users can deploy it via <code>git clone</code> and <code>pip</code> or through third-party <strong>OTinstaller</strong> packages.</p>
+<h3>3. Social-Analyzer</h3>
+<p><strong>Social-Analyzer</strong> expands beyond a simple terminal script into a full Node.js web application (served locally at <code>http://0.0.0.0:9005/app.html</code>), API, and dual Node/Python CLI covering more than 1,000 social media websites. To cut down on noise, it scores detections on a 0-to-100 confidence scale (<code>No-Maybe-Yes</code>) and lets investigators filter results by <code>good</code>, <code>maybe</code>, or <code>bad</code>.</p>
+<p>Its multilayer engine combines standard HTTPS checks with Webdriver rendering, Tesseract OCR, pattern extraction, force-directed metadata graphs, and automated profile screenshots when Chrome is installed. It also includes targeted modules for Facebook (phone number, name, or profile name), Gmail, and Google, along with filters by Alexa top ranking, country, or site type. Because the web interface has no built-in access control, it is strictly meant for local use rather than public hosting.</p>
+<h3>4. WhatsMyName and <code>whatsmyname.app</code> (Browser Username Search Without CLI)</h3>
+<p>If you need a <strong>browser username search without CLI</strong> setup, <strong>whatsmyname.app</strong>—built by the OSINT Combine team on top of WhatsMyName's JSON ruleset—removes Python and terminal dependencies entirely. It runs directly in the browser, lets you filter results by category, and exports findings to CSV or PDF.</p>
+<p>Under the hood, WhatsMyName's schema checks explicit existence codes and strings (<code>e_code</code>, <code>e_string</code>) alongside missing-account markers (<code>m_code</code>, <code>m_string</code>), POST request bodies, and anti-automation flags such as <code>cloudflare</code> or <code>captcha</code>. Keep in mind that WhatsMyName only covers publicly accessible sites that place the unaltered username in the URL—not numeric-ID platforms—and with the upstream dataset frozen since November 2026, every browser hit still requires manual verification.</p>
 
-<h2>Why people look for a Sherlock alternative</h2>
-<p>Sherlock deserves its reputation. It is open source, fast, and it made "search one username across hundreds of sites" a one-line command. But four complaints come up again and again:</p>
+<h2>More Sherlock Alternatives: Speed, Email Pivoting, and Framework Integrations</h2>
+<p>While the first four <strong>Sherlock alternatives</strong> cover general-purpose sweeps, specialized investigations often call for faster asynchronous probing, email pivoting, or direct integration into an existing OSINT framework.</p>
+<h3>5. Nexfil</h3>
+<p><strong>Nexfil</strong> is built for analysts who want high-speed asynchronous URL probing rather than heavy post-processing. When you only need to test whether a handle resolves quickly across a broad list of endpoints, its async approach cuts down wait times compared to synchronous scripts.</p>
+<h3>6. Holehe</h3>
+<p><strong>Holehe</strong> flips the workflow when a username check stalls or you already have an email address. Instead of checking public profile URLs, it tests password-recovery and registration endpoints across more than 120 services to see where an email is tied to an active account.</p>
+<h3>7. Naminter</h3>
+<p><strong>Naminter</strong> is a command-line runner built specifically for the WhatsMyName dataset. It addresses two common scraping headaches directly by supporting Cloudflare bypass and browser impersonation alongside concurrent checking and detailed configuration options.</p>
+<h3>8. FreeUsername and Who Am I</h3>
+<p>For <strong>browser username search without CLI</strong> setup—or mobile triage—<strong>FreeUsername</strong> combines WhatsMyName rules with Sherlock and Maigret in both a web interface and an Android app that runs checks directly on the device, exporting to JSON and CSV. If you prefer working inside your browser toolbar, the <strong>Who Am I</strong> extension for Chrome and Brave combines the same three engines. (If you still want a local terminal on Android, Sherlock itself can run inside Termux.)</p>
+<h3>9. NameSeeker</h3>
+<p><strong>NameSeeker</strong> is a cross-platform desktop application for investigators who want a standalone GUI without managing Python virtual environments. It runs both username and email searches across hundreds of sites and exports findings to PDF, CSV, and JSON.</p>
+<h3>10. Recon-ng, SpiderFoot, and Maltego Transforms</h3>
+<p>If you already manage investigations inside a larger OSINT suite, you do not need a separate runner at all. <strong>Recon-ng</strong> and <strong>SpiderFoot</strong> both consume WhatsMyName's JSON ruleset as an upstream detection engine, while <strong>Maltego WhatsMyName Transforms</strong> run local, real-time username checks from the same JSON data inside your link-analysis graph.</p>
+<h2>A Step-by-Step Verification Workflow for Username Enumeration</h2>
+<p>Running any of these <strong>Sherlock username checker alternatives</strong> is only the first pass; automated hits are leads, not proof. Follow this sequence to turn raw tool output into defensible evidence:</p>
 <ul>
-  <li><strong>Setup.</strong> Sherlock runs from a terminal. The project documents Python package and container installation, both of which require setup.</li>
-  <li><strong>False positives.</strong> Some sites answer every request with a success page, so a simple check reports accounts that do not exist. We measured six of 24 platforms doing this in our <a href="/guides/why-username-checkers-report-fake-accounts.html">fake-match study</a>.</li>
-  <li><strong>Blocking.</strong> Running from a cloud server or VPN gets you rate-limited or challenged on major platforms.</li>
-  <li><strong>Plain output.</strong> A list of URLs, with no confidence, no grouping and no next step.</li>
+<li><strong>Start with a narrow, high-signal sweep.</strong> Use category, country, or top-site filters first—such as Social-Analyzer's <code>--top</code> or <code>--countries</code> options, or Sherlock's <code>--site</code> flag—to avoid drowning in low-value matches.</li>
+<li><strong>Cross-check across engines.</strong> When comparing <strong>Maigret vs WhatsMyName vs Blackbird</strong>, remember that a hit in one tool does not guarantee accuracy in another. Tools built on WhatsMyName's frozen November 2026 dataset (<code>wmn-data.json</code>) rely on static <code>e_code</code>/<code>e_string</code> existence markers and <code>m_code</code>/<code>m_string</code> missing markers. As sites redesign their pages, those signatures drift.</li>
+<li><strong>Separate "unknown" from "not found."</strong> In WhatsMyName's detection logic, any response that matches neither the existence signature nor the missing-account signature is classified as unknown—meaning the site may be down, blocking your request, or updated. Social-Analyzer similarly separates results into <code>detected</code>, <code>unknown</code>, and <code>failed</code>, and lets you re-check failed profiles.</li>
+<li><strong>Open and inspect every candidate profile manually.</strong> Use Sherlock's <code>--browse</code> flag, Social-Analyzer's screenshot capture (with Chrome installed), or manual browser checks to inspect the live page. Confirm that bios, avatars, timestamps, or linked accounts actually belong to your subject rather than a parked domain or coincidental handle reuse.</li>
 </ul>
-<p>We ranked the alternatives by how well they fix those four problems, then by coverage.</p>
-
-<h2>The 10 best Sherlock alternatives</h2>
-
-<section class="rank-top" aria-label="Number one pick">
-  <div class="rank-top-copy">
-    <span class="rank-badge">#1 Sherlock alternative</span>
-    <h3>1. MyRecon: Sherlock's job, without Python</h3>
-    <p>MyRecon checks a username from an Android app or browser tab. The browser preview returns public profile leads and labels unresolved checks. Open each relevant profile before drawing a conclusion about ownership.</p>
-    <p>The Android app provides a native interface without a terminal setup. Both workflows depend on what the source platform shows at the time. The <a href="/pricing">current scan allowances</a> describe what the browser preview includes.</p>
-    <ol class="rank-steps">
-      <li>Install MyRecon from Google Play, or open myrecon.xyz.</li>
-      <li>Enter a handle you own or have permission to check.</li>
-      <li>Open the relevant profile links and note unresolved platforms for manual review.</li>
-    </ol>
-    <p class="rank-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_listicle_sherlock">Get MyRecon on Google Play</a> <a href="/#tool">or run it in your browser</a></p>
-    <small>Free download · Android 11+ · Contains ads</small>
-  </div>
-  <div class="rank-phone" aria-hidden="true">
-    <div class="rank-screen">
-      <div class="rank-screen-bar"><span>MyRecon</span><span>Sweep</span></div>
-      <div class="rank-input">@n0ctis<span class="rank-caret"></span></div>
-      <span class="rank-scan"></span>
-      <ul>
-        <li><b>GitLab</b><em class="ok">FOUND</em></li>
-        <li><b>Keybase</b><em class="ok">FOUND</em></li>
-        <li><b>X</b><em class="unk">UNKNOWN</em></li>
-        <li><b>Medium</b><em class="no">NONE</em></li>
-        <li><b>HackerNews</b><em class="ok">FOUND</em></li>
-        <li><b>No Python</b><em class="ok">NEEDED</em></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<p><strong>Where it falls short:</strong> no scripting or bulk mode, and the free tiers cover fewer sites than Maigret's full list. If you need to run 500 handles from a CSV, stay on the command line.</p>
-
-<div class="rank-list">
-  <article class="rank-card"><div class="rank-num">2</div><div>
-    <h3><a href="https://github.com/soxoj/maigret">Maigret</a></h3>
-    <p>Maigret began as a Sherlock fork. It has a larger documented site catalogue, tag filters and report formats including HTML and PDF. Its default check covers a subset of its catalogue. The project documents standalone Windows builds as well as Python installation.</p>
-    <dl class="rank-meta"><div><dt>Suited to</dt><dd>Local reports and filtering</dd></div><div><dt>Setup</dt><dd>Local CLI or web interface</dd></div><div><dt>Cost</dt><dd>Free, open source</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">3</div><div>
-    <h3><a href="https://whatsmyname.app/">WhatsMyName</a></h3>
-    <p>A community-built list of sites with detection rules, plus a free web app. Its per-site rules check for profile-specific content rather than status codes alone, which cuts false positives. The project was archived on 9 November 2026, so its 691-site list is no longer updated and its checks will drift as sites change (<a href="/whatsmyname-alternatives.html">what that means</a>).</p>
-    <dl class="rank-meta"><div><dt>Fixes</dt><dd>Setup, false positives</dd></div><div><dt>Setup</dt><dd>None, web</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">4</div><div>
-    <h3><a href="https://github.com/p1ngul1n0/blackbird">Blackbird</a></h3>
-    <p>Blackbird searches by username or by email, uses the WhatsMyName data, and exports results. A good pick if you often start from an email rather than a handle.</p>
-    <dl class="rank-meta"><div><dt>Fixes</dt><dd>Email support, export</dd></div><div><dt>Setup</dt><dd>Python CLI</dd></div><div><dt>Cost</dt><dd>Free, open source</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">5</div><div>
-    <h3><a href="https://github.com/qeeqbox/social-analyzer">Social Analyzer</a></h3>
-    <p>Social Analyzer gives each detection a score and offers a local web interface, so results are easier to read than a terminal list. It can also try name variations.</p>
-    <dl class="rank-meta"><div><dt>Fixes</dt><dd>Plain output</dd></div><div><dt>Setup</dt><dd>Self-hosted</dd></div><div><dt>Cost</dt><dd>Free, open source</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">6</div><div>
-    <h3><a href="https://github.com/thewhiteh4t/nexfil">Nexfil</a></h3>
-    <p>A small, fast Python username finder. Fewer features than Maigret, but quick to run and easy to read, which makes it a nice teaching tool alongside Sherlock.</p>
-    <dl class="rank-meta"><div><dt>Fixes</dt><dd>Speed</dd></div><div><dt>Setup</dt><dd>Python CLI</dd></div><div><dt>Cost</dt><dd>Free, open source</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">7</div><div>
-    <h3><a href="https://github.com/lanmaster53/recon-ng">Recon-ng</a></h3>
-    <p>Recon-ng is a full reconnaissance framework with a workspace database. Its profiler module checks usernames using a public site list, and results land alongside your other findings. Best if you already work in Recon-ng.</p>
-    <dl class="rank-meta"><div><dt>Fixes</dt><dd>Keeping results organised</dd></div><div><dt>Setup</dt><dd>Python framework</dd></div><div><dt>Cost</dt><dd>Free, open source</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">8</div><div>
-    <h3><a href="https://github.com/megadose/holehe">Holehe</a></h3>
-    <p>Not a username tool, but the usual next step when you have an email instead of a handle. It reads sign-up and recovery responses to see where an address is registered, so use it only on addresses you own or are authorized to test. See our <a href="/blog/best-email-osint-tools.html">email OSINT ranking</a> for evidence-only options.</p>
-    <dl class="rank-meta"><div><dt>Fixes</dt><dd>Starting from an email</dd></div><div><dt>Setup</dt><dd>Python CLI</dd></div><div><dt>Cost</dt><dd>Free, open source</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">9</div><div>
-    <h3><a href="https://instantusername.com/">Instant Username Search</a></h3>
-    <p>If what you actually want is to know whether a name is free to register, an availability checker is quicker than an OSINT tool. This one updates as you type.</p>
-    <dl class="rank-meta"><div><dt>Fixes</dt><dd>Availability questions</dd></div><div><dt>Setup</dt><dd>None, web</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">10</div><div>
-    <h3><a href="https://namechk.com/">Namechk</a></h3>
-    <p>Namechk checks a name across social networks and domains at once, which suits brands securing one name everywhere. Like any availability checker, "taken" is not proof of a visible account.</p>
-    <dl class="rank-meta"><div><dt>Fixes</dt><dd>Brand availability</dd></div><div><dt>Setup</dt><dd>None, web</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
-  </div></article>
-</div>
-
-<h2>Sherlock vs the alternatives</h2>
-<table>
-  <caption>Setup and output for Sherlock and seven username search alternatives</caption>
-  <thead><tr><th>Tool</th><th>Runs without installing Python?</th><th>Phone option</th><th>Result handling</th><th>Output</th></tr></thead>
-  <tbody>
-    <tr><td>Sherlock Project</td><td>Container available</td><td>Terminal setup</td><td>Site rules and exclusions</td><td>Text, CSV and XLSX</td></tr>
-    <tr><td>MyRecon</td><td>Yes</td><td>Yes, native app</td><td>Labels unknowns</td><td>Grouped cards</td></tr>
-    <tr><td>Maigret</td><td>Standalone Windows build</td><td>Local web interface with setup</td><td>Site rules and filters</td><td>HTML and PDF reports</td></tr>
-    <tr><td>WhatsMyName</td><td>Yes</td><td>Mobile browser</td><td>Per-site rules</td><td>Web table</td></tr>
-    <tr><td>Blackbird</td><td>No</td><td>Termux only</td><td>Per-site rules</td><td>Export</td></tr>
-    <tr><td>Social Analyzer</td><td>No</td><td>No</td><td>Scored</td><td>Local web UI</td></tr>
-    <tr><td>Nexfil</td><td>No</td><td>Termux only</td><td>Basic</td><td>Terminal</td></tr>
-    <tr><td>Recon-ng</td><td>No</td><td>No</td><td>Module rules</td><td>Workspace database</td></tr>
-  </tbody>
-</table>
-
-<h2>Running Sherlock itself on Android</h2>
-<p>To run Sherlock itself on Android, install Termux, add Python, and install Sherlock with pipx or pip. Expect slower runs, Android pausing background sessions when you switch apps, and different rate-limit behavior between Wi-Fi and mobile data.</p>
-<p>MyRecon's Android app offers a native interface without Termux. Whichever tool you choose, open the source profile and check a second independent signal where ownership matters. The <a href="/blog/sherlock-vs-maigret-vs-myrecon.html">Sherlock vs Maigret vs MyRecon comparison</a> covers all three workflows.</p>
-
+<h2>Common Pitfalls and False-Positive Traps</h2>
+<p>Even well-tuned <strong>tools like Sherlock OSINT</strong> run into predictable failure modes that skew results if you take their output at face value:</p>
+<ul>
+<li><strong>HTTP 200 soft-404s:</strong> Many platforms return an HTTP <code>200</code> status code whether an account exists or not. Any checker that relies on status codes alone—without verifying response body strings—will flood your report with false positives.</li>
+<li><strong>Anti-bot walls and silent blocks:</strong> Sites protected by Cloudflare, CAPTCHAs, or strict <code>User-Agent</code> checks (flagged in WhatsMyName's <code>protection</code> field) frequently return challenge pages instead of profile data.</li>
+<li><strong>Availability checkers mistaken for OSINT tools:</strong> Sites such as <strong>InstantUsername</strong> and <strong>Namechk</strong> are built to check whether a handle is free for brand registration, not to gather investigative evidence.</li>
+<li><strong>Stale rulesets and numeric-ID platforms:</strong> WhatsMyName only covers publicly accessible sites that place the unaltered username in the URL, excluding numeric-ID platforms. Because the repository was archived on November 9, 2026, unmaintained entries will gradually lose accuracy.</li>
+</ul>
+<h2>Cleanup and Mitigation Actions to Keep Results Reliable</h2>
+<p>When a scan produces noisy matches or timeouts, you can tighten the configuration directly using built-in controls:</p>
+<ul>
+<li><strong>Respect upstream exclusions:</strong> In Sherlock, avoid passing <code>--ignore-exclusions</code> during routine investigations, as the flag explicitly re-enables excluded sites that are known to return false positives. Similarly, honor <code>valid: false</code> flags in <code>wmn-data.json</code> so broken definitions are skipped.</li>
+<li><strong>Tune timeouts, proxies, and debugging:</strong> Route requests through a proxy (<code>--proxy socks5://127.0.0.1:1080</code> in Sherlock, or proxy settings in Social-Analyzer) when rate-limited, adjust <code>--timeout</code> values, and use Sherlock's <code>--dump-response</code> flag to inspect raw HTTP bodies when a site behaves unexpectedly.</li>
+<li><strong>Filter by confidence:</strong> In Social-Analyzer, filter output with <code>--filter good</code> and <code>--profiles detected</code> to suppress low-confidence <code>maybe</code> and <code>bad</code> matches during initial triage.</li>
+<li><strong>Lock down local web GUIs:</strong> Social-Analyzer's web app (<code>http://0.0.0.0:9005/app.html</code>) has no built-in access control and is strictly meant to be run locally, never exposed as a public service.</li>
+</ul>
 <h2>Frequently asked questions</h2>
-<h3>What is the best Sherlock alternative?</h3>
-<p>MyRecon publishes this guide and ranks its browser preview first for a quick check of your own handle. Maigret is a fit when you need to keep a local report or filter a search by platform category.</p>
-<h3>Can I use Sherlock online without installing it?</h3>
-<p>Sherlock itself is a command-line program. Browser tools such as MyRecon give you a similar search without installing anything, and on Android you can also run Sherlock inside Termux. WhatsMyName's web check also needs no install, but its site list has been frozen since the project was archived in November 2026.</p>
-<h3>Why does Sherlock show false positives?</h3>
-<p>Some sites return the same success page for any handle, and some change their pages after the detection rule was written. A tool only stays accurate if its site rules are maintained and it can say unknown when a response is ambiguous.</p>
-<h3>Is Maigret better than Sherlock?</h3>
-<p>Maigret offers a larger documented site catalogue and HTML or PDF reports. Sherlock suits a straightforward local list or spreadsheet export. Compare them on the same platforms before drawing conclusions about coverage.</p>
-<p>More rankings: <a href="/blog/best-username-search-apps.html">best username search apps</a>, <a href="/blog/best-osint-apps-for-android.html">best OSINT apps for Android</a>, <a href="/blog/best-email-osint-tools.html">best email OSINT tools</a> and <a href="/blog/best-deep-search-tools.html">best deep search tools</a>.</p>
+<h3>Are browser-based Sherlock alternatives safe for sensitive investigations?</h3>
+<p>Local tools give you tighter control over your traffic and logs, whereas hosted web checkers send your target username to a third-party server. If you run a local web GUI like Social-Analyzer, keep it bound to your own machine because it lacks built-in access control.</p>
+<h3>Why does WhatsMyName still matter if it was archived in November 2026?</h3>
+<p>Its final 691-site JSON dataset and schema remain hosted at their original URLs, so downstream tools like Blackbird, Naminter, Recon-ng, and SpiderFoot continue to function. However, because no one is updating those detections anymore, you must verify every hit manually.</p>
+<h3>Can I run Sherlock or its alternatives on Android without a PC?</h3>
+<p>Yes. FreeUsername offers an Android app that runs WhatsMyName, Sherlock, and Maigret checks directly on the device, and Sherlock itself can be installed inside Termux on Android if you prefer a local command-line workflow.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://github.com/sherlock-project/sherlock" rel="noopener noreferrer">GitHub (sherlock-project/sherlock): Sherlock Project Official Site & GitHub</a></li>
+  <li><a href="https://github.com/soxoj/maigret" rel="noopener noreferrer">GitHub (soxoj/maigret): Maigret Repository</a></li>
+  <li><a href="https://github.com/WebBreacher/WhatsMyName" rel="noopener noreferrer">GitHub (WebBreacher/WhatsMyName): WhatsMyName Repository</a></li>
+  <li><a href="https://github.com/p1ngul1n0/blackbird" rel="noopener noreferrer">GitHub (p1ngul1n0/blackbird): Blackbird OSINT Repository</a></li>
+  <li><a href="https://github.com/qeeqbox/social-analyzer" rel="noopener noreferrer">GitHub (qeeqbox/social-analyzer): Social-Analyzer Repository</a></li>
+</ul>
+
+<p>Audit public handles across platforms in your browser using the <a href="/username-checker.html">MyRecon username checker</a> or run a <a href="/reverse-username-lookup.html">reverse username lookup</a>.</p>
+
+<h2>Referenced tools</h2>
+<ul>
+  <li><a href="https://play.google.com/store/apps/details?id=com.Myrecon.osint" rel="noopener noreferrer">MyRecon</a>: Android and browser username sweep with confidence labels, no Python required.</li>
+  <li><a href="https://whatsmyname.app/" rel="noopener noreferrer">WhatsMyName</a>: Free browser username search built on a community site list, archived 9 November 2026.</li>
+  <li><a href="https://github.com/qeeqbox/social-analyzer" rel="noopener noreferrer">Social Analyzer</a>: Self-hosted profile finder with a local web interface.</li>
+  <li><a href="https://github.com/thewhiteh4t/nexfil" rel="noopener noreferrer">Nexfil</a>: Lightweight Python username finder built for speed.</li>
+  <li><a href="https://github.com/lanmaster53/recon-ng" rel="noopener noreferrer">Recon-ng</a>: Modular reconnaissance framework with a username profiler module.</li>
+  <li><a href="https://github.com/megadose/holehe" rel="noopener noreferrer">Holehe</a>: Checks email registration across sites when you have an address instead of a handle.</li>
+  <li><a href="https://instantusername.com/" rel="noopener noreferrer">Instant Username Search</a>: Fast availability checker in the browser.</li>
+  <li><a href="https://namechk.com/" rel="noopener noreferrer">Namechk</a>: Username and domain availability across many services.</li>
+</ul>

@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -55,14 +55,13 @@
         "The reported exposed data includes Email addresses, IP addresses, Names, Partial credit card data, Passwords, Phone numbers, Physical addresses."
       ],
       "editorial": [
-        "There is an unavoidable irony in a fraud prevention service losing its data, but the mechanism is the more interesting part. The records include both direct users of the service and people who simply placed orders with merchants that used it. Most of the second group had no idea the company existed, and no way to find out.",
-        "This is what a verification layer does structurally: to check whether an order is fraudulent, it has to receive the order, the name, the address, the phone number, the partial card data. Hundreds of merchants send that in, and it accumulates in one place.",
-        "The service is doing exactly what it was hired to do, and in doing so becomes a far more attractive target than any individual shop it protects. 147 tables across 65GB also tells you something about how this data was kept. That is a warehouse, not a working set, years of retained transaction context long past the point where it could inform a fraud decision.",
-        "The defensible version of this business holds each record for as long as the check requires and deletes it afterwards. For anyone in the file: the partial card data is not spendable, but it is persuasive. A caller who can recite the last four digits and your address sounds like your bank precisely because most people treat those details as proof.",
-        "They are not proof; they are in this file. The record notes that Eye4Fraud did not respond to multiple attempts to report the incident.",
-        "For the people whose orders were screened by the service, that silence is compounded by distance: the merchant they bought from may never have learned that its order data was part of the leak, so no notice reached them through that route either. The HIBP entry may be the only notification most of them ever receive.",
-        "The direct users of the service, merchants and their staff, are a separate group in the data, with bcrypt-hashed passwords. Bcrypt makes those passwords slow to crack, but the accounts belonged to people who make fraud decisions for online shops, and a convincing message from the \"fraud review team\" asking them to approve, release or re-route orders is the business version of the consumer scam.",
-        "Merchants in the file should confirm any change to fraud rules or payout details inside the dashboard they log into themselves."
+        "What happened: In early February 2023, a massive 65 GB database spanning 147 tables allegedly exfiltrated from e-commerce fraud-screening provider Eye4Fraud (eye4fraud.com) was listed for sale on a popular hacking forum.",
+        "When Have I Been Pwned (HIBP) verified and indexed the breach on 6 March 2023 (with a breach date of 25 January 2023), it counted 16,000,591 unique email addresses across seven data classes: email addresses, IP addresses, names, partial credit card data (card type and last four digits), passwords (stored as bcrypt hashes for direct Eye4Fraud platform users), phone numbers, and physical billing/shipping addresses.",
+        "Because Eye4Fraud screens online orders invisibly behind merchant checkouts, the overwhelming majority of affected shoppers had never heard of the company and only discovered their exposure via HIBP. How it happened (technical root cause): Eye4Fraud never confirmed the breach or published a technical investigation, so the exact vulnerability or compromised credential used to dump the 65 GB SQL archive remains unknown.",
+        "Structurally, however, retaining 147 tables totaling 65 GB of historical multi-merchant order records in one central repository turned a background fraud-verification vendor into a concentrated single point of failure. While direct user accounts used strong bcrypt password hashing, millions of consumer order records lacked equivalent protection against bulk theft.",
+        "Why it happened (motive and threat actor context): The unidentified forum seller monetized the 65 GB, 147-table database for cash on cybercrime markets. Even without full card numbers or CVV codes, pairing shopper names, street addresses, phone numbers, IP addresses, and last-four card digits lets scammers run highly believable fake bank fraud-alert calls and merchant order-review phishing.",
+        "What happened next (timeline and remediation): HIBP noted that Eye4Fraud failed to respond to multiple outreach attempts reporting the compromise, and no public vendor advisory or regulatory enforcement action appeared. HIBP added the 16 million email addresses on 6 March 2023, serving as the primary notification mechanism for unsuspecting shoppers whose merchant purchases routed through Eye4Fraud silently.",
+        "Security analysts warned shoppers to treat calls reciting partial card digits and billing addresses as social engineering rather than bank verification, verify order-review emails directly on the merchant storefront, and advised direct merchant platform users to rotate dashboard passwords and verify payout or fraud-rule changes inside the portal directly."
       ]
     },
     "check_targets": [

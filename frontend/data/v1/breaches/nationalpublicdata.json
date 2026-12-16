@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -52,13 +52,12 @@
         "The reported exposed data includes Dates of birth, Email addresses, Genders, Government issued IDs, Names, Phone numbers, Physical addresses."
       ],
       "editorial": [
-        "This is the entry that came with the \"3 billion people\" headline, and it deserves a careful reading because it is flagged as unverified. That flag is not a technicality. Have I Been Pwned's own description says the origin and accuracy of the data remain in question. Billions of rows are not billions of people: rows repeat, and one person can appear many times.",
-        "The 134 million unique email addresses here are the more meaningful number. The more important point is what National Public Data was. It was a background check service, a data broker, and most people in its files never had any relationship with it. They did not sign up, accept terms or choose to trust it.",
-        "Their names, addresses, dates of birth and US social security numbers were collected and sold about them, then lost. That is why the right response is not a password change. If you are in the US, a credit freeze at all three bureaus is free and stops new accounts being opened in your name, which is the main thing an exposed SSN enables.",
-        "It also shows why removing yourself from people search and broker sites is worth the tedious effort: data that is not held cannot leak.",
-        "The record dates the breach to April 2024 and the HIBP addition to August 2024, and a background check service typically keeps historical addresses and records, so the details attached to a person may describe where they lived years ago, and the people most affected are those whose social security number is in the file, regardless of whether the address is current.",
-        "A credit freeze does not stop every kind of misuse. Tax refund fraud and medical identity fraud use an SSN without opening a credit account. In the US, the IRS offers an Identity Protection PIN that blocks someone else from filing a return in your name, and checking your benefits statements for activity you do not recognise covers the medical side.",
-        "Together with a freeze, those are the controls that match what this file actually contains."
+        "In 2024, Florida-based background-check broker National Public Data (NPD), operated by Jerico Pictures, Inc., suffered one of the most consequential personal identity exposures in U.S. history. Viral headlines initially claimed \"3 billion people\" were affected, reflecting raw database row counts of 2.7 to 2.9 billion historical address and identity records across the United States, Canada, and the UK, where single individuals appeared dozens of times.",
+        "When Have I Been Pwned (HIBP) indexed partial datasets containing email fields on August 13, 2024, it found 133,957,569 unique email addresses with an incident date of April 9, 2024. Exposed data classes included names, dates of birth, genders, physical address histories, phone numbers, email addresses, and U.S. Social Security numbers (estimated at roughly 272 million unique SSNs across the broader dump).",
+        "Because of inconsistent origins, historical duplicates, and unconfirmed data quality, HIBP flagged the entry as unverified. According to NPD's subsequent legal disclosures and reporting by KrebsOnSecurity and BleepingComputer, unauthorized actors initially breached NPD's systems as early as December 2023 and exfiltrated data over subsequent months.",
+        "While NPD did not publish a comprehensive forensic breakdown of the initial intrusion, independent researchers examining NPD's infrastructure discovered poor operational security on affiliated properties, including plaintext administrative credentials briefly exposed in a public web archive on a sister site. Because NPD was a data broker compiling public and commercial records without direct user sign-ups, most affected people had no customer relationship with the company.",
+        "The motive was commercial data brokerage on cybercrime forums followed by rival dumping. In April 2024, the prolific data broker USDoD offered 2.9 billion rows for $3.5 million. After private copies circulated, a rival actor named Fenice leaked a 2.7-billion-row archive free of charge in early August 2024, triggering massive downloads and public scrutiny. The fallout proved fatal for the company.",
+        "NPD issued a brief August 2024 notice confirming theft by a third-party actor, after which dozens of federal class-action lawsuits flooded the courts. Facing insurmountable liability for statutory damages and credit monitoring across hundreds of millions of individuals, Jerico Pictures, Inc. filed for Chapter 11 bankruptcy in the Southern District of Florida on October 2, 2024, effectively ceasing operations."
       ]
     },
     "check_targets": [

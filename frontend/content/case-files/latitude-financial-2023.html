@@ -1,7 +1,7 @@
 <!--
 {
   "headline": "Latitude Financial, 2023: a licence number from 2005, stolen in 2023",
-  "seoTitle": "Latitude Financial Breach 2023: 14 Million Records",
+  "seoTitle": "Latitude Financial Breach 2023: 14 Million Records | MyRecon",
   "subject": "Latitude Financial data breach",
   "kicker": "2023 · Consumer finance",
   "description": "Around 7.9 million driver's licence numbers and 6.1 million older records, some dating to 2005, taken from a lender using credentials stolen from an employee.",
@@ -23,7 +23,7 @@
   ],
   "sortDate": "2023-03-16",
   "published": "2026-09-15",
-  "updated": "2026-11-28",
+  "updated": "2026-12-16",
   "related": [
     "optus-2022",
     "medibank-2022",
@@ -49,77 +49,111 @@
   ],
   "sources": [
     {
-      "label": "Latitude Group Holdings, ASX announcements and customer notifications, March–April 2023",
+      "label": "Office of the Australian Information Commissioner (OAIC), Action in Relation to 2023 Latitude Data Breach (2023-2024)",
+      "url": "https://www.oaic.gov.au/news/media-centre/oaics-action-in-relation-to-the-2023-latitude-data-breach-and-information-to-update-and-assist-individuals",
+      "note": "Details Commissioner-initiated investigation and February 2024 acceptance of representative complaint"
+    },
+    {
+      "label": "Latitude Group Holdings, Official Incident Updates and ASX Disclosures (March-April 2023)",
       "url": "https://www.latitudefinancial.com.au/",
-      "note": "Latitude official site, checked 28 November 2026"
+      "note": "Corporate disclosures revising scope from 330,000 records to ~14 million historical customer records"
     },
     {
-      "label": "Office of the Australian Information Commissioner, statements regarding the Latitude Financial breach"
+      "label": "The Guardian, Latitude Financial Cyber Data Breach: 14m Customer Records Stolen (27 March 2023)",
+      "url": "https://www.theguardian.com/australia-news/2023/mar/27/latitude-financial-cyber-data-breach-hack-14m-customer-records-stolen",
+      "note": "Reporting on the 7.9M driver licences, 53,000 passports, and 2005-2023 retention span"
     },
     {
-      "label": "Australian Cyber Security Centre guidance on compromised identity documents",
+      "label": "Australian Cyber Security Centre (ACSC) / Cyber.gov.au, Guidance on Compromised Identity Documents",
       "url": "https://www.cyber.gov.au/",
-      "note": "ACSC official portal, checked 28 November 2026"
+      "note": "Federal guidance on driver licence and passport replacement after large-scale Australian identity breaches"
     },
     {
-      "label": "New Zealand Office of the Privacy Commissioner, public statements, 2023",
+      "label": "New Zealand Office of the Privacy Commissioner, Joint Investigation Context on Latitude Breach (2023)",
       "url": "https://www.privacy.org.nz/",
-      "note": "OPC New Zealand portal, checked 28 November 2026"
+      "note": "Cross-Tasman regulatory inquiry with OAIC into NZ driver licence and customer records"
     }
+  ],
+  "motive": "Financial extortion via compromised employee/vendor credentials to exfiltrate 14 million historical Australian and New Zealand lending identity records.",
+  "keywords": [
+    "Latitude Financial data breach 2023",
+    "Latitude Financial 14 million records",
+    "Latitude 7.9 million driver licences breach",
+    "Latitude Financial OAIC investigation representative complaint",
+    "Latitude data breach ransom refusal",
+    "was my licence in Latitude Financial breach"
   ]
 }
 -->
-<p class="lead">Most of the people in this breach had not thought about Latitude Financial in years. They had taken an interest-free store finance deal for a fridge, or a card that came with a retail promotion, handed over a driver's licence to prove who they were, and moved on. In March 2023 that licence number was stolen, sometimes eighteen years later.</p>
+<p>In mid-March 2023, Australian and New Zealand consumer lender Latitude Financial Services disclosed a cyber-attack that initially appeared limited to roughly 330,000 customer records. Within eleven days, forensic investigators uncovered a far wider compromise: the <strong>Latitude Financial data breach 2023</strong> had exposed approximately 14 million customer records spanning nearly 18 years back to 2005. At the centre of the <strong>Latitude Financial 14 million records</strong> theft were roughly 7.9 million Australian and New Zealand driver's licence numbers, alongside 53,000 passport numbers, 6.1 million historical personal records, and fewer than 100 monthly financial statements.</p>
+<p>The <strong>Latitude 7.9 million driver licences breach</strong> did not just hit active credit card or personal loan holders; it swept up former customers and rejected applicants who had applied for retail finance at stores such as Harvey Norman, JB Hi-Fi, and The Good Guys nearly two decades earlier. The core failure was twofold: attackers used stolen employee login credentials to compromise two third-party service providers and pivot into Latitude's internal data stores, where they found millions of government identity documents that Latitude had never deleted.</p>
+<h2>Timeline of intrusion, discovery, and fallout</h2>
+<h3>2005 to March 2023: Eighteen years of accumulated identity files</h3>
+<p>For nearly two decades prior to the attack, Latitude and its retail finance operations collected scanned driver's licences, passports, and personal details as part of routine credit checks for new applicants. Rather than purging or de-identifying those files once verification ended or accounts closed, Latitude retained application records dating back to at least 2005. Of the 6.1 million historical records later stolen—containing names, addresses, phone numbers, and dates of birth—5.7 million had been provided before 2013. Similarly, only about 3.2 million of the 7.9 million exposed driver's licence numbers were collected in the decade preceding 2023, leaving millions of older ID numbers sitting in accessible databases.</p>
+<h3>16–27 March 2023: From 330,000 records to 14 million</h3>
+<p>Latitude first disclosed the intrusion on 16 March 2023 after detecting unusual activity on its systems, estimating at the time that attackers had taken about 100,000 identification documents and 225,000 customer records. That figure collapsed on 27 March 2023, when Latitude announced that deeper forensic analysis had identified roughly 14 million stolen records. Chief executive Ahmed Fahour apologised unreservedly and pledged to reimburse customers who chose to replace their identity documents. On the same day, Latitude shares fell more than 3% as investors weighed the financial and reputational damage.</p>
+<h3>April 2023 to February 2024: Ransom refusal and regulatory action</h3>
+<p>The attackers demanded a ransom payment under threat of publishing the stolen identity files. On 11 April 2023, Latitude issued a public <strong>Latitude data breach ransom refusal</strong>, citing Australian government cyber-policy guidance and stating there was no guarantee criminals would destroy copies of the data even if paid. Latitude temporarily took customer portals offline, funded free replacements for compromised licences and passports through state transport agencies, and reported more than AU$76 million in pre-tax incident costs in 2023.</p>
+<p>Regulators moved in the following month. On 10 May 2023, the Office of the Australian Information Commissioner (OAIC) opened a Commissioner-Initiated Investigation into the Latitude group of companies—working alongside New Zealand's Office of the Privacy Commissioner—to examine whether Latitude took reasonable steps to secure personal information and destroy or de-identify old records. In February 2024, the <strong>Latitude Financial OAIC investigation representative complaint</strong> expanded as the OAIC formally accepted a Representative Complaint brought by Hayden Stephens &amp; Associates and Gordon Legal on behalf of affected current and former customers, running alongside parallel class-action proceedings.</p>
+<h2>How the breach happened</h2>
+<h3>The technical vector: stolen credentials and third-party pivoting</h3>
+<p>According to Latitude's public disclosures, the intrusion began with stolen login credentials belonging to a Latitude employee. Attackers used those credentials to infiltrate two third-party service providers before pivoting back into Latitude's internal data stores. Latitude stated that it responded to unusual activity on its systems, but not before the intruders had accessed and exfiltrated the customer documentation.</p>
+<p>Several technical details remain unconfirmed in the public record examined here. Neither Latitude's summaries nor regulatory notices specify how the employee's credentials were initially compromised—such as whether phishing, credential reuse, or malware was involved—nor do they name the two third-party service providers or disclose the exact ransom sum demanded. What is documented is that a single compromised employee credential set was enough to traverse third-party connections and reach sensitive internal repositories.</p>
+<h3>The architectural weakness: retaining 2005 IDs in live stores</h3>
+<p>While stolen credentials opened the door, Latitude's data-retention architecture determined the blast radius. Consumer lenders routinely collect identity documents during credit checks, and Latitude offered credit cards, personal loans, car loans, insurance, and interest-free retail plans across major Australian and New Zealand stores. Keeping scanned driver's licences and passports from 2005 onward meant that a person who applied for store credit once in the mid-2000s—even if their application was rejected—still had live government ID numbers stored inside Latitude's systems in 2023.</p>
+<p>As Erdem Uzuner, client director at accounting and audit firm Pitcher Partners Melbourne, observed in <em>The Guardian</em> following the 27 March disclosure, organisations need to make deliberate decisions about whether they actually need the information they hold. "If there is a concern that people will break into your house, you don't keep highly valuable items that don't need to be there," Uzuner said. Alongside the Optus and Medibank breaches, Latitude's retention failure helped drive Australian legislative reforms restricting long-term storage of scanned Know Your Customer (KYC) identity documents after verification ends and tightening mandatory breach-notification timelines across financial services.</p>
+<h3>Verifiable evidence, disputed questions, and checking exposure</h3>
+<p>The core timeline, record counts, and attack path—stolen employee credentials, third-party pivoting, and 18-year retention—are corroborated across Latitude's disclosures, <em>The Guardian</em>'s reporting, and OAIC records. However, key legal questions remain unresolved in the available sources. The OAIC's Commissioner-Initiated Investigation into whether Latitude breached Australian Privacy Principle 11 has not yet resulted in a published determination or civil penalty ruling, and the OAIC has stated it will not comment further until the investigation concludes. Similarly, whether class members under the February 2024 Representative Complaint will be declared entitled to compensation remains to be decided.</p>
+<p>For consumers still asking <strong>was my licence in Latitude Financial breach</strong>, the historical reach of the data means anyone who ever applied for a Latitude credit card, personal loan, or interest-free retail plan—such as at Harvey Norman, JB Hi-Fi, or The Good Guys—as far back as 2005 may be affected. Affected individuals are advised to ensure any exposed driver's licence card numbers and passports have been replaced, place credit bans with Equifax, illion, and Experian Australia, watch for targeted scam messages, and monitor OAIC Representative Complaint notices—noting that under section 39 of the Privacy Act, class members cannot pursue separate individual privacy complaints with the OAIC.</p>
+<h2>Why it happened and attacker motive</h2>
+<h3>Extortion and the ransom demand</h3>
+<p>The <strong>Latitude Financial data breach 2023</strong> was driven by financial extortion rather than espionage. After exfiltrating customer files from Latitude's systems, the threat actors demanded a ransom payment under threat of publishing the stolen identity records. On 11 April 2023, Latitude issued a public <strong>Latitude data breach ransom refusal</strong>, stating that it would not pay in accordance with Australian government cyber-policy guidance. The company noted that there was no guarantee criminals would destroy copies of the stolen files even if a ransom were paid.</p>
+<p>Publicly available records examined in this case file do not identify the specific threat group behind the intrusion, disclose the exact ransom sum demanded, or indicate any state-sponsored or political motive. What the record establishes is a straightforward criminal calculus: steal high-value identity documents at scale and use the threat of public release as leverage for cash.</p>
+<h3>Why identity documents are prime extortion leverage</h3>
+<p>Consumer lenders collect large volumes of identification documents as part of routine credit checks for personal loans, car loans, credit cards, and insurance. Those files contain unique government identifiers that cannot be reset as easily as a password and can expose victims to identity theft. In the <strong>Latitude 7.9 million driver licences breach</strong>, the attackers obtained roughly 7.9 million Australian and New Zealand driver's licence numbers, 53,000 passport numbers, 6.1 million historical personal records containing names, addresses, phone numbers, and dates of birth, and fewer than 100 monthly financial statements.</p>
+<p>Because the <strong>Latitude Financial 14 million records</strong> haul swept up former customers and rejected applicants alongside active borrowers, the extortion threat extended far beyond Latitude's current customer base. Even people who had applied once for interest-free retail finance at stores such as Harvey Norman, JB Hi-Fi, or The Good Guys years earlier found their government-issued IDs caught in the theft.</p>
+<h3>Systemic incentives and corporate data hoarding</h3>
+<p>If extortion was the attackers' motive, corporate data retention was what made the target so lucrative. Latitude held scanned driver's licences, passports, and loan-application records dating back to at least 2005—nearly 18 years of accumulated identity files. Of the 6.1 million stolen historical records, 5.7 million had been provided before 2013, and only about 3.2 million of the 7.9 million exposed driver's licence numbers were collected in the decade prior to 2023.</p>
+<p>Instead of purging or de-identifying documents once credit verification ended or accounts closed, the lender kept them in accessible internal stores. Speaking to <em>The Guardian</em> after the expanded breach figures became public, Erdem Uzuner, client director at accounting and audit firm Pitcher Partners Melbourne, warned that cybersecurity alone is insufficient if companies fail to question why they hold old data. "If there is a concern that people will break into your house, you don't keep highly valuable items that don't need to be there," Uzuner said.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Verified record revisions and immediate operational response</h3>
+<p>The public scale of the <strong>Latitude Financial data breach 2023</strong> expanded more than fortyfold in eleven days. When Latitude first disclosed the intrusion on 16 March 2023, it estimated that attackers had taken roughly 100,000 identification documents and 225,000 customer records—about 330,000 records in total. On 27 March 2023, deeper forensic analysis forced a major revision: approximately 14 million customer records had been stolen.</p>
+<p>Latitude temporarily took customer portals offline, wrote to affected current customers, past customers, and applicants, and committed to reimbursing the cost of replacing compromised driver's licences and passports through state transport agencies. The financial hit was immediate. Latitude shares dropped more than 3% on 27 March 2023 as investors weighed the damage, and the company went on to report more than AU$76 million in pre-tax incident costs in 2023.</p>
+<h3>The OAIC investigation, New Zealand inquiry, and representative complaint</h3>
+<p>Regulatory scrutiny followed within weeks. On 10 May 2023, the Office of the Australian Information Commissioner (OAIC) launched a Commissioner-Initiated Investigation into the Latitude group of companies—Latitude Financial Services Australia Holdings Pty Ltd, Latitude Finance Australia, Latitude Personal Finance Pty Ltd, Latitude Automotive Financial Services Pty Ltd, and Hallmark General Insurance Company Ltd—working alongside New Zealand's Office of the Privacy Commissioner. The investigation is examining whether Latitude took reasonable steps to protect personal information from misuse, interference, loss, and unauthorised access, and whether it took reasonable steps to destroy or de-identify personal information it no longer needed, potentially breaching Australian Privacy Principle 11.</p>
+<p>If the OAIC substantiates a breach of the Australian Privacy Principles, its enforcement powers include issuing a formal determination or applying to a court for a civil penalty order under section 80W of the Privacy Act. As of the latest OAIC update, however, no final determination or civil penalty ruling has been published, and the regulator has stated it will not comment further until the investigation concludes.</p>
+<p>Alongside the regulator's own inquiry, the <strong>Latitude Financial OAIC investigation representative complaint</strong> expanded in February 2024 when the OAIC formally accepted a Representative Complaint brought by Hayden Stephens &amp; Associates and Gordon Legal on behalf of current and former Latitude customers. Under the Privacy Act, a Representative Complainant does not need individual consent from class members to file on their behalf. Any OAIC decision—including a potential determination declaring that class members are entitled to compensation—applies to all impacted class members, while section 39 of the Privacy Act prevents those individuals from pursuing separate individual OAIC privacy complaints. Parallel class-action proceedings are also seeking compensation for ID replacement and privacy harm.</p>
+<h3>Leadership response, legislative reform, and consumer checks</h3>
+<p>Latitude chief executive Ahmed Fahour apologised unreservedly on 27 March 2023, calling the expanded scope hugely disappointing. While the available sources do not detail subsequent executive departures or internal technical overhauls at Latitude, the breach—following major cyber-attacks at Optus and Medibank—helped drive Australian legislative reforms restricting long-term retention of scanned Know Your Customer (KYC) identity documents after verification concludes and expanding mandatory breach-notification timelines across financial services.</p>
+<p>For anyone still asking <strong>was my licence in Latitude Financial breach</strong>, the 18-year reach of the stolen archive means anyone who applied for a Latitude credit card, personal loan, or retail interest-free plan as far back as 2005 could be affected. Affected consumers are advised to ensure exposed driver's licence card numbers and passports have been replaced, place credit bans with Equifax, illion, and Experian Australia, watch for targeted scam emails or texts, and follow OAIC Representative Complaint notices.</p>
 
-<h2>What happened</h2>
-
-<p>Latitude Financial provides consumer credit across Australia and New Zealand, personal loans, credit cards, and the point-of-sale finance offered in retail stores. On 16 March 2023 it disclosed that it had detected unusual activity on its systems.</p>
-
-<p>The intrusion route was stolen employee login credentials, used to reach two service providers holding Latitude customer data. Over the following weeks the disclosed scale grew substantially, in the pattern that almost every large breach follows: an initial figure in the hundreds of thousands, then millions, and finally around 14 million customer records across both countries.</p>
-
-<p>The composition is what makes this case distinctive. Roughly 7.9 million driver's licence numbers were taken, of which a minority had been supplied in the previous decade, the rest were older. A further 6.1 million records, containing names, addresses, phone numbers and dates of birth, dated back to at least 2005. Around 53,000 passport numbers were also included.</p>
-
-<div class="callout">
-  <p><strong>Retained data is stored liability.</strong> A record that no longer serves a business purpose cannot earn anything, cannot be sold, and cannot improve a service. It can only be stolen. Every identity document number held past the end of its regulatory retention period is a small permanent risk carried for no return, and the aggregate of those small risks is the difference between a breach of recent customers and a breach of everyone who ever applied. Deletion is a security control, and it is the only one that reduces the size of the eventual incident.</p>
-</div>
-
-<h2>Why the age of the data is the story</h2>
-
-<p>Identity documents behave differently from other breached data, and time makes them worse rather than better. A password stolen in 2005 has almost certainly been changed. A card number has expired. A driver's licence number issued in 2005 is quite possibly still the number on the licence in the wallet today, because licences are renewed by reissuing the same number.</p>
-
-<p>That matters because of how identity verification actually works in Australia. Banks, telecommunications providers and government services confirm identity by checking a document number against a name and a date of birth. Someone holding all three can open accounts, port a phone number, or apply for credit. The document does not need to be forged, the number alone is often sufficient to satisfy an automated check.</p>
-
-<p>So a breach of eighteen-year-old records is not a breach of stale data. For the portion of it that consists of identity document numbers, it is nearly as dangerous as a breach of records collected last week, and the affected population is far larger: everyone who ever applied, whether or not they were approved, whether or not they ever borrowed a cent.</p>
-
-<h2>The refusal</h2>
-
-<p>Latitude received a ransom demand and announced publicly that it would not pay, giving reasons that were specific rather than rhetorical: payment would not guarantee the return or destruction of the data, and it would incentivise further attacks on Australian businesses.</p>
-
-<p>That position was not obvious a year earlier. It became the Australian norm after the Optus and Medibank incidents of 2022, where Medibank's refusal, followed by the publication of deeply sensitive health records, established both that refusal was survivable as a company and that it was genuinely costly for customers. The reasoning behind refusal is sound, and the honest version has to acknowledge what it means for the people in the file: the data goes out anyway, and the organisation that lost it absorbs the cost of the aftermath.</p>
-
-<h2>The timeline</h2>
-
-<ol class="cf-timeline">
-  <li><b>Before March 2023</b>: Employee login credentials are stolen and used to reach two service providers holding customer data.</li>
-  <li><b>16 March 2023</b>: Latitude detects unusual activity and discloses the incident.</li>
-  <li><b>20–27 March 2023</b>: The disclosed scale grows repeatedly as the investigation progresses.</li>
-  <li><b>27 March 2023</b>: The company confirms around 14 million records, including 7.9 million driver's licence numbers and 6.1 million older records dating back to at least 2005.</li>
-  <li><b>April 2023</b>: A ransom demand is received; Latitude announces publicly that it will not pay.</li>
-  <li><b>2023 onwards</b>: Identity document reissue programmes run in both countries; privacy regulators open inquiries.</li>
-</ol>
-
-<h2>What it changed</h2>
-
-<p>Coming after Optus and Medibank, this breach completed an argument Australian policymakers had been making about data minimisation. Three of the country's largest breaches in seven months had a common feature: a substantial share of the harm came from data that no longer needed to exist.</p>
-
-<p>That pushed retention from a compliance footnote into the centre of privacy reform discussions, and it gave regulators a concrete question to ask boards, not "was this data secured" but "why was this data still here".</p>
-
-<p>It also forced the practical machinery of document reissue into the open. Replacing a compromised driver's licence number is a state-level process, and the volume of people needing it across three breaches exposed how poorly that process scales and how much of the cost lands on individuals. Fee waivers and streamlined reissue after a declared breach are now a standard expectation rather than a concession.</p>
-
-<h2>If you were a Latitude customer: or applied once</h2>
-
-<p>Start by recognising that you might be in this and not remember the relationship at all. The exposure runs through store-branded finance and cards issued under retail partnerships, so the name on the paperwork you signed may not have been Latitude.</p>
-
-<p>If your driver's licence number was taken, have the licence reissued with a new number. That single action removes most of the ongoing risk, because the number is what identity checks rely on, and it is the one exposed element you can actually change. Where a breach has been declared, reissue fees are commonly waived, ask.</p>
-
-<p>Then place a credit ban with each Australian credit reporting body, or the equivalent in New Zealand. It is free, it lasts a defined period, it is renewable, and it blocks new credit being opened in your name rather than telling you afterwards that it was. Monitoring reports; a ban prevents. For data this durable, prevention is the only control that keeps working.</p>
+<h2>Practical lessons for security teams and affected individuals</h2>
+<h3>Purge identity documents once verification ends</h3>
+<p>The clearest lesson from the <strong>Latitude Financial data breach 2023</strong> is that keeping old identity files turns a routine intrusion into an eighteen-year liability. Latitude did not lose 14 million records simply because an attacker bypassed a login screen; it lost them because scanned driver's licences, passports, and loan applications from as far back as 2005 were still sitting in accessible internal stores. Holding onto Know Your Customer (KYC) documents long after a credit check finishes or an account closes creates a concentrated target with no ongoing business justification.</p>
+<p>For security and data-governance teams, the <strong>Latitude Financial 14 million records</strong> theft underscores the need to enforce automated deletion and de-identification schedules. Under Australian Privacy Principle 11, organisations are expected to destroy or de-identify personal information once it is no longer needed for a lawful purpose. Following the Latitude, Optus, and Medibank breaches, Australian legislative reforms moved to restrict long-term retention of scanned KYC identity documents after verification concludes and to tighten mandatory breach-notification timelines across financial services.</p>
+<h3>Segment third-party access and monitor credential pivots</h3>
+<p>The intrusion path also highlights the danger of flat trust between internal networks and external vendors. Attackers did not need a zero-day exploit to reach Latitude's databases; they used stolen login credentials belonging to a single employee to infiltrate two third-party service providers and pivot back into Latitude's internal data stores.</p>
+<p>Security teams can limit this blast radius by isolating vendor environments from core customer repositories, enforcing strict least-privilege access on employee accounts, and requiring phishing-resistant authentication across both internal portals and third-party integrations. Just as important is early detection: Latitude initially estimated 330,000 affected records on 16 March 2023 before forensic work uncovered 14 million stolen records eleven days later, showing how quickly lateral movement across connected systems can outpace initial incident scoping.</p>
+<h3>Treat old retail credit applications as active exposure</h3>
+<p>For everyday consumers, the <strong>Latitude 7.9 million driver licences breach</strong> demonstrated that you do not need to be an active customer—or even an approved borrower—to be caught in a major financial breach. People who applied once for an interest-free store plan at retailers such as Harvey Norman or JB Hi-Fi in the mid-2000s still had live government ID numbers stored in Latitude's systems nearly two decades later.</p>
+<p>Meanwhile, the <strong>Latitude data breach ransom refusal</strong> on 11 April 2023 followed Australian government cyber-policy guidance, noting there was no guarantee criminals would destroy stolen copies even if paid. For affected individuals, that means assuming the exposed data remains in criminal hands indefinitely and taking steps to make old identifiers unusable.</p>
+<h2>Concrete remediation steps for exposed individuals</h2>
+<h3>Confirm whether your details were in the 2005–2023 archive</h3>
+<p>If you are still asking <strong>was my licence in Latitude Financial breach</strong>, consider your full credit history rather than just recent accounts. Anyone in Australia or New Zealand who applied for a Latitude credit card, personal loan, car loan, insurance policy, or retail interest-free finance plan dating back to 2005 may have had records exposed. Check your email and postal mail for formal notification letters from Latitude, and review whether you ever financed a purchase through one of its retail partners.</p>
+<h3>Replace exposed driver's licences and passports</h3>
+<p>Because roughly 7.9 million driver's licence numbers and 53,000 passport numbers were stolen, replacing compromised identity documents is the highest-priority step for anyone notified of ID exposure:</p>
+<ul>
+<li><strong>Driver's licences:</strong> Ensure your compromised driver's licence card number has been replaced through your state or territory transport agency. Latitude committed to funding free replacements for affected customers.</li>
+<li><strong>Passports:</strong> If your passport details were among the 53,000 exposed numbers, arrange a replacement through official passport authorities and retain any receipts or correspondence for reimbursement.</li>
+</ul>
+<h3>Place credit bans with all three reporting bureaus</h3>
+<p>Replacing a licence or passport stops future verification using the updated card number, but stolen names, dates of birth, addresses, and phone numbers from the 6.1 million historical records can still be used to open fraudulent accounts. Affected Australian and New Zealand consumers should place credit bans—and renew them as required—with all three major credit reporting agencies:</p>
+<ul>
+<li><strong>Equifax</strong></li>
+<li><strong>illion</strong></li>
+<li><strong>Experian Australia</strong></li>
+</ul>
+<p>A credit ban prevents lenders from accessing your credit report to approve new loans or credit cards in your name without your direct intervention.</p>
+<h3>Watch for targeted scams and track legal notices</h3>
+<p>Stolen personal histories give scammers the exact details they need—your full name, date of birth, address, and past retail finance history—to make phishing emails and text messages look legitimate. Be cautious of unsolicited messages claiming to offer breach compensation, urgent account verification, or ID replacement links, and verify any outreach independently through official channels.</p>
+<p>Finally, keep track of the <strong>Latitude Financial OAIC investigation representative complaint</strong>. In February 2024, the Office of the Australian Information Commissioner formally accepted a Representative Complaint brought by Hayden Stephens &amp; Associates and Gordon Legal alongside parallel class-action proceedings. Because the Representative Complaint covers impacted class members without requiring individual sign-up, affected consumers should monitor official OAIC and legal notices for updates on any eventual determination or compensation process.</p>

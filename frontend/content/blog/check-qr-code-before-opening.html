@@ -5,57 +5,99 @@
   "description": "Preview a QR code on your phone, check its destination, and know when to use an official app instead. Includes a five-case URL lab.",
   "category": "Link safety",
   "datePublished": "2026-12-11",
-  "dateModified": "2026-12-11",
-  "siteVariant": "myosint"
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "check QR code before opening",
+    "how to preview QR code URL safely",
+    "QR code phishing quishing prevention",
+    "parking meter QR code scam check",
+    "FBI IC3 QR code safety tips"
+  ],
+  "siteVariant": "myosint",
+  "faq": [
+    {
+      "question": "What are the main FBI IC3 QR code safety tips for everyday scanning?",
+      "answer": "Both the FBI IC3 (in Alert I-011822-PSA) and the FTC advise using your smartphone's built-in native camera instead of third-party QR scanner apps, which often bundle trackers, adware, or malware. Inspect the URL preview banner carefully before tapping, and never enter passwords, MFA codes, or payment card details through a QR link from an unexpected message, physical sign, or unsolicited package."
+    },
+    {
+      "question": "How can I preview a QR code URL safely on my phone without opening it?",
+      "answer": "Point your phone's native camera at the QR code and wait for the URL preview banner to appear without tapping it. Read the full hostname for URL shorteners, misspellings, switched letters, deceptive subdomains, or unexpected TLDs; if anything looks off—or if you need to log in or pay—close the camera and open the official website or app directly."
+    },
+    {
+      "question": "What should I check before scanning a QR code on a parking meter?",
+      "answer": "Look closely at the meter for a counterfeit sticker overlay pasted over the original printed code, as scammers physically cover legitimate codes on parking meters and EV charging stations. Even when the code looks untouched, skip entering card details on a scanned webpage and pay through a clean browser at the city's known website or inside the official municipal parking app."
+    }
+  ]
 }
 -->
-<p class="lead">Preview what a QR code contains before you open anything. For a public web link, read the hostname and compare it with a route you already trust. For payment, login, Wi-Fi, event tickets, or account setup, first work out what the code is asking your device to do. A square of pixels can hold a menu or a request to spend money. The square itself is remarkably unhelpful about which.</p>
+<p class="lead">Every QR code encodes an opaque text string—most often a URL, payment request, Wi-Fi credential, or app deep link—that humans cannot read visually before scanning. Knowing how to <strong>check QR code before opening</strong> its destination helps security practitioners, OSINT analysts, and everyday users catch spoofed domains, tampered physical signage, and credential-harvesting lures before any page loads.</p>
+<h2>Why QR Codes Create a Blind Spot for Security Teams</h2>
+<p>People encounter QR codes constantly when viewing restaurant menus, paying for public parking, entering concerts or sporting events, and boarding flights, which makes scanning feel routine. Because a matrix barcode hides its underlying payload from the naked eye, users cannot tell whether a square of black-and-white modules points to a legitimate merchant portal or an attacker-controlled server. That visual opacity turns a convenience feature into a reliable social-engineering wrapper.</p>
+<h3>Understanding QR Code Phishing (Quishing) Mechanics</h3>
+<p>Cybercriminals exploit this blind spot through "quishing," or QR code phishing campaigns, across both physical and digital channels. In public spaces, attackers paste counterfeit sticker overlays directly over legitimate QR codes on parking meters, electric-vehicle (EV) charging stations, and restaurant menus. In email campaigns, they embed QR codes inside messages specifically to evade text-based mail filters that would otherwise flag a malicious link. Attackers also mail unsolicited "brushing" packages containing QR codes that direct recipients to malware or credential-harvesting sites.</p>
+<p>Digital quishing lures almost always pair the barcode with a fabricated pretext designed to create urgency. According to a December 2023 Federal Trade Commission (FTC) consumer alert, scammers commonly send text messages or emails claiming they could not deliver a package and need you to reschedule, pretending there is an account problem requiring confirmation, or warning of suspicious account activity that demands an immediate password change. The goal is to rush the target into scanning the code and opening the URL without pausing to verify. Once the link opens, a spoofed site that mimics a real service can capture any login credentials or personal details entered, or the destination can install malware that steals information before the victim realizes anything is wrong.</p>
+<h2>How to Preview QR Code URL Safely Before Tapping</h2>
+<p>Stopping a quishing attempt starts with how the code is decoded on the device. Both the FBI Internet Crime Complaint Center (IC3), in Alert I-011822-PSA, and the FTC provide consistent <strong>FBI IC3 QR code safety tips</strong>: use your smartphone's built-in native camera rather than downloading third-party QR scanner apps. Third-party scanner applications frequently bundle intrusive trackers, adware, or outright malware risks, introducing unnecessary exposure before you even reach the destination URL.</p>
+<h3>Reading the Native Camera Preview Banner</h3>
+<p>Understanding <strong>how to preview QR code URL safely</strong> comes down to treating the camera's output as an untrusted string rather than a button to tap automatically. When a smartphone's native camera reads a QR code, it displays a URL preview banner on screen before opening any browser page. That pause is your primary inspection window.</p>
+<p>Before tapping the banner, inspect the full hostname carefully. Watch for four specific indicators of deception:</p>
+<ul>
+<li><strong>URL shorteners</strong>, which mask the true destination domain behind a redirect.</li>
+<li><strong>Misspelled lookalike domains</strong>, including subtle typos or a single switched letter designed to mimic a brand you recognize.</li>
+<li><strong>Deceptive subdomains</strong>, where a familiar company name appears earlier in the address while the actual registered domain belongs to someone else.</li>
+<li><strong>Unexpected top-level domains (TLDs)</strong> that do not match the organization or government agency the code claims to represent.</li>
+</ul>
+<p>Even when a preview banner looks plausible at a glance, visual inspection has limits. Never rely on a QR code from an unexpected message, a physical sign, or an unsolicited parcel to enter login passwords, multi-factor authentication (MFA) codes, or payment card numbers. Instead, close the camera and open a clean browser or the official municipal parking, bank, or merchant app directly.</p>
+<h2>Physical and Digital Checks: From Parking Meters to Email Inboxes</h2>
+<p>Effective <strong>QR code phishing quishing prevention</strong> requires adapting your verification steps to where the code appears, because physical tampering and inbox lures fail in different ways.</p>
+<h3>Running a Parking Meter QR Code Scam Check</h3>
+<p>Street-level payment terminals are a frequent target for physical tampering, making a quick <strong>parking meter QR code scam check</strong> worth the extra few seconds. Because scammers cover up legitimate QR codes on parking meters, EV charging stations, and restaurant menus with counterfeit sticker overlays of their own, look closely at the surface of the code before pointing a camera at it. A pasted sticker sitting over printed signage—or any sign of tampering—is an immediate red flag.</p>
+<p>Even if the signage appears intact, avoid entering payment card details through a webpage launched from a street-side QR code. Open a clean browser and navigate to the city or vendor's known website, or launch the official municipal parking or merchant app directly on your phone.</p>
+<h3>Evaluating QR Codes in Emails, Texts, and Parcels</h3>
+<p>When a QR code arrives in an email or text message you were not expecting—particularly one urging immediate action—do not scan it at all. If you think the alert might be legitimate, contact the company independently using a phone number or website you already know is real.</p>
+<p>The same discipline applies to workplace or school messages that include a QR code for Microsoft or Google authentication. Rather than scanning blindly under time pressure, verify the request through an independent internal channel first. Likewise, treat any QR code tucked inside an unsolicited package as untrusted, since brushing parcels are used to push recipients toward malware or credential-harvesting pages.</p>
 
-<h2>Preview the code without following it</h2>
-<p>Use the built-in camera or code recognition on a supported phone if it gives you a preview. Keep your finger off the resulting banner while you read. Camera apps and settings differ. Some show the full link, others show just a title and a truncated domain. If the device won't show enough detail, look for another way to complete your task, such as a printed address you independently recognize, the official app, or a staffed checkout.</p>
-<p>Never treat the label printed next to a code as information your phone checked. A parking meter can say “City Parking” next to a sticker somebody placed there later. A real merchant might also put a replacement sticker on a damaged sign. The sticker is a cue to confirm the destination, not a proof of fraud. When there's money involved, independently open the authentic provider and see whether the official process includes the meter number and location in front of you. The U.S. FTC documents real cases of unfamiliar QR stickers on parking meters. <a href="https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information">FTC QR code guidance</a></p>
-<p>For a code in a message you did not expect, handle the message first. If it says a parcel cannot be delivered, check the carrier account or the tracking page you already have. If it says your mailbox is full or your password is expiring, open your email provider normally. You can confirm almost every routine request while leaving the unfamiliar code alone.</p>
+<h2>A Step-by-Step Workflow to Check a QR Code Before Opening</h2>
+<p>Turning these principles into a repeatable habit makes <strong>QR code phishing quishing prevention</strong> straightforward under time pressure. Whether you are triaging a suspicious message during an investigation or standing on a street corner, follow a three-step sequence every time you <strong>check QR code before opening</strong> its destination.</p>
+<h3>Step 1: Inspect the Context and Physical Surface</h3>
+<p>Start before you even open your phone's camera. If the code is on a parking meter, electric-vehicle (EV) charging station, or restaurant menu, run a quick <strong>parking meter QR code scam check</strong> by looking for a counterfeit sticker overlay pasted on top of the original print. If the code arrived in an email, text message, or unsolicited "brushing" package—especially alongside urgent claims about a missed delivery, an account problem, or suspicious activity—treat it as untrusted from the outset.</p>
+<h3>Step 2: Decode With the Native Camera and Audit the URL</h3>
+<p>When you decide to inspect a code, knowing <strong>how to preview QR code URL safely</strong> depends on using your smartphone's built-in native camera rather than a third-party QR scanner app, which can carry trackers, adware, or malware. Point the camera at the code until the URL preview banner appears, and keep your finger off the screen while you read the full hostname. Check for URL shorteners that hide the real destination, misspelled lookalike domains or a single switched letter, deceptive subdomains that put a familiar brand name ahead of an unrelated domain, and unexpected top-level domains (TLDs).</p>
+<h3>Step 3: Bypass the Code for Sensitive Actions</h3>
+<p>Even if the preview banner passes a visual check, never use a QR code from an unexpected message, physical sign, or unsolicited parcel to enter login passwords, multi-factor authentication (MFA) codes, or payment card numbers. Close the camera, open a clean browser, and navigate to the official municipal parking, bank, or merchant app directly. For workplace or school messages asking you to scan a QR code for Microsoft or Google authentication, confirm the request through an independent internal channel before acting.</p>
+<h2>Common Pitfalls and False-Positive Traps</h2>
+<p>Practitioners and everyday users alike run into predictable mistakes when evaluating QR codes. Avoiding these traps keeps your verification workflow reliable without slowing you down unnecessarily.</p>
+<h3>Assuming a Plausible Preview Means the Site Is Safe</h3>
+<p>A clean-looking domain in a camera banner does not rule out a spoofed page, a redirect chain, or a malicious download waiting on the other side. Attackers design fake sites to mirror real login portals so closely that victims enter credentials before noticing anything amiss. Treating the preview banner as a first filter—and still refusing to authenticate or pay through a scanned link—closes that gap.</p>
+<h3>Confusing Legitimate Subdomains With Lookalike Spoofs</h3>
+<p>Not every unfamiliar URL is malicious, and security analysts sometimes flag legitimate vendor portals by mistake. Many cities contract parking and utility payments out to third-party platforms whose domain names differ from the city's own website. When a <strong>parking meter QR code scam check</strong> surfaces an unfamiliar vendor domain, do not guess: verify the vendor name on the city's official website using a known browser bookmark, or use the official municipal app instead. Conversely, if you receive an urgent text or email, contact the organization using a phone number or website you already know is real rather than trusting the scanned link.</p>
+<h3>Overlooking Device and Account Hygiene</h3>
+<p>Checking individual codes works best alongside baseline device hardening. The FTC recommends keeping your phone's operating system (OS) updated to protect against hackers and securing your online accounts with strong passwords and multi-factor authentication. Relying on third-party scanner apps undermines that baseline by introducing unnecessary tracking, adware, or malware risk right on the device.</p>
+<h2>What to Do If You Already Scanned a Malicious QR Code</h2>
+<p>If you realize too late that you entered credentials, MFA codes, or payment card details on a spoofed page, act immediately to limit the damage.</p>
+<h3>Immediate Credential and Financial Containment</h3>
+<p>Move to a separate, trusted device right away and change the password for any account you may have exposed. Revoke all active login sessions on those accounts and enable MFA if it was not already turned on. If you entered payment card information, contact your bank immediately to freeze the affected cards.</p>
+<h3>Reporting the Incident to Federal Authorities</h3>
+<p>Once your accounts and cards are locked down, document what happened and file reports with federal portals—making sure you are on official <code>.gov</code> websites using <code>https://</code> before submitting personal details:</p>
+<ul>
+<li><strong>ReportFraud.ftc.gov</strong>: The FTC enters submissions into Consumer Sentinel, a secure online database shared with more than 2,000 law enforcement partners to uncover patterns and support investigations and prosecutions. While the FTC does not resolve individual reports, the site provides tailored next steps to help you protect yourself.</li>
+<li><strong>IdentityTheft.gov</strong>: Report exposed personal data or identity theft concerns to get a structured recovery plan.</li>
+<li><strong>ic3.gov</strong>: Complaints filed with the FBI Internet Crime Complaint Center (IC3) are protected with SSL encryption, analyzed, and potentially referred to federal, state, local, or international law enforcement agencies, though the IC3 notes that filers will not be contacted directly.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>What are the main FBI IC3 QR code safety tips for everyday scanning?</h3>
+<p>Both the FBI IC3 (in Alert I-011822-PSA) and the FTC advise using your smartphone's built-in native camera instead of third-party QR scanner apps, which often bundle trackers, adware, or malware. Inspect the URL preview banner carefully before tapping, and never enter passwords, MFA codes, or payment card details through a QR link from an unexpected message, physical sign, or unsolicited package.</p>
+<h3>How can I preview a QR code URL safely on my phone without opening it?</h3>
+<p>Point your phone's native camera at the QR code and wait for the URL preview banner to appear without tapping it. Read the full hostname for URL shorteners, misspellings, switched letters, deceptive subdomains, or unexpected TLDs; if anything looks off—or if you need to log in or pay—close the camera and open the official website or app directly.</p>
+<h3>What should I check before scanning a QR code on a parking meter?</h3>
+<p>Look closely at the meter for a counterfeit sticker overlay pasted over the original printed code, as scammers physically cover legitimate codes on parking meters and EV charging stations. Even when the code looks untouched, skip entering card details on a scanned webpage and pay through a clean browser at the city's known website or inside the official municipal parking app.</p>
 
-<h2>Distinguish the code's format from the requested action</h2>
-<p>A decoder can show a URL, plain text, a contact card, a Wi-Fi setup, or a link opening an application. Codes used to set up multi-factor authentication or sign in on a second device may carry credentials or short-lived secrets. A legitimate registration ticket can also carry a value intended for one person. Treat those as private. Keep them out of chat, public screenshots and web tools. Move through the setup inside the service that generated the code.</p>
-<p>For a public link, you can paste the URL into the <a href="/link-checker.html">MyRecon link checker</a> and use its hostname and address breakdown. The checker parses the pasted public URL and may look up information about its domain. It does not open the target page or certify the destination as safe. A QR public URL with a query parameter could contain a personal value. If the code came from a ticket, an invitation, or an account action, use the service directly and skip that copy step.</p>
-<p>When a code opens what looks like a standard app, read which app your operating system proposes and what the action is. If the code leads to installing an app, independently locate it in your device's official store and confirm the publisher. Use the installed app for payment or sign-in prompts. An install page can look official even if the install route and publisher differ from what you use normally.</p>
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information" rel="noopener noreferrer">Federal Trade Commission (FTC): Scammers hide harmful links in QR codes to steal your information</a></li>
+  <li><a href="https://www.ic3.gov/PSA/I-011822-PSA" rel="noopener noreferrer">FBI Internet Crime Complaint Center (IC3): Cybercriminals Tampering with QR Codes to Steal Victim Funds (I-011822-PSA)</a></li>
+  <li><a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" rel="noopener noreferrer">CISA: Recognize and Report Phishing</a></li>
+  <li><a href="https://reportfraud.ftc.gov/" rel="noopener noreferrer">Federal Trade Commission (FTC): ReportFraud.ftc.gov</a></li>
+</ul>
 
-<h2>Practice reading five example URLs</h2>
-<p>These five invented URLs use reserved example domains. You can reproduce the hostname column with a browser's built-in URL parser, which processes the address string without requesting a page. No live destinations or QR labels were measured. If you want to practice, read each line by itself and name the site a browser would contact first.</p>
-<table>
-<thead><tr><th scope="col">Decoded text</th><th scope="col">Initial hostname</th><th scope="col">What to check next</th></tr></thead>
-<tbody>
-<tr><td><code>https://menu.example.com/lunch</code></td><td><code>menu.example.com</code></td><td>Confirm the restaurant actually uses this site</td></tr>
-<tr><td><code>https://example.net/menu.example.com/lunch</code></td><td><code>example.net</code></td><td>The familiar name is in the path</td></tr>
-<tr><td><code>https://example.com.example.org/pay</code></td><td><code>example.com.example.org</code></td><td>Read the domain from the right; the registrable example domain is <code>example.org</code></td></tr>
-<tr><td><code>http://menu.example.com/lunch</code></td><td><code>menu.example.com</code></td><td>The scheme offers no HTTPS protection by itself</td></tr>
-<tr><td><code>https://example.net/go?venue=menu.example.com</code></td><td><code>example.net</code></td><td>The query text does not make the address a direct visit to the venue</td></tr>
-</tbody>
-</table>
-<p>Start with the scheme and the hostname. Everything after the hostname is useful context, but the right-looking part may be a path or a parameter. In real addresses, a domain ending can be more than one label, as in some national domains. If you cannot identify the expected site exactly, use a saved bookmark or the merchant's published route. A padlock or HTTPS indication helps protect your connection to the displayed hostname. It does not identify the party you intended to pay.</p>
-<p>Even a correct hostname in the preview can redirect. A menu provider might redirect to a page hosted somewhere else when a restaurant changes systems. If you choose to open a link you can independently place in context, read the final address before typing anything. If a familiar shortener or redirect obscures the destination, call the venue using its official listing or ask staff. For an unexpected message, use the service directly instead of actively trying to expand its link.</p>
-
-<h2>Work through a parking meter decision</h2>
-<p>Suppose a sign lists Zone 42 and has a glossy QR sticker with the text “pay in 60 seconds.” The preview shows an unfamiliar domain. There is also a municipal logo, which you already expected to see on city equipment. You don't know who placed the sticker. You do know that you're about to pay and the link hasn't earned that trust.</p>
-<ol>
-<li>Read the posted zone number and any official instructions that are part of the fixture.</li>
-<li>Open the provider you already use, or find the municipality's published parking instructions independently.</li>
-<li>Verify the zone and the amount in that channel. If details differ or you cannot confirm the provider, use a meter, move the vehicle or ask staff about the approved payment option.</li>
-<li>If there is clear evidence of tampering, report the location and meter number through the municipality's official channel.</li>
-</ol>
-<p>Take the payment choice out of the countdown. The story may turn out to be an approved sign that was poorly designed. The workflow still protects you and gets you a receipt tied to a zone you recognize.</p>
-
-<h2>When the QR code appears in a message from work or school</h2>
-<p>Unexpected requests for a new sign-in, identity check or second-factor reset should go through your regular help desk. Find their contact details in your normal portal. Ask if the action is part of a scheduled change and how to start it from the account settings. A good support team can tell you the official route without needing to see the secret from the QR code.</p>
-<p>A code displayed on a computer screen can be legitimate during sign-in. Check that you initiated the request, are using the correct website on that computer, and understand which device is about to gain access. If somebody sends you a code to “help you fix” an account you did not open, stop. Scanning the code can approve their session rather than yours. Keep account setup codes within the provider's documented workflow.</p>
-
-<h2>Respond based on what happened</h2>
-<p>If you only saw a camera preview, close it and choose another route. If you opened a page but entered nothing, close the tab. Review whether you granted permissions, downloaded anything or opened a new app. If you did, remove unintended changes according to the platform's support guidance and consider updating the device. If you entered an account password or code, sign in from the official service, change that password, review recent sessions and use the provider's account recovery if you cannot get in.</p>
-<p>If you paid or gave payment details, contact your bank or payment provider quickly through a trusted number or app. Save the time, payment amount and merchant name you can verify. If a form asks for evidence, document the address privately without posting screenshots of codes that contain sensitive values. For business or school accounts, contact the security team so they can decide whether an organization-wide response is needed.</p>
-
-<h2>Choose a simpler route when the situation requires it</h2>
-<p>The widely useful habit is to keep the expected action in view. A menu should offer a menu. A parking payment should show the zone and who receives the money. An unexpected account reset should have a matching instruction inside the account you open yourself. The more sensitive the action, the stronger the need for an independent route. A minute of checking is cheap compared with trying to remember later which of three identical squares asked for your card.</p>
-
-<h2>For organizers, publish a usable alternative</h2>
-<p>If you run a club, print a short, memorable public address next to each code and identify who operates the form. Include the same instructions on your own website so visitors can start from there. If you collect money, state which organization receives it and how people can confirm the amount. Inspect signs after events and replace damaged copies through an agreed procedure. Providing a route that people can use from their own devices also helps visitors whose cameras struggle to read small print. You improve security and save yourself the job of explaining a square of pixels to a room full of people.</p>
+<p>Preview unfamiliar destinations safely without opening them via the <a href="/link-checker.html">MyRecon link checker</a>.</p>

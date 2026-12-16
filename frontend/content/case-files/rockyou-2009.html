@@ -1,7 +1,7 @@
 <!--
 {
   "headline": "RockYou, 2009: the 32 million plaintext passwords that became a wordlist",
-  "seoTitle": "RockYou Breach 2009: The Origin of rockyou.txt",
+  "seoTitle": "RockYou Breach 2009: The Origin of rockyou.txt | MyRecon",
   "subject": "RockYou data breach",
   "kicker": "2009 · Social apps",
   "description": "A widget company stored 32 million passwords in plain text and lost them to a SQL injection. The file became the famous wordlist still used today.",
@@ -13,75 +13,140 @@
   "vector": "SQL injection against an unpatched web application",
   "actor": "A researcher using the handle Tom Daly published the flaw; the dump circulated anonymously",
   "cost": "An FTC settlement in 2012 covering both the security failure and children's privacy violations",
-  "exposed": ["Email addresses", "Passwords in plain text"],
+  "exposed": [
+    "Email addresses",
+    "Passwords in plain text"
+  ],
   "sortDate": "2009-12-14",
   "published": "2026-09-14",
-  "updated": "2026-11-28",
-  "related": ["linkedin-2012", "adobe-2013", "collection-1-2019"],
+  "updated": "2026-12-16",
+  "related": [
+    "linkedin-2012",
+    "adobe-2013",
+    "collection-1-2019"
+  ],
   "faq": [
-    { "q": "What is rockyou.txt?", "a": "It is the list of unique passwords extracted from the 2009 RockYou breach, roughly 14 million entries after deduplication. Because the passwords were stored in plain text, the list is a record of what real people actually chose rather than a guess at it. It ships with Kali Linux and is still the default wordlist for password auditing and cracking tools." },
-    { "q": "How did the RockYou breach happen?", "a": "A SQL injection flaw in a web application. SQL injection happens when user input is pasted into a database query instead of being passed as a parameter, letting an attacker rewrite the query and read tables directly. It was already a well-understood and easily prevented flaw in 2009." },
-    { "q": "Why were the passwords in plain text?", "a": "RockYou simply stored them as typed, with no hashing at all. That meant anyone who read the database read every password. It also meant the company could, in principle, read them, which is why \"we will never ask for your password\" is a weaker promise than \"we could not tell you your password if we wanted to\"." },
-    { "q": "Is the RockYou list still dangerous?", "a": "The individual passwords are sixteen years old, but the patterns are not. The same structures, a name plus a year, a keyboard run, a word with a digit on the end, still dominate, which is exactly why the list remains effective against modern password databases." }
+    {
+      "q": "What is rockyou.txt?",
+      "a": "It is the list of unique passwords extracted from the 2009 RockYou breach, roughly 14 million entries after deduplication. Because the passwords were stored in plain text, the list is a record of what real people actually chose rather than a guess at it. It ships with Kali Linux and is still the default wordlist for password auditing and cracking tools."
+    },
+    {
+      "q": "How did the RockYou breach happen?",
+      "a": "A SQL injection flaw in a web application. SQL injection happens when user input is pasted into a database query instead of being passed as a parameter, letting an attacker rewrite the query and read tables directly. It was already a well-understood and easily prevented flaw in 2009."
+    },
+    {
+      "q": "Why were the passwords in plain text?",
+      "a": "RockYou simply stored them as typed, with no hashing at all. That meant anyone who read the database read every password. It also meant the company could, in principle, read them, which is why \"we will never ask for your password\" is a weaker promise than \"we could not tell you your password if we wanted to\"."
+    },
+    {
+      "q": "Is the RockYou list still dangerous?",
+      "a": "The individual passwords are sixteen years old, but the patterns are not. The same structures, a name plus a year, a keyboard run, a word with a digit on the end, still dominate, which is exactly why the list remains effective against modern password databases."
+    }
   ],
   "sources": [
-    { "label": "Federal Trade Commission, RockYou settlement, March 2012", "url": "https://www.ftc.gov/news-events/news/press-releases/2012/03/ftc-charges-security-flaws-rockyou-game-site-exposed-32-million-email-addresses-passwords", "note": "checked 28 Nov 2026" },
-    { "label": "Imperva, \"Consumer Password Worst Practices\", January 2010", "note": "the first statistical analysis of the file" },
-    { "label": "Contemporaneous disclosure reporting, December 2009" }
+    {
+      "label": "U.S. FTC press release on RockYou settlement, March 2012",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2012/03/ftc-charges-security-flaws-rockyou-game-site-exposed-32-million-email-addresses-passwords",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "U.S. FTC Legal Library Case 1023120: RockYou, Inc.",
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/1023120-rockyou-inc",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "The Guardian, \"RockYou hacked\", 15 December 2009",
+      "url": "https://www.theguardian.com/technology/blog/2009/dec/15/rockyou-hacked-passwords",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "Have I Been Pwned, RockYou breach record",
+      "url": "https://haveibeenpwned.com/PwnedWebsites#RockYou",
+      "note": "Primary or investigative reporting on the incident."
+    }
+  ],
+  "motive": "Exploitation of an unpatched SQL injection flaw by anonymous actors; the plaintext password dump became the canonical rockyou.txt wordlist.",
+  "keywords": [
+    "RockYou data breach 2009",
+    "rockyou.txt wordlist origin",
+    "RockYou 32 million passwords",
+    "RockYou FTC settlement",
+    "plaintext password breach"
   ]
 }
 -->
-<p class="lead">Thirty-two million accounts is a small breach by modern standards, and RockYou, a company that made quizzes and photo widgets for MySpace and Facebook, is not a name most people remember. It is nonetheless one of the most consequential breaches ever recorded, because of a single detail: the passwords were not hashed. They were stored exactly as typed. That file is still in daily use.</p>
+<p>In December 2009, attackers compromised the user database of RockYou.com, a social-widget and casual-gaming company founded in 2005 whose applications ran across MySpace, Facebook, Bebo, and Hi5. The <strong>RockYou data breach 2009</strong> exposed roughly <strong>RockYou 32 million passwords</strong> alongside user email addresses—including personal details and credentials collected from approximately 179,000 children under age 13. Deduplicated to roughly 14.34 million unique strings, that leaked database became the <strong>rockyou.txt wordlist origin</strong>, the default password-auditing dictionary still preinstalled on Kali Linux and penetration-testing distributions today.</p>
+<p>The breach was not the work of an exotic zero-day exploit, but a compounding failure of basic application hygiene and credential storage. Attackers exploited a SQL injection vulnerability in RockYou's web application to extract a database in which every user password sat in completely unencrypted plaintext rather than a slow, salted cryptographic hash. Because the <strong>plaintext password breach</strong> handed intruders immediately usable email-and-password pairs—and because many users entered or reused their webmail credentials—the leak triggered widespread secondary account compromises and culminated in the 2012 <strong>RockYou FTC settlement</strong>.</p>
+<h2>Timeline of Intrusion, Discovery, and Fallout</h2>
+<h3>Growth and Data Collection (2005–2009)</h3>
+<p>Founded in 2005, RockYou built photo slideshows, glitter text, fun notes, and casual games that spread rapidly across early social networks such as MySpace, Facebook, Bebo, and Hi5. According to the Federal Trade Commission (FTC), users who assembled photo slideshows with captions and music on RockYou.com were required to enter their email address and email password to save their work. During registration, RockYou also requested dates of birth and knowingly accepted sign-ups from approximately 179,000 children under 13 without obtaining verifiable parental consent or spelling out its collection and disclosure practices.</p>
+<h3>December 2009: Detection, Disclosure, and the BayWords Leak</h3>
+<p>According to RockYou's public statement to TechCrunch, the company's IT team was alerted on December 4, 2009, that the user database on RockYou.com had been compromised. RockYou stated that it immediately took the site offline and kept it down until a security patch was deployed.</p>
+<p>Public disclosure followed days later, and the sequence quickly became contentious. Application security firm Imperva was first to publicly announce the attack, attributing it to a SQL injection vulnerability. Almost immediately, an anonymous poster on the blogging platform BayWords mocked Imperva's announcement as "too late" and published sample records to prove the entire database had already been downloaded. TechCrunch reported the breach on December 14, 2009, followed by <em>The Guardian</em> on December 15. The exact date the attacker originally exfiltrated the database prior to December 4—and whether the BayWords poster was the original intruder or a downstream recipient—remains unconfirmed in the public record.</p>
+<h3>From Empirical Study to Federal Enforcement (2010–2012)</h3>
+<p>In January 2010, Imperva published an empirical analysis of the leaked RockYou corpus, giving security defenders their first large-scale view of real-world password habits. The study showed that "123456" alone protected roughly 290,000 accounts, followed closely by "12345" and "123456789," while nearly 30 percent of users chose passwords of six characters or fewer. Deduplicating the 32.6 million entries produced roughly 14,344,391 unique plaintext strings—forming <code>rockyou.txt</code>, which became a baseline dictionary for offline auditing tools such as Hashcat and John the Ripper as well as corporate password blocklists.</p>
+<p>Regulatory consequences arrived more than two years later. On March 26, 2012, the U.S. Department of Justice, acting on a 4–0 FTC vote, filed a complaint and proposed consent decree in the U.S. District Court for the Northern District of California (FTC Matter No. 1023120; Civil Action No. 312-cv-01487-SI), which the FTC announced on March 27. The FTC charged RockYou with deceptive security representations—touting security features while leaving SQL injection unpatched and storing plaintext credentials—and with violating the Children's Online Privacy Protection Act (COPPA) Rule. Under the settlement, RockYou agreed to pay a $250,000 civil penalty, delete data collected from children under 13, implement a comprehensive data security program, and undergo independent third-party security audits every other year for 20 years. As standard in FTC consent decrees, the settlement did not constitute an admission of a law violation.</p>
+<h2>How the breach happened</h2>
+<h3>The Technical Vector: Unsanitized SQL Injection</h3>
+<p>Imperva reported that attackers breached RockYou.com via SQL injection (SQLi), a technique that inserts SQL database commands into web application queries. When a site builds database queries dynamically from user-supplied input without proper parameterization, an attacker can manipulate those inputs to read underlying database tables directly. In RockYou's case, a security researcher had separately highlighted flaws beforehand, yet the SQL injection vulnerability remained open long enough for attackers to extract the user database. Publicly available summaries from the FTC, <em>The Guardian</em>, and Imperva do not specify the exact vulnerable URL parameter or SQL query that served as the entry point.</p>
+<h3>The Architectural Weakness: Plaintext Storage and Weak Controls</h3>
+<p>SQL injection gave attackers access to the database, but RockYou's architectural choices turned an intrusion into a permanent credential catastrophe. Rather than protecting passwords with slow, salted cryptographic hashing algorithms such as bcrypt or PBKDF2, RockYou stored user passwords in unencrypted plaintext. As a result, anyone who extracted the table held immediately usable login pairs without needing to crack a single hash.</p>
+<p>Operational policies compounded that design flaw:</p>
+<ul>
+<li><strong>Minimal password complexity:</strong> RockYou permitted simple five-character passwords, though—as <em>The Guardian</em> noted at the time—long, complex passwords offer little protection when stored in plaintext.</li>
+<li><strong>Credential reuse by design:</strong> Because RockYou's slideshow feature asked users for their email address and email password to save projects, and because users routinely reused those same credentials across Hotmail, Yahoo, Gmail, social networks, and banking sites, the leak exposed external accounts well beyond RockYou.com.</li>
+<li><strong>Deceptive security posture:</strong> Despite touting its security features to consumers, the company failed to maintain reasonable safeguards such as encryption to protect personal information, including data belonging to minors.</li>
+</ul>
+<h3>Verifiable Source Evidence and Disputed Claims</h3>
+<p>The core technical facts—SQL injection, plaintext password storage, COPPA violations, and the 2012 federal consent order—are corroborated across contemporaneous reporting in <em>The Guardian</em>, the FTC's 2012 enforcement filings, and Have I Been Pwned's breach archive. Several quantitative and scope details, however, vary across sources and remain disputed:</p>
+<ul>
+<li><strong>Total records exposed:</strong> RockYou's December 2009 statement cited "approximately 30M registered users". The FTC complaint and press release cited "32 million" email addresses and passwords. <em>The Guardian</em> reported "32.6m passwords", the BayWords poster claimed "32 603 388 customers", and project documentation lists 32,598,900 user passwords.</li>
+<li><strong>Scope of affected applications:</strong> RockYou asserted that no Facebook application accounts were impacted and that most affected accounts belonged to older, unsupported widgets such as slideshow, glitter text, and fun notes. The BayWords poster disputed this framing, claiming to have downloaded "every account" from the site and warning the company not to lie to customers.</li>
+</ul>
 
-<h2>What happened</h2>
+<h2>Why it happened and attacker motive</h2>
+<h3>Systemic incentives and frictionless credential collection</h3>
+<p>The <strong>RockYou data breach 2009</strong> grew out of a product model built to maximize viral growth across early social networks while treating basic security engineering as an afterthought. Founded in 2005, RockYou embedded photo slideshows, glitter text, and casual games across MySpace, Facebook, Bebo, and Hi5, accumulating tens of millions of user accounts in a few years. To save a photo slideshow with captions and music on RockYou.com, the site required visitors to hand over both their email address and their email password. During registration, the company also asked for dates of birth and knowingly accepted sign-ups from roughly 179,000 children under age 13 without obtaining verifiable parental consent or disclosing how that data would be used.</p>
+<p>Engineering controls never caught up with that data-collection appetite. Even as RockYou touted its security features to consumers, it left an SQL injection vulnerability open in its web application—despite a security researcher having separately highlighted flaws beforehand—and stored all 32,598,900 user passwords in unencrypted plaintext. Skipping salted cryptographic hashing such as bcrypt or PBKDF2 saved development effort, but it left the entire <strong>plaintext password breach</strong> exposed to anyone who could query the underlying database table.</p>
+<h3>Attacker motive: credential harvesting and public leverage</h3>
+<p>The public record does not identify the individual intruder or establish a state-sponsored espionage motive. Instead, contemporaneous evidence points to opportunistic credential harvesting paired with extortion-style public pressure. Because RockYou's slideshow workflow directly collected webmail credentials—and because users routinely recycled the same passwords across Hotmail, Yahoo, Gmail, social networks, and online banking—exfiltrating <strong>RockYou 32 million passwords</strong> handed attackers immediately usable login pairs without needing to crack a single hash.</p>
+<p>That cross-platform value was explicit in the attacker's own words. Days after security firm Imperva disclosed the SQL injection flaw, an anonymous poster on BayWords published sample records, mocked Imperva as "too late," and noted that "more than half does work for myspace and other sites". The poster coupled that claim with an ultimatum aimed at RockYou's public messaging: "Don't lie to your customers, or i will publish everything". Whether driven by notoriety, leverage over the company's disclosures, or the resale and abuse value of verified email-and-password pairs, the leak triggered immediate secondary account compromises across external services.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Immediate containment, empirical analysis, and the <code>rockyou.txt</code> legacy</h3>
+<p>RockYou's initial response focused on emergency containment and user notification. According to the company's December 2009 statement to TechCrunch, its IT team was alerted to the database compromise on December 4, immediately took RockYou.com offline until a security patch was deployed, and began notifying registered users.</p>
+<p>Once the leaked dataset circulated publicly, security researchers turned it into a benchmark for human password behavior. In January 2010, Imperva published an empirical analysis of the corpus, finding that "123456" alone protected roughly 290,000 accounts, followed closely by "12345" and "123456789," while nearly 30 percent of users chose passwords of six characters or fewer. Deduplicating the 32.6 million entries produced approximately 14,344,391 unique plaintext strings—establishing the <strong>rockyou.txt wordlist origin</strong>. Over the next seventeen years, <code>rockyou.txt</code> became the default password-auditing dictionary preinstalled on Kali Linux and a baseline wordlist for Hashcat and John the Ripper. Penetration testers still run <code>rockyou.txt</code> with simple mangling rules to crack enterprise Active Directory (<code>NTDS.dit</code>) dumps in minutes, while attackers continue pairing <code>rockyou.txt</code>-era passwords with leaked email lists in automated credential-stuffing campaigns.</p>
+<h3>Regulatory rulings and the RockYou FTC settlement</h3>
+<p>Federal accountability arrived more than two years after the intrusion. On March 26, 2012, following a unanimous 4–0 Commission vote, the U.S. Department of Justice filed a complaint and stipulated consent decree on the Federal Trade Commission's behalf in the U.S. District Court for the Northern District of California (FTC Matter No. 1023120; Civil Action No. 312-cv-01487-SI), which the FTC announced the following day.</p>
+<p>The FTC brought two distinct sets of charges:</p>
+<ul>
+<li><strong>Deceptive security claims:</strong> The Commission alleged that RockYou touted its security features to consumers while failing to maintain reasonable safeguards, leaving SQL injection open and storing passwords in plaintext.</li>
+<li><strong>COPPA Rule violations:</strong> The FTC charged RockYou with violating the Children's Online Privacy Protection Act Rule by failing to spell out its data practices for children, failing to obtain verifiable parental consent before collecting data from approximately 179,000 children under 13, and failing to maintain reasonable procedures—such as encryption—to protect children's personal information.</li>
+</ul>
+<p>Under the <strong>RockYou FTC settlement</strong>, the company agreed to pay a $250,000 civil penalty for the COPPA violations, delete all information collected from children under 13, refrain from future deceptive privacy or security claims, implement a comprehensive data security program, and undergo independent third-party security audits every other year for 20 years. Consistent with standard FTC consent decrees, RockYou's agreement did not constitute an admission of a law violation. The available FTC filings and news reports do not document executive leadership changes or separate private civil litigation stemming from the breach.</p>
+<h3>Architectural shifts and verified record revisions</h3>
+<p>While RockYou patched the immediate vulnerability in December 2009 and later committed to a court-ordered security program, the broader architectural impact fell on how the software industry handles authentication. Modern authentication standards trace several baseline rules directly to the lessons of 2009: parameterizing every SQL query with prepared statements to eliminate SQL injection, never storing passwords in plaintext or fast unsalted hashes, applying per-user cryptographic salts with memory-hard algorithms such as Argon2id or bcrypt, and screening new passwords against breached-password blocklists at registration and reset time.</p>
+<p>The public record also reflects minor variations in the exact number of compromised accounts across official and journalistic sources. RockYou's December 2009 statement cited "approximately 30M registered users"; the FTC's 2012 complaint and press release cited "32 million" email addresses and passwords; <em>The Guardian</em> reported "32.6m passwords"; the BayWords poster claimed "32 603 388 customers"; and technical documentation records 32,598,900 user passwords. Today, the incident remains indexed in Have I Been Pwned's chronological breach directory, allowing individuals and developers to check exposed credentials through its web interface and API.</p>
 
-<p>In December 2009, a researcher published details of a SQL injection vulnerability in a RockYou web application. SQL injection is the oldest widely exploited web flaw there is: user input is concatenated into a database query rather than passed as a parameter, so an attacker can end the intended query and append their own. It was thoroughly documented, thoroughly understood and thoroughly preventable long before 2009.</p>
-
-<p>Someone used it to dump the user table, 32.6 million rows of email addresses and passwords, the passwords in plain text. The file went public within days.</p>
-
-<div class="callout">
-  <p><strong>Why plaintext storage is different in kind, not degree.</strong> A hashed password file is a puzzle: an attacker can solve the weak entries quickly and the strong ones perhaps never. A plaintext file is an answer key. Every password falls at once, including the long random ones generated by careful users, and the company itself has been able to read them the entire time.</p>
-</div>
-
-<h2>What the file revealed</h2>
-
-<p>Until RockYou, the industry's knowledge of real password choice was inferred from cracked hashes, which is a biased sample, because cracking finds the weak ones first. RockYou was the first large, unbiased census. Imperva's analysis the following month is still quoted:</p>
-
-<ol class="cf-timeline">
-  <li><b>The most common password was <code>123456</code></b>, chosen by roughly 290,000 accounts, followed by <code>12345</code>, <code>123456789</code>, <code>password</code> and <code>iloveyou</code>.</li>
-  <li><b>Around 30% of passwords were six characters or fewer</b>, and about 60% used a limited character set.</li>
-  <li><b>Roughly one account in five</b> used a password from a set of just 5,000 common choices, meaning a trivially small dictionary would open a fifth of the site.</li>
-</ol>
-
-<p>Those proportions have barely moved since. Every subsequent large breach that has been analysed produces a similar distribution, which is the uncomfortable finding at the centre of this case: password policies got stricter, complexity rules proliferated, and human behaviour stayed put.</p>
-
-<h2>How a breach became a tool</h2>
-
-<p>The deduplicated list of unique passwords from the dump, about 14 million entries, became <code>rockyou.txt</code>. It ships with Kali Linux. It is the default wordlist for Hashcat and John the Ripper tutorials, the first thing tried in almost every password-audit engagement, and the baseline against which new cracking techniques are measured.</p>
-
-<p>This is a genuinely strange legacy. A company's worst day became free infrastructure for the entire security profession, and the reason it works so well is not technical sophistication, it is that the file is a record of authentic human choice, taken from people who had no idea anyone would ever read it. Synthetic password lists are guesses about what people pick. RockYou is evidence.</p>
-
-<p>The name has since been borrowed by unrelated aggregate files, compilations circulated in 2021 and 2024 under names like "RockYou2021", which are not RockYou data at all but enormous merged collections of every password ever leaked. The borrowing is a compliment to the original's reputation and a reliable source of confusion.</p>
-
-<h2>The regulatory tail</h2>
-
-<p>In March 2012 the US Federal Trade Commission settled with RockYou over two distinct failures. The first was the security one: the company had told users their information was protected while storing it in plain text behind an injectable application. The second was a children's privacy violation, RockYou had knowingly collected information from roughly 179,000 children in breach of COPPA, and paid a $250,000 civil penalty for it.</p>
-
-<p>The settlement is an early example of a regulator treating a security promise as a marketing claim. RockYou was not punished simply for being breached; it was punished for the gap between what its privacy page said and what its database looked like.</p>
-
-<h2>What it changed</h2>
-
-<p><strong>Plaintext storage became indefensible.</strong> It was already bad practice in 2009. After RockYou, it was the kind of thing that appeared in regulatory findings and court filings, and there was a concrete, citable example of exactly what happens when the file escapes.</p>
-
-<p><strong>Password strength meters got a data source.</strong> Modern strength estimators, the ones that tell you a password is weak because it is common rather than because it lacks a capital letter, are built on frequency data, and RockYou was the first large real-world frequency table available. The shift from "does it have a symbol?" to "how many people have already chosen this?" starts here.</p>
-
-<p><strong>Breached-password checking became a product.</strong> The idea that a site should refuse a password that appears in a known breach list, rather than demanding another special character, follows directly from having lists like this one. It is now formal guidance in the US National Institute of Standards and Technology's digital identity standards.</p>
-
-<h2>What to take from it</h2>
-
-<ol class="bx-actions">
-  <li><strong>Assume anything you typed into a small web service in the 2000s is public.</strong> Not likely public, public. If a variant of it is still in use, it is on a list somebody is already testing.</li>
-  <li><strong>Length beats complexity.</strong> The RockYou distribution shows that human-chosen "complex" passwords cluster in predictable ways. A long passphrase or generated string sits outside the patterns entirely, see <a href="/guides/strong-passwords-guide.html">the practical guide to passwords that actually resist this</a>.</li>
-  <li><strong>Never reuse across sites.</strong> Every point in this case file is about one file opening many doors.</li>
-  <li><strong>Check your own addresses against known breaches.</strong> Sixteen years of dumps have accumulated behind most long-lived email addresses, <a href="/guides/check-email-data-breach.html">here is how to look</a>.</li>
-</ol>
+<h2>Practical lessons from the RockYou breach</h2>
+<h3>For engineering and security teams</h3>
+<p>The <strong>RockYou data breach 2009</strong> proved that basic defensive gaps—not sophisticated zero-day exploits—cause the most durable damage. Modern authentication standards trace several baseline rules directly to the failures exposed in December 2009:</p>
+<ul>
+<li><strong>Eliminate SQL injection at the query layer:</strong> Parameterize every SQL query using prepared statements rather than building dynamic database queries from user-supplied input.</li>
+<li><strong>Retire plaintext and weak hashing:</strong> Never store credentials in plaintext or fast, unsalted hashes. Apply per-user cryptographic salts with memory-hard algorithms such as Argon2id or bcrypt (or PBKDF2) so an extracted database table cannot be read at a glance.</li>
+<li><strong>Block known leaked passwords at registration:</strong> Because the <strong>rockyou.txt wordlist origin</strong> turned 32.6 million leaked entries into roughly 14.34 million unique strings used in automated attacks, teams should screen user-chosen passwords against breached-password blocklists at signup and password reset.</li>
+<li><strong>Audit internal directories proactively:</strong> Security teams can run offline audits against <code>rockyou.txt</code>—for example, testing enterprise Active Directory <code>NTDS.dit</code> dumps with simple mangling rules—to identify weak employee passwords before credential-stuffing tools exploit them.</li>
+<li><strong>Limit collection and honor legal duties:</strong> Do not require users to hand over third-party email passwords to use a site feature. Match public privacy and security claims to actual engineering controls, and enforce COPPA requirements—clear notices, verifiable parental consent, and encryption—whenever children under 13 can register.</li>
+</ul>
+<h3>For everyday users</h3>
+<p>The <strong>plaintext password breach</strong> at RockYou also dismantled a common piece of consumer advice: that adding numbers and punctuation makes an account safe. As <em>The Guardian</em> noted after the leak, long, complex passwords offer little protection if the website holding them stores them in plain text.</p>
+<p>Equally important is recognizing risky design patterns. Users should treat any site that emails a password back in plain text as a warning sign of poor credential storage, and should never enter their primary webmail password into a third-party game or widget. Because <strong>RockYou 32 million passwords</strong> overlapped heavily with Hotmail, Yahoo, Gmail, and MySpace logins, reusing a single password turned a breach at a casual widget site into a cross-platform account takeover risk.</p>
+<h2>Concrete remediation steps for exposed users</h2>
+<p>Because the leaked RockYou database has circulated publicly for years and remains embedded in <code>rockyou.txt</code> and modern credential-stuffing lists, anyone who used RockYou.com—or recycled passwords from that era—should take four concrete steps.</p>
+<h3>1. Check whether your email address appears in the breach</h3>
+<p>Search your current and legacy email addresses in Have I Been Pwned's breach directory to see whether your address was exposed in RockYou or subsequent public leaks. Knowing which addresses appear in the catalog helps prioritize which accounts still carry residual exposure.</p>
+<h3>2. Replace any reused RockYou-era passwords immediately</h3>
+<p>Change the password on every webmail account (such as Hotmail, Yahoo, or Gmail), social network, and online banking service that ever shared a password with RockYou.com. Do not rely on slight variations of old passwords; penetration testers and automated cracking tools routinely apply mangling rules to <code>rockyou.txt</code> to guess predictable modifications.</p>
+<h3>3. Eliminate high-frequency patterns and short strings</h3>
+<p>Imperva's January 2010 analysis of the RockYou corpus showed that <code>"123456"</code> protected roughly 290,000 accounts, followed closely by <code>"12345"</code> and <code>"123456789"</code>, while nearly 30 percent of users chose passwords of six characters or fewer. Avoid dictionary words, names, keyboard patterns, and short strings, and assign a unique password to every account so a single site compromise cannot unlock external services.</p>
+<h3>4. Review accounts created by minors before 2012</h3>
+<p>The <strong>RockYou FTC settlement</strong> ordered the company to delete personal information collected without parental consent from roughly 179,000 children under age 13. Even though RockYou was required to purge those records, any email-and-password pair entered during a child's registration in 2009 may still persist in public copies of the leaked database—meaning parents and former young users should ensure those credentials are no longer active anywhere else.</p>

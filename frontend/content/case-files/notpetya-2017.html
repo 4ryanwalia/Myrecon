@@ -1,10 +1,10 @@
 <!--
 {
   "headline": "NotPetya, 2017: the update that cost ten billion dollars",
-  "seoTitle": "NotPetya 2017: The Most Expensive Cyberattack Ever",
+  "seoTitle": "NotPetya 2017: The Most Expensive Cyberattack Ever | MyRecon",
   "subject": "NotPetya cyberattack",
   "kicker": "2017 · Destructive attack",
-  "description": "A backdoored update to Ukrainian tax software destroyed the networks of shipping lines, drugmakers and food companies worldwide within hours. Damage is estimated at $10 billion.",
+  "description": "A backdoored update to Ukrainian tax software in June 2017 unleashed NotPetya wiper malware worldwide, causing $10B in damage and years of litigation.",
   "cardBlurb": "It looked like ransomware and was not. There was no way to pay and no way to recover, the decryption key it offered had never existed.",
   "records": "No data stolen, an estimated $10 billion in destroyed systems",
   "occurred": "27 June 2017",
@@ -15,87 +15,128 @@
   "_note": "No `exposed` list on purpose. Nothing was taken, the damage was destruction, and the fact table says so under 'People affected'. An exposed list of one item saying 'nothing' renders as a data chip on the app, which reads as a finding rather than an absence.",
   "sortDate": "2017-06-27",
   "published": "2026-09-14",
-  "updated": "2026-09-14",
-  "related": ["colonial-pipeline-2021", "solarwinds-2020", "sony-pictures-2014"],
+  "updated": "2026-12-16",
+  "related": [
+    "colonial-pipeline-2021",
+    "solarwinds-2020",
+    "sony-pictures-2014"
+  ],
   "faq": [
-    { "q": "Was NotPetya ransomware?", "a": "It was designed to look like ransomware and was not one. Real ransomware needs a working payment and decryption path, because a crew that never returns files stops being paid. NotPetya overwrote the key material it claimed to be holding and used a single hardcoded contact address that the email provider shut down within hours. Recovery was never on offer. The ransom screen was camouflage for a destructive weapon." },
-    { "q": "Was any data stolen in NotPetya?", "a": "No. This is the unusual thing about it. Nothing was exfiltrated and nobody was blackmailed with leaked files. The entire cost came from destroyed machines, lost production and the months of rebuilding, which is why it remains the most expensive cyber incident on record despite exposing no personal data at all." },
-    { "q": "How did NotPetya spread so fast?", "a": "It used three methods at once: EternalBlue, the leaked NSA exploit for a Windows file-sharing flaw; EternalRomance, a related exploit; and credential theft from the memory of each machine it reached, which let it log into other machines legitimately using Windows' own administration tools. That third method is why patched machines still fell. A fully updated computer will still accept a valid administrator password." },
-    { "q": "Did insurance cover NotPetya losses?", "a": "Not without a fight. Insurers initially refused several of the largest claims by invoking war exclusions, arguing a state attack was an act of war. Mondelez settled with Zurich in 2022 and Merck settled in January 2024, after a New Jersey appellate court ruled that the exclusion did not apply to a cyberattack on this wording. Policies have been rewritten since with explicit state-actor clauses." }
+    {
+      "q": "Was NotPetya ransomware?",
+      "a": "It was designed to look like ransomware and was not one. Real ransomware needs a working payment and decryption path, because a crew that never returns files stops being paid. NotPetya overwrote the key material it claimed to be holding and used a single hardcoded contact address that the email provider shut down within hours. Recovery was never on offer. The ransom screen was camouflage for a destructive weapon."
+    },
+    {
+      "q": "Was any data stolen in NotPetya?",
+      "a": "No. This is the unusual thing about it. Nothing was exfiltrated and nobody was blackmailed with leaked files. The entire cost came from destroyed machines, lost production and the months of rebuilding, which is why it remains the most expensive cyber incident on record despite exposing no personal data at all."
+    },
+    {
+      "q": "How did NotPetya spread so fast?",
+      "a": "It used three methods at once: EternalBlue, the leaked NSA exploit for a Windows file-sharing flaw; EternalRomance, a related exploit; and credential theft from the memory of each machine it reached, which let it log into other machines legitimately using Windows' own administration tools. That third method is why patched machines still fell. A fully updated computer will still accept a valid administrator password."
+    },
+    {
+      "q": "Did insurance cover NotPetya losses?",
+      "a": "Not without a fight. Insurers initially refused several of the largest claims by invoking war exclusions, arguing a state attack was an act of war. Mondelez settled with Zurich in 2022 and Merck settled in January 2024, after a New Jersey appellate court ruled that the exclusion did not apply to a cyberattack on this wording. Policies have been rewritten since with explicit state-actor clauses."
+    }
   ],
   "sources": [
-    { "label": "UK National Cyber Security Centre, attribution statement, 15 February 2018", "url": "https://www.ncsc.gov.uk/news/russian-military-almost-certainly-responsible-destructive-2017-cyber-attack" },
-    { "label": "US Department of Justice indictment of six GRU officers, October 2020", "url": "https://www.justice.gov/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and" },
-    { "label": "A.P. Moller-Maersk 2017 interim and annual reports", "note": "the source of the ~$250–300m loss figure" },
-    { "label": "Merck & Co. securities filings and the New Jersey insurance litigation record" }
+    {
+      "label": "UK NCSC, \"Russian military 'almost certainly' responsible for destructive 2017 cyber attack\", Feb 2018",
+      "url": "https://www.ncsc.gov.uk/news/russian-military-almost-certainly-responsible-destructive-2017-cyber-attack",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "U.S. DOJ indictment of six GRU Unit 74455 officers, October 2020",
+      "url": "https://www.justice.gov/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "New Jersey Appellate Division ruling, Merck & Co. v. ACE American Insurance Co., 2023",
+      "url": "https://www.njcourts.gov/system/files/court-opinions/2023/a1879-21a1882-21.pdf",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "Cybersecurity Dive, \"Merck settles NotPetya insurance litigation\", January 2024",
+      "url": "https://www.cybersecuritydive.com/news/merck-settlement-notpetya-insurance/703922/",
+      "note": "Primary or investigative reporting on the incident."
+    }
+  ],
+  "motive": "State-sponsored cyber sabotage by Russia's GRU Sandworm unit, disguised as ransomware to destroy Ukrainian networks while causing $10B in global collateral damage.",
+  "keywords": [
+    "NotPetya cyberattack 2017",
+    "NotPetya M.E.Doc Sandworm",
+    "NotPetya Maersk Merck",
+    "NotPetya $10 billion damage",
+    "Merck NotPetya insurance settlement"
   ]
 }
 -->
-<p class="lead">On 27 June 2017, accountants across Ukraine opened their tax software and it updated itself, as it had a hundred times before. Within hours, shipping terminals in India stopped moving containers, a chocolate factory in Australia stopped making chocolate, and hospitals in Pennsylvania could not access patient records. Nothing was stolen. That was never the objective.</p>
+<p>On June 27, 2017—on the eve of Ukraine’s Constitution Day—the <strong>NotPetya cyberattack 2017</strong> tore through corporate networks worldwide, causing an estimated <strong>$10 billion</strong> in losses without stealing a single personal record. Disguised behind a ransom screen that imitated Petya ransomware, the malware was in reality a pure destructive wiper. Its encryption of Windows Master Boot Records and NTFS file tables irrecoverably destroyed the cryptographic key material required for decryption, and the single hardcoded email address listed for payment verification was shut down by its provider within hours. The infection originated from a compromised software-update server at Linkos Group for M.E.Doc, a near-universal Ukrainian tax and accounting package used by both domestic businesses and foreign multinationals operating in Ukraine.</p>
+<p>Within hours, the <strong>NotPetya Maersk Merck</strong> toll and broader corporate fallout demonstrated how a single regional software update could paralyze global commerce. Danish shipping conglomerate A.P. Moller-Maersk lost roughly 49,000 laptops, 4,000 servers, and nearly every Active Directory domain controller across 600 sites, reporting $250 million to $300 million in losses. Pharmaceutical giant Merck &amp; Co. suffered more than 40,000 wiped computers, halting Gardasil 9 vaccine manufacturing and disrupting sales, manufacturing, and research and development. FedEx’s European subsidiary TNT Express lost roughly $400 million, while Pennsylvania’s Heritage Valley Health System lost access to mission-critical medical systems across two hospitals, 60 offices, and 18 community satellite facilities. The core failure was architectural as much as technical: patching known Windows vulnerabilities alone could not contain a worm that scraped valid administrator credentials from memory and used legitimate Windows administration tools to wipe even fully patched machines.</p>
+<h2>Timeline of intrusion and discovery</h2>
+<h3>June 27, 2017: The trojanized update and rapid collapse</h3>
+<p>The <strong>NotPetya M.E.Doc Sandworm</strong> campaign detonated on June 27, 2017, when a trojanized update pushed from Linkos Group’s compromised M.E.Doc server began executing on victim workstations. Once a single machine installed the tainted update, the worm propagated autonomously across corporate wide-area networks within hours. Because the payload destroyed decryption keys while overwriting disk structures, affected organizations faced permanent system loss rather than a solvable extortion demand.</p>
+<p>The operational impact spread rapidly across industries and borders, hitting targets in France, Georgia, the Netherlands, the Republic of Korea, Ukraine, the United Kingdom, and the United States. Maersk survived total directory loss only because one isolated domain controller in Ghana happened to be offline during a local power outage, allowing engineers to rebuild its global Active Directory. Merck recorded roughly $1.4 billion in total damages—including around $870 million in direct multi-year impact—while Mondelez International lost approximately $188 million, and Saint-Gobain and Reckitt Benckiser each lost hundreds of millions more. At Heritage Valley Health System, clinicians lost patient lists, histories, physical examination files, and laboratory records; mission-critical systems for cardiology, nuclear medicine, radiology, and surgery remained unavailable for about a week, and administrative systems were down for nearly a month.</p>
+<h3>Attribution, indictments, and the Merck NotPetya insurance settlement</h3>
+<p>In February 2018, the UK National Cyber Security Centre (NCSC), the U.S. White House, and allied governments formally attributed NotPetya to Russia’s military intelligence service, the GRU. On October 15, 2020, a federal grand jury in Pittsburgh returned an indictment—announced by the U.S. Department of Justice (DOJ) on October 19, 2020—charging six Russian nationals and officers in GRU Unit 74455, a group tracked by cybersecurity researchers as "Sandworm Team," "Telebots," "Voodoo Bear," and "Iron Viking". The indictment charged Yuriy Sergeyevich Andrienko, Sergey Vladimirovich Detistov, Pavel Valeryevich Frolov, Anatoliy Sergeyevich Kovalev, Artem Valeryevich Ochichenko, and Petr Nikolayevich Pliskin across seven counts, including conspiracy, wire fraud, damaging protected computers, and aggravated identity theft.</p>
+<p>Because NotPetya stole no customer records, the longest-running aftermath played out in property insurance litigation rather than privacy courts. Insurers led by ACE American and Zurich invoked "hostile or warlike action" exclusions to deny payouts. Mondelez settled with Zurich in 2022 over more than $100 million in NotPetya claims. In May 2023, a New Jersey state appellate court ruled that insurers could not use traditional war-exclusion language to deny Merck’s coverage, finding that the wording applied to physical armed conflict rather than cyberattacks. In January 2024, just before oral arguments at the New Jersey Supreme Court, Merck and its insurers reached a <strong>Merck NotPetya insurance settlement</strong> covering $1.4 billion in claims, including roughly $700 million in disputed "all risks" property coverage. In response to the litigation, Lloyd’s of London and major carriers introduced standardized exclusions for state-backed cyberattacks.</p>
+<h2>How the breach happened</h2>
+<h3>Exact technical vector: Supply-chain compromise and hybrid propagation</h3>
+<p>NotPetya’s initial entry vector was a supply-chain compromise of M.E.Doc’s update infrastructure at Linkos Group. Because foreign multinationals with Ukrainian offices routinely ran M.E.Doc to comply with local tax rules, a single compromised update server gave the attackers immediate access inside high-value corporate networks.</p>
+<p>Once inside a network, NotPetya combined three distinct propagation mechanisms to move laterally across corporate wide-area networks:</p>
+<ul>
+<li><strong>Exploiting SMBv1:</strong> The worm deployed the leaked NSA EternalBlue and EternalRomance exploits to compromise unpatched Windows systems over SMBv1.</li>
+<li><strong>Harvesting in-memory credentials:</strong> An embedded credential dumper—a variant of Mimikatz—scraped plaintext domain-administrator passwords and NTLM hashes directly from LSASS memory on compromised hosts.</li>
+<li><strong>Abusing legitimate administration tools:</strong> Armed with harvested credentials, NotPetya used Windows’ own PsExec and Windows Management Instrumentation (WMI) to authenticate legitimately onto other machines, including fully patched servers and workstations.</li>
+</ul>
+<h3>Architectural and operational weaknesses</h3>
+<p>The <strong>NotPetya $10 billion damage</strong> footprint exposed two structural weaknesses in enterprise network design. First, patching EternalBlue alone failed to stop lateral movement: a single unpatched workstation—or a local administrator password shared across servers—allowed the wiper to extract domain credentials from LSASS memory and authenticate cleanly onto patched systems via WMI and PsExec. Second, Active Directory functioned as a single point of catastrophic failure across global networks, demonstrated when Maersk lost nearly every domain controller across 600 sites and recovered only through an accidental power outage in Ghana. In the years following the attack, enterprises accelerated adoption of Active Directory tiering, Credential Guard, Local Administrator Password Solution (LAPS) to eliminate shared local admin passwords, immutable offline backups, and network microsegmentation.</p>
+<h3>Verifiable source evidence and disputed or unconfirmed points</h3>
+<p>Verifiable public evidence anchors the technical and legal record. The October 2020 DOJ indictment details specific overt acts by the six GRU Unit 74455 officers, alleging that Andrienko, Detistov, Frolov, and Pliskin each developed components of the NotPetya malware, and notes investigative assistance from Google’s Threat Analysis Group (TAG), Cisco’s Talos Intelligence Group, Facebook, Twitter, and allied governments. The DOJ indictment also documents that three victims identified in the filing—Heritage Valley Health System, TNT Express B.V., and a large U.S. pharmaceutical manufacturer—suffered nearly $1 billion in losses combined.</p>
+<p>Several facts remain disputed, confidential, or unavailable in the public record:</p>
+<ul>
+<li><strong>Removed UK attribution page:</strong> The archived UK NCSC attribution webpage now returns a "Page removed" notice containing only site navigation, though the February 2018 UK NCSC attribution to Russia’s GRU remains documented across contemporaneous government statements and security reporting.</li>
+<li><strong>Presumption of innocence:</strong> The DOJ indictment’s allegations against the six GRU officers remain formal charges rather than convictions; as the DOJ notes, the defendants are presumed innocent unless and until proven guilty beyond a reasonable doubt.</li>
+<li><strong>Unconfirmed settlement terms and legal scope:</strong> The exact financial terms of Merck’s January 2024 settlement were not disclosed. Likewise, while insurers argued that state-backed cyberattacks fell under "hostile or warlike action" exclusions, New Jersey’s appellate court rejected that interpretation prior to the settlement.</li>
+<li><strong>Estimated financial totals:</strong> The <strong>$10 billion</strong> global loss figure is an industry estimate rather than an audited total, and corporate loss figures—such as Merck’s $1.4 billion claim versus roughly $870 million in direct multi-year impact—reflect varying accounting scopes. Noticeably, the DOJ press release refers to "a large U.S. pharmaceutical manufacturer" without naming Merck explicitly, whereas Cybersecurity Dive and contemporaneous news reporting identify Merck directly.</li>
+</ul>
 
-<h2>What happened</h2>
+<h2>Why it happened and attacker motive</h2>
+<h3>State-directed sabotage, not financial extortion</h3>
+<p>Although the <strong>NotPetya cyberattack 2017</strong> greeted victims with a ransom demand modeled on Petya ransomware, the malware was built to destroy data rather than collect money. Its disk encryption overwrote Windows Master Boot Records and NTFS file tables while irrecoverably destroying the cryptographic key material needed to unlock affected machines. Even if a victim had tried to pay, the single hardcoded email address displayed for payment verification was shut down by its provider within hours, and the worm stole zero personal records.</p>
+<p>That design rules out ordinary cybercrime. Without a working decryption mechanism or a durable payment channel, the attackers had no way to monetize the <strong>NotPetya $10 billion damage</strong> footprint.</p>
+<h3>Geopolitical incentives and systemic targeting</h3>
+<p>Federal prosecutors later laid out the political motive behind the operation. According to the October 2020 U.S. Department of Justice (DOJ) indictment, six officers in Unit 74455 of Russia’s Main Intelligence Directorate (GRU)—tracked by researchers as "Sandworm Team," "Telebots," "Voodoo Bear," and "Iron Viking"—deployed destructive malware "for the strategic benefit of Russia". Prosecutors alleged the unit’s broader 2015–2019 campaign was intended to support Russian government efforts to undermine, retaliate against, or destabilize Ukraine, Georgia, French elections, international investigations into the Novichok nerve-agent poisoning in the United Kingdom, and the 2018 PyeongChang Winter Olympics.</p>
+<p>NotPetya followed earlier Sandworm attacks against Ukrainian targets, including the December 2015 through December 2016 BlackEnergy, Industroyer, and KillDisk intrusions that caused power blackouts and hit Ukraine’s Ministry of Finance and State Treasury Service. Announcing the charges, Assistant Attorney General for National Security John C. Demers said Russia had weaponized its cyber capabilities to "pursue small tactical advantages and to satisfy fits of spite".</p>
+<p>The <strong>NotPetya M.E.Doc Sandworm</strong> delivery method also reflected a calculated systemic choice. Because Ukrainian tax compliance effectively required local businesses and foreign multinationals operating in Ukraine to run M.E.Doc, compromising Linkos Group’s update server gave Russian military hackers an automated pipeline straight into corporate networks. Whether the <strong>NotPetya Maersk Merck</strong> fallout—along with the crippling of Heritage Valley Health System’s two hospitals, 60 offices, and 18 satellite facilities in Pennsylvania—represented deliberate global escalation or collateral spill across wide-area networks, the architectural effect was the same: a regional supply-chain compromise cascaded across borders within hours.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Criminal investigation, attribution, and indictments</h3>
+<p>Public attribution arrived eight months after the outbreak. In February 2018, the UK National Cyber Security Centre (NCSC), the U.S. White House, and allied governments formally attributed NotPetya to Russia’s military intelligence service.</p>
+<p>Behind the scenes, FBI field offices in Pittsburgh, Atlanta, and Oklahoma City, supported by the FBI’s Cyber Division, spent more than two years tracing the intrusion alongside the DOJ’s National Security Division and the U.S. Attorney’s Office for the Western District of Pennsylvania. Foreign authorities in Ukraine, Georgia, New Zealand, the Republic of Korea, and the United Kingdom assisted the investigation, as did private-sector teams including Google’s Threat Analysis Group (TAG), Cisco’s Talos Intelligence Group, Facebook, and Twitter, with some technology firms independently disabling accounts for terms-of-service violations.</p>
+<p>On October 15, 2020, a federal grand jury in Pittsburgh indicted six GRU Unit 74455 officers—Yuriy Sergeyevich Andrienko, Sergey Vladimirovich Detistov, Pavel Valeryevich Frolov, Anatoliy Sergeyevich Kovalev, Artem Valeryevich Ochichenko, and Petr Nikolayevich Pliskin—across seven counts, including conspiracy, wire fraud, damaging protected computers, and aggravated identity theft. The indictment alleged that Andrienko, Detistov, Frolov, and Pliskin each developed components of the NotPetya malware. Statutory maximum penalties reach up to 27 years for wire fraud and 17 years for intentional damage to a protected computer when paired with false domain-name registration allegations, though all six defendants remain presumed innocent unless proven guilty beyond a reasonable doubt.</p>
+<h3>Insurance litigation and the Merck NotPetya insurance settlement</h3>
+<p>Because NotPetya exfiltrated no customer data, the primary financial reckoning unfolded in property insurance courts rather than data-privacy enforcement. Insurers led by ACE American and Zurich invoked "hostile or warlike action" exclusions to refuse payouts. Snack-food maker Mondelez International settled its lawsuit against Zurich in 2022 over more than $100 million in NotPetya claims.</p>
+<p>Merck’s dispute proved even more consequential. Of Merck’s $1.4 billion in claimed losses, roughly $700 million under its "all risks" property policies remained contested. In May 2023, a New Jersey state appellate court ruled that insurers could not rely on traditional war-exclusion language to deny Merck’s coverage, holding that the wording did not apply to the cyberattack. In January 2024, just before oral arguments at the New Jersey Supreme Court, Merck and its insurers filed stipulations reaching a confidential <strong>Merck NotPetya insurance settlement</strong>.</p>
+<p>Even without a Supreme Court ruling, the litigation reshaped underwriting. Sridhar Manyem, senior director of industry research and analytics at AM Best, noted that war exclusions remain in focus because of the potential for catastrophic damage from state-backed cyberattacks, prompting some insurers to restrict coverage while others offer separate policies with conservative limits. Claire Howard, general counsel at the American Property Casualty Insurance Association, argued that insurers depend on the "hostile or warlike action in time of peace or war" exclusion to guard against aggregated, uninsurable risk. In the wake of the Merck and Mondelez cases, Lloyd’s of London and major carriers introduced standardized exclusions for state-backed cyberattacks.</p>
+<h3>Architectural changes and verified record revisions</h3>
+<p>Inside enterprise IT departments, NotPetya forced concrete architectural changes. Organizations accelerated deployment of Active Directory tiering, Credential Guard, and Microsoft’s Local Administrator Password Solution (LAPS) to eliminate shared local administrator passwords that had allowed NotPetya’s credential-scraping tools to hop onto patched servers. Many also moved toward immutable offline backups and tighter network microsegmentation so a single compromised workstation could no longer collapse global directory services.</p>
+<p>The public record itself has also shifted since the initial disclosures. The DOJ’s October 2020 press release carries an archive notice and an update timestamp of February 6, 2025. Meanwhile, the UK NCSC’s original February 2018 attribution page has been taken down and replaced by a "Page removed" notice stating that the content is out of date or replaced, directing researchers to retrieve historical copies through The National Archives’ UK Government Web Archive.</p>
 
-<p>M.E.Doc is accounting software used by most Ukrainian companies to file tax returns. For a business operating in Ukraine it is effectively mandatory, which makes its update server one of the most efficient distribution points into the country's economy that exists.</p>
-
-<p>Attackers compromised that update server and pushed a malicious update. On execution the payload did three things in quick succession: it harvested credentials from the memory of the machine it was on, it scanned the local network, and it spread, using the EternalBlue exploit against unpatched systems, and using the credentials it had just stolen to log into patched ones through Windows' own remote administration tools.</p>
-
-<p>That last mechanism is what made NotPetya different from WannaCry six weeks earlier. WannaCry stopped at patched machines. NotPetya did not need an exploit if it had a password, and on a typical corporate network a domain administrator's credentials sitting in memory on one machine are a key to thousands. Organisations that had patched properly were still taken down in minutes.</p>
-
-<p>Then it overwrote the master boot record and displayed a ransom demand.</p>
-
-<div class="callout">
-  <p><strong>The ransom note was a lie, and the lie was detectable.</strong> Researchers pulled it apart within a day. The installation key displayed on screen was random data rather than anything derived from the encryption, so the attackers could not have decrypted a victim's disk even if they had wanted to. Payment ran through a single hardcoded email address, which the provider suspended almost immediately, a detail no functioning criminal operation would design in. This was a wiper wearing a ransomware costume, and the costume bought it several days of being reported as an ordinary crime wave.</p>
-</div>
-
-<h2>The companies that were not the target</h2>
-
-<p>NotPetya was aimed at Ukraine. It reached everyone else because multinational companies run flat global networks, and any of them with a Ukrainian subsidiary, a sales office, a small logistics arm, one finance team filing local taxes, had a machine running M.E.Doc connected to the rest of the business.</p>
-
-<ol class="cf-timeline">
-  <li><b>Maersk</b>, the world's largest container shipping line, lost around 45,000 PCs and 4,000 servers. Terminals stopped operating. The loss was put at roughly $250–300 million.</li>
-  <li><b>Merck</b>, the pharmaceutical company, reported damage of around $870 million, including lost production of a vaccine.</li>
-  <li><b>FedEx</b> subsidiary TNT Express was hit for roughly $400 million and took months to restore full service.</li>
-  <li><b>Mondelez</b>, owner of Cadbury and Oreo, reported around $188 million and lost 1,700 servers and 24,000 laptops.</li>
-  <li><b>Saint-Gobain</b>, <b>Reckitt Benckiser</b>, <b>Rosneft</b> and Ukraine's own banks, metro and airport systems were all affected. So was the radiation monitoring at Chernobyl.</li>
-</ol>
-
-<p>The White House put total damage at more than $10 billion. It remains the most expensive cyberattack ever recorded, and no personal data was taken in it.</p>
-
-<h2>The domain controller in Ghana</h2>
-
-<p>The most-repeated detail of the Maersk recovery is also the most instructive. The company's Active Directory, the database that holds every account and permission, was destroyed on every domain controller it had, worldwide, near-simultaneously. Without it, restoring anything else was pointless: there would have been no way to authenticate to the restored systems.</p>
-
-<p>A single surviving copy was found in Ghana, where a power cut had taken the office offline before the malware arrived. Maersk's chairman described the recovery publicly the following year. The backup that saved a global shipping line was an accident of the local electricity supply.</p>
-
-<p>The reason this story gets told is not the luck. It is that Maersk's backup strategy was, on paper, sound, and it still did not account for the possibility that everything would be destroyed at the same moment. Backups that are online and reachable from the network being destroyed are not backups. They are copies.</p>
-
-<h2>The timeline</h2>
-
-<ol class="cf-timeline">
-  <li><b>April – June 2017</b>: Attackers hold access to the M.E.Doc update infrastructure and stage the payload.</li>
-  <li><b>27 June 2017</b>: The malicious update ships. Global spread takes hours.</li>
-  <li><b>28 June 2017</b>: Researchers establish that decryption is impossible and the ransom is a fiction.</li>
-  <li><b>July – December 2017</b>: Affected multinationals rebuild; the first loss figures appear in quarterly filings.</li>
-  <li><b>February 2018</b>: The UK, US, Australia, Canada, New Zealand and Denmark jointly attribute the attack to the Russian military.</li>
-  <li><b>October 2020</b>: The US indicts six GRU officers over NotPetya and related operations.</li>
-  <li><b>2022 – 2024</b>: The insurance disputes settle, Mondelez in 2022 and Merck in January 2024.</li>
-</ol>
-
-<h2>What it changed</h2>
-
-<p><strong>Cyber insurance was rewritten.</strong> The war exclusion arguments failed on the wording that existed in 2017, and insurers responded by writing new wording. State-backed attack clauses are now explicit, negotiated, and frequently the most contested part of a cyber policy.</p>
-
-<p><strong>Flat networks became indefensible in practice, not just in theory.</strong> Segmentation had been recommended for years and widely ignored because it is expensive and inconvenient. NotPetya demonstrated the alternative cost in a single afternoon, and network segmentation moved onto board agendas.</p>
-
-<p><strong>Offline backups came back.</strong> A generation of IT teams had quietly moved to backup systems that were always connected because it was easier. Immutable and air-gapped backups returned as a standard requirement, and ransomware crews' habit of deleting backups first has kept them there.</p>
-
-<p><strong>The blast radius of a small subsidiary got taken seriously.</strong> Several victims had almost no Ukrainian business at all. Acquisition due diligence and subsidiary network isolation are now routine questions precisely because of this event.</p>
-
-<h2>What to take from it</h2>
-
-<ol class="bx-actions">
-  <li><strong>Keep at least one backup the network cannot reach.</strong> Offline, immutable, or held by a third party, the test is whether an attacker with full administrator rights could destroy it.</li>
-  <li><strong>Patching is necessary and not sufficient.</strong> NotPetya spread to fully patched machines using valid credentials. Limiting where administrator accounts can log in matters as much as keeping software current.</li>
-  <li><strong>Know what would happen if your directory service vanished.</strong> Most organisations have never tested restoring it, and most recovery plans quietly assume it survives.</li>
-  <li><strong>For individuals: a ransom screen is not proof there is a key.</strong> Paying never guarantees recovery, and in this case it could not have delivered it. A current offline backup is the only reliable answer.</li>
-</ol>
+<h2>Practical lessons for security teams and affected individuals</h2>
+<h3>For security teams: containing credential sprawl and directory collapse</h3>
+<p>The <strong>NotPetya cyberattack 2017</strong> proved that patching known vulnerabilities, while necessary, cannot stop a worm that pairs exploits with legitimate Windows administration tools. Even where organizations had patched against the leaked EternalBlue and EternalRomance SMBv1 exploits, a single unpatched workstation or a shared local administrator password allowed NotPetya to scrape plaintext domain-administrator credentials and NTLM hashes from LSASS memory and authenticate cleanly onto fully patched servers using PsExec and WMI.</p>
+<p>The <strong>NotPetya Maersk Merck</strong> toll also exposed Active Directory as a single point of catastrophic failure. Maersk lost roughly 49,000 laptops, 4,000 servers, and nearly every Active Directory domain controller across 600 sites, surviving total directory loss only because one isolated domain controller in Ghana happened to be offline during a local power outage. In response, security teams accelerated Active Directory tiering, Credential Guard, Local Administrator Password Solution (LAPS) deployment to eliminate shared local administrator passwords, network microsegmentation, and immutable offline backups. Because the <strong>NotPetya M.E.Doc Sandworm</strong> intrusion entered through a routine tax-software update from Linkos Group, enterprises also learned to treat regional accounting and compliance software as high-privilege supply-chain risks.</p>
+<h3>For risk and insurance leaders: closing the war-exclusion gap</h3>
+<p>The <strong>NotPetya $10 billion damage</strong> footprint triggered years of property-insurance litigation after carriers led by ACE American and Zurich invoked "hostile or warlike action" exclusions to refuse claims. After Mondelez International settled with Zurich in 2022 over more than $100 million in claims and a New Jersey appellate court ruled in May 2023 that traditional war-exclusion wording did not apply to NotPetya, the January 2024 <strong>Merck NotPetya insurance settlement</strong> resolved $1.4 billion in claims—including roughly $700 million in disputed "all risks" property coverage—just ahead of New Jersey Supreme Court arguments.</p>
+<p>Insurance analysts at AM Best noted that the litigation kept war exclusions in focus because of the potential for catastrophic damage from state-backed cyberattacks, prompting some carriers to restrict coverage while others explored separate policies with conservative limits. Following the Merck and Mondelez cases, Lloyd’s of London and major carriers introduced standardized exclusions for state-backed cyberattacks.</p>
+<h3>For affected individuals: availability loss rather than stolen identity</h3>
+<p>Unlike data-theft breaches, NotPetya was a destructive wiper that stole zero personal records. For ordinary people, the immediate harm documented in federal court filings was the sudden loss of essential public services rather than leaked personal databases. At Heritage Valley Health System in western Pennsylvania, the attack rendered patient lists, patient histories, physical examination files, and laboratory records unavailable across two hospitals, 60 offices, and 18 community satellite facilities—leaving mission-critical cardiology, nuclear medicine, radiology, and surgery systems down for about a week and administrative systems offline for nearly a month.</p>
+<h2>Concrete remediation steps for people whose records were exposed</h2>
+<h3>Why traditional data-breach remediation did not apply</h3>
+<p>Because NotPetya exfiltrated zero personal records, standard post-breach steps built around stolen Social Security numbers or payment-card fraud did not apply to this incident. Although NotPetya displayed a ransom screen imitating Petya ransomware, paying the demand could not recover files: its encryption of Windows Master Boot Records and NTFS file tables irrecoverably destroyed the cryptographic key material required for decryption, and the single hardcoded email address listed for payment verification was shut down by its provider within hours. Anyone hit by a NotPetya-style wiper therefore faced permanent local data loss unless clean, isolated backups existed.</p>
+<h3>Practical steps for individuals and small organizations facing service disruption</h3>
+<ul>
+<li><strong>Do not pay the ransom demand:</strong> In destructive wiper attacks disguised as ransomware, payment channels are nonfunctional and decryption keys do not exist.</li>
+<li><strong>Verify record completeness after provider restoration:</strong> When clinical or administrative records become unavailable during an outage—as occurred with patient histories, physical examination files, and laboratory records at Heritage Valley Health System—affected individuals depend on the organization’s restoration from offline backups and should confirm their records are intact once systems return.</li>
+<li><strong>Follow official recovery guidance for infected devices:</strong> For individuals, sole traders, and small businesses dealing with an infected device, hacked account, or ransomware incident, the UK National Cyber Security Centre (NCSC) maintains dedicated "Respond to a cyber attack" guidance covering device recovery and next steps.</li>
+</ul>

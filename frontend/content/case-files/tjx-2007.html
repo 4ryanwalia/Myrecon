@@ -1,7 +1,7 @@
 <!--
 {
   "headline": "TJX, 2007: the wireless network in the car park",
-  "seoTitle": "TJX Breach 2007: WEP, 45 Million Cards, PCI DSS",
+  "seoTitle": "TJX Breach 2007: WEP, 45 Million Cards, PCI DSS | MyRecon",
   "subject": "TJX Companies data breach",
   "kicker": "2007 · Retail",
   "description": "Attackers sat outside a Marshalls store, broke the shop's weak wireless encryption, and worked inwards until they reached the card processing systems.",
@@ -20,7 +20,7 @@
   ],
   "sortDate": "2007-01-17",
   "published": "2026-09-14",
-  "updated": "2026-11-28",
+  "updated": "2026-12-16",
   "related": [
     "heartland-2008",
     "target-2013",
@@ -46,68 +46,93 @@
   ],
   "sources": [
     {
-      "label": "TJX Companies SEC filings and shareholder disclosures, 2007"
-    },
-    {
-      "label": "US Department of Justice, prosecution of Albert Gonzalez, 2008–2010",
+      "label": "U.S. DOJ, Eleven Indicted in Largest Hacking and Identity Theft Case, August 2008",
       "url": "https://www.justice.gov/archives/opa/pr/eleven-indicted-connection-largest-hacking-and-identity-theft-case-ever-prosecuted",
-      "note": "DOJ indictment release, checked 28 November 2026"
+      "note": "Primary or investigative reporting on the incident."
     },
     {
-      "label": "Canadian Privacy Commissioner and Alberta Information and Privacy Commissioner joint report, September 2007",
-      "url": "https://www.priv.gc.ca/en/",
-      "note": "OPC Canada portal, checked 28 November 2026"
+      "label": "U.S. DOJ, Albert Gonzalez 20-year sentencing release, March 2010",
+      "url": "https://www.justice.gov/archives/opa/pr/leader-hacking-ring-sentenced-massive-identity-thefts-payment-processor-and-us-retail",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "Office of the Privacy Commissioner of Canada, PIPEDA Report #2007-389 (TJX), Sept 2007",
+      "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2007/tjx_rep_070925/",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "Government of Canada press release on TJX breach findings, Sept 2007",
+      "url": "https://www.canada.ca/en/news/archive/2007/09/inadequate-security-safeguards-led-tjx-breach-commissioners-say.html",
+      "note": "Primary or investigative reporting on the incident."
     }
+  ],
+  "motive": "Financial card-fraud enterprise: Albert Gonzalez and co-conspirators war-drove WEP-protected retail Wi-Fi to steal 45.7M–94M payment cards for underground resale.",
+  "keywords": [
+    "TJX data breach 2007",
+    "TJX WEP war-driving",
+    "Albert Gonzalez TJX breach",
+    "TJX 45.7 million 94 million cards",
+    "TJX PCI DSS"
   ]
 }
 -->
-<p class="lead">Before there were nation-state intrusions and ransomware cartels, there was a man in a car outside a Marshalls store in Miami with a laptop and an antenna. The TJX breach was the first of the modern mega-breaches, and its entry point was the shop's own wireless network.</p>
+<p>Disclosed in January 2007, the <strong>TJX data breach 2007</strong> exposed tens of millions of payment cards across T.J. Maxx, Marshalls, HomeGoods, Winners, HomeSense, and TK Maxx stores in North America and Europe. For roughly eighteen months—from July 2005 until December 2006—an international cybercrime ring led by Miami hacker Albert Gonzalez silently siphoned transaction streams and historical customer archives from the off-price retailer’s central systems. The <strong>Albert Gonzalez TJX breach</strong> became the first mega-breach of the modern payment-card era, eventually triggering regulatory enforcement actions, hundreds of millions of dollars in corporate expenses, and what was then the longest computer-crime prison sentence in U.S. history.</p>
+<p>At its core, the intrusion succeeded because of a basic perimeter failure: TJX relied on Wired Equivalent Privacy (WEP)—an outdated wireless encryption protocol known for years to be easily broken—to protect in-store networks. Attackers parked outside Marshalls stores in Miami, cracked the wireless signals from the street, and walked straight into an unsegmented corporate network connected to TJX’s central card-processing servers in Framingham, Massachusetts. Once inside, they captured unencrypted magnetic-stripe data and copied archived driver’s licence numbers that the company had retained indefinitely.</p>
+<h2>Timeline of intrusion and discovery</h2>
+<h3>July 2005 to December 2006: eighteen months inside the switch</h3>
+<p>According to TJX’s disclosures to Canadian privacy regulators, unauthorized access to its Retail Transaction Switch (RTS) servers—which processed and stored North American payment-card and unreceipted merchandise-return data—occurred in July and September 2005, and again from mid-May 2006 through mid-January 2007. During those windows, the intruders accessed credit card account records tied to Winners and HomeSense transactions from December 31, 2002 to June 28, 2004, as well as driver’s licence and state or provincial ID numbers collected during unreceipted returns at U.S. stores in late 2003 and mid-2004.</p>
+<p>In late September 2005, while the earliest intrusions were already underway, TJX decided to upgrade its store wireless networks from WEP to Wi-Fi Protected Access (WPA). That conversion project began in October 2005, but it was not completed until mid-January 2007—after the breach had already been uncovered.</p>
+<h3>Discovery, disclosure, and shifting scope</h3>
+<p>TJX’s internal security team first detected suspicious software on a portion of its computer system on December 18, 2006, and launched an immediate investigation. Four days later, on December 22, the company notified U.S. law enforcement agencies. With law enforcement’s agreement, TJX alerted its contracting banks, payment-card processors, and cheque-processing partners on December 26 and 27, confirming on December 27 that customer information had been accessed.</p>
+<p>Early in January 2007, TJX notified U.S. regulators and the Royal Canadian Mounted Police. On January 17, 2007, TJX issued its first public press release and notified the Office of the Privacy Commissioner of Canada (OPC) and the Office of the Information and Privacy Commissioner of Alberta (AB OIPC), estimating that roughly 45 million payment cards had been affected across Canada, the United States, Puerto Rico, the United Kingdom, and Ireland. On February 18, 2007, investigators found evidence that the intrusion had started earlier than initially believed and had reached additional customer records—findings TJX publicly disclosed on February 21.</p>
+<p>Several key figures and details remain disputed or unconfirmed in the public record. In the debate over <strong>TJX 45.7 million 94 million cards</strong>, TJX confirmed 45.7 million compromised card numbers in its Securities and Exchange Commission filings, while banking plaintiffs in subsequent litigation argued that the true toll across the 18-month dwell period reached roughly 94 million cards. Meanwhile, U.S. Department of Justice (DOJ) court filings in the broader prosecution stated that Gonzalez and his co-defendants stole more than 40 million credit and debit card numbers across victim retailers. TJX also told Canadian investigators that it could not determine the contents of most files created and downloaded by the intruders because the attackers used deletion technology. At the time of the 2007 Canadian report, TJX stated it did not know who was behind the hack or whether it involved a single continuing intrusion or multiple separate ones, though it found no evidence of employee involvement. TJX additionally claimed that Canadian bank-issued Interac debit card transactions were not compromised and that no customer data was stolen after December 18, 2006.</p>
+<h3>Regulatory findings and federal prosecution</h3>
+<p>On September 25, 2007, the OPC and AB OIPC issued a landmark joint report (PIPEDA Report of Findings #2007-389) concluding that TJX had violated federal and provincial privacy laws by collecting excessive personal information, retaining it indefinitely, and failing to maintain reasonable security safeguards. In 2008, the U.S. Federal Trade Commission reached a consent decree with TJX requiring a 20-year audited security program, and TJX reported approximately $256 million in breach-related expenses, including roughly $40.9 million paid to Visa issuing banks and $24 million to MasterCard banks.</p>
+<p>In August 2008, the U.S. DOJ indicted 11 members of the hacking ring across the United States, Eastern Europe, and China. Court documents identified Albert Gonzalez—a former paid U.S. Secret Service informant—as the ringleader who worked with co-conspirators in the United States, Estonia, and Ukraine, laundering proceeds through anonymous internet currencies and Eastern European bank accounts. In March 2010, federal judges in Boston sentenced Gonzalez to 20 years in prison for the TJX and related retail hacks, followed a day later by a concurrent 20-year-and-one-day sentence for breaches at Heartland Payment Systems, 7-Eleven, and Hannaford Brothers.</p>
+<h2>How the breach happened</h2>
+<h3>The wireless entry point: TJX WEP war-driving</h3>
+<p>The technical root cause began outside the stores. While TJX maintained physical security controls—such as locks, cameras, and swipe cards—and administrative policies overseen by a Chief Information Officer, its store-level wireless local area networks (WLANs) relied on WEP encryption. WEP had been known since 2001 to be fatally broken and crackable in minutes using freely available tools. In June 2003, the Institute of Electrical and Electronic Engineers (IEEE)—the body that developed WEP—formally recommended migrating from WEP to WPA.</p>
+<p>In the <strong>TJX WEP war-driving</strong> operation, Gonzalez and his co-conspirators drove along Route 1 near Marshalls stores in Miami, Florida, using laptops and high-gain directional antennas to intercept wireless traffic from handheld inventory scanners and registers. TJX itself acknowledged to Canadian investigators that the intruder likely gained initial entry via the WLANs outside two stores in Miami.</p>
+<h3>Flat networks and packet-sniffing malware</h3>
+<p>Cracking a store’s Wi-Fi only mattered because TJX’s internal architecture offered no meaningful containment once an attacker got past the wireless perimeter. The in-store wireless network connected directly to a flat, unsegmented corporate network leading back to TJX’s central RTS card-processing servers in Framingham, Massachusetts. As the Canadian Privacy Commissioners noted, even while TJX was slowly rolling out WPA between October 2005 and January 2007, there was no indication the company segregated cardholder data onto a secure server in the interim.</p>
+<p>Inside the corporate network, Gonzalez’s ring installed packet-sniffing malware on central servers to capture unencrypted Track 1 and Track 2 magnetic-stripe card data in transit during payment authorizations, while also copying historical transaction archives. The ring then encoded stolen track data onto blank cards for fraudulent ATM cash withdrawals and sold card numbers to buyers abroad. Compounding the architectural exposure was weak detection: Canadian regulators concluded that TJX failed to monitor its systems vigorously enough to spot an intrusion that lasted roughly a year and a half before December 2006.</p>
+<h3>Unencrypted archives and TJX PCI DSS failures</h3>
+<p>The breach also exposed severe gaps in data minimization and <strong>TJX PCI DSS</strong> compliance. At the time of the intrusion, TJX collected and indefinitely retained customer driver’s licence and state or provincial ID numbers for unreceipted merchandise returns—accumulating roughly 455,000 such records, including about 330 belonging to individuals with Canadian addresses. Canadian regulators ruled that TJX had no reasonable purpose to collect government ID numbers when any internal numeric identifier would have tracked return frequency, and faulted the company for holding sensitive identity records indefinitely.</p>
+<p>From a standards standpoint, PCI DSS version 1.0 (released in December 2004) did not mandate WPA, but PCI DSS version 1.1 (released in September 2006) explicitly required it. Because TJX’s breach continued into late 2006 and early 2007, regulators concluded the company should have been adhering to version 1.1. TJX argued in response that it converted to WPA within a reasonable timeframe and ahead of most retail peers. The Canadian commissioners rejected that defense, writing that TJX’s safeguards had inherent weaknesses in network segregation, encryption, and active monitoring. Following the disclosure, card brands and regulators moved away from treating PCI DSS as a paper checkbox exercise, enforcing quarterly external scans, network segmentation, WPA2/AES wireless encryption, and strict bans on storing unencrypted Track 2 and CVV data after authorization.</p>
 
-<h2>What happened</h2>
+<h2>Why it happened and attacker motive</h2>
+<h3>Purely financial: cards, cash-outs, and global laundering</h3>
+<p>There was no ideological or state-sponsored espionage behind the <strong>Albert Gonzalez TJX breach</strong>, nor was it an extortion play. Court records establish that the motive was straightforward financial gain. After capturing payment-card numbers and magnetic-stripe data through <strong>TJX WEP war-driving</strong> and server-side packet sniffers, Gonzalez—a 28-year-old Miami resident who had previously worked as a paid U.S. Secret Service informant—turned stolen data into cash through two main channels. First, the ring sold card numbers to third-party buyers for fraudulent use. Second, Gonzalez and his co-conspirators encoded the stolen track data onto the magnetic stripes of blank cards and withdrew thousands of dollars at a time from ATMs.</p>
+<p>To hide the money trail, the group operated across borders, working with co-conspirators in the United States, Estonia, Ukraine, and China. They laundered their proceeds using anonymous internet-based currencies both inside the U.S. and abroad, and routed funds through bank accounts in Eastern Europe. Across the broader spree that included TJX and other major chains, the scheme affected more than 250 financial institutions.</p>
+<h3>Systemic retail incentives and checkbox compliance</h3>
+<p>The attack succeeded not because the technical exploit was novel, but because retail security incentives at the time favored convenience and cost deferral over layered defense. Prior to the <strong>TJX data breach 2007</strong>, retail chains routinely treated <strong>TJX PCI DSS</strong> obligations as a paper checkbox exercise rather than an enforceable engineering standard. Although the IEEE had urged organizations to abandon WEP for WPA as early as June 2003, TJX continued relying on WEP in its stores and took from October 2005 until mid-January 2007 to complete its WPA migration, citing the lead time needed for budgeting, planning, and implementation. While that slow rollout dragged on, TJX did not isolate cardholder data onto a segregated, secure server.</p>
+<p>A similar operational shortcut drove TJX’s data-retention failures. To deter fraud from unreceipted merchandise returns, the retailer required customers to provide driver’s licence or provincial identification numbers and stored those records indefinitely—eventually accumulating roughly 455,000 ID numbers. Canadian privacy regulators later noted that TJX’s refund-tracking software only needed any consistent numeric identifier to spot frequent returners, not a government-issued licence number that identity thieves could exploit.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Verified record revisions and unresolved gaps</h3>
+<p>As forensic teams dug deeper into TJX’s Retail Transaction Switch (RTS) servers, the company’s public account shifted. On January 17, 2007, TJX initially disclosed an intrusion affecting an estimated 45 million payment cards. On February 18, 2007, investigators uncovered evidence that the breach had started earlier than first reported and reached additional customer records—a revision TJX announced publicly on February 21.</p>
+<p>Even after months of investigation, major gaps remained in the verified record. TJX told Canadian regulators that the attackers used deletion technology that made it impossible to determine the contents of most files created and downloaded during the intrusion. The company also stated it did not know whether the breach involved one continuous intrusion or multiple separate ones, though it found no evidence of employee involvement. Meanwhile, TJX maintained that Canadian bank-issued Interac debit card transactions were not compromised and that no customer data was stolen after December 18, 2006. The total card count itself became a point of dispute: in the debate over <strong>TJX 45.7 million 94 million cards</strong>, TJX confirmed 45.7 million compromised card numbers in SEC filings, whereas banking plaintiffs argued the 18-month exposure reached roughly 94 million cards, and U.S. Department of Justice (DOJ) filings cited more than 40 million cards stolen across TJX and several other victim retailers.</p>
+<h3>Regulatory rulings: PIPEDA #2007-389 and the FTC consent decree</h3>
+<p>On September 25, 2007, the Office of the Privacy Commissioner of Canada (OPC) and the Office of the Information and Privacy Commissioner of Alberta (AB OIPC) issued PIPEDA Report of Findings #2007-389. The commissioners ruled that TJX had violated federal and provincial privacy laws by collecting driver’s licence numbers unnecessarily, failing to notify customers of the purpose, retaining those records indefinitely, and failing to maintain reasonable security safeguards. They specifically faulted TJX for sticking with WEP, failing to segregate cardholder data during its WPA transition, and failing to monitor its network vigorously enough to catch an 18-month intrusion.</p>
+<p>TJX pushed back on one point, insisting it had moved to WPA within a reasonable timeframe and ahead of most retail peers. The commissioners rejected that defense—noting that other businesses had upgraded earlier based on risk—but closed the complaint as resolved after TJX committed to their recommendations. In 2008, the U.S. Federal Trade Commission followed with a consent decree requiring TJX to maintain a 20-year audited security program.</p>
+<h3>Litigation, settlements, and criminal sentencing</h3>
+<p>The financial and legal fallout unfolded over several years. TJX reported approximately $256 million in breach-related expenses, including roughly $40.9 million paid to Visa issuing banks, about $24 million to MasterCard banks, and consumer voucher settlements.</p>
+<p>On the criminal side, the U.S. Secret Service led a sweeping international investigation. In August 2008, the DOJ indicted 11 members of the ring across the United States, Eastern Europe, and China. Six co-conspirators pleaded guilty in the U.S., including an Estonian national arrested in Germany and extradited; another co-conspirator was convicted in Turkey and sentenced to 30 years in prison. In March 2010, federal judges in Boston sentenced Albert Gonzalez to 20 years in prison for the TJX and related retail breaches, followed a day later by a concurrent 20-year-and-one-day sentence for hacks targeting Heartland Payment Systems, 7-Eleven, and Hannaford Brothers, alongside $50,000 in total fines and three years of supervised release.</p>
+<h3>Architectural changes and industry overhaul</h3>
+<p>Under regulatory scrutiny, TJX overhauled both its systems and its data practices. The company completed WPA deployment across all stores, strengthened monitoring of compromised systems, began purging RTS server log files after 24 to 48 hours, and established a 24/7 customer helpline while notifying roughly 330 affected Canadian residents. It also suspended driver’s licence collection during returns, committed to purging stored ID numbers, adopted data hashing techniques, and updated its privacy notices and retention schedules.</p>
+<p>Beyond Framingham, the breach permanently changed payment security. Card brands, banks, and regulators moved away from self-reported compliance, mandating quarterly external scans, strict network segmentation, the elimination of WEP in favor of WPA2/AES, and bans on storing unencrypted Track 2 and CVV data after authorization. At the same time, the Canadian commissioners’ data-minimization ruling—that companies cannot lose sensitive records they never collect or promptly purge—laid groundwork reflected in modern privacy frameworks like GDPR and CCPA.</p>
 
-<p>TJX Companies operates T.J. Maxx, Marshalls, HomeGoods and, in Europe, TK Maxx. In 2005 its stores used wireless networks, for price scanners and inventory devices, protected by WEP, an encryption standard whose fatal weaknesses had been published in academic papers four years earlier and packaged into point-and-click tools shortly after.</p>
-
-<p>Attackers captured enough wireless traffic from outside a store to recover the key. That put them on the store network. From the store network they reached corporate systems, and from there the systems that handled payment card transactions, where they installed software to capture card data as it was processed.</p>
-
-<p>They remained for roughly eighteen months. TJX discovered the intrusion in December 2006 and disclosed it in January 2007.</p>
-
-<div class="callout">
-  <p><strong>The flat network is the real failure.</strong> Weak wireless encryption got them onto a shop network. Nothing stopped them going from a shop network to payment systems. The controls that would have contained this, segmentation between store operations and payment processing, monitoring of movement between segments, are now mandatory in card industry standards specifically because of this case.</p>
-</div>
-
-<h2>Why the numbers disagree</h2>
-
-<p>TJX confirmed 45.7 million cards, while filings in subsequent litigation by banks put the figure closer to 94 million.</p>
-
-<p>Both appear in accounts of the breach, and the discrepancy is not evidence of dishonesty so much as of how breach counting works: the company counts what its logs can prove, plaintiffs count what the evidence supports as a maximum, and the incomplete logging that allowed an eighteen-month intrusion is the same incomplete logging that makes the count uncertain.</p>
-
-<p>The general principle, useful for reading any breach: a confirmed figure is a floor, established by evidence that survived; it is rarely a ceiling.</p>
-
-<h2>Albert Gonzalez</h2>
-
-<p>The same individual is behind TJX and <a href="/breaches/case-files/heartland-2008.html">Heartland Payment Systems</a>, along with intrusions at other retailers. Gonzalez had previously been arrested and then worked as a paid informant for the US Secret Service, while continuing to run the operations he was supposedly helping to investigate.</p>
-
-<p>He was sentenced to 20 years in 2010, at the time the longest US sentence for computer crime. The technique used across his campaigns was consistent and, by modern standards, unsophisticated: find a weakly protected entry point, move inwards, install capture software on systems that handle card data in the clear, exfiltrate steadily.</p>
-
-<h2>What it changed</h2>
-
-<p><strong>PCI DSS became enforceable rather than aspirational.</strong> The Payment Card Industry Data Security Standard already existed. TJX made card networks and acquirers treat it as something to audit and penalise rather than certify and forget, and it directly produced the requirement to retire WEP, new deployments prohibited from 2009, all use banned from mid-2010.</p>
-
-<p><strong>Retention limits arrived.</strong> Part of what made the haul so large was that TJX had retained card data it did not need. "Do not store what you do not need, and delete what you no longer need" became an explicit requirement rather than a recommendation.</p>
-
-<p><strong>Breach notification laws spread.</strong> TJX happened during the period when US state notification statutes were proliferating, and it was the case legislators cited. The Canadian and Alberta privacy commissioners' joint investigation was one of the first cross-border regulatory examinations of a retail breach.</p>
-
-<h2>The part that has not changed</h2>
-
-<p>Read the failure list without the dates and it could be any year: obsolete technology left running because replacing it was not funded, a flat network where a foothold anywhere reached everything, data retained beyond its purpose, and monitoring insufficient to notice eighteen months of theft.</p>
-
-<p>The specific technologies age out, nobody runs WEP now, and the patterns do not. <a href="/breaches/case-files/target-2013.html">Target</a> six years later is the same shape with a contractor's portal instead of a wireless antenna.</p>
-
-<h2>What to take from it</h2>
-
-<ol class="bx-actions">
-  <li><strong>Check statements, not just balances.</strong> Card fraud from this era was detected by cardholders far more often than by issuers.</li>
-  <li><strong>Prefer payment methods with a dispute buffer.</strong> A credit card or payment service puts a layer between a fraudulent charge and your own money.</li>
-  <li><strong>If you run any network: segment it.</strong> The single control that would have reduced this from a national story to a store incident.</li>
-  <li><strong>Retire legacy systems on a schedule, not on an incident.</strong> Every breach in this archive with a decade-old root cause was preventable by a decision that got deferred.</li>
-</ol>
+<h2>Practical lessons for security teams and affected individuals</h2>
+<h3>For security and engineering teams</h3>
+<p>The <strong>TJX data breach 2007</strong> demonstrated that one of the strongest safeguards an organization can adopt is refusing to collect and store unnecessary personal data in the first place. Holding massive archives of sensitive records—such as the roughly 455,000 driver’s licence and state ID numbers TJX kept indefinitely for unreceipted merchandise returns—turns routine operations into a high-value target. Canadian privacy regulators noted that TJX’s refund-tracking software only needed any consistent internal numeric identifier to flag frequent returners, not a government-issued licence number.</p>
+<p>The <strong>TJX WEP war-driving</strong> intrusion also underscored why teams cannot delay technical upgrades based on what competitors are doing. Even though the IEEE had recommended moving from WEP to WPA in June 2003, TJX continued relying on broken WEP encryption in its stores and argued during the investigation that it had migrated ahead of most retail peers. Regulators rejected that defense, emphasizing that organizations must upgrade based on risk rather than industry inertia. Before the breach, many retailers treated <strong>TJX PCI DSS</strong> obligations as a paper checkbox exercise. Afterward, the industry moved to enforce quarterly external scans, strict network segmentation, WPA2/AES wireless encryption, and bans on storing unencrypted Track 2 and CVV data post-authorization.</p>
+<p>Finally, security teams must layer their defenses and monitor them actively. Physical locks, surveillance cameras, and corporate policies could not stop attackers who cracked a store’s Wi-Fi perimeter and walked across a flat corporate network straight to central payment servers. When a wireless transition takes months to roll out, cardholder data must be isolated onto segregated servers in the interim, paired with vigorous system monitoring so an intrusion does not go unnoticed for 18 months. As TJX’s roughly $256 million in breach-related expenses showed, the cost of responding to a major compromise can far exceed the cost of building layered safeguards upfront.</p>
+<h3>For affected customers and cardholders</h3>
+<p>For shoppers, the <strong>Albert Gonzalez TJX breach</strong> highlighted how long historical data can remain at risk. Because TJX retained years of transaction logs and return records, attackers who broke in during 2005 and 2006 accessed Winners and HomeSense credit card data dating back to late 2002, alongside U.S. return records from 2003 and 2004. Whether measured by the <strong>TJX 45.7 million 94 million cards</strong> estimates in corporate filings and banking litigation or the more than 40 million cards cited in federal court filings across TJX and other victim chains, the scale meant that millions of consumers faced prolonged exposure.</p>
+<p>Customers also face different risks depending on what data was taken. While cardholders who spot fraudulent charges on their credit cards are generally not held financially liable—leaving banks, card networks, and merchants to absorb the losses and card-replacement costs—stolen driver’s licence numbers are difficult or impossible to change and give identity thieves valid details to manufacture fake identification.</p>
+<h2>Concrete remediation steps for people whose records were exposed</h2>
+<h3>Monitor payment cards and ATM activity</h3>
+<p>Anyone whose payment card may have been used at an affected chain during an intrusion window should review credit and debit card statements closely for unusual charges and report unauthorized activity immediately. Because Gonzalez’s ring sold stolen card numbers abroad and encoded stolen Track 1 and Track 2 magnetic-stripe data onto blank cards to withdraw thousands of dollars at a time from ATMs, checking bank account balances and ATM withdrawal histories is just as important as auditing monthly credit card bills. When a bank or card issuer flags a card as compromised, replacing it promptly cuts off further misuse of the stolen track data.</p>
+<h3>Guard credit files and place fraud alerts</h3>
+<p>When stolen card numbers or personal identifiers are misused, affected individuals should contact credit-reporting agencies to verify that their credit rating has not been damaged. Canadian privacy regulators specifically note that victims dealing with potential misuse should consider placing a fraud alert on their credit files and maintaining close oversight of future financial statements.</p>
+<h3>Watch for direct notices and use company helplines</h3>
+<p>Shoppers who made unreceipted returns or shopped at affected stores should watch for direct written notifications and official customer alerts. Following the intrusion, TJX posted alerts on its retail websites, sent notification letters to roughly 330 individuals with Canadian addresses whose driver’s licence or provincial ID numbers, names, and addresses had likely been accessed, and set up a 24/7 toll-free customer helpline. Using a company’s dedicated helpline allows affected customers to confirm whether their records were part of a disclosed exposure and to claim any available remedies, such as the consumer voucher settlements offered in the wake of the breach.</p>

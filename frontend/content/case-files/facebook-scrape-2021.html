@@ -1,7 +1,7 @@
 <!--
 {
   "headline": "Facebook, 2021: 533 million phone numbers that were never \"hacked\"",
-  "seoTitle": "Facebook 533 Million Leak: Scraping, Not Hacking",
+  "seoTitle": "Facebook 533 Million Leak: Scraping, Not Hacking | MyRecon",
   "subject": "Facebook 533 million record scrape",
   "kicker": "2021 · Social network",
   "description": "Facebook was right that nobody broke in. Attackers abused a feature working as designed to match hundreds of millions of phone numbers to real profiles.",
@@ -13,72 +13,138 @@
   "vector": "Abuse of the contact importer feature to match bulk phone numbers to profiles",
   "actor": "Unknown; the file was eventually posted publicly at no cost",
   "cost": "€265 million fine from Ireland's Data Protection Commission",
-  "exposed": ["Phone numbers", "Facebook IDs", "Names", "Genders", "Locations", "Relationship statuses", "Employers", "Some email addresses and dates of birth"],
+  "exposed": [
+    "Phone numbers",
+    "Facebook IDs",
+    "Names",
+    "Genders",
+    "Locations",
+    "Relationship statuses",
+    "Employers",
+    "Some email addresses and dates of birth"
+  ],
   "sortDate": "2021-04-03",
   "published": "2026-09-14",
-  "updated": "2026-09-14",
-  "related": ["twitter-2022", "linkedin-2012", "national-public-data-2024"],
+  "updated": "2026-12-16",
+  "related": [
+    "twitter-2022",
+    "linkedin-2012",
+    "national-public-data-2024"
+  ],
   "faq": [
-    { "q": "Was Facebook hacked in 2021?", "a": "No, and the distinction is real even though it sounds like an excuse. No system was broken into and no password was stolen. The contact importer, a feature that matched phone numbers in your address book to Facebook profiles, was queried at enormous scale with generated numbers instead of real contacts, which turned a convenience feature into a lookup service for the entire user base." },
-    { "q": "Why does scraped data still matter?", "a": "Because the harm to the person is identical. A file that maps your phone number to your real name, employer and location supports SIM-swap attacks, targeted phishing and account recovery abuse regardless of whether it was obtained by intrusion or by abuse of a feature. \"Publicly accessible\" and \"harmless in bulk\" are not the same claim." },
-    { "q": "Can I change a leaked phone number?", "a": "You can, and it is disruptive, every account using it for recovery or two-factor codes has to be updated. For most people the better response is to remove the number as a recovery method where an app-based or hardware authenticator is available, and to set a port-out PIN with the mobile operator to make SIM-swapping harder." },
-    { "q": "Was Facebook fined?", "a": "Yes. Ireland's Data Protection Commission fined Meta €265 million in November 2022, finding a failure of data protection by design and by default, that is, a failure to build the feature in a way that anticipated this abuse, rather than a failure to prevent an intrusion." }
+    {
+      "q": "Was Facebook hacked in 2021?",
+      "a": "No, and the distinction is real even though it sounds like an excuse. No system was broken into and no password was stolen. The contact importer, a feature that matched phone numbers in your address book to Facebook profiles, was queried at enormous scale with generated numbers instead of real contacts, which turned a convenience feature into a lookup service for the entire user base."
+    },
+    {
+      "q": "Why does scraped data still matter?",
+      "a": "Because the harm to the person is identical. A file that maps your phone number to your real name, employer and location supports SIM-swap attacks, targeted phishing and account recovery abuse regardless of whether it was obtained by intrusion or by abuse of a feature. \"Publicly accessible\" and \"harmless in bulk\" are not the same claim."
+    },
+    {
+      "q": "Can I change a leaked phone number?",
+      "a": "You can, and it is disruptive, every account using it for recovery or two-factor codes has to be updated. For most people the better response is to remove the number as a recovery method where an app-based or hardware authenticator is available, and to set a port-out PIN with the mobile operator to make SIM-swapping harder."
+    },
+    {
+      "q": "Was Facebook fined?",
+      "a": "Yes. Ireland's Data Protection Commission fined Meta €265 million in November 2022, finding a failure of data protection by design and by default, that is, a failure to build the feature in a way that anticipated this abuse, rather than a failure to prevent an intrusion."
+    }
   ],
   "sources": [
-    { "label": "Irish Data Protection Commission, inquiry decision and €265 million fine, November 2022", "url": "https://www.dataprotection.ie/en/news-media/press-releases" },
-    { "label": "Meta statement, \"How We Combat Scraping\", April 2021" },
-    { "label": "Have I Been Pwned, Facebook scrape record", "url": "https://haveibeenpwned.com/PwnedWebsites#Facebook" }
+    {
+      "label": "Irish Data Protection Commission (DPC), Decision and €265 Million Fine in Meta Scraping Inquiry (25 November 2022)",
+      "url": "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-in-facebook-data-scraping-inquiry",
+      "note": "GDPR Article 25 Data Protection by Design and Default ruling over Contact Importer enumeration"
+    },
+    {
+      "label": "Meta Newsroom, The Facts on News Reports About Facebook Data (6 April 2021)",
+      "url": "https://about.fb.com/news/2021/04/facts-on-news-reports-about-facebook-data/",
+      "note": "Company statement attributing dataset to pre-September 2019 Contact Importer scraping"
+    },
+    {
+      "label": "Meta Newsroom, How We Combat Scraping (15 April 2021)",
+      "url": "https://about.fb.com/news/2021/04/how-we-combat-scraping/",
+      "note": "Technical explanation of External Data Misuse (EDM) defenses and rate-limiting changes"
+    },
+    {
+      "label": "BleepingComputer, Facebook Attributes 533 Million Users Data Leak to Scraping, Not Hacking (April 2021)",
+      "url": "https://www.bleepingcomputer.com/news/security/facebook-attributes-533-million-users-data-leak-to-scraping-not-hacking/",
+      "note": "Investigative reporting on forum publication, 106-country breakdown, and exposed fields"
+    },
+    {
+      "label": "Have I Been Pwned, Facebook Breach Record (509,458,528 Accounts)",
+      "url": "https://haveibeenpwned.com/Breach/Facebook",
+      "note": "Verified unique phone-linked profile count and searchable metadata"
+    }
+  ],
+  "motive": "Automated phone-number enumeration and profile scraping via Facebook's Contact Importer for underground data brokerage and spam/smishing.",
+  "keywords": [
+    "Facebook 533 million data leak 2021",
+    "Facebook phone number scrape 2021",
+    "Meta Irish DPC €265 million fine",
+    "Facebook contact importer scraping",
+    "was my phone number in Facebook leak",
+    "Facebook 533 million breach vs scrape"
   ]
 }
 -->
-<p class="lead">On 3 April 2021, a file containing records for 533 million Facebook users across 106 countries was posted on a hacking forum for free. It had been sold privately the year before. Facebook's response was that this was old scraped data, not a breach, and the company was technically correct, which is precisely why the case is interesting.</p>
+<p>On April 3, 2021, <em>Business Insider</em> reported that a dataset containing personal records for roughly 533 million Facebook users across 106 countries had been posted for free on a low-level hacking forum. The dump—later verified by Have I Been Pwned to cover 509.5 million unique accounts, or roughly 20% of Facebook's subscriber base—exposed mobile phone numbers tied to full names, Facebook IDs, genders, birth dates, locations, past locations, relationship statuses, employers, and roughly 2.5 million email addresses. Country-level breakdowns included more than 32 million records in the United States, 11 million in the United Kingdom, and 6 million in India.</p>
+<p>The <strong>Facebook 533 million data leak 2021</strong> did not stem from a traditional server intrusion or stolen password database. Instead, the <strong>Facebook phone number scrape 2021</strong> exposed a design failure inside Facebook's own "find friends" tooling. Between May 2018 and September 2019, automated scripts abused the platform's Contact Importer to feed synthetic lists of phone numbers into Facebook's servers, harvesting matching identities and public profile fields without triggering effective rate limits or default privacy blocks. That architectural oversight eventually triggered a <strong>Meta Irish DPC €265 million fine</strong> for violating European data-protection law.</p>
+<h2>Timeline of Intrusion, Exposure, and Regulatory Reckoning</h2>
+<h3>The 2018–2019 Scraping Window and Silent Patch</h3>
+<p>The data collection itself took place years before the public fallout. According to Meta (then Facebook) and Ireland's Data Protection Commission (DPC), the underlying scraping occurred between May 25, 2018, and September 2019. In 2019, media reports documented that Facebook user phone numbers were circulating online, prompting Facebook to modify its Contact Importer.</p>
+<p>A minor timeline discrepancy exists in the public record regarding the exact cutoff date. On April 3, 2021, Facebook spokesperson Liz Bourgeois stated on Twitter that the company "found and fixed this issue in August 2019"—a date echoed in Have I Been Pwned's breach log. Three days later, however, Facebook Product Management Director Mike Clark wrote that the data was scraped "prior to September 2019," and the Irish DPC's formal inquiry examined processing through September 2019. What remains uncontested is that Facebook patched the specific Contact Importer behavior in late summer 2019 and did not individually notify the 533 million affected users when the dataset resurfaced in 2021, arguing the flaw was already fixed and users could not easily change the leaked attributes.</p>
+<h3>April 2021: From Paid Telegram Bots to a Free Public Dump</h3>
+<p>Before April 2021, the scraped database had circulated in closed cybercrime channels, including Telegram bots that charged users credits per phone-number lookup. That barrier vanished on April 3, 2021, when Alon Gal, CTO of cybercrime intelligence firm Hudson Rock, brought the free forum release to public attention and <em>Business Insider</em> published its investigation.</p>
+<p>On April 4, 2021, Have I Been Pwned indexed 509.5 million accounts from the dump. Facebook issued its formal technical explanation on April 6, followed on April 15 by a broader defense of its anti-scraping operations. On April 14, 2021, the Irish DPC—Facebook's lead EU GDPR regulator—opened a statutory inquiry into Meta Platforms Ireland Limited (MPIL).</p>
+<h3>November 2022: The Meta Irish DPC €265 Million Fine</h3>
+<p>On November 25, 2022—announced publicly on November 28—the Irish DPC concluded its inquiry with the agreement of all other EU data protection supervisory authorities. The regulator ruled that MPIL had infringed Articles 25(1) and 25(2) of the GDPR, which mandate <strong>Data Protection by Design and Default</strong>. The DPC issued a formal reprimand, ordered MPIL to bring its processing into compliance through specified remedial actions, and levied administrative fines totaling €265 million.</p>
+<h2>How the breach happened</h2>
+<h3>The Technical Vector: Facebook Contact Importer Scraping</h3>
+<p>The core mechanism behind the leak was <strong>Facebook contact importer scraping</strong>. Facebook built Contact Importer—alongside related lookup tools in Messenger and Instagram—to let legitimate users upload their phone's address book to find friends on the platform.</p>
+<p>Prior to the August–September 2019 changes, malicious actors used automated software—including Android emulators—to impersonate the official Facebook mobile app. Rather than uploading genuine personal address books, scrapers fed massive, synthetic lists of sequentially generated phone numbers into the Contact Importer endpoints. Whenever a submitted number matched a registered user, Facebook's servers returned the linked profile ID and a set of public profile attributes. By repeating those queries at scale, operators enumerated entire national mobile numbering plans, binding private phone numbers to real-world identities.</p>
+<h3>Architectural and Operational Weaknesses</h3>
+<p>The attack succeeded not because of a software zero-day, but because of three compounding design gaps:</p>
+<ul>
+<li><strong>Insufficient rate and volume limits:</strong> While Meta later noted in April 2021 that rate limits and data limits are its first layer of defense, the 2018–2019 endpoints lacked strict enough throttling or behavioral bot detection to stop emulators from testing hundreds of millions of phone numbers.</li>
+<li><strong>Permissive default discoverability:</strong> Privacy controls did not hide phone-number lookup visibility by default. Unless users proactively restricted their "How People Find and Contact You" settings, a stranger who merely guessed their phone number could resolve their profile.</li>
+<li><strong>Data-return scope:</strong> Even when a user's phone number was meant to stay private, querying it through Contact Importer still surfaced public profile fields—names, genders, locations, birth dates, and employers—allowing scrapers to assemble rich dossiers from a single numeric seed.</li>
+</ul>
+<p>In its November 2022 decision, the Irish DPC examined Facebook Search, Facebook Messenger Contact Importer, and Instagram Contact Importer, concluding that MPIL failed to implement technical and organizational measures proportional to predictable enumeration abuse.</p>
+<h3>Facebook 533 Million Breach vs Scrape: The Evidence and the Dispute</h3>
+<p>The debate over <strong>Facebook 533 million breach vs scrape</strong> became a flashpoint in April 2021. Meta maintained that the incident was not a breach of internal databases: no passwords, financial records, or health data were taken, and the scraped fields were already visible on public profiles. In his April 15 follow-up, Mike Clark noted that Facebook deploys an External Data Misuse (EDM) team of more than 100 data scientists, analysts, and engineers to fight scraping through behavioral detection, account bans, cease-and-desist letters, lawsuits, and takedown requests.</p>
+<p>Security researchers sharply rejected Facebook's framing. Infosec blogger John Opdenakker called the company's reliance on terms-of-service violations "pathetic," while Have I Been Pwned creator Troy Hunt mocked the statement: <em>"Scraping data using features meant to help people violates our terms. Well that fixes that!"</em> Alon Gal described the incident as "absolute negligence". As <em>BleepingComputer</em> pointed out, traditional web scraping collects already-public pages, whereas here attackers exploited a weakness in Contact Importer to mass-query <em>private</em> phone numbers and map them to public profiles. The Irish DPC's €265 million penalty effectively settled the regulatory argument under EU law: failing to prevent bulk enumeration of private phone numbers violates Data Protection by Design even when no internal server is hacked.</p>
+<h3>Verifying Exposure: Was My Phone Number in the Facebook Leak?</h3>
+<p>Because Meta opted not to notify affected users directly, independent verification became the only way to answer the question, "<strong>was my phone number in Facebook leak</strong>?" In April 2021, Have I Been Pwned added phone-number search capability specifically for the 509.5 million verified Facebook accounts, alongside third-party lookup tools such as Have I Been Zucked? Note that while <em>Business Insider</em> and <em>BleepingComputer</em> reported roughly 533 million total records in the forum dump, Have I Been Pwned's count of 509.5 million reflects deduplicated, verified accounts indexed from the dataset—and only 2.5 million of those records included an email address, meaning email-only breach checks missed the vast majority of exposed users.</p>
 
-<h2>What the contact importer did</h2>
+<h2>Why it happened and attacker motive</h2>
+<h3>The street value of a phone-to-identity map</h3>
+<p>The <strong>Facebook 533 million data leak 2021</strong> did not expose passwords, payment cards, or health records, which Meta emphasized in its initial public response. What made the dataset valuable was the direct link between private mobile numbers and verified real-world identities. Every record in the dump included a phone number, most carried a full name and gender, and many added dates of birth, current and past locations, relationship statuses, employers, and—in roughly 2.5 million cases—email addresses.</p>
+<p>For criminal operators, a phone number paired with a full name, birth date, and employer is a ready-made targeting kit. Researched threat context in the case file shows that this combination is a prime commodity for SIM-swapping crews seeking to hijack carrier accounts, SMS phishing (smishing) campaigns, telemarketing brokers, and social-engineering scammers. Before the archive was posted for free on a low-level hacking forum on April 3, 2021, operators had already monetized the database through closed Telegram bots that charged users credits for each phone-number lookup. There is no evidence in the sources of nation-state espionage or ransomware extortion; the documented incentives were direct financial monetization and downstream fraud.</p>
+<h3>Growth features versus anti-scraping friction</h3>
+<p>On Facebook's side, <strong>Facebook contact importer scraping</strong> grew out of a product decision built for frictionless growth: letting new and existing users upload their phone's address book to find friends on the platform. In his April 15, 2021 explanation, Meta Product Management Director Mike Clark argued that scrapers intentionally mimic ordinary user behavior, making it impossible to eliminate all automated harvesting without breaking normal product functionality. Clark framed the problem as an ongoing adversarial contest against fraudsters who violate platform terms of service, noting that scraped information is often visible to everyday users in normal browsing.</p>
+<p>Security researchers rejected that framing as an excuse for architectural neglect. As <em>BleepingComputer</em> noted, traditional web scraping collects already-public web pages, whereas here attackers abused a weakness in Contact Importer to mass-query private phone numbers and pull back associated profile data. Infosec blogger John Opdenakker called Facebook's reliance on terms-of-service violations "pathetic," Have I Been Pwned creator Troy Hunt mocked the policy-violation defense, and Hudson Rock CTO Alon Gal—who first publicized the free April 2021 dump—called the incident "absolute negligence".</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>The Irish DPC inquiry and the €265 million ruling</h3>
+<p>Less than two weeks after media reports broke on the <strong>Facebook phone number scrape 2021</strong>, Ireland's Data Protection Commission (DPC)—Facebook's lead EU GDPR regulator—opened a formal statutory inquiry into Meta Platforms Ireland Limited (MPIL) on April 14, 2021. The DPC's investigation examined processing between May 25, 2018, and September 2019 across three tools: Facebook Search, Facebook Messenger Contact Importer, and Instagram Contact Importer.</p>
+<p>Rather than treating the incident as an unavoidable consequence of public web scraping, investigators tested MPIL's technical and organizational safeguards against Article 25 of the GDPR, which mandates <strong>Data Protection by Design and Default</strong>. After coordinating with all other EU data protection supervisory authorities—each of which agreed with the DPC's conclusions—the regulator adopted its final decision on November 25, 2022, and announced it publicly on November 28. The DPC ruled that MPIL had infringed Articles 25(1) and 25(2) of the GDPR, issued a formal reprimand, ordered MPIL to bring its processing into compliance through specified remedial actions within a set timeframe, and imposed administrative fines totaling €265 million. Under European law, the <strong>Meta Irish DPC €265 million fine</strong> established that failing to block automated bulk enumeration of private phone numbers violates Data Protection by Design even when no internal database is hacked.</p>
+<h3>Architectural defenses, notification choices, and open gaps</h3>
+<p>Technically, Facebook had already altered its Contact Importer in August–September 2019 to stop automated software—including Android emulators—from imitating the official mobile app and uploading synthetic lists of phone numbers. In April 2021, Meta stated that it maintains an External Data Misuse (EDM) team of more than 100 data scientists, analysts, and engineers dedicated to detecting, blocking, and deterring scraping. According to Clark, the team pairs rate limits and data limits with behavioral pattern detection to catch automated activity, alongside account disabling, cease-and-desist letters, lawsuits against egregious scrapers, and takedown requests to hosting vendors.</p>
+<p>Meta also launched a dedicated Help Center page on scraping and directed users to its Privacy Checkup tool and "How People Find and Contact You" settings—controls that let individuals restrict who can look them up by phone number. However, Meta chose not to individually notify the 533 million affected users in April 2021, arguing that the underlying 2019 issue was already fixed and that users could not easily change the leaked attributes. While Clark served as Meta's public voice in April 2021, the case file sources do not document any executive departures, leadership shakeups, or separate civil litigation settlements.</p>
+<h3>Verified record revisions and the breach-vs-scrape dispute</h3>
+<p>The <strong>Facebook 533 million breach vs scrape</strong> debate also reshaped how breach-tracking services verify and index leaked data. Although <em>Business Insider</em> and <em>BleepingComputer</em> reported roughly 533 million records in the forum dump, Have I Been Pwned independently processed the dataset on April 4, 2021, and verified 509.5 million unique affected accounts (509,458,528), representing roughly 20% of Facebook's subscriber base.</p>
+<p>Because only 2.5 million of those records contained an email address, standard email-only breach alerts left nearly everyone in the dark. To help people answer "<strong>was my phone number in Facebook leak</strong>," Have I Been Pwned added phone-number search capability for the Facebook dataset, alongside third-party lookup services such as Have I Been Zucked?. A minor timeline discrepancy also remains in the public record: Facebook spokesperson Liz Bourgeois tweeted on April 3, 2021, that the company found and fixed the issue in August 2019—the date recorded in Have I Been Pwned's breach overview—whereas Clark's April 6 statement and the Irish DPC inquiry placed the scraping window through September 2019.</p>
 
-<p>Facebook, like most social networks, offered a contact importer: upload your address book and the service tells you which of your contacts are on Facebook so you can add them. It is a genuinely useful feature, and it works by matching a phone number to a profile.</p>
-
-<p>That matching function is the whole vulnerability. If a system will tell you which profile belongs to a phone number, then someone who submits every possible phone number gets a complete map of numbers to profiles. Attackers did not need to guess intelligently; mobile number ranges are structured and finite, and the importer accepted bulk queries.</p>
-
-<div class="callout">
-  <p><strong>This is an enumeration problem, not a hacking one.</strong> Nothing was bypassed. Every query was a legitimate, authorised use of a working feature. The failure was in the design: a lookup that is harmless for a hundred contacts is a directory when it is answered a hundred million times, and the feature had no rate limiting, cost, or abuse detection sufficient to notice the difference.</p>
-</div>
-
-<p>Facebook says it changed the feature in September 2019, after the abuse was identified. The data in the 2021 file predates that fix.</p>
-
-<h2>Why "it's only scraping" is the wrong defence</h2>
-
-<p>Meta's position was that the information was public profile data and no systems were compromised. Both halves are accurate. It still misses the point, for three reasons.</p>
-
-<p><strong>Aggregation changes the nature of the data.</strong> Your name is not secret. Your employer is not secret. Your phone number may be known to hundreds of people. A file in which all three are joined for half a billion people is a different object from any of those facts individually, and it is one nobody consented to.</p>
-
-<p><strong>The phone number is the pivot.</strong> A mobile number is the recovery mechanism for email accounts, banks and messaging apps. Tied to a verified real name, it is the raw material for SIM-swap fraud, in which an attacker persuades a mobile operator to move the number to their own SIM and then resets everything that sends codes to it.</p>
-
-<p><strong>Regulators did not accept the distinction either.</strong> Ireland's Data Protection Commission fined Meta €265 million in November 2022, not for failing to stop an intrusion, but for failing to design the feature with data protection built in. Under the GDPR, "the feature worked as intended" is not exculpatory if the intended behaviour foreseeably exposed people's data at scale.</p>
-
-<h2>The timeline</h2>
-
-<ol class="cf-timeline">
-  <li><b>Before September 2019</b>: The contact importer is abused at scale to match phone numbers to profiles.</li>
-  <li><b>September 2019</b>: Facebook says it changed the feature to prevent this use.</li>
-  <li><b>2020</b>: The resulting dataset is sold privately, including through an automated bot service.</li>
-  <li><b>3 April 2021</b>: The full file, 533 million records, 106 countries, is published free on a hacking forum.</li>
-  <li><b>April 2021</b>: Meta publishes a statement describing the data as scraped and previously reported; Have I Been Pwned loads the phone numbers.</li>
-  <li><b>November 2022</b>: The Irish Data Protection Commission fines Meta €265 million.</li>
-</ol>
-
-<h2>What it changed</h2>
-
-<p><strong>Scraping became a compliance category.</strong> Before this case, bulk collection of public profile data sat in a grey zone: uncomfortable, but not obviously anyone's regulatory problem. The Irish decision put the obligation on the platform to design against enumeration, and every major network has since added friction to contact-matching, search-by-number and profile-lookup features.</p>
-
-<p><strong>Phone numbers lost their status as a trusted identifier.</strong> The security community had been arguing against SMS as a second factor for years on interception and SIM-swap grounds. A free file of half a billion verified number-to-identity mappings made the argument concrete, and accelerated the shift to authenticator apps and passkeys.</p>
-
-<p><strong>"Not a breach" stopped being a useful public statement.</strong> It is technically meaningful and rhetorically useless: the person whose number is in the file does not care about the taxonomy. Communications teams learned, slowly, that arguing about the definition reads as evasion regardless of accuracy.</p>
-
-<h2>If your number was in it</h2>
-
-<ol class="bx-actions">
-  <li><strong>Set a port-out PIN or account lock with your mobile operator.</strong> This is the single control that most reduces SIM-swap risk, it is free, and almost nobody does it.</li>
-  <li><strong>Move two-factor authentication off SMS</strong> wherever an authenticator app, passkey or hardware key is offered, <a href="/guides/two-factor-authentication.html">the comparison in practical terms</a>.</li>
-  <li><strong>Check what your own profiles expose by default.</strong> The file was assembled from data people did not realise was queryable, <a href="/guides/social-media-privacy.html">the settings that leak most</a>.</li>
-  <li><strong>Expect messaging-app targeting.</strong> A verified number attached to a real name and employer is what makes a WhatsApp or SMS approach convincing. Treat any unexpected contact claiming to be a person you know as unverified until confirmed by another channel.</li>
-</ol>
+<h2>Practical lessons from the Facebook 533 million data leak 2021</h2>
+<h3>For engineering and security teams: design defaults beat terms of service</h3>
+<p>The <strong>Meta Irish DPC €265 million fine</strong> settled a question that software teams often treat as a gray area: when a product feature makes private user identifiers easy to enumerate at scale, legal prohibitions in a terms-of-service agreement are not a substitute for technical controls. Ireland's Data Protection Commission found that failing to prevent automated bulk enumeration of private phone numbers through <strong>Facebook contact importer scraping</strong> violated GDPR Articles 25(1) and 25(2)—Data Protection by Design and Default—even though no internal server was hacked.</p>
+<p>For defenders debating the <strong>Facebook 533 million breach vs scrape</strong> distinction, the operational takeaway is straightforward. As Meta later acknowledged in explaining its External Data Misuse (EDM) team's work, basic rate limits and data caps are only a first layer of defense. Any directory, contact-sync, or "find friends" endpoint that accepts phone numbers or emails as lookup keys must combine strict throttling with behavioral bot detection—especially to catch Android emulators or scripts imitating official mobile apps. Equally important, lookup visibility should be restricted by default rather than leaving phone-number discoverability open until users dig into settings.</p>
+<h3>For everyday users: "public" profile fields still build high-risk dossiers</h3>
+<p>The <strong>Facebook phone number scrape 2021</strong> demonstrated that attackers do not need passwords, financial records, or health data to assemble a lucrative criminal database. Because every leaked record tied a mobile number to a real name—and frequently added a birth date, gender, current and past locations, relationship status, and employer—fraudsters gained a ready-made map for SIM-swapping, SMS phishing (smishing), telemarketing spam, and social engineering.</p>
+<p>Users also learned not to wait for a platform notification when scraped data surfaces years later. Meta chose not to individually notify the 533 million affected users in April 2021, arguing that the underlying Contact Importer issue had been patched in 2019 and that people could not easily change the leaked attributes.</p>
+<h2>Concrete remediation steps if your record was exposed</h2>
+<h3>1. Check whether your phone number was in the dataset</h3>
+<p>If you are trying to answer "<strong>was my phone number in Facebook leak</strong>," standard email-only breach alerts will likely miss you. While Have I Been Pwned indexed 509.5 million unique accounts from the April 2021 dump, only 2.5 million of those records included an email address. Search your mobile number directly using Have I Been Pwned's phone-number lookup feature or third-party verification tools such as Have I Been Zucked?.</p>
+<h3>2. Lock down your mobile carrier and watch for tailored smishing</h3>
+<p>Unlike a compromised password, a leaked phone number, birth date, or employment history cannot be rotated with a single click. To block SIM-swapping crews from hijacking your mobile line, contact your wireless carrier to enable a port-out PIN and an account-transfer lock. Stay alert for unsolicited text messages or phone calls that cite your hometown, past locations, or employer to manufacture credibility, as those exact profile fields were widely exposed in the dataset.</p>
+<h3>3. Tighten Facebook privacy and account-security controls</h3>
+<p>Even though Facebook modified Contact Importer in August–September 2019, locking down your remaining discoverability settings limits future scraping. Run Facebook's Privacy Checkup tool and open the "How People Find and Contact You" menu, setting <strong>"Who can look you up using the phone number you provided"</strong> to <strong>Only Me</strong>. Avoid listing personal phone numbers publicly across social media profiles. Finally—particularly for the 2.5 million users whose email addresses appeared in the dump, or anyone who reuses credentials—both Meta and Have I Been Pwned recommend enabling two-factor authentication (2FA) and using a password manager to maintain strong, unique passwords across every account.</p>

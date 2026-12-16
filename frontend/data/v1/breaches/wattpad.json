@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -55,13 +55,13 @@
         "The reported exposed data includes Bios, Dates of birth, Email addresses, Genders, Geographic locations, IP addresses, Names, Passwords, Social media profiles, User website URLs, Usernames."
       ],
       "editorial": [
-        "The passwords were bcrypt hashes, which is the right answer and means the credential risk here is comparatively low. The exposure that matters is everything else, and it is unusually personal for a breach of this size. Wattpad is a writing community with a young user base, and the file includes bios, dates of birth, genders, geographic locations and links to users' other social profiles.",
-        "A bio is freely written text in which people describe themselves, often, at that age, more candidly than they would on any form. Combined with a date of birth and a location, it produces a record that identifies a person who was a minor at the time and says something about who they were.",
-        "That kind of data does not age out of being sensitive; it just stops being accurate. Anyone who wrote on the platform as a teenager and has since built a separate adult identity should check whether the linked social profiles in this file still connect the two.",
-        "The field list includes IP addresses and user website URLs alongside the profile fields, and that extends the linkage beyond the platform. A personal website or a link to another social profile is exactly what a writer adds to be found by readers.",
-        "In a breach it becomes a map from a pen name to the rest of someone's online life, and IP addresses can place that person in a city or a household network at the time they were writing. For parents, the record is a useful prompt for a conversation rather than a password reset.",
-        "Young writers often reuse the same handle across fan communities, games and social apps, and a username that appeared in this file alongside a birth date and location is easy to search.",
-        "Checking where that handle is still in use, and whether any of those accounts link back to a real name or school, is a more meaningful step than changing a password that bcrypt already protected well."
+        "In late June 2020, social storytelling and fanfiction platform Wattpad (wattpad.com) suffered one of the largest consumer data breaches of the year, exposing 268,765,495 unique user accounts. Following a brief private sale period, the full SQL database was posted free on RaidForums in mid-July 2020 and indexed by Have I Been Pwned (HIBP) on July 19, 2020 with a breach date of June 29, 2020.",
+        "Exposed data classes spanned 11 profile fields: full names, usernames, email addresses, dates of birth, genders, geographic locations, IP addresses (primarily for pre-2017 accounts), profile bios, personal website URLs, linked third-party social media profiles, and passwords. Wattpad confirmed that user stories, private messages, phone numbers, and third-party Paid Stories payment data were not compromised.",
+        "Wattpad has never disclosed the exact technical vulnerability that allowed intruders to extract its massive user database on June 29, 2020, stating only that external security consultants were retained to investigate and remediate the incident. Technically, Wattpad protected passwords strongly relative to many peers by storing credentials using bcrypt hashes (layered/salted with SHA-256), meaning strong passwords remained highly resistant to offline cracking.",
+        "However, because Wattpad serves a predominantly young-adult and teen community whose candid bios, birth dates, locations, and linked Instagram or Twitter handles were stored together, the breach created persistent OSINT and doxxing risks connecting teenage pen names to adult identities.",
+        "In early July 2020, threat intelligence firms spotted the 270-million-record archive offered for private sale for more than $100,000, with some underground chatter linking the listing to ShinyHunters, although ShinyHunters publicly denied conducting the breach directly. By July 14, 2020, the full archive was leaked free of charge on RaidForums, shifting the motive from private brokerage to underground forum clout and mass distribution.",
+        "Wattpad responded transparently compared with many platforms, publishing an official security incident statement and FAQ in July 2020, engaging external forensic investigators, and forcing precautionary password resets for active users. HIBP's July 19, 2020 indexing under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/Wattpad) gave hundreds of millions of current and former users a direct lookup tool to assess old profile exposure.",
+        "Years later, the dataset remains widely mirrored in OSINT lookups, prompting security guidance for former teen users to audit whether legacy Wattpad handles and bios still bridge to adult social profiles, lock down linked accounts with MFA, and replace any weak passwords that may have been reused across external services."
       ]
     },
     "check_targets": [

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trello Data Breach: 15M Email Addresses Listed | MyRecon</title>
+  <meta name="description" content="HIBP records the Trello breach on 16 January 2024 and lists 15,111,945 email addresses. Reported data includes email addresses, names, usernames.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/breaches/trello.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Trello Data Breach">
+  <meta property="og:description" content="HIBP records the Trello breach on 16 January 2024 and lists 15,111,945 email addresses. Reported data includes email addresses, names, usernames.">
+  <meta property="og:url" content="https://www.myrecon.xyz/breaches/trello.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Trello Data Breach">
+  <meta name="twitter:description" content="HIBP records the Trello breach on 16 January 2024 and lists 15,111,945 email addresses. Reported data includes email addresses, names, usernames.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/breaches.css?v=1a8ae53d15">
+  <link rel="stylesheet" href="/assets/css/breach-story.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Trello Data Breach: 15,111,945 email addresses listed","description":"HIBP records the Trello breach on 16 January 2024 and lists 15,111,945 email addresses. Reported data includes email addresses, names, usernames.","citation":{"@type":"CreativeWork","name":"Trello entry in Have I Been Pwned","url":"https://haveibeenpwned.com/Breach/Trello"},"author":{"@type":"Organization","name":"MyRecon","url":"https://www.myrecon.xyz/about.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"mainEntityOfPage":"https://www.myrecon.xyz/breaches/trello.html","image":"https://logos.haveibeenpwned.com/Trello.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"The Breach Files","item":"https://www.myrecon.xyz/breaches/"},{"@type":"ListItem","position":3,"name":"Trello","item":"https://www.myrecon.xyz/breaches/trello.html"}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="MyRecon: The Breach Files" href="https://www.myrecon.xyz/breaches/feed.xml">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+<link rel="stylesheet" href="/assets/css/story-experience.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <article class="article breach-article">
+      <nav class="breadcrumb bx-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/breaches/">The Breach Files</a> <span aria-hidden="true">/</span> <span aria-current="page">Trello</span>
+      </nav>
+
+      <header class="bx-head">
+
+        <div>
+          <span class="kicker">2024 · Data breach</span>
+          <h1>Trello</h1>
+
+          <p class="meta">Incident date in HIBP <time datetime="2024-01-16">16 January 2024</time> · Added to HIBP <time datetime="2024-01-22">22 January 2024</time> · trello.com</p>
+        </div>
+      </header><section class="story-feature" aria-label="Breach briefing"><div class="story-opening"><span class="story-eyebrow">THE HUMAN IMPACT</span><h2 id="behind-the-reported-breach">Behind the reported breach</h2><p>In January 2024, data was scraped from Trello and posted for sale on a popular hacking forum .</p><a class="story-jump" href="#story">Follow the story <span aria-hidden="true">↓</span></a></div><figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure></section>
+
+      <div class="bx-stats">
+        <div class="bx-stat"><b>15,111,945</b><span>Email addresses in HIBP</span></div>
+        <div class="bx-stat sev-serious"><b>50/100</b><span>Serious severity</span></div>
+        <div class="bx-stat"><b>3</b><span>Types of data</span></div>
+        <div class="bx-stat"><b>Verified</b><span>By HIBP</span></div>
+      </div>
+
+      <p class="lead">HIBP records the Trello breach on 16 January 2024 and lists 15,111,945 email addresses. Reported data includes email addresses, names, usernames.</p>
+
+      <!-- Above the fold on purpose. Someone arriving from "was my email in
+           the X breach" wants the answer, not a link to it further down. -->
+      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">What happened</a><a href="#how">How</a><a href="#motive">Why</a><a href="#outcome">What happened next</a><a href="#bxEmail">Were you part of it?</a></nav>
+      <!-- Sensitive entries (HIBP IsSensitive: adult sites, political
+           correspondence, health-adjacent data) get no lookup. A form that
+           answers for any typed address would tell a stranger whether someone
+           was on, say, an adult site. HIBP shows these only to a verified owner. -->
+      <form class="bx-check" data-breach-check data-targets="[{&quot;name&quot;:&quot;Trello&quot;,&quot;breach_date&quot;:&quot;2024-01-16&quot;}]">
+        <h2 id="was-your-email-in-this-breach">Was your email in this breach?</h2>
+        <label for="bxEmail">Check your email for Trello</label>
+        <div class="bx-check-row">
+          <input id="bxEmail" type="email" disabled inputmode="email" autocomplete="email"
+                 placeholder="you@example.com" required aria-describedby="bxEmailNote">
+          <button class="btn btn-sm" type="submit" disabled>Check my address</button>
+        </div>
+        <p class="bx-check-note" id="bxEmailNote">Only a result for this incident is shown. On submission, your email is sent through MyRecon to XposedOrNot for a breach lookup. MyRecon does not save this check to your history. Provider coverage can be incomplete.</p>
+        <p class="bx-check-result" role="status" aria-live="polite" hidden></p>
+        <noscript><p>Enable JavaScript to check your email here.</p></noscript>
+      </form>
+
+      <section class="bx-tale" data-story-timeline aria-label="The story of the Trello breach">
+        <span class="bx-byline">The story, in plain words</span>
+<h2 id="story">What happened</h2>
+<h3>Incident overview</h3>
+<p>In January 2024, project-management platform Trello (trello.com), owned by Atlassian, became the center of a major data exposure often searched online as the trello data breach 15 million incident. For readers asking trello breach what happened, the short answer is that a threat actor compiled and advertised a database of more than 15 million Trello user records on a hacking forum rather than breaking into Atlassian's internal servers. On January 16, 2024, an actor operating under the alias "emo" posted the compilation for sale on BreachForums, offering a sample matching the string "cheko" to prove the dataset was genuine. DataBreach.com separately logged the underlying attack date as January 15, 2024.</p>
+<p>Parent company Atlassian investigated the claims and published a community update titled "Setting the record straight about Trello user profile data" on January 23, 2024. The company stated that its exhaustive investigation found no evidence of unauthorized access to Trello's systems or private databases. Six months later, on July 16, 2024, the same threat actor dumped the entire dataset openly on the Breached hacking forum for eight site credits, worth roughly $2.32, turning a limited forum sale into a widely circulating public leak. Atlassian updated its community notice on July 18, 2024, reiterating that the released records came from January's API misuse and contained only public profile details paired with external email lists.</p>
+<h3>Scale and Have I Been Pwned record context</h3>
+<p>The scale of the atlassian trello 15.1 million profiles compilation varies slightly across breach trackers depending on how duplicate lines and incomplete rows are counted. The original forum advertisement reported by Help Net Security and BleepingComputer contained 15,115,516 unique lines. On January 22, 2024, breach-notification service Have I Been Pwned (HIBP) verified and indexed the dataset under a January 2024 breach date, recording 15,111,945 unique email addresses (listed on the site as 15.1 million affected addresses). A separate analysis by DataBreach.com counted 15,182,079 total rows, comprising about 15,182,076 email addresses, 15,182,069 usernames, and 15,181,597 full names.</p>
+<p>For anyone wondering was my email in trello leak, both Have I Been Pwned and DataBreach.com allow users to search their email addresses directly to see if they appear in the dump. HIBP creator Troy Hunt noted that while observers can debate whether a scraping compilation qualifies as a traditional breach, the practical fallout is real. Hunt found his own address in the dataset and pointed out that although his email and name were already publicly linked on his blog, other users face unintentional doxing when an email address is tied to a Trello username and real name.</p>
+<h3>Exposed data categories</h3>
+<p>According to HIBP, DataBreach.com, and Atlassian, the leaked records consist of three primary data categories: email addresses, full names, and Trello usernames, along with associated public profile metadata. Notably, the dataset did not include passwords, private Trello board contents, or payment details.</p>
+<p>Even without passwords, the combination of fields created a clear privacy gap. Usernames and display names were already visible on public Trello profiles, but email addresses were not. By merging private email addresses with public profile identities, the compilation gave attackers a ready-made target list for spear-phishing emails impersonating Atlassian or Trello notifications, doxing, and credential-stuffing attacks against accounts that reused passwords from earlier breaches without two-factor authentication.</p>
+<figure class="bx-tl"><svg viewBox="0 0 760 210" role="img" aria-label="Timeline: 16 January 2024: 15.1M Trello profiles listed for sale · 22 January 2024: 15.11M unique emails added to HIBP · 23 January 2024: Atlassian updates unauthenticated API" xmlns="http://www.w3.org/2000/svg"><line x1="74" y1="104" x2="686" y2="104" class="bx-tl-line"/><g><circle cx="74" cy="104" r="7" class="bx-tl-dot"/><text x="74" y="84" text-anchor="middle" class="bx-tl-date">16 January 2024</text><text x="74" y="30" text-anchor="middle" class="bx-tl-label">15.1M Trello</text><text x="74" y="47" text-anchor="middle" class="bx-tl-label">profiles listed</text><text x="74" y="64" text-anchor="middle" class="bx-tl-label">for sale</text></g><g><circle cx="380" cy="104" r="7" class="bx-tl-dot"/><text x="380" y="136" text-anchor="middle" class="bx-tl-date">22 January 2024</text><text x="380" y="156" text-anchor="middle" class="bx-tl-label">15.11M unique</text><text x="380" y="173" text-anchor="middle" class="bx-tl-label">emails added to</text><text x="380" y="190" text-anchor="middle" class="bx-tl-label">HIBP</text></g><g><circle cx="686" cy="104" r="7" class="bx-tl-dot"/><text x="686" y="84" text-anchor="middle" class="bx-tl-date">23 January 2024</text><text x="686" y="30" text-anchor="middle" class="bx-tl-label">Atlassian</text><text x="686" y="47" text-anchor="middle" class="bx-tl-label">updates</text><text x="686" y="64" text-anchor="middle" class="bx-tl-label">unauthenticated</text></g></svg><ol class="bx-tl-list"><li><b>16 January 2024</b> 15.1M Trello profiles listed for sale</li><li><b>22 January 2024</b> 15.11M unique emails added to HIBP</li><li><b>23 January 2024</b> Atlassian updates unauthenticated API</li></ol><figcaption>Timeline in date order; the spacing is not to scale. Dates come from the sources listed below.</figcaption></figure><h2 id="how">How it happened</h2>
+<h3>Technical entry point and scraping mechanism</h3>
+<p>The trello api scraping 2024 incident did not involve malware, an infostealer, or an intrusion into Trello's back-end infrastructure. Instead, the threat actor exploited an unauthenticated, publicly accessible Trello REST API endpoint. At the time, that endpoint allowed anyone on the internet to query a user's public Trello profile by submitting an email address, without logging in or providing authentication credentials.</p>
+<p>To build the database, "emo" gathered a massive pre-existing list of roughly 500 million email addresses compiled from older, unrelated data breaches in public circulation. In comments to BleepingComputer, the actor explained that they initially planned to feed only emails from specific "com" breach databases (such as OGU, RF, and Breached) into the endpoint, before deciding to keep running addresses until they got bored. Whenever a submitted email matched a registered Trello account, the API returned the user's public profile fields, including their username and full name. By automating these lookups at scale, the actor linked private email addresses to 15.1 million public Trello profiles.</p>
+<h3>Design tradeoff and API remediation</h3>
+<p>Atlassian explained that the API endpoint existed to support a core product feature: letting Trello users invite members or guests to public boards by entering an email address. Leaving that lookup open to unauthenticated requests, however, turned an email-invitation convenience into a bulk enumeration vector.</p>
+<p>Following the January 2024 disclosure, Atlassian modified the REST API so that unauthenticated users and external services can no longer request another user's public profile information by email address. Authenticated users can still query public profile details through the API so the "invite to a public board by email" feature continues to function. Atlassian also advised users to review their public profile fields at trello.com/you, use strong unique passwords, and enable two-factor authentication.</p>
+<h3>Confirmed unknowns</h3>
+<p>Several key details about the incident remain unconfirmed or undisclosed in the public record:</p>
+<ul>
+<li><strong>Threat actor identity:</strong> While the seller operated on BreachForums under the handle "emo," the person's real-world identity and whether they acted alone or as part of a larger group remain unknown.</li>
+<li><strong>Abuse window and exact scraping dates:</strong> Atlassian did not disclose when the automated scraping began or how long the unauthenticated email-lookup behavior was abused before the January 16, 2024 forum listing. Trello users on Atlassian's community forum also asked for the exact date of the scraping and whether closed or free-trial accounts were included, questions that were not answered in the company's public post.</li>
+<li><strong>Other potential scrapers:</strong> Because the unauthenticated REST API endpoint was publicly reachable prior to January 2024, it is unknown how many other actors or scrapers may have enumerated the same endpoint before Atlassian required authentication.</li>
+<li><strong>Scope of "other account info":</strong> The original seller claimed the dump contained "emails, usernames, full names and other account info," and Help Net Security asked Atlassian what additional fields might have been scraped. Atlassian maintained that only publicly available profile information was returned, without publishing a full field-by-field inventory.</li>
+</ul>
+
+<h2 id="motive">Why it happened</h2>
+<h3>Attacker motive and forum economics</h3>
+<p>Unlike ransomware attacks or corporate extortion schemes, the trello api scraping 2024 incident was not an attempt to hold Atlassian hostage for a payout. The threat actor operating on BreachForums under the alias "emo" never claimed to have broken into Trello's internal servers or demanded money from the company. Instead, the January 16, 2024 listing of the atlassian trello 15.1 million profiles compilation appears to have been driven by hacking-forum reputation and low-cost resale.</p>
+<p>Six months after first advertising the database, "emo" dumped the entire dataset openly on the Breached hacking forum on July 16, 2024, for just eight site credits, worth roughly $2.32. That nominal price point made the compilation accessible to almost anyone on the forum rather than restricting it to a single high-paying buyer.</p>
+<h3>Data enrichment and downstream abuse</h3>
+<p>Even without passwords or payment card numbers, the scraped dataset had practical value in the cybercrime economy. By feeding roughly 500 million email addresses from older, unrelated data breaches into Trello's unauthenticated REST API, "emo" turned raw email lists into verified, enriched user profiles. Every match confirmed that an email belonged to an active Trello user and attached a real name and username to that address.</p>
+<p>As the threat actor noted in the forum post itself, the resulting database could be used for doxxing and for linking private email addresses to people's online identities and aliases. Security analysts and breach trackers also warned of two immediate follow-on threats: targeted spear-phishing and credential-stuffing attacks. Attackers who know a target's email, full name, and Trello username can craft convincing phishing emails disguised as Atlassian workspace alerts or board invitations to steal passwords or verification codes. Meanwhile, users who reused a password from an older breach on a Trello account without two-factor authentication faced the risk of account takeover through password brute-forcing.</p>
+<h3>Unconfirmed motives and open questions</h3>
+<p>While the forum pricing points away from corporate extortion, the full motivation behind the initial January 2024 sale remains only partly documented. The real-world identity of "emo" is unknown, and it is unconfirmed whether the actor operated alone or as part of a larger group. How much money, if any, the seller earned from private buyers between January and July 2024 is also unconfirmed in the public record.</p>
+<h2 id="outcome">What happened next</h2>
+<h3>Discovery and disclosure timeline</h3>
+<p>The public timeline of the trello data breach 15 million incident unfolded in two distinct waves across 2024. DataBreach.com logged the underlying attack date as January 15, 2024, and by January 16, 2024, "emo" had advertised the 15,115,516-line compilation on a hacking forum alongside a sample matching "cheko". Security researcher H4ckManac flagged the listing on social media, drawing wider attention to the claim.</p>
+<p>On January 22, 2024, Have I Been Pwned (HIBP) verified and indexed 15,111,945 unique email addresses from the dump, giving people searching trello breach what happened and was my email in trello leak a direct way to check their exposure. HIBP creator Troy Hunt noted that even though the data came from scraping rather than a server intrusion, the impact on users who were unintentionally doxed was real.</p>
+<p>On January 23, 2024, BleepingComputer and Help Net Security reported on the sale and the API mechanism behind it, while Atlassian published its community update, "Setting the record straight about Trello user profile data," confirming no unauthorized access had occurred. Six months later, on July 16, 2024, "emo" released the full dataset on Breached for eight credits. Atlassian updated its community post on July 18, 2024, to reiterate that the leaked data originated from January's API misuse. DataBreach.com later added the 15,182,079-row archive to its search index on January 3, 2025.</p>
+<h3>Containment and API remediation</h3>
+<p>To stop further enumeration, Atlassian updated the Trello REST API in January 2024 so that unauthenticated users and external services can no longer query another user's public profile information by email address. Authenticated users can still request public profile details through the API so that Trello's "invite to a public board by email" feature continues to work, and Atlassian pledged to keep monitoring API traffic.</p>
+<p>In its public guidance, Atlassian told users no mandatory account action was needed, while advising them to review their public profile settings, use strong unique passwords, and turn on two-factor authentication.</p>
+<h3>User backlash, legal fallout, and current status</h3>
+<p>Atlassian's communication strategy drew sharp criticism on its own community forum. One user reported learning about the exposure only through a dark web alert from Equifax, criticizing Atlassian for posting an update viewed roughly 9,000 times (0.06% of 15 million users) instead of emailing affected customers directly. Another user asked for the exact breach date, whether closed or free-trial accounts were included, and what fields were exposed, questions that remained unanswered before the forum thread was closed.</p>
+<p>As for regulatory or legal fallout, the available sources do not report any government fines, regulatory enforcement actions, or class-action lawsuits tied to the incident. Because the dataset was dumped openly in July 2024, it remains in wide circulation, and security researchers have observed it being used in active phishing campaigns against Trello users. Today, users can check their email addresses on Have I Been Pwned or DataBreach.com, enable two-factor authentication, and treat unsolicited Trello or Atlassian emails with caution.</p>
+
+<h2 id="for-you">What it means for you</h2>
+<h3>Practical steps to protect your Trello account</h3>
+<p>For users looking up the trello data breach 15 million incident, the most reassuring detail is what stayed off the dark web: the leaked dataset contains email addresses, full names, and Trello usernames, with no passwords, payment details, or private board contents included. Even so, the exposure of the atlassian trello 15.1 million profiles list creates real account-security and privacy risks that warrant a few quick precautions.</p>
+<ul>
+<li><strong>Turn on two-factor authentication (2FA):</strong> Enable 2FA on your Trello account and on any other service where you use the same email address or password. Because the trello api scraping 2024 compilation was built by feeding email addresses from older data breaches into Trello's API, attackers can run password brute-force or credential-stuffing attacks against accounts that lack 2FA.</li>
+<li><strong>Replace any reused passwords:</strong> Set a strong, unique password for Trello that mixes letters, numbers, and special characters, and consider using a password manager such as Bitwarden, LastPass, or 1Password to generate and store separate credentials for every site. If you reused your Trello password elsewhere, change it on every account where that combination appears.</li>
+<li><strong>Audit your public profile and board visibility:</strong> Log into Trello and visit trello.com/you to see what information appears on your public profile, then remove or adjust any details you do not want tied to your name. While private boards were not exposed in this scrape, Trello has previously been the source of accidental leaks when users left boards set to public, so reviewing your workspace visibility settings is a worthwhile habit.</li>
+</ul>
+<h3>How to verify exposure safely</h3>
+<p>If you are wondering was my email in trello leak, you do not need to hunt down the raw forum dump or risk downloading malicious files to find out. Two established breach-tracking services allow you to check your status safely from a browser.</p>
+<p>You can enter the email address linked to your Trello account on Have I Been Pwned (haveibeenpwned.com), which verified and indexed 15,111,945 unique email addresses from the dataset on January 22, 2024. You can also search your email address on DataBreach.com to see if it appears in this compilation or related leaks.</p>
+<p>A positive match means your email address, full name, and Trello username were linked together in the scraped database. That does not mean someone broke into your private boards, since no board content or passwords were taken. It does mean anyone holding the dataset can connect your private email address to your public Trello identity. If you have specific questions about trello breach what happened on your own workspace or closed accounts, Atlassian directs users to contact the Trello Support team.</p>
+<h3>Common post-breach traps to avoid</h3>
+<p>Because the full dataset was published openly on a hacking forum in July 2024 rather than sold exclusively to a single buyer, it is in wide circulation. Security researchers have already observed the leaked records being used in active phishing campaigns against Trello users. Knowing what traps to watch for will help you avoid the main follow-on dangers:</p>
+<ul>
+<li><strong>Spoofed Trello or Atlassian security alerts:</strong> The biggest risk after this leak is targeted spear-phishing. An attacker who already knows your email address, real name, and Trello username can send convincing messages pretending to come from Trello or Atlassian, urging you to log in, reset a password, verify your account, or enter a verification code.</li>
+<li><strong>Clicking login links inside unexpected emails:</strong> Never follow login or password-reset links from unsolicited emails mentioning Trello, Atlassian workspace notifications, or project-board invitations. Always inspect the sender's address and navigate directly to trello.com in your browser to check whether a notice is real.</li>
+<li><strong>Lowered guard around follow-up scams and doxing:</strong> Beyond phishing, the scraped file links private email addresses to public usernames and online aliases, which threat actors can exploit for doxing or follow-up social-engineering scams. Treat unexpected messages that reference your Trello handle or full name with skepticism, especially if they ask for credentials, one-time codes, or sensitive personal details.</li>
+</ul>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+  <li><a href="https://haveibeenpwned.com/Breach/Trello" target="_blank" rel="noopener">Have I Been Pwned: Trello Breach Record</a>. Supports: 15,111,945 unique email addresses, January 16, 2024 date, January 22, 2024 added date, email/name/username fields, and API enumeration mechanics. Read 16 December 2026.</li>
+  <li><a href="https://community.atlassian.com/forums/discussion/2587253/setting-the-record-straight-about-trello-user-profile-data" target="_blank" rel="noopener">Atlassian Community: Setting the record straight about Trello user profile data</a>. Supports: Atlassian statement confirming no unauthorized database intrusion and API access restriction update. Read 16 December 2026.</li>
+  <li><a href="https://www.helpnetsecurity.com/2024/01/23/trello-users-data-scraped/" target="_blank" rel="noopener">Help Net Security: 15 million Trello users' data scraped and leaked</a>. Supports: REST API email enumeration mechanics, 500M input email list, and spear-phishing risk assessment. Read 16 December 2026.</li>
+  <li><a href="https://www.scworld.com/brief/over-15m-trello-customer-profiles-exposed" target="_blank" rel="noopener">SC Media: Over 15M Trello customer profiles exposed</a>. Supports: Corroboration of BreachForums sale, public profile fields, and Atlassian remediation. Read 16 December 2026.</li>
+  <li><a href="https://databreach.com/breach/trello.com-2024" target="_blank" rel="noopener">DataBreach.com: Trello (trello.com) 2024 Scrape</a>. Supports: Independent tracking of January 2024 forum listing by emo and HIBP verification. Read 16 December 2026.</li>
+</ul>
+      </section>
+      <section class="bx-editorial">
+        <span class="bx-byline">MyRecon's take</span>
+<p>In January 2024, project-management platform Trello, owned by Atlassian, became the subject of a 15-million-user data compilation posted for sale on BreachForums. On January 22, 2024, Have I Been Pwned (HIBP) verified and indexed 15,111,945 unique email addresses from the listing with an incident date of January 16, 2024. Exposed data classes consisted of email addresses, full names, and Trello usernames (plus public profile metadata), while passwords, private board contents, and payment details were not present.</p>
+
+<p>Crucially, Trello's internal servers were not breached or compromised by an intrusion. Instead, the dataset was assembled through mass API enumeration and scraping. Trello exposed an unauthenticated public REST API endpoint that allowed callers to query public user profile information by supplying an email address or identifier. A threat actor fed roughly 500 million email addresses drawn from older, unrelated data breaches into that endpoint; whenever an address matched a registered Trello account, the API returned the user's public profile fields (username and full name), allowing the actor to map private email addresses to public Trello profiles at scale.</p>
+
+<p>The threat actor operating on BreachForums under the alias "emo" advertised the 15.1-million-record compilation on January 16, 2024 for a nominal forum credit price (around eight forum credits, roughly a few dollars), driven by forum reputation and minor resale rather than corporate ransomware extortion. By tying email addresses to specific workspace usernames and full names, the compilation created heightened spear-phishing and social-engineering exposure for teams and individual users.</p>
+
+<p>Parent company Atlassian published a community update titled "Setting the record straight about Trello user profile data," confirming that no unauthorized access to Trello's private databases had occurred and that only publicly accessible profile fields were returned. Nevertheless, Atlassian swiftly modified the unauthenticated REST API endpoint so unauthenticated callers could no longer query public user profiles by email address, closing the enumeration vector. Have I Been Pwned indexed all 15,111,945 unique emails under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/Trello) on January 22, 2024. Security analysts advised Trello users to watch for spear-phishing impersonating Atlassian workspace notifications or project-board invitations, verify that any password used on Trello is unique and backed by two-factor authentication, and audit public profile visibility settings.</p>
+      </section>
+
+      <h2 id="record">The record in Have I Been Pwned</h2>
+      <div class="bx-source">
+        <p>In January 2024, data was scraped from Trello and posted for sale on a popular hacking forum . Containing over 15M email addresses, names and usernames, the data was obtained by enumerating a publicly accessible resource using email addresses from previous breach corpuses. Trello advised that no unauthorised access had occurred.</p>
+        <p class="bx-credit">Breach description from the <a href="https://haveibeenpwned.com/Breach/Trello" target="_blank" rel="noopener">Have I Been Pwned record for Trello</a>, used under a <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 licence</a>.</p>
+      </div>
+
+
+      <h2 id="what-was-exposed-and-why-it-matters">What was exposed, and why it matters</h2>
+      <div class="story-exposure">
+        <details><summary>Email addresses<span aria-hidden="true">+</span></summary><p>An exposed address may be used in phishing attempts. Treat unexpected messages with caution.</p></details>
+        <details><summary>Names<span aria-hidden="true">+</span></summary><p>Turns an anonymous address into an identified person, which is what makes targeted phishing possible.</p></details>
+        <details><summary>Usernames<span aria-hidden="true">+</span></summary><p>A matching handle can be a lead to other profiles, but does not prove shared ownership.</p></details>
+      </div>
+
+      <h2 id="what-to-do-if-you-were-in-it">What to do if you were in it</h2>
+      <fieldset class="story-checklist"><legend>Your next steps</legend><p>Tick off the actions you have taken. Progress lasts while this page is open.</p>
+        <label><input type="checkbox"><span>Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly.</span></label>
+      <output aria-live="polite">0 actions completed</output></fieldset>
+
+      <!-- AdSense "low value content" (5th notice, 2026-11-17): a 60-page
+           archive that repeats the same promo blocks and a templated FAQ
+           (which only restated the stats bar) reads as scaled content. The
+           page-specific record carries the article now; the two offers are
+           one line each, and the FAQ is gone. Do not reintroduce shared
+           paragraphs here: tests/editorial-quality checks the overlap. -->
+      <p class="bx-check-note">Do not know where all your old accounts are? <a href="/contact.html#report">Ask about a personal report</a> (paid, only for identifiers you own). For alerts on the next breach, <a href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dbreach_page%26utm_campaign%3Dbreach_alerts" target="_blank" rel="noopener">MyRecon for Android</a> checks daily.</p>
+
+      <h2 id="read-next">Read next</h2>
+      <ul class="bx-related">
+        <li><a href="/guides/how-to-spot-phishing.html">How to spot the phishing that follows a breach</a></li>
+        <li><a href="/guides/how-data-brokers-work.html">How data brokers turn a leak into a profile</a></li>
+        <li><a href="/guides/username-osint-search.html">What a single username reveals across platforms</a></li>
+        <li><a href="/guides/check-email-data-breach.html">How to check whether your email is in a breach</a></li>
+      </ul>
+
+
+      <h2 id="also-in-the-archive">Also in the archive</h2>
+      <ul class="bx-related"><li><a href="/breaches/hathway.html">Hathway</a>: 4,670,080 email addresses listed</li><li><a href="/breaches/bloomstoday.html">Blooms Today</a>: 3,184,010 email addresses listed</li><li><a href="/breaches/playcybergames.html">PlayCyberGames</a>: 3,681,753 email addresses listed</li></ul>
+      <p class="bx-crumb" style="margin-top:18px"><a href="/breaches/case-files/">Case Files: how the landmark breaches actually happened →</a></p>
+
+
+      <p class="bx-method">Description quoted from Have I Been Pwned (CC BY 4.0). Severity and advice are computed from the record; "MyRecon's take" is editorial opinion. The HIBP catalogue date does not establish when the data first became public. <a href="/breaches/#method">How these pages are made</a>.</p>
+
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/breaches/">← All breaches</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/env.js?v=10" defer></script>
+  <script src="/assets/js/config.js?v=78156bad7a" defer></script>
+  <script src="/assets/js/breach-check.js?v=fb9bb3c072" defer></script>
+  <script src="/assets/js/consent.js?v=10" defer></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+<script src="/assets/js/article-story.js" defer></script>
+</body>
+</html>

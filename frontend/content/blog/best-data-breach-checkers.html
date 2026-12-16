@@ -5,105 +5,119 @@
   "description": "Compare free email breach checks with no sign-up, ongoing breach alerts, and password manager warnings. Find what to use and what each result means.",
   "category": "Breach checks",
   "datePublished": "2026-11-15",
-  "dateModified": "2026-12-04",
-  "editorial_review": "2026-11-22",
-  "keywords": ["best data breach checker", "email breach alerts", "data leak monitoring app", "password breach monitoring", "personal account breach alerts"],
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "best free data breach checkers",
+    "check if email was in a data breach",
+    "Have I Been Pwned alternatives",
+    "free password breach checker",
+    "data breach alert tools",
+    "best data breach checker",
+    "email breach alerts",
+    "data leak monitoring app",
+    "password breach monitoring",
+    "personal account breach alerts"
+  ],
+  "editorial_review": "2026-12-16",
   "faq": [
-    {"question": "Can I check my email for a data breach without signing up?", "answer": "Yes. Have I Been Pwned and MyRecon offer free one-time checks for an email you control. Ongoing alerts require separate setup, and Have I Been Pwned requires verification to show sensitive breaches."},
-    {"question": "Which consumer apps monitor for stolen passwords?", "answer": "Google Password Manager and Apple Passwords check saved passwords for known compromises. 1Password Watchtower checks items already in your vault. For a single password, use a trusted checker such as Have I Been Pwned's Pwned Passwords."},
-    {"question": "Which services send email alerts about new data breaches?", "answer": "Have I Been Pwned, Mozilla Monitor and XposedOrNot offer free email breach alerts. Mozilla Monitor supports up to 20 addresses per account. MyRecon's Android app has separate catalogue alerts and opt-in monitoring for watched email addresses."},
-    {"question": "Can a breach alert tell me if a social account was taken over?", "answer": "A breach alert reports known exposure. For signs of account takeover, open the social platform directly, review recent sessions and sign-in alerts, and use its recovery controls if activity looks unfamiliar."},
-    {"question": "Why do two breach checkers show different results?", "answer": "Providers index different records, add them at different times and can restrict which results appear publicly. Treat an outage or rate limit as incomplete evidence. A completed no-match result covers only the sources that answered."}
+    {
+      "question": "Are Have I Been Pwned alternatives safe to use with my real email address?",
+      "answer": "Yes, provided you verify how each service handles queries. XposedOrNot processes email and domain lookups in memory without logging identifiable searches or associating them with IP addresses beyond transient, auto-purged security logs, and it supports Tor Browser access. Mozilla Monitor retains only your monitored email addresses, potential breach matches, and marked resolution steps, and you can delete your free Monitor account and all stored data anytime from Monitor Settings."
+    },
+    {
+      "question": "Why did my email appear in a breach after I already changed my password?",
+      "answer": "Breach checkers record historical exposure rather than live password status. HIBP treats an email's presence in a breach as an immutable historic fact that remains visible even after you rotate the password. To remove your address from public lookups, you must use HIBP's opt-out feature or XposedOrNot's Privacy Shield."
+    },
+    {
+      "question": "What is the difference between a compromised website and a vulnerable password?",
+      "answer": "In 1Password Watchtower, a Compromised website alert means the site itself experienced a reported breach and you have not changed your saved password since that incident. A Vulnerable password alert means the password string itself has surfaced in a public breach somewhere—even if attackers have not tied it to your account—and should still be replaced."
+    }
   ]
 }
 -->
-<p class="lead">For a one-time email breach check, use <a href="https://haveibeenpwned.com/">Have I Been Pwned</a> or MyRecon without creating an account. For future email alerts, set up verified notifications with Have I Been Pwned or sign in to <a href="https://support.mozilla.org/en-US/kb/mozilla-monitor-faq">Mozilla Monitor</a>. For warnings tied to your saved logins, start with your password manager.</p>
-<p><a class="btn" href="/reverse-email-lookup.html">Check for email breaches</a> <a href="#breach-checkers-compared">Compare the breach checkers</a></p>
-
-<div class="callout"><p>MyRecon publishes this guide and makes one of the products below. We compared the purpose of each check, the data it uses and the action each alert supports. We reviewed provider documentation on 22 November 2026 and checked MyRecon's web password flow with a synthetic browser fixture. <a href="https://github.com/4ryanwalia/Myrecon/blob/c18232c12de50fee1c49e3e3415defd8e52725f8/frontend/tests/password-exposure-browser.test.cjs">Browser check and test input</a></p></div>
-
-<h2 id="what-a-breach-checker-can-and-cannot-tell-you">Choose the alert you need</h2>
+<p class="lead">Choosing among the <strong>best free data breach checkers</strong> comes down to separating two distinct questions: whether an email address appears in a known incident, and whether a specific password has surfaced in public leaks. For cybersecurity practitioners and OSINT investigators, no single database captures every exposure, so understanding how each tool sources, hashes, and restricts its data matters as much as the lookup itself.</p>
+<h2>How Email and Password Breach Checkers Differ</h2>
+<p>Email-based checkers index records from disclosed incidents—typically where software weaknesses or insufficient access controls exposed user data—so you can <strong>check if email was in a data breach</strong>. Password-only checkers, by contrast, compare a password's cryptographic hash against billions of leaked credentials without tying that secret to an identity or email address.</p>
+<p>Even the largest repositories carry a structural blind spot: many breaches never result in a public data release or go undetected altogether. An email address that returns zero hits may simply belong to an unreported incident, or to a record that was retired or opted out.</p>
+<h3>Pastes, Malware Logs, and Infostealers</h3>
+<p>Beyond traditional database dumps, breach checkers increasingly index two faster-moving sources of exposure:</p>
 <ul>
-  <li><strong>Email found in a breach.</strong> A provider found that address in an indexed breach. Open the affected service directly and check its notice for the exposure date and data types.</li>
-  <li><strong>Saved password compromised.</strong> The password manager can point you to a saved login to update. Start there, then change the password on any other account where you reused it.</li>
-  <li><strong>New breach announced.</strong> A company or product you recognise appeared in a public catalogue. Check your own address or wait for the provider's notice before treating your account as affected.</li>
-  <li><strong>Unfamiliar login.</strong> Review sessions and security alerts inside the affected account. This is where you can check for possible account takeover and revoke access.</li>
+<li><strong>Public pastes:</strong> Hackers frequently drop leaked data on anonymous text-sharing sites like Pastebin before a breach is widely reported. Because pastes are often deleted quickly, services like Have I Been Pwned (HIBP) index new pastes—usually within 40 seconds—and retain the email addresses alongside metadata such as the date, title, and author, even after the original paste vanishes. Appearing in a paste does not automatically confirm an account compromise, so analysts must review the context before acting.</li>
+<li><strong>Malware and stealer logs:</strong> Not every exposure stems from a server-side hack. Malware campaigns—such as the Emotet data provided to HIBP by the US FBI and Dutch NHTCU in April 2021—indicate that a user's personal device may be compromised. Infostealer malware goes further, harvesting browser-saved passwords, session cookies, autofill data, and crypto wallets from infected machines along with the login domains.</li>
+</ul>
+<h2>Have I Been Pwned: The Benchmark for Email and Password Lookups</h2>
+<p>Have I Been Pwned remains the baseline reference for both individual triage and domain-level OSINT. When HIBP loads email addresses from a breach, it deliberately excludes the corresponding passwords and never sends exposed passwords back to users. Some indexed breaches contain no credentials at all, tracking leaked personal data that still carries a privacy impact.</p>
+<h3>Public Searches, Sensitive Breaches, and Opt-Outs</h3>
+<p>An anonymous web search on HIBP returns results for one email address or username at a time, while multi-address domain queries require proving you are authorized to access assets on that domain. That public lookup does not show everything, however. HIBP classifies 91 incidents—including Ashley Madison and the 2015 and 2016 Adult FriendFinder breaches—as sensitive. Sensitive breaches are hidden from anonymous visitors and can only be viewed by signing in to the HIBP dashboard and verifying ownership of the email address.</p>
+<p>Two operational quirks are worth keeping in mind during investigations:</p>
+<ul>
+<li><strong>Immutability vs. opt-out:</strong> Rotating a password does not remove a breach entry from an email's history, because HIBP treats past exposure as a historical fact. Users who do not want breaches publicly tied to their address must use the opt-out feature.</li>
+<li><strong>Plus-aliasing:</strong> HIBP does not currently normalize "plus-aliased" addresses (such as <code>name+site@example.com</code>), noting that plus aliasing appears in only about 0.03% of loaded addresses.</li>
+</ul>
+<h3>Pwned Passwords and Free Breach Alerts</h3>
+<p>As a <strong>free password breach checker</strong>, HIBP's Pwned Passwords service stores every password as a SHA-1 hash with no personally identifiable information attached, reporting only whether the password has appeared publicly and how many times. Queries are anonymized before reaching HIBP, so checking both an email and a password in the same session does not hand over a usable credential pair.</p>
+<p>For ongoing monitoring, HIBP's Notify Me ranks among the most reliable <strong>data breach alert tools</strong>. Subscriptions require verifying access to the inbox—preventing third parties from monitoring someone else's address—and HIBP stores only the email address, subscription date, and a random verification token. Notifications arrive from <code>noreply@haveibeenpwned.com</code>, and over 99% of delivery failures trace back to destination mail servers bouncing the message.</p>
+<h2>Have I Been Pwned Alternatives Worth Using</h2>
+<p>Relying on a single corpus leaves gaps, so practitioners frequently pair HIBP with <strong>Have I Been Pwned alternatives</strong> that offer different indexing policies, analytics, or monitoring limits.</p>
+<h3>XposedOrNot: Open-Access Breach Search, Risk Scoring, and Stealer Logs</h3>
+<p>Launched in 2017 by security professional Devanand Premkumar to share exposed passwords for free, XposedOrNot (XON) has grown into a full breach search and notification platform. Unlike checkers that only list incident names and record counts, XON assigns each email a risk score, flags whether a password was exposed in plaintext, categorizes breaches by industry, and highlights top incidents.</p>
+<p>For OSINT and credential-reuse triage, several features stand out:</p>
+<ul>
+<li><strong>Free stealer-log access:</strong> XON indexes infostealer logs and includes them free of charge in every email search, domain scan, and data leak check.</li>
+<li><strong>Breach Comparison Tool:</strong> Analysts can compare two email addresses side-by-side in a Venn diagram to spot shared breaches—useful for identifying password reuse or overlap between personal and work accounts.</li>
+<li><strong>Open APIs and domain monitoring:</strong> XON's email, breach-analytics, breaches, and password endpoints are public and require no API key, while free domain monitoring has no size limits once domain ownership is verified (which also unlocks an API key for the <code>POST /v1/domain-breaches/</code> endpoint).</li>
+<li><strong>Privacy and AlertMe:</strong> Searches are processed in memory without logging identifiable queries, its password checker hashes inputs using SHA3-Keccak-512, users can opt out via Privacy Shield, and the free AlertMe service emails subscribers when new breaches hit their address.</li>
+</ul>
+<p>XON's main limitation lies in its sourcing and compilation model. It ingests publicly available breaches—including torrents—and notes that only significant exposed details are displayed, with manual compilation meaning occasional errors can occur. Breaches are verified against website-owner acknowledgments or online media references, with unacknowledged incidents clearly flagged.</p>
+<h3>Mozilla Monitor: Free Breach Alerts After the Monitor Plus Shutdown</h3>
+<p>Mozilla Monitor remains a straightforward option for ongoing email alerts, though its scope narrowed significantly at the end of 2025. On December 17, 2025, Mozilla shut down its paid Monitor Plus tier, ending all automated data-broker removal protections and permanently deleting Monitor Plus scan results and removal histories while issuing automatic prorated refunds. Free users can no longer run data-broker scans, and pre-shutdown scan results are gone.</p>
+<p>What survived the shutdown is Mozilla Monitor's free breach-monitoring service, which now supports tracking up to 20 email addresses automatically. Mozilla retains only your monitored addresses, potential breach matches, and the resolution steps you have marked, and you can delete your free Monitor account and all stored data at any time from Monitor Settings.</p>
+
+<h2 id="mobile-breach-alerts">Built-In Password Manager Audits: Google Password Checkup and 1Password Watchtower</h2>
+<p>Email lookups tell you which services leaked your address, but they cannot tell you whether a saved login still relies on an exposed or recycled secret. Built-in password manager auditors close that gap by checking the actual credentials stored in your vault.</p>
+<h3>Google Password Manager and Password Checkup</h3>
+<p>Google's free Password Checkup is built into Chrome (<code>More &gt; Passwords and autofill &gt; Google Password Manager &gt; Checkup</code>) and is also accessible from any browser at <code>passwords.google.com</code>. It evaluates saved credentials across three categories: <strong>exposed</strong> passwords published online, <strong>weak</strong> passwords built from obvious phrases, simple keyboard patterns, or single words, and <strong>reused</strong> passwords shared across multiple accounts.</p>
+<p>You can toggle password alerts on or off in Google Password Manager settings, though Google continues checking your saved credentials even when alerts are disabled. If you turn alerts off, you may still receive notifications for up to 48 hours.</p>
+<h3>1Password Watchtower</h3>
+<p>1Password Watchtower runs inside the desktop and mobile apps as well as on <code>1Password.com</code>, updating continuously as new breaches are reported. Watchtower separates <strong>Compromised websites</strong>—sites with a reported breach where you have not changed your password since—from <strong>Vulnerable passwords</strong>, which are passwords exposed in a breach elsewhere even if attackers have not yet linked them to your account.</p>
+<p>Beyond breach matching, Watchtower groups <strong>Reused passwords</strong> by shared secret, flags <strong>Weak passwords</strong>, and highlights logins imported from LastPass that may have been exposed in its August 2022 breach. It also surfaces <strong>Unsecured websites</strong> saved with <code>http://</code> instead of <code>https://</code>, sites that support passkeys or two-factor authentication, duplicate vault items, and <strong>Developer secrets on disk</strong> such as plaintext SSH private keys and <code>.env</code> files on Mac, Windows, or Linux.</p>
+<h2>A Practical Step-by-Step Verification Workflow</h2>
+<p>Combining the <strong>best free data breach checkers</strong> works best as a three-step routine rather than a single ad-hoc search:</p>
+<ul>
+<li><strong>Run baseline email and password checks.</strong> Search your primary, secondary, and work addresses in Have I Been Pwned and XposedOrNot to <strong>check if email was in a data breach</strong>, signing in to the HIBP dashboard to verify inbox ownership so sensitive breaches appear. Check XON's results for infostealer logs, which it includes free of charge. If you need to test a specific password without tying it to an account, use a <strong>free password breach checker</strong> such as Pwned Passwords or XON's SHA3-Keccak-512 password lookup.</li>
+<li><strong>Enable continuous data breach alert tools.</strong> Turn on HIBP's Notify Me, XON's AlertMe, and Mozilla Monitor, which tracks up to 20 email addresses for free. If an HIBP verification email never arrives, allow-list <code>noreply@haveibeenpwned.com</code>—more than 99% of delivery failures occur because the destination mail server bounces the message.</li>
+<li><strong>Audit your stored credentials.</strong> Open Google Password Checkup or 1Password Watchtower to spot reused, weak, or compromised passwords that an email-only lookup would miss.</li>
+</ul>
+<h2>Common Pitfalls and False-Positive Traps</h2>
+<p>Even seasoned analysts misread breach results when they overlook how these databases are built.</p>
+<ul>
+<li><strong>Zero hits do not prove you are clean.</strong> HIBP notes that it holds only a subset of all breached records because many incidents never become public or go undetected. An address will also disappear from public results if it was opted out or belonged to a retired breach—such as Ticketek or VTech—that HIBP permanently removed. XON similarly cautions that a clean search does not guarantee your data has never been compromised.</li>
+<li><strong>Username collisions and unfamiliar sites.</strong> Searching a non-email username on HIBP can return breaches from services you never joined simply because someone else chose the same handle. Even an email match on an unfamiliar site can result from a company acquisition, a rebrand, or another person typing your address.</li>
+<li><strong>Unverified, fabricated, and manually compiled entries.</strong> HIBP indexes <strong>unverified</strong> and <strong>fabricated</strong> breaches—datasets that may be copied or invented—because they still contain real email addresses, while flagging their status. XON compiles breaches manually, meaning occasional errors can occur, and marks incidents that website owners have not acknowledged.</li>
+<li><strong>Phishing and correlation traps.</strong> Searching your email on HIBP does not trigger a compromise; queries are not logged and run over encrypted connections. However, if you receive an alert claiming a saved password was exposed, navigate directly to <code>passwords.google.com/checkup/start</code> rather than clicking an unfamiliar link to confirm the warning is authentic.</li>
+</ul>
+<h2>Concrete Cleanup and Mitigation Actions</h2>
+<p>When a check returns a confirmed hit, work through remediation in order of blast radius:</p>
+<ul>
+<li><strong>Rotate exposed, reused, and weak passwords immediately.</strong> Change any compromised password on the affected site first, then replace every instance where that password was reused so each account has a unique login. In Google Password Checkup, you can dismiss a warning once handled or restore dismissed warnings later if needed.</li>
+<li><strong>Add passkeys and two-factor authentication.</strong> Use Watchtower's <strong>Passkeys available</strong> and <strong>Use 1Password for 2FA</strong> categories to upgrade eligible logins to passkeys or scan 2FA QR codes.</li>
+<li><strong>Clean up transport, duplicates, and local secrets.</strong> In Watchtower, select <strong>Use HTTPS</strong> on <code>http://</code> logins where HTTPS is supported, clear out duplicate items, and import plaintext SSH keys or <code>.env</code> files flagged by Developer Watchtower. For Google Accounts, run a Security Checkup alongside Password Checkup to review broader account protections.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>Are Have I Been Pwned alternatives safe to use with my real email address?</h3>
+<p>Yes, provided you verify how each service handles queries. XposedOrNot processes email and domain lookups in memory without logging identifiable searches or associating them with IP addresses beyond transient, auto-purged security logs, and it supports Tor Browser access. Mozilla Monitor retains only your monitored email addresses, potential breach matches, and marked resolution steps, and you can delete your free Monitor account and all stored data anytime from Monitor Settings.</p>
+<h3>Why did my email appear in a breach after I already changed my password?</h3>
+<p>Breach checkers record historical exposure rather than live password status. HIBP treats an email's presence in a breach as an immutable historic fact that remains visible even after you rotate the password. To remove your address from public lookups, you must use HIBP's opt-out feature or XposedOrNot's Privacy Shield.</p>
+<h3>What is the difference between a compromised website and a vulnerable password?</h3>
+<p>In 1Password Watchtower, a <strong>Compromised website</strong> alert means the site itself experienced a reported breach and you have not changed your saved password since that incident. A <strong>Vulnerable password</strong> alert means the password string itself has surfaced in a public breach somewhere—even if attackers have not tied it to your account—and should still be replaced.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://haveibeenpwned.com/FAQs" rel="noopener noreferrer">Have I Been Pwned: Have I Been Pwned FAQs and Notify Me</a></li>
+  <li><a href="https://support.mozilla.org/en-US/kb/monitor-plus-shutting-down" rel="noopener noreferrer">Mozilla Support: Mozilla Monitor FAQ and Monitor Plus Shutdown</a></li>
+  <li><a href="https://xposedornot.com/faq" rel="noopener noreferrer">XposedOrNot: XposedOrNot FAQ</a></li>
+  <li><a href="https://support.google.com/accounts/answer/9457609" rel="noopener noreferrer">Google Account Help: Manage compromised passwords in Google Password Manager</a></li>
+  <li><a href="https://support.1password.com/watchtower/" rel="noopener noreferrer">1Password Support: 1Password Watchtower</a></li>
 </ul>
 
-<h2 id="breach-checkers-compared">Breach checkers compared</h2>
-<div class="blog-table-wrap" tabindex="0" role="region" aria-label="Scrollable breach alert comparison table">
-<table>
-  <caption>What each tool checks and how you receive a warning</caption>
-  <thead><tr><th scope="col">Tool</th><th scope="col">What it checks</th><th scope="col">Alerts and requirements</th></tr></thead>
-  <tbody>
-    <tr><th scope="row"><a href="https://haveibeenpwned.com/">Have I Been Pwned</a></th><td>One-time email exposure lookup. Pwned Passwords provides a separate password check.</td><td>Free lookup without creating an account. <a href="https://haveibeenpwned.com/NotifyMe">Email notifications</a> require verification. <a href="https://haveibeenpwned.com/FAQs">Sensitive breaches</a> are visible after verification.</td></tr>
-    <tr><th scope="row"><a href="https://support.mozilla.org/en-US/kb/mozilla-monitor-faq">Mozilla Monitor</a></th><td>Email exposure for up to 20 addresses.</td><td>Free monitoring with a Mozilla account. <a href="https://support.mozilla.org/en-US/kb/monitor-plus-shutting-down">Monitor Plus data broker removal has ended</a>.</td></tr>
-    <tr><th scope="row"><a href="https://xposedornot.com/faq">XposedOrNot</a></th><td>Email exposure, breach details and data types.</td><td>Free email alerts through its Alert Me service.</td></tr>
-    <tr><th scope="row"><a href="https://support.google.com/accounts/answer/9457609">Google Password Manager</a></th><td>Saved passwords that are exposed, reused or weak.</td><td>Password Checkup and optional compromised-password alerts for saved logins.</td></tr>
-    <tr><th scope="row"><a href="https://support.apple.com/guide/security/sec7f0432063/web">Apple Passwords</a></th><td>Saved passwords that are compromised, reused or weak.</td><td>Security recommendations in Apple Passwords with compromised-password detection enabled.</td></tr>
-    <tr><th scope="row"><a href="https://support.1password.com/watchtower/">1Password Watchtower</a></th><td>Vault items associated with breaches and other login risks.</td><td>Watchtower in your existing 1Password subscription.</td></tr>
-    <tr><th scope="row"><a href="/reverse-email-lookup.html">MyRecon</a></th><td>One-time email exposure lookup. The Android app also has public breach announcements and an address monitoring option.</td><td>Free web lookup for one address without an account. On Android, address monitoring requires opt-in and public catalogue alerts need no address.</td></tr>
-  </tbody>
-</table>
-</div>
-
-<h2 id="what-triggers-an-alert">What triggers a breach alert on each service?</h2>
-<p>Email services alert when your address appears in a breach they newly add. Password managers alert when a saved password turns up in known leak data. MyRecon read each provider's own page on 28 November 2026. None of the six pages names where its breach data comes from, so the table does not either.</p>
-<div class="blog-table-wrap" tabindex="0" role="region" aria-label="Scrollable breach alert trigger table">
-<table>
-  <caption>Alert triggers and delivery as each provider describes them, read 28 November 2026</caption>
-  <thead><tr><th scope="col">Service</th><th scope="col">What the provider says triggers an alert</th><th scope="col">How it reaches you</th><th scope="col">Cost stated</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Have I Been Pwned</th><td>"when your email address appears in new data breaches"</td><td>Email to the monitored address, after you click a verification link</td><td>Free</td></tr>
-    <tr><th scope="row">Mozilla Monitor</th><td>It will "continuously monitor and send you alerts for any new breaches"</td><td>Not stated on the homepage; its FAQ would not load for checking</td><td>"always free"</td></tr>
-    <tr><th scope="row">XposedOrNot</th><td>It will "email you when your address appears in a newly indexed" breach</td><td>Email from notifications@xposedornot.com</td><td>"completely free"</td></tr>
-    <tr><th scope="row">Google Password Manager</th><td>"when we find any of your saved passwords online"</td><td>Password alerts; Google says alerts can keep arriving for up to 48 hours after you turn them off</td><td>Not stated</td></tr>
-    <tr><th scope="row">Apple Passwords</th><td>Compromised saved passwords, once Detect Compromised Passwords is on (Settings, Apps, Passwords)</td><td>A message in the Passwords app's Security section</td><td>Not stated</td></tr>
-    <tr><th scope="row">1Password Watchtower</th><td>Passwords "exposed in a data breach", and logins on sites with a reported breach since your last password change</td><td>A notice in your browser and an alert banner in 1Password</td><td>Not stated on the Watchtower page</td></tr>
-  </tbody>
-</table>
-</div>
-<p>Sources: <a href="https://haveibeenpwned.com/NotifyMe">HIBP Notify Me</a> · <a href="https://monitor.mozilla.org/">Mozilla Monitor</a> · <a href="https://xposedornot.com/">XposedOrNot</a> · <a href="https://support.google.com/accounts/answer/9457609">Google password alerts</a> · <a href="https://support.apple.com/guide/iphone/change-weak-or-compromised-passwords-iphd5d8daf4f/ios">Apple: weak or compromised passwords</a> · <a href="https://support.1password.com/watchtower/">1Password Watchtower</a>. Breach records reach checkers late: in MyRecon's archive the median gap between a breach and its listing is about two months (<a href="/guides/india-data-breaches.html">measured in the India breach guide</a>).</p>
-
-<h2 id="where-others-beat-myrecon">Where do other breach checkers beat MyRecon?</h2>
-<p>For most people a free email alert from Have I Been Pwned, Mozilla Monitor or XposedOrNot is the better first step, because it works on any phone through the inbox and needs no app. MyRecon's alerts are Android only.</p>
-<ul>
-  <li><strong>Password managers</strong> (Google, Apple, 1Password) check the passwords you actually saved. MyRecon cannot see your saved passwords.</li>
-  <li><strong>Have I Been Pwned</strong> sells an API with published prices from US$4.39 a month (Core 1, read 28 November 2026). MyRecon publishes free breach metadata but no email lookup API.</li>
-  <li><strong>XposedOrNot</strong> shows breach details and data types on its own site for free. MyRecon's web lookup checks one address at a time.</li>
-</ul>
-
-<h2 id="mobile-breach-alerts">Which breach alerts work on a phone?</h2>
-<p>For iPhone, start with the Passwords app for warnings about saved logins and choose verified email alerts if you also want address monitoring. On Android, Google Password Manager checks your saved passwords. MyRecon adds new public breach announcements and a separate opt-in email monitoring feature. Email notifications from services such as Have I Been Pwned and Mozilla Monitor can reach either phone through your inbox.</p>
-
-<h3>What MyRecon sends for each check</h3>
-<ul>
-  <li><strong>Android catalogue alerts.</strong> The app downloads public breach information and checks for new entries on your device. The catalogue request needs no watched address. An alert here means there is a new announcement to review.</li>
-  <li><strong>Android email monitoring or a one-off web email check.</strong> The selected email is sent to breach data providers to look for matching records. Android email monitoring is a separate choice from catalogue alerts.</li>
-  <li><strong>Web password exposure check.</strong> The browser hashes the input locally and requests a padded response from Pwned Passwords using just the first five characters of the hash. The browser compares the rest of the hash locally. In our browser test, malformed or partial responses returned an unavailable result. <a href="/privacy.html#password">MyRecon password privacy policy</a> · <a href="https://haveibeenpwned.com/API/V3#PwnedPasswords">Pwned Passwords documentation</a></li>
-</ul>
-<p><a href="/app.html">See MyRecon's Android app and alert options</a>.</p>
-
-<h2 id="what-to-do-after-a-breach-hit">What to do after a breach hit</h2>
-<p>If you've already reset a password, <a href="/blog/password-still-breached-after-change.html">find out why a breach warning can remain after you change it</a> and check the saved login or security event it refers to.</p>
-<ol>
-  <li>Open the service directly. Verify the breach name, date and data types against the provider's notice or account security page.</li>
-  <li>Replace any exposed or reused password. Use a unique password or a passkey where you can. Review sessions, sign out unfamiliar devices and enable two-factor authentication.</li>
-  <li>Check the date carefully if you changed the password recently. A provider may add an old breach to its catalogue long after it happened. <a href="/blog/breach-date-vs-disclosure-date.html">Breach date vs. disclosure date</a></li>
-</ol>
-<p>If one provider finds nothing, look at its coverage and whether the check completed. An error or rate limit leaves the question open. A completed search covers the records that provider indexed. <a href="/blog/breach-check-no-results-meaning.html">How to read a no-match result</a> · <a href="/guides/check-email-data-breach.html">Step-by-step email breach check</a></p>
-
-<h2 id="frequently-asked-questions">Frequently asked questions</h2>
-<h3>Can I check my email for a data breach without signing up?</h3>
-<p>Yes. Have I Been Pwned and MyRecon offer free one-time checks for an email you control. Ongoing alerts require separate setup, and Have I Been Pwned requires verification to show sensitive breaches.</p>
-<h3>Which consumer apps monitor for stolen passwords?</h3>
-<p>Google Password Manager and Apple Passwords check saved passwords for known compromises. 1Password Watchtower checks items already in your vault. For a single password, use a trusted checker such as Have I Been Pwned's Pwned Passwords.</p>
-<h3>Which services send email alerts about new data breaches?</h3>
-<p>Have I Been Pwned, Mozilla Monitor and XposedOrNot offer free email breach alerts. Mozilla Monitor supports up to 20 addresses per account. MyRecon's Android app has separate catalogue alerts and opt-in monitoring for watched email addresses.</p>
-<h3>Can a breach alert tell me if a social account was taken over?</h3>
-<p>A breach alert reports known exposure. For signs of account takeover, open the social platform directly, review recent sessions and sign-in alerts, and use its recovery controls if activity looks unfamiliar.</p>
-<h3>Why do two breach checkers show different results?</h3>
-<p>Providers index different records, add them at different times and can restrict which results appear publicly. Treat an outage or rate limit as incomplete evidence. A completed no-match result covers only the sources that answered.</p>
-
-<h2>What if the warning is about a social login?</h2>
-<p>Open the social app directly and review its login activity. A password warning can appear even when nobody has signed in. An unfamiliar active session calls for the <a href="/guides/account-hacked-what-to-do.html">hacked-account recovery steps</a>. For employee addresses on a domain you manage, see <a href="/blog/company-exposed-credential-alerts.html">company credential alert services</a>.</p>
+<p>Check whether an email address appears in documented incidents with the <a href="/reverse-email-lookup.html">MyRecon reverse email lookup and breach checker</a>, or review your broader exposure in the <a href="/digital-footprint-checker.html">digital footprint checker</a>.</p>

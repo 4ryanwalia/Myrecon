@@ -5,70 +5,96 @@
   "description": "Find forgotten accounts using inbox searches, saved logins and public username leads. Follow a practical walkthrough with current MyRecon limits.",
   "category": "Self-audit",
   "datePublished": "2026-09-27",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "find your old online accounts",
+    "find old social media accounts I forgot",
+    "discover accounts by old username",
+    "email inbox signup receipt search",
+    "audit forgotten public profiles"
+  ],
   "faq": [
-    {"question": "Can MyRecon find every account linked to my email?", "answer": "No. Email findings cover supported sources, not every registration. Review your own inbox, saved logins and connected sign-ins for accounts without public profiles."},
-    {"question": "Does removing Sign in with Google delete the old account?", "answer": "No. Removing the connection stops that sign-in link; it does not delete your data at the other service. Review recovery and deletion with that service first."},
-    {"question": "Can I find forgotten accounts without paying?", "answer": "You can review your own records for free. MyRecon offers guest Quick previews and a signed-in daily Standard allowance; email findings are visible without a paid plan. Source and account-access limits still apply."}
+    {
+      "question": "Why didn't a public username checker find old social media accounts I forgot?",
+      "answer": "Public username checkers can only inspect publicly reachable profile pages. They cannot detect private accounts, suspended profiles, e-commerce order histories, or services behind login walls, and free-tier scan limits may restrict which platforms are checked. That is why starting with inbox queries, password managers, bookmarks, and OAuth connection lists is more reliable when you want to find old social media accounts I forgot ."
+    },
+    {
+      "question": "What should I do if a username search finds a profile that might belong to someone else?",
+      "answer": "Treat the match strictly as a lead rather than proof of ownership. Check the public bio, join date, linked website, and old posts, then cross-check those details against your email archive or saved password history. If you cannot verify ownership, record the URL in a separate unconfirmed-namesake list and do not attempt to log in, reset the password, or request deletion."
+    },
+    {
+      "question": "Does disconnecting an app from my Google Account delete the old account itself?",
+      "answer": "No. Selecting Stop using Sign in with Google , Delete link , or Remove access on Google's Linked apps page revokes sign-in convenience or data permissions, but it does not delete your data on the external app. You still need to close or delete the account directly on that third-party service."
+    }
   ]
 }
 -->
-<p class="lead">Start with your password manager, signup messages and remembered usernames. MyRecon can help locate public profile candidates for an old handle. Confirm control through each provider before treating a candidate as your account, changing it or closing it.</p>
+<p class="lead">When you set out to <strong>find your old online accounts</strong>, starting with a public username search almost always leads to dead ends and false positives. A reliable audit works in two ordered phases: mine your private records first to establish verified ownership, then use those confirmed handles to investigate public profiles.</p>
+<h2 id="records-first">Why Private Records Come Before Public Username Searches</h2>
+<p>People who want to <strong>find old social media accounts I forgot</strong> often reach for automated username checkers first, only to walk away with an incomplete or misleading list. Public username checkers can only inspect publicly reachable profile pages. They cannot see private accounts, suspended profiles, e-commerce order histories, or apps sitting behind login walls. Worse, a matching handle on another platform frequently belongs to someone else entirely.</p>
+<p>Starting with private records solves both problems at once. By checking email inbox queries, saved password-manager entries, browser bookmarks, and Google or Apple third-party OAuth connection lists, you establish verified ownership before looking outward. That groundwork surfaces the exact handles and legacy email addresses you actually registered, giving you concrete leads for when you later <strong>audit forgotten public profiles</strong>.</p>
+<h2>Running an Email Inbox Signup Receipt Search</h2>
+<p>Your email archive is usually the single richest ledger of past registrations, because almost every service sends a welcome message, verification link, or purchase confirmation at signup. Running a structured <strong>email inbox signup receipt search</strong> in Gmail or Outlook lets you pull those records out of years of buried mail.</p>
+<h3>Precision Gmail Search Operators for Legacy Accounts</h3>
+<p>Instead of typing broad keywords and scrolling through thousands of newsletters, combine Gmail search operators to isolate account creation records. The <code>subject:</code> operator targets words in the subject line, while <code>from:</code> narrows results to a specific sender. You can wrap exact phrases in quotation marks (<code>" "</code>), group terms with parentheses <code>( )</code>, and combine conditions using <code>AND</code>, <code>OR</code>, or curly braces <code>{ }</code>. Adding a minus sign (<code>-</code>) excludes noisy terms.</p>
+<p>For older confirmations where wording varies, the <code>AROUND</code> operator finds messages containing two words within a set word distance—for example, placing <code>AROUND 10</code> between terms, or wrapping the expression in quotes when word order must stay fixed. If you want to cast a wider net across folders, <code>in:anywhere</code> searches all of Gmail including Spam and Trash, while <code>in:archive</code> targets archived mail. When inbox categories are enabled, <code>category:social</code>, <code>category:updates</code>, <code>category:forums</code>, <code>category:promotions</code>, and <code>category:purchases</code> help separate social signups from retail receipts.</p>
+<p>Time-range and address operators are especially useful for multi-year cleanups. You can bound searches with <code>after:</code>, <code>before:</code>, <code>older:</code>, or <code>newer:</code> using dates formatted like <code>2004/04/16</code> or <code>04/16/2004</code>, or use relative windows with <code>older_than:</code> and <code>newer_than:</code> paired with <code>d</code> (day), <code>m</code> (month), or <code>y</code> (year). If you forwarded an old address into your current inbox, <code>deliveredto:</code> filters for messages originally sent to that specific address.</p>
+<p>Keep two Gmail search behaviors in mind while filtering. First, Gmail treats spaces and dashes (<code>-</code>) as separators between numbers, whereas a dot (<code>.</code>) acts as a decimal point—so <code>01.2047-100</code> is parsed as <code>01.2047</code> and <code>100</code>. Second, negative operators apply at the message level before conversations are grouped: if you exclude a label or status with <code>-</code>, an entire thread can still appear in your results as long as at least one message in that conversation lacks the excluded criterion.</p>
+<h2>Auditing Google Third-Party OAuth Connections and Linked Apps</h2>
+<p>Many dormant accounts never generated a traditional password because you authenticated through a single sign-on provider. Checking Google or Apple third-party OAuth connection lists exposes these hidden links. In Google, the <strong>Linked apps</strong> page (<code>myaccount.google.com/linkedapps</code>) lists external developer apps connected to your Google Account across three distinct link types.</p>
+<h3>Understanding the Three Google Link Types</h3>
+<ul>
+<li><strong>Sign in with Google:</strong> Lets you log into third-party apps using your Google Account without creating, saving, or remembering a separate password.</li>
+<li><strong>Google Account Linking:</strong> Connects your Google Account to an external service for personalized features, such as asking Google to play music from a linked streaming app.</li>
+<li><strong>Third-party account access:</strong> Grants an external app permission to read specific Google Account data, such as a fitness app accessing your Google Calendar to display scheduled classes.</li>
+</ul>
+<p>The Linked apps page also tracks <strong>Gemini and agent permissions</strong>. If you allowed Gemini or a Google AI agent to interact with a linked app—for example, signing into a travel app to search or book a rental—you can filter by <strong>Agent access</strong> and select <strong>Stop using</strong> for that agent. Note that if a linked app also has credentials stored in Google Password Manager, the Linked apps page displays a direct link to that saved entry.</p>
+<h3>What Removing a Link Actually Does</h3>
+<p>Before clicking through and disconnecting every old service, understand what each removal option changes. Selecting <strong>Stop using Sign in with Google</strong> inside an app's <strong>See details</strong> view stops automatic sign-in, <strong>but it does not delete your data on that app</strong>. Similarly, selecting <strong>Delete link</strong> for a linked account cuts off Google's access to your account on that service and disables dependent features, while <strong>Remove access</strong> revokes the app's permission to read your Google Account data. Removing an AI agent's permission only stops the agent from acting on that app; it does not disconnect or delete your Google Account's link with the service. If you spot an app misusing your data during this review, open its details view and select <strong>Report this app</strong> at the bottom of the page.</p>
+<h2>Consolidating Private Leads Before Public Handle Discovery</h2>
+<p>Once your inbox queries and OAuth lists are logged, pull the remaining private records: saved entries in your password manager and old browser bookmarks. Together, these four sources give you a verified inventory of the exact usernames, display handles, and legacy email addresses you actually registered. With that confirmed list in hand, you are ready to <strong>discover accounts by old username</strong> across public developer portals, forums, gaming networks, and photo sites.</p>
 
-<h2 id="records-first">Start with account records you already have</h2>
-<ol>
-  <li><strong>Check your password manager and browser logins.</strong> Search for old services and review entries you no longer recognise.</li>
-  <li><strong>Search each of your inboxes.</strong> Terms like “welcome,” “confirm,” “verify,” “receipt” and “reset your password” can uncover sign-ups.</li>
-  <li><strong>Review old usernames.</strong> Write down handles you used, including spelling variations you remember. Keep this list private.</li>
-  <li><strong>Check subscriptions and app-store history.</strong> Past billing can reveal an account that is otherwise easy to forget.</li>
-  <li><strong>Review connected sign-ins.</strong> The account settings for an email or social login may list services that use it.</li>
-</ol>
-
-<h2 id="inbox-demo">Practical demonstration: repeat these searches in your own inbox</h2>
-<p>In Gmail, try the queries below one at a time. They use Google's documented <a href="https://support.google.com/mail/answer/7190?hl=en">search operators</a>. Run them inside your own mailbox; MyRecon does not need inbox access. These are reproducible exercises, not a claim that we searched a reader's private messages.</p>
-<table>
-  <caption>Queries to uncover signup and billing records. A matching message does not prove an account is still active.</caption>
-  <thead><tr><th scope="col">Paste into Gmail search</th><th scope="col">What to review</th><th scope="col">Next step</th></tr></thead>
-  <tbody>
-    <tr><th scope="row"><code>{subject:welcome subject:verify subject:confirm}</code></th><td>Possible signup or verification messages.</td><td>Record the service and which of your addresses received the message.</td></tr>
-    <tr><th scope="row"><code>{subject:receipt subject:subscription subject:invoice} older_than:1y</code></th><td>Older billing records and forgotten services.</td><td>Check current billing inside the provider before deleting anything.</td></tr>
-    <tr><th scope="row"><code>"your_old_handle"</code></th><td>Replace the example with a handle you remember.</td><td>Keep the relevant service name and source message in your private notes.</td></tr>
-  </tbody>
-</table>
-<p>False matches are normal: “confirm” could refer to an order, and a receipt can survive after an account closes. Deleted messages, inaccessible old inboxes and services without signup emails leave gaps. Other mail providers have different syntax. Open a service directly instead of using an old email's sign-in link.</p>
-<p>Google documents how to <a href="https://support.google.com/accounts/answer/13533235?hl=en">review third-party connections</a>. Removing Sign in with Google does not delete the other service's data. Check how you will access that service before unlinking it.</p>
-
-<h2 id="username-demo">Real public example: a handle match still needs a source check</h2>
-<p>In MyRecon's <a href="/data/username-benchmark.json">recorded 30 September 2026 case</a>, the publisher's handle <code>4ryanwalia</code> produced a GitHub account object, a Clubhouse HTTP 404 and an unresolved Reddit challenge. The first supported profile existence; the second described an absent path at check time; the challenge established neither existence nor absence. None authenticated ownership.</p>
-<ol>
-  <li>Open the <a href="/username-checker.html">browser username walkthrough</a> and enter one of your remembered handles.</li>
-  <li>Review available result cards and open relevant original sources. Record unknown or blocked checks separately.</li>
-  <li>Compare candidates with saved logins, signup messages and links you published yourself.</li>
-  <li>Use a recognized session or the official provider's recovery flow to confirm your own account. If control remains uncertain, leave ownership unconfirmed.</li>
-</ol>
-<p>MyRecon is useful when you remember a handle but cannot recall which public communities used it. For a private shopping account, a renamed profile or an unsupported service, your own records may be more useful than a public scan.</p>
-
-<h2 id="access-limits">Current MyRecon access limits</h2>
-<p>Reviewed 5 December 2026: guests get 5 Quick scans per day across 100 platforms, with up to five full result cards, plus Instagram when available. Signed-in free accounts get 5 Standard scans daily across 560+ platforms with complete results; Quick and Standard share the account allowance. Resets are midnight UTC (05:30 India).</p>
-<p>Optional paid features include unlimited Standard scans, Deep Search and Extended scans over a separate 3,000+ catalogue. See <a href="/pricing">current pricing</a>. Email findings are visible without sign-in or payment and do not use the username allowance. A breach result can remind you of a service, but it cannot prove that your account is still open; use the <a href="/guides/check-email-data-breach.html">email-breach walkthrough</a> to interpret source status.</p>
-
-<h2>Use a public search as a lead, not a verdict</h2>
-<p>You can search your own handle in a search engine or use MyRecon's <a href="/#tool">public username search</a> to see which profile pages appear to use it. A username is not unique proof of identity: an unrelated person may have the same string. A useful lead still needs confirmation that you control the account.</p>
-<p>Confirm ownership by signing in or using the service's official account recovery flow. Do not try guessed passwords, use another person's recovery details or ask a tool to reveal private account information. If you cannot establish control, leave the account alone.</p>
-<p>If your only evidence is an email from a service you never used, follow the <a href="/blog/someone-used-my-email-to-create-an-account.html">guide to unexpected sign-up emails</a> before attempting any recovery.</p>
-
-<h2>Turn each confirmed account into one action</h2>
-<p>Keep a small private log: service, source URL, address or handle used, evidence of control, desired action and follow-up date. Mark candidates as unconfirmed, control confirmed, action requested or action verified. A larger match count is less useful than a completed security or privacy change.</p>
-<p>For each confirmed account, note whether you still use it, whether it contains information you need, and whether another service depends on it. Secure active accounts with unique passwords, current recovery methods and two-factor authentication. For accounts you no longer need, first export data, cancel billing and move linked sign-ins before requesting deletion.</p>
-<p>Keep a private record of the request date and confirmation. Search-engine caches and copies on other sites may need separate removal requests after the source profile is closed. The <a href="/blog/delete-old-online-accounts.html">account deletion checklist</a> explains that sequence.</p>
-
-<div class="callout"><p><strong>Keep the scope personal.</strong> These steps are for accounts you own or are authorised to manage. A matching handle does not make an account yours, and public-profile search cannot identify who operates a profile with certainty.</p></div>
-
+<h2>Searching Confirmed Handles Across Public Platforms</h2>
+<p>With your private inventory assembled, you can <strong>discover accounts by old username</strong> across parts of the web that never sent—or no longer appear in—your inbox. Running your confirmed handles through a public username search often surfaces forgotten profiles on developer portals, niche forums, gaming networks, and photo sites where you registered years ago under a recurring alias.</p>
+<p>When using automated username-checking tools, keep their access boundaries in mind. Many services separate basic lookups from deeper sweeps through free-tier versus extended scan access limits, meaning a quick free check may query only a subset of platforms or throttle repeated runs. Even an extended scan cannot give you a complete picture on its own. Public username checkers can only inspect publicly reachable profile pages; they cannot see private accounts, suspended profiles, e-commerce order histories, or apps sitting behind login walls.</p>
+<h2>Step-by-Step Verification: Separating Your Profiles from Namesakes</h2>
+<p>The biggest trap when you <strong>audit forgotten public profiles</strong> is assuming that a matching handle belongs to you. Common handles, short words, and popular gaming tags are reused constantly, and a matching username on another platform frequently belongs to someone else entirely. Treat every public match strictly as a lead rather than a verdict, and run it through a two-step verification workflow before taking action.</p>
+<h3>Inspecting Public Clues</h3>
+<p>Open the candidate profile in a browser and look for concrete biographical signals that tie the account to your past:</p>
+<ul>
+<li><strong>Public bio and display name:</strong> Check for old nicknames, former cities, school references, or phrasing you used to write.</li>
+<li><strong>Join date:</strong> Compare the account creation month and year against the timeline of when you actually used that handle.</li>
+<li><strong>Linked website:</strong> Look for personal domains, old blog URLs, or cross-links to other profiles you already know are yours.</li>
+<li><strong>Old posts and uploads:</strong> Scan early posts, comments, or uploaded photos for recognizable context, timestamps, or writing habits.</li>
+</ul>
+<h3>Corroborating Against Private Records</h3>
+<p>Public clues alone can still mislead, especially if a namesake shares your first name or interests. Before attempting recovery or deletion, corroborate the profile against your private records. Run a targeted <strong>email inbox signup receipt search</strong> using the platform's name, domain, or the date shown on the profile's join badge, and check your password manager for any saved entry tied to that site.</p>
+<p>If the public clues and private records do not line up, stop there. Log any unconfirmed namesake handles in a separate section of your personal checklist so you never mistakenly attempt to access, reset the password on, or request removal of someone else's account. Keeping confirmed accounts and unverified lookalikes strictly separated prevents accidental account interference and keeps your audit clean.</p>
+<h2>Recovering, Hardening, or Closing Verified Accounts</h2>
+<p>Once you have verified that a dormant profile is genuinely yours, the goal shifts from discovery to resolution. Every confirmed account you uncover when trying to <strong>find your old online accounts</strong> should end in a clear operational state rather than sitting half-reviewed in a spreadsheet.</p>
+<h3>Using Official Platform Recovery Endpoints</h3>
+<p>If you forgot the password to a confirmed legacy profile, use only official platform recovery endpoints—never third-party "account finder" or recovery-broker sites. Third-party recovery sites add unnecessary exposure and cannot authenticate you to the underlying service anyway. Go directly to the platform's own recovery flow, such as Facebook's <code>login/identify</code> page (<code>facebook.com/login/identify/</code>) or Instagram's password reset page (<code>instagram.com/accounts/password/reset/</code>), and work through the prompts using the legacy email address or handle you confirmed in your private records.</p>
+<h3>Turning Every Discovery Into One Concrete Action</h3>
+<p>After regaining access—or confirming an active connection—convert every discovered account into one of two concrete actions:</p>
+<ul>
+<li><strong>Keep and harden:</strong> If you still want the account, replace any legacy or reused password with a unique password stored in your password manager and enable multi-factor authentication (MFA).</li>
+<li><strong>Export data and close permanently:</strong> If the account no longer serves a purpose, download any photos, posts, or records you want to preserve, then use the platform's account-deletion workflow to close it permanently.</li>
+</ul>
+<p>If the account was originally created through single sign-on, remember the boundary between revoking a connection and deleting an account. On Google's Linked apps page, selecting <strong>Stop using Sign in with Google</strong> stops automatic sign-in, and selecting <strong>Delete link</strong> or <strong>Remove access</strong> cuts off Google's connection or data permissions—but none of those steps delete your data on the third-party service itself. To eliminate the underlying profile, you still have to sign in and close it directly on that platform.</p>
 <h2>Frequently asked questions</h2>
-<h3>Can MyRecon find every account linked to my email?</h3>
-<p>No. Email findings cover supported sources, not every registration. Review your own inbox, saved logins and connected sign-ins for accounts without public profiles.</p>
-<h3>Does removing Sign in with Google delete the old account?</h3>
-<p>No. Removing the connection stops that sign-in link; it does not delete your data at the other service. Review recovery and deletion with that service first.</p>
-<h3>Can I find forgotten accounts without paying?</h3>
-<p>You can review your own records for free. MyRecon offers guest Quick previews and a signed-in daily Standard allowance; email findings are visible without a paid plan. Source and account-access limits still apply.</p>
-<p>Continue with the <a href="/digital-footprint-checker.html">digital-footprint cleanup workflow</a>. MyRecon publishes this guide. Public examples come from the linked dated measurement; inbox exercises use official documentation. No private inbox search, recovery or deletion is claimed as completed here. Updated 1 November 2026.</p>
+<h3>Why didn't a public username checker find old social media accounts I forgot?</h3>
+<p>Public username checkers can only inspect publicly reachable profile pages. They cannot detect private accounts, suspended profiles, e-commerce order histories, or services behind login walls, and free-tier scan limits may restrict which platforms are checked. That is why starting with inbox queries, password managers, bookmarks, and OAuth connection lists is more reliable when you want to <strong>find old social media accounts I forgot</strong>.</p>
+<h3>What should I do if a username search finds a profile that might belong to someone else?</h3>
+<p>Treat the match strictly as a lead rather than proof of ownership. Check the public bio, join date, linked website, and old posts, then cross-check those details against your email archive or saved password history. If you cannot verify ownership, record the URL in a separate unconfirmed-namesake list and do not attempt to log in, reset the password, or request deletion.</p>
+<h3>Does disconnecting an app from my Google Account delete the old account itself?</h3>
+<p>No. Selecting <strong>Stop using Sign in with Google</strong>, <strong>Delete link</strong>, or <strong>Remove access</strong> on Google's Linked apps page revokes sign-in convenience or data permissions, but it does not delete your data on the external app. You still need to close or delete the account directly on that third-party service.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://support.google.com/mail/answer/7190?hl=en" rel="noopener noreferrer">Google Gmail Help: Search in Gmail</a></li>
+  <li><a href="https://support.google.com/accounts/answer/13533235?hl=en" rel="noopener noreferrer">Google Account Help: Third-party apps & services with access to your Google Account</a></li>
+  <li><a href="https://www.facebook.com/login/identify/" rel="noopener noreferrer">Meta / Facebook: Facebook Login Identify / Account Recovery</a></li>
+  <li><a href="https://www.instagram.com/accounts/password/reset/" rel="noopener noreferrer">Meta / Instagram: Instagram Password Reset</a></li>
+</ul>
+
+<p>Audit public handles across platforms in your browser using the <a href="/username-checker.html">MyRecon username checker</a> or run a <a href="/reverse-username-lookup.html">reverse username lookup</a>.</p>

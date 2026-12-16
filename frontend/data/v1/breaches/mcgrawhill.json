@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -51,15 +51,13 @@
         "The reported exposed data includes Email addresses, Names, Phone numbers, Physical addresses."
       ],
       "editorial": [
-        "Read the disclosure language and the outcome side by side. The company described \"a limited set of data from a webpage hosted by Salesforce on its platform\". More than 100GB was subsequently published, carrying 13.5 million distinct email addresses.",
-        "Both statements can be technically accurate at the same time, one describes the surface that was exposed, the other describes what came through it, and that is exactly why a description of the entry point is not a measure of the damage. The other thing worth noticing is whose data this is.",
-        "Students and instructors did not choose McGraw Hill; an institution chose it for them, and the record that ended up in a 100GB archive was created as a condition of taking a course. That pattern runs through most education technology breaches, and it is why \"stop using the service\" is advice that does not apply here.",
-        "Physical addresses and phone numbers appear only in some of the records here, which HIBP describes as appearing inconsistently across files. That matters for anyone checking whether they are affected. Finding your email in the data does not tell you how much else was attached to it, and not finding your postal address in one copy does not mean it was absent from another.",
-        "When the source is a set of distributed files rather than one database export, the honest assumption is the fuller one. The audience shapes the scams.",
-        "Education publishers hold accounts for students, instructors and school administrators, and the messages that follow look like course access problems, expiring textbook licences, refunds for digital materials, or an instructor asking students to log in somewhere new before an assignment is due.",
-        "Students are a particularly exposed group, because they are used to being sent to unfamiliar login pages by their courses and many are handling their first accounts of this kind.",
-        "If you teach, this is worth a sentence to your class: course platforms do not ask for passwords or payment details by email, and any change to where students log in will come through the institution's own systems.",
-        "If you are a student in the file, the most useful step is to check whether the email address on your McGraw Hill account is your school address or a personal one, because that decides which inbox the follow-up phishing will land in."
+        "In April 2026, major educational publisher and edtech provider McGraw Hill (mheducation.com) confirmed a data breach after an extortion attempt by ShinyHunters. Following a ransom refusal, more than 100 GB of stolen files were distributed publicly across multiple dumps.",
+        "Have I Been Pwned (HIBP) indexed the dataset on April 16, 2026 with a breach date of April 10, 2026, identifying 13,500,136 unique email addresses belonging to students, educators, and educational buyers. Alongside email addresses, the distributed files contained names, with physical street addresses and phone numbers appearing inconsistently across certain record subsets.",
+        "The root cause was a cloud configuration flaw rather than a software vulnerability in Salesforce or McGraw Hill's digital learning portals. McGraw Hill and reporting from The Record and BleepingComputer confirmed that attackers exploited a misconfiguration on a webpage hosted inside McGraw Hill's Salesforce environment, specifically involving overly permissive unauthenticated or guest-user access settings.",
+        "Both McGraw Hill and Salesforce stated that Salesforce's core platform was not compromised and that the incident did not affect student grades, courseware platforms, passwords, banking details, or Social Security numbers. The threat actor behind the shakedown was ShinyHunters, which targeted multiple corporate Salesforce environments in spring 2026 using automated scanning for misconfigured portals and guest permissions.",
+        "ShinyHunters initially claimed up to 45 million records and set an April 14, 2026 ransom deadline, demanding payment to prevent publication. The motive was purely financial extortion using reputational pressure against a prominent academic publisher. After McGraw Hill declined to pay by the April 14 deadline, ShinyHunters released over 100 GB of data publicly across multiple distributed files.",
+        "McGraw Hill confirmed the breach to BleepingComputer and The Record, secured the misconfigured Salesforce page upon detection, and initiated regulatory notifications. Universities and community colleges subsequently issued student advisories clarifying that academic records, homework portals, and financial aid data were untouched while warning students and faculty to watch for fake textbook-refund and course-access phishing emails targeting both institutional (.edu) and personal email addresses.",
+        "Because physical addresses and phone numbers appeared inconsistently across distributed files, HIBP (cataloging the incident under CC BY 4.0 attribution at https://haveibeenpwned.com/Breach/McGrawHill) advised affected individuals to remain alert for targeted calls, SMS lures, and credential-stuffing attempts using passwords leaked elsewhere."
       ]
     },
     "check_targets": [

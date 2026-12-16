@@ -5,50 +5,108 @@
   "description": "See why a missing profile can still mean a username is unavailable. Learn where to confirm a handle on X, YouTube and Reddit before choosing a new name.",
   "category": "Username search",
   "datePublished": "2026-11-28",
-  "dateModified": "2026-12-10"
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "username looks free but says taken",
+    "username availability checker",
+    "why is username unavailable",
+    "reclaim inactive username",
+    "bluesky at protocol handle",
+    "github inactive username policy"
+  ],
+  "faq": [
+    {
+      "question": "Why is a username unavailable even when the profile URL returns a 404?",
+      "answer": "An HTTP 404 page only shows that no public profile is currently displayed, not that the internal namespace is open. Deleted or deactivated accounts on Reddit, dormant channels on YouTube, system-reserved routing words, trademark blocks, and anti-bot login walls can all keep a handle locked in the backend."
+    },
+    {
+      "question": "Can a third-party username availability checker confirm if I can register a handle?",
+      "answer": "No—neither third-party checkers nor raw HTTP 404 checks can guarantee signup eligibility. Always verify final availability directly inside each platform's official signup or rename form while signed in."
+    },
+    {
+      "question": "How does the GitHub inactive username policy handle abandoned accounts?",
+      "answer": "GitHub assigns names first-come, first-served and does not accept requests to release, transfer, or reclaim usernames simply because they look unused, since private activity is not publicly visible. Valid trademark complaints submitted under the GitHub Trademark Policy are the only requests GitHub reviews for possible username release."
+    }
+  ]
 }
 -->
-<p class="lead">A username can look free in a public search while the platform still holds it for a previous account, blocks it under its naming rules, or refuses it for your account. Use the platform's own signup or rename form to check whether you can claim it. A blank profile page answers only what was visible at that URL.</p>
-
-<h2>Why can a username be taken when no profile appears?</h2>
-<p>Public profile pages and registration forms check different things. A profile page shows what visitors can see. The registration form checks whether the service will assign that exact username to your account.</p>
+<p class="lead">When a <strong>username looks free but says taken</strong>, the discrepancy usually comes down to a gap between what a public profile URL shows and what a platform's internal database allows. A missing user page or an HTTP 404 response only tells you that nothing is currently displayed to the public, not that the handle is eligible for registration.</p>
+<h2 id="why-can-a-username-be-taken-when-no-profile-appears">Why Public Visibility Does Not Equal Registration Eligibility</h2>
+<p>If you run a handle through a third-party <strong>username availability checker</strong> or test a profile URL in your browser, you are only probing the public-facing layer of a platform. Those checks interpret an empty page or HTTP 404 status as an open slot, yet registration and rename forms query internal namespace tables governed by entirely different rules.</p>
+<p>For OSINT practitioners and security teams, understanding <strong>why is username unavailable</strong> requires separating what is visible from what is reserved. Across major social and developer platforms, four mechanisms routinely cause an apparently empty handle to fail during signup:</p>
 <ul>
-  <li><strong>Suspension or deactivation.</strong> A platform can keep a name assigned after it stops showing the normal profile. X specifically lists suspended and deactivated accounts as reasons a name may appear free but fail registration. <a href="https://help.x.com/en/managing-your-account/x-username-rules">X username registration rules</a></li>
-  <li><strong>Permanent restrictions.</strong> Reddit keeps finalized usernames unavailable for reuse even after account deletion. A newly empty profile is therefore insufficient evidence to plan a Reddit launch around that name. <a href="https://support.reddithelp.com/hc/en-us/articles/204579479-Can-I-change-my-username">Reddit username rules</a></li>
-  <li><strong>Different naming rules.</strong> A spelling that works on one platform can break the rules on another. For example, X allows underscores but prohibits hyphens, while YouTube allows a hyphen inside a handle. <a href="https://help.x.com/en/managing-your-account/x-username-rules">X username rules</a> · <a href="https://support.google.com/youtube/answer/11585688">YouTube handle naming guidelines</a></li>
-  <li><strong>An inconclusive visit.</strong> A sign-in prompt or temporary error can leave a public check unresolved. The signup or rename form is the next place to check.</li>
+<li><strong>Locked lifecycle states:</strong> Deactivated, suspended, or banned accounts often keep their handles permanently locked in the backend.</li>
+<li><strong>Cooldowns and fallback reservations:</strong> Recent renames can trigger temporary cooldown windows, while federated systems may hold onto old identifiers—for example, when a user switches a <strong>Bluesky AT Protocol handle</strong> to a custom DNS domain, their previous <code>.bsky.social</code> handle remains reserved.</li>
+<li><strong>System and policy blocklists:</strong> Internal routing words, trademark protections, and profanity filters block strings before any user can claim them.</li>
+<li><strong>Unauthenticated visibility walls:</strong> Anti-bot login walls can hide active profiles from automated scrapers and unauthenticated checkers, making an occupied account look empty from the outside.</li>
+</ul>
+<h2>Locked Forever: Deleted, Deactivated, and Suspended Accounts</h2>
+<p>The most common reason a missing profile cannot be claimed is that the platform intentionally refuses to recycle old identifiers. Retaining those locks prevents impersonation and preserves historical attribution, even after the original owner leaves.</p>
+<h3>Reddit's Permanent Lock on Deleted Usernames</h3>
+<p>On Reddit, usernames are permanent from the moment they are created. Once a username is finalized, it cannot be changed in any way, including its capitalization.</p>
+<p>Crucially for investigators tracking deleted personas, deleting a Reddit account does not release the username for reuse. Reddit also never recycles deactivated or inactive usernames. Anyone who wants a different handle must register a separate account, though Reddit allows users to create multiple accounts verified with the same email address as long as they follow sitewide rules.</p>
+<h3>YouTube Handles and Dormant or Revoked Channels</h3>
+<p>YouTube handles—the unique <code>@</code> identifiers distinct from channel names that power URLs like <code>youtube.com/@youtubecreators</code>—follow a strict one-handle-per-channel model. Handles are not case-sensitive, and YouTube retains dormant channel handles rather than returning them to the public pool.</p>
+<p>YouTube also reserves the right to change, reclaim, or remove a handle at any time. If a handle violates Community Guidelines—for instance, by being violent, offensive, or spammy—YouTube revokes it and generates a replacement handle for the channel. In addition, the platform explicitly prohibits the sale or transfer of handles between users.</p>
+<h2>Can You Reclaim an Inactive Username? The GitHub Inactive Username Policy</h2>
+<p>When a developer profile shows zero public repositories, no commits, and no visible bio, it is tempting to assume the account is abandoned and look for a way to <strong>reclaim inactive username</strong> strings. On GitHub, that assumption runs directly into policy.</p>
+<h3>Why "Empty" Profiles Are Often Active</h3>
+<p>Under the <strong>GitHub inactive username policy</strong>, account names are assigned on a first-come, first-served basis and are intended for immediate and active use. However, GitHub warns that not all activity on the platform is publicly visible; an account with no visible public activity may still be in active use behind the scenes.</p>
+<p>Because private activity cannot be inferred from a public profile page, GitHub does not accept requests to release, transfer, or reclaim usernames on the grounds that they appear inactive or unused. If a desired name is already claimed, users are expected to choose an alternative—such as adding a number, hyphen, or spelling variation.</p>
+<h3>Trademark Complaints vs. Name Squatting</h3>
+<p>There is only one channel GitHub reviews for potentially releasing an already-claimed username: a valid trademark-related complaint submitted under the GitHub Trademark Policy. Outside of verified trademark disputes, manual release requests are rejected.</p>
+<p>At the same time, GitHub prohibits account name squatting. Names may not be reserved or held inactively for future use, and accounts that violate the name squatting policy may be removed or renamed without notice. Attempting to buy, sell, or solicit payment in exchange for GitHub account names is also forbidden and can result in permanent account suspension.</p>
+<h2>Reserved Endpoints, Syntax Rules, and Silent Rejections</h2>
+<p>Sometimes a handle has never belonged to a human user at all, yet the signup form still turns it away.</p>
+<h3>System-Reserved Words and Blocklists</h3>
+<p>Centralized platforms reserve internal routing words and endpoints so user profiles do not collide with application paths—GitHub's public and Enterprise policies, for example, reserve internal endpoints alongside profanity blocklists and trademark protections.</p>
+<p>Decentralized systems apply similar safeguards at the namespace level. Under the AT Protocol specification, providers of handle namespaces—such as services offering subdomains on a registered domain—are encouraged to reserve common segment strings like <code>www</code>, <code>admin</code>, and <code>mail</code>, using public lists of commonly disallowed usernames as a baseline. The AT Protocol also reserves structural strings like <code>_atproto</code>.</p>
+<h3>Character, Script, and Formatting Constraints</h3>
+<p>A handle can also appear free while failing silent syntax or formatting checks during registration. On YouTube, handles must generally run between 3 and 30 characters—though Han and Hangul handles are limited to 1–10 characters, and Ethiopic, Hiragana, and Katakana handles are limited to 2–20 characters. Handles cannot resemble URLs or phone numbers, and separators such as underscores, hyphens, periods, and Latin middle dots cannot appear at the start or end. Mixed-script handles face tight limits as well: left-to-right and right-to-left scripts cannot be combined in a single handle unless numbers are appended to the end.</p>
+
+<h2>How to Verify Handle Availability Without False Positives</h2>
+<p>Checking whether a handle is genuinely open requires moving past surface-level URL probes and testing the same systems that govern registration.</p>
+<h3>Step 1: Test Inside the Official Signup or Rename Flow</h3>
+<p>Neither an HTTP 404 response nor a third-party <strong>username availability checker</strong> can guarantee that a handle is eligible for signup. External tools only observe public HTTP responses, which miss internal cooldowns, reserved endpoints, and deleted-account locks.</p>
+<p>To confirm final availability, sign in and test the string directly inside each platform's official registration or rename form. On YouTube, for instance, you can inspect and edit your handle inside YouTube Studio or at <code>youtube.com/handle</code>. Keep case normalization in mind as you test: handles on YouTube, Reddit, and the AT Protocol are not case-sensitive, so changing capitalization will not bypass an existing claim. In AT Protocol implementations, uppercase input like <code>BlueskyWeb.xyz</code> is normalized to lowercase ASCII (<code>blueskyweb.xyz</code>) before storage and lookup.</p>
+<h3>Step 2: Check Federated and Custom-Domain Resolution</h3>
+<p>Verifying a <strong>Bluesky AT Protocol handle</strong> works differently from checking a centralized database because handles are valid DNS hostnames bound bi-directionally to a persistent Decentralized Identifier (DID). While DNS names allow up to 253 characters, AT Protocol handles are practically capped at 244 characters so that prepending <code>_atproto.</code> for DNS verification stays within the 253-character DNS limit.</p>
+<p>When auditing or setting up a custom-domain handle, confirm both directions of the link: the handle must resolve to the DID, and the DID document must claim the handle back. AT Protocol supports two resolution methods:</p>
+<ul>
+<li><strong>DNS TXT record:</strong> Query <code>_atproto.&lt;handle&gt;</code> for a <code>TXT</code> record whose value starts with <code>did=</code> followed by the full DID (for example, <code>did=did:plc:...</code>). Only one valid record may exist at a time.</li>
+<li><strong>HTTPS well-known endpoint:</strong> Send an HTTPS <code>GET</code> request on port 443 to <code>https://&lt;handle&gt;/.well-known/atproto-did</code> and verify an HTTP <code>200 OK</code> response with <code>Content-Type: text/plain</code> and the bare DID in the body.</li>
+</ul>
+<p>If both methods return conflicting DIDs, the DNS <code>TXT</code> record takes precedence, though services may also treat the result as ambiguous and retry later.</p>
+<h2>Common Pitfalls and False-Positive Traps</h2>
+<p>Even experienced investigators misread availability signals when they assume public absence means internal emptiness.</p>
+<h3>Confusing Private Activity or Deleted Accounts With Open Slots</h3>
+<p>When a <strong>username looks free but says taken</strong>, the most frequent trap is treating an empty public profile as an abandoned account. Under the <strong>GitHub inactive username policy</strong>, not all activity is publicly visible, meaning an account with zero public repositories or commits may still be in active private use.</p>
+<p>A related mistake occurs when tracking personas after an account takedown or self-deletion. On Reddit, deleting an account never frees the username for reuse, and the platform does not recycle deactivated or inactive usernames. Assuming a missing Reddit profile can be re-registered leads to wasted time and failed automation runs.</p>
+<h3>Overlooking Reserved TLDs, Conflicting Records, and Normalization</h3>
+<p>In decentralized namespaces, syntax validity alone does not guarantee resolution. Under AT Protocol rules, handles using reserved top-level domains—such as <code>.onion</code>, <code>.local</code>, <code>.localhost</code>, <code>.arpa</code>, <code>.internal</code>, <code>.example</code>, <code>.alt</code>, or <code>.invalid</code>—pass basic Lexicon syntax checks yet must fail registration and resolution.</p>
+<p>Operational misconfigurations can also break an active handle. If multiple <code>_atproto</code> <code>TXT</code> records point to different DIDs, resolution fails. When a handle for a known DID can no longer be verified bi-directionally, it is marked <code>handle.invalid</code> and cannot be used in most search queries or API requests. Finally, watch for visual lookalike traps—such as <code>paypa1.com</code> impersonating <code>paypal.com</code>, or long handles truncated in user interfaces—when verifying identity across federated clients.</p>
+<h2>Concrete Mitigation and Cleanup Actions</h2>
+<p>Once you know <strong>why is username unavailable</strong> across your target platforms, you can adjust your registration workflow to avoid dead ends and policy violations.</p>
+<h3>Naming Strategy and Early Variation Testing</h3>
+<p>Before locking in a project, product, or investigative alias, check trademark conflicts separately, test realistic handle variations early, and log any platform-specific cooldown windows. When a desired handle is already taken on GitHub, pivot immediately to variations using numbers, hyphens, or alternative spellings. On Reddit, where existing usernames cannot be altered even in capitalization, register a new account for the handle you need—Reddit permits creating multiple accounts verified under the same email address as long as you follow sitewide rules.</p>
+<h3>What to Do When You Need to Reclaim an Inactive Username</h3>
+<p>Skip unofficial handle-release brokers and automated claimers. Attempting to buy, sell, or solicit payment for account names violates GitHub policy and can trigger permanent account suspension, while YouTube explicitly bans the sale and transfer of handles.</p>
+<p>If your goal is to <strong>reclaim inactive username</strong> strings on GitHub, note that manual requests based on apparent inactivity are rejected; GitHub only reviews valid trademark complaints filed under the GitHub Trademark Policy for possible release. For organizations and creators who want full control without waiting on centralized release queues, verifying a custom DNS domain as a <strong>Bluesky AT Protocol handle</strong> eliminates classic namespace squatting altogether.</p>
+<h2>Frequently asked questions</h2>
+<h3>Why is a username unavailable even when the profile URL returns a 404?</h3>
+<p>An HTTP 404 page only shows that no public profile is currently displayed, not that the internal namespace is open. Deleted or deactivated accounts on Reddit, dormant channels on YouTube, system-reserved routing words, trademark blocks, and anti-bot login walls can all keep a handle locked in the backend.</p>
+<h3>Can a third-party username availability checker confirm if I can register a handle?</h3>
+<p>No—neither third-party checkers nor raw HTTP 404 checks can guarantee signup eligibility. Always verify final availability directly inside each platform's official signup or rename form while signed in.</p>
+<h3>How does the GitHub inactive username policy handle abandoned accounts?</h3>
+<p>GitHub assigns names first-come, first-served and does not accept requests to release, transfer, or reclaim usernames simply because they look unused, since private activity is not publicly visible. Valid trademark complaints submitted under the GitHub Trademark Policy are the only requests GitHub reviews for possible username release.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://help.x.com/en/managing-your-account/x-username-rules" rel="noopener noreferrer">X Help Center: X Username Rules and Policies</a></li>
+  <li><a href="https://support.reddithelp.com/hc/en-us/articles/204579479-Can-I-change-my-username" rel="noopener noreferrer">Reddit Help: Reddit: Can I Change My Username?</a></li>
+  <li><a href="https://support.google.com/youtube/answer/11585688" rel="noopener noreferrer">Google / YouTube Help: YouTube Handle Overview</a></li>
+  <li><a href="https://docs.github.com/en/site-policy/other-site-policies/github-username-policy" rel="noopener noreferrer">GitHub Docs: GitHub Username Policy</a></li>
+  <li><a href="https://atproto.com/specs/handle" rel="noopener noreferrer">Bluesky / AT Protocol: AT Protocol Handle Specification</a></li>
 </ul>
 
-<h2>Where can I confirm whether I can use a handle?</h2>
-<p>Use the official form for your own account. If you already have a public presence, review the consequences of changing its handle before you save.</p>
-<table>
-  <caption>Where to check an exact handle on three platforms</caption>
-  <thead>
-    <tr><th scope="col">Platform</th><th scope="col">Where to check</th><th scope="col">What to consider before changing</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">X</th><td>On desktop, open Settings and privacy, then Your account, Account information and Username.</td><td>X says someone else can claim your old username immediately after you change it. <a href="https://help.x.com/en/managing-your-account/change-x-handle">X's rename steps</a></td></tr>
-    <tr><th scope="row">YouTube</th><td>In YouTube Studio, open Customization, then Profile and Handle. Publish to confirm your choice.</td><td>Both handle URLs work during the 14-day hold following a change. YouTube says the old name becomes available afterward. <a href="https://support.google.com/youtube/answer/15920820">YouTube's handle instructions</a></td></tr>
-    <tr><th scope="row">Reddit</th><td>Choose a username while setting up a new account through Reddit's own registration flow.</td><td>A finalized username cannot be changed, including its capitalization. <a href="https://support.reddithelp.com/hc/en-us/articles/204579479-Can-I-change-my-username">Reddit's username instructions</a></td></tr>
-  </tbody>
-</table>
-
-<h2>How can I check a new creator or business name across sites?</h2>
-<ol>
-  <li>Pick the platforms where you will actually post and shortlist two or three names. Record each exact spelling.</li>
-  <li>Use <a href="/footprint#handles">MyRecon's Handle Tryout</a> to compare those candidates on your selected platforms. It checks for public profiles. Open any relevant public match at the source and leave unknown or unchecked rows unresolved.</li>
-  <li>Enter the preferred spelling in each platform's official form. Record the outcome for each platform. If one platform rejects it, try your next candidate before publishing links or commissioning graphics that use the name.</li>
-  <li>After claiming the chosen name, open its public link while signed out and confirm what a visitor sees. Update your site or printed materials with those confirmed links.</li>
-</ol>
-<p>For example, an invented studio might shortlist <code>studio-name</code> and <code>studio_name</code>. The hyphen rules already exclude the first on X, even with an empty public result. The second can go through X and YouTube's separate official forms. Each platform reports its own outcome.</p>
-
-<h2>Should I wait for an inactive or old username?</h2>
-<p>Use the provider's published policy to decide. Reddit explicitly rules out reuse after deletion. Eligible X subscribers can check the Handle Marketplace for names X makes available there. If you control the previous account, check your official account settings or recovery options before settling on a new name.</p>
-<p><a href="https://support.reddithelp.com/hc/en-us/articles/204579479-Can-I-change-my-username">Reddit username rules</a> · <a href="https://help.x.com/en/using-x/x-handle-marketplace">X Handle Marketplace eligibility</a></p>
-
-<h2 id="github-and-bluesky">GitHub and Bluesky handle rules</h2>
-<p><strong>GitHub</strong> treats a renamed handle as free: after you change your username, your old one becomes available for anyone else to claim, so old links to your profile can end up pointing at a stranger. GitHub's username policy also says it does not accept requests to release usernames because they appear inactive or unused. A dormant GitHub profile with the name you want will usually stay where it is.</p>
-<p><strong>Bluesky</strong> handles are domain names. The default looks like <code>name.bsky.social</code>, but you can use a domain you own, such as <code>yourname.com</code>, after publishing a record that proves you control it. If the <code>.bsky.social</code> name is taken, a custom domain is a real alternative rather than a workaround. Each part of a handle can use only letters, digits and hyphens, so underscores are not allowed. The <a href="/guides/bluesky-at-protocol-osint">Bluesky handle guide</a> explains how the proof works.</p>
-<p><a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-personal-account-settings/changing-your-github-username">GitHub username changes</a> · <a href="https://docs.github.com/en/site-policy/other-site-policies/github-username-policy">GitHub username policy</a> · <a href="https://atproto.com/specs/handle">AT Protocol handle specification</a></p>
-
-<p>MyRecon checked the linked platform instructions on <time datetime="2026-11-28">28 November 2026</time>, and the GitHub and Bluesky rules on <time datetime="2026-12-10">10 December 2026</time>. If you are looking for profiles you already own, follow the <a href="/blog/find-your-own-old-accounts.html">old account self-audit</a>.</p>
+<p>Audit public handles across platforms in your browser using the <a href="/username-checker.html">MyRecon username checker</a> or run a <a href="/reverse-username-lookup.html">reverse username lookup</a>.</p>

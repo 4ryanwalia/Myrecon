@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-6109270472398539">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticketmaster Data Breach 2024: 560M Records | MyRecon</title>
+  <meta name="description" content="Live Nation disclosed in May 2024 that Ticketmaster data in a Snowflake cloud database was stolen by ShinyHunters, who listed 560M records for $500,000.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/breaches/case-files/ticketmaster-2024.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Ticketmaster Data Breach 2024: 560M Records | MyRecon">
+  <meta property="og:description" content="Live Nation disclosed in May 2024 that Ticketmaster data in a Snowflake cloud database was stolen by ShinyHunters, who listed 560M records for $500,000.">
+  <meta property="og:url" content="https://www.myrecon.xyz/breaches/case-files/ticketmaster-2024.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ticketmaster Data Breach 2024: 560M Records | MyRecon">
+  <meta name="twitter:description" content="Live Nation disclosed in May 2024 that Ticketmaster data in a Snowflake cloud database was stolen by ShinyHunters, who listed 560M records for $500,000.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/breaches.css?v=1a8ae53d15">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ticketmaster, 2024: 560 million records taken from a cloud warehouse","description":"Live Nation disclosed in May 2024 that Ticketmaster data in a Snowflake cloud database was stolen by ShinyHunters, who listed 560M records for $500,000.","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"articleSection":"Case Files","about":{"@type":"Thing","name":"Ticketmaster Snowflake data breach"},"mainEntityOfPage":"https://www.myrecon.xyz/breaches/case-files/ticketmaster-2024.html","wordCount":2792}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"The Breach Files","item":"https://www.myrecon.xyz/breaches/"},{"@type":"ListItem","position":3,"name":"Case Files","item":"https://www.myrecon.xyz/breaches/case-files/"},{"@type":"ListItem","position":4,"name":"Ticketmaster Snowflake data breach","item":"https://www.myrecon.xyz/breaches/case-files/ticketmaster-2024.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What data was exposed in the 2024 Ticketmaster breach?","acceptedAnswer":{"@type":"Answer","text":"Live Nation confirmed that unauthorized activity inside a third-party cloud database exposed customer names, basic contact details (email addresses, phone numbers, physical addresses), ticket purchase and event histories, and partial payment card data such as encrypted card numbers, last four digits, and expiration dates."}},{"@type":"Question","name":"Did hackers break into Ticketmaster's main website or Snowflake's servers?","acceptedAnswer":{"@type":"Answer","text":"Neither. Investigations by Live Nation, Snowflake, and Mandiant established that attackers (tracked as UNC5537 / ShinyHunters) logged into a Snowflake-hosted database tenant used by Ticketmaster using valid credentials stolen earlier via infostealer malware, bypassing security because multi-factor authentication was not enforced on the account."}},{"@type":"Question","name":"Were 560 million real people actually affected?","acceptedAnswer":{"@type":"Answer","text":"ShinyHunters advertised 1.3 terabytes of data and claimed 560 million Ticketmaster customers, listing it for $500,000 on BreachForums on 27 May 2024. Live Nation did not confirm that full figure, and independent analyses noted that multi-year ticketing warehouses often contain duplicate rows, guest checkouts, and historical entries."}},{"@type":"Question","name":"Is there a Ticketmaster 2024 data breach settlement payout yet?","acceptedAnswer":{"@type":"Answer","text":"No final settlement fund has been approved for the 2024 Ticketmaster/Snowflake breach. Consumer lawsuits were consolidated into federal multidistrict litigation (In re Snowflake, Inc. Data Security Breach Litigation), which remained in active discovery and motion practice through 2026."}}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="MyRecon: The Breach Files" href="https://www.myrecon.xyz/breaches/feed.xml">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+<link rel="stylesheet" href="/assets/css/story-experience.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <article class="article breach-article cf-article">
+      <nav class="breadcrumb bx-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/breaches/">The Breach Files</a> <span aria-hidden="true">/</span> <a href="/breaches/case-files/">Case Files</a> <span aria-hidden="true">/</span> <span aria-current="page">Ticketmaster, 2024: 560 million records taken from a cloud warehouse</span>
+      </nav>
+
+      <header class="bx-head">
+        <div>
+          <span class="kicker">2024 · Ticketing · Cloud</span>
+          <h1>Ticketmaster, 2024: 560 million records taken from a cloud warehouse</h1>
+          <p class="meta">Case file · 13 min read · Published 16 December 2026</p>
+        </div>
+      </header><section class="story-feature" aria-label="Breach briefing"><div class="story-opening"><span class="story-eyebrow">CASE FILE</span><h2 id="ticketmaster-snowflake-data-breach">Ticketmaster Snowflake data breach</h2><p>Live Nation disclosed in May 2024 that Ticketmaster data in a Snowflake cloud database was stolen by ShinyHunters, who listed 560M records for $500,000.</p><a class="story-jump" href="#timelineHeading">Follow the timeline ↓</a></div><figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure></section>
+
+      <dl class="cf-facts">
+        <div class="cf-fact"><dt>People affected</dt><dd>Claimed 560 million customers (1.3 TB); exact verified unique count not published</dd></div>
+        <div class="cf-fact"><dt>When it happened</dt><dd>2 April – 18 May 2024 (per indictment/reporting); identified 20 May 2024</dd></div>
+        <div class="cf-fact"><dt>Made public</dt><dd>31 May 2024 (SEC Form 8-K)</dd></div>
+        <div class="cf-fact"><dt>How they got in</dt><dd>Stolen credentials from infostealer malware used to access a third-party Snowflake cloud database tenant without MFA</dd></div>
+        <div class="cf-fact"><dt>Attributed to</dt><dd>ShinyHunters / UNC5537; Connor Riley Moucka and John Erin Binns indicted (Moucka pleaded guilty August 2026)</dd></div>
+        <div class="cf-fact"><dt>What it cost</dt><dd>Ongoing consolidated federal MDL litigation (In re Snowflake Data Security Breach Litigation); no final settlement as of late 2026</dd></div>
+      </dl>
+      <p class="cf-exposed"><b>What was exposed:</b> Names · Email addresses · Phone numbers · Mailing addresses · Ticket order and event history · Last four digits and expiration dates of payment cards · Encrypted credit card numbers (for some records)</p>
+
+      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">The story</a><a href="#how">How it happened</a><a href="#motive">The motive</a><a href="#outcome">The outcome</a><a href="#cfEmail">Were you part of it?</a></nav><section class="story-timeline" data-story-timeline aria-labelledby="timelineHeading"><div class="story-section-heading"><span class="story-eyebrow">FOLLOW THE RECORD</span><h2 id="timelineHeading">How the story unfolded</h2><p>Open a step to read the detail. Missing dates stay unknown.</p></div><ol><li><details open><summary><span class="timeline-number">01</span>Reported incident</summary><p>2 April – 18 May 2024 (per indictment/reporting); identified 20 May 2024</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li><li><details><summary><span class="timeline-number">02</span>Public disclosure</summary><p>31 May 2024 (SEC Form 8-K)</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li><li><details><summary><span class="timeline-number">03</span>Entry point</summary><p>Stolen credentials from infostealer malware used to access a third-party Snowflake cloud database tenant without MFA</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li><li><details><summary><span class="timeline-number">04</span>Response and consequences</summary><p>Ongoing consolidated federal MDL litigation (In re Snowflake Data Security Breach Litigation); no final settlement as of late 2026</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li></ol></section>
+      <section class="bx-story-section"><h2 id="story">The story behind the breach</h2><p>In May 2024, the Ticketmaster data breach 2024 exposed one of the largest caches of consumer ticketing records ever assembled, after extortionists claimed to have stolen 1.3 terabytes of data covering 560 million users.</p>
+<p>Parent company Live Nation Entertainment confirmed unauthorized activity inside a third-party cloud database environment containing primarily Ticketmaster LLC records, including customer names, mailing and email addresses, phone numbers, event purchase histories, and partial payment card details. The Ticketmaster Snowflake breach did not stem from a software flaw in Ticketmaster's consumer website or in Snowflake's underlying cloud platform.</p>
+<p>Instead, attackers tracked as UNC5537 purchased valid corporate and contractor login credentials harvested years earlier by commodity infostealer malware on unmanaged endpoints. Because the targeted Snowflake warehouse account lacked enforced multi-factor authentication (MFA) and strict IP network allow-lists, the intruders signed in cleanly and ran automated SQL queries to extract entire customer tables.</p></section>
+      <section class="bx-story-section"><h2 id="how">How did it happen?</h2><p>Stolen credentials from infostealer malware used to access a third-party Snowflake cloud database tenant without MFA</p>
+<p>The Infostealer Credential Vector Forensic evidence from Mandiant and Snowflake points to stolen credentials rather than a zero-day exploit or a breach of Ticketmaster's front-end ticketing servers. Over several years, in some cases as early as 2020, commodity infostealer malware strains including LummaC2, Vidar, and Raccoon infected personal or contractor laptops outside corporate management.</p>
+<p>Those infections captured saved browser logins and session details, which circulated in bulk Telegram channels and underground markets until UNC5537 filtered the logs for cloud-warehouse hostnames and Snowsight login URLs. Using valid corporate and contractor credentials purchased from those markets, the attackers authenticated directly into Ticketmaster's Snowflake environment.</p></section>
+      <section class="bx-story-section"><h2 id="motive">What was the motive?</h2><p>Financial extortion and illicit sale: ShinyHunters listed the 1.3 TB Ticketmaster database on BreachForums for $500,000 while demanding ransom from Live Nation.</p><p class="bx-check-note">Claims and demands are reported as such; they do not establish every attacker's intention.</p></section>
+      <section class="bx-story-section"><h2 id="outcome">What was the outcome?</h2><p>Ongoing consolidated federal MDL litigation (In re Snowflake Data Security Breach Litigation); no final settlement as of late 2026</p>
+<p>Forensic findings and international prosecutions Following its May 20 detection and the May 31 Live Nation SEC 8-K breach filing, Live Nation retained external forensic incident responders and notified law enforcement. Joint forensic investigations by Mandiant and Snowflake, published in June 2024, established that Ticketmaster was one of roughly 165 enterprise customers hit in the UNC5537 credential-harvesting campaign between April and May 2024.</p>
+<p>Internationally, Australia's National Office of Cyber Security engaged directly with Ticketmaster, while the FBI offered investigative assistance to Australian authorities. Criminal accountability moved through cross-border policing.</p>
+<p>In November 2024, U.S. federal prosecutors unsealed indictments charging Moucka and U.S. national John Erin Binns (&quot;Waifu&quot;) with conspiracy, computer fraud, wire fraud, and aggravated identity theft tied to the Snowflake extortion campaign, charges covering Ticketmaster, AT&amp;T, and other victims.</p>
+<p>Reported scale: Claimed 560 million customers (1.3 TB); exact verified unique count not published.</p></section>
+      <details class="bx-full-story"><summary>Read the full account and timeline · 13 min</summary><p>In May 2024, the <strong>Ticketmaster data breach 2024</strong> exposed one of the largest caches of consumer ticketing records ever assembled, after extortionists claimed to have stolen 1.3 terabytes of data covering 560 million users. Parent company Live Nation Entertainment confirmed unauthorized activity inside a third-party cloud database environment containing primarily Ticketmaster LLC records, including customer names, mailing and email addresses, phone numbers, event purchase histories, and partial payment card details.</p>
+<p>The <strong>Ticketmaster Snowflake breach</strong> did not stem from a software flaw in Ticketmaster's consumer website or in Snowflake's underlying cloud platform. Instead, attackers tracked as UNC5537 purchased valid corporate and contractor login credentials harvested years earlier by commodity infostealer malware on unmanaged endpoints. Because the targeted Snowflake warehouse account lacked enforced multi-factor authentication (MFA) and strict IP network allow-lists, the intruders signed in cleanly and ran automated SQL queries to extract entire customer tables.</p>
+<h2 id="timeline-of-intrusion-and-discovery">Timeline of Intrusion and Discovery</h2>
+<h3>Initial Compromise and May 20 Detection</h3>
+<p>Joint forensic investigations by Mandiant and Snowflake later established that the intrusion formed part of a broader UNC5537 credential-harvesting campaign targeting roughly 165 enterprise Snowflake customers between April and May 2024. On May 20, 2024, Live Nation identified unauthorized activity within that third-party cloud database environment and retained external forensic investigators to determine what had occurred. The discovery came three days before the U.S. Department of Justice and 30 state and district attorneys general filed a civil antitrust lawsuit against Live Nation and Ticketmaster.</p>
+<h3>Dark Web Listing and the Live Nation SEC 8-K Breach Disclosure</h3>
+<p>Seven days after internal detection, on May 27, 2024, the cybercrime collective ShinyHunters advertised the stolen database on the relaunched BreachForums marketplace. The <strong>ShinyHunters Ticketmaster 560 million</strong> listing offered the 1.3-terabyte archive for a one-time sale price of $500,000—reported in British press as roughly £400,000—while demanding extortion payments from Live Nation to prevent public release. An apparent associate also posted the dataset on a second forum around the same time. Following initial media reports on May 29 and May 30, Live Nation filed a Form 8-K with the U.S. Securities and Exchange Commission on May 31, 2024. That <strong>Live Nation SEC 8-K breach</strong> disclosure confirmed the May 20 detection and May 27 dark web listing, noted cooperation with law enforcement, and stated that the incident was not reasonably likely to have a material impact on overall operations or financial condition.</p>
+<h3>Consumer Notices, Indictments, and Legal Fallout</h3>
+<p>Live Nation began mailing formal consumer breach notices in July 2024, offering 12 months of identity monitoring. Consumer lawsuits across the United States were consolidated into federal multidistrict litigation (<em>In re Snowflake, Inc. Data Security Breach Litigation</em>), alongside regulatory inquiries in the United States, Australia, and Europe. In November 2024, federal prosecutors unsealed indictments charging Canadian national Connor Riley Moucka ("Judische") and U.S. national John Erin Binns ("Waifu") with conspiracy, computer fraud, wire fraud, and aggravated identity theft tied to the Snowflake extortion campaign—charges encompassing Ticketmaster, AT&amp;T, and other victims. Arrested in Canada and extradited in July 2025, Moucka pleaded guilty in August 2026 in the U.S. District Court for the Western District of Washington to hacking over 165 organizations and extorting victims. As of late 2026, no final <strong>Ticketmaster breach settlement</strong> fund had been approved, prompting consumer warnings against fraudulent claim-phishing messages.</p>
+<h2 id="how-the-breach-happened">How the Breach Happened</h2>
+<h3>The Infostealer Credential Vector</h3>
+<p>Forensic evidence from Mandiant and Snowflake points to stolen credentials rather than a zero-day exploit or a breach of Ticketmaster's front-end ticketing servers. Over several years—in some cases as early as 2020—commodity infostealer malware strains including LummaC2, Vidar, and Raccoon infected personal or contractor laptops outside corporate management. Those infections captured saved browser logins and session details, which circulated in bulk Telegram channels and underground markets until UNC5537 filtered the logs for cloud-warehouse hostnames and Snowsight login URLs. Using valid corporate and contractor credentials purchased from those markets, the attackers authenticated directly into Ticketmaster's Snowflake environment.</p>
+<h3>Architectural and Operational Weaknesses</h3>
+<p>The decisive operational failure was the absence of layered access controls on the cloud warehouse account. At the time of the campaign, Snowflake permitted single-factor password authentication by default for legacy service and analyst accounts unless an enterprise customer explicitly enabled MFA and network policies. Without phishing-resistant MFA or strict IP allow-lists restricting access to trusted corporate networks, a single unrotated password granted unrestricted entry. Once inside, the intruders executed automated SQL queries and bulk data-egress commands—such as <code>COPY INTO</code> or <code>GET</code>—to stage and download entire customer tables without triggering immediate automated blocks.</p>
+<h3>Verifiable Evidence and Disputed Claims</h3>
+<p>Several technical and quantitative claims surrounding the breach remain either unconfirmed or disputed in public filings:</p>
+<ul>
+<li><strong>Vendor and mechanism omissions:</strong> Live Nation's May 31 Form 8-K did not name Snowflake as the third-party cloud provider, describe how attackers entered the environment, or confirm whether the intrusion had been contained. Independent confirmation of the cloud vector came from Mandiant and Snowflake's June 2024 forensic findings and subsequent federal prosecutions.</li>
+<li><strong>Record count vs. unique individuals:</strong> ShinyHunters claimed 560 million customers were affected, a figure news outlets could not immediately verify. When mailing consumer notices in July 2024, Live Nation cautioned that historical warehouse rows included inactive and duplicate entries rather than 560 million unique living individuals.</li>
+<li><strong>Payment cards and ticket barcodes:</strong> Compromised fields included encrypted credit card numbers alongside the last four digits, expiration dates, and fraud-prevention metadata, while full unencrypted CVVs were never confirmed. After sample leaks briefly exposed ticket barcodes for major concerts and sporting events, Ticketmaster stated that its SafeTix rotating-barcode system prevented static barcode replay at venue gates.</li>
+<li><strong>Scope of DOJ attribution:</strong> While the Justice Department's August 2026 press release detailed Moucka's guilty plea for using stolen credentials to compromise over 165 customers of a U.S. software-as-a-service company—resulting in over $2.5 million in ransom payments and over $9.5 million in corporate losses—the release itself did not name Ticketmaster or Snowflake. The link to Ticketmaster rests on the November 2024 federal indictments and Mandiant's investigation.</li>
+</ul>
+
+<h2 id="why-it-happened-and-attacker-motive">Why it happened and attacker motive</h2>
+<h3>Extortion economics, not espionage</h3>
+<p>There is no evidence of state-sponsored espionage in the <strong>Ticketmaster data breach 2024</strong>; every stage of the intrusion was built around direct financial extraction. Operating as an administrator on the relaunched BreachForums marketplace, ShinyHunters listed the <strong>ShinyHunters Ticketmaster 560 million</strong> archive—1.3 terabytes of customer records—for a one-time sale price of $500,000, reported in British coverage as roughly £400,000, while demanding extortion payments from Live Nation to suppress public release. An apparent associate also posted the dataset on a second cybercrime forum around the same time.</p>
+<p>The <strong>Ticketmaster Snowflake breach</strong> followed a repeatable commercial playbook rather than a targeted political operation. ShinyHunters had already built a reputation in 2020 and 2021 by exposing customer records from more than 60 companies. In the same week as the Ticketmaster listing, the group advertised 30 million Santander bank customer records for $2 million (£1.6 million), taunting the bank to buy back its own data. Across the broader cloud-warehouse campaign prosecuted by the U.S. Department of Justice—which compromised at least 165 organizations between February and October 2024—Canadian national Connor Riley Moucka ("Judische") and his co-conspirators threatened to publish or auction stolen databases across BreachForums, Exploit.in, XSS.is, and Telegram unless victims paid.</p>
+<p>Court records show the campaign was lucrative even when individual victims refused to pay. The conspirators collected more than $2.5 million in ransom payments overall, with Moucka personally pocketing at least $495,000. In at least one case during that broader spree, Moucka re-extorted a victim by threatening further disclosure using stolen records belonging to a government officer and a former government officer's immediate family. Meanwhile, victimized companies suffered over $9.5 million in actual losses, excluding downstream harm to at least 100 million individuals.</p>
+<h3>Systemic incentives in the credential market</h3>
+<p>If extortion supplied the motive, the underground credential economy supplied the means. Attackers did not invest in expensive software zero-days against Ticketmaster's consumer website or Snowflake's core platform. Instead, commodity infostealer malware—including LummaC2, Vidar, and Raccoon—infected personal or contractor laptops outside corporate management over several years, in some cases as early as 2020. Those infections harvested saved browser passwords and session details that sat in bulk Telegram channels and criminal markets until UNC5537 filtered the logs for cloud-warehouse hostnames and Snowsight login URLs.</p>
+<p>Systemic defaults magnified that cheap supply of stolen logins. Because Snowflake permitted single-factor password authentication by default for legacy service and analyst accounts unless an enterprise customer explicitly enforced multi-factor authentication (MFA) and network policies, a single unrotated password handed intruders unrestricted SQL export capability. As University of Wollongong cybersecurity professor Katina Michael noted in coverage of the breach, companies, governments, and consumers were failing to invest in basic protections such as two-factor authentication, warning that breach counts could eventually reach one billion people.</p>
+<h2 id="what-happened-next-investigation-regulatory-response-and-aftermath">What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Forensic findings and international prosecutions</h3>
+<p>Following its May 20 detection and the May 31 <strong>Live Nation SEC 8-K breach</strong> filing, Live Nation retained external forensic incident responders and notified law enforcement. Joint forensic investigations by Mandiant and Snowflake, published in June 2024, established that Ticketmaster was one of roughly 165 enterprise customers hit in the UNC5537 credential-harvesting campaign between April and May 2024. Internationally, Australia's National Office of Cyber Security engaged directly with Ticketmaster, while the FBI offered investigative assistance to Australian authorities.</p>
+<p>Criminal accountability moved through cross-border policing. In November 2024, U.S. federal prosecutors unsealed indictments charging Moucka and U.S. national John Erin Binns ("Waifu") with conspiracy, computer fraud, wire fraud, and aggravated identity theft tied to the Snowflake extortion campaign—charges covering Ticketmaster, AT&amp;T, and other victims. Arrested in Canada six months after the intrusions began, with assistance from the Royal Canadian Mounted Police, the Australian Federal Police, Spain's Guardia Civil, the Security Service of Ukraine, and the Turkish National Police, Moucka was extradited in July 2025. On August 5, 2026, he pleaded guilty in the U.S. District Court for the Western District of Washington to four felony counts, facing a mandatory minimum of two years for aggravated identity theft and up to 30 years on the remaining charges at his October 27 sentencing. The prosecution echoed the January 2024 Seattle sentencing of French ShinyHunters member Sebastien Raoult to three years in prison and more than $5 million in restitution for earlier intrusions.</p>
+<h3>Regulatory scrutiny and concurrent antitrust pressure</h3>
+<p>Live Nation's May 31 Form 8-K drew scrutiny for what it left out as much as what it confirmed. The filing stated that the incident had not had, and was not reasonably likely to have, a material impact on overall operations or financial condition, yet it omitted Snowflake's name, the intrusion vector, and whether the breach had been contained. While the U.S. Cybersecurity and Infrastructure Security Agency referred press inquiries back to Ticketmaster, regulatory authorities in the United States, Australia, and Europe opened inquiries into the exposure.</p>
+<p>The cyber crisis also collided with acute antitrust pressure. Live Nation identified the unauthorized warehouse activity on May 20, just three days before the U.S. Department of Justice and 30 state and district attorneys general filed a 128-page civil antitrust lawsuit in the Southern District of New York. That suit accused Live Nation and Ticketmaster of illegally monopolizing live entertainment and sought structural remedies that could break the two companies apart.</p>
+<h3>Verified record revisions, litigation, and architectural lessons</h3>
+<p>In July 2024, Live Nation began mailing formal consumer breach notices offering 12 months of identity monitoring. Those notices included an important factual revision to the headline 560 million figure: Live Nation cautioned that historical warehouse rows contained inactive and duplicate entries rather than 560 million unique living individuals. Nationwide consumer lawsuits were consolidated into federal multidistrict litigation (<em>In re Snowflake, Inc. Data Security Breach Litigation</em>). As of late 2026, no final <strong>Ticketmaster breach settlement</strong> fund had been approved, prompting warnings to consumers about fraudulent "Ticketmaster breach claim" phishing messages.</p>
+<p>For affected concertgoers and sports fans, practical risk centered less on immediate payment-card fraud—since full unencrypted CVVs were never confirmed—than on convincing ticket-transfer phishing, fake refund lures, and credential stuffing where victims reused Ticketmaster passwords on email or banking accounts. On the technical side, after sample ticket barcodes for major concerts and sporting events briefly leaked online, Ticketmaster emphasized that its SafeTix rotating-barcode architecture prevented static barcode replay at venue gates. More broadly, defenders distilled three operational imperatives from the disclosure: enforce phishing-resistant MFA on every cloud data warehouse account without exception, rotate service-account keys automatically, and monitor bulk <code>COPY INTO</code> or <code>GET</code> data-egress commands originating from anomalous autonomous systems.</p>
+
+<h2 id="practical-lessons-for-security-teams-and-affected-individuals">Practical lessons for security teams and affected individuals</h2>
+<h3>Operational takeaways for security teams</h3>
+<p>The <strong>Ticketmaster Snowflake breach</strong> demonstrated that perimeter defenses on a company's public website mean little if a back-end data warehouse accepts a single password. Because Snowflake permitted single-factor password logins by default for legacy service and analyst accounts unless a customer explicitly enabled multi-factor authentication (MFA) and network policies, one unrotated password gave intruders full SQL export access. Security teams should enforce phishing-resistant MFA on every cloud data warehouse account without exception.</p>
+<p>Organizations also need to treat contractor and personal endpoints as an active long-term risk. In the <strong>Ticketmaster data breach 2024</strong>, attackers used valid corporate and contractor credentials harvested years earlier—sometimes as early as 2020—by commodity infostealer malware such as LummaC2, Vidar, and Raccoon on unmanaged laptops. Those stolen logs often sit in Telegram channels and underground markets for years before crews like UNC5537 filter them for cloud-warehouse hostnames and Snowsight URLs. To cut off that path, defenders should pair strict IP network allow-lists with automatic rotation of service-account keys and active monitoring for bulk <code>COPY INTO</code> or <code>GET</code> data-egress commands coming from unusual autonomous systems.</p>
+<p>Finally, the <strong>Live Nation SEC 8-K breach</strong> filing showed how incomplete early disclosures complicate public response. Live Nation's May 31 filing confirmed the May 20 intrusion detection and the May 27 dark web listing, while stating that the incident was not reasonably likely to have a material impact on overall operations or financial condition. However, the filing left out Snowflake's name, the intrusion method, and whether the breach had been contained, leaving customers and analysts to wait for external forensic findings and later notices. As University of Wollongong cybersecurity professor Katina Michael warned after the incident, organizations and governments were still failing to invest in basic protections such as two-factor authentication.</p>
+<h3>Lessons for consumers in the cloud-warehouse era</h3>
+<p>For everyday ticket buyers, the <strong>ShinyHunters Ticketmaster 560 million</strong> leak highlighted how long-lived personal details fuel secondary scams even without full payment-card theft. The exposed fields included full names, mailing addresses, email addresses, phone numbers, and ticket purchase histories. When attackers hold a person's event history alongside their contact details, phishing emails and text messages become far more convincing than generic spam. It also underscored the danger of password reuse: even when an exposed warehouse table does not hand over a live login, criminals routinely test exposed emails through credential stuffing if victims reused their Ticketmaster password on email or banking accounts.</p>
+<h2 id="concrete-remediation-steps-for-exposed-individuals">Concrete remediation steps for exposed individuals</h2>
+<h3>Lock down logins and filter targeted phishing</h3>
+<ul>
+<li><strong>Replace reused passwords and turn on two-factor authentication:</strong> Anyone who used their Ticketmaster password on an email inbox, bank account, or other online service should change those passwords immediately to unique ones and enable two-factor authentication wherever supported.</li>
+<li><strong>Verify ticket transfers and refund notices inside the official app:</strong> Because exposed records included event and purchase histories, affected concertgoers and sports fans face heightened risk from fake refund messages and ticket-transfer phishing. Always log in directly through Ticketmaster's official app or website rather than clicking links in emails or texts.</li>
+<li><strong>Rely on rotating mobile barcodes at the venue:</strong> After sample ticket barcodes for major concerts and sporting events briefly appeared online, Ticketmaster noted that its SafeTix rotating-barcode system prevents static barcode screenshots or leaks from being replayed at venue gates.</li>
+</ul>
+<h3>Monitor cards, use identity protection, and track settlement news</h3>
+<ul>
+<li><strong>Review bank and card statements regularly:</strong> Exposed payment fields included encrypted credit card numbers, the last four digits, expiration dates, and fraud-prevention metadata, though full unencrypted CVV security codes were not confirmed. While that lowers the likelihood of immediate card-not-present fraud compared with a full CVV leak, consumers should still watch monthly statements for unfamiliar charges.</li>
+<li><strong>Use the offered identity monitoring if notified:</strong> In July 2024, Live Nation began mailing formal consumer breach notices offering 12 months of identity monitoring, while cautioning that historical warehouse rows included duplicate and inactive entries rather than 560 million unique living people.</li>
+<li><strong>Ignore fake payout links:</strong> Nationwide consumer lawsuits were consolidated into federal multidistrict litigation (<em>In re Snowflake, Inc. Data Security Breach Litigation</em>), alongside regulatory inquiries in the United States, Australia, and Europe. Because no final <strong>Ticketmaster breach settlement</strong> fund had been approved as of late 2026, consumers should treat any unsolicited "Ticketmaster breach claim" text or email as phishing.</li>
+</ul></details>
+
+      <!-- After the reporting, not before it. Somebody who has just read how a
+           breach unfolded is far likelier to want the check than someone who
+           landed here and was asked for an address in the first screen. -->
+      <form class="bx-check" data-breach-check data-targets="[]">
+        <h2 id="were-you-part-of-this-breach">Were you part of this breach?</h2>
+        <label for="cfEmail">Check your email for this incident</label>
+        <div class="bx-check-row">
+          <input id="cfEmail" type="email" disabled inputmode="email" autocomplete="email"
+                 placeholder="you@example.com" required aria-describedby="cfEmailNote">
+          <button class="btn btn-sm" type="submit" disabled>Check my address</button>
+        </div>
+        <p class="bx-check-note" id="cfEmailNote">Only a result for this incident is shown. On submission, your email is sent through MyRecon to XposedOrNot for a breach lookup. MyRecon does not save this check to your history. Some incidents have no searchable email records.</p>
+        <p class="bx-check-result" role="status" aria-live="polite" hidden></p>
+        <noscript><p>Enable JavaScript to check your email here.</p></noscript>
+      </form>
+
+      <h2 id="questions-people-ask">Questions people ask</h2>
+      <div class="bx-faq">
+        <h3>What data was exposed in the 2024 Ticketmaster breach?</h3>
+        <p>Live Nation confirmed that unauthorized activity inside a third-party cloud database exposed customer names, basic contact details (email addresses, phone numbers, physical addresses), ticket purchase and event histories, and partial payment card data such as encrypted card numbers, last four digits, and expiration dates.</p>
+
+        <h3>Did hackers break into Ticketmaster's main website or Snowflake's servers?</h3>
+        <p>Neither. Investigations by Live Nation, Snowflake, and Mandiant established that attackers (tracked as UNC5537 / ShinyHunters) logged into a Snowflake-hosted database tenant used by Ticketmaster using valid credentials stolen earlier via infostealer malware, bypassing security because multi-factor authentication was not enforced on the account.</p>
+
+        <h3>Were 560 million real people actually affected?</h3>
+        <p>ShinyHunters advertised 1.3 terabytes of data and claimed 560 million Ticketmaster customers, listing it for $500,000 on BreachForums on 27 May 2024. Live Nation did not confirm that full figure, and independent analyses noted that multi-year ticketing warehouses often contain duplicate rows, guest checkouts, and historical entries.</p>
+
+        <h3>Is there a Ticketmaster 2024 data breach settlement payout yet?</h3>
+        <p>No final settlement fund has been approved for the 2024 Ticketmaster/Snowflake breach. Consumer lawsuits were consolidated into federal multidistrict litigation (In re Snowflake, Inc. Data Security Breach Litigation), which remained in active discovery and motion practice through 2026.</p>
+      </div>
+
+      <!-- After the questions, before the sources. A case file explains a
+           breach that is over; the one thing it cannot do is tell the reader
+           about the next one. The note keeps the app's two alerts apart: only
+           the per-address one sends anything. -->
+      <aside class="bx-offer">
+        <h3>Hear about the next breach</h3>
+        <p>MyRecon for Android checks once a day for newly published breaches and tells you who was hit and how many accounts were exposed. Enable breach alerts in the app to follow new reports.</p>
+        <p class="bx-offer-note">A separate switch can watch your own address as well. That check has to send the address to a breach lookup service, and the app says so before you turn it on.</p>
+        <p><a class="btn btn-sm" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dcase_file%26utm_campaign%3Dbreach_alerts" target="_blank" rel="noopener">Get breach alerts on Android →</a></p>
+      </aside>
+
+      <h2 id="story-sources">Sources</h2>
+      <ul class="cf-sources">
+        <li><a href="https://www.sec.gov/Archives/edgar/data/1335258/000133525824000081/lyv-20240520.htm" target="_blank" rel="noopener nofollow">Live Nation Entertainment SEC Form 8-K disclosure, 31 May 2024</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.theguardian.com/technology/article/2024/jun/01/live-nation-investigating-data-breach-of-its-us-ticketmaster-unit" target="_blank" rel="noopener nofollow">The Guardian, &quot;Live Nation confirms Ticketmaster data breach&quot;, 1 June 2024</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.cbsnews.com/news/ticketmaster-breach-shinyhunters-560-million-customers/" target="_blank" rel="noopener nofollow">CBS News, &quot;Ticketmaster breach by ShinyHunters allegedly exposes 560 million customers&quot;, May 2024</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.cybersecuritydive.com/news/live-nation-ticketmaster-cyberattack/717787/" target="_blank" rel="noopener nofollow">Cybersecurity Dive, &quot;Live Nation investigates Ticketmaster breach&quot;, June 2024</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.justice.gov/opa/pr/canadian-man-pleads-guilty-hacking-us-cloud-storage-provider-and-extorting-its-customers" target="_blank" rel="noopener nofollow">U.S. Department of Justice, Connor Moucka guilty plea release, August 2026</a>, Primary or investigative reporting on the incident.</li>
+      </ul>
+      <h2 id="read-next">Read next</h2>
+      <ul class="bx-related">
+        <li><a href="/breaches/case-files/dell-2024.html">Dell, 2024: 49 million customer records scraped from a partner API</a></li>
+        <li><a href="/breaches/case-files/ascension-healthcare-2024.html">Ascension, 2024: 5.6 million patients and a month on paper charts</a></li>
+        <li><a href="/breaches/case-files/snowflake-2024.html">Snowflake, 2024: 165 companies breached without anyone touching Snowflake</a></li>
+        <li><a href="/breaches/case-files/att-2024.html">AT&amp;T, 2024: who called whom, for nearly every customer</a></li>
+        <li><a href="/breaches/case-files/collection-1-2019.html">Collection #1, 2019: 773 million addresses, and nobody was breached</a></li>
+      </ul>
+
+      <p class="bx-method">Case files are written from the public record: regulatory findings, court filings, company disclosures and contemporaneous reporting, cited above. Figures are the ones the organisation or its regulator finally settled on, which is often not the number first reported, where that differs, the page says so. Disputed accounts are marked as disputed rather than resolved in either direction.</p>
+
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/breaches/case-files/">← All case files</a> <a class="btn btn-ghost" href="/breaches/">Breach archive →</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/env.js?v=10" defer></script>
+  <script src="/assets/js/config.js?v=78156bad7a" defer></script>
+  <script src="/assets/js/breach-check.js?v=fb9bb3c072" defer></script>
+  <script src="/assets/js/consent.js?v=10" defer></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+<script src="/assets/js/article-story.js" defer></script>
+</body>
+</html>

@@ -60,7 +60,7 @@
   *{box-sizing:border-box;margin:0;padding:0}</style>
   <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=329234f64c">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
   <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
   <link rel="stylesheet" href="/assets/css/search-discovery.css">
   <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
@@ -118,6 +118,7 @@
 <nav class="search-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">MyRecon</a></li><li><span aria-current="page">Research</span></li></ol></nav>
 <h1>Username search research and datasets</h1>
 <p>Choose a dataset to check a claim about public profile lookups. Each study links to the recorded results and explains which platforms, tools and dates it covers. The CSV files and methods are freely accessible without an account.</p>
+<p>Alongside the pinned username lookup datasets below, read our December 2026 comparative threat research on <a href="/blog/infostealer-logs-vs-server-breaches-2026.html">infostealer logs vs server breaches</a>, examining credential-stealer malware exposure, session cookie replay risk, and incident-response priorities.</p>
 <div class="editorial-table-wrap" tabindex="0" role="region" aria-label="Compare MyRecon username search studies">
 <table>
 <caption>Choose a study by research question</caption>
@@ -173,6 +174,12 @@
 <h2 id="whatsmyname-replay">WhatsMyName frozen rule replay</h2>
 <p>The WhatsMyName project was archived on <time datetime="2026-11-09">9 November 2026</time>. On 27 November MyRecon replayed each of its 690 active site rules once against the live site, using the rule's own known handle and a random control handle, and classified each response with the rule's own found and missing conditions.</p>
 <p>291 rules (42.2%) still behaved as written, finding the known handle and not the control. For 269 rules neither request could be classified, and 79 found the known handle but could not classify the control. A small number failed with connection errors or timeouts. <a href="/downloads/whatsmyname-rule-replay-2026-11-27.csv">Download the 690-row CSV</a> or read what the result means in <a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a>.</p>
+</section>
+
+<section>
+<h2 id="infostealer-vs-server-breaches">Infostealer logs vs server breaches (2026 threat analysis)</h2>
+<p>Published in <time datetime="2026-12-16">December 2026</time>, our comparative research report examines why endpoint infostealer malware logs present distinct risks compared with traditional server-side database breaches. Because stealer logs capture browser session cookies, saved credentials, and device context directly from an infected machine, rotating a password without revoking active sessions and cleaning the host leaves accounts exposed.</p>
+<p><a href="/blog/infostealer-logs-vs-server-breaches-2026.html">Read the infostealer logs vs server breaches 2026 research study</a> for sourced incident analysis, session-revocation steps, and public-exposure checks.</p>
 </section>
 
 <section>
@@ -235,7 +242,7 @@
   </div>
 </footer>
   <script src="/assets/js/config.js?v=78156bad7a"></script>
-  <script src="/assets/js/app.js?v=65b5936f36"></script>
+  <script src="/assets/js/app.js?v=c357fe4795"></script>
   <script src="/assets/js/consent.js"></script>
   <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
 <script src="/assets/js/app-nudge.js?v=c899f7bb38" defer></script>

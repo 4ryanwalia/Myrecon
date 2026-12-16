@@ -1,23 +1,7 @@
-<p>An order history attached to a delivery address and a phone number is not
-retail data, it is a behavioural record. Where you live, roughly when you are
-home, how often you order, how much you spend and how many people you are
-ordering for. Twenty-two and a half million of those, from a company most
-customers thought of as a way to get dinner.</p>
+<p>What happened: In spring 2021, Domino's India (dominos.co.in, operated by master franchisee Jubilant FoodWorks) suffered a massive breach exposing roughly 13 terabytes of customer order history spanning 2015 to early 2021. After hackers listed the 13 TB archive (claiming 180 million, or 18 crore, order records) for sale on a hacking forum in April 2021, Jubilant FoodWorks acknowledged an information security incident dated 24 March 2021. When Have I Been Pwned (HIBP) indexed the leaked corpus on 3 June 2021, it verified 22,527,655 unique email addresses across five data classes: email addresses, names, phone numbers, physical delivery addresses, and purchase histories. Independent testing by The Quint of a public dark-web search portal launched by the hackers on 22 May 2021 confirmed exposure of delivery addresses, GPS coordinates, order timestamps, and amounts spent, while confirming no credit card numbers, CVVs, or passwords were leaked.</p>
 
-<p>What made this breach notorious in India was what happened after it: a
-public search interface was built on top of the data, so that anyone could type
-a phone number and read back the orders and addresses attached to it. That step
-is the one worth remembering. A dump on a forum has a small audience with some
-technical patience; a search box has everybody. The same records become a
-different kind of danger when the barrier drops from "can navigate a hacking
-forum" to "can type".</p>
+<p>How it happened (technical root cause): Jubilant FoodWorks never published a technical post-mortem identifying the exploited vulnerability, misconfiguration, or compromised credential. Indian researcher Rajshekhar Rajaharia stated he had alerted CERT-In on 5 March 2021 regarding a potential 200-million-order Domino's leak, nearly three weeks before Domino's cited 24 March date, a discrepancy never officially reconciled.</p>
 
-<p>The fraud that follows is the refund call, and it works because the caller
-opens with a real order. Something went wrong with your last delivery, we are
-processing a refund, approve the request on your phone. No merchant in India or
-anywhere else returns money by asking you to approve a UPI collect request or
-read out a one-time code, a refund travels back along the payment that made
-it, with nothing required from you.</p>
+<p>Why it happened (motive and threat actor context): The breach began as a ransom extortion attempt spotted by Hudson Rock CTO Alon Gal in April 2021, with attackers demanding 10 to 50 bitcoin (roughly $550,000 at the time) for exclusivity or 2 to 8 bitcoin per buyer. When Jubilant refused to pay, the attackers retaliated by launching a searchable dark-web lookup portal allowing anyone to query phone numbers or emails, amplifying doxxing, location-tracking, and UPI refund-scam risks.</p>
 
-<p>The record says 13TB of data appeared for sale in April 2021 and that the company dated the breach to March, which is a short gap between intrusion and sale. Food delivery data also stays accurate for a long time. People rarely move house as often as they order dinner, so an address and phone number from 2021 are still a reasonable guess at where many customers live today, which is why this breach keeps its value years after the event.</p>
-<p>Delivery addresses also include workplaces, hostels and family homes, and the name on an order is not always the person who lives there. If you ordered for others, or others ordered to your address, more than one person in your household may receive calls that reference the same order history. A household rule that nobody shares a one-time code or approves a payment request in response to an inbound call covers everyone at once.</p>
+<p>What happened next (timeline and remediation): Jubilant confirmed the incident on 20 April 2021, hired a global forensic agency, sent an open letter to customers on 25 May 2021 confirming police cybercrime complaints, and maintained that card data was never stored on its servers. HIBP added the 22.53 million email addresses on 3 June 2021. No arrests or regulatory fines were publicly announced. Because delivery addresses and phone numbers change far less frequently than passwords, Indian consumers and households who ordered between 2015 and early 2021 remain exposed to targeted refund-call scams and UPI collect-request fraud citing genuine historical orders, and were advised to verify all refunds solely inside the official dominos.co.in app.</p>

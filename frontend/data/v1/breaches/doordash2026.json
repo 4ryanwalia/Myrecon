@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -48,7 +48,15 @@
         "Have I Been Pwned lists 273,905,108 email addresses in this breach record. An address total measures the source record's coverage.",
         "The reported exposed data includes Email addresses, Names, Phone numbers, Physical addresses."
       ],
-      "editorial": []
+      "editorial": [
+        "What happened: In November 2026, U.S. food and local delivery platform DoorDash (doordash.com) uncovered a major intrusion that exposed consumer and driver (Dasher) contact records. DoorDash disclosed on 3 December 2026 that unauthorized actors probed and accessed systems between 22 October and 25 November 2026. A threat group calling itself The Cabal claimed responsibility, publishing a 6.9-million-row consumer sample from a claimed 300M+ row corpus.",
+        "On 7 December 2026, Have I Been Pwned (HIBP) indexed 273,905,108 unique email addresses allegedly obtained in the incident across four data classes: email addresses, names, phone numbers, and physical delivery addresses.",
+        "DoorDash's Dasher advisory also noted exposure of delivery statistics, initial delivery dates, and referral bonus details for a smaller group of drivers, while stressing that passwords, payment cards, full bank account numbers, and government IDs were not accessed. This incident is distinct from DoorDash's separate October 2025 social-engineering breach.",
+        "How it happened (technical root cause): DoorDash explicitly attributed the intrusion to threat actors leveraging automated AI tools to probe systems, identify vulnerabilities, and navigate internal access between October 22 and November 25. Beyond confirming automated AI-assisted discovery and subsequent patching, DoorDash did not publicly name the specific application flaw, endpoint, or credential exploited.",
+        "Why it happened (motive and threat actor context): The Cabal sought extortion leverage and underground notoriety, releasing a 6.9-million-row consumer sample and claiming a 300M+ row archive. Real-world delivery addresses, drop-off details, order contexts, and Dasher referral metrics equip scammers for fake failed-delivery texts, refund phishing, and driver payout or account-takeover scams.",
+        "What happened next (timeline and remediation): DoorDash shut down the unauthorized access, patched the vulnerable systems, engaged independent cybersecurity firms, notified law enforcement, and began directly notifying affected users as required, while also facing preliminary class-action lawsuits. HIBP loaded the 273.91 million unique email addresses on 7 December 2026.",
+        "Security guidance advised both consumers and Dashers to verify which DoorDash incident notice (the October 2025 social-engineering incident versus the October-November 2026 AI-assisted intrusion) applies inside the official app, refuse to share sign-in codes during unsolicited support calls, ignore fake failed-delivery or referral-bonus payout links, rotate any reused passwords elsewhere, and monitor bank and card statements independently for unfamiliar charges."
+      ]
     },
     "check_targets": [
       {

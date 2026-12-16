@@ -5,70 +5,94 @@
   "description": "Find accounts linked to your email or an old username. Search your inbox, saved logins and connected apps, then see how to confirm which accounts are yours.",
   "category": "Digital footprint",
   "datePublished": "2026-12-11",
-  "dateModified": "2026-12-12",
-  "siteVariant": "myosint"
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "find accounts linked to my email",
+    "find forgotten accounts you own",
+    "search Gmail Outlook for old signups",
+    "review Google and Apple connected apps",
+    "check saved passwords for old accounts"
+  ],
+  "siteVariant": "myosint",
+  "faq": [
+    {
+      "question": "What is the fastest way to find accounts linked to my email?",
+      "answer": "Start with private records you already control rather than public lookup sites. Query your Gmail, Outlook, and legacy inboxes—including Archived, All Mail, Spam, and Trash—using terms like subject:welcome , \"verify your email\" , \"confirm your account\" , receipt , and \"password reset\" , then inspect your browser or password-manager vault and OAuth dashboards to find forgotten accounts you own ."
+    },
+    {
+      "question": "Why didn't a public username search find all my old accounts?",
+      "answer": "Public username tools only see public-facing pages that happen to match a handle string. They miss private accounts, e-commerce profiles, deactivated pages, and OAuth signups, and they often match unrelated users who share the same handle."
+    },
+    {
+      "question": "What should I do if an old account uses a Hide My Email relay address?",
+      "answer": "Open Sign in with Apple in your iPhone, iPad, or Mac settings to identify the exact @private.icloud.com or @privaterelay.appleid.com address tied to that app. From there, you can keep using the relay—updating its Forward To destination in iCloud+ settings if needed—or sign into the app to close the account."
+    }
+  ]
 }
 -->
-<p class="lead">Start with the inbox you used when you signed up. Search for confirmations, check saved logins and review apps connected to Google or Apple. If you remember a username, you can also look for public profiles. Count an account as yours once you can open its settings and recognise the details inside.</p>
+<p class="lead">When you need to <strong>find accounts linked to my email</strong>, starting with private records you already control is faster and far more accurate than guessing handles on public lookup sites. Public username searches miss private accounts, e-commerce profiles, and deactivated pages while generating false matches with unrelated users, whereas your own inboxes, saved credentials, and identity providers hold verifiable proof to <strong>find forgotten accounts you own</strong>.</p>
 <p><a class="btn" href="/footprint">Search a username in Footprint</a></p>
-
-<h2 id="search-your-own-mail-for-proof-of-signups">How do I find all accounts linked to my email?</h2>
-<p>No single lookup can list every service you joined. A shop may keep your account private, a signup email may be gone, and an app may know you by a forwarding address. Start a private list with one row per possible account. Record the service, the address or username you used, what you found and what you still need to check.</p>
-<p>Search each mailbox you still control, including archived mail. Try <strong>“verify your email”</strong>, <strong>“welcome to”</strong> and <strong>“your subscription”</strong> one at a time. If you use Gmail, you can narrow the search with <a href="https://support.google.com/mail/answer/7190?hl=en">Gmail’s search operators</a>.</p>
+<h2 id="search-your-own-mail-for-proof-of-signups">Why Private Proof Beats Public Username Enumeration</h2>
+<p>OSINT practitioners often reach for handle-enumeration scripts first, but those tools only surface public-facing profiles that happen to share a string. A developer forum, an old billing portal, or a dormant retail login will never appear in a public username sweep, and common handles routinely collide with accounts belonging to other people.</p>
+<p>A disciplined audit works in the opposite direction. You start by extracting confirmed account artifacts from systems you already own—email archives, browser or password-manager vaults, and single sign-on (SSO) dashboards—before touching any public search tool. Only after you have compiled a verified list of historical handles and domains should you run targeted public username checks on developer portals, forums, or legacy social networks, and even then you should validate every candidate against your email or password history.</p>
+<h2 id="review-saved-passwords-without-exposing-them">How to Search Gmail and Outlook for Old Signups</h2>
+<p>Your email archive is the single richest ledger of past registrations. Most services send an automated confirmation or onboarding message at signup, and those welcome emails frequently preserve the exact username you registered years ago. Rather than scrolling chronologically, query your Gmail, Outlook, iCloud, or legacy webmail accounts using targeted terms such as <code>subject:welcome</code>, <code>"verify your email"</code>, <code>"confirm your account"</code>, <code>receipt</code>, or <code>"password reset"</code>. Make sure your queries cover archived and all-mail folders rather than stopping at the primary inbox.</p>
+<h3>Gmail Operators That Cut Through Clutter</h3>
+<p>When you search Gmail and Outlook for old signups, Gmail's search operators let you slice decades of mail with precision. Start by widening your scope with <code>in:anywhere</code>, which searches across all of Gmail including Spam and Trash, or <code>in:archive</code> to target archived messages specifically. Combining <code>subject:</code> with quoted exact phrases and boolean operators—such as <code>subject:("verify your email" OR "confirm your account")</code>—narrows the results to genuine onboarding traffic.</p>
+<p>If you use Gmail's inbox categories, <code>category:updates</code> and <code>category:purchases</code> help isolate transactional notifications and order confirmations. For older accounts, time-bounded operators like <code>older_than:1y</code> (which accepts <code>d</code> for days, <code>m</code> for months, and <code>y</code> for years) or explicit <code>after:</code> and <code>before:</code> dates let you inspect specific eras of your digital history. If you forward multiple aliases into a single mailbox, <code>deliveredto:</code> filters messages sent to a particular address.</p>
+<p>Two Gmail indexing behaviors are worth keeping in mind during an audit. First, negative operators such as <code>-is:starred</code> operate at the individual message level before grouping threads, meaning an entire conversation can still appear in your results if it contains at least one message that does not match the excluded criterion. Second, when querying numbers, Gmail treats spaces and dashes (<code>-</code>) as separators while treating dots (<code>.</code>) as decimals.</p>
+<h3>Outlook Search Syntax and Indexing Quirks</h3>
+<p>Outlook's Search box scans sender names, subjects, message bodies, and many types of attachments. You can refine queries using logical operators—<code>AND</code>, <code>NOT</code>, and <code>OR</code>—as well as comparison operators (<code>&lt;</code>, <code>&gt;</code>, <code>=</code>), provided you type logical operators in uppercase letters. To match an exact term without variations, wrap it in quotation marks; otherwise, Outlook uses prefix matching, so searching <code>ray</code> returns <em>Ray</em> and <em>Raymond</em> but misses <em>tray</em> or <em>disarray</em>.</p>
+<p>Several Outlook constraints can quietly hide old accounts if you are not watching for them:</p>
 <ul>
-  <li><code>subject:"confirm your account"</code> finds messages with that phrase in the subject. Check which address received the message and whether a later email says you finished signing up.</li>
-  <li><code>older_than:1y {subject:invoice subject:renewal}</code> finds older billing emails. Look for a subscription name or member ID you recognise. A one-off receipt could be from a guest checkout.</li>
-  <li><code>from:me "oldhandle"</code> can turn up a profile link you sent to a friend or a message you wrote to support. Replace <code>oldhandle</code> with a username you used.</li>
+<li><strong>Result cap:</strong> Outlook returns only the first 1,000 search results. Broad queries like <code>receipt</code> in a large mailbox will truncate older signups, so pair them with narrower operators or use the built-in Advanced Search filters on the Search tab.</li>
+<li><strong>Numbers and punctuation:</strong> Punctuation is ignored in the search box, strings of numbers shorter than five digits are ignored, and numbers attached to words without spaces are indexed as part of the word—so searching <code>365</code> will not find <code>Microsoft365</code>.</li>
+<li><strong>Date filters:</strong> You can filter by relative dates such as <code>received:"this week"</code> or <code>received:"last year"</code>, though support has been dropped for days of the week and months referred to by name.</li>
+<li><strong>Client differences:</strong> Size shortcuts like <code>messagesize:tiny</code> or <code>messagesize:small</code> are not supported in New Outlook for Windows, and Exchange 2019 or Exchange Online mailboxes handle currency-prefixed numbers under specific MAPI formatting rules.</li>
 </ul>
-<p>Open the service’s current app or type its known address directly. An old email can help you remember a site even if the link in it has expired. If all you find is an unexpected verification request, leave it unconfirmed. Someone else may have mistyped their address.</p>
+<h2>Check Saved Passwords for Old Accounts and Legacy Emails</h2>
+<p>Inbox searches miss accounts whose confirmation emails were deleted years ago or sent to an address you no longer control. The next step is to <strong>check saved passwords for old accounts</strong> inside your web browsers and dedicated password managers. Saved credential vaults routinely preserve domain names, usernames, and legacy email addresses long after an old inbox has been shuttered.</p>
+<p>Review those entries locally inside your browser settings or password manager rather than pasting credentials into third-party web forms or unverified lookup tools. As you audit dormant logins, flag any weak or reused passwords for rotation or deletion; platforms like GitHub, for example, automatically check passwords against breach datasets such as HaveIBeenPwned during sign-in, account creation, and password changes without storing the entered password in plaintext, and recommend storing credentials in a secure password manager.</p>
+<p>Even a thorough pass through your email archives and password vaults will leave blind spots. Many modern services never issued a traditional password or a separate confirmation email because you authenticated through single sign-on. Closing that gap requires you to <strong>review Google and Apple connected apps</strong>—inspecting dashboards like Google Account Connections and Apple's Sign in with Apple settings, where relay addresses ending in <code>@private.icloud.com</code> or <code>@privaterelay.appleid.com</code> often conceal accounts that never touched your primary address.</p>
 
-<aside class="fieldkit">
-  <h3>Outlook and connected apps</h3>
-  <p>Search all folders in Outlook. Try each <a href="https://support.microsoft.com/en-us/outlook/getstarted/how-to-search-in-outlook">subject search</a> separately.</p>
-  <ul><li><code>subject:"verify your email"</code> finds verification requests.</li>
-  <li><code>subject:"your subscription"</code> can reveal recurring plans.</li></ul>
-  <p>Used a sign-in button? Review <a href="https://myaccount.google.com/connections">Google connections</a> or open <a href="https://account.apple.com/">Apple Account settings</a> and choose Sign-In and Security, then Sign in with Apple.</p>
-</aside>
-
-<h2 id="review-saved-passwords-without-exposing-them">Check saved logins, even if you lost the inbox</h2>
-<p>Open your password manager and check the browser profiles you used on your own devices. Look up the old email address or username and review the sites with saved passwords or passkeys. You only need the site and sign-in name. Leave passwords and recovery codes in the vault.</p>
-<p>Two saved entries can lead to one account. A photo service might have saved logins for both its main site and its upload page. Compare the account details before combining them.</p>
-<p>If the mailbox is gone, check whether you’re still signed in to the personal account on your phone. Look in its settings for the email and username you used. For an account you recognise but can’t open, use the service’s official recovery option for lost email access.</p>
-
-<h2 id="check-which-apps-still-use-your-sign-in-providers">Review connected apps and hidden email addresses</h2>
-<p>An app can be missing from your password manager because you used a sign-in button. Check each Google or Apple account you used at the time.</p>
+<h2>How to Review Google and Apple Connected Apps</h2>
+<p>When you <strong>review Google and Apple connected apps</strong>, you uncover services that bypassed traditional password signups altogether. Modern applications frequently rely on OAuth and single sign-on, meaning they never sent a password confirmation email to your inbox.</p>
+<h3>Auditing Sign in with Apple and Hide My Email</h3>
+<p>If you have ever tapped "Sign in with Apple" on an iPhone, iPad, or Mac, Apple maintains a complete list of those linked services. On an iPhone or iPad, open the <strong>Settings</strong> app, tap your name, and select <strong>Sign in with Apple</strong> to view every app and website using that login. On a Mac, open the <strong>Apple menu</strong>, select <strong>System Settings</strong>, click your name, and open <strong>Sign in With Apple</strong>.</p>
+<p>Selecting any app in that list reveals whether you chose to share your real address or masked it behind <strong>Hide My Email</strong>. Masked accounts display a unique, random relay address ending in <code>@private.icloud.com</code> or <code>@privaterelay.appleid.com</code>. Because Apple routes those messages automatically to the verified email on your Apple Account without reading or retaining them on relay servers—usually deleting them within seconds of delivery—you may have forgotten those accounts existed. If you have an iCloud+ subscription and retire an old inbox, you can update where those relays land by going to <strong>iCloud &gt; Hide My Email &gt; Forward To</strong> on iOS or macOS and selecting a new verified address.</p>
+<h3>Inspecting Google, Facebook, and GitHub OAuth Dashboards</h3>
+<p>Google provides a parallel ledger at <strong>Google Account Connections</strong> (<code>myaccount.google.com/connections</code>), which lists third-party apps and sites granted access through your Google profile. Check the same type of authorization panel in <strong>Facebook Apps and Websites</strong> and <strong>GitHub Authorized OAuth Apps</strong>. If you are running this audit on a shared or borrowed machine, open a private browsing window or Guest mode before signing in to Google or any other identity portal so session cookies do not linger.</p>
+<h2>Step-by-Step Verification: Turning Leads into Confirmed Accounts</h2>
+<p>Once you <strong>search Gmail Outlook for old signups</strong>, <strong>check saved passwords for old accounts</strong>, and pull your OAuth lists, you will have a working inventory of domains and historical handles. Only at this stage should you run targeted public username searches—and strictly to locate lingering public profiles on developer portals, forums, or legacy social networks.</p>
+<p>Every candidate surfaced through a public handle search must be cross-checked against your private records before you act on it. Verify the match using an old welcome email, a receipt, or a saved entry in your password manager.</p>
+<p>When you confirm you own an account but can no longer sign in, use the service's native recovery flow rather than guessing passwords. On Google, the sign-in screen includes a <strong>Forgot email?</strong> pathway alongside standard account recovery. On GitHub, visiting <code>github.com/password_reset</code> lets you request a reset link using either your primary email or any verified backup email address—though you must click that link within <strong>3 hours</strong> of receiving it, and you should check your spam folder if it does not arrive. If two-factor authentication is enabled on the dormant account, be prepared to supply a passkey, security key, GitHub Mobile push approval, TOTP or SMS code, or a stored recovery code.</p>
+<h2>Common Pitfalls and False-Positive Traps</h2>
+<p>Even experienced investigators run into technical quirks that hide real accounts or surface false leads:</p>
 <ul>
-  <li><strong>Google.</strong> Review your <a href="https://support.google.com/accounts/answer/13533235?hl=en">linked apps</a> and choose <strong>Sign in with Google</strong>. Open an entry to check how you connected it. An app with permission to read your calendar may use a different login.</li>
-  <li><strong>Apple.</strong> On an iPhone or iPad, open Settings, tap your name, then choose <strong>Sign in with Apple</strong>. Select the app. If you used <a href="https://support.apple.com/en-us/105078">Hide My Email</a>, look for the forwarding address Apple created. That address may explain why searching for your usual email missed the account.</li>
+<li><strong>Public handle collisions:</strong> Common usernames routinely belong to unrelated people on other platforms, which is why unverified handle sweeps create false positives while missing private profiles and e-commerce accounts.</li>
+<li><strong>Outlook indexing blind spots:</strong> Outlook caps results at the first <strong>1,000</strong> items, ignores punctuation and number strings shorter than five digits, and treats numbers attached to words as part of the word—so searching <code>365</code> misses <code>Microsoft365</code>. Support has also been dropped for searching days of the week or month names directly, and <code>messagesize:tiny</code>, <code>small</code>, and <code>medium</code> filters do not work in New Outlook for Windows.</li>
+<li><strong>Gmail conversation grouping:</strong> Negative operators like <code>-is:starred</code> evaluate individual messages before grouping threads, so an entire conversation still appears if just one message in the thread lacks a star. Also remember that Gmail treats spaces and dashes (<code>-</code>) as number separators while treating dots (<code>.</code>) as decimals.</li>
+<li><strong>Relay forwarding limits:</strong> With Sign in with Apple, a Hide My Email address only forwards messages sent from designated email addresses belonging to the specific app or website where you created the account. Third-party senders outside that app cannot reach you through that relay.</li>
 </ul>
-<p>Keep the connection in place while you check your access. Removing a Google sign-in link can stop automatic sign-in while leaving your data with the app. If a sign-in screen asks you to create a new profile, pause and check which provider and address you originally used.</p>
+<h2>Concrete Cleanup and Mitigation Actions</h2>
+<p>Discovery without remediation leaves your exposure intact. Move every confirmed service onto a <strong>keep-or-delete cleanup checklist</strong> that records the sign-in email, last active date, and recovery status so no orphaned profile is overlooked.</p>
+<p>For accounts you decide to keep, rotate weak or reused passwords and save the updated credentials in a secure password manager. Platforms like GitHub automatically screen passwords against breach datasets such as HaveIBeenPwned during sign-in, account creation, and password changes without storing your entered password in plaintext, flagging compromised strings even if you have never used them before. Enable two-factor authentication wherever it is supported.</p>
+<p>On developer platforms and high-value accounts, clean up machine credentials alongside your password. On GitHub, review and delete outdated SSH keys, reset application OAuth API tokens, and revoke authorization for old mobile sessions like "GitHub iOS" or "GitHub Android" to force a sign-out across all mobile instances. Never paste saved passwords into unverified third-party web forms to test whether a login still works.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the fastest way to find accounts linked to my email?</h3>
+<p>Start with private records you already control rather than public lookup sites. Query your Gmail, Outlook, and legacy inboxes—including Archived, All Mail, Spam, and Trash—using terms like <code>subject:welcome</code>, <code>"verify your email"</code>, <code>"confirm your account"</code>, <code>receipt</code>, and <code>"password reset"</code>, then inspect your browser or password-manager vault and OAuth dashboards to <strong>find forgotten accounts you own</strong>.</p>
+<h3>Why didn't a public username search find all my old accounts?</h3>
+<p>Public username tools only see public-facing pages that happen to match a handle string. They miss private accounts, e-commerce profiles, deactivated pages, and OAuth signups, and they often match unrelated users who share the same handle.</p>
+<h3>What should I do if an old account uses a Hide My Email relay address?</h3>
+<p>Open <strong>Sign in with Apple</strong> in your iPhone, iPad, or Mac settings to identify the exact <code>@private.icloud.com</code> or <code>@privaterelay.appleid.com</code> address tied to that app. From there, you can keep using the relay—updating its <strong>Forward To</strong> destination in iCloud+ settings if needed—or sign into the app to close the account.</p>
 
-<h2 id="search-only-public-handles-you-know-you-used">Can I find an old account with just a username?</h2>
-<p>Yes, if the account left a public profile or project under that name. In <a href="/footprint">Footprint</a>, open <strong>Forgotten internet</strong> and enter your old handle. Choose GitHub, DEV or Hacker News, or leave all three selected. Leave the year blank on your first search and select <strong>Find public traces</strong>.</p>
-<p>Choose <strong>Open evidence</strong> on a result. Compare the original page with a project you made or a link you saved. A familiar username can belong to someone else, especially after a rename. If the handle is your only clue, leave the profile alone. If the search comes back empty, check <strong>Source checks</strong> for an unavailable site. Private accounts and removed posts can also leave gaps.</p>
-
-<div class="fieldkit">
+<div class="fieldkit" id="search-only-public-handles-you-know-you-used">
   <p><strong>1. Start with a handle you used.</strong> In this controlled Footprint example, Sam leaves the year blank. The profiles and dates are fictional.</p>
   <img loading="lazy" src="/assets/img/guides/account-recovery-start.png" alt="Footprint search for alexpier across all three communities with the year blank" width="612" height="326">
   <p><strong>2. Open the evidence.</strong> Sam recognises the Coastline project from sent mail. The garden notes link to another author’s portfolio. The shared handle led to a false match.</p>
   <img loading="lazy" src="/assets/img/guides/account-recovery-results.png" alt="Two Footprint hits for alexpier, a GitHub profile from 2019 and a DEV profile from 2021" width="612" height="442">
   <p><strong>3. Recover only your own account.</strong> Sam checks the saved project URL and uses <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/updating-your-github-access-credentials">GitHub’s recovery instructions</a>. For an old social login, use the <a href="/blog/find-your-own-old-accounts.html#records-first">platform recovery links</a>.</p>
 </div>
-
-<h2 id="worked-example">Which accounts did Alex actually find?</h2>
-<p>In this fictional example, Alex is retiring an email address. Two saved logins point to a photo site, and a project link in sent mail brings back an old username. Here’s how Alex checks each lead.</p>
-<table>
-  <caption>Alex’s account list after checking the original services</caption>
-  <thead><tr><th scope="col">Service</th><th scope="col">What Alex checked</th><th scope="col">Decision</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Photo site</th><td>Both saved logins open the same account settings. Alex recognises the private albums and sees the old email address.</td><td><strong>Confirmed.</strong> Count it once and change the email.</td></tr>
-    <tr><th scope="row">Drawing app</th><td>Sign in with Google opens Alex’s old sketches. The account settings show the same Google address.</td><td><strong>Confirmed.</strong> Save the sketches before closing the account.</td></tr>
-    <tr><th scope="row">GitHub</th><td>Footprint finds the project from sent mail. Alex signs in and checks the username and verified email in settings.</td><td><strong>Confirmed.</strong> Update recovery details.</td></tr>
-    <tr><th scope="row">Bookshop</th><td>An order receipt has a delivery date, but no membership details. Alex may have checked out as a guest.</td><td><strong>Lead.</strong> Look for a separate signup confirmation.</td></tr>
-    <tr><th scope="row">DEV</th><td>A public profile shares the GitHub username. Alex finds no connection to the articles or any saved login.</td><td><strong>Lead.</strong> Leave the profile untouched.</td></tr>
-  </tbody>
-</table>
-<p>Alex has <strong>three confirmed accounts and two unresolved leads</strong>. Before retiring the mailbox, Alex can change the addresses on the accounts worth keeping and test that the new sign-ins work. For each confirmed account, follow the steps to <a href="/blog/after-finding-an-old-account.html">secure or delete an old account</a>, including checking subscriptions and saving files you want to keep.</p>
 
 <section class="fieldkit" id="cleanup-list" hidden>
   <h2>Track your own cleanup</h2>
@@ -77,3 +101,14 @@
   <div class="kit-actions"><button type="button" data-add>Add a service</button><button type="button" data-print>Print my list</button></div>
   <p role="status" data-summary></p>
 </section>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://support.google.com/mail/answer/7190?hl=en" rel="noopener noreferrer">Google Gmail Help: Search in Gmail using operators</a></li>
+  <li><a href="https://support.microsoft.com/en-us/outlook/getstarted/how-to-search-in-outlook" rel="noopener noreferrer">Microsoft Support: How to search in Outlook</a></li>
+  <li><a href="https://myaccount.google.com/connections" rel="noopener noreferrer">Google Account: Google Account Third-Party Connections</a></li>
+  <li><a href="https://support.apple.com/en-us/105078" rel="noopener noreferrer">Apple Support: Manage apps using Sign in with Apple & Hide My Email</a></li>
+  <li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/updating-your-github-access-credentials" rel="noopener noreferrer">GitHub Docs: Updating your GitHub access credentials</a></li>
+</ul>
+
+<p>Audit public handles across platforms in your browser using the <a href="/username-checker.html">MyRecon username checker</a> or run a <a href="/reverse-username-lookup.html">reverse username lookup</a>.</p>

@@ -1,10 +1,10 @@
 <!--
 {
   "headline": "Uber, 2022: multi-factor authentication held, and then somebody sent a WhatsApp message",
-  "seoTitle": "Uber Breach 2022: MFA Fatigue and a Hardcoded Key",
+  "seoTitle": "Uber Breach 2022: MFA Fatigue and a Hardcoded Key | MyRecon",
   "subject": "Uber 2022 internal systems breach",
   "kicker": "2022 · Ride-hailing",
-  "description": "A contractor's password was bought, their phone was buried in approval prompts, and a helpful message finished the job. The real prize was an admin credential sitting in a script.",
+  "description": "In Sept 2022, Lapsus$ bypassed Uber's MFA via push fatigue and WhatsApp pretexting, then found hardcoded admin secrets in a PowerShell script.",
   "cardBlurb": "Proof that MFA is not a yes-or-no question. The second factor worked exactly as designed and the attacker went through the person holding it.",
   "records": "No evidence of access to customer accounts or trip data; internal tools, Slack, cloud consoles and vulnerability reports were reached",
   "occurred": "15 September 2022",
@@ -19,7 +19,7 @@
   ],
   "sortDate": "2022-09-15",
   "published": "2026-09-15",
-  "updated": "2026-11-28",
+  "updated": "2026-12-16",
   "related": [
     "uber-2016",
     "twilio-0ktapus-2022",
@@ -45,66 +45,100 @@
   ],
   "sources": [
     {
-      "label": "Uber, security update and incident statements, September 2022"
+      "label": "BleepingComputer, \"Uber links breach to Lapsus$ group\", Sept 2022",
+      "url": "https://www.bleepingcomputer.com/news/security/uber-links-breach-to-lapsus-group-blames-contractor-for-hack/",
+      "note": "Primary or investigative reporting on the incident."
     },
     {
-      "label": "Contemporaneous technical reporting and screenshots published by the attacker, September 2022"
+      "label": "CISA Cyber Safety Review Board (CSRB), Lapsus$ Review Report, August 2023",
+      "url": "https://www.cisa.gov/sites/default/files/2023-08/CSRB_Lapsus%24_508c.pdf",
+      "note": "Primary or investigative reporting on the incident."
     },
     {
-      "label": "UK prosecution and 2023 verdict concerning Lapsus$-associated intrusions"
-    },
-    {
-      "label": "CISA guidance on phishing-resistant multi-factor authentication",
+      "label": "CISA Phishing-Resistant MFA Fact Sheet",
       "url": "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf",
-      "note": "CISA Phishing-Resistant MFA fact sheet PDF, checked 28 November 2026"
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "UpGuard technical breakdown of 2022 Uber intrusion",
+      "url": "https://www.upguard.com/blog/what-caused-the-uber-data-breach",
+      "note": "Primary or investigative reporting on the incident."
     }
+  ],
+  "motive": "Publicity, bragging rights, and extortion by Lapsus$, which infiltrated Uber's Slack, cloud consoles, and HackerOne reports using contractor credentials.",
+  "keywords": [
+    "Uber data breach 2022",
+    "Uber Lapsus$ MFA fatigue",
+    "Uber PowerShell Thycotic PAM",
+    "CSRB Lapsus$ report Uber",
+    "Arion Kurtaj Uber Slack"
   ]
 }
 -->
-<p class="lead">Uber had multi-factor authentication. It was enabled, it was enforced, and on the night of 15 September 2022 it worked precisely as specified: a login attempt from an unrecognised source generated an approval request to the account holder's phone. Then it generated another, and another, and then the account holder received a WhatsApp message explaining that the prompts would stop if they accepted one.</p>
+<p>On September 15, 2022, Uber suffered an internal network intrusion—widely documented as the <strong>Uber data breach 2022</strong>—that gave an attacker administrative reach across its cloud infrastructure, identity providers, endpoint security, and internal communications. Uber and UK prosecutors attributed the intrusion to the Lapsus$ extortion collective, notably involving British teenager Arion Kurtaj. While Uber maintained that its public-facing Uber, Uber Eats, and Uber Freight services remained operational and that sensitive customer data—including trip histories, credit card numbers, bank account details, and personal health data—was untouched, the intruder accessed internal finance invoices and confidential HackerOne vulnerability reports.</p>
+<p>The breach did not rely on a zero-day software flaw or a broken cryptographic control. Multi-factor authentication (MFA) initially blocked the attacker's stolen VPN credentials. Instead, Uber's perimeter collapsed through human exhaustion and misplaced secrets: after more than an hour of repeated MFA push notifications and a deceptive WhatsApp message impersonating IT support, a contractor tapped "Approve". Once inside the corporate network, the intruder scanned shared drives and found hardcoded plaintext administrator credentials for Thycotic, Uber's Privileged Access Management (PAM) vault, inside PowerShell automation scripts.</p>
+<h2>Timeline of intrusion and discovery</h2>
+<h3>Credential harvesting and the September 15 break-in</h3>
+<p>The attack chain began outside Uber's corporate perimeter. The intruder purchased valid corporate login credentials on a dark-web infostealer marketplace, likely harvested earlier from a personal device infected with information-stealing malware.</p>
+<p>When the attacker attempted to log into Uber's VPN on September 15, 2022, push-based MFA prompts blocked access. To bypass that barrier, the intruder launched an <strong>Uber Lapsus$ MFA fatigue</strong> (push-bombing) campaign, flooding the target's phone with dozens of repeated approval requests for more than an hour. The attacker then messaged the victim directly on WhatsApp, impersonating Uber IT support and claiming the annoying alerts would stop once the login request was approved. Exhausted by the notification storm, the target tapped "Approve," handing the intruder live internal VPN access.</p>
+<h3>Lateral movement, Slack announcement, and public disclosure</h3>
+<p>Once on the internal network, the attacker scanned shared network drives and uncovered PowerShell scripts containing hardcoded administrator credentials for Thycotic. That discovery opened master access across Uber's core administrative tooling, including Amazon Web Services (AWS), Google Cloud Platform (GCP), VMware vSphere, Google Workspace (G-Suite), SentinelOne EDR, Duo, OneLogin, and Uber's HackerOne bug-bounty account.</p>
+<p>In what became known as the <strong>Arion Kurtaj Uber Slack</strong> incident, the intruder compromised an employee's Slack account and posted <code>#uberunderattack</code> announcements to a company-wide channel—messages that employees initially mistook for an internal joke or drill. The attacker also reconfigured Uber's OpenDNS to display a graphic image to employees on certain internal sites.</p>
+<p>By September 19, 2022, Uber publicly linked the intrusion to Lapsus$ and confirmed it was investigating alongside the FBI and the U.S. Department of Justice. During containment, Uber blocked or reset compromised employee accounts, disabled affected internal tools, rotated keys across internal services, locked down its codebase to prevent unauthorized changes, required re-authentication, and added internal monitoring. HackerOne also disabled Uber's bug bounty program to cut off access to disclosed vulnerabilities.</p>
+<h3>Downstream fallout and the 2023 reckoning</h3>
+<p>Months after the September intrusion, third-party asset-tracking vendor Teqtivity disclosed a separate December 2022 leak involving Uber corporate device inventories. In 2023, a UK court convicted Arion Kurtaj and handed him an indefinite hospital order over Lapsus$ attacks targeting Uber, Rockstar Games, Nvidia, and Revolut. In August 2023, the U.S. Cyber Safety Review Board (CSRB) examined the <strong>CSRB Lapsus$ report Uber</strong> case study alongside simultaneous Lapsus$ compromises of Microsoft, Okta, Nvidia, Samsung, and Rockstar Games, highlighting how young actors using paid infostealer logs, MFA push bombing, and chat pretexting bypassed major enterprise security teams.</p>
+<h2>How the breach happened</h2>
+<h3>Initial access: MFA fatigue and WhatsApp pretexting</h3>
+<p>Technically, Uber's VPN authentication worked as designed on the first attempt—stolen passwords alone were not enough to enter the network. The architectural weakness lay in relying on plain push-approval MFA rather than phishing-resistant FIDO2/WebAuthn hardware keys or number-matching prompts paired with device-posture and geolocation checks. Because the authentication flow required only a single tap to approve and lacked rate-limiting or number matching to tie the prompt to an active session, the attacker could weaponize notification volume and social engineering.</p>
+<h3>Privilege escalation: the Uber PowerShell Thycotic PAM failure</h3>
+<p>If MFA fatigue opened the outer door, the <strong>Uber PowerShell Thycotic PAM</strong> exposure handed over the keys to the entire enterprise. By storing plaintext administrator credentials inside PowerShell automation scripts on shared network drives, Uber bypassed the security boundary of its own secrets vault. An intruder with ordinary VPN access did not need to exploit a software vulnerability to escalate privileges; reading a script on a shared drive yielded Thycotic admin credentials, collapsing isolation between Tier-0 infrastructure—cloud consoles, identity providers, endpoint detection, and vulnerability portals.</p>
+<h3>Verifiable evidence and disputed or unconfirmed facts</h3>
+<p>Several parts of the incident are backed by direct public evidence: Uber's official security updates confirming the MFA fatigue attack, OpenDNS tampering, Slack message, and finance invoice access; a published screenshot of the Slack announcement; a conversation between the attacker and cybersecurity researcher Corben Leo detailing how the breach unfolded; Kurtaj's 2023 UK conviction; and the August 2023 CSRB report.</p>
+<p>At the same time, key details remain disputed or unconfirmed across the sources:</p>
+<ul>
+<li><strong>Contractor versus employee:</strong> Uber's official account (reported by BleepingComputer) and incident research identify the initial victim as an external "Uber EXT contractor", whereas UpGuard's analysis refers to the target as an "Uber employee".</li>
+<li><strong>Scope of HackerOne exfiltration:</strong> Uber stated that any bug reports the attacker accessed had been remediated and that HackerOne disabled the program. However, a source told BleepingComputer that the intruder exfiltrated <em>all</em> vulnerability reports—including unpatched flaws waiting for a fix—before losing access. UpGuard similarly described the reports as "allegedly accessed".</li>
+<li><strong>Attacker aliases and motive:</strong> BleepingComputer noted the attacker used the aliases <code>teapots2022</code> and <code>teapotuberhacker</code> (and also claimed the Rockstar Games breach), warning that stolen bug reports could be sold on dark-web markets. UpGuard, by contrast, argued the intruder was chasing thrill and hacker community respect rather than financial gain, noting that no ransomware was deployed and no customer data theft was announced. Uber maintained it found no evidence of malicious code changes or access to production databases or AWS S3 customer data.</li>
+</ul>
+<h2>Why it happened and attacker motive</h2>
+<h3>Thrill-seeking versus extortion and commercial resale</h3>
+<p>Investigators and security analysts looking at the <strong>Uber data breach 2022</strong> found no evidence of nation-state espionage, and they remain divided on whether the intruder was chasing money or notoriety. Uber and UK prosecutors attributed the break-in to Lapsus$, an extortion collective known for targeting major technology firms including Microsoft, Nvidia, Samsung, Okta, and Rockstar Games. The same attacker, using the aliases <code>teapots2022</code> and <code>teapotuberhacker</code>, also claimed responsibility for leaking source code and in-game videos from Rockstar Games' <em>Grand Theft Auto V</em> and <em>Grand Theft Auto VI</em> days later.</p>
+<p>Yet the intrusion at Uber did not follow a conventional ransomware or extortion playbook. UpGuard noted that even after gaining administrative control over Uber's cloud environments and identity providers, the 18-year-old attacker did not deploy ransomware, announce customer data theft, or issue a public ransom demand. In UpGuard's assessment, the intruder appeared driven primarily by the thrill of the break-in and peer respect inside the hacker community—evidenced by the <strong>Arion Kurtaj Uber Slack</strong> announcement (<code>#uberunderattack</code>) and the decision to walk away without locking down Uber's systems. UpGuard contrasted that restraint with Uber's 2016 breach, when the company paid attackers a $100,000 ransom disguised as a bug-bounty payout under a non-disclosure agreement.</p>
+<p>Even without ransomware, a clear commercial risk hung over the stolen data. A source told BleepingComputer that the intruder exfiltrated Uber's entire archive of HackerOne vulnerability reports—including unpatched flaws still awaiting fixes—before HackerOne disabled the program. Both BleepingComputer and UpGuard noted that unpatched bug-bounty reports carry high resale value on dark-web marketplaces, where other threat actors could buy them to target Uber later.</p>
+<h3>Systemic incentives: cheap infostealers and brittle internal shortcuts</h3>
+<p>Beyond individual motive, the <strong>CSRB Lapsus$ report Uber</strong> case study (published in August 2023) pointed to systemic economics that favored young, loosely organized attackers. Access did not require custom zero-day exploits or nation-state budgets. Instead, the <strong>Uber Lapsus$ MFA fatigue</strong> intrusion began on a dark-web infostealer marketplace, where valid corporate login credentials—likely harvested from a personal device infected with information-stealing malware—could be bought cheaply. From there, a combination of relentless push-notification bombing and a convincing WhatsApp message impersonating IT support turned human exhaustion into a repeatable bypass.</p>
+<p>Internal engineering shortcuts amplified that initial foothold. By relying on plain push-approval MFA rather than phishing-resistant hardware tokens or number-matching prompts, Uber left its VPN open to social engineering. Worse, the <strong>Uber PowerShell Thycotic PAM</strong> exposure—storing plaintext administrator credentials inside automation scripts on shared network drives—collapsed the boundary between ordinary internal access and Tier-0 infrastructure. As the Cyber Safety Review Board (CSRB) documented across simultaneous Lapsus$ compromises of Microsoft, Okta, Nvidia, Samsung, and Rockstar Games, teenage actors using paid infostealer logs, SIM swapping, MFA push bombing, and chat pretexting could outmaneuver multi-billion-dollar security teams whenever identity and secret management were treated as secondary controls.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Law enforcement action and the CSRB review</h3>
+<p>Immediately following the September 15, 2022 intrusion, Uber brought in external forensics specialists and coordinated closely with the FBI and the U.S. Department of Justice. The criminal investigation eventually reached across the Atlantic: in 2023, a UK court convicted British teenager Arion Kurtaj over Lapsus$ attacks targeting Uber, Rockstar Games, Nvidia, and Revolut, handing him an indefinite hospital order.</p>
+<p>On the policy front, the U.S. Department of Homeland Security's Cyber Safety Review Board examined the incident in its August 2023 report on Lapsus$. Rather than issuing punitive sanctions, the CSRB used the Uber case to drive industry-wide adoption of number-matching MFA, FIDO2 security keys, and automated secret scanning. As for regulatory fines, formal enforcement rulings, or civil class-action settlements tied specifically to the September 2022 breach, the available sources do not record any.</p>
+<h3>Architectural overhaul and industry mandates</h3>
+<p>During active containment in September 2022, Uber blocked or reset compromised employee accounts, disabled affected internal tools, rotated administrative keys across AWS, Google Cloud Platform, and internal services, locked down its codebase to prevent unauthorized changes, required employee re-authentication, and added internal monitoring. HackerOne simultaneously disabled Uber's bug-bounty program to cut off access to disclosed vulnerabilities.</p>
+<p>In the longer term, Uber revoked compromised contractor accounts, restricted internal script repositories, and enforced FIDO2 hardware security keys. The available sources do not document any executive or security leadership departures resulting from the incident. Across the wider security community, however, the breach hardened two operational mandates:</p>
+<ul>
+<li><strong>Phishing-resistant authentication:</strong> Organizations were urged to retire plain push-approval MFA in favor of FIDO2/WebAuthn hardware keys—or, at minimum, number-matching prompts paired with device-posture verification and geolocation checks.</li>
+<li><strong>Eliminating hardcoded secrets:</strong> Security teams moved to purge plaintext credentials from PowerShell, Python, and CI/CD scripts in favor of managed identity federation and audited Privileged Access Management (PAM) vaults, while isolating bug-bounty portals like HackerOne as Tier-0 assets.</li>
+</ul>
+<h3>Record revisions, third-party fallout, and gaps in the public record</h3>
+<p>Uber's public account of the breach evolved in its early days. In an update to its initial statement, the company confirmed that the attacker had used an external contractor's credentials in an MFA fatigue attack, accessed employee accounts with elevated permissions in G-Suite and Slack, posted to a company-wide Slack channel, and reconfigured OpenDNS to display a graphic image on some internal sites. Uber also confirmed that internal finance invoices and HackerOne vulnerability reports were accessed.</p>
+<p>Several factual points remain either strictly bounded or contested in the record. Uber maintained that public-facing Uber, Uber Eats, and Uber Freight services stayed operational, that no malicious code was injected into its codebase, and that sensitive customer data—trip histories, credit card numbers, bank account details, personal health data, and AWS S3 storage—was untouched. While Uber stated that any accessed HackerOne reports had already been remediated, BleepingComputer's source contended that the intruder exfiltrated every report, including unpatched bugs. Separately, in December 2022, third-party asset-tracking vendor Teqtivity disclosed an unrelated leak of Uber corporate device inventories, underscoring that vendor exposure persisted even after Uber hardened its own perimeter.</p>
 
-<h2>What happened</h2>
-
-<p>The starting point was a contractor's corporate credentials, which reporting indicates were purchased on a dark web marketplace after most likely being harvested by information-stealing malware on a personal device. On its own the password was useless, because the second factor stood in the way.</p>
-
-<p>So the attacker attacked the second factor at the only point where it is soft: the human being approving it. Repeated login attempts generated a stream of push notifications. The contractor declined them. The prompts continued. The attacker then contacted the contractor over WhatsApp, presenting as Uber IT support, and said the notifications were the result of a problem that would be resolved once one was accepted. One was accepted.</p>
-
-<p>What came next is the part with the broader lesson. Being inside the network as a contractor is not, by itself, very valuable, the account was not privileged. Looking around the internal file shares, the attacker found a PowerShell script containing hardcoded administrative credentials for the company's privileged access management system: the vault where administrative secrets are kept. One script, one plaintext credential, and the vault opened. From there came access to cloud consoles, the identity provider, internal dashboards, Slack, where the attacker posted a message announcing the breach to the workforce, and the company's account on its vulnerability disclosure platform.</p>
-
-<div class="callout">
-  <p><strong>MFA is not a boolean.</strong> "Do you have MFA?" is the wrong question, and it is the one on every security questionnaire. Push-approval and SMS codes stop credential stuffing and undirected phishing, and they fold against an attacker willing to spend twenty minutes on one person. Phishing-resistant factors, hardware security keys and passkeys bound to the origin, do not fold, because there is nothing for the user to approve that a fake site can use and no code that can be read out or relayed. The gap between those two is the gap this breach went through.</p>
-</div>
-
-<h2>The secret in the script</h2>
-
-<p>The social engineering is what gets retold, and the hardcoded credential is what actually mattered. Everything beyond a single contractor's ordinary access followed from a secret written into a script and left on a share where any authenticated user could read it.</p>
-
-<p>That file exists in most organisations. It is written during an outage or a migration by somebody who intends to remove the credential afterwards, and the credential stays because the script keeps working and nothing ever forces a review. Privileged access management exists exactly to stop long-lived administrative secrets from lying around, and the credential to the system that holds all the other secrets was lying around.</p>
-
-<p>The defence is unglamorous: scan repositories and shared storage for secrets continuously rather than during audits, issue short-lived credentials so that a leaked one expires on its own, and treat any human-readable administrative password as an incident rather than a finding. The measure of success is not that no secret is ever written down. It is that a secret written down in March is dead by April.</p>
-
-<h2>The timeline</h2>
-
-<ol class="cf-timeline">
-  <li><b>Before 15 September 2022</b>: A contractor's corporate credentials are obtained, most likely via information-stealing malware, and sold.</li>
-  <li><b>15 September 2022, evening</b>: Repeated login attempts flood the contractor's phone with approval prompts; a WhatsApp message posing as Uber IT asks them to accept one.</li>
-  <li><b>15 September 2022</b>: The attacker reaches the internal network and finds a script containing hardcoded privileged access management credentials.</li>
-  <li><b>15 September 2022, later</b>: Internal tools, cloud and identity consoles and the vulnerability disclosure account are accessed; a message is posted in the company Slack.</li>
-  <li><b>16 September 2022</b>: Uber confirms the incident publicly and takes internal tools offline while it investigates.</li>
-  <li><b>Late September 2022</b>: Uber attributes the intrusion to Lapsus$ and states it has found no evidence of access to customer accounts or trip data.</li>
-  <li><b>2023</b>: A UK teenager associated with Lapsus$ is convicted over a series of intrusions, this one among them.</li>
-</ol>
-
-<h2>What it changed</h2>
-
-<p>This breach, alongside the 0ktapus campaign against Twilio and others in the same year, moved phishing-resistant authentication from a recommendation to an expectation at large technology companies. Push-based approval was not abandoned everywhere, but the assumption that it constituted adequate protection for administrative access did not survive 2022.</p>
-
-<p>It also changed how MFA fatigue is treated operationally. Number matching, where the user must type a digit displayed on the login screen rather than simply tapping approve, was rolled out widely by identity providers, along with rate limiting on repeated prompts and alerting on the pattern itself. A flood of declined approvals is now, correctly, treated as an attack in progress rather than as a malfunction.</p>
-
-<p>The quieter shift was cultural, and it is the one most organisations still get wrong. The contractor who accepted the prompt had been worn down and then lied to by someone who sounded like their own IT department. Organisations that responded by blaming users got less reporting and slower detection; the ones that responded by making it safe and quick to say "I think I just approved something I should not have" got the opposite.</p>
-
-<h2>If you use Uber</h2>
-
-<p>Uber stated that it found no evidence of access to customer accounts, trip histories or payment details, and no customer data exposure was subsequently established. On the current public record there is nothing for riders or drivers to remediate from this incident, and this archive is not going to manufacture an action item where none exists.</p>
-
-<p>The applicable lesson is about your own accounts rather than about Uber. If your second factor is a push notification or an SMS code, it protects you against bulk attacks and not against someone who has decided to target you specifically. On the accounts that can reset everything else, your primary email above all, move to a passkey or a hardware security key. And treat any unexpected approval prompt as what it is: proof that somebody already has your password, and an instruction to change it rather than a decision about whether to tap approve.</p>
+<h2>Practical lessons from the Uber data breach 2022</h2>
+<h3>Lessons for security teams: identity, secrets, and Tier-0 isolation</h3>
+<p>The <strong>Uber data breach 2022</strong> showed that perimeter controls fail when authentication and secret storage are treated as separate problems. First, the <strong>Uber Lapsus$ MFA fatigue</strong> intrusion proved that plain push-approval notifications cannot withstand persistent social engineering. Security teams should retire single-tap push prompts in favor of phishing-resistant FIDO2/WebAuthn hardware security keys—or, at minimum, enforce number-matching prompts paired with device-posture verification and geolocation checks. Contractor accounts require the exact same hardware-backed protections as full-time staff.</p>
+<p>Second, the <strong>Uber PowerShell Thycotic PAM</strong> failure demonstrated that a secrets vault offers no protection if administrators leave plaintext credentials sitting in automation scripts. Teams must purge hardcoded passwords from PowerShell, Python, and CI/CD pipelines, replace them with managed identity federation and audited Privileged Access Management (PAM) vaults, and run automated secret scanning across shared network drives and internal repositories.</p>
+<p>Third, organizations should isolate bug-bounty portals like HackerOne as Tier-0 security assets rather than routine third-party tools, restricting access so a single compromised admin session cannot expose unpatched vulnerability reports. As the <strong>CSRB Lapsus$ report Uber</strong> case study made clear in August 2023, young attackers using cheap infostealer logs and chat pretexting can defeat multi-billion-dollar defenses whenever internal privilege boundaries are weak. Finally, security operations teams should prepare for intruders who announce themselves openly: during the <strong>Arion Kurtaj Uber Slack</strong> incident, employees initially mistook <code>#uberunderattack</code> messages for a joke or drill. Clear out-of-band verification protocols ensure staff report suspicious internal broadcasts immediately.</p>
+<h3>Lessons for individuals and contractors</h3>
+<p>The intrusion began on a personal device infected with information-stealing malware, which fed valid corporate login credentials onto a dark-web marketplace. Anyone with remote access to company networks should keep work logins off unmanaged personal machines and avoid saving corporate passwords in personal browsers. Just as important, workers must recognize that legitimate IT support will never pressure them over WhatsApp to tap "Approve" on an unexpected MFA prompt. If a notification storm hits your phone, report it to your security team rather than approving it to make the alerts stop.</p>
+<h2>Concrete remediation steps for exposed records</h2>
+<h3>Clarifying who was actually exposed</h3>
+<p>Before taking action, affected parties need an accurate picture of what left the building. Uber confirmed that its public-facing ride, Uber Eats, and Uber Freight databases—including trip histories, credit card numbers, bank account details, and personal health data—remained untouched. The exposed records consisted of compromised contractor and employee accounts, internal finance invoices, confidential HackerOne vulnerability reports, and—in a separate December 2022 leak by third-party asset-tracking vendor Teqtivity—Uber corporate device inventories.</p>
+<h3>Steps for Uber contractors, employees, and security researchers</h3>
+<ul>
+<li><strong>Clean infected devices and rotate reused passwords:</strong> Any contractor or employee whose personal machine may have harbored infostealer malware should run a full malware scan or wipe the device before logging back into corporate tools. Immediately replace any password reused across personal accounts, VPN logins, Google Workspace, and Slack.</li>
+<li><strong>Verify urgent IT requests out-of-band:</strong> If you receive a WhatsApp message, text, or call from someone claiming to be IT support asking you to approve an MFA prompt or reset a token, close the conversation and verify the request directly through an official internal helpdesk channel.</li>
+<li><strong>Watch for targeted follow-on phishing:</strong> Finance contacts named in exposed internal invoices and staff listed in Teqtivity's leaked corporate device inventories should be alert for tailored phishing emails or pretexting calls that reference real invoice numbers, vendor names, or hardware serials.</li>
+<li><strong>Review HackerOne submissions:</strong> Security researchers who reported flaws through Uber's HackerOne program—especially unpatched issues open in September 2022—should monitor for unusual contact or secondary disclosure and coordinate with Uber's security team on remediation status.</li>
+</ul>
+<h3>Steps for everyday Uber riders and drivers</h3>
+<p>Even though core consumer and driver records were not compromised in the September 2022 intrusion, Uber specifically warned riders and drivers to treat unexpected support messages with skepticism. Opportunistic scammers routinely exploit major breach headlines to send fake account-verification texts. Never click links in unsolicited messages claiming to be from Uber support, check account alerts directly inside the official Uber app, and secure your personal Uber login with a unique password and hardware- or app-based MFA.</p>

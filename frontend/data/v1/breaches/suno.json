@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -51,13 +51,14 @@
         "The reported exposed data includes Email addresses, Names, Partial credit card data, Phone numbers, Physical addresses, Purchases."
       ],
       "editorial": [
-        "Eight months passed between the breach date on this record and the point at which it came to light. That gap is the most useful thing on the page.",
-        "Everyone in the file spent most of a year with no reason to change anything, while the data was already out, which is why \"there is no evidence of misuse\" is a statement about what the company can see, not about what has happened. The second detail worth noticing is the shape of the exposure.",
-        "Fifty-five million email addresses with names and phone numbers is a contact list. The tens of thousands of payment records inside it are a different category entirely: a much smaller group, exposed far more seriously, buried inside a number so large that the distinction disappears from most coverage.",
-        "If you only ever generated a few tracks and never paid, your realistic risk is targeted phishing that references a service you actually used. If you bought anything, you are in the smaller set, check the card statement for that period specifically, and treat any message about a subscription or refund as unverified until you have opened the account yourself.",
-        "The record notes that phone numbers appear where they were used as the sign-up method. That is a detail many people will not remember choosing, and it means someone who signed up with a phone number to try an AI music tool may now find that number linked to their name and email in a public file.",
-        "Phone numbers are the identifier used for SMS sign-in codes and account recovery on many other services, which makes them more valuable to an attacker than they look. For paying customers, the company's statement that it does not have access to full card numbers held by Stripe is consistent with the field list, which shows only card type, expiry and last four digits.",
-        "Those are not enough to make a purchase, but they are enough to sound like the payment provider. A message that quotes those details and asks you to \"re-verify\" a card for a subscription renewal is the scam this data enables. Manage the subscription from inside the app or the website you log into yourself."
+        "In November 2025, AI music generation platform Suno (suno.com) suffered a major data breach that stayed out of public view for nearly eight months until stolen data and internal source code surfaced in July 2026. On July 20, 2026, Have I Been Pwned (HIBP) indexed 55,282,226 unique email addresses from the incident, recording a breach date of November 25, 2025.",
+        "Exposed data classes included email addresses, phone numbers where users signed up via mobile number, and tens of thousands of Stripe purchase records containing customer names, physical billing addresses, purchase amounts, and partial credit card data (card type, expiration date, and last four digits). Suno confirmed it does not hold full credit card numbers stored inside Stripe, and HIBP listed no user passwords.",
+        "According to investigative reporting by 404 Media, TechCrunch, and teiss, the breach stemmed from a software supply-chain compromise on a developer environment. Credential-stealing malware embedded inside third-party software dependencies infected a Suno developer's workstation and harvested internal access credentials. With valid developer tokens and keys, the intruder accessed internal code repositories, user tables, and billing exports.",
+        "Beyond user records, portions of Suno's leaked source code revealed details about how Suno scraped and ingested large volumes of audio from platforms such as YouTube, Deezer, and Genius for AI model training. No prominent ransomware syndicate stepped forward under a publicized extortion brand, and the real-world identity of the attacker remains undisclosed.",
+        "Unlike pay-or-leak extortion dumps that immediately announce a ransom timer, the November 2025 intrusion appears to have involved covert data and source-code exfiltration that surfaced publicly months later in July 2026, amplifying legal pressure amid existing copyright lawsuits from major record labels.",
+        "Following the July 2026 disclosures, Suno stated that leaked code was outdated and emphasized that full payment card numbers were never exposed, though critics highlighted the eight-month delay without proactive notice to 55 million users.",
+        "HIBP's July 20, 2026 indexing under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/Suno) alerted free and paying users alike to watch for subscription-renewal phishing quoting real partial Stripe card details (card type, expiry date, and last four digits) and SMS lures targeting phone-registered accounts.",
+        "Analysts advised paying subscribers to manage billing strictly inside suno.com rather than email links, review card statements from late 2025 onward, and secure mobile carrier accounts with PINs where phone numbers served as login identifiers."
       ]
     },
     "check_targets": [

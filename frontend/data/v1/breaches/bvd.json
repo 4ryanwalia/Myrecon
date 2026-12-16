@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -51,13 +51,16 @@
         "The reported exposed data includes Dates of birth, Email addresses, Job titles, Names, Phone numbers, Physical addresses."
       ],
       "editorial": [
-        "Nobody in this file has a relationship with the company named at the top of it. Personal details were collated from public sources into Bureau van Dijk's Orbis product, Orbis was licensed to customers, and the leak came from one of those customers. Three hops between the person and the breach, and the person chose none of them.",
-        "That is the structural failure of the data broker economy rather than a lapse by anyone in particular. Aggregation is the entire product: a name in one register, a date of birth in a filing, a job title on a third site are individually public and individually useless, and combining them into a profile is what the customer is paying for.",
-        "Once assembled, the profile copies perfectly and ends up exactly as secure as the least careful licensee. The vendor can be faultless and the outcome identical. Which is why \"sourced from public information\" reassures less than it is meant to.",
-        "Nothing here can be withdrawn at source, because none of it was private to begin with, and there is no account to close, no consent to revoke, and no notification obligation to anyone whose dossier was compiled without their involvement. The exposure is the collation, and the collation is the business.",
-        "The record presumes that the physical addresses are mostly corporate locations, but it lists dates of birth among the fields, which is personal data in any context. Company directors and officers are the people most likely to be described by both, because their details appear in public filings that business databases collect.",
-        "For them, a convincing approach can combine a correct date of birth, a correct company role and a correct office address. That combination supports a specific kind of fraud: requests that appear to come from a company registry, a bank's business team or a regulator, asking a director to confirm details or pay a fee to keep a filing current.",
-        "Directors in this file should check any such request against the registry's own website, and should know that many official registries publish warnings about exactly these letters and emails."
+        "What happened: Around August 2021, hundreds of gigabytes of corporate and executive intelligence data compiled from public registries escaped into the wild and later surfaced on a popular hacking forum.",
+        "Cataloged on Have I Been Pwned (HIBP) under the title Public Business Data (BVD, bvdinfo.com) on 9 October 2023 with a breach date of 19 August 2021, the leaked dataset contained hundreds of millions of lines about global corporations and individuals, including 27,917,714 unique email addresses.",
+        "HIBP verified six data classes: dates of birth, email addresses, job titles, names, phone numbers, and physical addresses (predominantly corporate office locations). Passwords were not included.",
+        "Because Bureau van Dijk's Orbis platform aggregates public company filings, national registries, and annual reports on hundreds of millions of entities, company directors, shareholders, founders, and managers appeared in the file without ever having created an account with BvD or parent company Moody's.",
+        "How it happened (technical root cause): Crucially, HIBP confirmed there was no unauthorized access to Bureau van Dijk's own servers or Moody's systems, nor were BvD's own clients exposed by an internal breach. Instead, the leaked dataset originated from an unnamed customer or licensee of BvD's Orbis product that lost control of a licensed export.",
+        "Because neither BvD nor Moody's published a post-mortem naming the customer, the exact mechanism by which the customer's hundreds of gigabytes were accessed or leaked remains unconfirmed. Why it happened (motive and threat actor context): No ransomware group or named hacker claimed responsibility, and no extortion demand against BvD was reported.",
+        "However, aggregated B2B executive dossiers combining verified corporate titles, office addresses, work emails, phone numbers, and dates of birth are high-value ammunition for Business Email Compromise (BEC), fake registry/compliance billing scams, and executive spear-phishing.",
+        "What happened next (timeline and remediation): Forum analysis by threat monitors such as Kaduu documented the multi-hundred-gigabyte leak in early 2022, and more than two years after the August 2021 incident date, HIBP indexed the 27.92 million unique email addresses on 9 October 2023.",
+        "No public regulatory sanctions or major litigation followed, largely because the underlying fields came from public corporate registries leaked downstream by an unidentified third-party licensee.",
+        "Because no accounts, passwords, or direct user relationships with Bureau van Dijk exist for most listed officers and directors, remediation centers on awareness: verifying registry, banking, or invoice-change requests via out-of-band channels, avoiding dates of birth as security verification answers, and submitting privacy or correction inquiries to Moody's Orbis privacy contact where appropriate (noting that live database updates cannot erase leaked forum copies)."
       ]
     },
     "check_targets": [

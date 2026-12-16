@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Data Breach: 14M Email Addresses Listed | MyRecon</title>
+  <meta name="description" content="HIBP records the Free breach on 17 October 2024 and lists 13,926,173 email addresses. Reported data includes bank account numbers, dates of birth, genders.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/breaches/freemobile.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Free Data Breach">
+  <meta property="og:description" content="HIBP records the Free breach on 17 October 2024 and lists 13,926,173 email addresses. Reported data includes bank account numbers, dates of birth, genders.">
+  <meta property="og:url" content="https://www.myrecon.xyz/breaches/freemobile.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Data Breach">
+  <meta name="twitter:description" content="HIBP records the Free breach on 17 October 2024 and lists 13,926,173 email addresses. Reported data includes bank account numbers, dates of birth, genders.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/breaches.css?v=1a8ae53d15">
+  <link rel="stylesheet" href="/assets/css/breach-story.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Free Data Breach: 13,926,173 email addresses listed","description":"HIBP records the Free breach on 17 October 2024 and lists 13,926,173 email addresses. Reported data includes bank account numbers, dates of birth, genders.","citation":{"@type":"CreativeWork","name":"Free entry in Have I Been Pwned","url":"https://haveibeenpwned.com/Breach/FreeMobile"},"author":{"@type":"Organization","name":"MyRecon","url":"https://www.myrecon.xyz/about.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"mainEntityOfPage":"https://www.myrecon.xyz/breaches/freemobile.html","image":"https://logos.haveibeenpwned.com/FreeMobile.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"The Breach Files","item":"https://www.myrecon.xyz/breaches/"},{"@type":"ListItem","position":3,"name":"Free","item":"https://www.myrecon.xyz/breaches/freemobile.html"}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="MyRecon: The Breach Files" href="https://www.myrecon.xyz/breaches/feed.xml">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+<link rel="stylesheet" href="/assets/css/story-experience.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <article class="article breach-article">
+      <nav class="breadcrumb bx-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/breaches/">The Breach Files</a> <span aria-hidden="true">/</span> <span aria-current="page">Free</span>
+      </nav>
+
+      <header class="bx-head">
+
+        <div>
+          <span class="kicker">2024 · Data breach</span>
+          <h1>Free</h1>
+
+          <p class="meta">Incident date in HIBP <time datetime="2024-10-17">17 October 2024</time> · Added to HIBP <time datetime="2025-05-27">27 May 2025</time> · free.fr</p>
+        </div>
+      </header><section class="story-feature" aria-label="Breach briefing"><div class="story-opening"><span class="story-eyebrow">THE HUMAN IMPACT</span><h2 id="behind-the-reported-breach">Behind the reported breach</h2><p>In October 2024, French ISP &quot;Free&quot; suffered a data breach which was subsequently posted for sale and later, leaked publicly.</p><a class="story-jump" href="#story">Follow the story <span aria-hidden="true">↓</span></a></div><figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure></section>
+
+      <div class="bx-stats">
+        <div class="bx-stat"><b>13,926,173</b><span>Email addresses in HIBP</span></div>
+        <div class="bx-stat sev-severe"><b>73/100</b><span>Severe severity</span></div>
+        <div class="bx-stat"><b>6</b><span>Types of data</span></div>
+        <div class="bx-stat"><b>Verified</b><span>By HIBP</span></div>
+      </div>
+
+      <p class="lead">HIBP records the Free breach on 17 October 2024 and lists 13,926,173 email addresses. Reported data includes bank account numbers, dates of birth, genders.</p>
+
+      <!-- Above the fold on purpose. Someone arriving from "was my email in
+           the X breach" wants the answer, not a link to it further down. -->
+      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">What happened</a><a href="#how">How</a><a href="#motive">Why</a><a href="#outcome">What happened next</a><a href="#bxEmail">Were you part of it?</a></nav>
+      <!-- Sensitive entries (HIBP IsSensitive: adult sites, political
+           correspondence, health-adjacent data) get no lookup. A form that
+           answers for any typed address would tell a stranger whether someone
+           was on, say, an adult site. HIBP shows these only to a verified owner. -->
+      <form class="bx-check" data-breach-check data-targets="[{&quot;name&quot;:&quot;FreeMobile&quot;,&quot;breach_date&quot;:&quot;2024-10-17&quot;}]">
+        <h2 id="was-your-email-in-this-breach">Was your email in this breach?</h2>
+        <label for="bxEmail">Check your email for Free</label>
+        <div class="bx-check-row">
+          <input id="bxEmail" type="email" disabled inputmode="email" autocomplete="email"
+                 placeholder="you@example.com" required aria-describedby="bxEmailNote">
+          <button class="btn btn-sm" type="submit" disabled>Check my address</button>
+        </div>
+        <p class="bx-check-note" id="bxEmailNote">Only a result for this incident is shown. On submission, your email is sent through MyRecon to XposedOrNot for a breach lookup. MyRecon does not save this check to your history. Provider coverage can be incomplete.</p>
+        <p class="bx-check-result" role="status" aria-live="polite" hidden></p>
+        <noscript><p>Enable JavaScript to check your email here.</p></noscript>
+      </form>
+
+      <section class="bx-tale" data-story-timeline aria-label="The story of the Free breach">
+        <span class="bx-byline">The story, in plain words</span>
+<h2 id="story">What happened</h2>
+<h3>Incident overview</h3>
+<p>In October 2024, Free and its mobile subsidiary Free Mobile (free.fr), together France's second-largest internet service provider, suffered one of the country's largest consumer telecom breaches. For subscribers still asking about the Free France data breach what happened is now clear from regulatory filings and breach disclosures: an attacker gained unauthorized access to an internal subscriber management tool, extracted customer records, and put two stolen databases up for auction on an underground cybercrime forum.</p>
+<p>Free confirmed the cyberattack to Agence France-Presse on October 26, 2024, stating that bad actors had accessed personal data tied to certain subscriber accounts while stressing that its telecom services remained unaffected. The company also filed a criminal complaint and notified France's data protection authority, the Commission Nationale de l'Informatique et des Libertés (CNIL), alongside France's cybersecurity agency, ANSSI. After receiving more than 2,500 complaints from affected individuals, the CNIL opened a formal inspection. On January 13, 2026, the regulator issued two sanction decisions that resulted in the Free Mobile CNIL 42 million euro fine: 27 million euros against Free Mobile and 15 million euros against parent company Free.</p>
+<h3>Scale and Have I Been Pwned record context</h3>
+<p>The Free Mobile data breach 2024 generated several different record counts depending on whether the source was the attacker, the telecom operator, or independent breach indexers. At the time of the intrusion, Free served more than 22 million mobile and fixed subscribers, with some reports putting the base at nearly 23 million. On the cybercrime forum, a threat actor using the alias "drussellx" advertised data covering 19.2 million customer accounts, including international bank account numbers (IBANs) for roughly 25 percent of those records, or more than 5 million individuals. That figure gave rise to widespread discussion of the Free IBAN 5 million 19 million leak.</p>
+<p>Regulatory investigators later established an even broader footprint. The CNIL determined that the intruder accessed personal data across 24 million subscriber contracts, a total that included former customers whose records had never been purged.</p>
+<p>After the stolen databases were leaked publicly, the breach notification service Have I Been Pwned (HIBP) indexed the dataset on May 27, 2025, listing a breach date of October 17, 2024. Anyone wondering "was my email in Free Mobile breach" can check HIBP, which verified 13,926,173 unique email addresses (rounded to 13.9 million or 14 million in HIBP summaries) within the leaked files.</p>
+<h3>Exposed data categories</h3>
+<p>The Free Mobile data breach exposed a wide set of personal and banking identifiers. According to HIBP and company disclosures, the compromised records contained:</p>
+<ul>
+<li>Full names and genders</li>
+<li>Email addresses and phone numbers</li>
+<li>Physical street addresses and dates of birth</li>
+<li>IBAN bank account numbers for roughly 5 million customers who held both Free and Free Mobile contracts</li>
+</ul>
+<p>Free emphasized that passwords, payment card details, emails, SMS messages, and voicemails were not compromised. The company also advised that an exposed IBAN alone is not enough to authorize a direct bank debit without a signed mandate. Even so, the CNIL highlighted the high risks created by exposing IBANs alongside identity and contact details, noting that the combination provides convincing material for banking phishing and fraudulent SEPA direct-debit mandates.</p>
+<figure class="bx-tl"><svg viewBox="0 0 760 210" role="img" aria-label="Timeline: 17 October 2024: Breach occurs via employee VPN access · 26 October 2024: Free confirms breach after forum auction · 27 May 2025: 13.93M unique emails indexed by HIBP · 13 January 2026: CNIL fines Free and Free Mobile 42M EUR" xmlns="http://www.w3.org/2000/svg"><line x1="74" y1="104" x2="686" y2="104" class="bx-tl-line"/><g><circle cx="74" cy="104" r="7" class="bx-tl-dot"/><text x="74" y="84" text-anchor="middle" class="bx-tl-date">17 October 2024</text><text x="74" y="30" text-anchor="middle" class="bx-tl-label">Breach occurs</text><text x="74" y="47" text-anchor="middle" class="bx-tl-label">via employee VPN</text><text x="74" y="64" text-anchor="middle" class="bx-tl-label">access</text></g><g><circle cx="278" cy="104" r="7" class="bx-tl-dot"/><text x="278" y="136" text-anchor="middle" class="bx-tl-date">26 October 2024</text><text x="278" y="156" text-anchor="middle" class="bx-tl-label">Free confirms</text><text x="278" y="173" text-anchor="middle" class="bx-tl-label">breach after</text><text x="278" y="190" text-anchor="middle" class="bx-tl-label">forum auction</text></g><g><circle cx="482" cy="104" r="7" class="bx-tl-dot"/><text x="482" y="84" text-anchor="middle" class="bx-tl-date">27 May 2025</text><text x="482" y="30" text-anchor="middle" class="bx-tl-label">13.93M unique</text><text x="482" y="47" text-anchor="middle" class="bx-tl-label">emails indexed</text><text x="482" y="64" text-anchor="middle" class="bx-tl-label">by HIBP</text></g><g><circle cx="686" cy="104" r="7" class="bx-tl-dot"/><text x="686" y="136" text-anchor="middle" class="bx-tl-date">13 January 2026</text><text x="686" y="156" text-anchor="middle" class="bx-tl-label">CNIL fines Free</text><text x="686" y="173" text-anchor="middle" class="bx-tl-label">and Free Mobile</text><text x="686" y="190" text-anchor="middle" class="bx-tl-label">42M EUR</text></g></svg><ol class="bx-tl-list"><li><b>17 October 2024</b> Breach occurs via employee VPN access</li><li><b>26 October 2024</b> Free confirms breach after forum auction</li><li><b>27 May 2025</b> 13.93M unique emails indexed by HIBP</li><li><b>13 January 2026</b> CNIL fines Free and Free Mobile 42M EUR</li></ol><figcaption>Timeline in date order; the spacing is not to scale. Dates come from the sources listed below.</figcaption></figure><h2 id="how">How it happened</h2>
+<h3>Technical entry point and VPN authentication weakness</h3>
+<p>What is publicly known as the drussellx Free Mobile VPN breach did not stem from a service outage or a public-facing website flaw. According to the CNIL's formal enforcement investigation, the attacker infiltrated Free's internal subscriber management tool between late September and October 2024 by using compromised remote-access employee VPN credentials.</p>
+<p>Once the CNIL inspected both companies' technical controls, it found a breach of Article 32 of the General Data Protection Regulation (GDPR), which requires organizations to ensure an appropriate level of data security. Specifically, the CNIL's restricted committee determined that on the day of the Free Mobile data breach, neither Free nor Free Mobile had put basic security measures in place that would have made the intrusion harder to pull off. The regulator pointed directly to the authentication procedure for connecting to the companies' employee remote-access VPNs, finding that it was not strong enough.</p>
+<h3>Detection failures and excessive data retention</h3>
+<p>Weak VPN authentication was only part of the technical breakdown. The CNIL also found that the measures Free and Free Mobile deployed to detect abnormal behavior across their information systems were ineffective. Because monitoring failed to flag the unauthorized activity, the intrusion into the internal management tool went unnoticed until the attacker contacted the company directly.</p>
+<p>Two additional compliance failures compounded the impact of the Free Mobile data breach 2024. First, under Article 5(1)(e) of the GDPR, Free Mobile failed to sort and delete former subscribers' records once they were no longer needed for accounting purposes, leaving millions of historical records sitting in its systems and exposed to the attacker. Second, under Article 34 of the GDPR, the initial notification emails sent to subscribers omitted required details, failing to clearly explain the consequences of the breach (such as IBAN exposure risks) or the steps customers could take to protect themselves. During the proceedings, both companies began strengthening their security controls and sorting excess data, and the CNIL ordered them to finish security updates within three months and complete data purging within six months.</p>
+<h3>Confirmed unknowns</h3>
+<p>Even after a multi-year regulatory investigation, several key facts remain unconfirmed in the public record:</p>
+<ul>
+<li><strong>How the employee VPN credentials were stolen:</strong> Neither the CNIL summaries nor published news reports specify whether the attacker obtained the employee remote-access credentials through phishing, infostealer malware, credential stuffing, or another vector.</li>
+<li><strong>Specific internal tool vulnerabilities:</strong> While the sources confirm the attacker targeted Free's internal subscriber management tool after authenticating through the VPN, they do not disclose the tool's exact software name or whether any secondary misconfiguration or application flaw aided the bulk extraction.</li>
+<li><strong>Identity of drussellx and downstream buyers:</strong> The real-world identity of the threat actor behind the drussellx alias remains unknown, and it is unconfirmed whether any cybercrime forum buyers paid for the October 2024 auction listing before the dataset leaked publicly.</li>
+<li><strong>Final appeal outcome:</strong> Free announced plans to appeal the 42 million euro CNIL fine before France's Conseil d'Etat, and the final judicial ruling on that appeal remains unresolved.</li>
+</ul>
+
+<h2 id="motive">Why it happened</h2>
+<h3>Financial gain through auction and extortion</h3>
+<p>The intruder behind the Free Mobile data breach 2024 appears to have been driven by direct financial gain rather than ideological disruption or service sabotage. After slipping into Free's internal subscriber management tool, the threat actor using the alias "drussellx" packaged two stolen customer databases and put them up for auction on an underground cybercrime forum. That listing advertised records for more than 19 million customer accounts alongside over 5 million international bank account numbers (IBANs), fueling widespread concern over the Free IBAN 5 million 19 million leak.</p>
+<p>When a cybercriminal auctions stolen telecom databases on a forum and contacts the victim directly, the goal is straightforward: extract money either from buyers on the criminal market or from the company itself through extortion. In the drussellx Free Mobile VPN breach, the stolen archive did not stay behind a private paywall. It was later leaked publicly, allowing breach indexers to verify millions of exposed records. Even after regulatory investigations, two commercial details remain unconfirmed in the public record: the real-world identity of drussellx and whether any underground buyer actually paid for the October 2024 auction listing before the data surfaced publicly.</p>
+<h3>Why telecom and IBAN data hold value</h3>
+<p>At first glance, stolen subscriber tables without passwords or payment card numbers might look less dangerous than a direct credential dump. Free publicly pointed out that an IBAN alone is not enough to authorize a direct bank debit without a signed mandate.</p>
+<p>Still, data brokers and fraudsters prize telecom records because they combine verified identities with active contact channels and banking details in a single file. Pairing an IBAN with a subscriber's full name, date of birth, phone number, email address, and physical street address gives scammers high-trust material for targeted banking phishing and fraudulent SEPA direct-debit mandates. France's data protection regulator, the Commission Nationale de l'Informatique et des Libertés (CNIL), emphasized those exact dangers in its sanction ruling, citing both the "highly" personal nature of the compromised records and the specific fraud risks created by exposed IBANs.</p>
+<h3>Broader telecom targeting and unconfirmed motives</h3>
+<p>The Free Mobile data breach also unfolded during a wider wave of attacks against telecommunications providers. Security reporting around the incident noted that threat actors increasingly target internet service providers to harvest home addresses and billing records, or to establish footholds for follow-on operations. In France alone, Free's October 2024 intrusion was followed in July 2025 by a disruptive cyberattack on Orange France and in August 2025 by a breach at Bouygues Telecom that exposed data on 6.4 million customers.</p>
+<p>While state-linked groups have targeted telecom networks in other countries for espionage or software update poisoning, the available sources do not attribute the Free intrusion to a state-sponsored actor. Whether drussellx worked alone or with accomplices is also unknown, leaving financial extortion and data monetization as the only motives supported by the evidence.</p>
+<h2 id="outcome">What happened next</h2>
+<h3>Discovery, disclosure, and initial containment</h3>
+<p>Because Free and Free Mobile lacked effective monitoring to flag abnormal activity across their information systems, the intrusion into the internal management tool went unnoticed until the attacker contacted the company directly. Once the breach came to light, Free confirmed the cyberattack to Agence France-Presse on October 26, 2024. The operator filed a criminal complaint, alerted the CNIL and France's cybersecurity agency, ANSSI, and stated that its telecom services remained unaffected and that passwords, bank cards, emails, SMS messages, and voicemails were not compromised.</p>
+<p>To reach affected customers, Free and Free Mobile rolled out a two-tier communication plan: an initial notification email followed by a toll-free helpline and an internal system for handling inquiries sent to their data protection officer. Months later, on May 27, 2025, Have I Been Pwned indexed the publicly leaked dataset under a breach date of October 17, 2024. That listing gave anyone asking "was my email in Free Mobile breach" a simple way to check whether their address was among the 13.9 million unique emails verified in the dump.</p>
+<h3>Regulatory investigation and the CNIL fine</h3>
+<p>Customer anger quickly turned into regulatory scrutiny. After receiving more than 2,500 complaints from affected subscribers, the CNIL opened an inspection into both companies. On January 13, 2026, the CNIL's restricted committee issued two sanction decisions that totaled the Free Mobile CNIL 42 million euro fine: 27 million euros against Free Mobile and 15 million euros against parent company Free.</p>
+<p>Regulators cited three distinct GDPR violations:</p>
+<ul>
+<li><strong>Inadequate security (Article 32):</strong> Both firms failed to enforce strong enough authentication on employee remote-access VPNs and lacked effective anomaly detection.</li>
+<li><strong>Incomplete breach notices (Article 34):</strong> The initial emails sent to customers omitted required details, leaving subscribers without clear explanations of IBAN exposure risks or practical steps to protect themselves.</li>
+<li><strong>Excessive data retention (Article 5(1)(e)):</strong> Free Mobile failed to sort and purge millions of former subscribers' records once they were no longer needed for accounting purposes.</li>
+</ul>
+<h3>Remediation orders and current status</h3>
+<p>Both companies began tightening their security controls during the CNIL proceedings, and Free Mobile started sorting historical databases to keep only what was needed for ten-year accounting rules while deleting older excess records. In its January 2026 ruling, the CNIL ordered both firms to finish their security upgrades within three months and gave Free Mobile six months to complete its data purging, backed by the threat of daily penalty payments.</p>
+<p>For subscribers reviewing the Free France data breach what happened next comes down to ongoing vigilance and an open legal fight. Free advised customers to watch their bank statements for unauthorized SEPA debits, while Have I Been Pwned recommended standard account hygiene such as enabling two-factor authentication and changing any passwords reused elsewhere. Meanwhile, Free announced plans to appeal the 42 million euro penalty before France's Conseil d'Etat, and the final judicial ruling on that appeal remains unresolved.</p>
+
+<h2 id="for-you">What it means for you</h2>
+<p>For current and former customers, the Free Mobile data breach 2024 is not a routine password reset event. Because the stolen files combined contact records, identity details, and bank account numbers, the exposure creates long-term phishing and banking fraud risks that outlast the headlines around the Free Mobile CNIL 42 million euro fine. Even if you canceled your subscription years ago, taking a few targeted precautions now can limit the fallout.</p>
+<h3>Practical steps to protect your bank and identity</h3>
+<p>Your protective steps should match what was actually taken. Free confirmed that passwords, payment card details, emails, SMS messages, and voicemails were not compromised in the intrusion. Instead, the leaked databases exposed full names, dates of birth, genders, email addresses, phone numbers, physical street addresses, and, for roughly 5 million customers who held both Free and Free Mobile contracts, IBAN bank account numbers.</p>
+<p>Because of the Free IBAN 5 million 19 million leak, your top priority is watching your bank account. Free advised subscribers to monitor their bank statements for unauthorized SEPA direct debits. While the company noted that an IBAN alone is not enough to authorize a direct bank debit without a signed mandate, pairing an IBAN with your name, date of birth, phone number, and street address gives fraudsters convincing material to attempt SEPA mandate fraud. Review your monthly statements closely and flag any unfamiliar debit with your bank right away.</p>
+<p>You should also tighten your broader account security. Even though Free passwords were not part of the leak, Have I Been Pwned (HIBP) recommends enabling two-factor authentication (2FA) wherever it is supported and changing your password on any account where credentials may have been reused. Securing your primary email inbox with 2FA is especially important, since attackers can use exposed personal details to target password-recovery workflows on other services.</p>
+<h3>How to verify exposure safely</h3>
+<p>If you are still asking "was my email in Free Mobile breach," the safest way to check is through Have I Been Pwned. HIBP indexed the leaked Free dataset on May 27, 2025, verifying 13,926,173 unique email addresses (listed as 13.9 million in its breach summary). Entering your email address in HIBP's search tool lets you see whether your address appears in the compromised archive without handing your data to untrusted sites.</p>
+<p>Do not assume you are safe just because you are no longer a Free customer. During its enforcement investigation, the CNIL found that Free Mobile had failed to sort and delete millions of former subscribers' records once they were no longer needed for accounting purposes. As a result, historical accounts were swept into the 24 million subscriber contracts accessed during the breach.</p>
+<p>You can also check your email inbox for Free's original breach notice, or reach out through the company's official channels: Free set up a toll-free helpline and an internal system for handling inquiries sent to its data protection officer. Keep in mind that the CNIL sanctioned both companies under GDPR Article 34 because their initial notification emails omitted clear explanations of the breach's consequences and the steps customers could take to protect themselves. If you received a vague notice in late 2024, treat it as a prompt to verify your status and monitor your bank statements.</p>
+<h3>Post-breach traps to avoid</h3>
+<p>The biggest ongoing danger following the drussellx Free Mobile VPN breach is targeted social engineering. Scammers who hold your IBAN alongside your full name, home address, birth date, and phone number do not need to guess who you are. They can craft highly believable banking phishing messages that cite your real details to earn your trust.</p>
+<p>Be skeptical of any unexpected call, text, or email claiming to be from your bank or from Free. Fraudsters often use leaked personal data to pressure victims into "confirming" a suspicious transfer, sharing a one-time verification code, or approving a fraudulent SEPA mandate. If someone contacts you about an urgent account issue, hang up or close the message and call your bank using the official number on the back of your card.</p>
+<p>Finally, avoid two common post-breach mistakes:</p>
+<ul>
+<li><strong>Do not use unverified "breach check" websites:</strong> Stick to established services like Have I Been Pwned and official company support channels rather than typing your email, phone number, or IBAN into unfamiliar lookup tools.</li>
+<li><strong>Do not try to download the leaked databases yourself:</strong> Hunting for the stolen files on forums exposes you to malware and does not give you any safer confirmation than HIBP.</li>
+</ul>
+<p>Looking back at the Free France data breach what happened shows how quickly an internal access failure can turn into lasting consumer risk. You cannot pull exposed identity records back off the internet, but steady bank monitoring and strict skepticism toward unsolicited messages will blunt most of the real-world harm from the Free Mobile data breach.</p>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+  <li><a href="https://www.cnil.fr/en/sanction-free-2026" target="_blank" rel="noopener">CNIL: Data breach: FREE MOBILE and FREE fined 42 million EUR</a>. Supports: Official CNIL sanction decision (27M EUR Free Mobile + 15M EUR Free), 24M contracts, weak VPN authentication, ineffective detection, GDPR Articles 32/34/5(1)(e) violations, and 2,500+ complaints. Read 16 December 2026.</li>
+  <li><a href="https://www.edpb.europa.eu/news/data-breach-free-mobile-and-free-fined-eur-42-000-000_en" target="_blank" rel="noopener">European Data Protection Board (EDPB): Data breach: FREE MOBILE and FREE fined EUR 42 000 000</a>. Supports: EU-level regulatory summary of weak remote-work VPN controls and retention violations. Read 16 December 2026.</li>
+  <li><a href="https://haveibeenpwned.com/Breach/FreeMobile" target="_blank" rel="noopener">Have I Been Pwned: Free Data Breach</a>. Supports: Breach date (2024-10-17), added date (2025-05-27), 13,926,173 unique emails, IBAN exposure, and Free's direct-debit statement. Read 16 December 2026.</li>
+  <li><a href="https://www.bleepingcomputer.com/news/security/france-fines-free-mobile-42-million-over-2024-data-breach-incident/" target="_blank" rel="noopener">BleepingComputer: France fines Free Mobile 42 million EUR over 2024 data breach incident</a>. Supports: October 2024 intrusion details, IBAN count (~5.1M), and Free's appeal announcement to Conseil d'Etat. Read 16 December 2026.</li>
+  <li><a href="https://www.darkreading.com/cyberattacks-data-breaches/french-isp-cyberattack-data-breach" target="_blank" rel="noopener">Dark Reading: French ISP Confirms Cyberattack, Data Breach Affecting 19M</a>. Supports: October 2024 confirmation, 19M customer figure, and exclusion of passwords, bank cards, texts, and voicemails. Read 16 December 2026.</li>
+</ul>
+      </section>
+      <section class="bx-editorial">
+        <span class="bx-byline">MyRecon's take</span>
+<p>What happened: In October 2024, major French telecom and ISP Free and its mobile subsidiary Free Mobile (free.fr) suffered one of France's largest consumer telecom breaches. A hacker using the alias drussellx offered data for roughly 19 million customer accounts for auction before leaking it publicly, while France's CNIL regulator later established that records across nearly 24 million subscriber contracts (including former customers) had been accessed. When Have I Been Pwned (HIBP) indexed the breach on 27 May 2025 (with a breach date of 17 October 2024), it verified 13,926,173 unique email addresses alongside names, dates of birth, genders, phone numbers, physical addresses, and IBAN bank account numbers for roughly 5 million subscribers. Passwords, payment cards, SMS messages, emails, and voicemails were not compromised.</p>
+
+<p>How it happened (technical root cause): According to CNIL's formal enforcement investigation, the attacker infiltrated Free's internal subscriber management tool between late September and October 2024 using compromised remote-access employee VPN credentials. CNIL cited Free and Free Mobile under GDPR Article 32 for weak authentication procedures on employee remote-access VPNs and ineffective detection of abnormal system activity, allowing the intrusion to go unnoticed until the attacker contacted the company. CNIL also cited Free Mobile under Article 5(1)(e) for retaining former subscriber records longer than necessary.</p>
+
+<p>Why it happened (motive and threat actor context): Threat actor drussellx sought direct financial gain through cybercrime forum auctioning and extortion. Although Free publicly noted an IBAN alone is insufficient to authorize direct bank debits without a signed mandate, pairing IBANs with names, dates of birth, phone numbers, and street addresses creates high-trust inputs for SEPA mandate fraud and banking phishing.</p>
+
+<p>What happened next (timeline and remediation): Free confirmed the breach in October 2024, filed police complaints, and notified subscribers, though CNIL later fined Free Mobile 27 million EUR and parent Free 15 million EUR (42 million EUR total) in January 2026 after more than 2,500 user complaints, citing security, retention, and generic Article 34 notification failings (specifically noting the initial emails omitted clear guidance on IBAN exposure risks). CNIL also ordered technical security and data-retention remediation under threat of daily penalty payments, while Free announced plans to appeal the fine before the Conseil d'Etat and advised subscribers to monitor bank statements for unauthorized SEPA debits.</p>
+      </section>
+
+      <h2 id="record">The record in Have I Been Pwned</h2>
+      <div class="bx-source">
+        <p>In October 2024, French ISP &quot;Free&quot; suffered a data breach which was subsequently posted for sale and later, leaked publicly. The data included 14M unique email addresses along with names, physical addresses, phone numbers, genders, dates of birth and for many records, IBAN bank account numbers. Free advised that the numbers were &quot;not enough to make a direct debit from a bank&quot;.</p>
+        <p class="bx-credit">Breach description from the <a href="https://haveibeenpwned.com/Breach/FreeMobile" target="_blank" rel="noopener">Have I Been Pwned record for Free</a>, used under a <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 licence</a>.</p>
+      </div>
+
+
+      <h2 id="what-was-exposed-and-why-it-matters">What was exposed, and why it matters</h2>
+      <div class="story-exposure">
+        <details><summary>Bank account numbers<span aria-hidden="true">+</span></summary><p>Enables direct-debit fraud and gives a caller the detail needed to sound like the bank.</p></details>
+        <details><summary>Dates of birth<span aria-hidden="true">+</span></summary><p>One of the three things call centres ask to verify identity, and it never changes.</p></details>
+        <details><summary>Genders<span aria-hidden="true">+</span></summary><p>Small on its own; useful to anyone assembling a fuller profile.</p></details>
+        <details><summary>Names<span aria-hidden="true">+</span></summary><p>Turns an anonymous address into an identified person, which is what makes targeted phishing possible.</p></details>
+        <details><summary>Phone numbers<span aria-hidden="true">+</span></summary><p>Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely.</p></details>
+        <details><summary>Physical addresses<span aria-hidden="true">+</span></summary><p>Where someone actually lives. Combined with a name this moves the risk off the internet.</p></details>
+      </div>
+
+      <h2 id="what-to-do-if-you-were-in-it">What to do if you were in it</h2>
+      <fieldset class="story-checklist"><legend>Your next steps</legend><p>Tick off the actions you have taken. Progress lasts while this page is open.</p>
+        <label><input type="checkbox"><span>Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.</span></label>
+        <label><input type="checkbox"><span>Check statements for the months after the breach date and ask your bank for a replacement card if the number was full.</span></label>
+        <label><input type="checkbox"><span>Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.</span></label>
+        <label><input type="checkbox"><span>Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly.</span></label>
+      <output aria-live="polite">0 actions completed</output></fieldset>
+
+      <!-- AdSense "low value content" (5th notice, 2026-11-17): a 60-page
+           archive that repeats the same promo blocks and a templated FAQ
+           (which only restated the stats bar) reads as scaled content. The
+           page-specific record carries the article now; the two offers are
+           one line each, and the FAQ is gone. Do not reintroduce shared
+           paragraphs here: tests/editorial-quality checks the overlap. -->
+      <p class="bx-check-note">Do not know where all your old accounts are? <a href="/contact.html#report">Ask about a personal report</a> (paid, only for identifiers you own). For alerts on the next breach, <a href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dbreach_page%26utm_campaign%3Dbreach_alerts" target="_blank" rel="noopener">MyRecon for Android</a> checks daily.</p>
+
+      <h2 id="read-next">Read next</h2>
+      <ul class="bx-related">
+        <li><a href="/guides/how-data-brokers-work.html">How data brokers turn a leak into a profile</a></li>
+        <li><a href="/guides/two-factor-authentication.html">Why SMS two-factor is the weakest kind</a></li>
+        <li><a href="/guides/reduce-your-digital-footprint.html">How to reduce what is public about you</a></li>
+        <li><a href="/guides/check-email-data-breach.html">How to check whether your email is in a breach</a></li>
+      </ul>
+
+
+      <h2 id="also-in-the-archive">Also in the archive</h2>
+      <ul class="bx-related"><li><a href="/breaches/internetarchive.html">Internet Archive</a>: 31,081,179 email addresses listed</li><li><a href="/breaches/assuranceretraite.html">Assurance Retraite</a>: 70,372 email addresses listed</li><li><a href="/breaches/burgerkingrussia.html">Burger King Russia</a>: 3,155,792 email addresses listed</li></ul>
+      <p class="bx-crumb" style="margin-top:18px"><a href="/breaches/case-files/">Case Files: how the landmark breaches actually happened →</a></p>
+
+
+      <p class="bx-method">Description quoted from Have I Been Pwned (CC BY 4.0). Severity and advice are computed from the record; "MyRecon's take" is editorial opinion. The HIBP catalogue date does not establish when the data first became public. <a href="/breaches/#method">How these pages are made</a>.</p>
+
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/breaches/">← All breaches</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/env.js?v=10" defer></script>
+  <script src="/assets/js/config.js?v=78156bad7a" defer></script>
+  <script src="/assets/js/breach-check.js?v=fb9bb3c072" defer></script>
+  <script src="/assets/js/consent.js?v=10" defer></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+<script src="/assets/js/article-story.js" defer></script>
+</body>
+</html>

@@ -1,19 +1,7 @@
-<p>This one is dangerous for a reason the account count does not convey. The
-API that was abused resolved an email address to a profile. The resulting file
-therefore does something no ordinary credential dump does: it links a
-pseudonymous handle to a real email address.</p>
+<p>In early January 2023, a massive archive containing more than 200 million Twitter user records leaked on BreachForums for roughly $2 in forum credits, exposing the private registration emails tied to public Twitter handles. On January 5, 2023, Have I Been Pwned (HIBP) verified and indexed 211,524,284 unique email addresses under "Twitter (200M)" with an incident date of January 1, 2021. Alongside private email addresses, the records included display names, usernames, social media profiles, account creation dates, and follower counts. No passwords or direct messages were included, yet linking private registration emails to anonymous or pseudonymous handles created irreversible de-anonymization and targeted phishing risks.</p>
 
-<p>For most people that is an annoyance. For anyone whose account was
-deliberately separated from their identity, someone posting under a
-pseudonym about a government, an employer, an abusive partner, a religion they
-left, or a diagnosis, it is the specific harm they built the separation to
-prevent. The link is not reversible, the file is public, and a password change
-does nothing about it.</p>
+<p>The dataset originated from a Twitter API vulnerability introduced in a June 2021 code update and patched in January 2022 following a HackerOne bug-bounty report. The flaw allowed unauthenticated callers to submit email addresses or phone numbers and resolve whether they corresponded to a specific Twitter account ID. By automating millions of queries with lists of emails from older leaks and pairing the returned account IDs with scraped public profile data, attackers compiled massive email-to-handle directories throughout late 2021.</p>
 
-<p>If that applies to you, the useful response is not account hygiene. It is
-to check which email address the pseudonymous account was registered with,
-assume the connection is known, and decide whether the account should continue
-under that identity at all.</p>
+<p>Monetization unfolded in waves. A 5.4-million-account subset first surfaced for $30,000 in mid-2022, followed by extortion claims over larger batches in late 2022, until BreachForums user ThinkingOne and others released a deduplicated 200M+ archive virtually free in January 2023 for forum reputation and attention.</p>
 
-<p>The dates in the record show how long a quiet exposure can last. The API abuse took place in 2021, and the corpus surfaced on a hacking forum in early 2023, roughly two years later. Throughout that time the linkage between handles and email addresses existed in private hands, and nothing visible to the account holders had changed. That is why the absence of passwords in the field list should not be read as the absence of harm: the fields that are present (email, name, username and follower counts) are the ones that describe who someone is and how much reach they have.</p>
-<p>Follower counts deserve a sentence of their own. They let anyone sort two hundred million rows by influence, which turns a general file into a list of journalists, officials, creators and brand accounts with the email address behind each one. Accounts like those are the targets of fake verification notices, fake copyright strikes and fake partnership offers, all of which work better when the sender knows the real address the account was registered with. If you run a large account, the practical step is to make sure that address is not one you publish anywhere, and to move the account to an address used for nothing else.</p>
+<p>On January 11, 2023, Twitter published a blog post asserting its review found no evidence the 200M file stemmed from exploiting Twitter systems and suggesting it compiled already-public web data, a characterization disputed by security researchers who noted private login emails matched to Twitter IDs could not be scraped from public timelines alone. Ireland's Data Protection Commission (DPC), Twitter's lead EU GDPR regulator, investigated the related API data leaks under GDPR security-by-design obligations. Have I Been Pwned indexed the 211.5 million unique emails under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/Twitter200M) on January 5, 2023. Security guidance emphasizes reviewing whether pseudonymous or alt handles were registered with identifiable email addresses, migrating sensitive accounts to dedicated non-public emails with app-based MFA, and ignoring fake blue-check verification or copyright-strike phishing targeting high-follower creators.</p>

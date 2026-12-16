@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pitney Bowes Data Breach: 8M Email Addresses Listed</title>
+  <meta name="description" content="HIBP records the Pitney Bowes breach on 20 April 2026 and lists 8,243,989 email addresses. Reported data includes email addresses, job titles, names.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/breaches/pitneybowes.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Pitney Bowes Data Breach">
+  <meta property="og:description" content="HIBP records the Pitney Bowes breach on 20 April 2026 and lists 8,243,989 email addresses. Reported data includes email addresses, job titles, names.">
+  <meta property="og:url" content="https://www.myrecon.xyz/breaches/pitneybowes.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pitney Bowes Data Breach">
+  <meta name="twitter:description" content="HIBP records the Pitney Bowes breach on 20 April 2026 and lists 8,243,989 email addresses. Reported data includes email addresses, job titles, names.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/breaches.css?v=1a8ae53d15">
+  <link rel="stylesheet" href="/assets/css/breach-story.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Pitney Bowes Data Breach: 8,243,989 email addresses listed","description":"HIBP records the Pitney Bowes breach on 20 April 2026 and lists 8,243,989 email addresses. Reported data includes email addresses, job titles, names.","citation":{"@type":"CreativeWork","name":"Pitney Bowes entry in Have I Been Pwned","url":"https://haveibeenpwned.com/Breach/PitneyBowes"},"author":{"@type":"Organization","name":"MyRecon","url":"https://www.myrecon.xyz/about.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"mainEntityOfPage":"https://www.myrecon.xyz/breaches/pitneybowes.html","image":"https://logos.haveibeenpwned.com/PitneyBowes.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"The Breach Files","item":"https://www.myrecon.xyz/breaches/"},{"@type":"ListItem","position":3,"name":"Pitney Bowes","item":"https://www.myrecon.xyz/breaches/pitneybowes.html"}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="MyRecon: The Breach Files" href="https://www.myrecon.xyz/breaches/feed.xml">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+<link rel="stylesheet" href="/assets/css/story-experience.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <article class="article breach-article">
+      <nav class="breadcrumb bx-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/breaches/">The Breach Files</a> <span aria-hidden="true">/</span> <span aria-current="page">Pitney Bowes</span>
+      </nav>
+
+      <header class="bx-head">
+
+        <div>
+          <span class="kicker">2026 · Data breach</span>
+          <h1>Pitney Bowes</h1>
+
+          <p class="meta">Incident date in HIBP <time datetime="2026-04-20">20 April 2026</time> · Added to HIBP <time datetime="2026-04-27">27 April 2026</time> · pitneybowes.com</p>
+        </div>
+      </header><section class="story-feature" aria-label="Breach briefing"><div class="story-opening"><span class="story-eyebrow">THE HUMAN IMPACT</span><h2 id="behind-the-reported-breach">Behind the reported breach</h2><p>In April 2026, the hacking collective ShinyHunters claimed to have obtained data from Pitney Bowes as part of a broader extortion campaign that also named several other organisations.</p><a class="story-jump" href="#story">Follow the story <span aria-hidden="true">↓</span></a></div><figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure></section>
+
+      <div class="bx-stats">
+        <div class="bx-stat"><b>8,243,989</b><span>Email addresses in HIBP</span></div>
+        <div class="bx-stat sev-severe"><b>66/100</b><span>Severe severity</span></div>
+        <div class="bx-stat"><b>5</b><span>Types of data</span></div>
+        <div class="bx-stat"><b>Verified</b><span>By HIBP</span></div>
+      </div>
+
+      <p class="lead">HIBP records the Pitney Bowes breach on 20 April 2026 and lists 8,243,989 email addresses. Reported data includes email addresses, job titles, names.</p>
+
+      <!-- Above the fold on purpose. Someone arriving from "was my email in
+           the X breach" wants the answer, not a link to it further down. -->
+      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">What happened</a><a href="#how">How</a><a href="#motive">Why</a><a href="#outcome">What happened next</a><a href="#bxEmail">Were you part of it?</a></nav>
+      <!-- Sensitive entries (HIBP IsSensitive: adult sites, political
+           correspondence, health-adjacent data) get no lookup. A form that
+           answers for any typed address would tell a stranger whether someone
+           was on, say, an adult site. HIBP shows these only to a verified owner. -->
+      <form class="bx-check" data-breach-check data-targets="[{&quot;name&quot;:&quot;PitneyBowes&quot;,&quot;breach_date&quot;:&quot;2026-04-20&quot;}]">
+        <h2 id="was-your-email-in-this-breach">Was your email in this breach?</h2>
+        <label for="bxEmail">Check your email for Pitney Bowes</label>
+        <div class="bx-check-row">
+          <input id="bxEmail" type="email" disabled inputmode="email" autocomplete="email"
+                 placeholder="you@example.com" required aria-describedby="bxEmailNote">
+          <button class="btn btn-sm" type="submit" disabled>Check my address</button>
+        </div>
+        <p class="bx-check-note" id="bxEmailNote">Only a result for this incident is shown. On submission, your email is sent through MyRecon to XposedOrNot for a breach lookup. MyRecon does not save this check to your history. Provider coverage can be incomplete.</p>
+        <p class="bx-check-result" role="status" aria-live="polite" hidden></p>
+        <noscript><p>Enable JavaScript to check your email here.</p></noscript>
+      </form>
+
+      <section class="bx-tale" data-story-timeline aria-label="The story of the Pitney Bowes breach">
+        <span class="bx-byline">The story, in plain words</span>
+<h2 id="story">What happened</h2>
+<h3>Incident overview and timeline</h3>
+<p>Pitney Bowes (pitneybowes.com), a Connecticut-based provider of mailing, shipping, and e-commerce logistics technology, suffered a major cloud CRM intrusion in the pitney bowes cyberattack april 2026. According to company statements reported by The Register, Pitney Bowes identified unauthorized access to records in its Salesforce environment on April 9, 2026, noting that the intrusion had occurred the night before.</p>
+<p>The breach quickly surfaced as part of a wider multi-company extortion campaign led by the hacking collective ShinyHunters. Between April 18 and April 20, 2026, ShinyHunters listed Pitney Bowes on its dark-web leak site alongside several other major brands, including Zara, 7-Eleven, Carnival Corporation, Canada Life, and Mytheresa. The group issued a pay-or-leak ultimatum with an April 21 negotiation deadline. When negotiations failed without a payout, ShinyHunters publicly released the stolen files, turning the pitney bowes data breach 2026 into a confirmed public exposure.</p>
+<p>In statements reported by The Register on April 29, 2026, Pitney Bowes said it immediately secured the environment after discovering the access, revoked the compromised account, engaged external cybersecurity experts, and notified law enforcement. The company also stated that its investigation found no evidence the activity extended into other Pitney Bowes systems and confirmed that it had notified affected business customers directly. For Pitney Bowes, the incident marked its third security breach in seven years, following a 2019 Maze ransomware infection and a second disruptive attack in 2020.</p>
+<h3>Scale and Have I Been Pwned record context</h3>
+<p>The full scale of the pitney bowes shinyhunters 8.2 million leak became clear once independent breach trackers verified the published files. On April 27, 2026, Have I Been Pwned (HIBP) added the breach to its database, indexing 8,243,989 unique email addresses and recording a breach date of April 2026.</p>
+<p>DataBreach.com's separate analysis of the leaked listing provides additional context on the file's structure, estimating roughly 9.5 million total rows (9,489,178 records). That dataset includes about 8.3 million email addresses, 7 million phone numbers, and 6.1 million street addresses, alongside names across the full set. The difference between the 9.5 million raw rows and HIBP's 8.24 million figure reflects HIBP's deduplication to unique email addresses.</p>
+<p>For customers and security teams wondering was my email in pitney bowes breach, the exposure is verifiable through public lookup services. Both Have I Been Pwned and Mozilla Monitor indexed the dataset in late April 2026, allowing individuals and organizations to check whether their addresses appear in the leak.</p>
+<h3>Exposed data categories</h3>
+<p>According to HIBP, DataBreach.com, and Mozilla Monitor, the compromised dataset contained four primary contact fields: email addresses, full names, phone numbers, and physical street addresses. These records belonged primarily to business customers and shipping contacts pulled from Pitney Bowes' Salesforce CRM, the platform that stores customer relationships, support histories, and commercial contact details. A smaller subset of the leaked files also contained Pitney Bowes employee records, including job titles.</p>
+<p>Not every individual in the dataset was affected by every data category, and no passwords, payment card numbers, or Social Security numbers were reported in the HIBP dataset. Even so, the exposure carries practical risk. Pitney Bowes stated in its public response that it found no indication sensitive personal data was accessed. Security analysts challenged that characterization, pointing out that pairing 8.2 million verified names, emails, phone numbers, and physical mailing addresses with employee job titles gives attackers ready-made material for targeted phishing, fake delivery or customs notices, invoice fraud, and business email compromise aimed at Pitney Bowes clients.</p>
+<figure class="bx-tl"><svg viewBox="0 0 760 210" role="img" aria-label="Timeline: 20 April 2026: Incident date recorded in HIBP · 24 April 2026: ShinyHunters lists Pitney Bowes · 27 April 2026: 8.24M unique emails added to HIBP" xmlns="http://www.w3.org/2000/svg"><line x1="74" y1="104" x2="686" y2="104" class="bx-tl-line"/><g><circle cx="74" cy="104" r="7" class="bx-tl-dot"/><text x="74" y="84" text-anchor="middle" class="bx-tl-date">20 April 2026</text><text x="74" y="47" text-anchor="middle" class="bx-tl-label">Incident date</text><text x="74" y="64" text-anchor="middle" class="bx-tl-label">recorded in HIBP</text></g><g><circle cx="380" cy="104" r="7" class="bx-tl-dot"/><text x="380" y="136" text-anchor="middle" class="bx-tl-date">24 April 2026</text><text x="380" y="156" text-anchor="middle" class="bx-tl-label">ShinyHunters</text><text x="380" y="173" text-anchor="middle" class="bx-tl-label">lists Pitney</text><text x="380" y="190" text-anchor="middle" class="bx-tl-label">Bowes</text></g><g><circle cx="686" cy="104" r="7" class="bx-tl-dot"/><text x="686" y="84" text-anchor="middle" class="bx-tl-date">27 April 2026</text><text x="686" y="30" text-anchor="middle" class="bx-tl-label">8.24M unique</text><text x="686" y="47" text-anchor="middle" class="bx-tl-label">emails added to</text><text x="686" y="64" text-anchor="middle" class="bx-tl-label">HIBP</text></g></svg><ol class="bx-tl-list"><li><b>20 April 2026</b> Incident date recorded in HIBP</li><li><b>24 April 2026</b> ShinyHunters lists Pitney Bowes</li><li><b>27 April 2026</b> 8.24M unique emails added to HIBP</li></ol><figcaption>Timeline in date order; the spacing is not to scale. Dates come from the sources listed below.</figcaption></figure><h2 id="how">How it happened</h2>
+<h3>Technical entry point and Salesforce access</h3>
+<p>In the pitney bowes salesforce phishing breach, attackers did not break in through postal hardware or core shipping infrastructure. Instead, Pitney Bowes confirmed to The Register that the intrusion started with a phishing attack that compromised an employee email account. From that compromised email account, the intruder gained unauthorized access to records inside the company's cloud-hosted Salesforce CRM environment.</p>
+<p>Following the discovery, Pitney Bowes reported that it added access controls, expanded monitoring, and rolled out targeted employee training. The attack method aligns closely with ShinyHunters' spring 2026 campaign. Rather than relying on file-encrypting ransomware to halt operations, the group repeatedly targeted corporate SaaS and CRM platforms across multiple enterprises, exfiltrating large collections of structured customer data for direct pay-or-leak extortion.</p>
+<h3>Vulnerability, misconfiguration, scraping, or stealer mechanism</h3>
+<p>Public disclosures point to an identity-based phishing intrusion rather than a software vulnerability or automated web scraping. Across ShinyHunters' broader 2026 wave, BreachNews noted that victims were not all compromised through a single vulnerability or access technique, with confirmed disclosures pointing to varied routes including compromised employee identities and third-party technology providers. In Pitney Bowes' case, no software exploit or public scraping mechanism has been confirmed.</p>
+<p>Separately, threat intelligence from Breachsense documented historical credential exposure tied to the company's domain, indexing 10,380 @pb.com accounts from external third-party breaches and 1,777 credentials for pb.com itself, including 179 infostealer logins across 125 infected devices as of December 13, 2026. Breachsense explicitly notes, however, that none of this infostealer or combo-list activity is necessarily connected to the ShinyHunters attack.</p>
+<p>From a data-governance perspective, Inspect-Data highlighted an internal inventory gap rather than a technical bug: over years of operation, Pitney Bowes' Salesforce instance accumulated millions of customer and support records that the organization had not fully mapped or classified as sensitive.</p>
+<h3>Confirmed unknowns</h3>
+<p>Several important technical and operational details remain unconfirmed in public reporting and company statements:</p>
+<ul>
+<li><strong>Specific phishing lure and authentication bypass:</strong> Pitney Bowes has not publicly disclosed what phishing lure tricked the employee or the exact credential mechanism that allowed the attacker to move from the compromised email account into Salesforce.</li>
+<li><strong>Potential Salesforce misconfiguration:</strong> The company has not confirmed whether any Salesforce misconfiguration or overly broad account permissions enabled the bulk export of 8.2 million records, leaving the role of internal configuration issues unknown.</li>
+<li><strong>Employee subset size:</strong> Pitney Bowes has not disclosed how many employees were included in the leaked job-title subset.</li>
+<li><strong>Ransom demand figure:</strong> The exact extortion sum demanded by ShinyHunters before the April 21 deadline passed has not been made public.</li>
+<li><strong>Unverified threat-actor assertions:</strong> As BreachNews cautioned across this extortion wave, a company confirming unauthorized access does not automatically validate every claim made by ShinyHunters regarding initial access or full dataset scope.</li>
+</ul>
+
+<h2 id="motive">Why it happened</h2>
+<h3>Financial extortion and the pay-or-leak model</h3>
+<p>The primary motive behind the pitney bowes salesforce phishing breach was direct pay-or-leak financial extortion. Unlike traditional ransomware operations that encrypt corporate servers to paralyze daily operations, ShinyHunters relied on data theft without file-locking disruption. Throughout its spring 2026 campaign, the group repeatedly targeted cloud-hosted software and customer relationship management platforms like Salesforce, focusing on environments that hold large collections of structured enterprise records. By stealing sensitive customer and employee data first, the attackers used the threat of public disclosure as their main source of leverage.</p>
+<p>ShinyHunters applied that playbook directly to Pitney Bowes. In mid-April 2026, the group listed the company on its dark-web extortion portal alongside several other major organizations, including Zara, 7-Eleven, Carnival Corporation, Canada Life, and Mytheresa. The listing gave Pitney Bowes an April 21 deadline to negotiate a ransom. When talks broke down without a payout, ShinyHunters followed through on its threat and released the stolen files publicly, turning the pitney bowes shinyhunters 8.2 million dataset into an open leak to preserve credibility across its wider extortion wave.</p>
+<h3>Credential monetization, secondary abuse, and unconfirmed motives</h3>
+<p>Direct password resale does not appear to have been the goal of the leaked dataset itself, since passwords, payment card numbers, and Social Security numbers were not reported in the Have I Been Pwned records. Even without login credentials, however, the exposed files carry clear downstream value for cybercriminals. Once the data appeared on breach forums, anyone could download it. Security analysts note that pairing 8.2 million verified email addresses, names, phone numbers, and physical shipping addresses with employee job titles gives attackers ready-made reconnaissance.</p>
+<p>In practice, that information fuels secondary schemes aimed at Pitney Bowes customers rather than just the company itself. Analysts warn that threat actors can use the records for credential stuffing, targeted spear phishing, fake shipping-fee or customs texts, invoice fraud, and business email compromise. Knowing employee job titles also helps scammers identify who approves payments, handles finances, or holds system access.</p>
+<p>Separate threat intelligence from Breachsense shows historical credential exposure tied to the company's domain, including combo lists and 179 infostealer logins across 125 infected devices, though Breachsense explicitly cautions that none of that activity is necessarily linked to the ShinyHunters intrusion. Several financial details also remain unconfirmed in public sources. Pitney Bowes has not disclosed the ransom amount ShinyHunters demanded, and available reporting does not establish whether the attackers sold or brokered the stolen records privately to data brokers before publishing them online.</p>
+<h2 id="outcome">What happened next</h2>
+<h3>Discovery, containment, and disclosure timeline</h3>
+<p>Pitney Bowes detected the intrusion early, though the public fallout unfolded over several weeks. According to company statements reported by The Register, Pitney Bowes identified unauthorized access to records in its Salesforce environment on April 9, 2026, tracing the breach to a phishing attack on an employee email account the night before. The company stated that it immediately secured the cloud environment, revoked the compromised account, brought in external cybersecurity specialists, and notified law enforcement.</p>
+<p>Even with those containment steps underway, ShinyHunters went public with its extortion demand on April 18, setting an April 21 deadline before releasing the data. Breach tracking platforms began indexing the listing on April 22 and April 23. After negotiations failed, the pitney bowes cyberattack april 2026 shifted from a dark-web threat to a verified public exposure. On April 27, 2026, Have I Been Pwned added 8,243,989 unique email addresses from the release under CC BY 4.0 attribution, and Mozilla Monitor cataloged the breach as well.</p>
+<p>On April 29, 2026, Pitney Bowes told The Register that it had notified affected business customers directly. The company stated that its investigation found no evidence the intrusion spread into core corporate systems, shipping operations, mailing equipment services, or payment infrastructure. It also reported adding access controls, expanding monitoring, and rolling out targeted employee training.</p>
+<h3>Regulatory, legal, and governance fallout</h3>
+<p>The scale of the pitney bowes data breach 2026 creates complex compliance obligations. As Inspect-Data noted in its breach analysis, exposing 8.2 million customer records across jurisdictions can trigger state-level notification rules across every state where affected contacts live, potentially involving 50 separate attorney general offices, legal standards, and reporting timelines. In the same ShinyHunters wave, for example, Carnival Corporation's breach drew a formal investigation from the Texas Attorney General in June 2026. Whether any state attorney general, federal regulator, or privacy authority has opened an investigation into Pitney Bowes, or whether affected parties have filed lawsuits, is not documented in the available sources.</p>
+<p>The incident also prompted criticism over internal data governance. Pitney Bowes stated that it found no indication sensitive personal data was accessed. Inspect-Data challenged that framing, arguing that millions of names, emails, phone numbers, and physical addresses constitute sensitive personal data and that the company's response reflected a failure to inventory what lived inside its long-running Salesforce instance.</p>
+<h3>Current status</h3>
+<p>Today, the exposed dataset remains publicly searchable. Anyone wondering was my email in pitney bowes breach can check exposure through Have I Been Pwned or Mozilla Monitor. Pitney Bowes maintains that the affected Salesforce environment is secured and that core operations were never disrupted.</p>
+<p>For affected businesses and contacts, security advisors recommend staying alert for impersonation attempts posing as Pitney Bowes, shipping carriers, or vendors. Analysts specifically urge organizations to verify any vendor bank-account changes through trusted callbacks, enable phishing-resistant multi-factor authentication on corporate email and CRM portals, and treat unexpected delivery or invoice messages with caution. Key unknowns also remain unresolved, including the exact number of employees in the leaked job-title subset, the specific phishing lure used to bypass authentication, and ShinyHunters' ransom figure.</p>
+
+<h2 id="for-you">What it means for you</h2>
+<h3>How to verify exposure safely</h3>
+<p>Anyone wondering <strong>was my email in pitney bowes breach</strong> can check safely without touching dark-web forums or downloading leaked archives. On April 27, 2026, Have I Been Pwned (HIBP) indexed 8,243,989 unique email addresses from the <strong>pitney bowes shinyhunters 8.2 million</strong> release, and Mozilla Monitor cataloged the incident as well. You can enter an individual email address on HIBP's email search page, or use its domain search tool if you manage a company domain, to see whether your contact details appear in the dataset.</p>
+<p>DataBreach.com also provides a search tool where individuals can check by email address, full name, or phone number against its indexed copy of the leak. For organizations monitoring broader exposure, threat intelligence platforms such as Breachsense track corporate domains for external leaks and infostealer logs, though Breachsense notes that its historical @pb.com credential findings are not necessarily tied to the ShinyHunters incident. Stick to established breach-lookup services and never enter personal details into unfamiliar websites promising instant breach checks.</p>
+<h3>Protective steps tailored to the exposed data</h3>
+<p>Because the <strong>pitney bowes data breach 2026</strong> exposed email addresses, full names, phone numbers, physical street addresses, and a subset of Pitney Bowes employee job titles, without including passwords, payment cards, or Social Security numbers in the HIBP dataset, the primary risk is not direct password theft. Instead, the danger centers on targeted phishing and impersonation built from accurate business and shipping records.</p>
+<p>Tailor your defenses to those specific data classes:</p>
+<ul>
+<li><strong>Lock down email and CRM access:</strong> Enable multi-factor authentication (MFA) on every account that supports it. Security analysts specifically urge businesses to enforce phishing-resistant MFA on corporate email and CRM portals, since the <strong>pitney bowes salesforce phishing breach</strong> itself started with a compromised employee email account.</li>
+<li><strong>Eliminate password reuse:</strong> Even though passwords were not reported in this leak, attackers routinely pair newly exposed contact records with passwords from older breaches to run credential-stuffing campaigns. Use a password manager to generate strong, unique passwords for every login, and change any password you may have reused elsewhere.</li>
+<li><strong>Verify financial changes by voice:</strong> Businesses that work with Pitney Bowes or rely on shipping vendors should confirm any vendor bank-account updates through trusted callbacks rather than approving changes sent by email.</li>
+<li><strong>Reduce future contact exposure:</strong> Consider using an email masking service for new online signups and limiting where you share your phone number so a single vendor breach exposes less of your real contact footprint.</li>
+</ul>
+<h3>Common post-breach traps to avoid</h3>
+<p>With millions of verified mailing and shipping contacts circulating publicly, criminals have ready-made material to make scams look like ordinary business correspondence. After the <strong>pitney bowes cyberattack april 2026</strong>, official notification letters can arrive weeks after threat actors have already harvested the leaked files for phishing and fraud. Staying safe means recognizing the specific traps tied to this dataset:</p>
+<ul>
+<li><strong>Fake shipping and customs texts:</strong> Expect text messages or emails claiming a package is held up over an unpaid shipping fee or customs charge. Because the leak includes names, street addresses, and phone numbers tied to shipping contacts, scammers can reference real details to make a fake delivery alert look authentic.</li>
+<li><strong>Bogus account-verification messages:</strong> Be skeptical of unsolicited emails, texts, or phone calls claiming to be from Pitney Bowes, a carrier, or another vendor asking you to confirm account details. Never click links or dial phone numbers inside those messages; instead, open a browser and contact the company through its official website.</li>
+<li><strong>Invoice fraud and business email compromise (BEC):</strong> Leaked employee job titles help attackers identify who approves payments, handles finances, or holds system access. Finance and procurement teams should treat urgent payment requests, updated wire instructions, and unexpected invoices with heightened scrutiny, even when the sender's message includes accurate company names and contact details.</li>
+</ul>
+<p>If you notice suspicious messages referencing your mailing address, phone number, or job role, treat them as likely fallout from the leak and verify every request through an independent, trusted channel.</p>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+  <li><a href="https://haveibeenpwned.com/Breach/PitneyBowes" target="_blank" rel="noopener">Have I Been Pwned: Pitney Bowes Breach Record</a>. Supports: 8,243,989 unique email addresses, April 20, 2026 breach date, April 27, 2026 added date, five data classes, and employee job-title subset. Read 16 December 2026.</li>
+  <li><a href="https://breachnews.com/breaches/shinyhunters-lists-new-victims-including-zara-7-eleven-and-pitney-bowes-in-alleged-data-release/" target="_blank" rel="noopener">BreachNews: ShinyHunters lists new victims including Zara, 7-Eleven and Pitney Bowes in alleged data release</a>. Supports: ShinyHunters attribution, failed negotiation context, and multi-victim April 2026 release. Read 16 December 2026.</li>
+  <li><a href="https://databreach.com/breach/pitney-bowes-2026" target="_blank" rel="noopener">DataBreach.com: Pitney Bowes 2026 Data Breach</a>. Supports: Phishing entry vector into employee email and Salesforce CRM compromise details plus containment response. Read 16 December 2026.</li>
+  <li><a href="https://www.inspect-data.com/exposure-report/pitney-bowes-data-breach-2026/" target="_blank" rel="noopener">Inspect-Data: Pitney Bowes Data Breach 2026 Exposure Report</a>. Supports: Breakdown of exposed business contact fields, core system isolation, and BEC/phishing risk assessment. Read 16 December 2026.</li>
+  <li><a href="https://www.breachsense.com/breaches/pitney-bowes-data-breach/" target="_blank" rel="noopener">Breachsense: Pitney Bowes Data Breach Summary</a>. Supports: Independent tracking of ShinyHunters extortion timeline and affected contact attributes. Read 16 December 2026.</li>
+</ul>
+      </section>
+      <section class="bx-editorial">
+        <span class="bx-byline">MyRecon's take</span>
+<p>In April 2026, global shipping, mailing, and logistics technology provider Pitney Bowes suffered a significant data breach during a multi-company extortion wave attributed to ShinyHunters. After ransom negotiations allegedly failed, ShinyHunters publicly released the stolen files. On April 27, 2026, Have I Been Pwned (HIBP) indexed 8,243,989 unique email addresses from the release, recording a breach date of April 20, 2026. Exposed data classes included email addresses, names, phone numbers, and physical mailing addresses belonging primarily to business customers and shipping contacts, alongside a subset of Pitney Bowes employee records containing job titles. Passwords, payment cards, and Social Security numbers were not reported in the HIBP dataset.</p>
+
+<p>Reporting by DataBreach.com and Inspect-Data indicates that the intrusion originated from a phishing attack targeting an employee email account, which attackers then leveraged to infiltrate Pitney Bowes' Salesforce customer relationship management (CRM) environment. This matched ShinyHunters' spring 2026 pattern of targeting corporate SaaS and CRM platforms via social engineering or misconfiguration rather than attacking core shipping or postal hardware infrastructure.</p>
+
+<p>The motive was direct pay-or-leak financial extortion. ShinyHunters listed Pitney Bowes on its dark-web extortion portal in late April 2026 alongside other high-profile brands including Zara and 7-Eleven, threatening public data release unless demands were met. When negotiations broke down without a payout, ShinyHunters published the exfiltrated files to maintain credibility across its broader campaign.</p>
+
+<p>In response, Pitney Bowes acknowledged the incident, stating that it secured the affected cloud environment, revoked unauthorized access, engaged external cybersecurity investigators, and notified law enforcement. The company reported finding no evidence that the intrusion spread into core corporate or shipping operations, mailing equipment services, or customer payment infrastructure, and advised impacted contacts to stay alert for targeted phishing. Have I Been Pwned indexed the 8.24 million records under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/PitneyBowes) on April 27, 2026 so enterprise teams and customers can verify exposure. Security analysts warned that 8.2 million verified mailing and shipping contacts paired with physical addresses, phone numbers, and employee job titles create prime material for invoice fraud, fake shipping-fee or customs texts, and business email compromise (BEC) targeting Pitney Bowes clients, urging organizations to confirm vendor bank-account updates via trusted callbacks and enforce phishing-resistant MFA on corporate email and CRM portals.</p>
+      </section>
+
+      <h2 id="record">The record in Have I Been Pwned</h2>
+      <div class="bx-source">
+        <p>In April 2026, the hacking collective ShinyHunters claimed to have obtained data from Pitney Bowes as part of a broader extortion campaign that also named several other organisations. After negotiations allegedly failed, the group publicly released the data which included 8.2M unique email addresses, along with names, phone numbers and physical addresses.</p>
+<p>A subset of the data also included Pitney Bowes employee records with job titles.</p>
+        <p class="bx-credit">Breach description from the <a href="https://haveibeenpwned.com/Breach/PitneyBowes" target="_blank" rel="noopener">Have I Been Pwned record for Pitney Bowes</a>, used under a <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 licence</a>.</p>
+      </div>
+
+
+      <h2 id="what-was-exposed-and-why-it-matters">What was exposed, and why it matters</h2>
+      <div class="story-exposure">
+        <details><summary>Email addresses<span aria-hidden="true">+</span></summary><p>An exposed address may be used in phishing attempts. Treat unexpected messages with caution.</p></details>
+        <details><summary>Job titles<span aria-hidden="true">+</span></summary><p>Identifies who has access to what, which is how targets for business email compromise are picked.</p></details>
+        <details><summary>Names<span aria-hidden="true">+</span></summary><p>Turns an anonymous address into an identified person, which is what makes targeted phishing possible.</p></details>
+        <details><summary>Phone numbers<span aria-hidden="true">+</span></summary><p>Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely.</p></details>
+        <details><summary>Physical addresses<span aria-hidden="true">+</span></summary><p>Where someone actually lives. Combined with a name this moves the risk off the internet.</p></details>
+      </div>
+
+      <h2 id="what-to-do-if-you-were-in-it">What to do if you were in it</h2>
+      <fieldset class="story-checklist"><legend>Your next steps</legend><p>Tick off the actions you have taken. Progress lasts while this page is open.</p>
+        <label><input type="checkbox"><span>Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.</span></label>
+        <label><input type="checkbox"><span>Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.</span></label>
+        <label><input type="checkbox"><span>Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly.</span></label>
+      <output aria-live="polite">0 actions completed</output></fieldset>
+
+      <!-- AdSense "low value content" (5th notice, 2026-11-17): a 60-page
+           archive that repeats the same promo blocks and a templated FAQ
+           (which only restated the stats bar) reads as scaled content. The
+           page-specific record carries the article now; the two offers are
+           one line each, and the FAQ is gone. Do not reintroduce shared
+           paragraphs here: tests/editorial-quality checks the overlap. -->
+      <p class="bx-check-note">Do not know where all your old accounts are? <a href="/contact.html#report">Ask about a personal report</a> (paid, only for identifiers you own). For alerts on the next breach, <a href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dbreach_page%26utm_campaign%3Dbreach_alerts" target="_blank" rel="noopener">MyRecon for Android</a> checks daily.</p>
+
+      <h2 id="read-next">Read next</h2>
+      <ul class="bx-related">
+        <li><a href="/guides/how-to-spot-phishing.html">How to spot the phishing that follows a breach</a></li>
+        <li><a href="/guides/how-data-brokers-work.html">How data brokers turn a leak into a profile</a></li>
+        <li><a href="/guides/two-factor-authentication.html">Why SMS two-factor is the weakest kind</a></li>
+        <li><a href="/guides/reduce-your-digital-footprint.html">How to reduce what is public about you</a></li>
+      </ul>
+
+
+      <h2 id="also-in-the-archive">Also in the archive</h2>
+      <ul class="bx-related"><li><a href="/breaches/mcgrawhill.html">McGraw Hill</a>: 13,500,136 email addresses listed</li><li><a href="/breaches/paidwork.html">Paidwork</a>: 23,272,765 email addresses listed</li><li><a href="/breaches/addi.html">Addi</a>: 34,532,941 email addresses listed</li></ul>
+      <p class="bx-crumb" style="margin-top:18px"><a href="/breaches/case-files/">Case Files: how the landmark breaches actually happened →</a></p>
+
+
+      <p class="bx-method">Description quoted from Have I Been Pwned (CC BY 4.0). Severity and advice are computed from the record; "MyRecon's take" is editorial opinion. The HIBP catalogue date does not establish when the data first became public. <a href="/breaches/#method">How these pages are made</a>.</p>
+
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/breaches/">← All breaches</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/env.js?v=10" defer></script>
+  <script src="/assets/js/config.js?v=78156bad7a" defer></script>
+  <script src="/assets/js/breach-check.js?v=fb9bb3c072" defer></script>
+  <script src="/assets/js/consent.js?v=10" defer></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+<script src="/assets/js/article-story.js" defer></script>
+</body>
+</html>

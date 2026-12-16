@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-6109270472398539">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dell Data Breach 2024: 49M Records Scraped | MyRecon</title>
+  <meta name="description" content="An attacker created fake partner accounts on a Dell portal in 2024 and scraped 49 million customer records at 5,000 requests/min via an unthrottled API.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/breaches/case-files/dell-2024.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Dell Data Breach 2024: 49M Records Scraped | MyRecon">
+  <meta property="og:description" content="An attacker created fake partner accounts on a Dell portal in 2024 and scraped 49 million customer records at 5,000 requests/min via an unthrottled API.">
+  <meta property="og:url" content="https://www.myrecon.xyz/breaches/case-files/dell-2024.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dell Data Breach 2024: 49M Records Scraped | MyRecon">
+  <meta name="twitter:description" content="An attacker created fake partner accounts on a Dell portal in 2024 and scraped 49 million customer records at 5,000 requests/min via an unthrottled API.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/breaches.css?v=1a8ae53d15">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Dell, 2024: 49 million customer records scraped from a partner API","description":"An attacker created fake partner accounts on a Dell portal in 2024 and scraped 49 million customer records at 5,000 requests/min via an unthrottled API.","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"articleSection":"Case Files","about":{"@type":"Thing","name":"Dell customer portal data breach"},"mainEntityOfPage":"https://www.myrecon.xyz/breaches/case-files/dell-2024.html","wordCount":2782}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"The Breach Files","item":"https://www.myrecon.xyz/breaches/"},{"@type":"ListItem","position":3,"name":"Case Files","item":"https://www.myrecon.xyz/breaches/case-files/"},{"@type":"ListItem","position":4,"name":"Dell customer portal data breach","item":"https://www.myrecon.xyz/breaches/case-files/dell-2024.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How did the attacker steal 49 million records from Dell in 2024?","acceptedAnswer":{"@type":"Answer","text":"A threat actor calling himself Menelik registered multiple fake reseller accounts through an automated Dell partner portal signup form that lacked rigorous verification. Once approved within 48 hours, he wrote a script to sequentially brute-force seven-digit Dell Service Tags against an order-lookup API at roughly 5,000 requests per minute for three weeks."}},{"@type":"Question","name":"Were credit cards, passwords, or email addresses leaked in the Dell breach?","acceptedAnswer":{"@type":"Answer","text":"No. Dell stated in its May 2024 customer breach notices that the compromised database did not include financial or payment information, email addresses, telephone numbers, passwords, or other sensitive credentials—only names, physical addresses, and hardware order details."}},{"@type":"Question","name":"Why did Dell wait until May 2024 to notify customers?","acceptedAnswer":{"@type":"Answer","text":"Menelik claimed to have emailed Dell repeatedly about the API flaw after completing the scrape and posted the database for sale on BreachForums on 28 April 2024. Dell investigated, patched the API rate-limiting and onboarding weaknesses, and began sending individual email notices on 9 May 2024."}},{"@type":"Question","name":"What is the real risk to Dell customers whose physical address and hardware order leaked?","acceptedAnswer":{"@type":"Answer","text":"Because attackers know the exact Dell laptop, server, or workstation model, purchase date, and home or office address, victims face highly convincing targeted phishing, tech-support impersonation, and warranty-renewal scams referencing real service tags."}}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="MyRecon: The Breach Files" href="https://www.myrecon.xyz/breaches/feed.xml">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+<link rel="stylesheet" href="/assets/css/story-experience.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <article class="article breach-article cf-article">
+      <nav class="breadcrumb bx-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/breaches/">The Breach Files</a> <span aria-hidden="true">/</span> <a href="/breaches/case-files/">Case Files</a> <span aria-hidden="true">/</span> <span aria-current="page">Dell, 2024: 49 million customer records scraped from a partner API</span>
+      </nav>
+
+      <header class="bx-head">
+        <div>
+          <span class="kicker">2024 · API abuse · Hardware</span>
+          <h1>Dell, 2024: 49 million customer records scraped from a partner API</h1>
+          <p class="meta">Case file · 13 min read · Published 16 December 2026</p>
+        </div>
+      </header><section class="story-feature" aria-label="Breach briefing"><div class="story-opening"><span class="story-eyebrow">CASE FILE</span><h2 id="dell-customer-portal-data-breach">Dell customer portal data breach</h2><p>An attacker created fake partner accounts on a Dell portal in 2024 and scraped 49 million customer records at 5,000 requests/min via an unthrottled API.</p><a class="story-jump" href="#timelineHeading">Follow the timeline ↓</a></div><figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure></section>
+
+      <dl class="cf-facts">
+        <div class="cf-fact"><dt>People affected</dt><dd>Approximately 49 million customer and hardware order records (2017–2024)</dd></div>
+        <div class="cf-fact"><dt>When it happened</dt><dd>April 2024 (approximately 3 weeks of scraping)</dd></div>
+        <div class="cf-fact"><dt>Made public</dt><dd>9 May 2024 (customer notifications)</dd></div>
+        <div class="cf-fact"><dt>How they got in</dt><dd>Lax partner onboarding approval combined with an unrate-limited order-lookup API allowing sequential 7-digit Dell Service Tag brute-forcing</dd></div>
+        <div class="cf-fact"><dt>Attributed to</dt><dd>Threat actor using the handle &quot;Menelik&quot; on BreachForums</dd></div>
+        <div class="cf-fact"><dt>What it cost</dt><dd>Notification of ~49M customers, API architecture hardening, and consumer class-action filings</dd></div>
+      </dl>
+      <p class="cf-exposed"><b>What was exposed:</b> Customer names · Physical street addresses · Dell hardware and order details · Service tags, warranty, and purchase dates</p>
+
+      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">The story</a><a href="#how">How it happened</a><a href="#motive">The motive</a><a href="#outcome">The outcome</a><a href="#cfEmail">Were you part of it?</a></nav><section class="story-timeline" data-story-timeline aria-labelledby="timelineHeading"><div class="story-section-heading"><span class="story-eyebrow">FOLLOW THE RECORD</span><h2 id="timelineHeading">How the story unfolded</h2><p>Open a step to read the detail. Missing dates stay unknown.</p></div><ol><li><details open><summary><span class="timeline-number">01</span>Reported incident</summary><p>April 2024 (approximately 3 weeks of scraping)</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li><li><details><summary><span class="timeline-number">02</span>Public disclosure</summary><p>9 May 2024 (customer notifications)</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li><li><details><summary><span class="timeline-number">03</span>Entry point</summary><p>Lax partner onboarding approval combined with an unrate-limited order-lookup API allowing sequential 7-digit Dell Service Tag brute-forcing</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li><li><details><summary><span class="timeline-number">04</span>Response and consequences</summary><p>Notification of ~49M customers, API architecture hardening, and consumer class-action filings</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li></ol></section>
+      <section class="bx-story-section"><h2 id="story">The story behind the breach</h2><p>In early May 2024, Dell Technologies began notifying customers of a security incident that exposed a database containing roughly 49 million customer and hardware purchase records spanning 2017 through 2024.</p>
+<p>Unlike intrusions driven by ransomware, malware, or employee phishing, the Dell data breach 2024 stemmed from two overlapping control failures: an automated partner registration workflow that approved unverified business accounts within 48 hours, and a business-to-business order-lookup API that lacked both object-level authorization and request rate limiting.</p>
+<p>The Dell 49 million customers breach affected a broad mix of individual consumers, small-to-midsize businesses, enterprise buyers, channel partners, and educational institutions, with records allegedly concentrated in the United States, China, Australia, India, and Canada.</p>
+<p>While Dell stated that payment card numbers, email addresses, telephone numbers, passwords, and Social Security numbers were not exposed, the leaked records paired real names and physical addresses with exact hardware models, purchase dates, warranty status, and seven-character Service Tags.</p></section>
+      <section class="bx-story-section"><h2 id="how">How did it happen?</h2><p>Lax partner onboarding approval combined with an unrate-limited order-lookup API allowing sequential 7-digit Dell Service Tag brute-forcing</p>
+<p>Automated partner registration without verification The Dell partner portal API hack did not rely on stolen employee credentials or a software exploit. Instead, the portal allowed prospective resellers and retailers to apply online through an automated onboarding workflow. Menelik demonstrated that entering invented company details and a stated reason for becoming a partner was enough to receive &quot;authorized&quot; portal access within one to two days.</p>
+<p>Because Dell did not enforce rigorous business validation or manual identity checks at onboarding, an external attacker was able to cross the authentication boundary as a trusted channel partner.</p></section>
+      <section class="bx-story-section"><h2 id="motive">What was the motive?</h2><p>Data monetization and notoriety: Menelik advertised the 49M-record database on BreachForums on 28 April 2024 before emailing Dell directly about the flaw.</p><p class="bx-check-note">Claims and demands are reported as such; they do not establish every attacker's intention.</p></section>
+      <section class="bx-story-section"><h2 id="outcome">What was the outcome?</h2><p>Notification of ~49M customers, API architecture hardening, and consumer class-action filings</p>
+<p>Containment, forensics, and architectural changes Dell stated that it had detected the unauthorized scraping, launched its incident response procedures, and taken containment steps before receiving Menelik's April emails. To investigate the intrusion, the company engaged an external third-party forensics firm and notified law enforcement.</p>
+<p>Because the matter became an active law enforcement investigation, Dell declined to answer BleepingComputer's follow-up questions about how the breach occurred or how many customers were affected. On the engineering and operational side, Dell moved to close the specific gaps that enabled the scraping.</p>
+<p>In the aftermath of the incident, the company tightened partner registration screening and implemented strict rate limiting and access controls on the order-lookup endpoint. Security practitioners pointed to the episode as a clear example of why partner vetting, per-tenant object-level authorization, and automated volumetric throttling must work together rather than relying on basic portal authentication alone.</p>
+<p>Reported scale: Approximately 49 million customer and hardware order records (2017, 2024).</p></section>
+      <details class="bx-full-story"><summary>Read the full account and timeline · 13 min</summary><p>In early May 2024, Dell Technologies began notifying customers of a security incident that exposed a database containing roughly 49 million customer and hardware purchase records spanning 2017 through 2024. Unlike intrusions driven by ransomware, malware, or employee phishing, the <strong>Dell data breach 2024</strong> stemmed from two overlapping control failures: an automated partner registration workflow that approved unverified business accounts within 48 hours, and a business-to-business order-lookup API that lacked both object-level authorization and request rate limiting.</p>
+<p>The <strong>Dell 49 million customers breach</strong> affected a broad mix of individual consumers, small-to-midsize businesses, enterprise buyers, channel partners, and educational institutions, with records allegedly concentrated in the United States, China, Australia, India, and Canada. While Dell stated that payment card numbers, email addresses, telephone numbers, passwords, and Social Security numbers were not exposed, the leaked records paired real names and physical addresses with exact hardware models, purchase dates, warranty status, and seven-character Service Tags.</p>
+<h2 id="timeline-of-intrusion-and-discovery">Timeline of Intrusion and Discovery</h2>
+<h3>Unvetted onboarding and automated scraping (March–April 2024)</h3>
+<p>According to statements the threat actor "Menelik" gave to BleepingComputer, the intrusion began after the attacker located a Dell portal built for partners, resellers, and retailers to look up customer order details. By submitting fabricated company information through the portal's online application form, Menelik obtained approval for multiple partner accounts in 24 to 48 hours without human identity or business verification.</p>
+<p>Once authenticated, the attacker built an automated script to submit seven-character Dell Service Tags to the portal's lookup endpoint. Menelik told BleepingComputer the scraping began in March, while investigative reporting also points to a three-week harvesting window in April 2024 during which the script ran at roughly 5,000 requests per minute without triggering a block.</p>
+<h3>Disclosure emails, BreachForums listing, and disputed detection (April 12–28, 2024)</h3>
+<p>On April 12 and April 14, 2024, after already harvesting the 49 million records, Menelik allegedly emailed Dell's security team to report the portal flaw. Menelik claimed Dell never responded to those messages and did not patch the endpoint until roughly two weeks later—around the time the stolen database appeared for sale.</p>
+<p>On April 28, 2024, Menelik listed the 49 million-record dataset for sale on the BreachForums hacking forum, an incident first reported by Daily Dark Web. The <strong>Menelik Dell BreachForums</strong> post was quickly removed; BleepingComputer noted that forum moderators soon took down the listing, though its disappearance also raised the possibility that another threat actor had purchased the database.</p>
+<p>Dell later confirmed to BleepingComputer that it received the attacker's emails, but disputed the claim that those messages alerted the company to the problem. Dell stated it was already aware of the activity, investigating the incident, and taking containment steps—while engaging a third-party forensics firm and notifying law enforcement—before the threat actor's emails arrived.</p>
+<h3>Public notification and legal fallout (May 8–10, 2024)</h3>
+<p>Dell began emailing breach notifications to affected customers around May 8 and May 9, 2024, and the company subsequently tightened partner registration screening and added strict rate limiting and access controls to the order-lookup endpoint. Several consumer class-action lawsuits were later filed in U.S. federal court following the disclosure.</p>
+<h2 id="how-the-breach-happened">How the breach happened</h2>
+<h3>Automated partner registration without verification</h3>
+<p>The <strong>Dell partner portal API hack</strong> did not rely on stolen employee credentials or a software exploit. Instead, the portal allowed prospective resellers and retailers to apply online through an automated onboarding workflow. Menelik demonstrated that entering invented company details and a stated reason for becoming a partner was enough to receive "authorized" portal access within one to two days. Because Dell did not enforce rigorous business validation or manual identity checks at onboarding, an external attacker was able to cross the authentication boundary as a trusted channel partner.</p>
+<h3>Broken Object Level Authorization and the Service Tag endpoint</h3>
+<p>Inside the portal, the core architectural weakness lay in an order-lookup API endpoint that accepted a seven-character alphanumeric Dell Service Tag—the hardware serial identifier printed on Dell laptops, desktops, monitors, and servers—and returned the corresponding customer name, physical shipping address, customer number, order number, item description, order date, and warranty status.</p>
+<p>From an application-security standpoint, the endpoint conflated authentication with authorization. Although the portal verified that Menelik's newly registered accounts held valid session credentials, the API never checked whether the requesting partner ID had actually sold, serviced, or been assigned to the queried Service Tag. That gap is a textbook example of Broken Object Level Authorization (BOLA), ranked first on the OWASP API Security Top 10. Because Service Tags could be enumerated sequentially, any authenticated partner account could query the entire customer order database. This <strong>Dell service tag leak</strong> mirrored earlier high-profile API scraping incidents at Facebook, Twitter, and Trello, where exposed lookup endpoints allowed mass data harvesting.</p>
+<h3>Absence of rate limiting and behavioral controls</h3>
+<p>Operational monitoring failed alongside authorization. The order-lookup endpoint enforced neither per-host rate limiting nor automated behavioral anomaly blocking. As a result, a small cluster of newly created partner accounts was able to fire roughly 5,000 sequential requests per minute for three weeks—totaling tens of millions of queries—without triggering automated throttling, CAPTCHA challenges, or fraud-team revocation.</p>
+<h3>Verifiable evidence, unconfirmed claims, and disputed risk</h3>
+<p>Several details of the breach remain either unconfirmed by Dell or contested between the company, the attacker, and security observers:</p>
+<ul>
+<li><strong>Total victim count and data match:</strong> Dell declined to disclose how many customers were affected, citing an active law enforcement investigation. While BleepingComputer could not independently verify that Menelik's 49 million-record dataset was identical to the database Dell disclosed, the fields advertised in the forum listing matched Dell's official breach notice.</li>
+<li><strong>Segment and hardware breakdown:</strong> The dataset breakdown—7 million personal purchases, 11 million consumer-segment business purchases, and the remainder tied to enterprise, partner, or school orders—comes from Menelik's forum listing rather than Dell's disclosures. Menelik also provided BleepingComputer with a hardware breakdown led by 22,406,133 monitors, 11,257,567 Inspiron notebooks, 5,177,626 OptiPlex systems, and 4,130,510 Latitude laptops, alongside PowerEdge servers and Precision, XPS, Alienware, Chromebook, and Vostro devices.</li>
+<li><strong>Risk assessment:</strong> Dell's breach notice stated the company did not "believe there is significant risk to our customers" because financial data, emails, and phone numbers were absent. Security researchers and affected customers pushed back on that framing. Researchers warned that pairing real names and street addresses with exact hardware models, Service Tags, and warranty expiration dates provides convincing pretexting material for tech-support scams, fraudulent warranty-renewal invoices, corporate IT spear-phishing, and even physical mailings containing malicious USB drives or DVDs. Customers also criticized Dell's notification emails for omitting when the breach occurred and where the data had surfaced.</li>
+</ul>
+
+<h2 id="why-it-happened-and-attacker-motive">Why it happened and attacker motive</h2>
+<h3>Direct monetization on BreachForums</h3>
+<p>The most visible driver behind the <strong>Dell data breach 2024</strong> was financial gain through the underground data-brokerage market. On April 28, 2024, the threat actor using the handle "Menelik" put the scraped 49 million-record dataset up for sale on the BreachForums hacking forum, a listing first documented by Daily Dark Web. Although forum moderators soon removed the <strong>Menelik Dell BreachForums</strong> post, BleepingComputer noted that the listing's disappearance could also mean another threat actor had already purchased the database.</p>
+<p>At first glance, a dataset without payment card numbers, passwords, Social Security numbers, email addresses, or phone numbers might appear to carry limited resale value. In practice, pairing real names and physical street addresses with exact hardware models, order dates, warranty status, and seven-character Service Tags gives buyers unusually specific pretexting material. Security researchers warned that scammers and fraudsters can use the <strong>Dell service tag leak</strong> to run convincing tech-support scams, send bogus warranty-renewal invoices, or launch spear-phishing campaigns against corporate IT procurement teams. Because physical addresses were exposed, experts also cautioned that attackers could track victims on social media to gather additional contact details or mail tampered hardware, gift cards, or infected USB thumb drives and DVDs designed to install malware. Once the listing vanished from public view, observers noted there was a strong chance a buyer would attempt to monetize the records through targeted follow-on attacks.</p>
+<h3>Vulnerability disclosure claims versus criminal leverage</h3>
+<p>Menelik's own statements complicated the picture of pure financial opportunism—though only up to a point. The attacker told BleepingComputer they emailed Dell's security team on April 12 and April 14, 2024, to report the portal flaw and shared copies of those emails with the outlet. Menelik claimed Dell never replied and did not fix the bug for roughly two weeks, around the time the stolen database appeared on BreachForums.</p>
+<p>Yet Menelik had already scraped all 49 million records before sending the first disclosure email. Dell flatly rejected any characterization of the actor as a well-meaning researcher, telling BleepingComputer: "Let's keep in mind, this threat actor is a criminal and we have notified law enforcement". Dell also maintained that it had already detected the activity and begun containment before the attacker's emails reached the company. Taken together, the sequence of events points to an opportunistic data broker who harvested an entire customer database first, contacted the vendor afterward, and moved to sell the records on a cybercrime forum when no payout or response materialized.</p>
+<h3>Systemic incentives and industry-wide API scraping</h3>
+<p>The <strong>Dell partner portal API hack</strong> also happened because of structural incentives inside modern enterprise software. Companies routinely build business-to-business portals so resellers, retailers, and channel partners can look up customer orders and warranty details quickly, but commercial pressure to keep onboarding frictionless often leaves verification thin. In Dell's case, submitting fabricated company details and a stated business reason through an online application form was enough to obtain "authorized" partner access within 24 to 48 hours.</p>
+<p>From an attacker's perspective, unthrottled APIs offer a far higher return on effort than breaking into corporate networks with malware or phishing. BleepingComputer placed the <strong>Dell 49 million customers breach</strong> alongside a pattern of large-scale API scraping incidents: in 2021, threat actors abused a Facebook API bug to link phone numbers to more than 500 million accounts and later exploited a Twitter API bug to link millions of phone numbers and email addresses; more recently, a Trello API flaw exposed 15 million accounts. Across all of those cases, easy API access and missing per-host request limits let scrapers extract massive datasets at low cost and resell them on hacking forums.</p>
+<h2 id="what-happened-next-investigation-regulatory-response-and-aftermath">What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Containment, forensics, and architectural changes</h3>
+<p>Dell stated that it had detected the unauthorized scraping, launched its incident response procedures, and taken containment steps before receiving Menelik's April emails. To investigate the intrusion, the company engaged an external third-party forensics firm and notified law enforcement. Because the matter became an active law enforcement investigation, Dell declined to answer BleepingComputer's follow-up questions about how the breach occurred or how many customers were affected.</p>
+<p>On the engineering and operational side, Dell moved to close the specific gaps that enabled the scraping. In the aftermath of the incident, the company tightened partner registration screening and implemented strict rate limiting and access controls on the order-lookup endpoint. Security practitioners pointed to the episode as a clear example of why partner vetting, per-tenant object-level authorization, and automated volumetric throttling must work together rather than relying on basic portal authentication alone.</p>
+<h3>Customer notifications and public pushback</h3>
+<p>Dell began emailing breach notifications to affected customers around May 8 and May 9, 2024. In those notices, the company described the exposed portal as holding "limited types of customer information related to purchases from Dell" and stated it did not "believe there is significant risk to our customers given the type of information involved". Dell also instructed customers who noticed suspicious account or purchase activity to contact its security email address.</p>
+<p>That framing drew immediate pushback from security researchers and affected buyers. Security advisories urged customers to treat unsolicited calls, emails, or postal letters referencing past Dell orders and Service Tags with skepticism and to verify any outreach directly with Dell. Affected recipients posting on BleepingComputer's forums criticized the company for claiming no highly sensitive data was accessed while confirming that names and home addresses had been exposed. Customers also faulted the notification emails for arriving from a no-reply address and omitting basic context, including when the breach occurred and where the stolen records had surfaced.</p>
+<h3>Litigation, regulatory status, and unconfirmed record revisions</h3>
+<p>Following the May 2024 disclosure, several consumer class-action lawsuits were filed in U.S. federal court. Beyond those initial federal filings and the active law enforcement investigation, the available sources do not document any subsequent regulatory rulings, government fines, class-action settlements, or executive and leadership changes at Dell.</p>
+<p>Similarly, no verified revisions to the victim count appear in the reporting. Dell refused to disclose how many customers were impacted, citing its ongoing investigation, which left the 49 million figure—along with the hardware and geographic breakdowns—anchored solely to Menelik's deleted BreachForums listing. While BleepingComputer noted that the data fields advertised in the forum post matched Dell's official breach notice, reporters could not independently verify that the database offered for sale was identical to the dataset Dell disclosed.</p>
+
+<h2 id="practical-lessons-for-security-teams-and-affected-individuals">Practical lessons for security teams and affected individuals</h2>
+<h3>Security teams: close the gap between authentication and authorization</h3>
+<p>The <strong>Dell partner portal API hack</strong> demonstrated that verifying a user's login is not the same as verifying what that user is allowed to see. Dell's portal authenticated the fake reseller accounts created by Menelik, yet the order-lookup endpoint never checked whether the requesting partner ID had actually sold, serviced, or been assigned to the queried seven-character Service Tag. For application-security teams, the <strong>Dell data breach 2024</strong> reinforces a core architectural rule: every business-to-business lookup endpoint needs per-tenant, object-level authorization so one authenticated partner cannot enumerate another customer's records.</p>
+<h3>Security teams: treat onboarding and rate limits as core defenses</h3>
+<p>The <strong>Dell 49 million customers breach</strong> also showed how weak onboarding and missing traffic controls compound each other. Because prospective resellers could apply online with fabricated company details and receive approval in 24 to 48 hours without human identity or business validation, an outsider crossed the trust boundary almost effortlessly. Once inside, the lack of per-host request limits allowed a script to fire 5,000 sequential Service Tag queries per minute for three weeks without triggering a block—echoing earlier mass-scraping incidents at Facebook, Twitter, and Trello. Engineering teams running partner portals should pair strict business vetting at registration with automated throttling, CAPTCHA challenges, and rapid fraud-team revocation when newly created accounts make high-volume sequential queries.</p>
+<p>When a breach does occur, transparent communication matters just as much as technical containment. Customers who received Dell's May 2024 notice criticized the email for arriving from a no-reply address, downplaying the exposure of home addresses, and omitting both when the scraping happened and where the data had surfaced—namely the <strong>Menelik Dell BreachForums</strong> listing.</p>
+<h3>Affected individuals: why hardware metadata and street addresses still matter</h3>
+<p>For buyers, the <strong>Dell service tag leak</strong> is a reminder that a breach does not need credit card numbers or passwords to create real risk. Pairing real names and physical addresses with exact hardware models, purchase dates, and warranty status gives scammers credible details to build pretexting attacks. Security researchers warned that attackers can cross-reference exposed names and addresses on social media to gather phone numbers or email addresses for targeted phishing, or target corporate IT procurement teams listed among the business, enterprise, and school records. Because the BreachForums listing disappeared and may have been purchased by another actor, exposed buyers should assume the metadata is still circulating.</p>
+<h2 id="concrete-remediation-steps-for-exposed-customers">Concrete remediation steps for exposed customers</h2>
+<h3>Verify any Dell-related outreach directly</h3>
+<p>If you purchased a Dell monitor, laptop, desktop, or server between 2017 and 2024—or received Dell's May 2024 breach notice—treat any unexpected call, email, text, or postal letter referencing your order details or Service Tag with skepticism. Attackers holding genuine purchase metadata can craft convincing tech-support pitches or ask you to install software or reset passwords. Instead of replying to or clicking links in an unsolicited message, contact Dell directly through its official support channels to confirm whether the outreach is legitimate.</p>
+<h3>Reject unsolicited physical media and bogus invoices</h3>
+<p>Because physical shipping addresses were exposed without email addresses, security experts specifically warned about offline scams. Never plug in unexpected USB thumb drives, insert unsolicited DVDs, or trust tampered gift items or hardware arriving by mail, as threat actors have used physical mailings in past campaigns to install malware. Corporate IT teams and individual buyers should also scrutinize any unexpected warranty-renewal invoices that cite real Dell Service Tags or expiration dates before approving payment.</p>
+<h3>Monitor accounts and layer on scam defenses</h3>
+<p>Check your Dell account and purchase history regularly for unfamiliar activity; if you spot anything suspicious, report it to <code>security@dell.com</code>, the address Dell provided in its customer notices. Finally, consider adding endpoint security software, a dedicated scam-checking tool, and a digital identity protection service that alerts you to future leaks and helps reduce lingering privacy exposure.</p></details>
+
+      <!-- After the reporting, not before it. Somebody who has just read how a
+           breach unfolded is far likelier to want the check than someone who
+           landed here and was asked for an address in the first screen. -->
+      <form class="bx-check" data-breach-check data-targets="[]">
+        <h2 id="were-you-part-of-this-breach">Were you part of this breach?</h2>
+        <label for="cfEmail">Check your email for this incident</label>
+        <div class="bx-check-row">
+          <input id="cfEmail" type="email" disabled inputmode="email" autocomplete="email"
+                 placeholder="you@example.com" required aria-describedby="cfEmailNote">
+          <button class="btn btn-sm" type="submit" disabled>Check my address</button>
+        </div>
+        <p class="bx-check-note" id="cfEmailNote">Only a result for this incident is shown. On submission, your email is sent through MyRecon to XposedOrNot for a breach lookup. MyRecon does not save this check to your history. Some incidents have no searchable email records.</p>
+        <p class="bx-check-result" role="status" aria-live="polite" hidden></p>
+        <noscript><p>Enable JavaScript to check your email here.</p></noscript>
+      </form>
+
+      <h2 id="questions-people-ask">Questions people ask</h2>
+      <div class="bx-faq">
+        <h3>How did the attacker steal 49 million records from Dell in 2024?</h3>
+        <p>A threat actor calling himself Menelik registered multiple fake reseller accounts through an automated Dell partner portal signup form that lacked rigorous verification. Once approved within 48 hours, he wrote a script to sequentially brute-force seven-digit Dell Service Tags against an order-lookup API at roughly 5,000 requests per minute for three weeks.</p>
+
+        <h3>Were credit cards, passwords, or email addresses leaked in the Dell breach?</h3>
+        <p>No. Dell stated in its May 2024 customer breach notices that the compromised database did not include financial or payment information, email addresses, telephone numbers, passwords, or other sensitive credentials—only names, physical addresses, and hardware order details.</p>
+
+        <h3>Why did Dell wait until May 2024 to notify customers?</h3>
+        <p>Menelik claimed to have emailed Dell repeatedly about the API flaw after completing the scrape and posted the database for sale on BreachForums on 28 April 2024. Dell investigated, patched the API rate-limiting and onboarding weaknesses, and began sending individual email notices on 9 May 2024.</p>
+
+        <h3>What is the real risk to Dell customers whose physical address and hardware order leaked?</h3>
+        <p>Because attackers know the exact Dell laptop, server, or workstation model, purchase date, and home or office address, victims face highly convincing targeted phishing, tech-support impersonation, and warranty-renewal scams referencing real service tags.</p>
+      </div>
+
+      <!-- After the questions, before the sources. A case file explains a
+           breach that is over; the one thing it cannot do is tell the reader
+           about the next one. The note keeps the app's two alerts apart: only
+           the per-address one sends anything. -->
+      <aside class="bx-offer">
+        <h3>Hear about the next breach</h3>
+        <p>MyRecon for Android checks once a day for newly published breaches and tells you who was hit and how many accounts were exposed. Enable breach alerts in the app to follow new reports.</p>
+        <p class="bx-offer-note">A separate switch can watch your own address as well. That check has to send the address to a breach lookup service, and the app says so before you turn it on.</p>
+        <p><a class="btn btn-sm" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dcase_file%26utm_campaign%3Dbreach_alerts" target="_blank" rel="noopener">Get breach alerts on Android →</a></p>
+      </aside>
+
+      <h2 id="story-sources">Sources</h2>
+      <ul class="cf-sources">
+        <li><a href="https://www.bleepingcomputer.com/news/security/dell-warns-of-data-breach-49-million-customers-allegedly-affected/" target="_blank" rel="noopener nofollow">BleepingComputer, &quot;Dell warns of data breach, 49 million customers allegedly affected&quot;, 9 May 2024</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.bleepingcomputer.com/news/security/dell-api-abused-to-steal-49-million-customer-records-in-data-breach/" target="_blank" rel="noopener nofollow">BleepingComputer, &quot;Dell API abused to steal 49 million customer records&quot;, 10 May 2024</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.bitdefender.com/en-au/blog/hotforsecurity/computer-maker-dell-discloses-data-breach-49-million-customers-potentially-affected" target="_blank" rel="noopener nofollow">Bitdefender HotforSecurity, &quot;Computer maker Dell discloses data breach&quot;, May 2024</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.impart.ai/blog/breaking-down-the-dell-data-breach-why-api-rate-limiting-isnt-enough" target="_blank" rel="noopener nofollow">Impart Security, &quot;Breaking Down the Dell Data Breach&quot;, May 2024</a>, Primary or investigative reporting on the incident.</li>
+      </ul>
+      <h2 id="read-next">Read next</h2>
+      <ul class="bx-related">
+        <li><a href="/breaches/case-files/ascension-healthcare-2024.html">Ascension, 2024: 5.6 million patients and a month on paper charts</a></li>
+        <li><a href="/breaches/case-files/change-healthcare-2024.html">Change Healthcare, 2024: one login, and American healthcare stopped billing</a></li>
+        <li><a href="/breaches/case-files/optus-2022.html">Optus, 2022: an API with no lock on it, and 9.8 million Australians</a></li>
+        <li><a href="/breaches/case-files/twitter-2022.html">Twitter, 2022: an API that confirmed which account owned which email</a></li>
+        <li><a href="/breaches/case-files/facebook-scrape-2021.html">Facebook, 2021: 533 million phone numbers that were never &quot;hacked&quot;</a></li>
+      </ul>
+
+      <p class="bx-method">Case files are written from the public record: regulatory findings, court filings, company disclosures and contemporaneous reporting, cited above. Figures are the ones the organisation or its regulator finally settled on, which is often not the number first reported, where that differs, the page says so. Disputed accounts are marked as disputed rather than resolved in either direction.</p>
+
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/breaches/case-files/">← All case files</a> <a class="btn btn-ghost" href="/breaches/">Breach archive →</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/env.js?v=10" defer></script>
+  <script src="/assets/js/config.js?v=78156bad7a" defer></script>
+  <script src="/assets/js/breach-check.js?v=fb9bb3c072" defer></script>
+  <script src="/assets/js/consent.js?v=10" defer></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+<script src="/assets/js/article-story.js" defer></script>
+</body>
+</html>

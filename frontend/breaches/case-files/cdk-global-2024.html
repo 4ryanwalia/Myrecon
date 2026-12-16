@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-6109270472398539">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CDK Global Ransomware 2024: BlackSuit Outage | MyRecon</title>
+  <meta name="description" content="The June 2024 BlackSuit ransomware attack forced CDK Global offline, disrupting 15,000 North American car dealerships and triggering SEC filings and lawsuits.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/breaches/case-files/cdk-global-2024.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="CDK Global Ransomware 2024: BlackSuit Outage | MyRecon">
+  <meta property="og:description" content="The June 2024 BlackSuit ransomware attack forced CDK Global offline, disrupting 15,000 North American car dealerships and triggering SEC filings and lawsuits.">
+  <meta property="og:url" content="https://www.myrecon.xyz/breaches/case-files/cdk-global-2024.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CDK Global Ransomware 2024: BlackSuit Outage | MyRecon">
+  <meta name="twitter:description" content="The June 2024 BlackSuit ransomware attack forced CDK Global offline, disrupting 15,000 North American car dealerships and triggering SEC filings and lawsuits.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>/* Inlined so the first paint is already correct. Without it the
+     browser paints one frame using its own default body{margin:8px}, then
+     drops it when styles.css applies, a whole-page shift measured at
+     0.1225 CLS, over Google's 0.1 threshold, on every page. */
+  *{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/breaches.css?v=1a8ae53d15">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CDK Global, 2024: the ransomware attack that halted 15,000 car dealerships","description":"The June 2024 BlackSuit ransomware attack forced CDK Global offline, disrupting 15,000 North American car dealerships and triggering SEC filings and lawsuits.","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"articleSection":"Case Files","about":{"@type":"Thing","name":"CDK Global ransomware cyberattack"},"mainEntityOfPage":"https://www.myrecon.xyz/breaches/case-files/cdk-global-2024.html","wordCount":2929}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"The Breach Files","item":"https://www.myrecon.xyz/breaches/"},{"@type":"ListItem","position":3,"name":"Case Files","item":"https://www.myrecon.xyz/breaches/case-files/"},{"@type":"ListItem","position":4,"name":"CDK Global ransomware cyberattack","item":"https://www.myrecon.xyz/breaches/case-files/cdk-global-2024.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happened during the June 2024 CDK Global cyberattack?","acceptedAnswer":{"@type":"Answer","text":"On 18–19 June 2024, CDK Global suffered a ransomware attack attributed to BlackSuit and shut down its core Dealer Management System (DMS), customer portals, and phone lines. When CDK attempted to bring systems back on the evening of 19 June, a second cyberattack forced another immediate shutdown, leaving more than 15,000 North American dealerships operating manually until early July 2024."}},{"@type":"Question","name":"Did CDK Global pay a ransom to BlackSuit?","acceptedAnswer":{"@type":"Answer","text":"Bloomberg and BleepingComputer reported, citing people familiar with the response and blockchain tracking, that CDK Global paid a ransom of roughly $25 million in Bitcoin (about 387 BTC) around 21 June 2024 to obtain a decryptor and prevent public leaks. CDK Global did not publicly confirm the exact payment figure."}},{"@type":"Question","name":"Are the $630 million and $100 million CDK settlements related to the ransomware attack?","acceptedAnswer":{"@type":"Answer","text":"No. Those two settlements—a $100 million dealership settlement in August 2024 and a $630 million software vendor settlement in January 2025—resolved long-running antitrust lawsuits over Dealer Management System data-integration fees filed in 2018. Separate consumer and dealership lawsuits over the June 2024 cyberattack remain distinct legal proceedings."}},{"@type":"Question","name":"Why were car buyers targeted by scammers during the outage?","acceptedAnswer":{"@type":"Answer","text":"While CDK's support lines and portals were offline, threat actors cold-called dealerships posing as CDK support technicians to gain remote access, and fraudsters exploited confusion around delayed vehicle titles, financing paperwork, and manual forms to phish buyers and staff."}}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="MyRecon: The Breach Files" href="https://www.myrecon.xyz/breaches/feed.xml">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+<link rel="stylesheet" href="/assets/css/story-experience.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/app.html">App</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a><a href="/about.html">About</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <article class="article breach-article cf-article">
+      <nav class="breadcrumb bx-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/breaches/">The Breach Files</a> <span aria-hidden="true">/</span> <a href="/breaches/case-files/">Case Files</a> <span aria-hidden="true">/</span> <span aria-current="page">CDK Global, 2024: the ransomware attack that halted 15,000 car dealerships</span>
+      </nav>
+
+      <header class="bx-head">
+        <div>
+          <span class="kicker">2024 · Supply chain · Ransomware</span>
+          <h1>CDK Global, 2024: the ransomware attack that halted 15,000 car dealerships</h1>
+          <p class="meta">Case file · 13 min read · Published 16 December 2026</p>
+        </div>
+      </header><section class="story-feature" aria-label="Breach briefing"><div class="story-opening"><span class="story-eyebrow">CASE FILE</span><h2 id="cdk-global-ransomware-cyberattack">CDK Global ransomware cyberattack</h2><p>The June 2024 BlackSuit ransomware attack forced CDK Global offline, disrupting 15,000 North American car dealerships and triggering SEC filings and lawsuits.</p><a class="story-jump" href="#timelineHeading">Follow the timeline ↓</a></div><figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure></section>
+
+      <dl class="cf-facts">
+        <div class="cf-fact"><dt>People affected</dt><dd>15,000+ North American automotive dealerships disrupted; customer and employee data exposed in class litigation</dd></div>
+        <div class="cf-fact"><dt>When it happened</dt><dd>18 – 19 June 2024</dd></div>
+        <div class="cf-fact"><dt>Made public</dt><dd>19 June 2024</dd></div>
+        <div class="cf-fact"><dt>How they got in</dt><dd>Ransomware intrusion into CDK Global corporate IT and data centre systems, followed by a second breach during initial restoration on 19 June</dd></div>
+        <div class="cf-fact"><dt>Attributed to</dt><dd>BlackSuit ransomware group (linked by researchers to Royal / Conti lineage)</dd></div>
+        <div class="cf-fact"><dt>What it cost</dt><dd>Reported $25 million ransom payment; over $1 billion in estimated dealership business interruption losses; multiple consumer and dealer lawsuits</dd></div>
+      </dl>
+      <p class="cf-exposed"><b>What was exposed:</b> Dealership CRM and sales workflow availability · Customer names, addresses, and contact details (in affected dealer records) · Financing and transaction records · Employee and portal data</p>
+
+      <nav class="bx-story-nav" aria-label="In this story"><a href="#story">The story</a><a href="#how">How it happened</a><a href="#motive">The motive</a><a href="#outcome">The outcome</a><a href="#cfEmail">Were you part of it?</a></nav><section class="story-timeline" data-story-timeline aria-labelledby="timelineHeading"><div class="story-section-heading"><span class="story-eyebrow">FOLLOW THE RECORD</span><h2 id="timelineHeading">How the story unfolded</h2><p>Open a step to read the detail. Missing dates stay unknown.</p></div><ol><li><details open><summary><span class="timeline-number">01</span>Reported incident</summary><p>18 – 19 June 2024</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li><li><details><summary><span class="timeline-number">02</span>Public disclosure</summary><p>19 June 2024</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li><li><details><summary><span class="timeline-number">03</span>Entry point</summary><p>Ransomware intrusion into CDK Global corporate IT and data centre systems, followed by a second breach during initial restoration on 19 June</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li><li><details><summary><span class="timeline-number">04</span>Response and consequences</summary><p>Reported $25 million ransom payment; over <nav class="bx-story-nav" aria-label="In this story"><a href="#story">The story</a><a href="#how">How it happened</a><a href="#motive">The motive</a><a href="#outcome">The outcome</a><a href="#cfEmail">Were you part of it?</a></nav> billion in estimated dealership business interruption losses; multiple consumer and dealer lawsuits</p><p class="timeline-source"><a href="#story-sources">Review the case-file sources</a></p></details></li></ol></section>
+      <section class="bx-story-section"><h2 id="story">The story behind the breach</h2><p>The CDK Global ransomware attack 2024 stands as one of the most operationally disruptive software-as-a-service (SaaS) supply-chain incidents in North American retail history. On the night of June 18, 2024, attackers breached the corporate IT environment and data centers of CDK Global, a privately held software provider owned by Brookfield Business Partners following an $8.3 billion buyout in 2022.</p>
+<p>More than 15,000 franchised automobile and commercial truck dealerships across the United States and Canada relied on CDK's Dealer Management System (DMS) and customer relationship management (CRM) platforms to run vehicle inventory, financing applications, credit bureau pulls, service bay scheduling, parts ordering, warranty billing, title paperwork, and payroll. The core failure was twofold: extreme single-vendor SaaS concentration paired with an incomplete containment effort.</p>
+<p>When CDK shut down its core platforms and support phone lines on June 19 to stop lateral spread, thousands of showrooms and service bays lost digital operations simultaneously during the end-of-quarter selling period.</p>
+<p>Hours later, as engineers tested a limited restoration, a second strike forced CDK to pull its entire infrastructure back offline, turning a corporate intrusion into a nearly three-week CDK Global outage that pushed losses past $1 billion.</p></section>
+      <section class="bx-story-section"><h2 id="how">How did it happen?</h2><p>Ransomware intrusion into CDK Global corporate IT and data centre systems, followed by a second breach during initial restoration on 19 June</p>
+<p>Threat actor attribution and double-extortion mechanics Although CDK Global did not publicly name its attacker in initial statements, multiple anonymous sources told BleepingComputer, and threat-intelligence researchers independently assessed, that the BlackSuit ransomware CDK intrusion was carried out by the BlackSuit extortion syndicate. BlackSuit emerged in May 2023 as a rebrand of the Royal ransomware operation and a direct successor to the notorious Conti cybercrime syndicate.</p>
+<p>In June 2023, following an attack on the City of Dallas, Texas, Royal operators began testing the BlackSuit encryptor before retiring the Royal name altogether. A November 2023 joint advisory from the FBI and CISA documented coding overlaps and shared tactics between Royal and BlackSuit, linking Royal to at least 350 victim organizations and more than $275 million in ransom demands since September 2022.</p></section>
+      <section class="bx-story-section"><h2 id="motive">What was the motive?</h2><p>Financial extortion by BlackSuit, which leveraged peak-season disruption across 15,000 dealerships to extract a reported $25 million cryptocurrency ransom.</p><p class="bx-check-note">Claims and demands are reported as such; they do not establish every attacker's intention.</p></section>
+      <section class="bx-story-section"><h2 id="outcome">What was the outcome?</h2><p>Reported $25 million ransom payment; over $1 billion in estimated dealership business interruption losses; multiple consumer and dealer lawsuits</p>
+<p>Incident containment, law enforcement context, and public disclosures In the immediate aftermath of the CDK Global cyberattack , affected auto retailers moved to wall off their own networks. Publicly traded dealership groups, including Group 1 Automotive, Penske Automotive Group, Sonic Automotive, AutoNation, Asbury Automotive Group, and Lithia Motors, activated internal incident response plans, severed or isolated connections to CDK's platform, and launched internal investigations.</p>
+<p>Beginning June 19, 2024, those public companies filed SEC Form 8-K disclosures alerting investors to disrupted sales, inventory, and accounting workflows. Group 1 Automotive's filing noted that its U.K. dealerships did not use CDK and continued operating normally, while its U.S. stores switched to manual workarounds. Financial markets reacted immediately to the CDK Global outage .</p>
+<p>Shares of CDK's parent company, Brookfield Business Partners LP, which acquired CDK in an $8.3 billion buyout in 2022, dropped 5.7% on June 20, its worst single-day decline since October, and fell further the next day.</p>
+<p>Reported scale: 15,000+ North American automotive dealerships disrupted; customer and employee data exposed in class litigation.</p></section>
+      <details class="bx-full-story"><summary>Read the full account and timeline · 13 min</summary><p>The <strong>CDK Global ransomware attack 2024</strong> stands as one of the most operationally disruptive software-as-a-service (SaaS) supply-chain incidents in North American retail history. On the night of June 18, 2024, attackers breached the corporate IT environment and data centers of CDK Global, a privately held software provider owned by Brookfield Business Partners following an $8.3 billion buyout in 2022. More than 15,000 franchised automobile and commercial truck dealerships across the United States and Canada relied on CDK's Dealer Management System (DMS) and customer relationship management (CRM) platforms to run vehicle inventory, financing applications, credit bureau pulls, service bay scheduling, parts ordering, warranty billing, title paperwork, and payroll.</p>
+<p>The core failure was twofold: extreme single-vendor SaaS concentration paired with an incomplete containment effort. When CDK shut down its core platforms and support phone lines on June 19 to stop lateral spread, thousands of showrooms and service bays lost digital operations simultaneously during the end-of-quarter selling period. Hours later, as engineers tested a limited restoration, a second strike forced CDK to pull its entire infrastructure back offline, turning a corporate intrusion into a nearly three-week <strong>CDK Global outage</strong> that pushed losses past $1 billion.</p>
+<h2 id="timeline-of-intrusion-containment-and-recovery">Timeline of intrusion, containment, and recovery</h2>
+<h3>Initial detection, second strike, and SEC disclosures (June 18–19)</h3>
+<p>CDK Global detected a major ransomware intrusion inside its corporate IT environment and data centers late on June 18 and into the morning of June 19, 2024. To prevent the malware from spreading laterally across connected dealer networks, engineers proactively shut down most core DMS platforms, customer portals, and support telephone systems.</p>
+<p>That containment held only briefly. On the evening of June 19, while staff tested a limited restoration for selected systems, a second cyberattack hit the environment, forcing CDK to take its IT infrastructure and login systems back offline entirely. That same day, major publicly traded auto retail groups—including Group 1 Automotive, Sonic Automotive, Penske Automotive Group, AutoNation, Asbury Automotive Group, and Lithia Motors—began filing SEC Form 8-K disclosures warning investors of disrupted sales, accounting, and service operations. Group 1 Automotive noted in its filing that its U.K. dealerships did not use CDK's platform and remained unaffected, underscoring that the disruption was isolated to CDK's North American hosting environment.</p>
+<h3>Manual workarounds, negotiations, and impersonation scams (June 20–25)</h3>
+<p>With digital links to automakers, lenders, insurance verifiers, and state motor vehicle registries severed, dealerships reverted to handwritten sales contracts, paper repair orders, and offline spreadsheets. Car buyers reported being unable to complete vehicle purchases or obtain service, while dealers quoted in court filings described selling cars they could neither finance nor fund through banks.</p>
+<p>On June 21, Bloomberg reported that CDK was negotiating with the attackers, and on June 22 BleepingComputer reported that anonymous sources familiar with the matter confirmed CDK was seeking a decryption key and a promise not to leak stolen data. Blockchain analysts and Bloomberg reporting later indicated that CDK, working through external incident-response intermediaries, paid a ransom of roughly $25 million—about 387 Bitcoin—on or around June 21, 2024, though CDK has not publicly confirmed any payment.</p>
+<p>During the blackout, CDK also issued urgent alerts warning dealerships that threat actors were cold-calling staff while impersonating CDK support agents to trick employees into installing remote access software.</p>
+<h3>Phased restoration and legal fallout (June 26–July 4)</h3>
+<p>Phased system recovery began on June 26. On July 1, CDK spokesperson Lisa Finney told BleepingComputer that the company anticipated nearly all dealer DMS connections would be live by late Wednesday, July 3, or early morning Thursday, July 4, while teams continued restoring CRM, ONE-EIGHTY, and Service applications.</p>
+<p>By early July, Anderson Economic Group estimated total dealership losses across the nearly three-week shutdown at more than $1 billion. Legal action followed quickly: by July 3, CBS News reported that CDK faced at least eight lawsuits from dealerships, employees, and consumers over the <strong>CDK Global data breach</strong>, alleging that sensitive records—including Social Security numbers, driver's license details, employment histories, and financial account information—were exposed.</p>
+<h2 id="how-the-breach-happened">How the breach happened</h2>
+<h3>Threat actor attribution and double-extortion mechanics</h3>
+<p>Although CDK Global did not publicly name its attacker in initial statements, multiple anonymous sources told BleepingComputer—and threat-intelligence researchers independently assessed—that the <strong>BlackSuit ransomware CDK</strong> intrusion was carried out by the BlackSuit extortion syndicate.</p>
+<p>BlackSuit emerged in May 2023 as a rebrand of the Royal ransomware operation and a direct successor to the notorious Conti cybercrime syndicate. In June 2023, following an attack on the City of Dallas, Texas, Royal operators began testing the BlackSuit encryptor before retiring the Royal name altogether. A November 2023 joint advisory from the FBI and CISA documented coding overlaps and shared tactics between Royal and BlackSuit, linking Royal to at least 350 victim organizations and more than $275 million in ransom demands since September 2022. In keeping with that playbook, BlackSuit conducts double-extortion attacks—encrypting Windows and Linux/ESXi hypervisor environments while exfiltrating sensitive corporate and client files to pressure victims into paying multi-million-dollar ransoms.</p>
+<h3>Architectural and operational weaknesses</h3>
+<p>Verifiable evidence from SEC filings, technical reporting, and civil complaints points to three structural weaknesses that amplified the <strong>CDK Global cyberattack</strong>:</p>
+<ul>
+<li><strong>Single-vendor SaaS concentration:</strong> More than 15,000 North American dealerships depended on CDK's centralized hosting for mission-critical workflows tightly coupled to external lenders, automakers, and state registries. A single corporate intrusion therefore cascaded into an industry-wide physical standstill.</li>
+<li><strong>Premature restoration:</strong> Attempting to bring selected systems back online on June 19 before fully eradicating attacker persistence allowed a second breach that prolonged the shutdown. A dealer lawsuit filed in federal court likened CDK's initial recovery push to "a doctor stitching up a wound without first removing all the debris".</li>
+<li><strong>Alleged defensive and training gaps:</strong> Proposed class-action complaints filed in Illinois and Florida contrast CDK's marketing promises of a "three-tiered cybersecurity strategy" with allegations that the company lacked effective means to prevent, detect, or mitigate breaches and failed to adequately train its own employees.</li>
+</ul>
+<h3>Unconfirmed vectors and disputed claims</h3>
+<p>Several key technical and financial details remain unconfirmed or disputed in the public record:</p>
+<ul>
+<li><strong>Exact initial access vector:</strong> Neither CDK Global nor available investigative and regulatory sources have disclosed how BlackSuit first breached CDK's corporate IT environment—such as whether attackers exploited an unpatched appliance, compromised VPN credentials, or used phishing.</li>
+<li><strong>Ransom payout figure:</strong> While blockchain analysis and Bloomberg reporting place the June 21 payment at roughly $25 million (approximately 387 Bitcoin), CDK has never officially confirmed paying a ransom.</li>
+<li><strong>Litigation allegations and unrelated settlements:</strong> Claims of negligent security, inadequate employee training, and specific data exposure in the dealership and consumer lawsuits remain unproven allegations in civil court, and CDK did not immediately respond to CBS MoneyWatch's requests for comment. Analysts have also noted that CDK's separate $100 million (August 2024) and $630 million (January 2025) settlements resolved long-running 2018 DMS antitrust litigation rather than the 2024 ransomware lawsuits.</li>
+</ul>
+
+<h2 id="why-it-happened-and-attacker-motive">Why it happened and attacker motive</h2>
+<h3>Financial extortion and the BlackSuit playbook</h3>
+<p>The <strong>CDK Global ransomware attack 2024</strong> was driven by financial extortion rather than nation-state espionage. Threat-intelligence researchers and investigative reporting attributed the intrusion to BlackSuit, a Russian and Eastern European cybercrime syndicate that emerged in May 2023 as a rebrand of the Royal ransomware operation and a direct successor to the defunct Conti group. BlackSuit specializes in "big game hunting"—targeting large, high-value enterprises whose daily operations cannot tolerate prolonged downtime. According to CrowdStrike data cited by ExtraHop, the number of victims named on big-game-hunting leak sites rose 76% between 2022 and 2023.</p>
+<p>Before hitting CDK, BlackSuit had already demonstrated an appetite for large payouts. Incident response firms observed the group demanding ransoms as high as $18 million, while a November 2023 joint advisory from the FBI and CISA linked its Royal predecessor to at least 350 victim organizations and more than $275 million in ransom demands since September 2022. In the <strong>BlackSuit ransomware CDK</strong> intrusion, <em>Bloomberg</em> reported on June 21, 2024, that the attackers demanded tens of millions of dollars. Blockchain analysts and <em>Bloomberg</em> later reported that CDK, negotiating through external incident-response intermediaries, paid roughly $25 million—about 387 Bitcoin—around June 21 to obtain a decryptor and prevent public data leaks, though CDK has never publicly confirmed the payment.</p>
+<h3>Double extortion and secondary monetization</h3>
+<p>BlackSuit relies on double-extortion tactics: encrypting Windows and Linux/ESXi hypervisor environments to halt operations while exfiltrating sensitive corporate and client files as added leverage. In the <strong>CDK Global data breach</strong>, the stolen records allegedly included Social Security numbers, driver's license information, employment histories, and financial account details belonging to dealership employees and customers.</p>
+<p>That trove created monetization paths beyond the initial ransom demand. As ExtraHop security researchers noted, BlackSuit operators could abuse the stolen personally identifiable information (PII) directly, sell it on the dark web, or weaponize it in follow-up social engineering campaigns. On June 21, CDK warned clients via voicemail that attackers were already cold-calling dealerships while impersonating CDK support staff to gain system access. ExtraHop Chief Information Security and Risk Officer Mark Bowling also pointed out that widespread password reuse turns a breach of this scale into a potential stepping stone for secondary attacks against automakers, dealerships, and fleet-owning businesses such as delivery services and rental agencies.</p>
+<h3>Systemic incentives and market concentration</h3>
+<p>For an extortion group, CDK Global's market position magnified its leverage. Holding roughly 50% of the enterprise Dealer Management System (DMS) market across a $1.2 trillion U.S. auto-dealership sector, CDK served more than 15,000 North American dealerships from centralized hosting environments. Compromising one vendor effectively paralyzed half the retail automotive market at once.</p>
+<p>Dealership network architecture compounded that exposure. Because dealers configured "always-on" VPN tunnels so local applications could reach CDK's data centers, security analysts warned that stolen human and non-human credentials—such as API keys or session IDs—could give attackers a direct path into downstream customer networks. As ExtraHop's Jaime Moles told <em>SC Media</em>, granting third-party vendors expansive, unfettered privileges leaves customer environments vulnerable to cascading operational disruption.</p>
+<h2 id="what-happened-next-investigation-regulatory-response-and-aftermath">What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Incident containment, law enforcement context, and public disclosures</h3>
+<p>In the immediate aftermath of the <strong>CDK Global cyberattack</strong>, affected auto retailers moved to wall off their own networks. Publicly traded dealership groups—including Group 1 Automotive, Penske Automotive Group, Sonic Automotive, AutoNation, Asbury Automotive Group, and Lithia Motors—activated internal incident response plans, severed or isolated connections to CDK's platform, and launched internal investigations. Beginning June 19, 2024, those public companies filed SEC Form 8-K disclosures alerting investors to disrupted sales, inventory, and accounting workflows. Group 1 Automotive's filing noted that its U.K. dealerships did not use CDK and continued operating normally, while its U.S. stores switched to manual workarounds.</p>
+<p>Financial markets reacted immediately to the <strong>CDK Global outage</strong>. Shares of CDK's parent company, Brookfield Business Partners LP—which acquired CDK in an $8.3 billion buyout in 2022—dropped 5.7% on June 20, its worst single-day decline since October, and fell further the next day. Meanwhile, available public sources do not disclose the findings of any internal forensic investigation into CDK's initial point of entry, nor do they record any regulatory fines or formal enforcement rulings against CDK Global. Prior to the attack, however, federal authorities had already flagged the threat actor: both the FBI/CISA joint advisory and a November 2023 U.S. Department of Health and Human Services bulletin warned of BlackSuit's emergence and its technical ties to Royal.</p>
+<h3>Litigation and verified record revisions</h3>
+<p>Legal fallout arrived before systems were fully restored. By July 3, 2024, CDK faced at least eight lawsuits from dealerships, dealership workers, and consumers. A proposed class-action complaint filed in Illinois federal court by Asbury Automotive Group employee Omar Aviles alleged that CDK lacked effective controls to prevent, detect, or mitigate intrusions and failed to adequately train its staff, despite marketing a "three-tiered cybersecurity strategy". A separate federal lawsuit in Florida—brought by dealerships including Formula Sports Cars, Prestige Motor Car Imports, Bill Holt Chevrolet of Canton, Bill Holt Chevrolet of Blue Ridge, and two consumers—argued that CDK's premature June 19 restoration attempt triggered the second breach and prolonged dealer losses.</p>
+<p>CDK has not stated publicly whether it will compensate dealerships for lost sales or identity-theft exposure, and a company spokesperson did not immediately respond to <em>CBS MoneyWatch</em> requests for comment. All claims of negligence and specific data exposure in those civil suits remain allegations pending court resolution. In reviewing the post-incident record, analysts have also emphasized an important distinction: CDK's separate $100 million settlement in August 2024 and $630 million settlement in January 2025 resolved long-running 2018 DMS antitrust litigation, not the 2024 ransomware lawsuits.</p>
+<h3>Operational recovery and unanswered architectural questions</h3>
+<p>CDK began phased restoration on June 26 and reported that nearly all North American dealer DMS connections were back online by July 3 to July 4, while work continued on CRM, ONE-EIGHTY, and Service applications. Total dealership losses across the shutdown were estimated by Anderson Economic Group at more than $1 billion.</p>
+<p>Available public sources do not document any subsequent executive leadership changes at CDK Global or confirm specific architectural redesigns to its DMS hosting or "always-on" VPN model. Even without confirmed vendor reforms on the public record, security practitioners cited the breach as proof that market leaders and their customers must reexamine third-party network privileges, credential hygiene, and recovery protocols before bringing compromised environments back online.</p>
+
+<h2 id="practical-lessons-for-security-teams-and-affected-individuals">Practical lessons for security teams and affected individuals</h2>
+<h3>Constraining third-party access and "always-on" VPNs</h3>
+<p>The <strong>CDK Global ransomware attack 2024</strong> demonstrated how single-vendor concentration turns one corporate intrusion into an industry-wide crisis. Because CDK held roughly 50% of the enterprise Dealer Management System (DMS) market across a $1.2 trillion U.S. auto-retail sector, compromising its hosting environment disrupted more than 15,000 North American dealerships simultaneously.</p>
+<p>For security teams, the sharpest architectural lesson centers on third-party network privileges. Dealerships maintained "always-on" VPN tunnels so locally installed applications could reach CDK's data centers. Security analysts warned that if attackers compromised human or non-human credentials—such as API keys or session IDs—during the initial intrusion, those persistent tunnels could give them a direct path into downstream dealer networks. As ExtraHop's Jaime Moles noted, granting third-party vendors expansive, unfettered privileges leaves customer environments exposed to cascading disruption. With big-game-hunting ransomware victims rising 76% between 2022 and 2023, organizations must audit vendor connectivity, restrict third-party access rights, and continuously test their defenses against extortion syndicates.</p>
+<h3>Isolating systems and avoiding premature recovery</h3>
+<p>When the <strong>CDK Global outage</strong> began on June 18 and 19, affected auto retailers showed the value of prepared incident response plans. Public dealership groups—including Group 1 Automotive and Penske Automotive Group—immediately activated cyber incident procedures, isolated their internal networks from CDK's platform, and shifted to manual paper workflows to keep stores open.</p>
+<p>CDK's own recovery effort offered the opposite lesson. Attempting to bring selected systems back online on June 19 before clearing the underlying intrusion allowed a second cyberattack that forced a total shutdown. In court filings, dealers compared that rushed restoration to "a doctor stitching up a wound without first removing all the debris". IT and security teams should verify that attacker persistence is fully eradicated before restoring production access, while maintaining tested offline business-continuity processes for core sales, service, and billing functions. Organizations should also invest in ongoing employee cybersecurity training, an area where proposed class-action complaints alleged CDK fell short despite promoting a "three-tiered cybersecurity strategy".</p>
+<h3>Defending against secondary social engineering</h3>
+<p>The <strong>BlackSuit ransomware CDK</strong> intrusion also showed that stolen data fuels follow-on attacks while primary systems are still offline. On June 21, CDK warned clients via voicemail that threat actors were cold-calling dealership staff while impersonating CDK support agents or affiliates to trick employees into granting unauthorized system access or installing remote access software. Dealerships and individual users should treat unsolicited support calls during an outage with skepticism and verify any request through independent, known channels before sharing credentials or granting remote access.</p>
+<h2 id="remediation-steps-for-individuals-whose-records-were-exposed">Remediation steps for individuals whose records were exposed</h2>
+<h3>Ending password reuse and guarding against targeted fraud</h3>
+<p>Lawsuits stemming from the <strong>CDK Global data breach</strong> allege that the intrusion exposed a wide range of personally identifiable information belonging to dealership employees and customers, including Social Security numbers, driver's license details, employment histories, and financial account information. Because BlackSuit operators can either abuse stolen records directly or sell them on the dark web, affected individuals face heightened risk of identity theft and hyper-targeted fraud.</p>
+<p>One immediate step emphasized by security leaders is eliminating password reuse. ExtraHop Chief Information Security and Risk Officer Mark Bowling warned that widespread password reuse turns breached records into a "cornucopia of data for secondary attacks" aimed not only at dealerships and automakers, but also at fleet-owning businesses—such as delivery services and rental agencies—and high-value individual customers. Anyone whose records may have been processed through a CDK-connected dealership should stop reusing passwords across workplace, banking, and personal accounts to reduce the risk of follow-on account takeovers. Affected employees and buyers should also watch closely for phishing emails, texts, or phone calls referencing dealership financing, employment records, or CDK support.</p>
+<h3>Monitoring financial exposure and tracking legal recourse</h3>
+<p>Given the alleged exposure of Social Security numbers and financial account details, affected workers and consumers should monitor their financial accounts and personal records closely for signs of unauthorized activity tied to the <strong>CDK Global cyberattack</strong>.</p>
+<p>At the same time, the public record leaves clear gaps in formal victim support. <em>CBS News</em> reported that CDK had not indicated whether it would compensate affected parties for financial losses or identity-theft exposure. The available sources also do not confirm whether CDK provided credit-monitoring services, nor do they outline a step-by-step consumer credit-freeze or government-reporting checklist. For now, affected dealership employees and customers have turned to proposed class-action lawsuits seeking financial damages and stronger data-protection commitments from the vendor.</p></details>
+
+      <!-- After the reporting, not before it. Somebody who has just read how a
+           breach unfolded is far likelier to want the check than someone who
+           landed here and was asked for an address in the first screen. -->
+      <form class="bx-check" data-breach-check data-targets="[]">
+        <h2 id="were-you-part-of-this-breach">Were you part of this breach?</h2>
+        <label for="cfEmail">Check your email for this incident</label>
+        <div class="bx-check-row">
+          <input id="cfEmail" type="email" disabled inputmode="email" autocomplete="email"
+                 placeholder="you@example.com" required aria-describedby="cfEmailNote">
+          <button class="btn btn-sm" type="submit" disabled>Check my address</button>
+        </div>
+        <p class="bx-check-note" id="cfEmailNote">Only a result for this incident is shown. On submission, your email is sent through MyRecon to XposedOrNot for a breach lookup. MyRecon does not save this check to your history. Some incidents have no searchable email records.</p>
+        <p class="bx-check-result" role="status" aria-live="polite" hidden></p>
+        <noscript><p>Enable JavaScript to check your email here.</p></noscript>
+      </form>
+
+      <h2 id="questions-people-ask">Questions people ask</h2>
+      <div class="bx-faq">
+        <h3>What happened during the June 2024 CDK Global cyberattack?</h3>
+        <p>On 18–19 June 2024, CDK Global suffered a ransomware attack attributed to BlackSuit and shut down its core Dealer Management System (DMS), customer portals, and phone lines. When CDK attempted to bring systems back on the evening of 19 June, a second cyberattack forced another immediate shutdown, leaving more than 15,000 North American dealerships operating manually until early July 2024.</p>
+
+        <h3>Did CDK Global pay a ransom to BlackSuit?</h3>
+        <p>Bloomberg and BleepingComputer reported, citing people familiar with the response and blockchain tracking, that CDK Global paid a ransom of roughly $25 million in Bitcoin (about 387 BTC) around 21 June 2024 to obtain a decryptor and prevent public leaks. CDK Global did not publicly confirm the exact payment figure.</p>
+
+        <h3>Are the $630 million and $100 million CDK settlements related to the ransomware attack?</h3>
+        <p>No. Those two settlements—a $100 million dealership settlement in August 2024 and a $630 million software vendor settlement in January 2025—resolved long-running antitrust lawsuits over Dealer Management System data-integration fees filed in 2018. Separate consumer and dealership lawsuits over the June 2024 cyberattack remain distinct legal proceedings.</p>
+
+        <h3>Why were car buyers targeted by scammers during the outage?</h3>
+        <p>While CDK's support lines and portals were offline, threat actors cold-called dealerships posing as CDK support technicians to gain remote access, and fraudsters exploited confusion around delayed vehicle titles, financing paperwork, and manual forms to phish buyers and staff.</p>
+      </div>
+
+      <!-- After the questions, before the sources. A case file explains a
+           breach that is over; the one thing it cannot do is tell the reader
+           about the next one. The note keeps the app's two alerts apart: only
+           the per-address one sends anything. -->
+      <aside class="bx-offer">
+        <h3>Hear about the next breach</h3>
+        <p>MyRecon for Android checks once a day for newly published breaches and tells you who was hit and how many accounts were exposed. Enable breach alerts in the app to follow new reports.</p>
+        <p class="bx-offer-note">A separate switch can watch your own address as well. That check has to send the address to a breach lookup service, and the app says so before you turn it on.</p>
+        <p><a class="btn btn-sm" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dcase_file%26utm_campaign%3Dbreach_alerts" target="_blank" rel="noopener">Get breach alerts on Android →</a></p>
+      </aside>
+
+      <h2 id="story-sources">Sources</h2>
+      <ul class="cf-sources">
+        <li><a href="https://www.bleepingcomputer.com/news/security/cdk-global-outage-caused-by-blacksuit-ransomware-attack/" target="_blank" rel="noopener nofollow">BleepingComputer, &quot;CDK Global outage caused by BlackSuit ransomware attack&quot;, June 2024</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/1031203/000103120324000048/gpi-20240619.htm" target="_blank" rel="noopener nofollow">Group 1 Automotive SEC Form 8-K filing on CDK Global cyber incident, 19 June 2024</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.bleepingcomputer.com/news/security/cdk-global-says-all-dealers-will-be-back-online-by-thursday/" target="_blank" rel="noopener nofollow">BleepingComputer, &quot;CDK Global says all dealers will be back online by Thursday&quot;, July 2024</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.cbsnews.com/news/cdk-global-lawsuits-cyberattack/" target="_blank" rel="noopener nofollow">CBS News, &quot;CDK Global faces lawsuits after cyberattack crippled thousands of car dealerships&quot;, June 2024</a>, Primary or investigative reporting on the incident.</li>
+        <li><a href="https://www.extrahop.com/blog/CDK-Global-Ransomware-Attack-Sends-Shockwaves" target="_blank" rel="noopener nofollow">ExtraHop, &quot;CDK Global Ransomware Attack Sends Shockwaves Through Auto Industry&quot;, June 2024</a>, Primary or investigative reporting on the incident.</li>
+      </ul>
+      <h2 id="read-next">Read next</h2>
+      <ul class="bx-related">
+        <li><a href="/breaches/case-files/snowflake-2024.html">Snowflake, 2024: 165 companies breached without anyone touching Snowflake</a></li>
+        <li><a href="/breaches/case-files/ticketmaster-2024.html">Ticketmaster, 2024: 560 million records taken from a cloud warehouse</a></li>
+        <li><a href="/breaches/case-files/change-healthcare-2024.html">Change Healthcare, 2024: one login, and American healthcare stopped billing</a></li>
+        <li><a href="/breaches/case-files/moveit-2023.html">MOVEit, 2023: one file transfer product, 2,700 organisations</a></li>
+        <li><a href="/breaches/case-files/kaseya-2021.html">Kaseya, 2021: the update arrived on schedule and encrypted 1,500 companies</a></li>
+      </ul>
+
+      <p class="bx-method">Case files are written from the public record: regulatory findings, court filings, company disclosures and contemporaneous reporting, cited above. Figures are the ones the organisation or its regulator finally settled on, which is often not the number first reported, where that differs, the page says so. Disputed accounts are marked as disputed rather than resolved in either direction.</p>
+
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/breaches/case-files/">← All case files</a> <a class="btn btn-ghost" href="/breaches/">Breach archive →</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/env.js?v=10" defer></script>
+  <script src="/assets/js/config.js?v=78156bad7a" defer></script>
+  <script src="/assets/js/breach-check.js?v=fb9bb3c072" defer></script>
+  <script src="/assets/js/consent.js?v=10" defer></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+<script src="/assets/js/article-story.js" defer></script>
+</body>
+</html>

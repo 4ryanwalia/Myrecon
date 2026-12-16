@@ -1,0 +1,86 @@
+{
+  "api_version": 1,
+  "generated": "2026-12-16",
+  "documentation": "https://www.myrecon.xyz/developers.html",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": {
+    "required": true,
+    "source": "Have I Been Pwned",
+    "source_url": "https://haveibeenpwned.com/",
+    "distributor": "MyRecon",
+    "distributor_url": "https://www.myrecon.xyz",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+  },
+  "breach": {
+    "name": "InternetArchive",
+    "title": "Internet Archive",
+    "slug": "internetarchive",
+    "url": "https://www.myrecon.xyz/breaches/internetarchive.html",
+    "domain": "archive.org",
+    "breach_date": "2024-09-28",
+    "added_date": "2024-10-09T22:31:53Z",
+    "accounts": 31081179,
+    "data_classes": [
+      "Email addresses",
+      "Passwords",
+      "Usernames"
+    ],
+    "verified": true,
+    "sensitive": false,
+    "stealer_log": false,
+    "logo": "https://logos.haveibeenpwned.com/InternetArchive.png",
+    "severity": 73,
+    "band": "Severe",
+    "data_provider": null,
+    "summary": "In September 2024, the digital library of internet sites Internet Archive suffered a data breach that exposed 31M records. The breach exposed user records including email addresses, screen names and bcrypt password hashes.",
+    "story": {
+      "background": [
+        "In September 2024, the digital library of internet sites Internet Archive suffered a data breach that exposed 31M records . The breach exposed user records including email addresses, screen names and bcrypt password hashes."
+      ],
+      "how": [
+        "The published account does not explain the exact way the data was obtained."
+      ],
+      "motive": [],
+      "outcome": [
+        "Have I Been Pwned lists 31,081,179 email addresses in this breach record. An address total measures the source record's coverage.",
+        "The reported exposed data includes Email addresses, Passwords, Usernames."
+      ],
+      "editorial": [
+        "In late September and October 2024, the Internet Archive, the nonprofit digital library behind archive.org and the Wayback Machine, suffered a major data breach followed by website defacement, distributed denial-of-service (DDoS) disruptions, and a secondary support-system compromise.",
+        "Have I Been Pwned (HIBP) received the stolen 6.4 GB SQL user database (ia_users.sql) and loaded 31,081,179 unique email addresses on October 9, 2024, recording a breach date of September 28, 2024. The exposed data classes consisted of email addresses, screen names (usernames), and bcrypt-hashed passwords, along with password-change timestamps. The technical root cause traced back to exposed developer credentials.",
+        "Security researchers and reporting by BleepingComputer documented that the attacker gained initial access through an exposed GitLab authentication token left accessible on an Internet Archive development server. That token allowed unauthorized access to internal source code repositories and database credentials, enabling extraction of the PostgreSQL/SQL user authentication table on September 28, 2024.",
+        "Fortunately, user passwords were protected with bcrypt, a slow, salted cryptographic hashing algorithm that resists rapid offline cracking compared with legacy MD5 or SHA-1 hashes. However, on October 20, 2024, threat actors exploited unrotated API tokens to access the Internet Archive's Zendesk email support platform and sent mocking replies to users who had previously submitted tickets or removal requests to info@archive.org.",
+        "Motivation and attribution involved overlapping claims. On October 9, 2024, visitors to archive.org encountered a JavaScript popup alert injected by the intruder stating that the Internet Archive had suffered a catastrophic breach and pointing users to HIBP. Separately, a hacktivist group calling itself SN_BlackMeta claimed responsibility for sustained DDoS attacks that knocked archive.org offline during the same period, citing ideological opposition to US-based infrastructure.",
+        "Security analysts noted that while BlackMeta took credit for the DDoS disruptions, the underlying GitLab-enabled database theft and defacement appeared distinct from a purely volumetric DDoS campaign, and the database was shared with HIBP rather than held for ransom. Remediation unfolded in guarded stages.",
+        "Internet Archive founder Brewster Kahle and engineering staff took services offline to contain the intrusion, rotate compromised secrets, harden firewall rules, and audit legacy software. The Wayback Machine returned in read-only mode on October 13, 2024, Archive-It resumed on October 17, and main archive.org browsing returned in provisional read-only status on October 21 while uploads, borrowing, and account edits remained paused for security hardening.",
+        "On November 14, 2024, the Internet Archive published a formal post-incident update detailing ongoing network segmentation and monitoring improvements."
+      ]
+    },
+    "check_targets": [
+      {
+        "name": "InternetArchive",
+        "breach_date": "2024-09-28"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Passwords",
+        "why": "Anyone reusing this password elsewhere has those accounts exposed too, credential stuffing is automated and tries them all within days."
+      },
+      {
+        "name": "Email addresses",
+        "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+      },
+      {
+        "name": "Usernames",
+        "why": "A matching handle can be a lead to other profiles, but does not prove shared ownership."
+      }
+    ],
+    "actions": [
+      "Change this password anywhere you reused it, starting with your email account, that is the one that can reset all the others.",
+      "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+    ],
+    "scale_line": "The address count is roughly the size of the population of Australia."
+  }
+}

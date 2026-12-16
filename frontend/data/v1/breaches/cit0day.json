@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -47,12 +47,14 @@
         "The reported exposed data includes Email addresses, Passwords."
       ],
       "editorial": [
-        "Twenty-three thousand websites. That number is the whole story, because almost none of them are sites you would remember using. The forum you joined once in 2013, the shop that sold one thing you needed, the local club, the game that shut down, small sites with small security budgets, breached individually and unremarkably, then swept into one collection. Nobody notified anyone.",
-        "Most of those sites never knew, and a good number no longer existed by the time the collection was published. There is no company here to be accountable, no disclosure statement, and no reset email coming. The compilation also carried cracked plain-text passwords alongside the hashes, which removes the last bit of friction.",
-        "If you find yourself in this one, the question is not which site leaked it, that is usually unanswerable, but where else that password was ever used. That is the only question this data makes it possible to act on. The record flags this collection as unverified, and that status is honest rather than reassuring.",
-        "With twenty-three thousand sources, nobody could check each one against the site it supposedly came from. Independent analysis found many genuine, previously undisclosed breaches inside it, which means the right reading for an individual is simple: if your address and a password you recognise appear together, the pairing is real whether or not the site it came from can ever be named.",
-        "A compilation of small sites also changes who is exposed. Large companies tend to force password resets after a breach. A defunct forum or a one-person shop does not, so the passwords in this file were never invalidated at the source, and many of the accounts still exist in some form.",
-        "The useful exercise is a short inventory: which old services might still have an account under that email, which of them hold anything that matters, and which can simply be deleted. Our guide to auditing a digital footprint walks through finding forgotten accounts, and every deleted account is one less place an old password can be tried."
+        "What happened: In November 2020, the entire backend inventory of Cit0day (cit0day.in), a subscription-based cybercrime breach-lookup service launched in January 2018, was leaked for free across Telegram, Discord, and hacking forums. The 50+ GB uncompressed archive (13 GB compressed) combined 23,618 separate website database files.",
+        "Provided to Have I Been Pwned (HIBP) by dehashed.com and indexed on 19 November 2020 (with a breach date of 4 November 2020), the compilation yielded 226,883,414 unique email addresses paired with passwords. Rather than a single company breach, Cit0day was a massive compilation of thousands of mostly small or defunct sites, many previously undisclosed.",
+        "While 65% of the email addresses were already in HIBP, the dump added over 40 million brand-new passwords to Pwned Passwords. How it happened (technical root cause): Cit0day combined two distinct failures. First, 23,618 websites suffered individual compromises over years, frequently storing passwords with weak MD5 hashes or no hashing at all (labeled NOHASH). Cit0day operators then cracked hashes into plain-text Results.txt files for subscribers.",
+        "Second, after Cit0day went offline in September 2020 displaying a purported FBI/DOJ seizure banner (which threat intelligence firm KELA noted appeared forged or copied), the full private collection leaked onto RaidForums and Mega links by November 2020.",
+        "Why it happened (motive and threat actor context): Cit0day's operator (known as Xrenovi4) ran a subscription business selling searchable stolen credentials specifically formatted for automated credential stuffing and account takeover attacks against banking, retail, and email accounts. Whether the free November dump was triggered by an insider leak, rival exposure, or an exit scam remains unconfirmed.",
+        "What happened next (timeline and remediation): Security researcher Troy Hunt verified real, previously undisclosed breaches inside the collection by checking public Mailinator addresses via legitimate password-reset forms on sites such as chordie.com, fullhyderabad.com, and sandhuniforms.com, while keeping Cit0day flagged as unverified in HIBP because all 23,618 sources cannot be individually audited.",
+        "Mega removed the download links after abuse reports, though the files remained permanently in criminal circulation.",
+        "Because most small or defunct source sites never notified users or forced password resets, individuals matching Cit0day cannot rely on breach attribution to a single website; instead, defenders recommend retiring any pre-2020 reused password, auditing old welcome emails to close zombie accounts, adopting a password manager, and enabling app-based 2FA."
       ]
     },
     "check_targets": [

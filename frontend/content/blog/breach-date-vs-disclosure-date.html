@@ -5,56 +5,106 @@
   "description": "Why did you get an alert for an old breach? Compare the incident, disclosure and catalogue dates using Adobe’s 2013 breach and a sample notification.",
   "category": "Breach evidence and account checks",
   "datePublished": "2026-10-25",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-16",
   "keywords": [
     "breach date vs disclosure date",
+    "why did I get an alert for an old breach",
+    "HIBP BreachDate vs AddedDate",
+    "data breach notification timeline 72 hours",
+    "old data breach alert still dangerous",
     "old data breach new notification",
     "data breach timeline"
+  ],
+  "faq": [
+    {
+      "question": "Does a new HIBP alert always mean a service was hacked this week?",
+      "answer": "No. Endpoints like /latestBreach track AddedDate —when a dataset was ingested into HIBP—rather than BreachDate , and significant lead time often separates an intrusion from the day the data surfaces in a public catalogue."
+    },
+    {
+      "question": "Why would a 2013 breach record show a ModifiedDate years later?",
+      "answer": "ModifiedDate updates whenever breach attributes change or additional records from the incident are identified and loaded into HIBP. For example, the Adobe sample response lists a BreachDate of October 4, 2013, an AddedDate of December 4, 2013, and a ModifiedDate of May 15, 2022."
+    },
+    {
+      "question": "If a breach happened years ago, can I ignore the alert?",
+      "answer": "Only if you are certain the exposed credentials were never reused and have already been rotated. When passwords were weakly encrypted or paired with plain-text hints—or when stealer logs captured active logins—attackers can still exploit old records on unrotated accounts."
+    }
   ]
 }
 -->
-<p class="lead">A breach alert received today can refer to an incident from years ago. Before deciding what happened, separate the date of access, the date the organisation disclosed it, the date a breach catalogue added the record and the date you received an alert. Each answers a different question.</p>
-
-<h2>Four dates, four meanings</h2>
-<p>Follow Riley’s fictional April Store alert from the original incident to the day the message arrives.</p>
-<div class="kit-dates" role="group" aria-label="April Store example timeline">
-  <div><time datetime="2022-03-14">14 Mar 2022</time>Incident</div>
-  <div><time datetime="2026-12-03">3 Dec 2026</time>Public disclosure</div>
-  <div><time datetime="2026-12-10">10 Dec 2026</time>Catalogue entry</div>
-  <div><time datetime="2026-12-11">11 Dec 2026</time>Riley’s alert</div>
-</div>
-<table><thead><tr><th>Date</th><th>What it tells you</th><th>What it cannot prove</th></tr></thead><tbody><tr><td>Breach date</td><td>When the recorded incident occurred, sometimes approximately</td><td>The day your individual record was accessed</td></tr><tr><td>Disclosure date</td><td>When the organisation or source announced the incident</td><td>That access started on that day</td></tr><tr><td>Catalogue addition</td><td>When a provider added the incident to its searchable collection</td><td>That the organisation suffered another incident</td></tr><tr><td>Your notification</td><td>When you were informed or a monitor found a change</td><td>That your account was used by somebody else</td></tr></tbody></table>
-
-<h2>Why an old breach can trigger a new alert</h2>
-<p>The company may have discovered the incident long after it happened. A breach catalogue may then receive the records later, or update a listing when it learns more. A monitoring service may also report older matches the first time you check an address. Look for words such as “added”, “updated” or “first seen” before you put a date on the incident.</p>
-
-<h2>How the dates differ in Adobe’s 2013 breach</h2>
-<p>Adobe published its <a href="https://blog.adobe.com/en/publish/2013/10/03/important-customer-security-announcement">customer security announcement on 3 October 2013</a>. At the time, Adobe said it had recently discovered the attacks. That date tells us when Adobe shared the news. The announcement gives no precise time for access to any one customer’s record.</p>
-<p>The <a href="https://haveibeenpwned.com/Breach/Adobe">Have I Been Pwned entry for Adobe</a> lists October 2013 as the breach month and 4 December 2013 as the day it added the record. A reader seeing that addition in December would be learning about the October incident. The December date alone gives no reason to conclude that a second incident occurred.</p>
-
-<h2>How to read a new alert about a password you changed</h2>
-<p>In a fictional example, Riley receives a breach alert on 11 December 2026 about April Store. The details give four different dates.</p>
+<p class="lead">Receiving a fresh breach notification for an incident that happened years ago is common because breach records separate <strong>breach date vs disclosure date</strong> alongside discovery and catalogue ingestion timestamps. Looking closely at how monitoring APIs and statutory frameworks define each clock shows why a new alert can point to an old compromise—and why that exposure can still matter.</p>
+<h2 id="what-to-do-when-the-incident-is-old">Why Did I Get an Alert for an Old Breach?</h2>
+<p>When an analyst or end user asks, "why did I get an alert for an old breach," the answer usually lies in which clock triggered the notification. A single security incident can generate four distinct dates: the intrusion or incident date, the discovery or awareness date, the public disclosure date, and the catalogue ingestion date. Monitoring platforms do not send alerts at the moment an attacker first compromises a server; they send alerts when a dataset is verified, indexed, and added to their searchable database.</p>
+<h3>From Attacker Entry to Catalogue Ingestion</h3>
+<p>The lag between an intrusion and a monitoring alert often spans months or years. Stolen databases frequently circulate privately before surfacing inside a newly compiled stealer-log corpus or credential-stuffing combolist. The day an aggregator indexes that newly surfaced dump, subscribers receive an alert—even if the underlying records were exfiltrated years earlier.</p>
+<p>Have I Been Pwned (HIBP) documents this operational gap directly in its API behavior. Its <code>/latestBreach</code> endpoint returns the most recently <em>added</em> breach based on the record's ingestion timestamp, noting that this may not be the most recent breach to <em>occur</em> because of significant lead time between a service being compromised and the data appearing in HIBP.</p>
+<h2>HIBP BreachDate vs AddedDate: How Breach APIs Track Time</h2>
+<p>For practitioners building automated triage pipelines or running OSINT lookups, understanding <strong>HIBP BreachDate vs AddedDate</strong> prevents misreading incident timelines. In HIBP's API v3 Breach Model (<code>BreachModel</code>), each breach object carries three separate time fields alongside metadata describing the scale and verification status of the dump.</p>
+<h3>Comparing <code>BreachDate</code>, <code>AddedDate</code>, and <code>ModifiedDate</code></h3>
+<p>Each timestamp in <code>BreachModel</code> answers a different forensic or operational question:</p>
 <ul>
-  <li><strong>14 March 2022</strong> — The store dates the incident to this day.</li>
-  <li><strong>3 December 2026</strong> — The store discloses the incident and explains which customers it is contacting.</li>
-  <li><strong>10 December 2026</strong> — A breach catalogue adds the record.</li>
-  <li><strong>11 December 2026</strong> — Riley’s monitoring service sends an alert.</li>
+<li><strong>BreachDate</strong>: Formatted as an ISO 8601 date without a time component (<code>YYYY-MM-DD</code>), this field marks when the breach originally occurred or was first observed in the wild. HIBP explicitly warns developers that <code>BreachDate</code> is not always accurate because breaches are frequently discovered and reported long after the original incident, advising users to treat the attribute as a guide only.</li>
+<li><strong>AddedDate</strong>: Formatted as an ISO 8601 datetime with precision to the second, this timestamp records when the breach dataset was ingested and published in HIBP. This is the field that governs <code>/latestBreach</code> queries and drives new-breach alerting.</li>
+<li><strong>ModifiedDate</strong>: Also an ISO 8601 datetime to the second, this field updates only when breach attributes or the underlying dataset change—for example, when additional records are identified and loaded. It is always equal to or greater than <code>AddedDate</code>, never earlier.</li>
 </ul>
-<p>Riley changed the store password in 2023. If the incident ended in March 2022, the later password falls outside that period. Riley still needs to check whether the old password is in use anywhere else, and to follow the store’s current instructions. If the store gives only an approximate date, Riley asks support about the affected period.</p>
+<p>Two companion fields add context when triaging an older entry. <code>PwnCount</code> reports the total number of email addresses loaded into HIBP, which is usually lower than media-reported figures due to deduplication or data integrity issues in the source dump. <code>IsVerified</code> indicates whether the breach is verified; an unverified entry (<code>false</code>) may not have been hacked from the indicated website, though HIBP still loads it when there is sufficient confidence that a significant portion of the data is legitimate.</p>
+<h3>Case Study: The 2013 Adobe Data Breach</h3>
+<p>Adobe's 2013 compromise illustrates how <strong>breach date vs disclosure date</strong> and ingestion timestamps diverge in practice. On October 3, 2013, Adobe's Brad Arkin published an "Important Customer Security Announcement" stating that the company's security team had very recently discovered sophisticated attacks involving illegal access to customer IDs, encrypted passwords, and product source code. In the same announcement, Adobe reported that attackers had removed information relating to 2.9 million customers, including names, encrypted credit or debit card numbers, expiration dates, and order details.</p>
+<p>In HIBP's Adobe breach record and API sample response, <code>BreachDate</code> is recorded as <code>2013-10-04</code> (October 4, 2013), while <code>AddedDate</code> is <code>2013-12-04T00:00:00Z</code> (December 4, 2013)—two full months after the incident and public announcement. The sample API response also shows a <code>ModifiedDate</code> of <code>2022-05-15T23:52:49Z</code>, demonstrating how a 2013 breach record can still be updated nearly nine years later. At 152,445,165 affected addresses (<code>PwnCount</code>)—153 million accounts in the breach description—the dataset exposed email addresses, usernames, poorly encrypted passwords (many quickly resolved back to plain text), and plain-text password hints that revealed substantial information about the passwords themselves.</p>
+<h2>Data Breach Notification Timeline: 72 Hours Starts at Awareness</h2>
+<p>Statutory reporting rules introduce another reason public disclosures lag behind the original intrusion. Under Article 33(1) of the General Data Protection Regulation (GDPR), a data controller must notify the competent supervisory authority without undue delay and, where feasible, no later than 72 hours after becoming aware of a personal data breach—unless the breach is unlikely to result in a risk to the rights and freedoms of natural persons.</p>
+<h3>Legal Reporting Clocks vs. Forensic Reality</h3>
+<p>The <strong>data breach notification timeline 72 hours</strong> requirement does not start when an attacker first gains entry to a network. It starts when the controller becomes aware of the personal data breach with reasonable certainty, whereas forensic investigations frequently trace initial attacker access back months or years earlier. Where a processor handles data on a controller's behalf, Article 33(2) requires the processor to notify the controller without undue delay after becoming aware of a breach.</p>
+<p>Even after that 72-hour clock begins, complete details rarely emerge all at once. If notification is not made within 72 hours, Article 33(1) requires the controller to accompany it with reasons for the delay. Article 33(4) further allows controllers to provide required details—such as the nature of the breach, approximate counts of affected data subjects and records, data protection officer contact information, likely consequences, and mitigation measures—in phases without undue further delay when everything cannot be supplied simultaneously.</p>
+<h3>Why an Old Data Breach Alert Is Still Dangerous</h3>
+<p>Treating a historical timestamp as harmless is a common mistake. An <strong>old data breach alert still dangerous</strong> to an account remains actionable if the user never rotated the exposed password or reused a close variation across banking, email, or shopping accounts. That risk persists even longer when plain-text password hints were leaked alongside weak encryption, as in the Adobe breach, or when immutable details such as Social Security numbers, dates of birth, or security questions were compromised. Both Adobe's 2013 advisory and HIBP's remediation guidance emphasize changing affected passwords on every site where they were used and enabling two-factor authentication wherever supported.</p>
 
-<h2>Read an alert in order</h2>
-<ol>
-  <li>Open the organisation's official notice independently of any link inside the alert message, or check a state regulator filing.</li>
-  <li>Identify the incident period, when the organisation discovered it, and whether the breach date is marked as approximate.</li>
-  <li>Record which information categories the notice says concern you (passwords, emails, phone numbers, government IDs, or payment fields).</li>
-  <li>Compare the breach name and incident date with earlier notices or your password-manager history before treating it as a second incident.</li>
-  <li>Write down the action you took, the date you rotated credentials, and when you will recheck it.</li>
-</ol>
+<h2>Step-by-Step Verification Workflow for an Old Breach Alert</h2>
+<p>When an alert lands in your inbox or SIEM, a structured triage sequence separates routine historical noise from active credential risk. Instead of guessing from the alert date alone, work through the record in four steps.</p>
+<h3>1. Query the Account and Fetch the Full Breach Model</h3>
+<p>Start by checking which incidents are tied to the address. An authenticated <code>GET /breachedAccount/{email address}</code> call returns only the breach names by default, cutting response size by roughly 98% compared to the full breach model. If privacy rules prohibit sending raw addresses to a third party, trim whitespace, lowercase the address, compute its SHA-1 hash, and query <code>GET /breachedAccount/range/{first 6 chars}</code> using k-anonymity; then match the returned suffixes locally and discard non-matching entries immediately.</p>
+<p>Next, pull the full metadata for each flagged breach with <code>GET /breach/{name}</code> using the stable <code>Name</code> attribute rather than <code>Title</code>, which can change over time. Inspect <strong>HIBP BreachDate vs AddedDate</strong> alongside <code>ModifiedDate</code> and <code>DisclosureUrl</code> to separate when the compromise happened from when it was indexed or updated. Check <code>DataClasses</code> to see exactly what was exposed—such as email addresses, usernames, passwords, or password hints—rather than assuming every breach carries credentials.</p>
+<h3>2. Separate Server Breaches from Stealer Logs and Domain Exposure</h3>
+<p>For organizational triage, verify domain ownership in the HIBP dashboard and run <code>GET /breachedDomain/{domain name}</code> to list every affected alias on your domain. If your team holds a Pro or higher subscription, follow up with <code>GET /stealerLogsByEmail/{email address}</code> on that verified domain. Stealer-log records indicate that an infostealer captured a user's website URL, email, and password directly from a device during login rather than from a compromised vendor server.</p>
+<h3>3. Screen Password Reuse Without Exposing Secrets</h3>
+<p>Neither the breach endpoints nor the stealer-log endpoints return raw passwords. To check whether a specific password is already circulating in public dumps, query the free Pwned Passwords range API (<code>GET https://api.pwnedpasswords.com/range/{first 5 SHA-1 chars}</code>) using the first five characters of the SHA-1 or NTLM hash. The endpoint returns matching hash suffixes and prevalence counts across all 1,048,576 prefixes without revealing the password itself.</p>
+<h2>Common Pitfalls and False-Positive Traps</h2>
+<p>Misreading API flags and HTTP responses can send an investigation down the wrong path or create false confidence.</p>
+<h3>Treating HTTP 404 as Proof of No Exposure</h3>
+<p>An HTTP 404 on an account or paste search returns an empty body whenever no <em>publicly disclosable</em> results exist. Because public account and hash-range searches exclude breaches flagged as <code>IsSensitive</code> or <code>IsRetired</code>—and omit accounts that have opted out—a 404 does not prove an email address has never appeared in a breach. Verified-domain searches can still surface sensitive breaches, and error bodies across endpoints can arrive as JSON, plain text, Cloudflare HTML, or empty payloads, so scripts should check both HTTP status codes and <code>Content-Type</code> headers before parsing.</p>
+<h3>Confusing Non-Breach Lists and Unverified Dumps with Direct Hacks</h3>
+<p>Several boolean flags in <code>BreachModel</code> alter how an analyst should interpret a hit:</p>
+<ul>
+<li><strong>IsSpamList</strong>: The dataset was compiled as a spam list and did not come from a security compromise of an online service.</li>
+<li><strong>IsMalware</strong>: The records originated from a malware campaign rather than a server intrusion.</li>
+<li><strong>IsVerified: false</strong>: By default, HIBP returns both verified and unverified breaches unless <code>?IncludeUnverified=false</code> is passed. An unverified entry may not have been hacked from the indicated website, even though enough legitimate data exists to warrant loading it.</li>
+<li><strong>IsFabricated</strong>: The dump is unlikely to have come from the named site and contains manufactured data, though it still includes real email addresses.</li>
+</ul>
+<p>Watch operational limits as well. Exceeding subscription rate limits triggers an HTTP 429 response with a <code>retry-after</code> header in whole seconds. Never call keyed endpoints from client-side browser code; CORS is only supported on non-authenticated APIs, so authenticated requests belong behind a server-side proxy.</p>
+<h2>Concrete Cleanup and Mitigation Actions</h2>
+<p>Knowing <strong>why did I get an alert for an old breach</strong> only helps if it drives the right remediation. Because an <strong>old data breach alert still dangerous</strong> to an account remains exploitable whenever credentials were never rotated, cleanup should match what <code>DataClasses</code> shows was lost.</p>
+<h3>End-User and Account-Level Remediation</h3>
+<p>For individual accounts, both HIBP's Adobe advisory and Adobe's own security notice lay out the core steps:</p>
+<ul>
+<li><strong>Rotate reused passwords everywhere</strong>: Change the affected password immediately on the breached service and on every other website where the same user ID and password were used.</li>
+<li><strong>Enable two-factor authentication (2FA)</strong>: Add 2FA wherever supported so an exposed password or password hint is not enough to sign in.</li>
+<li><strong>Act on financial notices</strong>: When payment card details or order records are involved, monitor bank communications and enroll in offered protections, such as the one-year complimentary credit monitoring Adobe provided to affected cardholders alongside notifying payment-processing banks.</li>
+</ul>
+<h3>Organizational and Compliance Follow-Through</h3>
+<p>For security and privacy teams evaluating <strong>breach date vs disclosure date</strong> under GDPR, remediation does not end at resetting credentials. Even when an incident falls outside or inside the <strong>data breach notification timeline 72 hours</strong> window, Article 33(5) requires the data controller to document every personal data breach—recording the facts of the incident, its effects, and the remedial actions taken—so the supervisory authority can verify compliance.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Does a new HIBP alert always mean a service was hacked this week?</h3>
+<p>No. Endpoints like <code>/latestBreach</code> track <code>AddedDate</code>—when a dataset was ingested into HIBP—rather than <code>BreachDate</code>, and significant lead time often separates an intrusion from the day the data surfaces in a public catalogue.</p>
+<h3>Why would a 2013 breach record show a <code>ModifiedDate</code> years later?</h3>
+<p><code>ModifiedDate</code> updates whenever breach attributes change or additional records from the incident are identified and loaded into HIBP. For example, the Adobe sample response lists a <code>BreachDate</code> of October 4, 2013, an <code>AddedDate</code> of December 4, 2013, and a <code>ModifiedDate</code> of May 15, 2022.</p>
+<h3>If a breach happened years ago, can I ignore the alert?</h3>
+<p>Only if you are certain the exposed credentials were never reused and have already been rotated. When passwords were weakly encrypted or paired with plain-text hints—or when stealer logs captured active logins—attackers can still exploit old records on unrotated accounts.</p>
 
-<h2>How MyRecon labels the record</h2>
-<p>In the <a href="/developers.html">public breach API</a>, <code>breach_date</code> describes the incident and <code>added_date</code> records when the catalogue added it. Our latest-record feed sorts by addition date. The <code>generated</code> value tells you when we published that JSON response.</p>
-<p>The <a href="https://haveibeenpwned.com/API/v3#BreachModel">Have I Been Pwned breach model</a> also distinguishes the date a record was last modified. Changes to a listing can reflect a correction or additional data about the same incident. Look for the original announcement to establish the disclosure date.</p>
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://haveibeenpwned.com/API/v3#BreachModel" rel="noopener noreferrer">Have I Been Pwned: HIBP API v3 Breach Model</a></li>
+  <li><a href="https://blog.adobe.com/en/publish/2013/10/03/important-customer-security-announcement" rel="noopener noreferrer">Adobe Security Blog: Important Customer Security Announcement (Adobe 2013)</a></li>
+  <li><a href="https://haveibeenpwned.com/Breach/Adobe" rel="noopener noreferrer">Have I Been Pwned: Have I Been Pwned: Adobe Breach Record</a></li>
+  <li><a href="https://gdpr-info.eu/art-33-gdpr/" rel="noopener noreferrer">GDPR-Info: GDPR Article 33 - Notification of a personal data breach</a></li>
+</ul>
 
-<h2>What to do when the incident is old</h2>
-<p>Start by <a href="/guides/read-a-breach-notification.html">verifying the notice</a> through the company’s official app or website. If you received only an alert from a catalogue, <a href="/guides/check-email-data-breach.html">check the email result</a> and ask which data the company can confirm for you. Check recent account activity separately if you see an unfamiliar login or password reset.</p>
-<p>A reused password still matters years later. Replace it everywhere you still use it and enable two-factor authentication. For a phone number, address or date of birth, review your account recovery options and be wary of requests from callers who know those details. Keep a dated note of what you confirmed and changed so the next alert is easier to assess.</p>
+<p>Check whether an email address appears in documented incidents with the <a href="/reverse-email-lookup.html">MyRecon reverse email lookup and breach checker</a>, or review your broader exposure in the <a href="/digital-footprint-checker.html">digital footprint checker</a>.</p>

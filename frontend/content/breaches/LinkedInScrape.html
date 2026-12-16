@@ -1,21 +1,7 @@
-<p>Have I Been Pwned describes this collection as scraped public profile data,
-not a breach of private LinkedIn data. That distinction matters when explaining
-how the records were obtained, even though their collection and circulation
-can still create privacy concerns.</p>
+<p>In the first half of 2021, public LinkedIn profile data was scraped at massive scale and circulated across cybercrime forums, rather than obtained through a breach of LinkedIn's private servers. In April 2021, a forum listing advertised 500 million scraped profiles; by June 2021, a second archive claiming 700 million profiles appeared online. After deduplicating and parsing the roughly 400 million records containing email data, Have I Been Pwned (HIBP) added the collection on October 2, 2021, recording 125,698,496 unique email addresses with a catalogue date of April 8, 2021. That catalogue date marks when the scraped dataset entered public circulation and does not establish when any individual profile first became public. Exposed fields included names, email addresses, job titles, education levels, genders, geographic locations, and linked social media profiles, with no passwords, private messages, or payment card numbers involved.</p>
 
-<p>The profile you made public was made public one reader at a time. That is a
-different thing from public data collected at scale and circulated. HIBP's
-record describes approximately 400 million records and 125 million unique
-email addresses; the two counts are not counts of individual people. Aggregated
-contact and employment details can help make phishing messages more targeted.</p>
+<p>Technically, the collection was assembled through automated scraping rather than unauthorized intrusion into Microsoft or LinkedIn databases. Automated bots queried publicly viewable LinkedIn profile pages and public-facing API resources at industrial scale, harvesting profile metadata and enriching or cross-referencing it with email addresses already circulating in external datasets. LinkedIn investigated both the April and June 2021 listings and confirmed in official updates that no private member account data had been breached from its internal systems, characterizing the compilations as aggregated public profile scraping combined with outside data.</p>
 
-<p>This is the same argument that runs through the
-<a href="/breaches/case-files/facebook-scrape-2021.html">2021 Facebook
-scrape</a> and the
-<a href="/breaches/case-files/clearview-ai-2020.html">Clearview AI case
-file</a>. Public and harmless are not the same word, and scale is what
-separates them.</p>
+<p>The motive behind the scraping and subsequent distribution was commercial resale followed by underground reputation building. In April 2021, an unnamed seller offered the 500-million-profile compilation for a four-figure sum. In June 2021, a seller using the handle TomLiner advertised the expanded 700-million-profile archive for roughly $5,000, publishing a 1-million-record sample to attract buyers interested in B2B spam, recruiter impersonation, and spear-phishing. By September 2021, the full 187 GB archive leaked free of charge via BitTorrent and file-sharing links, eliminating any paywall.</p>
 
-<p>The field list explains why this collection keeps reappearing in other compilations. Job titles, education levels and locations are exactly what a recruiter, a salesperson or an attacker wants when deciding who to approach and how. A file that ties those to an email address lets someone sort 125 million addresses by seniority, sector and city, which is the first step in picking a target for a fake job offer, an invoice fraud aimed at a finance team, or a message that pretends to come from a colleague.</p>
-<p>That use is the realistic risk for most people in it. The well-worn pattern after professional-network scrapes is a recruiter message for a role that matches your title a little too well, followed by a request to move the conversation to another app, open a document, or complete a "skills test" that installs something. Because the details in the approach are accurate, they read as research rather than as a warning sign.</p>
-<p>Unlike most entries in this archive, part of the fix is in your own hands, because the source was profile data you chose to publish. LinkedIn's privacy settings let you limit what is visible to people outside your network and to search engines. Narrowing that does nothing about copies already circulating, but it does reduce what the next scrape collects, and the next one is the one you can still influence.</p>
+<p>Following the disclosures, LinkedIn reiterated that scraping violates its Terms of Service, highlighted ongoing technical rate-limiting and anti-scraping defenses, and pointed to its litigation against unauthorized scrapers. Because the 187 GB torrent remains widely mirrored, the paired email-and-career dataset continues to fuel targeted job-offer lures and business email compromise campaigns years later.</p>

@@ -1,0 +1,105 @@
+<!--
+{
+  "title": "Email Header Analysis: Spot Spoofing Fast | MyRecon",
+  "headline": "Email header analysis: reading SPF, DKIM, DMARC, and spoofing clues",
+  "description": "Learn how to read raw SMTP Received hops, Authentication-Results headers, SPF/DKIM alignment, and DMARC policies to detect phishing and spoofing.",
+  "category": "Email security",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "email header analysis",
+    "email header analyzer",
+    "check email headers",
+    "Authentication-Results header",
+    "spf dkim dmarc spoofing",
+    "read smtp received headers"
+  ],
+  "faq": [
+    {
+      "question": "Why can an email pass SPF and DKIM yet still fail DMARC?",
+      "answer": "SPF checks the envelope MAIL FROM domain and DKIM checks the d= signing domain, and neither protocol requires those domains to match the visible From: header. DMARC requires Identifier Alignment, so if neither the passing SPF domain nor the passing DKIM d= domain matches (or shares an organizational domain with, in relaxed mode) the From: header, DMARC returns fail ."
+    },
+    {
+      "question": "Why does DMARC fail on mailing lists and forwarded emails?",
+      "answer": "Forwarding changes the sending IP address without rewriting the From: header, which breaks SPF unless the forwarder rewrites MAIL FROM . Mailing lists frequently alter the Subject header or append footer text, which breaks DKIM cryptographic hashes unless the list re-signs the modified message."
+    },
+    {
+      "question": "Can an attacker still spoof my domain if I publish p=none?",
+      "answer": "Yes. A p=none policy instructs receiving servers to take no delivery action on failing messages and only requests feedback reports; to ask receivers to filter or block unaligned spoofs, you must enforce p=quarantine or p=reject ."
+    }
+  ]
+}
+-->
+<p class="lead">Inspecting raw message headers turns a convincing phishing lure into verifiable delivery evidence because core SMTP (RFC 5321) places no restriction on the visible <code>From:</code> display name or header address. Effective <strong>email header analysis</strong> relies on reading two complementary structures in reverse chronological order—the <code>Received:</code> trace headers and the <code>Authentication-Results</code> summary—to separate genuine infrastructure handoffs from forged claims.</p>
+<h2>How to Read SMTP Received Headers and Trace the Delivery Path</h2>
+<p>When you <strong>read SMTP Received headers</strong>, you are reading a relay log backward from the bottom up. Each mail transfer agent (MTA) that handles a message prepends a new <code>Received:</code> header to the top of the header block, recording the connecting IP address, the <code>HELO</code> or <code>EHLO</code> hostname, and a UTC timestamp. Because servers stamp new lines at the top, the earliest hop sits near the bottom of the message, while your own receiving mail server sits at the very top.</p>
+<p>Attackers routinely exploit that layout by pre-injecting fabricated <code>Received:</code> lines at the bottom of a message before it ever touches the public mail system. If you start at the bottom and trust the first IP address you see, you are reading whatever story the sender wrote for you. Instead, trace upward from the trusted final recipient MX server—your own provider's inbound border—hop by hop until you cross out of your internal infrastructure. That boundary hop reveals the true external handoff IP.</p>
+<h3>Establishing the Trust Boundary in the Authentication-Results Header</h3>
+<p>Once you have located the external handoff, the <strong>Authentication-Results header</strong> (standardized in RFC 8601 in May 2019) provides a machine-readable summary of the checks your receiving border MTA performed on arrival. It was designed to consolidate outputs from multiple mechanisms—including SPF, DKIM, DMARC, SMTP AUTH, and reverse-DNS validation (<code>iprev</code>)—into one common location for downstream filters and Mail User Agents (MUAs) operating within the same Administrative Management Domain (ADMD) trust boundary.</p>
+<p>Just like <code>Received:</code> lines, <code>Authentication-Results</code> headers can be spoofed by a sender before delivery. An attacker can prepend a forged <code>Authentication-Results: dkim=pass</code> line—even copying the receiving domain's own service identifier (<code>authserv-id</code>)—hoping a non-compliant downstream filter will trust it. RFC 8601 requires compliant border MTAs to scrub incoming forged headers at the trust boundary, and notes that a legitimate <code>Authentication-Results</code> header should always appear above a <code>Received:</code> header added by a trusted internal MTA. When you <strong>check email headers</strong> in an <strong>email header analyzer</strong>, treat only the topmost <code>Authentication-Results</code> header stamped by your own receiving provider (such as <code>mx.google.com</code>) as authoritative, and ignore any <code>Authentication-Results</code> fields buried inside forwarded <code>message/rfc822</code> MIME attachments. Keep in mind as well that a <code>pass</code> result in this header only confirms that a technical check succeeded; as RFC 8601 warns, spam or mail from a compromised host can still validly pass authentication.</p>
+<h2>Checking SPF and DKIM: What Each Protocol Actually Proves</h2>
+<p>Understanding <strong>SPF, DKIM, DMARC spoofing</strong> starts with recognizing what the two underlying protocols actually test—and what they deliberately ignore.</p>
+<h3>SPF (RFC 7208): Envelope Authorization and Its Blind Spots</h3>
+<p>Published in April 2014, RFC 7208 defines the Sender Policy Framework (SPF) as a way for domain owners to declare in DNS which IP addresses are authorized to emit mail for their domain. An organization publishes a single <code>TXT</code> record starting with <code>v=spf1</code> (kept small enough to fit inside a 512-octet UDP DNS packet, ideally under 450 octets for the combined DNS message) listing permitted hosts and ending with a default qualifier such as <code>-all</code> (fail) or <code>~all</code> (softfail). Multiple <code>v=spf1</code> records on the same domain trigger a <code>permerror</code>.</p>
+<p>During an SMTP transaction, the receiving MTA evaluates <code>check_host()</code> against the connecting IP and two envelope-level identities: the <code>HELO</code>/<code>EHLO</code> domain and the <code>MAIL FROM</code> (Return-Path) domain. In header logs, this appears either in a legacy <code>Received-SPF:</code> header or under <code>smtp.mailfrom</code> and <code>smtp.helo</code> inside <code>Authentication-Results</code>.</p>
+<p>For investigators, SPF carries three major blind spots:</p>
+<ul>
+<li><strong>It ignores the visible </strong><strong>From:</strong><strong> header.</strong> SPF only checks the SMTP envelope (<code>MAIL FROM</code> and <code>HELO</code>), and RFC 7208 explicitly advises against checking other message headers against SPF records. An attacker can send mail with an authorized <code>MAIL FROM</code> on their own domain while displaying a completely different domain in the visible <code>From:</code> line.</li>
+<li><strong>It breaks on forwarding.</strong> Because SPF binds authorization to the connecting IP address, legitimate auto-forwarding through an intermediary server changes the sending IP and causes SPF to fail unless the forwarder rewrites the <code>MAIL FROM</code> address.</li>
+<li><strong>It is capped at 10 DNS lookups.</strong> RFC 7208 imposes a strict global limit of 10 DNS-querying terms (<code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code>, <code>exists</code>, and <code>redirect</code>) per evaluation; exceeding that limit forces a <code>permerror</code>, which can break legitimate mail streams with bloated records.</li>
+</ul>
+<h3>DKIM (RFC 6376): Cryptographic Integrity Without Author Alignment</h3>
+<p>DomainKeys Identified Mail (DKIM), specified in RFC 6376 in September 2011, takes a different approach: instead of checking IP addresses, it attaches a cryptographic signature (<code>DKIM-Signature</code>) to the message header. The verifier extracts the signing domain (<code>d=</code>) and selector (<code>s=</code>) from the signature and queries DNS for the public key at <code>&lt;selector&gt;._domainkey.&lt;domain&gt;</code>.</p>
+<p>When inspecting a <code>DKIM-Signature</code> header, several tags matter for forensic review:</p>
+<ul>
+<li><strong>d=</strong><strong> and </strong><strong>s=</strong> identify the Signing Domain Identifier (SDID) and the selector used to locate the public key. (An empty <code>p=</code> value in the DNS key record means the key has been revoked and must return <code>PERMFAIL</code>.)</li>
+<li><strong>a=</strong> specifies the signing algorithm, typically <code>rsa-sha256</code> (<code>rsa-sha1</code> was later obsoleted by RFC 8301, which RFC 8601 notes is why <code>header.a</code> is reportable in <code>Authentication-Results</code>).</li>
+<li><strong>c=</strong> sets header and body canonicalization (<code>simple</code> or <code>relaxed</code>) to tolerate minor whitespace or line-wrapping changes in transit, helping DKIM survive forwarding far better than SPF.</li>
+<li><strong>h=</strong> lists the signed header fields—evaluated from the bottom of the header block upward when duplicate headers like <code>Received</code> are signed—while <strong>bh=</strong> holds the body hash and <strong>b=</strong> holds the signature. Watch for the optional <code>l=</code> body-length tag: RFC 6376 warns that limiting the signed byte count (especially <code>l=0</code>) allows an attacker to append unverified content after the signed portion without breaking the signature.</li>
+</ul>
+<p>Even when DKIM returns <code>pass</code>, it does not prove the visible author is genuine. RFC 6376 explicitly separates the identity of the Signer (<code>d=</code>) from the purported author in the <code>From:</code> header. An attacker can register <code>evil.example</code>, publish a valid DKIM key, and send a message that passes DKIM while spoofing a trusted brand in <code>From:</code>. Closing that gap—and turning raw <code>pass</code> and <code>fail</code> signals into an actionable spoofing verdict—requires DMARC identifier alignment.</p>
+
+<h2>DMARC Alignment and Your Step-by-Step Verification Workflow</h2>
+<p>Domain-based Message Authentication, Reporting, and Conformance (DMARC), published in RFC 7489 in March 2015, ties SPF and DKIM to the address a recipient actually sees in their inbox. Domain owners publish a DMARC policy as a DNS <code>TXT</code> record at <code>_dmarc.&lt;domain&gt;</code>, beginning with the mandatory <code>v=DMARC1</code> tag. When a message arrives, the receiver extracts the domain from the <code>RFC 5322</code> <code>From:</code> header and checks whether at least one underlying protocol—SPF or DKIM—both passed and aligns with that <code>From:</code> domain.</p>
+<p>Alignment operates in either relaxed (<code>r</code>, the default) or strict (<code>s</code>) mode via the <code>adkim</code> and <code>aspf</code> tags. Under relaxed alignment, a subdomain or parent organizational domain (determined using a public suffix list such as the one maintained by the Mozilla Foundation) satisfies the check; under strict alignment, the <code>MAIL FROM</code> or DKIM <code>d=</code> domain must match the <code>From:</code> domain exactly. If neither mechanism passes in alignment, the receiver applies the domain owner's requested policy (<code>p=</code> for the domain, <code>sp=</code> for subdomains): <code>none</code> (monitor only), <code>quarantine</code> (treat as suspicious, such as routing to spam), or <code>reject</code> (block during the SMTP transaction).</p>
+<h3>A Four-Step Workflow to Check Email Headers</h3>
+<p>When you <strong>check email headers</strong> during an investigation, follow a fixed order so forged lines never mislead your triage:</p>
+<ul>
+<li><strong>Locate the authoritative </strong><strong>Authentication-Results</strong><strong> header.</strong> Start at the top of the message and find the <strong>Authentication-Results header</strong> stamped by your own receiving mail provider's <code>authserv-id</code>. Ignore any <code>Authentication-Results</code> fields sitting inside forwarded <code>message/rfc822</code> or <code>multipart/digest</code> attachments, because RFC 8601 treats anything outside your Administrative Management Domain (ADMD) trust boundary as untrusted.</li>
+<li><strong>Read SMTP Received headers from the top down.</strong> Trace <code>Received:</code> hops downward from your border MTA until you hit the first external relay. Record that connecting IP and <code>HELO</code>/<code>EHLO</code> string as the true handoff point.</li>
+<li><strong>Inspect SPF and DKIM tags.</strong> In <code>Authentication-Results</code>, verify <code>smtp.mailfrom</code> for SPF and <code>header.d</code>, <code>header.s</code>, and <code>header.a</code> for DKIM. Check that <code>header.a</code> uses <code>rsa-sha256</code> rather than the obsoleted <code>rsa-sha1</code>, and inspect <code>DKIM-Signature</code> to confirm <code>h=</code> signs <code>From</code> (and ideally <code>Subject</code> and <code>Reply-To</code>) without an <code>l=</code> body-length limit.</li>
+<li><strong>Verify DMARC alignment and human-facing clues.</strong> Confirm that <code>dmarc=pass</code> is backed by an aligned SPF or DKIM identity matching the <code>From:</code> organizational domain. Then run the raw message through a local <strong>email header analyzer</strong> to spot <code>Return-Path</code> or <code>Reply-To</code> mismatches and Punycode (<code>A-label</code>) lookalike domains.</li>
+</ul>
+<h2>Common Pitfalls and False-Positive Traps in Email Header Analysis</h2>
+<p>Even experienced analysts misread <strong>SPF, DKIM, DMARC spoofing</strong> signals when they treat a <code>pass</code> as proof of legitimacy or a <code>fail</code> as proof of malice.</p>
+<h3>Display-Name Spoofing and Cousin Domains</h3>
+<p>DMARC only stops exact-domain spoofing. RFC 7489 explicitly notes that visually similar "cousin domains" and <code>From:</code> display-name attacks—where an attacker puts a trusted executive or brand in the human-readable display name while sending from an unrelated address—fall outside DMARC's scope. An attacker can register a lookalike domain, publish valid SPF, DKIM, and DMARC records, and earn a clean <code>dmarc=pass</code>.</p>
+<h3>Passing Authentication From Compromised or Abused Infrastructure</h3>
+<p>RFC 8601 warns that a <code>pass</code> in <code>Authentication-Results</code> does not make a message trustworthy: spam or phishing sent from a compromised internal host or an abused mail provider will still pass authentication. RFC 6376 highlights a related trap—DKIM replay attacks—where a spammer sends a message through a well-known provider's MTA to obtain a valid signature and then resends that signed message to thousands of victims. Also avoid treating <code>iprev=pass</code> (reverse-DNS/forward-DNS agreement) as an authentication signal; RFC 8601 explicitly advises against relying on reverse DNS for security.</p>
+<h3>Forwarding, Mailing Lists, and Header Reordering</h3>
+<p>Legitimate mail paths frequently break authentication. Auto-forwarders alter the connecting IP address, causing SPF to fail unless the forwarder rewrites <code>MAIL FROM</code>. Mailing lists often modify <code>Subject</code> lines or append unsubscribe footers, breaking DKIM signatures unless the list validates and re-signs the message after modifying it. Intermediate MTAs can also reorder header fields, which breaks DKIM signatures if the signer included multiple instances of headers like <code>Received</code> or existing <code>DKIM-Signature</code> fields. Because of these breaks, RFC 7489's aggregate reporting schema defines override reasons such as <code>forwarded</code>, <code>mailing_list</code>, and <code>trusted_forwarder</code> for receivers that intentionally bypass <code>p=reject</code>.</p>
+<h2>Concrete Cleanup and Mitigation Actions</h2>
+<p>Good <strong>email header analysis</strong> should feed directly into stronger DNS and border-MTA hygiene:</p>
+<ul>
+<li><strong>Roll out DMARC in stages.</strong> Deploy and test SPF and DKIM first. Publish <code>_dmarc</code> with <code>p=none</code> and a <code>rua=</code> address to collect daily GZIP-compressed XML aggregate reports (aligned to 00:00 UTC boundaries). Once reports confirm every legitimate mail stream passes in alignment, step up to <code>p=quarantine</code> or <code>p=reject</code>, using <code>pct=</code> if you need a gradual rollout. If reports go to a third-party domain, ensure that domain publishes <code>&lt;your-domain&gt;._report._dmarc.&lt;report-domain&gt;</code> with <code>v=DMARC1</code>.</li>
+<li><strong>Trim and harden SPF records.</strong> Keep evaluations within RFC 7208's 10-DNS-lookup cap and 2-void-lookup limit, replace the deprecated <code>ptr</code> mechanism and <code>%p</code> macro, prefer <code>ip4</code>/<code>ip6</code> or consolidated <code>a</code> records over expensive <code>mx</code> lookups, and publish <code>v=spf1 -all</code> on domains that never send mail.</li>
+<li><strong>Tighten DKIM signing.</strong> Use <code>rsa-sha256</code> with at least 1024-bit keys (keeping DNS responses within 512-byte UDP packet limits when avoiding oversized keys). Sign <code>From</code>, <code>Subject</code>, <code>Reply-To</code>, <code>Date</code>, <code>To</code>, and <code>Cc</code> in <code>h=</code>, omit <code>l=</code> (never use <code>l=0</code>), and exclude mutable headers like <code>Received</code> and <code>Return-Path</code>.</li>
+<li><strong>Scrub forged headers and secure DNS.</strong> Configure border MTAs to strip incoming <code>Authentication-Results</code> headers claiming your <code>authserv-id</code>, keep trusted internal MTA lists current, deploy DNSSEC alongside SPF, DKIM, and DMARC, and restrict <code>ruf=</code> failure reports to encrypted transport since they can contain message content.</li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>Why can an email pass SPF and DKIM yet still fail DMARC?</h3>
+<p>SPF checks the envelope <code>MAIL FROM</code> domain and DKIM checks the <code>d=</code> signing domain, and neither protocol requires those domains to match the visible <code>From:</code> header. DMARC requires Identifier Alignment, so if neither the passing SPF domain nor the passing DKIM <code>d=</code> domain matches (or shares an organizational domain with, in relaxed mode) the <code>From:</code> header, DMARC returns <code>fail</code>.</p>
+<h3>Why does DMARC fail on mailing lists and forwarded emails?</h3>
+<p>Forwarding changes the sending IP address without rewriting the <code>From:</code> header, which breaks SPF unless the forwarder rewrites <code>MAIL FROM</code>. Mailing lists frequently alter the <code>Subject</code> header or append footer text, which breaks DKIM cryptographic hashes unless the list re-signs the modified message.</p>
+<h3>Can an attacker still spoof my domain if I publish p=none?</h3>
+<p>Yes. A <code>p=none</code> policy instructs receiving servers to take no delivery action on failing messages and only requests feedback reports; to ask receivers to filter or block unaligned spoofs, you must enforce <code>p=quarantine</code> or <code>p=reject</code>.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc7208" rel="noopener noreferrer">IETF: RFC 7208: Sender Policy Framework (SPF)</a></li>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc6376" rel="noopener noreferrer">IETF: RFC 6376: DomainKeys Identified Mail (DKIM) Signatures</a></li>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc7489" rel="noopener noreferrer">IETF: RFC 7489: DMARC Specification</a></li>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc8601" rel="noopener noreferrer">IETF: RFC 8601: Message Header Field for Indicating Message Authentication Status</a></li>
+</ul>
+
+<p>Check whether an email address appears in documented incidents with the <a href="/reverse-email-lookup.html">MyRecon reverse email lookup and breach checker</a>, or review your broader exposure in the <a href="/digital-footprint-checker.html">digital footprint checker</a>.</p>

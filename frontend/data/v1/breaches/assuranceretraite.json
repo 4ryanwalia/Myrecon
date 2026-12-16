@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -54,13 +54,15 @@
         "The reported exposed data includes Dates of birth, Email addresses, Family members' names, Government issued IDs, Income levels, Marital statuses, Names, Phone numbers, Physical addresses."
       ],
       "editorial": [
-        "The people in this set were assistance beneficiaries of France's national pension fund, and the record makes their circumstances plain: income levels and marital statuses sit alongside names, addresses, phone numbers and French social security numbers (NIR). It is hard to design a better list for fraud aimed at vulnerable people.",
-        "The field that stands out is the contact details of relatives or other nominated contacts. That turns one person's record into a small family tree, and it enables the scam where a caller claims to be from the pension fund, already knows the beneficiary's details, and asks a son or daughter to help \"update the file\" or pay a fee to keep the benefit.",
-        "The cause, a compromised partner account, is also typical. Large public bodies increasingly share data with service partners, and the partner is often the weaker link. If you or a relative receive support from l'Assurance retraite, treat any call asking for bank details or a fee as fraud. Hang up and call back on the number from an official letter you already have.",
-        "The dates add a further warning. The breach occurred in September 2024 and HIBP added the data in October 2026, two years later, and the record counts about 370,000 affected beneficiaries but only 70,000 unique email addresses.",
-        "Many of the people in the dataset are older and may not use email at all, which means the follow-up fraud is more likely to arrive by phone or post than by phishing link, and the HIBP count understates how many households are exposed.",
-        "A French social security number cannot be changed, and combined with a date of birth and address it supports attempts to open accounts or claim benefits in someone else's name. Relatives who help an older parent manage their paperwork are in a good position to watch for this: unexpected letters from banks, mobile providers or benefits offices are the early sign.",
-        "The guide to spotting phishing covers the email side; for phone and post, the rule is the same as above: hang up, and call back on a number you already hold."
+        "What happened: In September 2024, France's national private-sector pension fund, L'Assurance retraite (administered by Cnav, lassuranceretraite.fr), disclosed a breach affecting roughly 370,000 social-assistance beneficiaries. The intrusion hit the Portail Partenaires de l'Action sociale (PPAS), an online portal used by external home-help and social-action providers.",
+        "While Cnav's 13 September 2024 press release stated that exposed records largely consisted of historical data (including deceased beneficiaries) limited to postal addresses, French social security numbers (NIR), and approximate incomes with no banking details touched, Have I Been Pwned (HIBP) verified a far broader dataset when it indexed the leak on 20 October 2026 (recording a breach date of 1 September 2024).",
+        "HIBP counted 70,372 unique email addresses alongside nine data classes: dates of birth, email addresses, family members' names (and nominated contact details), government-issued IDs (NIR), income levels, marital statuses, names, phone numbers, and physical addresses. Many older beneficiaries lacked email addresses, explaining why the total affected headcount (370,000) exceeded unique email addresses.",
+        "How it happened (technical root cause): Cnav attributed the breach to the takeover of user accounts belonging to external social-action partner organizations on the PPAS portal. Intruders used legitimate partner credentials to access beneficiary dossiers without exploiting a disclosed software zero-day.",
+        "However, Cnav did not disclose how many partner accounts were compromised, how long the unauthorized access persisted, or whether those logins were stolen via phishing, password reuse, or infostealer malware.",
+        "Why it happened (motive and threat actor context): On 13 September 2024, MoneyVox (citing AFP) and Presse-citron reported that the stolen database had been listed for sale on BreachForums by the same seller account simultaneously marketing stolen customer databases from French retailers Boulanger, Cultura, and Truffaut.",
+        "The motive was financial profit through underground data brokering, supplying scammers with high-trust records of elderly citizens and their relatives. What happened next (timeline and remediation): Upon discovery, Cnav took the PPAS portal offline for maintenance, notified France's data protection regulator (CNIL), filed a criminal complaint, and began alerting impacted individuals.",
+        "Underground circulation continued for two years before HIBP cataloged the 70,372 emails in October 2026, while L'Assurance retraite published ongoing 2026 warnings regarding SMS and email scams requesting bank details.",
+        "Because only 70,372 unique email addresses appeared across roughly 370,000 affected beneficiaries, many older pensioners without email accounts face elevated phone and postal impersonation risks, particularly given the inclusion of nominated relatives' contact details and permanent NIR identifiers. Official guidance directs recipients to verify any pension contact directly via 39 60 or lassuranceretraite.fr and report phishing to abuse@cnav.fr or 33700.fr."
       ]
     },
     "check_targets": [

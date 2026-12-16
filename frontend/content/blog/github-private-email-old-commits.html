@@ -5,51 +5,104 @@
   "description": "GitHub email privacy affects new activity. Check your own Git history for old author and committer addresses and set up a no-reply address for future commits.",
   "category": "Privacy",
   "datePublished": "2026-11-30",
-  "dateModified": "2026-12-10"
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "hide email in old GitHub commits",
+    "GitHub private email old git commits",
+    "GitHub noreply commit email address",
+    "check git log for exposed email",
+    "git-filter-repo remove email from history"
+  ],
+  "faq": [
+    {
+      "question": "Can GitHub Support delete my exposed email from old commits for me?",
+      "answer": "No, GitHub Support does not run history rewrites on your behalf and will not remove non-sensitive data. Support only assists with clearing cached commit views after you have already rewritten history with git-filter-repo and force-pushed, and only when the risk cannot be mitigated by rotating credentials."
+    },
+    {
+      "question": "Why did git log still show my personal email after I added a.mailmap file?",
+      "answer": "A .mailmap file only remaps names and addresses for display tools that honor it, such as %aE and %cE in git log . Raw commit headers queried with %ae , %ce , or --format=raw continue reading the original email stored inside each commit object."
+    },
+    {
+      "question": "Will collaborators lose their work if I use git-filter-repo to remove email from history?",
+      "answer": "They risk losing work or accidentally re-pushing the exposed email if they keep working on old branches or run git pull and git push . Have every collaborator discard and re-clone the repository—or carefully rebase, never merge, their unmerged branches onto the rewritten history."
+    }
+  ]
 }
 -->
-<p class="lead">Turning on <em>Keep my email addresses private</em> on GitHub won't remove an email stored in an old commit. GitHub uses a no-reply address for new commits you make through its website with that setting enabled. For new commits from your terminal, set the address in Git too.</p>
+<p class="lead">Toggling <strong>Keep my email addresses private</strong> in your GitHub settings will not hide email in old GitHub commits, because that setting only masks future web-based operations such as browser file edits, pull request merges, and squash commits. Every Git commit you have already pushed is a cryptographically hashed object with immutable author and committer headers baked into its metadata, meaning past exposure remains publicly readable until you actively audit and rewrite your repository history.</p>
+<h2>Why GitHub Private Email Leaves Old Git Commits Exposed</h2>
+<p>Most developers assume a platform privacy switch works retroactively, but GitHub's email privacy setting only governs actions initiated inside the GitHub web interface. When you enable <strong>Keep my email addresses private</strong> under <strong>Settings</strong> &gt; <strong>Emails</strong>, GitHub locks the commit author email on web-based operations—creating, editing, or deleting files in the browser, or merging a pull request—to a no-reply address by default.</p>
+<p>Command-line Git operates independently of those web preferences. When you run a commit in your terminal, Git stamps the commit object with the local <code>user.name</code> and <code>user.email</code> configured on your machine, embedding both author (<code>%an</code>, <code>%ae</code>) and committer (<code>%cn</code>, <code>%ce</code>) headers directly into the object. Because Git derives each commit's cryptographic hash from its contents and metadata, those email fields are frozen the moment the commit is created. Updating your email configuration later only changes future commits; any commits authored beforehand retain the previous address.</p>
+<p>For cybersecurity practitioners and OSINT investigators, this creates a sharp visibility gap. GitHub's web UI hides email addresses on user profile pages even when raw commit metadata exposes them publicly, leaving <strong>GitHub private email old git commits</strong> records open to anyone who clones the repository or inspects the commit headers.</p>
+<h2>Securing Future Commits With a GitHub Noreply Commit Email Address</h2>
+<p>Before attempting to <strong>hide email in old GitHub commits</strong>, lock down your local workflow so new commits do not reintroduce the same address.</p>
+<h3>Configuring Your Local Git Client</h3>
+<p>Open your GitHub <strong>Settings</strong> &gt; <strong>Emails</strong> page and copy your assigned <strong>GitHub noreply commit email address</strong>, which uses the format <code>ID+username@users.noreply.github.com</code>. Set it as your default across every repository on your workstation:</p>
+<p><code>git config --global user.email "ID+username@users.noreply.github.com" </code></p>
+<p>Confirm that the setting took effect by running <code>git config --global user.email</code>. If you need to isolate a single project—such as separating personal contributions from a corporate machine—navigate into that repository's directory and run <code>git config user.email "YOUR_EMAIL"</code> instead, which overrides your global configuration for that one repository without affecting others. Make sure the commit email you use is associated with your GitHub account so future commits still attribute properly to your profile and contributions graph.</p>
+<h3>Enabling Command-Line Push Protection</h3>
+<p>Local Git configuration is easy to overlook when you spin up a new container, switch laptops, or clone a repository onto a fresh build server. To add a server-side guardrail, go to <strong>Settings</strong> &gt; <strong>Emails</strong> on GitHub and select <strong>Block command line pushes that expose my email</strong>.</p>
+<p>With that option enabled, GitHub checks the most recent commit every time you push from the command line. If the author email on that commit matches a private email address on your GitHub account, GitHub rejects the push and warns you before the commit lands on the remote. Keep that scope in mind: because the check inspects the most recent commit on push, it prevents fresh leaks at the gate rather than scrubbing older commits already sitting in a branch.</p>
+<h2 id="check-your-own-commits">How to Check Git Log for Exposed Email Addresses</h2>
+<p>Once your future commits are protected, audit your repositories to see whether an address is actually exposed and which commits carry it.</p>
+<h3>Auditing Local History With git log</h3>
+<p>Default <code>git log</code> output highlights the author line, which can mask discrepancies between who wrote a change and who committed it. To <strong>check git log for exposed email</strong> values across both metadata headers, run:</p>
+<p><code>git log --format='%H %ae %ce' </code></p>
+<p>That format string outputs each commit's full hash (<code>%H</code>), raw author email (<code>%ae</code>), and raw committer email (<code>%ce</code>). If a repository includes a <code>.mailmap</code> file to rewrite contributor identities for display, <code>%ae</code> and <code>%ce</code> still report the underlying addresses stored in the commit objects, whereas <code>%aE</code> and <code>%cE</code> apply <code>.mailmap</code> rules. Passing <code>--format=raw</code> also prints the complete commit object exactly as stored.</p>
+<h3>Checking What Public Viewers Can See on GitHub</h3>
+<p>You do not need a special API token to see what an outsider can harvest from a public repository. Anyone can query GitHub's commit search or append <code>.patch</code> to a public commit URL to inspect the raw email headers directly—even when the developer's GitHub profile page hides their email address from view.</p>
+<h2>Why Rewriting History Requires git-filter-repo</h2>
+<p>Once you confirm an exposure, your remediation path depends on where the commit sits in the branch. If the exposed address is only in your latest, unpushed commit, <code>git commit --amend --reset-author</code> updates that single commit's author metadata locally without disturbing earlier history.</p>
+<p>When the address is buried in older commits that have already been pushed, amending the tip will not reach it. Using <strong>git-filter-repo remove email from history</strong> workflows rewrites the affected commit objects across the repository and force-pushes the altered history (<code>git push --force</code>) to GitHub. Because Git's cryptographic commit hashes are built to prevent silent tampering, altering past commits changes every subsequent commit SHA and introduces real operational side effects—broken pull request diffs, stripped commit signatures, and persistent copies in existing forks or caches—that you must weigh before rewriting history.</p>
 
-<h2 id="what-changes">Which GitHub email setting affects which commits?</h2>
-<div class="editorial-table-wrap" tabindex="0" role="region" aria-label="GitHub and Git email settings compared">
-  <table>
-    <caption>Where to change the address you use going forward</caption>
-    <thead><tr><th scope="col">Where you commit</th><th scope="col">What controls the email address</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">GitHub website</th><td>Enable email address privacy in <strong>Settings → Emails</strong>. GitHub uses its no-reply address for new commits you author in the web interface.</td></tr>
-      <tr><th scope="row">Terminal or a local Git client</th><td>Set your commit address in Git. A repository-specific <code>user.email</code> overrides your global setting for that project.</td></tr>
-      <tr><th scope="row">A commit already exists</th><td>The author and committer addresses already recorded in the commit remain in that commit. Check the repository history separately.</td></tr>
-    </tbody>
-  </table>
-</div>
-<p>GitHub documents both settings in <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address">Setting your commit email address</a>.</p>
+<h2>Step-by-Step Workflow to Hide Email in Old GitHub Commits</h2>
+<p>When you decide to <strong>hide email in old GitHub commits</strong>, GitHub Docs recommends rewriting history only for data that cannot be revoked or rotated—such as personal data—and following a four-part sequence: rewrite locally, update GitHub, coordinate with collaborators, and lock down future commits.</p>
+<h3>Preparing a Clean Clone and Running the Rewrite</h3>
+<p>Start by installing <code>git-filter-repo</code> version 2.47 or newer, which is required for the <code>--sensitive-data-removal</code> flag (for example, via <code>brew install git-filter-repo</code>). Clone a fresh copy of the repository to your local machine and change into its working directory:</p>
+<p><code>git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY cd YOUR-REPOSITORY </code></p>
+<p>Before running a <strong>git-filter-repo remove email from history</strong> pass, merge or close any open pull requests so reviewers do not lose comments or hit invalidated diffs when commit hashes change. To scrub exposed strings across non-binary files, GitHub Docs documents using <code>--replace-text</code> with a mapping file:</p>
+<p><code>git-filter-repo --sensitive-data-removal --replace-text../replacements.txt </code></p>
+<p>Watch the terminal output closely and record any <code>NOTE: First Changed Commit(s)</code> line, as well as any <code>NOTE: There were LFS Objects Orphaned by this rewrite</code> warning.</p>
+<h3>Auditing Affected Pull Requests and Force-Pushing</h3>
+<p>Before touching the remote repository, check how many pull requests will be disrupted by inspecting <code>.git/filter-repo/changed-refs</code>:</p>
+<p><code>grep -c '^refs/pull/.*/head$'.git/filter-repo/changed-refs grep '^refs/pull/.*/head$'.git/filter-repo/changed-refs </code></p>
+<p>If more pull requests are affected than you expected, you can delete this local clone with no effect on GitHub and either adjust your rewrite or stop. Once you are ready to make the change permanent, force-push all branches, tags, and refs:</p>
+<p><code>git push --force --mirror origin </code></p>
+<p>Expect <code>git push</code> to reject refs starting with <code>refs/pull/</code>, because GitHub marks those read-only. If any other branches fail to update, temporarily disable branch protections on those branches and re-run the push until only <code>refs/pull/</code> fails.</p>
+<h2>Verification Workflows and Common Traps</h2>
+<p>Rewriting history is easy to misread if you rely on default Git views. A proper post-cleanup audit checks raw commit objects and accounts for how Git and GitHub handle rewritten refs.</p>
+<h3>How to Check Git Log for Exposed Email After Cleanup</h3>
+<p>Run <code>git log --format='%H %ae %ce'</code> across your rewritten branches to verify that both author (<code>%ae</code>) and committer (<code>%ce</code>) headers reflect your <strong>GitHub noreply commit email address</strong>. Passing <code>--format=raw</code> displays the full commit object exactly as Git stores it, including full hashes and true parent commits without history simplification.</p>
+<p>If you also use signed commits, check signature status with <code>git log --format='%H %G?'</code>. Because commit signatures depend on commit hashes, <code>git-filter-repo</code> strips commit and tag signatures—even on commits that predate the rewrite—unless you carefully scope the run with <code>--refs</code>.</p>
+<h3>False Positives and Operational Pitfalls</h3>
+<p>Several common traps can give you false confidence or undo your cleanup:</p>
+<ul>
+<li><strong>Relying on </strong><strong>.mailmap</strong><strong> for privacy:</strong> Format placeholders <code>%aE</code> and <code>%cE</code> apply <code>.mailmap</code> rules for display, whereas <code>%ae</code> and <code>%ce</code> read the raw addresses baked into the commit object. A <code>.mailmap</code> file does not scrub an exposed address from Git history.</li>
+<li><strong>Misreading push protection:</strong> Enabling <strong>Block command line pushes that expose my email</strong> in GitHub Settings checks only the most recent commit on each push, so it stops new leaks rather than catching <strong>GitHub private email old git commits</strong> records already in a branch.</li>
+<li><strong>Collaborator recontamination:</strong> If a teammate still has a pre-rewrite clone and runs <code>git pull</code> followed by <code>git push</code>, they will reintroduce the old commits and the exposed email into the central repository.</li>
+<li><strong>Signaling the removal:</strong> Because Git's commit hashes detect history changes, anyone holding an older clone will notice the divergence and can compare their local copy against the remote to locate the exact data you removed.</li>
+</ul>
+<h2>Post-Rewrite Mitigation and Long-Term Safeguards</h2>
+<p>Force-pushing removes the old refs from your main branches, but commits remain reachable by their original SHA in GitHub cached views, pull request references, and existing forks or clones.</p>
+<h3>Handling Cached Views, Forks, and Collaborator Clones</h3>
+<p>To clear cached commits on GitHub when an exposure cannot be mitigated by rotating credentials, open a ticket through the GitHub Support portal with your repository name (<code>OWNER/REPO</code>), the count of affected pull requests, the <code>First Changed Commit(s)</code> output, and any orphaned LFS object details—without pasting the sensitive values themselves. Note that GitHub Support will not remove non-sensitive data and only assists when credential rotation cannot reduce the risk.</p>
+<p>For copies outside your repository, GitHub cannot remove data from other users' clones or provide contact details for fork owners. You must ask fork owners directly to scrub or delete their forks, and instruct teammates to discard their clones or rebase—never merge—any local branches built on the old history.</p>
+<h3>Locking Down Your Workflow Going Forward</h3>
+<p>Where an exposed personal or corporate address may persist in public mirrors, pair repository cleanup with heightened phishing vigilance and rotated commit signing keys. To prevent future leaks at the keyboard, keep your <strong>GitHub noreply commit email address</strong> configured in <code>user.email</code>, leave push protection enabled, install pre-commit hooks such as <code>git-secrets</code> or <code>gitleaks</code>, and replace catch-all commands like <code>git add.</code> and <code>git commit -a</code> with <code>git add --interactive</code> and <code>git diff --cached</code> before committing.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can GitHub Support delete my exposed email from old commits for me?</h3>
+<p>No, GitHub Support does not run history rewrites on your behalf and will not remove non-sensitive data. Support only assists with clearing cached commit views after you have already rewritten history with <code>git-filter-repo</code> and force-pushed, and only when the risk cannot be mitigated by rotating credentials.</p>
+<h3>Why did git log still show my personal email after I added a.mailmap file?</h3>
+<p>A <code>.mailmap</code> file only remaps names and addresses for display tools that honor it, such as <code>%aE</code> and <code>%cE</code> in <code>git log</code>. Raw commit headers queried with <code>%ae</code>, <code>%ce</code>, or <code>--format=raw</code> continue reading the original email stored inside each commit object.</p>
+<h3>Will collaborators lose their work if I use git-filter-repo to remove email from history?</h3>
+<p>They risk losing work or accidentally re-pushing the exposed email if they keep working on old branches or run <code>git pull</code> and <code>git push</code>. Have every collaborator discard and re-clone the repository—or carefully rebase, never merge, their unmerged branches onto the rewritten history.</p>
 
-<h2 id="check-your-own-commits">How can I check my own repository for an old email address?</h2>
-<p>In your local checkout, review the ten most recent commits reachable from the current branch. Each line shows the shortened commit ID, author email, then committer email. Check both fields on commits you made or committed yourself. The output stays in your terminal. Keep it private if it includes an address you want to protect.</p>
-<pre><code>git log -n 10 --format='%h | %ae | %ce'</code></pre>
-<p>Ten commits are a starting point. To review older history or other branches you have locally, remove <code>-n 10</code> and add <code>--all</code>. This covers local references, including remote branches already fetched into your checkout. It cannot tell you what copies another person has retained. See <a href="https://git-scm.com/docs/pretty-formats">Git's format reference</a> for <code>%ae</code> and <code>%ce</code>.</p>
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address" rel="noopener noreferrer">GitHub Docs: Setting your commit email address - GitHub Docs</a></li>
+  <li><a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address" rel="noopener noreferrer">GitHub Docs: Blocking command line pushes that expose your personal email address</a></li>
+  <li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" rel="noopener noreferrer">GitHub Docs: Removing sensitive data from a repository - GitHub Docs</a></li>
+  <li><a href="https://git-scm.com/docs/pretty-formats" rel="noopener noreferrer">Git SCM: Git Documentation: Pretty Formats</a></li>
+</ul>
 
-<h2 id="use-a-github-noreply-address">How do I use a GitHub no-reply address from my terminal?</h2>
-<ol>
-  <li>In <strong>Settings → Emails</strong>, copy the no-reply address GitHub shows for your account. GitHub explains the formats in its <a href="https://docs.github.com/en/account-and-profile/reference/email-addresses-reference">email address reference</a>.</li>
-  <li>In the project directory, replace <code>YOUR_GITHUB_NOREPLY_ADDRESS</code> with the value you copied. This sets the address for that clone.</li>
-</ol>
-<pre><code>git config --local user.email "YOUR_GITHUB_NOREPLY_ADDRESS"
-git config --get user.email</code></pre>
-<p>After making your next commit, check its author and committer email with <code>git show -s --format='%ae | %ce' HEAD</code> before pushing. If you work in multiple clones, check each one that matters.</p>
-<p>GitHub's optional <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address">private email push block</a> checks the author email on the most recent commit during a command-line push. Keep the history review separate if your push contains older commits.</p>
-
-<h2 id="local-example">A two-commit example you can check</h2>
-<p>On 30 November 2026, we made two empty commits in a local repository with no remote. We changed <code>user.email</code> between commits, then read back both fields. The test addresses are placeholders.</p>
-<pre><code>Second example | new-address@example.invalid | new-address@example.invalid
-Original example | old-address@example.invalid | old-address@example.invalid</code></pre>
-<p>The new setting appeared on the second commit. The first still held the old address in both fields. GitHub's privacy setting governs its own web commits. This local exercise illustrates why changing Git configuration alone leaves old commits intact.</p>
-
-<h2 id="what-others-can-see">How to see the address a stranger sees on your commits</h2>
-<p>Anyone can read the email recorded in a public commit without signing in. Open the commit on GitHub and add <code>.patch</code> to the end of its address: the plain-text patch starts with a <code>From:</code> line showing the author name and email. Try it on one of your own older commits to see exactly what is visible.</p>
-<p>To find every public commit that used an address, GitHub's commit search accepts an <code>author-email:</code> qualifier, for example <code>author-email:you@example.com</code>, and a matching <code>committer-email:</code> qualifier. Searching for the address as text inside files is a separate check, and GitHub's code search across all public repositories needs you to be signed in.</p>
-<p>When you copy your no-reply address, note which form it takes. Accounts created after 18 July 2017 get an address made of an ID number and the username, ending in <code>@users.noreply.github.com</code>; older accounts may have one with the username alone. See <a href="https://docs.github.com/en/search-github/searching-on-github/searching-commits">searching commits</a> and the <a href="https://docs.github.com/en/account-and-profile/reference/email-addresses-reference">email address reference</a>, both checked on 10 December 2026.</p>
-
-<h2 id="if-your-email-is-already-public">What if my email is already in public Git history?</h2>
-<p>Set the address you want to use for future commits first. If old public commits still matter, discuss the specific repository and commit IDs with its maintainers before any history rewrite. Rewriting history changes commit IDs and can affect pull requests, branches, forks, and collaborators' clones. A rewrite also leaves copies that other people already downloaded. GitHub explains these effects in <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">its guidance on sensitive data in repositories</a>.</p>
-<p>Your profile bio, README and contact fields can expose a separate copy of the address. Review them in a signed-out window. If you also want to hide activity counts, see <a href="/find/github-profile#can-people-see-my-private-github-contributions">what visitors can see of your GitHub contributions</a>. For a broader audit, use the <a href="/digital-footprint-checker.html">digital footprint checker</a>.</p>
+<p>Check whether an email address appears in documented incidents with the <a href="/reverse-email-lookup.html">MyRecon reverse email lookup and breach checker</a>, or review your broader exposure in the <a href="/digital-footprint-checker.html">digital footprint checker</a>.</p>

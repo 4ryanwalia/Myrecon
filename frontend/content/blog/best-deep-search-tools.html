@@ -5,156 +5,190 @@
   "description": "Ten free deep search tools for finding public information about a person, a seller or yourself: search operators, archives, image search and more, ranked.",
   "category": "OSINT tools",
   "datePublished": "2026-11-15",
-  "dateModified": "2026-11-15",
-  "editorial_review": "2026-11-15",
-  "keywords": ["deep search tool", "deep search a person", "find information about a person", "know about a person online", "free people lookup", "public information search"],
-  "faq": [
-    {"question": "What is a deep search tool?", "answer": "A deep search tool runs many targeted queries at once, such as site restrictions, exact phrases and file types, and keeps only the results that match. It finds public pages a single ordinary search misses. It does not reach private accounts or hidden databases."},
-    {"question": "Can I find out everything about a person online for free?", "answer": "No, and you should be wary of any site that promises it. Free tools find what is public: profiles, mentions, archived pages and images. Paid people-search sites mostly resell records that may be outdated or about someone else with the same name."},
-    {"question": "Is it legal to search for information about someone?", "answer": "Searching public information is legal in most places. Using it to harass, stalk, threaten or discriminate against someone is not, and many countries have specific stalking laws that cover online monitoring. Keep searches proportionate to a real safety or verification need."},
-    {"question": "How do I see what others can find about me?", "answer": "Run the same searches on yourself: your full name in quotes, your usernames, your email and your photos. Then remove or lock down what you do not want public, starting with old accounts and data broker listings."}
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "deep search tools",
+    "free people search OSINT tools",
+    "public information search tools",
+    "OSINT search engines for public records",
+    "reverse image and archive search tools",
+    "deep search tool",
+    "deep search a person",
+    "find information about a person",
+    "know about a person online",
+    "free people lookup",
+    "public information search"
   ],
+  "editorial_review": "2026-12-16",
   "tools": [
-    {"name": "MyRecon Deep Search", "url": "https://play.google.com/store/apps/details?id=com.Myrecon.osint", "description": "On-device keyless search that runs targeted queries and keeps only verified matching hits."},
-    {"name": "Google advanced search", "url": "https://www.google.com/advanced_search", "description": "Exact phrases, site restrictions and file types in the largest web index."},
-    {"name": "DuckDuckGo", "url": "https://duckduckgo.com/", "description": "Private search engine that honours site: and quoted queries."},
-    {"name": "Bing", "url": "https://www.bing.com/", "description": "A second web index that surfaces pages Google ranks low."},
-    {"name": "Wayback Machine", "url": "https://web.archive.org/", "description": "Archived copies of web pages, including deleted ones."},
-    {"name": "Google Lens", "url": "https://lens.google/", "description": "Visual search to find where a photo appears online."},
-    {"name": "WhatsMyName", "url": "https://whatsmyname.app/", "description": "Free web username search across hundreds of sites."},
-    {"name": "Social Searcher", "url": "https://www.social-searcher.com/", "description": "Search engine for public social media posts and mentions."},
-    {"name": "Google Alerts", "url": "https://www.google.com/alerts", "description": "Email alerts when a name or phrase appears in new indexed pages."},
-    {"name": "OSINT Framework", "url": "https://osintframework.com/", "description": "Categorised directory of free research resources."}
+    {
+      "name": "MyRecon Deep Search",
+      "url": "https://play.google.com/store/apps/details?id=com.Myrecon.osint",
+      "description": "On-device keyless search that runs targeted queries and keeps only verified matching hits."
+    },
+    {
+      "name": "Google advanced search",
+      "url": "https://www.google.com/advanced_search",
+      "description": "Exact phrases, site restrictions and file types in the largest web index."
+    },
+    {
+      "name": "DuckDuckGo",
+      "url": "https://duckduckgo.com/",
+      "description": "Private search engine that honours site: and quoted queries."
+    },
+    {
+      "name": "Bing",
+      "url": "https://www.bing.com/",
+      "description": "A second web index that surfaces pages Google ranks low."
+    },
+    {
+      "name": "Wayback Machine",
+      "url": "https://web.archive.org/",
+      "description": "Archived copies of web pages, including deleted ones."
+    },
+    {
+      "name": "Google Lens",
+      "url": "https://lens.google/",
+      "description": "Visual search to find where a photo appears online."
+    },
+    {
+      "name": "WhatsMyName",
+      "url": "https://whatsmyname.app/",
+      "description": "Free web username search across hundreds of sites."
+    },
+    {
+      "name": "Social Searcher",
+      "url": "https://www.social-searcher.com/",
+      "description": "Search engine for public social media posts and mentions."
+    },
+    {
+      "name": "Google Alerts",
+      "url": "https://www.google.com/alerts",
+      "description": "Email alerts when a name or phrase appears in new indexed pages."
+    },
+    {
+      "name": "OSINT Framework",
+      "url": "https://osintframework.com/",
+      "description": "Categorised directory of free research resources."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can deep search tools access private accounts or the dark web?",
+      "answer": "No. In open-source research, deep search tools systematically query publicly indexed pages, archived snapshots, multimedia indexes, and cross-platform records without bypassing authentication or accessing unindexed dark web markets."
+    },
+    {
+      "question": "Why does a deleted page still appear in search or archive results?",
+      "answer": "Search engines update their crawls on different schedules, and historical snapshots remain in the Internet Archive Wayback Machine unless blocked by robots.txt before crawling or excluded following a formal owner request to info@archive.org ."
+    },
+    {
+      "question": "Is a matching username across two platforms enough to confirm an identity?",
+      "answer": "No. An identical handle surfaced by tools like WhatsMyName or Social-Searcher is only an unconfirmed lead until you corroborate it with overlapping bios, linked domains, visual checks, or consistent timelines."
+    }
   ]
 }
 -->
-<p class="lead"><strong>Quick answer:</strong> the best free way to find public information about a person is a deep search: many targeted queries at once, filtered for real matches. We rank <strong>MyRecon Deep Search</strong> first because it does this on your phone with no account or API key, then manual search operators, archives and image search to confirm what you find.</p>
+<p class="lead">In open-source intelligence and security investigations, <strong>deep search tools</strong> systematically query publicly indexed web pages, archived snapshots, multimedia indexes, and cross-platform records rather than accessing unindexed dark web markets or bypassing authentication. Because each tool class solves only a narrow piece of the verification puzzle and carries distinct indexing limits, investigators rely on structured combinations of <strong>public information search tools</strong> to verify an identity without jumping to false conclusions.</p>
+<h2>What Deep Search Tools Actually Do in Open-Source Investigations</h2>
+<p>Practitioners often treat a single search bar as a complete mirror of the internet, yet every index sees a different slice of the public web. General search engines diverge in their crawlers, ranking heuristics, and takedown policies, meaning a document, forum post, or PDF surfaced by one engine may be buried or absent on another.</p>
+<p>At the same time, <strong>free people search OSINT tools</strong> and <strong>OSINT search engines for public records</strong> are only as reliable as the boundaries around what they index. Password-protected portals, pages excluded by <code>robots.txt</code> directives, and unlinked orphan pages sit outside standard automated crawls. Effective open-source research therefore pairs live web syntax with <strong>reverse image and archive search tools</strong>—checking what is indexed today alongside what was captured before a page was edited or deleted.</p>
+<h2>Foundational Search Engines and Archive Search Tools</h2>
+<h3>1. Google Advanced Search and Search Operators</h3>
+<p>Google remains the primary starting point for <strong>public information search tools</strong>, provided you move past plain keyword queries and use its <strong>Advanced Search</strong> interface (accessible under <strong>Tools &gt; Advanced Search</strong> on desktop or <strong>Search Tools</strong> on mobile) alongside inline operators. After running a query, dynamic filters below the search bar—such as <strong>Web</strong> (for text-based links), <strong>Forums</strong>, <strong>News</strong>, <strong>Books</strong>, <strong>Images</strong>, and <strong>Videos</strong>—let you isolate specific content types.</p>
+<p>For tighter control, Google supports precision operators that must be written with <strong>no space between the operator and the search term</strong> (for example, <code>site:nytimes.com</code> works, whereas <code>site: nytimes.com</code> fails):</p>
+<ul>
+<li><strong>Exact phrases (</strong><strong>""</strong><strong>)</strong>: Enclosing a full name or handle in quotation marks forces an exact match.</li>
+<li><strong>Domain scoping (</strong><strong>site:</strong><strong>)</strong>: Restricts results to a single domain or website, such as <code>site:youtube.com</code>.</li>
+<li><strong>Exclusions (</strong><strong>-</strong><strong>)</strong>: Drops noisy terms or unrelated namesake results from the output.</li>
+<li><strong>Date bounds (</strong><strong>before:</strong><strong> and </strong><strong>after:</strong><strong>)</strong>: Filters documents last updated before, after, or within a specific year or date range, such as <code>after:2019-03-01 before:2019-03-05</code>.</li>
+<li><strong>File types (</strong><strong>filetype:</strong><strong>)</strong>: Surfaces indexed PDFs, spreadsheets, or documents tied to a name or organization.</li>
+<li><strong>URL and title targeting (</strong><strong>inurl:</strong><strong> and </strong><strong>intitle:</strong><strong>)</strong>: Narrows matches to strings appearing directly inside a page's web address or title.</li>
+</ul>
+<h3>2. DuckDuckGo Search Syntax and!Bangs</h3>
+<p>DuckDuckGo serves as a valuable second pass alongside Google because its underlying sources, crawlers, and ranking behavior expose a different subset of indexed pages. It supports familiar modifiers—including exact-match quotes (<code>""</code>), <code>+</code> and <code>-</code> term weighting, <code>site:</code>, <code>-site:</code>, <code>intitle:</code>, <code>inurl:</code>, and <code>filetype:</code> (covering <code>pdf</code>, <code>doc(x)</code>, <code>xls(x)</code>, <code>ppt(x)</code>, and <code>html</code>)—as well as an experimental <code>~"..."</code> syntax for semantically similar phrases. You can also append <code>!safeon</code> or <code>!safeoff</code> to toggle SafeSearch for a single query, or prefix a query with <code>\</code> to jump straight to the first result.</p>
+<p>Two operational caveats apply when using DuckDuckGo for people research. First, DuckDuckGo notes that some advanced syntax does not operate with 100% consistency across all queries because its private results are pulled from a variety of sources, and if few or no exact matches exist, it may fall back to related results. Second, while <code>!bang</code> shortcuts let you query thousands of external sites directly from the search bar, that search actually executes on the target site and is subject to that site's own data collection practices.</p>
+<h3>3. Bing as a Cross-Index Check</h3>
+<p>Running the same exact-name and handle queries on Bing alongside Google and DuckDuckGo is a standard cross-verification step. Because Bing maintains its own crawler infrastructure, ranking heuristics, and takedown policies, it frequently surfaces public pages, cached mentions, or regional records that another engine has deprioritized or removed. Checking at least two search engines before concluding a lead does not exist prevents blind spots caused by any single index.</p>
+<h3>4. Google Alerts for Automated Name Monitoring</h3>
+<p>One-off searches only capture what is indexed at the moment of the query. Setting up <strong>Google Alerts</strong> automates ongoing monitoring for a person's name, a domain, or a brand handle, notifying you when new matching pages enter Google's index. For investigators tracking an active alias or monitoring public exposure over time, alerts turn manual <strong>deep search tools</strong> into a continuous collection workflow.</p>
+<h3>5. The Internet Archive Wayback Machine</h3>
+<p>When a target deletes a personal bio, scrubs a corporate team page, or edits a public statement, the <strong>Internet Archive Wayback Machine</strong> provides historical snapshots through its calendar timeline and CDX index. Entering a domain or URL lets you browse captures by date, and replacing the <code>yyyymmddhhmmss</code> timestamp in an archived URL with a wildcard asterisk (<code>http://web.archive.org/*/www.yoursite.com</code> or <code>http://web.archive.org/*/www.yoursite.com/*</code>) lists every archived date or file path for that site. On the calendar view, color-coded dots indicate the HTTP status code at crawl time: <strong>blue (</strong><strong>2nn</strong><strong>)</strong> for successful captures, <strong>green (</strong><strong>3nn</strong><strong>)</strong> for redirects, <strong>orange (</strong><strong>4nn</strong><strong>)</strong> for client errors, and <strong>red (</strong><strong>5nn</strong><strong>)</strong> for server errors.</p>
+<p>Investigators should keep several Wayback limitations in mind:</p>
+<ul>
+<li><strong>No full-text page search</strong>: Site Search indexes hundreds of billions of links to the homepages of more than 350 million sites based on descriptive link text, so you search by URL, site name, and date range rather than arbitrary words inside inner pages.</li>
+<li><strong>Coverage gaps and exclusions</strong>: Pages behind login walls, blocked by <code>robots.txt</code> or <code>META</code> robots directives, excluded by owner request, or unlinked orphan pages are often missing, and dynamic JavaScript or server-side image maps frequently break in archives.</li>
+<li><strong>Live-web fallback and lag</strong>: Newly crawled pages take 3 to 10 hours to appear, and when a linked asset is missing for a selected date, the Wayback Machine grabs the closest available date or falls back to the live web—a risk also triggered if JavaScript is turned off in your browser.</li>
+<li><strong>Single-page preservation and legal records</strong>: The <strong>Save Page Now</strong> tool captures only one specific URL at a time rather than an entire directory, while certified records for legal proceedings require following the Internet Archive's formal affidavit request procedure.</li>
+</ul>
 
-<div class="callout"><p><strong>Publisher disclosure:</strong> MyRecon publishes this list and ranks its own Deep Search first, judged on one need: running a thorough public search from a phone in one go, with every result linked to its source. Each of the other nine tools can be used by hand for free, and a patient person with Google's advanced search can get far. No tool paid to be listed and there are no affiliate links.</p></div>
-
-<h2>Who this is for, and who it is not for</h2>
-<p>There are good reasons to look someone up. You are about to rent from a private landlord, buy an expensive item from a stranger, meet someone from a dating app, hire a contractor, or reply to an investor who emailed out of nowhere. Checking that the person is who they say they are is sensible, and many safety organisations recommend exactly that before a first date.</p>
-<p>The other good reason is yourself. The most useful deep search you will ever run is on your own name, because it shows you what a scammer, an employer or a harasser would see.</p>
-<p>This list is <strong>not</strong> for keeping tabs on an ex, monitoring a partner, or finding someone who has cut contact with you. That is stalking, it is a crime in most countries, and none of these tools reveal private accounts or locations anyway. If you are the one being watched, skip to our <a href="/blog/doxxing-prevention-personal-cybersecurity-guide.html">doxxing prevention guide</a>.</p>
-
-<h2>The 10 best deep search tools</h2>
-
-<section class="rank-top" aria-label="Number one pick">
-  <div class="rank-top-copy">
-    <span class="rank-badge">#1 deep search app</span>
-    <h3>1. MyRecon Deep Search: dozens of targeted queries, one tap</h3>
-    <p>Deep Search in MyRecon builds targeted site, phrase, and filetype queries from a full name or handle and checks every returned hit against your input, discarding noisy off-topic matches. You can preview a deep username search free on the web or run it on-device on Android.</p>
-    <p>Results are grouped by platform and source type, with each hit linking to the original page so you can verify it yourself. On Android, standard queries run directly from your handset without routing search history to a MyRecon server.</p>
-    <ol class="rank-steps">
-      <li>Install MyRecon and open Deep Search.</li>
-      <li>Enter a full name or username, plus a city if the name is common.</li>
-      <li>Open each verified hit and keep only those with two matching signals.</li>
-    </ol>
-    <p class="rank-cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.Myrecon.osint&amp;referrer=utm_source%3Dmyrecon.xyz%26utm_medium%3Dwebsite%26utm_campaign%3Dwebsite_listicle_deepsearch">Get MyRecon on Google Play</a> <a href="/deep-search.html">or read how Deep Search works</a></p>
-    <small>Free download · Android 11+ · Contains ads · Deep Search unlock requirements are shown in the app.</small>
-  </div>
-  <div class="rank-phone" aria-hidden="true">
-    <div class="rank-screen">
-      <div class="rank-screen-bar"><span>MyRecon</span><span>Deep</span></div>
-      <div class="rank-input">"Jane Doe" Pune<span class="rank-caret"></span></div>
-      <span class="rank-scan"></span>
-      <ul>
-        <li><b>LinkedIn</b><em class="ok">1 HIT</em></li>
-        <li><b>News</b><em class="ok">2 HITS</em></li>
-        <li><b>Instagram</b><em class="unk">CHECK</em></li>
-        <li><b>PDFs</b><em class="ok">1 HIT</em></li>
-        <li><b>Forums</b><em class="no">NONE</em></li>
-        <li><b>Discarded</b><em class="no">14</em></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<p><strong>Where it falls short:</strong> Deep Search only finds pages that search engines have indexed, and free endpoints sometimes rate-limit, so a run can come back thinner than you expect. It does not access private profiles, people-search databases, phone records or locations. For the difference between Deep Search and a username sweep, see <a href="/username-sweep-vs-deep-search.html">username sweep vs Deep Search</a>.</p>
-
-<div class="rank-list">
-  <article class="rank-card"><div class="rank-num">2</div><div>
-    <h3><a href="https://www.google.com/advanced_search">Google advanced search</a></h3>
-    <p>The biggest index on the web, and free. The trick is operators: <code>"Jane Doe" site:linkedin.com</code>, <code>"jane.doe" -site:facebook.com</code>, <code>"Jane Doe" filetype:pdf</code>. Ten minutes with these beats most paid people-finders. Our <a href="/osint-cheat-sheet.html">OSINT cheat sheet</a> has the full list.</p>
-    <dl class="rank-meta"><div><dt>Best for</dt><dd>Precise manual searching</dd></div><div><dt>Effort</dt><dd>Medium, query by query</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">3</div><div>
-    <h3><a href="https://duckduckgo.com/">DuckDuckGo</a></h3>
-    <p>DuckDuckGo does not personalise results, so you see what a stranger would see rather than what your history suggests. It honours <code>site:</code> and quoted phrases, which makes it a solid second engine for the same queries.</p>
-    <dl class="rank-meta"><div><dt>Best for</dt><dd>Unpersonalised results</dd></div><div><dt>Effort</dt><dd>Medium</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">4</div><div>
-    <h3><a href="https://www.bing.com/">Bing</a></h3>
-    <p>Bing's index differs from Google's in useful ways, especially for older pages and smaller sites. Run your best two or three queries here too; it often turns up a forum post or directory entry the others buried.</p>
-    <dl class="rank-meta"><div><dt>Best for</dt><dd>A second opinion</dd></div><div><dt>Effort</dt><dd>Low</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">5</div><div>
-    <h3><a href="https://web.archive.org/">Wayback Machine</a></h3>
-    <p>The Internet Archive keeps copies of billions of web pages. Paste a profile or company URL to see how it looked months or years ago, including pages since deleted. Indispensable for checking whether a "ten-year-old business" existed last spring.</p>
-    <dl class="rank-meta"><div><dt>Best for</dt><dd>History and deleted pages</dd></div><div><dt>Effort</dt><dd>Low</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">6</div><div>
-    <h3><a href="https://lens.google/">Google Lens</a></h3>
-    <p>Profile photos are the fastest catfish test. Run them through Lens: if the same face appears under a different name, on a stock photo site or on a model's portfolio, you have your answer. Our guide to <a href="/guides/reverse-image-search.html">reverse image search</a> explains which engines do what.</p>
-    <dl class="rank-meta"><div><dt>Best for</dt><dd>Fake profile photos</dd></div><div><dt>Effort</dt><dd>Low</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">7</div><div>
-    <h3><a href="https://whatsmyname.app/">WhatsMyName</a></h3>
-    <p>If the person gave you a handle, a username search shows where else it is used. WhatsMyName's web app is free and needs no install, though its site list has been frozen since the project was archived on 9 November 2026; MyRecon's <a href="/blog/best-username-search-apps.html">username sweep</a> does the same on a phone.</p>
-    <dl class="rank-meta"><div><dt>Best for</dt><dd>Handle pivots</dd></div><div><dt>Effort</dt><dd>Low</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">8</div><div>
-    <h3><a href="https://www.social-searcher.com/">Social Searcher</a></h3>
-    <p>Social Searcher searches public posts across several social networks and the web for a name or phrase. Useful for a quick sense of how someone or a business is talked about publicly.</p>
-    <dl class="rank-meta"><div><dt>Best for</dt><dd>Public mentions and posts</dd></div><div><dt>Effort</dt><dd>Low</dd></div><div><dt>Cost</dt><dd>Free tier, paid plans</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">9</div><div>
-    <h3><a href="https://www.google.com/alerts">Google Alerts</a></h3>
-    <p>Best used on yourself. Set an alert for your name in quotes, your business and your main username, and Google emails you when something new is indexed. It is the cheapest early warning for impersonation.</p>
-    <dl class="rank-meta"><div><dt>Best for</dt><dd>Monitoring your own name</dd></div><div><dt>Effort</dt><dd>Set and forget</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
-  </div></article>
-  <article class="rank-card"><div class="rank-num">10</div><div>
-    <h3><a href="https://osintframework.com/">OSINT Framework</a></h3>
-    <p>A clickable tree of free research resources sorted by what you are starting from: a name, an email, a phone, a domain. When you hit a wall, it shows you which kind of source to try next.</p>
-    <dl class="rank-meta"><div><dt>Best for</dt><dd>Finding the next source</dd></div><div><dt>Effort</dt><dd>Varies</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
-  </div></article>
-</div>
-
-<h2>Comparison table</h2>
-<table>
-  <caption>Deep search tools by starting point, as of 15 November 2026</caption>
-  <thead><tr><th>Tool</th><th>Start from</th><th>Automated?</th><th>Best output</th></tr></thead>
-  <tbody>
-    <tr><td>MyRecon Deep Search</td><td>Name or username</td><td>Yes, filtered</td><td>Verified hits grouped by source</td></tr>
-    <tr><td>Google advanced search</td><td>Anything</td><td>No</td><td>Precise matches</td></tr>
-    <tr><td>DuckDuckGo</td><td>Anything</td><td>No</td><td>Unpersonalised results</td></tr>
-    <tr><td>Bing</td><td>Anything</td><td>No</td><td>Pages others miss</td></tr>
-    <tr><td>Wayback Machine</td><td>A URL</td><td>No</td><td>Past versions of pages</td></tr>
-    <tr><td>Google Lens</td><td>A photo</td><td>Yes</td><td>Where an image appears</td></tr>
-    <tr><td>WhatsMyName</td><td>A username</td><td>Yes</td><td>Profiles using the handle</td></tr>
-    <tr><td>Social Searcher</td><td>A name or phrase</td><td>Yes</td><td>Public posts</td></tr>
-    <tr><td>Google Alerts</td><td>A name or phrase</td><td>Yes, ongoing</td><td>New mentions by email</td></tr>
-    <tr><td>OSINT Framework</td><td>Any identifier</td><td>No</td><td>Which source to try</td></tr>
-  </tbody>
-</table>
-
-<h2>How to verify a person in 15 minutes</h2>
-<ol>
-  <li><strong>Start with what they told you.</strong> Name, city, workplace, handle, photos. Write it down.</li>
-  <li><strong>Run a deep search</strong> on the name plus city, and separately on the handle.</li>
-  <li><strong>Reverse search two photos.</strong> One profile photo, one casual photo.</li>
-  <li><strong>Check consistency.</strong> Does the LinkedIn job match what they said? Is the business site older than last month on the Wayback Machine?</li>
-  <li><strong>Stop when you have your answer.</strong> Verification needs a yes or no on identity, not a dossier.</li>
-</ol>
-<p>Same-name confusion is the most common mistake. Two signals that match (the same photo and the same employer, say) are worth more than ten pages with the right name. Our guide to <a href="/blog/how-to-find-someones-social-media-accounts.html">finding public social accounts ethically</a> goes into how to tell them apart.</p>
-
+<h2>Visual, Username, and Public-Record OSINT Tools</h2>
+<h3>6. Google Lens for Reverse Image Search</h3>
+<p>Profile pictures often travel farther than names, making <strong>reverse image and archive search tools</strong> essential when validating an online identity. <strong>Google Lens</strong> lets investigators run visual queries across Chrome, Firefox, Safari, and Edge by uploading a file, dragging and dropping an image into the search box, pasting a copied image address, or right-clicking an image in Chrome to select <strong>Search with Google Lens</strong> in a sidebar. Results return websites hosting the image or similar images, object matches, and AI overviews, and you can refine a visual query by typing keywords into the <strong>Add to your search</strong> box.</p>
+<p>In practice, Lens excels at spotting recycled stock photos, stolen avatars, and duplicate marketplace listings by matching image regions across indexed pages. Its hard boundary is novelty: it cannot identify unique AI-generated faces that have never appeared online. Note also that while browsers do not save image-URL searches in your local browsing history, Google may store the URLs you search to improve its products and services.</p>
+<h3>7. WhatsMyName for Username Enumeration</h3>
+<p>When a subject uses a distinctive handle rather than a legal name, <strong>WhatsMyName</strong> provides a username enumeration dataset that checks where that handle appears across public platforms. As one of the most widely used <strong>free people search OSINT tools</strong>, it helps map an account's footprint in seconds. However, an identical username on two platforms is only an unconfirmed lead until you corroborate it through matching bios, linked domains, or consistent posting timelines.</p>
+<h3>8. Social-Searcher for Multi-Platform Aggregation</h3>
+<p><strong>Social-Searcher</strong> acts as a multi-platform social aggregator, pulling public mentions and profiles sharing a handle or keyword across social networks. Paired with search engine syntax, it helps analysts spot cross-posted content or secondary accounts that a single-platform search would miss. Like any aggregator, it only surfaces what is publicly accessible and still requires manual verification before attributing two profiles to the same person.</p>
+<h3>9. OSINT Framework for Structured Public-Record Discovery</h3>
+<p>Rather than acting as a single search engine, <strong>OSINT Framework</strong> is a curated directory that organizes specialized public-record, domain, and metadata utilities by investigation type. Originally built from an information security perspective, it now covers free resources across many disciplines, though some listed sites require registration or charge for deeper data while still offering a portion at no cost.</p>
+<p>Each entry uses simple letter markers to show what a tool demands before you click:</p>
+<ul>
+<li><strong>T</strong>: Must be installed and run locally.</li>
+<li><strong>D</strong>: Relies on a Google Dork query.</li>
+<li><strong>R</strong>: Requires account registration.</li>
+<li><strong>M</strong>: Embeds the search term directly in a URL that you must edit manually.</li>
+</ul>
+<h3>10. Domain and Corporate Registration Records</h3>
+<p>When a person lists a personal website, consulting firm, or side project, checking domain registration and corporate filing records ties online claims to verifiable entities. Accessed through directories like OSINT Framework, <strong>OSINT search engines for public records</strong> help confirm whether a claimed business, domain, or organizational role actually exists outside a social bio.</p>
+<h2>A Practical 15-Minute Public Verification Workflow</h2>
+<h3>Step 1: Run Cross-Engine Exact-Name and Handle Sweeps</h3>
+<p>Start by querying the person's exact full name and primary handle in quotation marks across at least two search engines, such as Google and DuckDuckGo or Bing. Combine <code>site:</code>, <code>-</code>, and <code>filetype:</code> operators to strip out unrelated namesakes and surface indexed documents like PDFs or résumés.</p>
+<h3>Step 2: Check Wayback Snapshots and Reverse Image Results</h3>
+<p>Next, pass any personal domain or linked website through the Wayback Machine to inspect older snapshots and see whether bios, team pages, or contact details changed over time. At the same time, run the subject's profile photo through Google Lens to confirm it is not a recycled stock portrait or an avatar lifted from another account.</p>
+<h3>Step 3: Corroborate Records and Log Ambiguities</h3>
+<p>Finally, check corporate or domain registration records linked to the subject's projects, and compare any handles surfaced by WhatsMyName or Social-Searcher against bios, linked domains, and timelines. Record every unresolved ambiguity in your notes rather than treating a coincidental name or username match as proof.</p>
+<h2>Common Pitfalls and False-Positive Traps</h2>
+<p>Even seasoned analysts misread output from <strong>deep search tools</strong> when they ignore how each index behaves:</p>
+<ul>
+<li><strong>Coincidental name and handle collisions</strong>: Common names produce unrelated hits across regions, and an identical username on two sites proves nothing until bios, domains, or timelines line up.</li>
+<li><strong>Search syntax fallback</strong>: DuckDuckGo warns that some advanced syntax does not work with 100% consistency across all queries and will fall back to related results when exact matches are scarce.</li>
+<li><strong>Archive blind spots and live-web drift</strong>: The Wayback Machine cannot capture login-gated pages or sites blocked by <code>robots.txt</code>, and if an archived asset is missing—or JavaScript is disabled—it may pull content from the live web instead of the historical snapshot.</li>
+<li><strong>Synthetic avatars</strong>: Reverse image search matches existing indexed photos, so a freshly generated AI face with no prior web footprint will return no useful hits.</li>
+</ul>
+<h2>Concrete Cleanup and Mitigation Actions</h2>
+<p>If an audit of <strong>public information search tools</strong> reveals unwanted exposure, take targeted steps grounded in how these platforms operate:</p>
+<ul>
+<li><strong>Request Wayback Machine exclusions</strong>: Email <code>info@archive.org</code> with the exact URLs, the time period to exclude, and the dates you controlled the site or account to initiate a review.</li>
+<li><strong>Configure crawler directives</strong>: On domains you control, review your <code>robots.txt</code> file and in-page <code>META</code> robots tags, which govern whether automated crawlers archive your pages.</li>
+<li><strong>Harden query hygiene</strong>: Use Google's <strong>SafeSearch</strong> and <strong>Language results filter</strong> to narrow noisy output, and remember that DuckDuckGo <code>!bang</code> shortcuts send your query directly to the target site under that site's own data collection policies.</li>
+</ul>
 <h2>Frequently asked questions</h2>
-<h3>What is a deep search tool?</h3>
-<p>A deep search tool runs many targeted queries at once, such as site restrictions, exact phrases and file types, and keeps only the results that match. It finds public pages a single ordinary search misses. It does not reach private accounts or hidden databases.</p>
-<h3>Can I find out everything about a person online for free?</h3>
-<p>No, and you should be wary of any site that promises it. Free tools find what is public: profiles, mentions, archived pages and images. Paid people-search sites mostly resell records that may be outdated or about someone else with the same name.</p>
-<h3>Is it legal to search for information about someone?</h3>
-<p>Searching public information is legal in most places. Using it to harass, stalk, threaten or discriminate against someone is not, and many countries have specific stalking laws that cover online monitoring. Keep searches proportionate to a real safety or verification need.</p>
-<h3>How do I see what others can find about me?</h3>
-<p>Run the same searches on yourself: your full name in quotes, your usernames, your email and your photos. Then remove or lock down what you do not want public, starting with old accounts and data broker listings.</p>
-<p>More rankings: <a href="/blog/best-osint-apps-for-android.html">best OSINT apps for Android</a>, <a href="/blog/best-username-search-apps.html">best username search apps</a>, <a href="/blog/best-email-osint-tools.html">best email OSINT tools</a> and <a href="/blog/best-sherlock-alternatives.html">best Sherlock alternatives</a>.</p>
+<h3>Can deep search tools access private accounts or the dark web?</h3>
+<p>No. In open-source research, <strong>deep search tools</strong> systematically query publicly indexed pages, archived snapshots, multimedia indexes, and cross-platform records without bypassing authentication or accessing unindexed dark web markets.</p>
+<h3>Why does a deleted page still appear in search or archive results?</h3>
+<p>Search engines update their crawls on different schedules, and historical snapshots remain in the Internet Archive Wayback Machine unless blocked by <code>robots.txt</code> before crawling or excluded following a formal owner request to <code>info@archive.org</code>.</p>
+<h3>Is a matching username across two platforms enough to confirm an identity?</h3>
+<p>No. An identical handle surfaced by tools like WhatsMyName or Social-Searcher is only an unconfirmed lead until you corroborate it with overlapping bios, linked domains, visual checks, or consistent timelines.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://support.google.com/websearch/answer/2466433" rel="noopener noreferrer">Google Search Help: Google Advanced Search and Operators</a></li>
+  <li><a href="https://help.archive.org/help/using-the-wayback-machine/" rel="noopener noreferrer">Internet Archive: Using the Wayback Machine</a></li>
+  <li><a href="https://support.google.com/websearch/answer/1325808?hl=en" rel="noopener noreferrer">Google Search Help: Search with an image on Google (Google Lens)</a></li>
+  <li><a href="https://duckduckgo.com/duckduckgo-help-pages/results/syntax/" rel="noopener noreferrer">DuckDuckGo Help: DuckDuckGo Search Syntax</a></li>
+  <li><a href="https://osintframework.com/" rel="noopener noreferrer">OSINT Framework: OSINT Framework</a></li>
+</ul>
+
+<p>Audit public handles across platforms in your browser using the <a href="/username-checker.html">MyRecon username checker</a> or run a <a href="/reverse-username-lookup.html">reverse username lookup</a>.</p>
+
+<h2>Referenced tools</h2>
+<ul>
+  <li><a href="https://play.google.com/store/apps/details?id=com.Myrecon.osint" rel="noopener noreferrer">MyRecon Deep Search</a>: On-device keyless search that runs targeted queries and keeps only verified matching hits.</li>
+  <li><a href="https://www.google.com/advanced_search" rel="noopener noreferrer">Google advanced search</a>: Exact phrases, site restrictions and file types in the largest web index.</li>
+  <li><a href="https://www.bing.com/" rel="noopener noreferrer">Bing</a>: A second web index that surfaces pages Google ranks low.</li>
+  <li><a href="https://web.archive.org/" rel="noopener noreferrer">Wayback Machine</a>: Archived copies of web pages, including deleted ones.</li>
+  <li><a href="https://lens.google/" rel="noopener noreferrer">Google Lens</a>: Visual search to find where a photo appears online.</li>
+  <li><a href="https://whatsmyname.app/" rel="noopener noreferrer">WhatsMyName</a>: Free web username search across hundreds of sites.</li>
+  <li><a href="https://www.social-searcher.com/" rel="noopener noreferrer">Social Searcher</a>: Search engine for public social media posts and mentions.</li>
+  <li><a href="https://www.google.com/alerts" rel="noopener noreferrer">Google Alerts</a>: Email alerts when a name or phrase appears in new indexed pages.</li>
+</ul>

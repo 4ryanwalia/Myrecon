@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -57,14 +57,13 @@
         "The reported exposed data includes Dates of birth, Email addresses, Employers, Genders, Government issued IDs, Job titles, Marital statuses, Names, Phone numbers, Physical addresses."
       ],
       "editorial": [
-        "Most of this data is B2B sales and marketing records, the same kind of business contact list that appears in several other ShinyHunters releases. Read only the headline and you would file it as a nuisance.",
-        "The detail that changes that is in the last line of the record: a small number of Brazilian health plan members, with dates of birth, genders, marital statuses and CPF numbers.",
-        "A CPF is Brazil's taxpayer identification number, and it is used far more widely than its name suggests: opening bank accounts, signing up for phone contracts, buying online, and proving identity to almost any service. Paired with a name and date of birth it is enough to attempt credit and account fraud in that person's name.",
-        "A small number of records can carry more real harm than hundreds of thousands of work email addresses. That is a pattern worth recognising in breach reporting generally. The size of a set and its severity are different measurements. If you hold a Brazilian plan connected to Sharecare, monitoring your CPF for new credit activity matters more here than changing any password.",
-        "The B2B majority of the file has its own, more ordinary risk. For a digital health company, sales and marketing records are likely to describe the people who buy health services on behalf of others, such as benefits managers, HR leads and plan administrators.",
-        "Those are the people who receive genuine messages about enrolment periods and programme renewals, which makes them a natural audience for a fake renewal invoice or a fake \"update your plan portal login\" email. The record also shows how far a single incident can travel across borders.",
-        "A United States digital health company, a criminal group publishing worldwide, and a small group of Brazilian plan members whose CPF numbers ended up in the same release. Data protection law in Brazil (the LGPD) and in the United States treats those records very differently, but the people in them face the same practical question: whether anyone has used their details to open something new.",
-        "For the Brazilian members, checking for credit or accounts opened in your CPF is the step that answers it."
+        "In August 2026, U.S. digital health and wellness platform Sharecare was named in a pay-or-leak extortion campaign by ShinyHunters, which subsequently published data allegedly taken from Sharecare's systems. On October 12, 2026, Have I Been Pwned (HIBP) indexed 318,185 unique email addresses from the published files with an incident date of August 12, 2026.",
+        "Most of the dataset consisted of B2B sales and marketing records containing names, email addresses, physical addresses, phone numbers, job titles, and employers. Crucially, however, HIBP also identified a smaller subset belonging to Brazilian health insurance plan members that exposed dates of birth, genders, marital statuses, and CPF numbers (Brazil's national taxpayer identification numbers). No passwords or payment card details were reported.",
+        "Sharecare never published an official statement addressing the August 2026 ShinyHunters leak, leaving the exact entry mechanism unconfirmed. According to dark-web monitoring cited by Breachsense and BreachNews, ShinyHunters logged a claim in mid-August 2026 alleging theft of Salesforce records, consistent with its mid-2026 wave of exploiting misconfigured Salesforce Experience Cloud portals or compromised CRM credentials.",
+        "Any large gap between dark-web extortion row claims and HIBP's 318,185 unique emails reflects typical CRM inflation from duplicate leads, activity objects, and email-less records. ShinyHunters' motive was pure financial extortion: list corporate victims on its leak site alongside big row counts and demand payment to suppress release. When no payment occurred, ShinyHunters published the dataset alongside data allegedly taken from Cook Medical and Carhartt.",
+        "While B2B marketing rows pose targeted HR and benefits-renewal phishing risk, the exposed Brazilian CPF numbers create severe identity-theft exposure in Brazil's financial system. Adding public confusion, Sharecare separately posted a formal cybersecurity notice for a distinct subsidiary unit, Health Data Services (HDS), concerning unauthorized network access on July 17, 2026 affecting medical and insurance files and some Social Security numbers.",
+        "No public evidence links the July HDS intrusion to the August Salesforce dump. For the August dump, Breachsense and XposedOrNot tracked the extortion listing and public leak, leaving HIBP's October 12 indexing under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/Sharecare) as the main public disclosure.",
+        "Analysts advised Brazilian health plan members to monitor credit and Serasa records for unauthorized CPF activity, while warning HR and benefits contacts to verify renewal invoices and portal login requests via trusted channels."
       ]
     },
     "check_targets": [

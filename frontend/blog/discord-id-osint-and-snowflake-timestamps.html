@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord ID OSINT &amp; Snowflake Timestamps | MyRecon</title>
+  <meta name="description" content="Decode 64-bit Discord snowflake IDs into exact UTC creation timestamps, verify public user flags, and understand what Discord ID lookups cannot reveal.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/blog/discord-id-osint-and-snowflake-timestamps.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Discord ID OSINT &amp; Snowflake Timestamps | MyRecon">
+  <meta property="og:description" content="Decode 64-bit Discord snowflake IDs into exact UTC creation timestamps, verify public user flags, and understand what Discord ID lookups cannot reveal.">
+  <meta property="og:url" content="https://www.myrecon.xyz/blog/discord-id-osint-and-snowflake-timestamps.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyRecon: public-source research and online privacy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Discord ID OSINT &amp; Snowflake Timestamps | MyRecon">
+  <meta name="twitter:description" content="Decode 64-bit Discord snowflake IDs into exact UTC creation timestamps, verify public user flags, and understand what Discord ID lookups cannot reveal.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/blog.css">
+  <meta name="google-adsense-account" content="ca-pub-6109270472398539">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+  <meta property="article:published_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:section" content="OSINT Methodology">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Discord ID OSINT: decoding snowflake timestamps and public signals","description":"Decode 64-bit Discord snowflake IDs into exact UTC creation timestamps, verify public user flags, and understand what Discord ID lookups cannot reveal.","datePublished":"2026-12-16","dateModified":"2026-12-16","articleSection":"OSINT Methodology","inLanguage":"en","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".article-body > p:first-of-type"]},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/blog/discord-id-osint-and-snowflake-timestamps.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.myrecon.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Discord ID OSINT: decoding snowflake timestamps and public signals","item":"https://www.myrecon.xyz/blog/discord-id-osint-and-snowflake-timestamps.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.myrecon.xyz/blog/discord-id-osint-and-snowflake-timestamps.html#faq","mainEntity":[{"@type":"Question","name":"Can a Discord ID lookup reveal someone's IP address, email, or private messages?","acceptedAnswer":{"@type":"Answer","text":"No. Public lookups and Snowflake decoding only surface the creation timestamp and public profile metadata—such as avatars, banners, Nitro or Boost cues, and bitmasked discord public flags . They cannot expose private email addresses, IP addresses, linked real names, mutual private servers, direct messages, or message contents."}},{"@type":"Question","name":"Why do I need JavaScript BigInt to decode a Discord snowflake timestamp?","acceptedAnswer":{"@type":"Answer","text":"A Discord Snowflake is a 64-bit unsigned integer packing four fields: 42 timestamp bits measuring milliseconds since discord epoch 1420070400000 ( 2015-01-01T00:00:00.000Z ), 5 worker ID bits, 5 process ID bits, and 12 increment bits. Using BigInt in (BigInt(snowflake) >> 22n) + 1420070400000n prevents 64-bit precision loss when shifting past the lower 22 bits."}},{"@type":"Question","name":"Can I still find out when a deleted message was sent if I have its ID?","acceptedAnswer":{"@type":"Answer","text":"Yes. As long as you logged the message ID or copied the message link before the post was removed, decoding that Snowflake ID still yields the exact UTC millisecond when the message was originally created, even though the message text itself is no longer accessible."}}]}</script>
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+  <link rel="alternate" type="text/markdown" href="/blog/discord-id-osint-and-snowflake-timestamps.md">
+  <link rel="describedby" href="/llms.txt">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="font-size:.88rem;margin:16px 0 20px;color:var(--text-dim)">
+      <a href="/" style="color:var(--text-dim);text-decoration:none">Home</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <a href="/blog/" style="color:var(--text-dim);text-decoration:none">Blog</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <span style="color:var(--text);font-weight:500" aria-current="page">Discord ID OSINT: decoding snowflake timestamps and public signals</span>
+    </nav>
+    <article class="article">
+      <span class="kicker">OSINT Methodology</span>
+      <h1>Discord ID OSINT: decoding snowflake timestamps and public signals</h1>
+      <p class="meta">Updated <time datetime="2026-12-16">16 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">How we check facts</a></p>
+      <p class="lead">In <strong>discord id osint</strong>, usernames and display names are unreliable anchors because anyone on the platform can change them at will. Every user, server, channel, role, and message is instead bound to a permanent 64-bit Snowflake ID, allowing investigators to extract an exact <strong>discord snowflake timestamp</strong>—including a <strong>discord account creation date</strong>—and pair it with signals from a <strong>discord id lookup</strong> and <strong>discord public flags</strong>.</p>
+<figure class="story-photo"><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Server racks in a server room" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0" target="_blank" rel="noopener">Kevin Ache / Unsplash</a> · Infrastructure · context photograph, not the affected systems</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#why-immutable-identifiers-matter-in-discord-id-osint">Why immutable identifiers matter in Discord ID OSINT</a></li><li><a href="#finding-ids-in-the-client-developer-mode-and-collection">Finding IDs in the client: Developer Mode and collection</a></li><li><a href="#inside-the-64-bit-snowflake-and-discord-epoch-1420070400000">Inside the 64-bit Snowflake and Discord Epoch 1420070400000</a></li><li><a href="#practical-verification-workflows-for-discord-id-osint">Practical verification workflows for Discord ID OSINT</a></li><li><a href="#common-pitfalls-and-false-positive-traps">Common pitfalls and false-positive traps</a></li><li><a href="#concrete-cleanup-and-mitigation-actions">Concrete cleanup and mitigation actions</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></nav>
+<h2 id="why-immutable-identifiers-matter-in-discord-id-osint">Why immutable identifiers matter in Discord ID OSINT</h2>
+<p>When an incident unfolds on Discord, surface-level profile details are often the first things to shift. Display names and usernames can be altered on demand, which makes visual screenshots or handle-based tracking fragile during an investigation. Underneath those mutable labels, however, Discord assigns a globally unique 64-bit unsigned integer—called a Snowflake ID—to every user, server (referred to in developer documentation as a guild), channel, role, and individual message.</p>
+<p>Because a Snowflake ID never changes, it gives moderators and security analysts a verifiable timeline. In practice, decoding that identifier answers three common investigative questions:</p>
+<ul>
+<li><strong>Vetting suspicious accounts:</strong> If an account claims to be a longtime community administrator, its Snowflake ID lets you check the <strong>discord account creation date</strong> and see whether the profile was actually registered hours before a scam raid.</li>
+<li><strong>Establishing server provenance:</strong> Checking a guild's Snowflake ID reveals when the server itself was founded.</li>
+<li><strong>Timing deleted messages:</strong> Even if a message is removed, its logged message ID still preserves the exact millisecond it was originally posted.</li>
+</ul>
+<p>Pairing Snowflake decoding with a public <strong>discord id lookup</strong> can also surface public profile avatars, banners, Nitro or Boost status cues, and bitmasked <strong>discord public flags</strong> such as Staff, Partner, Bug Hunter, HypeSquad, Early Supporter, and Active Developer. At the same time, practitioners need to keep strict boundaries in mind: a lookup cannot expose private email addresses, IP addresses, linked real names, mutual private servers, direct messages, or message contents, and legacy pre-2016 IDs or deleted user objects carry limited public metadata.</p>
+<h2 id="finding-ids-in-the-client-developer-mode-and-collection">Finding IDs in the client: Developer Mode and collection</h2>
+<p>Most people use Discord without ever seeing a Snowflake ID, though Discord Support occasionally asks for these multi-digit numbers when troubleshooting an issue. Before you can copy any identifier from the interface, you have to turn on <strong>Developer Mode</strong> in your client settings.</p>
+<h3>Enabling Developer Mode on desktop and mobile</h3>
+<p>The toggle lives in the same <strong>Advanced</strong> section on both platforms, though the navigation path differs slightly:</p>
+<ul>
+<li><strong>Desktop:</strong> Click the cogwheel icon in the bottom-left corner of the desktop app to open <strong>User Settings</strong>, select <strong>Advanced</strong>, and toggle <strong>Developer Mode</strong> on. A checkmark indicates that Developer Mode is active, while an "x" means it is turned off.</li>
+<li><strong>Mobile:</strong> Tap your avatar in the bottom-right corner, then tap the cogwheel in the top-right corner. Scroll down to <strong>Advanced</strong> under <strong>App Settings</strong> and tap the <strong>Developer Mode</strong> toggle until it displays a checkmark.</li>
+</ul>
+<h3>Capturing User, Server, Channel, and Message IDs</h3>
+<p>Once Developer Mode is active, you can pull identifiers directly from servers, group chats, and direct messages.</p>
+<ul>
+<li><strong>User IDs:</strong> Navigate to the user in a server, group chat, or direct message. On desktop, right-click the user and select <strong>Copy User ID</strong>. On mobile, tap the user, open the ellipsis menu in the top-right corner, and tap <strong>Copy User ID</strong>.</li>
+<li><strong>Server IDs:</strong> On desktop, right-click the server icon and click <strong>Copy Server ID</strong>. On mobile, open the server, tap the server name, scroll down, and tap <strong>Copy Server ID</strong>.</li>
+<li><strong>Channel IDs:</strong> Whether you are inspecting a server channel or a group message, right-click the channel on desktop and select <strong>Copy Channel ID</strong>, or long-press the channel on mobile, scroll down, and tap <strong>Copy Channel ID</strong>. If you need to reference that channel inside Discord, wrapping the ID in <code>&lt;#channelidnumber&gt;</code> formats it as a clickable link.</li>
+<li><strong>Message Links and IDs:</strong> To capture a reference to a specific post—including inside a group message—right-click the message on desktop or long-press it on mobile and choose <strong>Copy Message Link</strong>. Pasting that link lets anyone with access to the channel jump straight to the message, and logging the message ID preserves its creation time even if the post is later deleted.</li>
+</ul>
+<h2 id="inside-the-64-bit-snowflake-and-discord-epoch-1420070400000">Inside the 64-bit Snowflake and Discord Epoch 1420070400000</h2>
+<p>Per Discord Developer Documentation, every 64-bit Snowflake packs four deterministic fields from its most-significant bit down to its least-significant bit:</p>
+<ul>
+<li><strong>Bits 63–22 (42 bits):</strong> The timestamp field, recording the number of milliseconds elapsed since <strong>discord epoch 1420070400000</strong> (<code>1420070400000</code> ms, which corresponds to <code>2015-01-01T00:00:00.000Z</code>).</li>
+<li><strong>Bits 21–17 (5 bits):</strong> The internal worker ID.</li>
+<li><strong>Bits 16–12 (5 bits):</strong> The internal process ID.</li>
+<li><strong>Bits 11–0 (12 bits):</strong> An increment counter that supports up to 4,096 IDs per millisecond per process.</li>
+</ul>
+<h3>Decoding a Discord Snowflake timestamp without an API key</h3>
+<p>Because the timestamp sits directly inside those upper 42 bits, converting any Snowflake into an exact UTC creation time requires no API key and no authentication—only 64-bit integer arithmetic. In JavaScript, using <code>BigInt</code> avoids integer precision loss:</p>
+<p><code>Timestamp_ms = (BigInt(snowflake) &gt;&gt; 22n) + 1420070400000n </code></p>
+<p>Shifting the 64-bit value right by 22 bits (<code>&gt;&gt; 22n</code>) drops the 12-bit increment counter, the 5-bit process ID, and the 5-bit worker ID, leaving the raw millisecond offset. Adding <code>1420070400000n</code> anchors that offset back to <code>2015-01-01T00:00:00.000Z</code>, yielding the exact millisecond in UTC when the user account, server, channel, or message was created.</p>
+
+<h2 id="practical-verification-workflows-for-discord-id-osint">Practical verification workflows for Discord ID OSINT</h2>
+<p>Knowing the bit layout of a Snowflake is only useful if you can apply it cleanly under pressure. In day-to-day <strong>discord id osint</strong>, analysts and community moderators typically follow two repeatable workflows: vetting suspicious accounts and reconstructing server or message timelines.</p>
+<h3>Workflow 1: Vetting an impersonator or newly minted raid account</h3>
+<p>When an unfamiliar profile messages members claiming to be a longtime moderator or support representative, start by capturing the immutable identifier rather than relying on the display name or username:</p>
+<ul>
+<li><strong>Copy the User ID:</strong> With Developer Mode enabled, navigate to the account inside a server, group chat, or direct message. Right-click the user on desktop and select <strong>Copy User ID</strong>, or tap the user on mobile, open the top-right ellipsis menu, and choose <strong>Copy User ID</strong>.</li>
+<li><strong>Decode the Discord snowflake timestamp:</strong> Run the 64-bit integer calculation <code>(BigInt(snowflake) &gt;&gt; 22n) + 1420070400000n</code> to convert the upper 42 bits—which measure milliseconds since <strong>discord epoch 1420070400000</strong> (<code>2015-01-01T00:00:00.000Z</code>)—into an exact UTC timestamp.</li>
+<li><strong>Compare the Discord account creation date against the claim:</strong> If the profile claims years of community tenure but its decoded <strong>discord account creation date</strong> falls just hours before a coordinated scam raid, you have an objective contradiction.</li>
+<li><strong>Pair the timestamp with a Discord ID lookup:</strong> Querying public user metadata lets you inspect the account's public avatar, banner, Nitro or Boost status cues, and bitmasked <strong>discord public flags</strong>. Official badges such as Staff, Partner, Bug Hunter, HypeSquad, Early Supporter, or Active Developer provide additional context—for example, confirming whether an account genuinely holds a Discord Staff flag or simply copied a staff member's avatar.</li>
+</ul>
+<h3>Workflow 2: Establishing server provenance and deleted-message timelines</h3>
+<p>Snowflake decoding works identically for guilds, channels, and messages, which makes it practical for incident reconstruction:</p>
+<ul>
+<li><strong>Verify server age:</strong> On desktop, right-click the server icon and choose <strong>Copy Server ID</strong>; on mobile, open the server, tap the server name, scroll down, and tap <strong>Copy Server ID</strong>. Decoding that Snowflake establishes the exact millisecond the server was founded, helping you spot newly spun-up clone servers impersonating established projects.</li>
+<li><strong>Log channel and message IDs before cleanup:</strong> Right-click a channel on desktop or long-press it on mobile to select <strong>Copy Channel ID</strong>, and use <strong>Copy Message Link</strong> on specific posts (including inside group messages) to preserve their IDs. If you need to reference a channel inside an internal moderation log on Discord, formatting the ID as <code>&lt;#channelidnumber&gt;</code> turns it into a clickable link.</li>
+<li><strong>Pinpoint deleted posts:</strong> Even after a suspicious message is removed, a previously logged message ID still decodes to the exact UTC millisecond the post was created.</li>
+</ul>
+<h2 id="common-pitfalls-and-false-positive-traps">Common pitfalls and false-positive traps</h2>
+<p>Even straightforward integer math can lead an investigation astray if you misread what a Snowflake—or a public lookup—actually proves.</p>
+<h3>Precision loss and 64-bit arithmetic errors</h3>
+<p>Because Discord Snowflakes are 64-bit unsigned integers, passing one into a standard 53-bit floating-point number (such as a regular JavaScript <code>Number</code>) silently rounds off the lower bits. Always use <code>BigInt</code> or a 64-bit integer type before shifting right by 22 bits; otherwise, your decoded <strong>discord snowflake timestamp</strong> and worker/process bits will be inaccurate.</p>
+<h3>Legacy pre-2016 IDs and deleted user objects</h3>
+<p>Not every Snowflake returns rich profile data. Per Discord Developer Documentation and public lookup behavior, legacy pre-2016 IDs and deleted user objects carry limited public metadata. Treat a sparse <strong>discord id lookup</strong> result as a technical artifact of account age or deletion status rather than automatic proof of evasion.</p>
+<h3>Overestimating what public signals can prove</h3>
+<p>An old <strong>discord account creation date</strong> or a visible badge in <strong>discord public flags</strong> (such as HypeSquad or Early Supporter) does not guarantee that an account is still controlled by its original owner, nor does a brand-new account automatically prove malicious intent. Just as importantly, never assume a lookup can bridge into private infrastructure: a <strong>discord id lookup</strong> cannot reveal private email addresses, IP addresses, linked real names, mutual private servers, direct messages, or message contents.</p>
+<h2 id="concrete-cleanup-and-mitigation-actions">Concrete cleanup and mitigation actions</h2>
+<p>When an investigation wraps up, a few disciplined habits keep your evidence intact and your workspace clean:</p>
+<ul>
+<li><strong>Capture IDs before banning or deleting:</strong> Always copy User IDs, Server IDs, Channel IDs, and Message Links before purging spam or removing compromised accounts. Once a message is gone, its logged ID is the only way to verify the exact millisecond it was posted.</li>
+<li><strong>Escalate to Discord Support with exact IDs:</strong> As Discord Support notes, its team occasionally asks for User, Server, or Message IDs when assisting with issues. Including the verified numeric IDs alongside your report removes ambiguity if a user changes their display name afterward.</li>
+<li><strong>Document public metadata conservatively:</strong> Record the decoded UTC timestamp, observed <strong>discord public flags</strong>, and public avatar or banner cues as of the time of collection, without extrapolating private details that cannot be observed.</li>
+<li><strong>Toggle Developer Mode off when finished:</strong> If you do not want extra ID-copying options cluttering your daily context menus, return to <strong>User Settings → Advanced</strong> on desktop (or <strong>App Settings → Advanced</strong> on mobile) and switch <strong>Developer Mode</strong> back to the "x" state.</li>
+</ul>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Can a Discord ID lookup reveal someone's IP address, email, or private messages?</h3>
+<p>No. Public lookups and Snowflake decoding only surface the creation timestamp and public profile metadata—such as avatars, banners, Nitro or Boost cues, and bitmasked <strong>discord public flags</strong>. They cannot expose private email addresses, IP addresses, linked real names, mutual private servers, direct messages, or message contents.</p>
+<h3>Why do I need JavaScript BigInt to decode a Discord snowflake timestamp?</h3>
+<p>A Discord Snowflake is a 64-bit unsigned integer packing four fields: 42 timestamp bits measuring milliseconds since <strong>discord epoch 1420070400000</strong> (<code>2015-01-01T00:00:00.000Z</code>), 5 worker ID bits, 5 process ID bits, and 12 increment bits. Using <code>BigInt</code> in <code>(BigInt(snowflake) &gt;&gt; 22n) + 1420070400000n</code> prevents 64-bit precision loss when shifting past the lower 22 bits.</p>
+<h3>Can I still find out when a deleted message was sent if I have its ID?</h3>
+<p>Yes. As long as you logged the message ID or copied the message link before the post was removed, decoding that Snowflake ID still yields the exact UTC millisecond when the message was originally created, even though the message text itself is no longer accessible.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://docs.discord.com/developers/reference" rel="noopener noreferrer">Discord: Discord Developer Docs: Reference & Snowflakes</a></li>
+  <li><a href="https://discord.com/developers/docs/resources/user#user-object-user-flags" rel="noopener noreferrer">Discord: Discord Developer Docs: User Object & Public Flags</a></li>
+  <li><a href="https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID" rel="noopener noreferrer">Discord Support: Where Can I Find My User/Server/Message ID?</a></li>
+</ul>
+
+<p>Inspect public Discord account creation timestamps and IDs with the <a href="/discord-id-lookup.html">MyRecon Discord ID lookup</a>.</p>
+      <div class="callout">
+        <p><strong>Use these checks for your own accounts or work you are authorised to do.</strong> MyRecon reports public-source results; a matching handle is not proof that two accounts belong to the same person. See our <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
+      </div>
+      <aside class="blog-related" aria-label="Related articles"><h2 id="continue-your-research">Continue your research</h2><ul><li><a href="/blog/cross-platform-identity-correlation.html">Cross-Platform Identity Correlation and Evidence Graphs</a></li><li><a href="/blog/osint-username-tools-and-techniques.html">OSINT Handle Investigation and Verification Methods</a></li><li><a href="/blog/email-header-analysis-spf-dkim-dmarc-spoofing.html">Email header analysis: reading SPF, DKIM, DMARC, and spoofing clues</a></li></ul></aside>
+      <p><a href="/#tool">Try the MyRecon OSINT tool</a> · <a href="/username-checker.html">Username checker</a> · <a href="/blog/">More from the MyRecon blog</a> · <a href="/guides/">Browse all guides</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/consent.js?v=10"></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+</body>
+</html>

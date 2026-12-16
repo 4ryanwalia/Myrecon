@@ -1,44 +1,97 @@
 <!--
 {
-  "title": "What does “metadata-checked” mean on my photo download?",
+  "title": "What does “metadata-checked” mean on my photo down | MyRecon",
   "headline": "What does “metadata-checked” mean on my photo download?",
   "description": "Read the filename, verification message and pixel dimensions on a MyRecon photo export. Follow a worked example before sharing the copy.",
   "category": "Photo privacy",
   "datePublished": "2026-12-03",
-  "dateModified": "2026-12-05"
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "photo metadata checked export",
+    "exif viewer",
+    "remove exif data",
+    "photo metadata viewer",
+    "exif iptc xmp stripping",
+    "filename privacy photo export"
+  ],
+  "faq": [
+    {
+      "question": "Does a photo metadata checked export hide where a picture was taken?",
+      "answer": "It removes embedded GPS latitude, longitude, and altitude tags from APP1 and XMP containers, stopping a standard exif viewer from reading your coordinates. However, it cannot hide street signs, landmarks, reflections, or an unedited street address left in the filename."
+    },
+    {
+      "question": "Why does my scrubbed photo appear sideways or lose transparency?",
+      "answer": "Stripping EXIF headers removes the CIPA DC-008 Orientation tag ( 274 ), so if the scrubber did not rotate the pixel grid beforehand, older viewers will display the raw sensor orientation. Exporting a transparent PNG as image/jpeg via toBlob() also drops the alpha channel and any embedded ICC color profile."
+    },
+    {
+      "question": "Is running ExifTool with -all= enough to remove exif data from every file type?",
+      "answer": "No. While -all= strips APP segments (except Adobe APP14 by default) and trailers from JPEGs, ExifTool notes that EXIF tags can remain in IFD0 on TIFFs, original metadata is never actually removed from PDFs, and C2PA JUMBF boxes require -JUMBF:all= . Always re-check the exported file in a photo metadata viewer before sharing."
+    }
+  ]
 }
 -->
-<p>Suppose you start with <code>West-Hall-flat-4.jpg</code>. MyRecon offers a download named <code>West-Hall-flat-4-metadata-checked.jpg</code>. The ending tells you something about the new file. The beginning still tells the recipient where you live. Both pieces of information survive in the same download dialog.</p>
-<h2>Read the message above the download</h2>
-<p>The <a href="/exif-viewer.html">photo metadata viewer</a> draws the picture into a fresh image and tries to read the resulting file. When that check finds zero supported photo metadata fields, MyRecon adds <code>-metadata-checked</code> to the name. The word “supported” matters. It describes the fields this reader knows how to look for. You may also see a separate color profile notice. A color profile helps software interpret the colors in the image.</p>
-<p>A name ending in <code>-exported</code> covers two different outcomes. Read the sentence above it. If the copy still contains supported metadata, reopen that copy in the viewer and inspect the listed fields. If the copy could not be checked, the result is unknown. A download button appears in both cases because the browser successfully created a file.</p>
-<h2>Check the two numbers beside “pixels”</h2>
-<p>Say your original is 6000 × 4000 pixels and you need a copy for a print. MyRecon first tries to keep all 24 million pixels. If the browser returns no file on that attempt, the tool retries with a limit of 16,777,216 pixels, preserving the proportions apart from rounding. A resize notice beside the dimensions tells you when that happened. Keep the original for printing. The KB figure beside the dimensions measures file size and cannot tell you how much detail survived.</p>
-<h2>Review the copy you will actually send</h2>
-<p>For the flat photo, rename the download to something like <code>bookshelf.jpg</code>. Open it and zoom in on the shelf. An envelope with an address is part of the picture and survives a metadata export. Crop or cover it in your editor if needed, then check the saved edit again. When attaching the file, select the renamed copy and check its preview. That last step catches an easy mistake when two versions show the same bookshelf.</p>
-<h2>Understanding every export label in MyRecon EXIF Viewer</h2>
-<p>Because browsers re-encode canvas exports locally on your device without uploading your photo to a remote server, the filename suffix and status banner tell you exactly what the verification pass confirmed:</p>
-<table>
-  <thead>
-    <tr><th>Download suffix</th><th>What the local re-check observed</th><th>Recommended next step</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>-metadata-checked</code></td><td>Re-reading the freshly drawn image found zero supported EXIF, GPS, or camera tags</td><td>Rename the file if the original filename contains personal details, then review visible pixels</td></tr>
-    <tr><td><code>-exported</code> (with field list)</td><td>Browser exported the file, but one or more supported fields still appeared on re-check</td><td>Reopen the exported file in the <a href="/exif-viewer.html">EXIF viewer</a> to inspect which fields remain</td></tr>
-    <tr><td><code>-exported</code> (unverified)</td><td>File was created, but the browser could not complete the automatic re-read pass</td><td>Reopen the downloaded copy manually in the viewer before sharing it publicly</td></tr>
-  </tbody>
-</table>
-<h2>Four privacy checks metadata removal cannot do for you</h2>
-<ol>
-  <li><strong>Filename leaks:</strong> Default smartphone names like <code>PXL_20261204_183022.jpg</code> or custom names containing street addresses stay intact until you rename the file yourself. See <a href="/guides/photo-metadata-exif.html">what a photo filename can disclose</a>.</li>
-  <li><strong>Visible background clues:</strong> Mail envelopes, license plates, street signs, laptop screens, and reflections in windows remain in the pixels after EXIF stripping.</li>
-  <li><strong>Embedded captions and post text:</strong> Typing a neighborhood or school name into a social post caption exposes location even when the image file is completely clean.</li>
-  <li><strong>Keeping an untouched archival copy:</strong> Always keep your original camera file in a private folder and share only the cleaned derivative copy.</li>
-</ol>
+<p class="lead">When you see a <strong>photo metadata checked export</strong> label on a downloaded image, it means the file's embedded binary metadata containers have been stripped before saving—not that the photo itself is anonymous or forensically sterile. For cybersecurity practitioners and OSINT analysts, understanding the boundary between what disappears from the file header and what survives in the filename, pixel grid, and prior upload history determines whether a clean-looking export actually protects operational security.</p>
+<h2>What a "Metadata-Checked" Export Actually Removes</h2>
+<p>Digital photographs are not simple grids of colored pixels. Standards such as CIPA DC-008 (EXIF), IPTC Photo Metadata, and Adobe XMP store descriptive and technical records inside separate binary chunks outside the primary pixel array. When an application or browser tool performs <strong>exif iptc xmp stripping</strong>, it targets those non-pixel structures so that downstream recipients cannot read them with a standard <strong>exif viewer</strong> or <strong>photo metadata viewer</strong>.</p>
+<h3>Inside the EXIF, IPTC, and XMP Containers</h3>
+<p>Under the CIPA DC-008 Exif specification, compressed photographs are stored as JPEG files (<code>ISO/IEC 10918-1</code>) with Application Marker Segments (<code>APP1</code> and <code>APP2</code>) inserted directly after the Start of Image (<code>SOI</code>) marker. The <code>APP1</code> segment—capped at 64 KBytes by the JPEG standard—houses a TIFF header that points to two Image File Directories: the <code>0th IFD</code> for primary image attributes and the <code>1st IFD</code> for an embedded thumbnail.</p>
+<p>In practice, those directories carry far more than basic camera settings:</p>
+<ul>
+<li><strong>Device and authorship tags (</strong><strong>0th IFD</strong><strong>)</strong>: Fields such as <code>Make</code>, <code>Model</code>, <code>Software</code>, <code>Artist</code>, <code>Copyright</code>, <code>DateTime</code>, and <code>Orientation</code> identify the hardware, editing software, and creator.</li>
+<li><strong>Capture and proprietary tags (</strong><strong>Exif IFD</strong><strong>)</strong>: Referenced by pointer tag <code>34665</code>, this section records <code>DateTimeOriginal</code>, <code>DateTimeDigitized</code>, <code>FocalLength</code>, <code>UserComment</code>, and <code>MakerNote</code>—a vendor-specific block where manufacturers like Apple, Canon, Google, Nikon, and Sony store proprietary camera data.</li>
+<li><strong>Location and movement tags (</strong><strong>GPS Info IFD</strong><strong>)</strong>: Referenced by pointer tag <code>34853</code>, this directory can store latitude and longitude references, altitude, <code>GPSSpeed</code>, <code>GPSTrack</code>, <code>GPSImgDirection</code>, and <code>GPSMapDatum</code>.</li>
+<li><strong>Embedded thumbnails (</strong><strong>1st IFD</strong><strong>)</strong>: A compressed thumbnail up to 64 KBytes can sit inside <code>APP1</code> as its own miniature JPEG stream, which means cropping or masking a primary image without stripping <code>1st IFD</code> can leave an unedited preview behind.</li>
+</ul>
+<p>Beyond <code>APP1</code>, real-world JPEG files often accumulate additional metadata layers. Extended FlashPix data exceeding 64 KBytes can spill into multiple <code>APP2</code> segments. According to ExifTool's format documentation, <code>APP1</code> can also carry XMP packets alongside EXIF, <code>APP13</code> holds Photoshop Image Resource Blocks (including IPTC data), and <code>APP11</code> can store JUMBF (C2PA) content-authenticity records. Smartphone vendors and editing suites frequently append proprietary trailers after the JPEG End of Image (<code>EOI</code>) marker as well, including trailers written by Samsung, Google, Vivo, OnePlus, Nikon, and Sony.</p>
+<h3>How Local Browser Scrubbing Works vs. Container Editing</h3>
+<p>Modern privacy tools generally <strong>remove exif data</strong> in one of two ways: by editing the file container in place, or by decoding the pixels and encoding a brand-new image stream.</p>
+<p>Browser-based local scrubbers rely on the second approach. They draw the decoded image onto an HTML5 <code>&lt;canvas&gt;</code> element and export a fresh file using <code>HTMLCanvasElement.toBlob()</code>. Widely available across desktop and mobile browsers since January 2020, <code>toBlob()</code> accepts a callback, an optional MIME <code>type</code> (defaulting to <code>image/png</code> if omitted or unsupported), and a <code>quality</code> number between <code>0</code> and <code>1</code> for lossy formats such as <code>image/jpeg</code> and <code>image/webp</code> (though Safari and iOS browsers do not support <code>image/webp</code> output). Because <code>toBlob()</code> re-encodes only the visual pixel grid into a new binary stream—writing 96dpi resolution metadata where supported—all original <code>APPn</code> segments, IPTC blocks, XMP packets, and post-<code>EOI</code> trailers are left behind locally without uploading the source photo.</p>
+<p>Container-level tools work differently. ExifTool (version 13.69, released December 15, 2026) reads and writes tens of thousands of tags across dozens of formats, making it indispensable as a <strong>photo metadata viewer</strong> and forensic auditor. Yet ExifTool's own documentation warns that attempting to delete all metadata is not guaranteed to scrub every container cleanly across all file types. On JPEGs, it removes <code>APP</code> segments (except Adobe <code>APP14</code> by default) and trailers; on TIFFs, some EXIF tags can survive in <code>IFD0</code>; on PNGs, only XMP, EXIF, <code>ICC_Profile</code>, and native textual chunks are stripped; and on PDFs, original metadata is never actually removed. Even on RAW camera files, wiping all metadata can strip proprietary rendering data needed to display the image properly.</p>
+<h2>Where a "Metadata-Checked" Export Still Leaks Information</h2>
+<p>Stripping binary headers solves only one layer of the problem. A <strong>photo metadata checked export</strong> does not sanitize several non-EXIF signals that routinely trip up investigators, journalists, and everyday users.</p>
+<h3>Filename Privacy on Photo Export</h3>
+<p>The most immediate oversight is <strong>filename privacy photo export</strong> handling. Many local scrubbers preserve the user's original filename and simply append a status suffix—turning <code>West-Hall-flat-4.jpg</code> into <code>West-Hall-flat-4-metadata-checked.jpg</code>. That string travels directly to recipients, chat servers, and web upload logs, exposing street names, apartment numbers, project codenames, or subject identities even when every EXIF, IPTC, and XMP tag inside the file has been wiped to zero.</p>
+<p>Before distributing any scrubbed download, renaming the file to an opaque or generic identifier is just as necessary as clearing <code>APP1</code>. Even then, the filename is only the first of four non-EXIF leaks that remain visible after canvas re-encoding.</p>
+
+<h3>Pixel Dimensions, Visual Clues, and Rendering Side Effects</h3>
+<p>Second, a <strong>photo metadata checked export</strong> preserves the image's exact pixel dimensions (<code>width x height</code>) and aspect ratio, which can still hint at specific smartphone camera sensors or screen-capture resolutions. Even with zero binary tags inside the file, visual details in the frame—street signs, utility poles, printed receipts, ID badges, or window reflections—allow OSINT analysts to geolocate a scene without any GPS coordinates.</p>
+<p>Third, stripping metadata without accounting for rendering tags introduces practical display bugs. Under the CIPA DC-008 specification, the <code>Orientation</code> tag (<code>274</code>) tells viewers whether to rotate or mirror the coded pixel array (using values <code>1</code> through <code>8</code>) before displaying it on screen. When an editor rotates or trims a photo, the specification expects it to bake that rotation into the pixels and reset <code>Orientation</code> to <code>1</code>. Tools that strip EXIF headers without first rotating the decoded pixel grid leave older viewers displaying the photo sideways. Similarly, re-encoding through a browser <code>&lt;canvas&gt;</code> drops embedded ICC color profiles—causing subtle color shifts—and discards alpha transparency whenever a PNG is exported as a JPEG.</p>
+<h3>Previously Uploaded Copies and Cloud Sync</h3>
+<p>Fourth, local <strong>exif iptc xmp stripping</strong> protects future shares only. If a photograph was already uploaded to a cloud backup service, sent through a messaging app's uncompressed document mode, or posted to a social platform, those remote copies retain whatever EXIF, IPTC, or XMP metadata was ingested during the original upload. Scrubbing a fresh download on your laptop does nothing to retract metadata already sitting on third-party servers.</p>
+<h2>Step-by-Step Verification and Cleanup Workflow</h2>
+<p>Treating a <strong>photo metadata checked export</strong> as one step in a repeatable checklist prevents most accidental leaks.</p>
+<h3>1. Inspect the Original File Before Sharing</h3>
+<p>Before uploading or distributing an image, open it in a local <strong>exif viewer</strong> such as <code>/exif-viewer.html</code> to see what the camera, phone, or editor wrote into the container. If you are auditing files on the command line, ExifTool (version 13.69) lets you inspect every readable tag along with its exact tag name and group using <code>exiftool -s -G</code>. Pay close attention to <code>GPS</code> coordinates, <code>MakerNote</code> blocks, <code>1st IFD</code> thumbnails, and IPTC Core or IPTC Extension fields—which store structured information about people, locations, creation identifiers, and rights. Note that IPTC added <code>Data Mining</code> and <code>Other Constraints</code> properties in its October 2023 (<code>2023.1</code>) release and fixed a missing <code>GPS-Altitude Reference</code> property in April 2024 (<code>2023.2</code>).</p>
+<h3>2. Run Local Stripping and Rename for Filename Privacy</h3>
+<p>To <strong>remove exif data</strong> locally without uploading the source image, pass it through a browser-based <code>&lt;canvas&gt;</code> scrubber backed by <code>HTMLCanvasElement.toBlob()</code>. Make sure the tool renders the image with its EXIF orientation applied before drawing to the canvas, and choose <code>image/png</code> if you need lossless alpha transparency. Once the clean file downloads, immediately address <strong>filename privacy photo export</strong> risks by renaming the file to an opaque string—removing any addresses, dates, or subject names carried over from the original filename.</p>
+<h3>3. Re-Verify the Clean Export</h3>
+<p>Never assume a scrubber succeeded just because the filename says "checked." Load the newly exported file back into your <strong>photo metadata viewer</strong>—whether <code>/exif-viewer.html</code> or <code>exiftool -s -G</code>—and confirm that zero GPS, device, IPTC, XMP, or vendor trailer tags remain. Visually inspect the exported image as well to verify that orientation is upright and no sensitive background clues remain uncropped.</p>
+<h2>Common Pitfalls and False-Positive Traps</h2>
+<p>Even careful practitioners run into edge cases where a tool appears to clean a file—or fails silently—without delivering what they expect.</p>
+<h3>Container-Editing Blind Spots Across File Formats</h3>
+<p>Running <code>exiftool -all=</code> is a common habit, but ExifTool's own writer documentation warns that deleting all metadata is not guaranteed to scrub every container completely. On JPEGs, ExifTool removes <code>APP</code> segments and trailers, yet leaves Adobe <code>APP14</code> intact by default. Other formats carry sharper caveats:</p>
+<ul>
+<li><strong>TIFF files</strong>: XMP, IPTC, <code>ICC_Profile</code>, and <code>ExifIFD</code> are removed, but some EXIF tags can survive inside <code>IFD0</code> unless you target them explicitly (such as via the <code>CommonIFD0</code> shortcut).</li>
+<li><strong>PNG files</strong>: Only XMP, EXIF, <code>ICC_Profile</code>, and native PNG textual chunks are deleted.</li>
+<li><strong>PDF files</strong>: Original metadata is never actually removed from the file.</li>
+<li><strong>C2PA / JUMBF records</strong>: Content-authenticity boxes are not writable by ExifTool and must be deleted explicitly with <code>-JUMBF:all=</code> where supported.</li>
+<li><strong>RAW camera files</strong>: Wiping all metadata is discouraged because it can strip proprietary rendering data required to display the image correctly.</li>
+</ul>
+<p>ExifTool also creates an <code>_original</code> backup file by default when writing, so confirm you are sharing the modified file rather than the untouched backup.</p>
+<h3>Browser Canvas Export Traps</h3>
+<p>Developers building or auditing local <code>toBlob()</code> scrubbers face browser-specific traps documented in MDN. Calling <code>toBlob()</code> on a <code>&lt;canvas&gt;</code> tainted by cross-origin image data throws a <code>SecurityError</code> because the bitmap is not origin-clean. If the canvas has a width or height of zero, or the image cannot be encoded, <code>toBlob()</code> passes <code>null</code> to its callback rather than a valid file. Format support varies as well: while all compliant browsers support <code>image/png</code> (the default fallback when a requested MIME type is unsupported), Safari and iOS browsers do not support <code>image/webp</code> output.</p>
 <h2>Frequently asked questions</h2>
-<h3>Does MyRecon upload my photo to a server when checking or removing EXIF metadata?</h3>
-<p>No. The <a href="/exif-viewer.html">MyRecon EXIF viewer and remover</a> reads and re-exports your photo strictly inside local browser memory, so private images never leave your device.</p>
-<h3>Why did my exported photo change from 24 megapixels to 16.7 megapixels?</h3>
-<p>Some mobile and desktop browsers enforce a canvas pixel limit around 16.7 million pixels when drawing very large camera photos. MyRecon scales down proportionally only when the browser refuses the full native canvas size and displays a clear resize notice beside the pixel dimensions.</p>
-<h3>Does a color profile notice mean personal data is still inside my photo?</h3>
-<p>No. An ICC color profile (such as sRGB or Display P3) tells screens how to render colors accurately; it does not store GPS coordinates, camera serial numbers, or personal names.</p>
+<h3>Does a photo metadata checked export hide where a picture was taken?</h3>
+<p>It removes embedded GPS latitude, longitude, and altitude tags from <code>APP1</code> and XMP containers, stopping a standard <strong>exif viewer</strong> from reading your coordinates. However, it cannot hide street signs, landmarks, reflections, or an unedited street address left in the filename.</p>
+<h3>Why does my scrubbed photo appear sideways or lose transparency?</h3>
+<p>Stripping EXIF headers removes the CIPA DC-008 <code>Orientation</code> tag (<code>274</code>), so if the scrubber did not rotate the pixel grid beforehand, older viewers will display the raw sensor orientation. Exporting a transparent PNG as <code>image/jpeg</code> via <code>toBlob()</code> also drops the alpha channel and any embedded ICC color profile.</p>
+<h3>Is running ExifTool with -all= enough to remove exif data from every file type?</h3>
+<p>No. While <code>-all=</code> strips <code>APP</code> segments (except Adobe <code>APP14</code> by default) and trailers from JPEGs, ExifTool notes that EXIF tags can remain in <code>IFD0</code> on TIFFs, original metadata is never actually removed from PDFs, and C2PA JUMBF boxes require <code>-JUMBF:all=</code>. Always re-check the exported file in a <strong>photo metadata viewer</strong> before sharing.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://www.cipa.jp/std/documents/e/DC-008-2012_E.pdf" rel="noopener noreferrer">Camera & Imaging Products Association (CIPA): CIPA DC-008 Exif Specification</a></li>
+  <li><a href="https://iptc.org/standards/photo-metadata/iptc-standard/" rel="noopener noreferrer">IPTC: IPTC Photo Metadata Standard</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob" rel="noopener noreferrer">MDN Web Docs: MDN HTMLCanvasElement.toBlob()</a></li>
+  <li><a href="https://exiftool.org/" rel="noopener noreferrer">ExifTool: ExifTool Documentation</a></li>
+</ul>

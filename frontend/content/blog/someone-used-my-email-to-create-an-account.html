@@ -5,39 +5,106 @@
   "description": "Got a sign-up or verification email you didn't request? Check whether it's a typo, phishing, or a sign of account misuse, and see what to do next.",
   "category": "Account security",
   "datePublished": "2026-11-29",
-  "dateModified": "2026-11-29"
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "someone used my email to create an account",
+    "unexpected verification email",
+    "someone signed up with my email",
+    "unfamiliar account confirmation email",
+    "phishing verification code",
+    "check email account activity"
+  ],
+  "faq": [
+    {
+      "question": "If someone used my email to create an account, does that mean my inbox is hacked?",
+      "answer": "No. An email address by itself is not enough to access your online accounts. In many cases, someone used my email to create an account by mistyping their own address, or automated bots tested leaked address lists, or scammers sent a fake alert to lure you into clicking a link."
+    },
+    {
+      "question": "What should I do if I accidentally clicked an unfamiliar account confirmation email?",
+      "answer": "If it was a genuine Google verification email, you can keep or delete the account after resetting its password to sign in. If it was a phishing link, update your security software and scan your device for malware, and visit IdentityTheft.gov if you shared financial or personal details."
+    },
+    {
+      "question": "Why did my email show up in a breach for a site I never joined?",
+      "answer": "HIBP explains that an address can appear against an unfamiliar service because another company acquired your data, the service rebranded under a new name, or another person used your address to sign up. Checking your breach history alongside your account's sign-in activity helps you separate old third-party data sharing from active abuse."
+    }
+  ]
 }
 -->
-<p class="lead">If you receive a verification email for an account you didn't create, leave the link and code alone. A genuine message can come from a mistyped address, while a fake can imitate a real service. Open the official app or help centre separately if you need to check. The message alone can't tell you whether someone accessed your inbox.</p>
+<p class="lead">Opening your inbox to find that <strong>someone used my email to create an account</strong> is jarring, but an unexpected verification email does not automatically mean your email account has been breached. Treating the message as a triage problem—separating innocent typos, automated bot probes, and phishing lures before you click anything—lets you contain the risk without handing an attacker the access they want.</p>
+<h2>Why You Received an Unexpected Verification Email</h2>
+<p>An <strong>unfamiliar account confirmation email</strong> usually stems from one of three mechanisms: human error, automated list testing, or social engineering. Understanding which mechanism is at work determines whether you can safely ignore the message or need to hunt for a deeper compromise.</p>
+<h3>Innocent Typos and Account Recovery Mix-Ups</h3>
+<p>The most benign explanation is that someone with a similar address mistyped their own details. Swapped digits in a username or confusion over dotted versus undotted Gmail aliases frequently route signup and recovery prompts to the wrong person.</p>
+<p>Major providers account for this directly in their documentation. Google Account Help notes that if you receive a <code>'Google email verification'</code> message you did not request, another user likely entered your address by mistake while trying to recover their own account. In that scenario, you do not need to take any action; disregarding the email leaves the account unverified. If you accidentally click the verification link anyway, Google explains that you can either continue using the account or delete it, though you will have to reset the password first to sign in.</p>
+<h3>Automated Bot Signups and Credential-Stuffing Probes</h3>
+<p>When no human typo fits the pattern, the trigger is often automated. Attackers routinely feed email lists harvested from older data breaches into signup forms to test which inboxes are still active.</p>
+<p>From an OSINT standpoint, seeing your address tied to a service you never joined is a known artifact of how data circulates online. Have I Been Pwned (HIBP) notes that an email address can appear in breaches for unfamiliar sites because another person signed you up, because a service rebranded, or because a company acquired your data from another platform. Even when your address surfaces in a breach or automated probe, an email address on its own is not enough for someone to gain access to your online accounts.</p>
+<h3>Phishing Lures Disguised as Account Confirmations</h3>
+<p>The third mechanism is a deliberate lure. Instead of a genuine signup, the message may be a <strong>phishing verification code</strong> or a fabricated alert impersonating Google, Microsoft, a bank, a credit card issuer, or an online payment app. The goal is to frighten you into clicking a malicious link—such as a fake "Cancel account" button—or opening an infected attachment.</p>
+<p>In its guidance on recognizing phishing, the Federal Trade Commission (FTC) (September 2022) warns that scammers launch thousands of these attacks every day. Common pretexts include claiming there was a suspicious login attempt, asserting that an account is on hold over a billing problem, attaching a fake invoice, or asking you to confirm personal or financial details. Even when an email displays a real company's logo, red flags include a generic greeting and an invitation to click a link to update payment information—something legitimate companies will not ask you to do by email or text.</p>
+<h3>Email Bombing: When a Signup Flood Masks a Real Alert</h3>
+<p>One pattern warrants immediate attention: a sudden burst of legitimate signup confirmations arriving from dozens of unrelated websites within minutes. This tactic, known as email bombing or subscription bombing, is used to bury a single high-value security alert under a wall of inbox noise.</p>
+<p>When an unexplained signup spike hits, attackers are often trying to hide a genuine notification—such as a bank wire confirmation, a mobile carrier SIM-swap or port-out notice, or a cloud password reset. Rather than simply deleting the flood, search your inbox right away for financial, telecom, and identity alerts to verify that nothing critical was slipped past you.</p>
+<h2>Safe Triage When Someone Signed Up With My Email</h2>
+<p>If you suspect <strong>someone signed up with my email</strong>, your first rule is simple: do not click any links, buttons, or attachments inside the message. Safe triage happens outside the email itself.</p>
+<h3>Zero-Click Inspection and Sender Verification</h3>
+<p>Start by inspecting the full sender address rather than trusting the display name. Next, apply the FTC's baseline triage question: do you actually have an account with the company, or know the person who contacted you?</p>
+<p>If the answer is no, treat the message as a potential phishing attempt—check for scam indicators, report it, and delete it. If the answer is yes, contact the organization through a website or phone number you know to be genuine, never through the links or contact details embedded in the email, because those links and attachments can install malware.</p>
+<h3>Auditing Your Primary Inbox Directly</h3>
+<p>To <strong>check email account activity</strong> without touching the suspicious message, open a fresh browser window and navigate independently to your email provider's security dashboard. Look for unfamiliar sign-ins, unrecognized connected devices, or hidden mail-forwarding rules.</p>
+<p>On a Google account, review your Google Account Security Activity. On a Microsoft account, check Microsoft Recent Activity and the Security tab at <code>account.microsoft.com/security</code>, where you can also review your registered sign-in and verification methods.</p>
+<p>If the message turns out to be a genuine confirmation from a third-party merchant you did not join, leaving the verification link unclicked normally prevents the account from activating or lets the pending request expire on its own. Should unwanted emails from that merchant continue, reach out to them through their independently verified website to have your address unlinked.</p>
 
-<h2>Choose the situation that matches what you received</h2>
-<div class="editorial-table-wrap" tabindex="0" role="region" aria-label="Unexpected email and suggested action">
-  <table>
-    <caption>What to do with an unexpected sign-up or security message</caption>
-    <thead><tr><th scope="col">What you received</th><th scope="col">What to do</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">A verification link or code from an unfamiliar service</th><td><a href="#unexpected-verification-code">Leave it unused</a>. Report a suspicious message through your email app.</td></tr>
-      <tr><th scope="row">Repeated account mail from a service you verified independently</th><td><a href="#report-an-unfamiliar-account">Contact the service through its official support page</a> about removing your address.</td></tr>
-      <tr><th scope="row">A reset or sign-in alert for an account you recognise</th><td><a href="#check-for-actual-account-access">Check recent activity directly in that account</a>.</td></tr>
-      <tr><th scope="row">A sign-in, recovery change, or sent message you don't recognise in your own mailbox</th><td><a href="#secure-your-email-account">Secure your email account through its provider</a>.</td></tr>
-    </tbody>
-  </table>
-</div>
+<h2>Practical Workflows to Verify Exposure and Account Security</h2>
+<p>Once you have inspected the message without clicking inside it, the next step is verifying whether your address is circulating in public leaks and confirming that your primary account's recovery settings have not been altered.</p>
+<h3>Checking Your Address Against Public Breaches, Pastes, and Stealer Logs</h3>
+<p>Start by searching your email address on Have I Been Pwned (HIBP) to see whether it appears in a known data breach, spam list, malware dataset, or stealer log. In HIBP's taxonomy, a standard breach means data was exposed on a vulnerable service, whereas a malware breach—such as the Emotet data provided to HIBP by the US FBI and the Dutch NHTCU in April 2021—indicates that a personal device may have been compromised. Stealer logs are even more specific: they come from malicious software on infected machines that captures email addresses, passwords, and the exact websites where those credentials were entered at login.</p>
+<p>For privacy, HIBP's public search only returns results for a single user-provided email address or username at a time. If your address appears in one of the 91 sensitive breaches currently indexed in the system, you will not see it in a public lookup; you must sign into the HIBP dashboard and verify that you can receive email at that address. You can also check exposed passwords separately through Pwned Passwords, which stores SHA-1 hashes rather than plaintext and never pairs passwords with email addresses, so checking both does not expose a usable credential pair.</p>
+<p>If you subscribe to HIBP's notification service, alerts are sent exclusively to the monitored address from <code>noreply@haveibeenpwned.com</code>. When expected verification or alert emails fail to arrive, HIBP notes that more than 99% of the time the destination mail server bounced the message, so allow-listing that sender address helps ensure delivery.</p>
+<h3>Reviewing and Hardening Sign-In Verification Methods</h3>
+<p>While you <strong>check email account activity</strong>, audit the verification methods tied to your primary account so an attacker cannot lock you out or intercept future codes. On a Microsoft account, open <code>account.microsoft.com/security</code>, select <strong>Manage how I sign in</strong>, and review every listed option.</p>
+<p>Microsoft allows up to 10 verification methods across three categories:</p>
+<ul>
+<li><strong>An alternate email address</strong>, which can belong to a trusted partner or family member for emergencies, though it cannot be another username on the same account.</li>
+<li><strong>An authenticator app</strong>, such as Microsoft Authenticator, which works even when the verification device is offline.</li>
+<li><strong>A passkey</strong>, which uses your face, fingerprint, or device PIN as a phish-resistant replacement for a password that cannot be guessed or stolen.</li>
+</ul>
+<p>Note that Microsoft is phasing out SMS for authentication and account recovery, so the option to add a new phone number may not appear in your security dashboard. Also make sure any listed email addresses or phone numbers stay current—changing a work or school email without updating your recovery list can lock you out of your account.</p>
+<h2>Common Pitfalls and False-Positive Traps</h2>
+<p>Even experienced practitioners misread signals during account triage. Two traps in particular lead to either false confidence or unnecessary panic.</p>
+<h3>Treating a Clean Breach Check as Proof of Safety</h3>
+<p>A clean result on HIBP does not guarantee your address is unexposed. As HIBP's documentation points out, "absence of evidence is not evidence of absence": many breaches are never publicly released, many go undetected, and previously indexed records disappear if an address is opted out or data is retired.</p>
+<p>The reverse is also true. Finding your email in a "paste"—a public text dump on a site like Pastebin that HIBP typically indexes within 40 seconds before it may be removed—does not automatically mean your account was breached. Review the paste's context first, when it is still available, before assuming a compromise.</p>
+<h3>Plus Aliasing Blind Spots and Accidental Verification Clicks</h3>
+<p>Some users rely on plus aliasing (such as <code>name+service@example.com</code>) to spot where <strong>someone signed up with my email</strong>, but HIBP notes that plus aliasing appears in only about 0.03% of loaded addresses and is not currently matched as a general pattern. Do not rely on alias-based breach alerts to catch every automated signup probe.</p>
+<p>Another common mistake is clicking the link inside an <strong>unexpected verification email</strong> out of reflex. If that happens with a <code>'Google email verification'</code> message, Google Account Help states you can either keep or delete the account, but you will have to reset the password first before you can sign in.</p>
+<h2>Cleanup and Mitigation Actions</h2>
+<p>Once you know what triggered the message, shift from investigation to cleanup and long-term hardening.</p>
+<h3>If You Clicked a Phishing Verification Code or Link</h3>
+<p>If you suspect you entered sensitive information—such as a Social Security number, credit card number, or bank account details—into a fake <strong>phishing verification code</strong> page, go directly to <code>IdentityTheft.gov</code> for recovery steps tailored to the specific data you lost. If you clicked a link or opened an attachment that may have installed malware, update your computer's security software, run a full scan, and remove anything it flags.</p>
+<h3>Baseline Defenses and Reporting</h3>
+<p>The FTC recommends four baseline defenses against phishing and account takeover:</p>
+<ul>
+<li>Use security software on your computer and set it to update automatically.</li>
+<li>Set your cell phone's software to update automatically.</li>
+<li>Enable multi-factor authentication—combining something you know (a password or PIN), something you have (an authenticator app, one-time code, or security key), or something you are (a fingerprint, face, or retina scan)—so a stolen password alone is not enough to log in.</li>
+<li>Back up data on both your computer and your phone to an external hard drive or the cloud.</li>
+</ul>
+<p>If the <strong>unfamiliar account confirmation email</strong> was a phishing lure, report it: forward phishing emails to the Anti-Phishing Working Group at <code>reportphishing@apwg.org</code>, forward phishing texts to <code>SPAM (7726)</code>, and file a report with the FTC at <code>ReportFraud.ftc.gov</code>. Finally, remember that changing your password after a breach secures the account going forward, but HIBP retains the breach entry as an immutable historic record unless you use its opt-out feature.</p>
+<h2>Frequently asked questions</h2>
+<h3>If someone used my email to create an account, does that mean my inbox is hacked?</h3>
+<p>No. An email address by itself is not enough to access your online accounts. In many cases, <strong>someone used my email to create an account</strong> by mistyping their own address, or automated bots tested leaked address lists, or scammers sent a fake alert to lure you into clicking a link.</p>
+<h3>What should I do if I accidentally clicked an unfamiliar account confirmation email?</h3>
+<p>If it was a genuine Google verification email, you can keep or delete the account after resetting its password to sign in. If it was a phishing link, update your security software and scan your device for malware, and visit <code>IdentityTheft.gov</code> if you shared financial or personal details.</p>
+<h3>Why did my email show up in a breach for a site I never joined?</h3>
+<p>HIBP explains that an address can appear against an unfamiliar service because another company acquired your data, the service rebranded under a new name, or another person used your address to sign up. Checking your breach history alongside your account's sign-in activity helps you separate old third-party data sharing from active abuse.</p>
 
-<h2 id="unexpected-verification-code">Can I ignore a verification email I didn't request?</h2>
-<p>Leave the code unused and the request unapproved. Never pass the code to someone who calls or messages you about the sign-up. Google says you can disregard its own verification email if you've received it in error. Microsoft lists a mistyped email address and an attempted sign-in among the possible reasons for an unexpected code. Read the official guidance from <a href="https://support.google.com/accounts/answer/32044?hl=en">Google Account Help</a> and <a href="https://support.microsoft.com/en-gb/accounts-billing/manage/troubleshoot-microsoft-verification-code-issues">Microsoft Support</a>.</p>
-<p>A brand logo and familiar sender name can appear in a phishing message. If the email tells you to click urgently, enter a password, or share a code, leave the message and open the provider's official site independently. Use your mail app's phishing report option when the message looks suspicious. See the <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">FTC's phishing guidance</a>.</p>
-<p>If you already opened the link, close the page. If you shared a password or code, open the official site directly, change the affected password and review active sessions. Change that password anywhere else you reused it. If the link downloaded a file, leave the file unopened and follow the FTC's guidance for responding to phishing.</p>
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://support.google.com/accounts/answer/32044?hl=en" rel="noopener noreferrer">Google Account Help: Google Account Security Activity Help</a></li>
+  <li><a href="https://support.microsoft.com/en-us/account-billing/microsoft-account-security-info-verification-codes-bf2505ca-cae5-c5b4-77d1-69d3343a5452" rel="noopener noreferrer">Microsoft Support: Microsoft Account Security Info & Verification Codes</a></li>
+  <li><a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" rel="noopener noreferrer">Federal Trade Commission: How to Recognize and Avoid Phishing Scams</a></li>
+  <li><a href="https://haveibeenpwned.com/FAQs" rel="noopener noreferrer">Have I Been Pwned: Have I Been Pwned FAQs</a></li>
+</ul>
 
-<h2 id="report-an-unfamiliar-account">How do I remove my email from an account I didn't create?</h2>
-<p>If a verified service keeps sending account mail, use the support form on its official site. Tell support that you control the receiving email address and didn't create the account. Ask how they can remove the address or stop the messages. Keep the date and support request number so you can follow up if mail continues.</p>
-<p>Share only what the official support team needs, such as the date and subject of the message. Omit passwords, verification codes and reset links. Leave any unfamiliar account alone and let the provider verify it. If it turns out to be an old account you recognise and control, follow the <a href="/blog/after-finding-an-old-account.html">steps for securing or closing your own account</a>.</p>
-
-<h2 id="check-for-actual-account-access">Does a reset or sign-in email mean someone broke in?</h2>
-<p>A reset request can be triggered by someone entering your address. A confirmed sign-in or changed recovery setting in your account history calls for a different response. If you recognise the account, open its settings from the official app or site and check the event, active sessions and recovery details there.</p>
-
-<h2 id="secure-your-email-account">What if someone accessed my inbox?</h2>
-<p>Use your email provider's security page from a device you trust. If activity is unfamiliar, follow the provider's recovery steps, change the password, remove unrecognised sessions, and review recovery details and forwarding rules. Turn on two-step verification. If you can no longer sign in, use the official account recovery page. For Gmail, see <a href="https://support.google.com/accounts/answer/6294825?hl=en">Google's compromised-account checklist</a>.</p>
-
-<h2>Can a breach lookup explain why I got the email?</h2>
-<p>A breach lookup can show that your address appeared in a reported incident, which can help you decide where to change reused passwords. It can't verify who sent the email, who entered your address, or whether your mailbox is open on another device. If you want to check for historical exposure after handling the message, use the <a href="/reverse-email-lookup.html">free MyRecon breach lookup for your own email</a>. For an old registration you recognise, start with <a href="/blog/find-your-own-old-accounts.html">your own account records</a>.</p>
+<p>Check whether an email address appears in documented incidents with the <a href="/reverse-email-lookup.html">MyRecon reverse email lookup and breach checker</a>, or review your broader exposure in the <a href="/digital-footprint-checker.html">digital footprint checker</a>.</p>

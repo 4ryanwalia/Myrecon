@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Broker Opt-Out Verification Guide | MyRecon</title>
+  <meta name="description" content="Track people-search opt-out requests, verify Google search cache clearance, handle data broker relistings, and audit California DROP removal status.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/blog/data-broker-opt-out-verification-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="Data Broker Opt-Out Verification Guide | MyRecon">
+  <meta property="og:description" content="Track people-search opt-out requests, verify Google search cache clearance, handle data broker relistings, and audit California DROP removal status.">
+  <meta property="og:url" content="https://www.myrecon.xyz/blog/data-broker-opt-out-verification-guide.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyRecon: public-source research and online privacy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data Broker Opt-Out Verification Guide | MyRecon">
+  <meta name="twitter:description" content="Track people-search opt-out requests, verify Google search cache clearance, handle data broker relistings, and audit California DROP removal status.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/blog.css">
+  <meta name="google-adsense-account" content="ca-pub-6109270472398539">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+  <meta property="article:published_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:section" content="Privacy Audit">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to verify data broker opt-outs actually stuck","description":"Track people-search opt-out requests, verify Google search cache clearance, handle data broker relistings, and audit California DROP removal status.","datePublished":"2026-12-16","dateModified":"2026-12-16","articleSection":"Privacy Audit","inLanguage":"en","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".article-body > p:first-of-type"]},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/blog/data-broker-opt-out-verification-guide.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.myrecon.xyz/blog/"},{"@type":"ListItem","position":3,"name":"How to verify data broker opt-outs actually stuck","item":"https://www.myrecon.xyz/blog/data-broker-opt-out-verification-guide.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.myrecon.xyz/blog/data-broker-opt-out-verification-guide.html#faq","mainEntity":[{"@type":"Question","name":"How long should I wait before checking if a removal worked?","acceptedAnswer":{"@type":"Answer","text":"For direct opt-out forms on individual broker websites, wait until the company's stated processing window expires—usually between 48 hours and 30 days—before testing the saved profile URL in a signed-out private browser. For requests submitted under the california drop delete act , registered brokers must pull requests at least every 45 days and report statuses back within 45 days of retrieval, so allow up to 90 days for all updates to appear in DROP."}},{"@type":"Question","name":"What if I live outside California or find my data on an unregistered site?","acceptedAnswer":{"@type":"Answer","text":"DROP is limited to verified California residents. If you live in another state, or if your details appear on unregistered overseas aggregators or public court and property mirrors, you will need to remove personal info from data brokers site by site, track every submission in a data broker removal log , and run quarterly self-audits to catch relisted profiles and affiliate copies."}},{"@type":"Question","name":"Does deleting my data from brokers stop all spam and identity theft?","acceptedAnswer":{"@type":"Answer","text":"Limiting how brokers sell your personal information can reduce spam texts, scam calls, unwanted emails, and targeted fraud risk, though results vary by person and take time to notice. Because legal exemptions still apply to certain records and non-broker public mirrors remain online, ongoing data broker opt out verification stays essential."}}]}</script>
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+  <link rel="alternate" type="text/markdown" href="/blog/data-broker-opt-out-verification-guide.md">
+  <link rel="describedby" href="/llms.txt">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="font-size:.88rem;margin:16px 0 20px;color:var(--text-dim)">
+      <a href="/" style="color:var(--text-dim);text-decoration:none">Home</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <a href="/blog/" style="color:var(--text-dim);text-decoration:none">Blog</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <span style="color:var(--text);font-weight:500" aria-current="page">How to verify data broker opt-outs actually stuck</span>
+    </nav>
+    <article class="article">
+      <span class="kicker">Privacy Audit</span>
+      <h1>How to verify data broker opt-outs actually stuck</h1>
+      <p class="meta">Updated <time datetime="2026-12-16">16 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">How we check facts</a></p>
+      <p class="lead">Submitting an opt-out request to a people-search site or data aggregator only addresses half of your exposure problem. Without a repeatable process for <strong>data broker opt out verification</strong>, stale search snippets linger in public view and deleted profiles quietly return when brokers ingest fresh batches of public records.</p>
+<figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#why-data-broker-opt-out-verification-matters-more-than-clicking-submit">Why data broker opt out verification matters more than clicking submit</a></li><li><a href="#building-a-data-broker-removal-log-before-you-opt-out">Building a data broker removal log before you opt out</a></li><li><a href="#auditing-search-engine-snippets-after-you-remove-personal-info-from-data-brokers">Auditing search-engine snippets after you remove personal info from data brokers</a></li><li><a href="#tackling-re-ingestion-cycles-under-the-california-drop-delete-act">Tackling re-ingestion cycles under the California DROP Delete Act</a></li><li><a href="#a-step-by-step-workflow-for-ongoing-data-broker-opt-out-verification">A step-by-step workflow for ongoing data broker opt out verification</a></li><li><a href="#common-pitfalls-and-false-positive-traps">Common pitfalls and false-positive traps</a></li><li><a href="#concrete-cleanup-and-escalation-actions">Concrete cleanup and escalation actions</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></nav>
+<h2 id="why-data-broker-opt-out-verification-matters-more-than-clicking-submit">Why data broker opt out verification matters more than clicking submit</h2>
+<p>Most practitioners treat removal as a one-time administrative chore: find a listing, submit the web form, and move on. In practice, people-search sites and data brokers continuously refresh their databases from voter rolls, property deeds, marketing lists, and breached directories. When a new batch arrives, a previously suppressed record can reappear, creating the <strong>people search opt out relisting</strong> cycle that frustrates security teams and OSINT analysts alike.</p>
+<p>Even when a broker honors a deletion request on its own servers, that change does not automatically propagate to search engines or downstream affiliates. Cached search snippets can continue exposing a home address or phone number long after the source page goes dark, and a single opt-out on one site does not cover downstream affiliate domains. Reliable <strong>data broker opt out verification</strong> therefore requires checking three layers independently: the broker's live profile URL, search-engine cached snippets, and recurring re-ingestion cycles.</p>
+<h2 id="building-a-data-broker-removal-log-before-you-opt-out">Building a data broker removal log before you opt out</h2>
+<p>Before you <strong>remove personal info from data brokers</strong>, you need a record of what existed and where it lived. Once a form is submitted, confirmation screens vanish and site-search results shift, making it difficult to prove later whether a profile was actually deleted or simply hidden from internal site search.</p>
+<h3>Recording proof in a private audit trail</h3>
+<p>Maintain a private <strong>data broker removal log</strong> and capture four details before clicking "Opt Out": the exact profile URL, the submission date, any confirmation ticket ID, and the email confirmation. Having the exact profile URL is the linchpin of the workflow. Without it, you cannot reliably test whether the underlying record was purged or merely masked from the broker's search bar.</p>
+<h3>Testing the live URL to verify data broker removal</h3>
+<p>Most brokers state a processing window of 48 hours to 30 days. Note that deadline in your <strong>data broker removal log</strong> and wait until the window closes before running your check. When you are ready to <strong>verify data broker removal</strong>, open the exact profile URL you saved earlier inside a signed-out, private browser session.</p>
+<p>Using a clean, unauthenticated session ensures you are seeing what an outside investigator or threat actor sees, without cookies or account state skewing the result. A genuine deletion returns either a 404 error or an explicit removal message at that URL. If the page still loads your record—even though your name no longer appears when you query the site's built-in search box—the broker has only masked the listing from site search rather than deleting the profile.</p>
+<h2 id="auditing-search-engine-snippets-after-you-remove-personal-info-from-data-brokers">Auditing search-engine snippets after you remove personal info from data brokers</h2>
+<p>Clearing the broker's origin server is only the first layer; search engines maintain their own index of what used to be on that page. After you confirm a 404 or explicit removal message at the broker's URL, run targeted Google queries using your name, city, and old phone numbers.</p>
+<p>OSINT practitioners know that an adversary rarely needs to click through to a people-search site if the search result preview itself already leaks a street address or phone number. If the broker deleted the page but Google still displays your home address in an old snippet, submit that exact URL to Google's Refresh Outdated Content tool or use the Results About You dashboard. Taking this second step closes the gap between origin deletion and search-index persistence.</p>
+<h2 id="tackling-re-ingestion-cycles-under-the-california-drop-delete-act">Tackling re-ingestion cycles under the California DROP Delete Act</h2>
+<p>Manual URL checks and snippet cleanups handle immediate exposure, but they do not stop brokers from rebuilding profiles during future data-ingestion runs. For eligible California residents, the <strong>california drop delete act</strong>—enacted as Senate Bill 362 (Chapter 709, Statutes of 2023)—establishes a centralized mechanism designed to address that third layer of verification.</p>
+<h3>How SB 362 changes the baseline for California residents</h3>
+<p>Under regulations adopted by the California Privacy Protection Agency (CalPrivacy) on September 26, 2025, and approved by the Office of Administrative Law on November 6, 2025, the state's Delete Request and Opt-out Platform (DROP) launched on January 1, 2026. Through DROP, verified California residents can submit a single deletion request that reaches more than 600 registered data brokers.</p>
+<p>Residency is verified through the California Identity Gateway—either by entering basic details directly without creating an account or by signing in with an existing Login.gov account. DROP does not retain the information you submit, stores it in a secure format, and uses it solely to process your deletion request. In some cases, a parent or family member may also submit a request on behalf of a child or an elderly relative.</p>
+<h3>What to expect from the 45-day suppression cycle</h3>
+<p>Submitting a DROP request does not trigger instant erasure across all 600-plus brokers. Mandatory data broker processing began on August 1, 2026, requiring registered brokers to access DROP at least once every 45 days to retrieve and process deletion requests. When a consumer's information matches a broker's records, the broker must delete all associated personal data—including inferences—unless a legal exemption applies. If a broker cannot match the identifiers, it must treat the request as a California Consumer Privacy Act (CCPA) opt-out.</p>
+<p>For <strong>data broker opt out verification</strong> inside the platform, brokers must report the status of each request back to DROP within 45 days of retrieving it, meaning consumers can wait up to 90 days to see status updates. By November 2026, all data brokers in DROP were expected to complete their initial download-and-upload cycle. To prevent <strong>people search opt out relisting</strong>, the regulations require data brokers to maintain a list of all deletion requests and pull suppression lists every 45 days so personal information remains deleted into the future. Starting January 1, 2028, registered brokers must also undergo independent third-party audits, backed by $200-per-day administrative fines for failing to register.</p>
+
+<h2 id="a-step-by-step-workflow-for-ongoing-data-broker-opt-out-verification">A step-by-step workflow for ongoing data broker opt out verification</h2>
+<p>Once your initial opt-out requests are in motion, the work shifts from submission to verification. A repeatable <strong>data broker opt out verification</strong> routine separates brokers that actually purged your record from those that merely hid it or re-ingested it a few weeks later.</p>
+<h3>Checking DROP status and handling non-matches</h3>
+<p>If you live in California and submitted a request through the Delete Request and Opt-out Platform (DROP), use the official DROP status portal (<code>consumer.drop.privacy.ca.gov/dropstatus</code>) to track how registered brokers respond. Because brokers must retrieve requests at least once every 45 days and report each outcome within 45 days of retrieval, expect up to 90 days before every status settles.</p>
+<p>Pay close attention to how brokers classify your submission. When your identifiers match a broker's database, the company must delete all associated personal data—including inferences—unless a legal exemption applies. If a broker cannot match the details you provided, it cannot simply discard the request; it must treat those identifiers as a California Consumer Privacy Act (CCPA) opt-out. Keep in mind that you choose how much basic information to enter in your DROP profile, since registered brokers only need basic details to locate and erase your records.</p>
+<h3>Running quarterly self-audits outside DROP's reach</h3>
+<p>Even with the <strong>california drop delete act</strong> in force, centralized suppression does not reach everywhere. Outside California—or when dealing with unregistered overseas aggregators and public court or property mirrors—quarterly self-audits remain necessary because a single opt-out does not cover downstream affiliate sites.</p>
+<p>Set a recurring calendar reminder every 90 days and pull up your <strong>data broker removal log</strong>. For each entry, open the exact saved profile URL in a signed-out, private browser session to confirm it still returns a 404 error or an explicit removal notice. Next, run fresh Google queries pairing your name with your city and old phone numbers to spot <strong>people search opt out relisting</strong> or newly indexed affiliate pages. Whenever a new listing surfaces, log the URL, submission date, ticket ID, and email confirmation before you <strong>remove personal info from data brokers</strong> again.</p>
+<h2 id="common-pitfalls-and-false-positive-traps">Common pitfalls and false-positive traps</h2>
+<p>Most verification failures happen because a surface-level check looks like success. Recognizing these traps early keeps your <strong>data broker removal log</strong> accurate and prevents stale exposure from lingering unnoticed.</p>
+<h3>Confusing search-bar masking with real deletion</h3>
+<p>The most common false positive occurs when you type your name into a broker's internal search bar, see zero results, and assume the record is gone. In reality, some sites hide your listing from internal site search while leaving the underlying profile page live on the web. The only reliable way to <strong>verify data broker removal</strong> at the origin is to paste the exact profile URL you recorded earlier into a clean, signed-out browser session and confirm that the server returns a 404 or a clear removal message.</p>
+<h3>Stopping after the broker's confirmation email</h3>
+<p>Receiving an automated confirmation email only means your form entered a queue. Brokers typically state processing windows of 48 hours to 30 days, and checking too early—or never checking after the window closes—leaves you guessing whether the deletion actually ran. Even when a broker deletes the page on time, Google's search index can continue displaying your home address inside a cached preview snippet.</p>
+<h3>Assuming one opt-out covers affiliate networks or public mirrors</h3>
+<p>Data brokers frequently share infrastructure or feed downstream partner sites, and a single opt-out on one domain does not extend to those affiliates. Brokers also ingest fresh batches of voter rolls, property deeds, marketing lists, and breached directories, which is why previously deleted profiles reappear during later update cycles. Under DROP, registered brokers must maintain a list of deletion requests and pull suppression lists every 45 days to keep records deleted, but unregistered overseas aggregators and public court or property mirrors sit outside that automated loop.</p>
+<h2 id="concrete-cleanup-and-escalation-actions">Concrete cleanup and escalation actions</h2>
+<p>When a verification pass turns up a stubborn snippet, a relisted profile, or signs of misuse, move straight to targeted cleanup and formal reporting.</p>
+<h3>Scrubbing stale search snippets and checking downstream exposure</h3>
+<p>If a broker's URL returns a 404 or removal notice in your private browser test, yet Google still surfaces your street address or phone number in search results, submit that exact URL to Google's Refresh Outdated Content tool or request removal through the Results About You dashboard. Record the snippet cleanup date in your <strong>data broker removal log</strong> alongside the original ticket ID so you can tell the difference between a cached search preview and an actual <strong>people search opt out relisting</strong> on the broker's server.</p>
+<h3>Reporting fraud, identity theft, and non-compliant brokers</h3>
+<p>If exposed personal data leads to impersonation, financial fraud, or identity theft, file a report directly with the Federal Trade Commission through <code>reportfraud.ftc.gov</code> or <code>identitytheft.gov</code>. Those consumer submissions feed into the FTC's Consumer Sentinel Network—a free investigative database shared across federal, state, local, and select international law enforcement agencies to track scams and identity theft patterns. For California residents who spot a registered broker failing to honor a DROP request or suspect a broker is operating without registering, CalPrivacy provides dedicated CCPA and general complaint portals on <code>privacy.ca.gov</code> and <code>cppa.ca.gov</code>, along with a public Data Broker Registry to verify registration status.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>How long should I wait before checking if a removal worked?</h3>
+<p>For direct opt-out forms on individual broker websites, wait until the company's stated processing window expires—usually between 48 hours and 30 days—before testing the saved profile URL in a signed-out private browser. For requests submitted under the <strong>california drop delete act</strong>, registered brokers must pull requests at least every 45 days and report statuses back within 45 days of retrieval, so allow up to 90 days for all updates to appear in DROP.</p>
+<h3>What if I live outside California or find my data on an unregistered site?</h3>
+<p>DROP is limited to verified California residents. If you live in another state, or if your details appear on unregistered overseas aggregators or public court and property mirrors, you will need to <strong>remove personal info from data brokers</strong> site by site, track every submission in a <strong>data broker removal log</strong>, and run quarterly self-audits to catch relisted profiles and affiliate copies.</p>
+<h3>Does deleting my data from brokers stop all spam and identity theft?</h3>
+<p>Limiting how brokers sell your personal information can reduce spam texts, scam calls, unwanted emails, and targeted fraud risk, though results vary by person and take time to notice. Because legal exemptions still apply to certain records and non-broker public mirrors remain online, ongoing <strong>data broker opt out verification</strong> stays essential.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://privacy.ca.gov/drop/" rel="noopener noreferrer">California Privacy Protection Agency (CPPA): California DROP (Delete Request and Opt-Out Platform)</a></li>
+  <li><a href="https://cppa.ca.gov/announcements/2025/20251113.html" rel="noopener noreferrer">CPPA: CPPA Announces DROP System Launch Timeline</a></li>
+  <li><a href="https://cppa.ca.gov/regulations/drop.html" rel="noopener noreferrer">CPPA: CPPA Data Broker Regulations (SB 362 Delete Act)</a></li>
+  <li><a href="https://www.ftc.gov/enforcement/consumer-sentinel-network" rel="noopener noreferrer">Federal Trade Commission: FTC Consumer Sentinel & Data Broker Oversight</a></li>
+</ul>
+
+<p>Audit public handles across platforms in your browser using the <a href="/username-checker.html">MyRecon username checker</a> or run a <a href="/reverse-username-lookup.html">reverse username lookup</a>.</p>
+      <div class="callout">
+        <p><strong>Use these checks for your own accounts or work you are authorised to do.</strong> MyRecon reports public-source results; a matching handle is not proof that two accounts belong to the same person. See our <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
+      </div>
+      <aside class="blog-related" aria-label="Related articles"><h2 id="continue-your-research">Continue your research</h2><ul><li><a href="/blog/how-to-remove-yourself-from-the-internet.html">How to Remove Yourself From the Internet</a></li><li><a href="/blog/infostealer-logs-vs-server-breaches-2026.html">Infostealer logs vs server breaches: 2026 threat analysis</a></li><li><a href="/blog/passkeys-vs-password-managers-after-data-breach.html">Passkeys vs password managers after a data breach</a></li></ul></aside>
+      <p><a href="/#tool">Try the MyRecon OSINT tool</a> · <a href="/username-checker.html">Username checker</a> · <a href="/blog/">More from the MyRecon blog</a> · <a href="/guides/">Browse all guides</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/consent.js?v=10"></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+</body>
+</html>

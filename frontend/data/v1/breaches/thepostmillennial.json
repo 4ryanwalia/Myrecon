@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -54,13 +54,13 @@
         "The reported exposed data includes Email addresses, Genders, IP addresses, Names, Passwords, Phone numbers, Physical addresses, Usernames."
       ],
       "editorial": [
-        "One headline number, three entirely different populations. A few hundred writers and editors had IP addresses and physical addresses exposed. Tens of thousands of subscribers had names, phone numbers and passwords in plain text. The remainder is a far larger list of email addresses. Averaging those into a single figure hides the fact that the worst outcome here belongs to the smallest group.",
-        "The staff exposure is not a fraud problem. Home addresses of named writers, published alongside a defacement of the site itself, is targeting, and that is true of any newsroom's staff whatever the outlet publishes and whoever objects to it.",
-        "Financial advice does not help with it; the risk is physical, and the remedies are the ones that apply to doxxing rather than to identity theft. For subscribers, passwords stored in plain text in 2024 means exactly what it says: no hashing failed, because none was attempted. Change that password anywhere it was reused, immediately.",
-        "And there is a quieter exposure with no remedy at all, appearing on the subscriber list of a political publication discloses something about you that cannot be reset, and that many readers would not have chosen to publish. The mailing-list portion is the largest part of the file and the least certain.",
-        "HIBP notes that the lists were alleged to have been used by The Post Millennial, that this has not been independently verified, and that they appear to come from various campaigns not necessarily run by the publication. Anyone who finds their address only in that portion should not conclude they ever subscribed to the site.",
-        "They may simply have been on a campaign list that ended up in the same release. The torrenting the record mentions is why this data will not go away. Once a dataset is shared over peer-to-peer networks, it is copied by thousands of people and cannot be withdrawn.",
-        "For writers and editors, that permanence is a reason to treat a home address in this file as public from now on, and to consider the measures used for doxxing victims, such as removing the address from data broker sites and asking the local electoral or property register about restricted listings where that option exists."
+        "Late on May 2, 2024, conservative Canadian news publication The Post Millennial and its U.S. sister outlet Human Events were hacked and defaced, with attackers briefly replacing both homepages with a satirical letter styled as editor-at-large Andy Ngo over a trans pride flag background and publishing direct download links to internal files.",
+        "On May 10, 2024, Have I Been Pwned (HIBP) indexed 56,973,345 unique email addresses from the resulting release. Critically, those 56.97 million addresses do not represent 57 million subscribers to The Post Millennial.",
+        "Instead, the release combined three distinct datasets: roughly 760 internal records for writers and editors (exposing emails, IP addresses, and home physical addresses), tens of thousands of site subscribers (around 39,000+ records with names, usernames, emails, phone numbers, genders, and plaintext passwords), and tens of millions of records from thousands of political and marketing mailing lists allegedly used by the outlet but sourced from various external campaigns.",
+        "Neither The Post Millennial nor its web consultancy, Political Media, Inc., published a technical post-mortem identifying the exact vulnerability or compromised administrative credential that enabled the homepage defacement and database extraction. Inspection of the subscriber tables revealed a basic engineering failure: user passwords were stored in plaintext with zero cryptographic hashing or salting, allowing anyone with the dump to read subscriber passwords immediately.",
+        "SpyCloud analysis also identified government, military, and corporate email addresses among subscribers reusing weak plaintext passwords. No known ransomware gang demanded payment or claimed credit under an established brand, and the attacker's identity remains unknown.",
+        "Replacing two conservative news homepages with an ideological defacement message and releasing staff home addresses alongside political mailing lists points strongly to politically motivated hacktivism aimed at public disruption and embarrassment rather than financial extortion. The defaced homepages were taken offline after roughly an hour and replaced with maintenance notices, while the outlets and their web provider largely declined detailed media comment.",
+        "Meanwhile, the leaked archives spread across BreachForums shortly before its mid-May 2024 law-enforcement seizure and propagated widely via BitTorrent, ensuring permanent public availability. HIBP explicitly noted that the multi-million-row mailing-list component was not independently verified as exclusive to The Post Millennial."
       ]
     },
     "check_targets": [

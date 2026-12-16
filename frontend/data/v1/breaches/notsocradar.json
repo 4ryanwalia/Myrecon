@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -46,12 +46,14 @@
         "The reported exposed data includes Email addresses."
       ],
       "editorial": [
-        "The name given to this entry is the take. It is filed as Not SOCRadar because the forum post claimed a cybersecurity firm had been breached, and the investigation that followed concluded something much duller: the data had been assembled using functionality the platform openly provides, gathering from publicly available sources. No intrusion, no failure, no stolen database.",
-        "Claims made while selling something are sales copy, and a hacking forum is a marketplace. Attaching a recognisable company's name to a pile of addresses raises both the price and the attention, and the cost of the claim lands on the company, which then spends weeks proving a negative.",
-        "This is why an archive that records what was established separately from what was alleged is worth more than one that repeats the post. If your address is in this set, the proportionate response is almost nothing. It says a mailbox of yours appears in a large scraped aggregate, most likely collected from sources that were already public.",
-        "No provider you trusted failed, no password is implicated, and there is nothing to reset. Expect more spam, aimed slightly better. That is the entire consequence, and pretending otherwise would be the same inflation the original post was built on. The record's count also describes the data honestly: 282 million unique addresses \"of valid email address format\".",
-        "That phrase is a reminder that format is not existence. A scraped aggregate of this size will include addresses that were never real, mailboxes that closed years ago and role addresses such as info@ or sales@, which is part of why the number tells you little about how many people are affected. The one practical use of an email-only list is deliverability.",
-        "Spam senders use large lists to test which addresses bounce and which do not, then concentrate on the live ones. If you find your address here, a good spam filter and a habit of not replying to or unsubscribing from unknown senders, which confirms the address is read, are the proportionate response."
+        "In early August 2024, a 14 GB text file containing more than 332 million rows of email addresses appeared on BreachForums alongside sensational claims that cybersecurity firm SOCRadar had been breached.",
+        "Following SOCRadar's technical investigation and independent verification, Have I Been Pwned (HIBP) indexed 282,478,425 unique email addresses of valid format on August 9, 2024 under the explicit name \"Not SOCRadar\" with an incident date of August 3, 2024. Crucially, no passwords, names, phone numbers, physical addresses, or proprietary SOCRadar customer secrets were present in the collection; the file contained email addresses only.",
+        "Technically, this incident was platform scraping rather than a corporate data breach. SOCRadar operates a threat intelligence platform that aggregates publicly available OSINT, Telegram dumps, combolists, and stealer-log indicators so corporate defenders can monitor exposure.",
+        "According to SOCRadar's published investigation, a threat actor registered a legitimate platform account under an assumed corporate identity and used standard built-in search features in July 2024 to harvest email addresses that SOCRadar had already collected from public internet sources. No server vulnerability was exploited, and no internal customer databases or private client configurations were accessed.",
+        "The motive behind the misleading release was forum clout, marketing hype, and reputational disruption. Threat actor USDoD originally scraped the public-feed output and attempted to monetize or publicize the haul, before another BreachForums user operating as Dominatrix posted the 332-million-row CSV for free on August 3, 2024, framing it as a direct compromise of a security vendor to maximize attention on underground boards.",
+        "In response, SOCRadar published a detailed technical rebuttal proving its internal infrastructure and customer environments remained intact, revoked the abusive account, and tightened automated query and export controls.",
+        "Troy Hunt added the 282.5 million unique addresses to HIBP on August 9, 2024 under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/NotSOCRadar) so recipients could identify exposure to a widely circulated spam and phishing list without falsely attributing an intrusion to SOCRadar. No regulatory penalties or breach notifications followed because no private corporate database was breached.",
+        "For individuals whose address appears in the list, the proportionate response is recognizing that no password or personal profile was leaked here, relying on spam filtering rather than clicking unsubscribe links on unsolicited messages, and checking unrelated breach entries for any reused passwords."
       ]
     },
     "check_targets": [

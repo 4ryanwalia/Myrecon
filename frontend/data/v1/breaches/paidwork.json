@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -61,13 +61,14 @@
         "The reported exposed data includes Bank account numbers, Dates of birth, Device information, Education levels, Email addresses, Financial transactions, Genders, IP addresses, Names, Passwords, Personal interests, Phone numbers, Physical addresses, Profile photos."
       ],
       "editorial": [
-        "Fourteen categories of data in one record, including bank account numbers, passwords and financial transactions, is close to the worst combination a single breach can produce. It is also an unsurprising one for a gig-economy platform: paying people requires banking details, verifying them requires identity data, and running the marketplace generates a behavioural record on top.",
-        "The four-month gap in this record is the part to sit with. Data was claimed and listed for sale in March; it was published in July. For anyone in the file, exposure began at the earlier date, every warning, every reset, every \"we are investigating\" statement in the interim was issued about data that was already in someone else's hands.",
-        "The order of response matters here more than usual. Bank details cannot be changed as easily as a password, so start by watching the account rather than trying to fix it: unexpected small transactions are the standard test before a larger one. Then kill the password everywhere it was reused.",
-        "People who earn through platforms like this are also disproportionately targeted by \"your payout failed\" messages, which work because they arrive at a moment the recipient is genuinely expecting money. Profile photos and device information appear in the field list alongside the financial data, and together they make this one of the more complete identity records in the archive.",
-        "A face, a name, a date of birth and a bank account number are the components of a convincing fake identity for opening accounts elsewhere, especially on platforms that verify users by comparing a selfie with a document. Workers in this file should watch for verification emails from services they never joined.",
-        "Personal interests and education levels are the kind of fields a platform collects to match workers with tasks. In a breach they become the hooks for fake job offers: a survey panel, a remote task or a \"premium earning tier\" that fits what the person said they liked.",
-        "Those offers often ask for a small activation fee or for bank details to \"set up payouts\", and the second request should be the alarm, because a genuine platform already has them."
+        "In March 2026, gig-economy and micro-task platform Paidwork suffered a major data breach that went unaddressed publicly for nearly four months before an 11 GB database leaked online for free in July 2026. On July 19, 2026, Have I Been Pwned (HIBP) indexed 23,272,765 unique email addresses from the public release with a breach date of March 29, 2026.",
+        "Because Paidwork collects extensive KYC, behavioral, and payout details from gig workers completing surveys and micro-tasks, the leak exposed 14 distinct data classes: full names, email addresses, phone numbers, physical addresses, dates of birth, genders, education levels, personal interests, profile photos, IP addresses, device information, financial transaction and payout histories, bank account numbers, and passwords stored as bcrypt hashes.",
+        "Neither Paidwork nor independent forensic analysts have publicly confirmed the exact technical vulnerability or entry vector used by the attackers in March 2026. What is clear from the leaked schema is the structural risk of consolidating identity verification, behavioral profiling, and payout banking details inside one production environment.",
+        "While Paidwork hashed user passwords using bcrypt, a slow salted algorithm recommended by OWASP that protects strong passwords from rapid cracking, weak or common passwords can still be recovered offline and reused against external accounts. More urgently, bank account numbers, payout histories, and profile photos cannot be rotated with a simple password reset. The motive was financial monetization.",
+        "In late March and early April 2026, Cybernews reported that a threat actor was auctioning the alleged 11 GB production database on a cybercrime forum, advertising records for roughly 22 million users. When private sales eventually ran their course, the full 11 GB archive was posted publicly in mid-July 2026, prompting wider reporting by Malwarebytes, Help Net Security, and SecurityWeek.",
+        "The nearly four-month interval between the March 29 breach date and the July 19 public release meant private buyers had months to exploit bank routing details, profile photos, and payout histories before most gig workers learned of any risk.",
+        "Have I Been Pwned catalogs the exposure under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/Paidwork) so gig workers can check whether their address appeared in the 11 GB dump.",
+        "Security analysts urged affected workers to enable real-time bank alerts and monitor statements for unauthorized micro-deposits or debits, replace reused passwords across email and banking accounts despite bcrypt hashing, enable multi-factor authentication, and ignore \"payout failed\" or \"VIP task\" phishing lures referencing authentic payout amounts or personal interests."
       ]
     },
     "check_targets": [

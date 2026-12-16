@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -46,7 +46,17 @@
         "Have I Been Pwned lists 576,724 email addresses in this breach record. An address total measures the source record's coverage.",
         "The reported exposed data includes Email addresses, Names."
       ],
-      "editorial": []
+      "editorial": [
+        "What happened: In November 2026, French-German public cultural broadcaster ARTE (arte.tv) suffered a cyberattack targeting several subsidiary digital platforms operated by ARTE France Developpement and ARTE Education. On 11 November 2026 (the breach date recorded by Have I Been Pwned), user data appeared on a public hacking forum.",
+        "When HIBP indexed the leaked dataset on 2 December 2026, it verified 576,724 unique email addresses, with approximately 20% of entries paired with the account holder's name. In its official 17 November 2026 advisory, ARTE confirmed that its flagship streaming site arte.tv was not affected; instead, the breach hit specialized services including ARTE VOD, Educ'ARTE, ARTE CAMPUS, Mediatheque Numerique, Ma petite mediatheque, and ARTE Distribution.",
+        "Because library and school portals enroll users automatically or via institutional licenses, teachers, students, and public library patrons appeared in the dataset without necessarily holding an ARTE.tv login. ARTE confirmed that neither passwords nor payment or banking details were compromised.",
+        "How it happened (technical root cause): ARTE disclosed that unauthorized access hit systems supporting its subsidiary VOD, educational, and library platforms and engaged external cybersecurity specialists to secure the affected environment. However, neither ARTE nor public reporting disclosed the specific technical entry vector, such as whether an external vendor integration, unpatched web application, or compromised staff account enabled the extraction.",
+        "Why it happened (motive and threat actor context): No named threat actor or ransomware group publicly claimed responsibility for the November 2026 dump, and HIBP lists no confirmed motive for the initial forum publication.",
+        "However, ARTE's follow-up warnings documented rapid monetization via targeted phishing: scammers immediately spun up lookalike domains such as annulation-arteplus.com and annulationplusarte.com to send fraudulent emails urging recipients to cancel a fictitious 29.99 EUR annual ARTE+ subscription and harvest payment card credentials.",
+        "What happened next (timeline and remediation): On 17 November 2026, ARTE published an English and French incident advisory, began individually notifying impacted account holders by email, secured the compromised subsidiary systems, and reported the incident to France's data protection regulator, the CNIL. HIBP added the 576,724 addresses on 2 December 2026 so library and school users could verify exposure independently.",
+        "Because institutional library or school subscriptions such as Educ'ARTE and Mediatheque Numerique can enroll users without requiring an ARTE.tv login, ARTE advised users receiving notifications to verify which subsidiary service they used and to sign in only through official bookmarks or school and library portals rather than clicking email links.",
+        "Although no passwords were exposed in the ARTE dataset, any password reused across unrelated websites should be rotated as a general precaution."
+      ]
     },
     "check_targets": [
       {

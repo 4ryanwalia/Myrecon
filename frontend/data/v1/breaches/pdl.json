@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -52,13 +52,14 @@
         "The reported exposed data includes Email addresses, Employers, Geographic locations, Job titles, Names, Phone numbers, Social media profiles."
       ],
       "editorial": [
-        "Nobody in this file signed up for anything. Data enrichment companies do not collect from you; they buy, scrape and merge from everywhere else, then sell a composite profile to businesses that want to know more about the people already in their own database. The 622 million people here were the product, not the customers.",
-        "The detail that makes it worse is where it was found. The exposed server was not the enrichment company's, it belonged to one of its customers, who had left an Elasticsearch instance on the open internet with no password.",
-        "So the data was assembled by one company, sold to a second, and exposed by the second, and there was no point in that chain at which any of the 622 million people could have been asked or told. That chain is the reason this record is worth reading even though the fields look mundane.",
-        "Name, employer, job title, phone number, location and social profiles is a background check, and it is the raw material for convincing approaches that appear to come from a colleague or a recruiter. If you want to understand how the industry that built it works, the guide on how data brokers turn a leak into a profile covers it.",
-        "The record credits two named security researchers with finding the server, which is how a large share of the exposures in this archive come to light: not through a company detecting a problem, but through someone outside scanning for open databases and reporting what they find.",
-        "The same scanning is done by criminals, and the record cannot say whether anyone else reached the server before the researchers did. Data enrichment profiles are also refreshed and resold, so the details in this 2019 file may have been corrected and re-circulated through other products since.",
-        "Opting out of the larger enrichment and people-data companies, under the privacy laws that give you that right, reduces what appears in the next leak. It does nothing for this one, but this one is not the last."
+        "In October 2019, security researchers discovered an unprotected cloud server holding 1.2 billion enriched personal and professional profiles totaling roughly 4 terabytes of data. Although the dataset bore index labels pointing to data-enrichment provider People Data Labs (PDL), the exposed database did not belong to PDL itself.",
+        "On November 22, 2019, Have I Been Pwned (HIBP) indexed the corpus as \"Data Enrichment Exposure From PDL Customer\" with an incident date of October 16, 2019, tallying 622,161,052 unique email addresses. Exposed data classes included names, email addresses, phone numbers, employers, job titles, geographic locations, and social media profile links such as LinkedIn and Facebook URLs.",
+        "Passwords, credit cards, and Social Security numbers were absent. The technical root cause was pure cloud misconfiguration on the part of a downstream customer. Cybersecurity researchers Bob Diachenko and Vinny Troia identified the 4 TB Elasticsearch cluster hosted on Google Cloud without password authentication, firewall rules, or network access restrictions, leaving 1.2 billion JSON-formatted profile records openly readable by anyone querying the IP address.",
+        "Based on database index names and schema structure, investigators determined the server was operated by an unnamed PDL client or third-party organization that purchased or licensed enriched profile data from PDL and deployed it into an unprotected Elasticsearch instance. There was no evidence of a targeted cyberattack causing the exposure; rather, human negligence left an enrichment warehouse exposed on port 9200.",
+        "However, automated criminal scanners routinely sweep the internet for unauthenticated Elasticsearch nodes, creating immediate risks of silent harvesting by spammers, B2B lead resellers, and social engineering operators once such data is indexed. Following responsible notification by Diachenko and Troia, the Google Cloud-hosted server was secured and taken offline within hours, though the unnamed customer never stepped forward publicly.",
+        "People Data Labs confirmed to journalists at WIRED and Forbes that it neither owned nor operated the exposed server and noted its products aggregate publicly available and commercial professional data.",
+        "HIBP's November 2019 addition under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/PDL) gave individuals worldwide a way to discover that their public and career profiles had been compiled and exposed by a company they had never interacted with.",
+        "Security guidance emphasizes guarding against targeted recruiter or executive impersonation phishing, protecting phone numbers against SIM-swapping with a carrier PIN, and submitting data-broker opt-out requests to reduce exposure in future enrichment compilations."
       ]
     },
     "check_targets": [

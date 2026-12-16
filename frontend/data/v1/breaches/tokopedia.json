@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -49,14 +49,15 @@
         "The reported exposed data includes Dates of birth, Email addresses, Genders, Names, Passwords."
       ],
       "editorial": [
-        "Seventy-one million accounts at Indonesia's largest online marketplace. At that share of a national population a breach stops behaving like a corporate incident and starts behaving like a demographic dataset, names, genders and dates of birth for a substantial part of the country's online public, in one file, freely circulating.",
-        "The passwords were stored as SHA2-384 hashes, and the number in that name does more harm than good. SHA-2 is not a broken algorithm; it is the wrong kind of algorithm for this job.",
-        "It is built to be fast, and for password storage speed is the defect, the whole point of bcrypt, scrypt and Argon2 is to be deliberately, tunably slow, so that an attacker with the file cannot test billions of guesses a second. A reassuring hash name is one of the most reliable ways to be wrong about password security.",
-        "Assume anything short or guessable in that file was recovered years ago, and change it anywhere it was reused.",
-        "The other half of the record never expires and never gets rotated: a name, a gender and a date of birth do not change, and a date of birth is one of the three details call centres still accept as proof that the person on the line is who they say they are.",
-        "The record describes two releases: 15 million rows posted to a forum in April 2020 and a further 76 million rows provided to HIBP in July. That pattern, a smaller public sample followed by a much larger private dataset, is common when data is being sold. The sample proves the seller has the goods, and the full file circulates among buyers.",
-        "People who checked their address in April 2020 and found nothing may have appeared only in the later, larger set. For Indonesian users, the practical risk is the one most marketplace breaches share: fake seller messages, fake order problems and fake promotions that use a real name.",
-        "Marketplace accounts may hold saved payment methods and wallet balances, so the account itself is worth protecting with a unique password and the strongest sign-in option the app offers, independently of whether the old password was ever cracked."
+        "In April 2020, Indonesia's largest e-commerce marketplace, Tokopedia (tokopedia.com), suffered a massive customer database breach exposing 91 million user records.",
+        "The data surfaced in two stages: on May 2, 2020, a 15-million-row sample appeared on RaidForums and was immediately indexed by Have I Been Pwned (HIBP), followed in July 2020 by an additional 76 million rows provided to HIBP, bringing the verified total to 71,443,698 unique email addresses with an incident date of April 17, 2020.",
+        "Compromised fields included full names, email addresses, genders, dates of birth, and passwords stored as SHA2-384 hashes. Tokopedia never published a detailed forensic report revealing how attackers gained access to its user database in April 2020. However, inspection of the leaked files revealed a major password-storage flaw: Tokopedia hashed passwords using SHA2-384.",
+        "While SHA-2 is cryptographically strong for file integrity checks, it is a fast general-purpose hash unsuitable for passwords. Unlike deliberately slow, memory-hard or work-factored functions such as bcrypt or Argon2, fast SHA2-384 hashes allow attackers with modern GPUs to test massive password wordlists rapidly, leaving short or common passwords vulnerable to offline recovery.",
+        "The breach was claimed by a threat actor using the alias Whysodank, who was later associated with the ShinyHunters data-breach collective. After releasing 15 million rows free on May 2, 2020 to prove authenticity, and even soliciting forum help to crack the SHA2-384 hashes, the seller listed the full 91-million-record database on the Empire Market dark-web bazaar on May 3, 2020 for $5,000.",
+        "The motive combined rapid low-cost monetization with underground forum reputation. Tokopedia confirmed an unauthorized attempt to steal user data, emphasized that payment card details and OVO e-wallet balances remained encrypted and uncompromised, and urged users to update passwords and enable OTP protections.",
+        "Indonesia's Ministry of Communication and Informatics (Kominfo) and National Cyber and Encryption Agency (BSSN) summoned Tokopedia leadership for formal investigation, while consumer rights advocates filed a lawsuit against Tokopedia and Kominfo, accelerating legislative momentum for Indonesia's Personal Data Protection law.",
+        "Because HIBP ingested the dataset in two stages (May and July 2020) under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/Tokopedia), shoppers who checked only in May may have appeared in the July 76-million-row batch.",
+        "Security analysts advised users to replace any short or reused passwords immediately, enable app-based two-factor authentication, monitor linked e-wallets, and watch for fake delivery or marketplace refund messages quoting real names and birth dates."
       ]
     },
     "check_targets": [

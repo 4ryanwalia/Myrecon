@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -48,13 +48,14 @@
         "The reported exposed data includes Email addresses, IP addresses, Passwords, Usernames."
       ],
       "editorial": [
-        "The passwords here were stored as bcrypt hashes, which is the right answer, slow by design, salted per record, still holding up. It makes almost no difference to the people in this file, because the password was never the damaging part. The damaging part is an email address appearing next to the name of an adult website.",
-        "That is what the sensitive flag on this entry means, and why those entries behave unlike the rest of the archive. Everywhere else, exposure creates a task you can complete: change this, freeze that, watch a statement. Here the harm is the disclosure itself, and disclosure has no undo. A password can be rotated.",
-        "Membership of a site cannot be un-leaked, and the IP addresses alongside it narrow down where the account was used. The predictable consequence is extortion mail, and knowing where the accurate details came from is what defuses it.",
-        "A message quoting the real site name, sometimes a real old password, is designed to make the rest of the claim credible, and the rest of the claim is invented. There are no recordings; there is a breach file with your address in it, bought for a few dollars.",
-        "Replying or paying proves the mailbox is live, and that is the only thing the sender learns. The record dates the exposure to July 2022 and the HIBP addition to October 2023, more than a year later, and says the data was found leaking before it appeared on a hacking forum.",
-        "That sequence is typical of misconfigured databases: the data is readable by anyone who finds it, and copies are taken before the owner notices. For people in the file, the time since then means extortion mail referencing this site can arrive at any point, often years after the event, which makes it easy to mistake for a new incident.",
-        "Because the entry is flagged as sensitive, HIBP only shows it to a person who has verified ownership of the address. That is worth knowing if you search for someone else's address and see nothing: the absence does not mean they are not in it."
+        "What happened: In July 2022, Chinese adult content website Hjedd (hjedd.com) left a production database server exposed on the public internet without authentication, leaking more than 24 GB of customer records that subsequently surfaced on a popular hacking forum.",
+        "When Have I Been Pwned (HIBP) verified and indexed the dataset on 5 October 2023 (recording a breach date of 18 July 2022), it counted 13,204,029 unique email addresses across four data classes: email addresses, IP addresses, passwords (stored as bcrypt hashes), and usernames.",
+        "Bitdefender's reporting on the discovery noted that the wider 14-million-record dump also contained nicknames, phone numbers, member comments, and private user messages. Because association with an adult website carries privacy sensitivity, HIBP flagged Hjedd as a sensitive breach, requiring email ownership verification via NotifyMe rather than open public search.",
+        "How it happened (technical root cause): Security researcher Anurag Sen discovered the unsecured server (reported as a misconfigured ElasticSearch instance) on 18 July 2022 sitting directly on the open internet with no password or access control. Although Hjedd's engineers implemented strong, slow, per-record salted bcrypt hashing for passwords, leaving the database endpoint publicly readable negated perimeter confidentiality for usernames, emails, and IP addresses.",
+        "Why it happened (motive and threat actor context): Because the server sat unauthenticated, unknown scrapers harvested the dump before redistributing it for free on cybercrime forums. Adult-site dumps are heavily monetized via automated sextortion spam campaigns that quote a victim's real email, username, and site name to bluff victims into paying cryptocurrency, often years after the initial server exposure.",
+        "What happened next (timeline and remediation): Hjedd never issued a public breach notification or response. More than 14 months after the July 2022 exposure, HIBP loaded the 13.2 million unique email addresses as a sensitive breach on 5 October 2023.",
+        "Because HIBP marks Hjedd sensitive, random third parties cannot query someone else's email address; owners must verify their address via HIBP's NotifyMe service, meaning an unverified third-party lookup returning no hit does not rule out exposure.",
+        "Security analysts advised affected users to delete automated sextortion emails quoting their email, username, or site name without paying or replying, rotate any weak or reused passwords protected by the bcrypt hashes, and use dedicated email aliases for private registrations."
       ]
     },
     "check_targets": [

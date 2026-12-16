@@ -4,7 +4,7 @@
   "seoTitle": "Adobe Breach 2013: Encrypted Passwords, Plaintext Hints",
   "subject": "Adobe data breach",
   "kicker": "2013 · Software",
-  "description": "Adobe encrypted its passwords instead of hashing them, then stored every password hint in plain text beside them, turning the dump into a puzzle anyone could solve.",
+  "description": "Adobe encrypted passwords instead of hashing them, then stored password hints in plain text beside them, turning the dump into a puzzle anyone could solve.",
   "cardBlurb": "A masterclass in how not to store passwords: one encryption key, no salt, and a plaintext hint column that gave the answers away.",
   "records": "153 million records",
   "peopleCount": 153000000,
@@ -13,81 +13,140 @@
   "vector": "Intrusion into internal systems; source code taken alongside customer data",
   "actor": "Never publicly identified",
   "cost": "A $1 million-plus settlement with 15 US states, plus an undisclosed class-action settlement",
-  "exposed": ["Email addresses", "Encrypted passwords", "Plaintext password hints", "Encrypted card numbers", "Names", "Product source code"],
+  "exposed": [
+    "Email addresses",
+    "Encrypted passwords",
+    "Plaintext password hints",
+    "Encrypted card numbers",
+    "Names",
+    "Product source code"
+  ],
   "sortDate": "2013-10-03",
   "published": "2026-09-14",
-  "updated": "2026-09-14",
-  "related": ["linkedin-2012", "rockyou-2009", "myspace-2016"],
+  "updated": "2026-12-16",
+  "related": [
+    "linkedin-2012",
+    "rockyou-2009",
+    "myspace-2016"
+  ],
   "faq": [
-    { "q": "Why was Adobe's password storage so bad?", "a": "Adobe encrypted passwords with Triple DES in ECB mode using a single key, rather than hashing them. Encryption is reversible by design, and ECB mode produces the same ciphertext for the same input every time, so identical passwords looked identical in the dump. Proper password storage uses a slow, salted hash, which cannot be reversed even by the company that stored it." },
-    { "q": "What was the Adobe password crossword?", "a": "Because the password hints were stored in plain text next to the encrypted passwords, anyone with the file could group together every account sharing a password and read the hints as a set of clues to the same answer. One hint might be useless; two hundred hints for the same ciphertext were not. A widely shared xkcd comic laid it out as a crossword puzzle, and the name stuck." },
-    { "q": "How many Adobe accounts were affected?", "a": "Adobe first said 2.9 million, then 38 million active users. The file that actually surfaced contained around 153 million records, including long-dormant and invalid accounts. The 153 million figure is the one the dump supports." },
-    { "q": "Was source code stolen too?", "a": "Yes. Adobe confirmed that source code for several products, including ColdFusion and Acrobat, was taken. Stolen source code is a longer-term risk than a customer list: it lets an attacker hunt for vulnerabilities in software that is deployed inside thousands of other organisations." }
+    {
+      "q": "Why was Adobe's password storage so bad?",
+      "a": "Adobe encrypted passwords with Triple DES in ECB mode using a single key, rather than hashing them. Encryption is reversible by design, and ECB mode produces the same ciphertext for the same input every time, so identical passwords looked identical in the dump. Proper password storage uses a slow, salted hash, which cannot be reversed even by the company that stored it."
+    },
+    {
+      "q": "What was the Adobe password crossword?",
+      "a": "Because the password hints were stored in plain text next to the encrypted passwords, anyone with the file could group together every account sharing a password and read the hints as a set of clues to the same answer. One hint might be useless; two hundred hints for the same ciphertext were not. A widely shared xkcd comic laid it out as a crossword puzzle, and the name stuck."
+    },
+    {
+      "q": "How many Adobe accounts were affected?",
+      "a": "Adobe first said 2.9 million, then 38 million active users. The file that actually surfaced contained around 153 million records, including long-dormant and invalid accounts. The 153 million figure is the one the dump supports."
+    },
+    {
+      "q": "Was source code stolen too?",
+      "a": "Yes. Adobe confirmed that source code for several products, including ColdFusion and Acrobat, was taken. Stolen source code is a longer-term risk than a customer list: it lets an attacker hunt for vulnerabilities in software that is deployed inside thousands of other organisations."
+    }
   ],
   "sources": [
-    { "label": "Adobe customer security announcements, October and November 2013" },
-    { "label": "Multistate attorneys general settlement, November 2016" },
-    { "label": "Analysis of the published dump by Sophos and by password researcher Jeremi Gosney, 2013" },
-    { "label": "xkcd 1286, \"Encryptic\"", "url": "https://xkcd.com/1286/", "note": "the crossword framing that made the flaw legible to non-specialists" }
+    {
+      "label": "KrebsOnSecurity, Adobe to Announce Source Code, Customer Data Breach (3 October 2013)",
+      "url": "https://krebsonsecurity.com/2013/10/adobe-to-announce-source-code-customer-data-breach/",
+      "note": "Investigative disclosure by Brian Krebs and Hold Security discovering the 40 GB source-code server"
+    },
+    {
+      "label": "KrebsOnSecurity, Adobe Breach Impacted At Least 38 Million Users (29 October 2013)",
+      "url": "https://krebsonsecurity.com/2013/10/adobe-breach-impacted-at-least-38-million-users/",
+      "note": "Follow-up investigation confirming expanded user record counts and stolen credit card records"
+    },
+    {
+      "label": "Have I Been Pwned, Adobe Breach Record (152,445,165 Accounts)",
+      "url": "https://haveibeenpwned.com/Breach/Adobe",
+      "note": "Verified total unique email count, ECB-encrypted password structure, and plaintext password hints"
+    },
+    {
+      "label": "Hunton Andrews Kurth, Adobe Settles Multistate AG Data Breach Enforcement Action (November 2016)",
+      "url": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/adobe-settles-multistate-data-breach-enforcement-action",
+      "note": "Details of the $1 million 15-state attorneys general Assurance of Voluntary Compliance"
+    }
+  ],
+  "motive": "Theft of proprietary software source code (ColdFusion, Acrobat, Reader) and payment card/credential databases for intellectual property exploitation and financial crime.",
+  "keywords": [
+    "Adobe data breach 2013",
+    "Adobe 153 million records breach",
+    "Adobe 2013 encrypted passwords ECB",
+    "Adobe ColdFusion source code theft Krebs",
+    "Adobe 2013 data breach settlement",
+    "was my email in Adobe breach"
   ]
 }
 -->
-<p class="lead">Adobe's 2013 breach is not remembered for its size, although 153 million records was enormous for the time. It is remembered because the company had made a specific, fixable engineering decision about how to store passwords, and the dump turned that decision into a public demonstration of why it was wrong.</p>
+<p>In early October 2013, Adobe Systems disclosed a network intrusion that compromised source code for flagship software titles, millions of payment card records, and a vast customer authentication database. What Adobe initially framed as a breach of roughly <strong>2.9 million encrypted credit card records</strong> and an undetermined number of accounts soon expanded—first to <strong>38 million active users</strong> confirmed by the company on October 29, and then to <strong>153 million records</strong> (152,445,165 unique email addresses) when the full stolen user table surfaced on hacker forums. In the <strong>Adobe data breach 2013</strong> incident, attackers did not merely walk away with customer names, email addresses, and encrypted payment details; they also exfiltrated source code for <strong>ColdFusion</strong>, <strong>Acrobat</strong>, <strong>Reader</strong>, and portions of <strong>Photoshop</strong>.</p>
+<p>The <strong>Adobe 153 million records breach</strong> affected Creative Cloud and Revel subscribers, legacy Adobe ID holders—including inactive and test accounts—and enterprise customers relying on Adobe middleware. Yet the breach's lasting notoriety stems less from the perimeter intrusion itself than from a pair of compounding engineering failures inside Adobe's authentication database. Instead of salting and hashing passwords with a one-way function, Adobe encrypted them symmetrically using <strong>3DES in Electronic Codebook (ECB) mode</strong> and stored <strong>unencrypted plaintext password hints</strong> right beside them. That combination turned the stolen database into a massive cryptographic crossword puzzle, allowing outside analysts to deduce millions of passwords without ever cracking the underlying encryption keys.</p>
+<h2>Timeline of the intrusion and discovery</h2>
+<h3>Mid-August to September 2013: Silent exfiltration and external discovery</h3>
+<p>According to Adobe's internal timeline, attackers first accessed a company source code repository in <strong>mid-August 2013</strong>, after breaking into a segment of Adobe's network that processed customer credit card transactions. Adobe did not launch its internal investigation into the intrusion until <strong>September 17, 2013</strong>.</p>
+<p>Roughly one week before public disclosure—in late September 2013—the <strong>Adobe ColdFusion source code theft Krebs</strong> and fellow researcher <strong>Alex Holden</strong> (CISO of Hold Security) uncovered brought the breach into sharp focus. While monitoring a server operated by Eastern European cybercrime actors previously linked to intrusions at LexisNexis, Dun &amp; Bradstreet, and Kroll, KrebsOnSecurity and Hold Security discovered a <strong>40 GB trove</strong> of compiled and uncompiled source code for ColdFusion and Acrobat. When Krebs shared screenshots of those repositories with Adobe, Chief Security Officer Brad Arkin acknowledged the outside intelligence "helped steer our investigation in a new direction".</p>
+<h3>October 2013 to 2016: Public disclosure, leaks, and disputed totals</h3>
+<p>Adobe publicly disclosed the breach on <strong>October 3, 2013</strong>, reporting that attackers had accessed encrypted credit card data for approximately 2.9 million customers alongside an unspecified number of login credentials, and offering affected cardholders one year of credit monitoring through Experian. By late October, however, the scope of the leak grew dramatically when <strong>AnonNews.org</strong> published a <strong>3.8 GB</strong> archive named <code>users.tar.gz</code> containing over 150 million username and password pairs, as well as an unprotected <strong>2.56 GB</strong> archive (<code>ph1.tar.gz</code>) that Adobe confirmed held a portion of <strong>Photoshop</strong> source code.</p>
+<p>The exact number of affected accounts varies across official filings and independent counts:</p>
+<ul>
+<li><strong>Adobe's October 29, 2013 update:</strong> Spokesperson Heather Edell confirmed attackers obtained Adobe IDs and valid encrypted passwords for approximately <strong>38 million active users</strong>, while noting that an uncounted number of inactive, invalid, and test accounts were also accessed.</li>
+<li><strong>Independent breach indexing:</strong> Password researchers and <strong>Have I Been Pwned</strong> (which added the breach on December 4, 2013) documented roughly <strong>153 million records</strong>—specifically <strong>152,445,165 unique email addresses</strong>.</li>
+<li><strong>The 2016 multistate enforcement record:</strong> An Assurance of Voluntary Compliance (AVC) signed in November 2016 stated Adobe notified <strong>more than 3.1 million customers</strong> whose payment card data was stolen and <strong>nearly 33 million active users</strong> whose passwords were compromised.</li>
+</ul>
+<p>Notification also proved uneven: Adobe acknowledged in late November 2013 that email alerts were taking longer than expected because the company had to validate addresses and throttle batching to avoid spam filters, while physical notification letters dated October 23 took up to a month to reach international customers in countries such as Finland and Australia.</p>
+<h2>How the breach happened</h2>
+<h3>The entry vector: Public-facing servers and the ColdFusion question</h3>
+<p>Court and regulatory records from the <strong>Adobe 2013 data breach settlement</strong> establish that the attack originated on <strong>one of Adobe's public-facing servers</strong>, giving the intruders a foothold to pivot deeper into the corporate network. The precise software flaw used to gain that initial access, however, remains <strong>unconfirmed and publicly disputed</strong>.</p>
+<p>In an October 3, 2013 interview, CSO Brad Arkin stated that Adobe had not yet confirmed whether the breached servers ran ColdFusion, though he acknowledged the intruders appeared to have entered through "some type of out-of-date" software. Suspicion fell heavily on ColdFusion because KrebsOnSecurity had reported just two days earlier that the same hacking group used ColdFusion exploits to compromise the National White Collar Crime Center (NW3C). On October 4, Adobe product manager Rakshith Naresh tweeted that the breach did not involve ColdFusion vulnerabilities—a post that was subsequently deleted. Asked to clarify on October 9, an Adobe spokesperson stated the investigation was ongoing and Adobe had "not identified the initial attack vector to include or exclude a ColdFusion server".</p>
+<h3>Architectural and operational weaknesses</h3>
+<p>Once inside the perimeter, attackers exploited flat or insufficiently isolated internal architecture to reach multiple high-value environments: payment card processing systems, proprietary source-code repositories, and the user-authentication database. In the <strong>November 7, 2016</strong> multistate enforcement action led by Connecticut Attorney General George Jepsen, <strong>15 state attorneys general</strong> alleged that Adobe failed to employ reasonable security measures to prevent unauthorized exfiltration and failed to promptly detect and respond to unauthorized network activity—failures that contradicted Adobe's privacy representations to customers.</p>
+<p>While Adobe stated it had no indication of unauthorized activity on compromised Adobe IDs and did not believe decrypted credit card numbers left its network, the <strong>Adobe 2013 data breach settlement</strong> terms highlight the underlying architectural gaps. Under the <strong>$1 million</strong> multistate AVC, Adobe was required to segregate payment card data from public-facing servers, implement tokenization for Adobe.com merchant ID payment card numbers, conduct ongoing risk assessments and penetration testing, and review security policies at least twice annually. (This followed an August 2015 confidential settlement of the consolidated federal class action, <em>In re Adobe Systems, Inc. Privacy Litigation</em>, in which Adobe paid <strong>$1.18 million</strong> in plaintiffs' legal fees and committed to upgraded cryptographic and access controls.)</p>
+<h3>The cryptographic failure: Adobe 2013 encrypted passwords ECB and plaintext hints</h3>
+<p>The defining technical failure of the breach lay in how Adobe stored user credentials. Instead of applying a salted, one-way password hash such as bcrypt or PBKDF2, Adobe used reversible symmetric encryption—<strong>3DES in Electronic Codebook (ECB) mode</strong>.</p>
+<p>In ECB mode, every identical plaintext block produces the exact same ciphertext block. As a result, attackers and researchers examining the leaked database could immediately group millions of accounts that shared the same password without decrypting anything. Password analyst Jeremi Gosney and researchers at Sophos demonstrated in November 2013 that massive ciphertext clusters—such as <strong>1.9 million rows</strong> sharing the exact same encrypted string for <code>"123456"</code>—could be cross-referenced directly against the <strong>unencrypted plaintext password hints</strong> stored alongside them. Because the full 153-million-record corpus subsequently entered public combolists, anyone asking <strong>was my email in Adobe breach</strong> can verify exposure through Have I Been Pwned and should treat any legacy Adobe password—or any passphrase resembling its exposed hint—as permanently compromised.</p>
+<h2>Why it happened and attacker motive</h2>
+<h3>Dual incentives: financial fraud and zero-day hunting</h3>
+<p>Investigators examining the <strong>Adobe data breach 2013</strong> identified two parallel motivations behind the intrusion: direct monetization of customer data and the acquisition of proprietary software code for future exploitation. On the financial and credential side, the intruders targeted encrypted payment-card records alongside a massive authentication database containing user IDs, email addresses, and login credentials. Even before the full user table leaked online, those credentials held clear value for downstream credential stuffing and account-takeover fraud.</p>
+<p>The second, arguably more strategic motive centered on intellectual property—specifically the <strong>Adobe ColdFusion source code theft Krebs</strong> and Hold Security CISO Alex Holden first spotted on an Eastern European cybercrime server. That server belonged to the same hacking crew linked to earlier 2013 intrusions at major data aggregators LexisNexis, Dun &amp; Bradstreet, and Kroll, as well as the National White Collar Crime Center (NW3C). For attackers already known to target organizations running unpatched ColdFusion servers, possessing the underlying source code for widely deployed enterprise middleware (ColdFusion) and ubiquitous client software (Acrobat and Reader, including unreleased components) offered a direct blueprint for discovering zero-day vulnerabilities. Shortly after the theft, security researchers observed new targeted attacks exploiting ColdFusion flaws in the wild.</p>
+<h3>Systemic incentives and the cost of weak credential storage</h3>
+<p>While the attackers' motives were clear, the scale of the damage was amplified by internal engineering shortcuts—most notably <strong>Adobe 2013 encrypted passwords ECB</strong> storage. Using reversible symmetric 3DES encryption in Electronic Codebook mode rather than salted one-way hashing, and storing unencrypted plaintext password hints in the same table, made the stolen database unusually lucrative once it reached public forums. Because identical passwords produced identical ciphertext blocks, researchers at Sophos and password analyst Jeremi Gosney showed in November 2013 that common strings—such as <code>"123456"</code> across 1.9 million rows—could be clustered and deduced directly from their adjacent hints without ever breaking the 3DES keys. Once the <strong>Adobe 153 million records breach</strong> entered public combolist circulation, including Collection #1 and Have I Been Pwned, any legacy Adobe password or hint-adjacent passphrase became permanently exposed for credential-stuffing campaigns.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Internal investigation, code integrity checks, and notification missteps</h3>
+<p>Adobe launched its internal investigation on September 17, 2013, and publicly disclosed the intrusion on October 3 after KrebsOnSecurity shared screenshots of the stolen ColdFusion and Acrobat repositories. Chief Security Officer Brad Arkin acknowledged that the external intelligence helped steer Adobe's inquiry in a new direction, prompting malware analysis, checks for anomalous check-in activity in code repositories, and a review of ColdFusion code shipped after the compromise. Adobe maintained that shipped ColdFusion code kept its integrity and later worked with hosting providers to take down leaked archives—including <code>users.tar.gz</code> and the Photoshop source archive <code>ph1.tar.gz</code>—after they surfaced via AnonNews.org.</p>
+<p>To contain account exposure, Adobe invalidated and reset passwords for all Adobe IDs with valid encrypted passwords, regardless of whether those accounts were active. Yet the company's public rollout drew sharp criticism. Email notifications were delayed up to 10 weeks as Adobe validated addresses and throttled batches to avoid spam filters, while physical warning letters dated October 23 took roughly a month to reach international customers in Finland and Australia. Adobe also offered affected payment-card holders one year of free credit monitoring through Experian—an awkward choice given Experian's own recent disclosure that it had been tricked into selling consumer records to an identity theft service. Krebs advised affected customers not to rely solely on credit monitoring, recommending fraud alerts and free annual credit reports through <code>annualcreditreport.com</code> instead.</p>
+<h3>Verified record revisions: from 2.9 million to 153 million</h3>
+<p>As forensic teams and outside researchers combed through the leaked files, the official tally of affected records shifted repeatedly across disclosures and legal filings:</p>
+<ul>
+<li><strong>October 3, 2013 (Initial disclosure):</strong> Adobe reported approximately <strong>2.9 million</strong> encrypted customer payment card records and an undetermined number of user login credentials.</li>
+<li><strong>October 29, 2013 (Active-user revision):</strong> Adobe spokesperson Heather Edell confirmed attackers accessed IDs and valid encrypted passwords for roughly <strong>38 million active users</strong>, alongside an uncounted volume of inactive, invalid, and test accounts.</li>
+<li><strong>December 4, 2013 (Independent indexing):</strong> After the full <code>users.tar.gz</code> dump circulated publicly, Have I Been Pwned indexed roughly <strong>153 million records</strong>—specifically <strong>152,445,165 unique email addresses</strong>—making the database the definitive reference for anyone checking <strong>was my email in Adobe breach</strong>.</li>
+<li><strong>November 2016 (Regulatory record):</strong> In its multistate enforcement settlement, Adobe's final notification totals were recorded as <strong>more than 3.1 million customers</strong> with stolen payment card data and <strong>nearly 33 million active users</strong> with compromised passwords.</li>
+</ul>
+<h3>Litigation, the 2016 multistate settlement, and architectural mandates</h3>
+<p>The legal fallout unfolded in two major stages. In August 2015, Adobe resolved the consolidated federal class action (<em>In re Adobe Systems, Inc. Privacy Litigation</em>, N.D. Cal.) on confidential terms, agreeing to pay <strong>$1.18 million</strong> in plaintiffs' legal fees and commit to upgraded cryptographic and access controls.</p>
+<p>Fifteen months later, on November 7, 2016, Adobe reached a broader <strong>Adobe 2013 data breach settlement</strong>—an Assurance of Voluntary Compliance (AVC) with 15 state attorneys general led by Connecticut Attorney General George Jepsen. The states alleged that Adobe failed to maintain reasonable security measures to prevent unauthorized exfiltration and failed to promptly detect and respond to network intrusions, contradicting its public privacy assurances to customers. Alongside a <strong>$1 million</strong> penalty, the AVC mandated concrete architectural and governance changes: segregating payment card data from public-facing servers, deploying tokenization for <code>Adobe.com</code> merchant ID payment card numbers, conducting ongoing risk assessments and penetration testing, training employees on security policies, and reviewing internal security policies and procedures at least twice a year.</p>
 
-<h2>What happened</h2>
-
-<p>In late September 2013, Adobe found that intruders had been inside its systems. On 3 October it announced that customer information had been taken and that source code for several products had been copied, a combination that is unusual and, for a software vendor, worse than either on its own.</p>
-
-<p>The numbers moved. Adobe first said 2.9 million customers, then raised it to 38 million active users. The file that circulated publicly held around 153 million records, including accounts that were long dormant or invalid. Both statements can be true at once: 38 million was Adobe's count of active accounts it considered affected; 153 million was what was actually in the database.</p>
-
-<h2>The password decision</h2>
-
-<p>A system that checks passwords does not need to be able to read them. That is the whole point of a password hash: the site stores a one-way transformation, and at login it repeats the transformation and compares. Done properly, a slow algorithm, a unique random salt per user, a stolen file yields almost nothing, and two users with the same password produce entirely different stored values.</p>
-
-<p>Adobe did not hash. It <em>encrypted</em>, using Triple DES in ECB mode, with one key for everybody.</p>
-
-<p>Two consequences follow, and they compound:</p>
-
-<ol class="cf-timeline">
-  <li><b>Encryption is reversible.</b> A hash cannot be undone by anyone, including the company that made it. Encryption can, by anyone holding the key. The moment the key is compromised, every password in the file is readable.</li>
-  <li><b>ECB mode is deterministic.</b> The same input produces the same output, every time, with no salt to break the pattern. So in the dump, every account that used <code>123456</code> shared an identical block of ciphertext. You could not read the password, but you could group together the hundreds of thousands of people who had chosen it.</li>
-</ol>
-
-<div class="callout">
-  <p><strong>And then the hints.</strong> Alongside each encrypted password sat the user's own password hint, in plain text. Individually a hint is often meaningless. Collectively, with every account sharing a password grouped together by its identical ciphertext, the hints became a set of clues pointing at one answer: "numbers", "1 to 6", "first six numbers", "count". The puzzle solves itself. An xkcd strip presented the whole thing as a crossword, which is how most people outside the industry came to understand the flaw, and the nickname has outlived the incident.</p>
-</div>
-
-<p>The result was that researchers reconstructed the most common passwords in the file without ever attacking the encryption. The top entries were <code>123456</code>, <code>123456789</code>, <code>password</code> and <code>adobe123</code>: a ranking that has barely changed in the decade since.</p>
-
-<h2>The source code, which mattered more</h2>
-
-<p>Lost customer records damage the people in them. Lost source code damages everyone who runs the software. Adobe confirmed that code for ColdFusion and Acrobat, among others, was taken. ColdFusion in particular was widely deployed on internet-facing servers inside other organisations, and an attacker holding its source has a permanent head start in finding new vulnerabilities in it.</p>
-
-<p>This is the part of the Adobe breach that is hardest to quantify and easiest to underrate. Customer data ages. Source code that ships into other people's infrastructure hands an attacker a research capability that keeps paying out for years.</p>
-
-<h2>The timeline</h2>
-
-<ol class="cf-timeline">
-  <li><b>September 2013</b>: Adobe detects the intrusion.</li>
-  <li><b>3 October 2013</b>: Public disclosure: 2.9 million customers, plus stolen source code.</li>
-  <li><b>29 October 2013</b>: The figure is revised to 38 million active users.</li>
-  <li><b>November 2013</b>: A file of roughly 153 million records circulates; researchers begin reconstructing passwords from hints.</li>
-  <li><b>November 2016</b>: Adobe settles with 15 US states and the District of Columbia for over $1 million, alongside an undisclosed consumer settlement.</li>
-</ol>
-
-<h2>What it changed</h2>
-
-<p>The Adobe file became a teaching artefact. Before it, "hash your passwords properly" was an argument security engineers had with product teams about theoretical risk. Afterwards there was a concrete, visual example of what the alternative looks like when the file gets out, and, crucially, one that a non-specialist could follow in ninety seconds.</p>
-
-<p>It also killed the password hint as a feature. Hints existed to reduce support calls; they survive almost nowhere now, because Adobe demonstrated that a hint is a piece of plaintext that describes a secret, stored next to the secret, and available to anyone who takes the database.</p>
-
-<p>The third legacy is more subtle. Adobe is one of the clearest cases of a breach figure that moved with the definition: 2.9 million, then 38 million, then 153 million, depending on whether you counted customers Adobe believed were affected, active accounts, or rows in the file. Almost every breach since has produced the same divergence, and reading a disclosure now means asking what exactly is being counted.</p>
-
-<h2>If you had an Adobe account in 2013</h2>
-
-<ol class="bx-actions">
-  <li><strong>Any password you used then should be considered public.</strong> Not weakened, public. If it, or a close variant with a number bumped, is still in use anywhere, change it today.</li>
-  <li><strong>Check where else that address appears.</strong> The Adobe list has been recycled into credential-stuffing collections for over a decade; <a href="/guides/check-email-data-breach.html">checking an address against known breaches</a> shows how widely it has travelled.</li>
-  <li><strong>Stop answering hint and security questions truthfully.</strong> Where a service forces them on you, generate a random answer and store it in your password manager.</li>
-  <li><strong>Use a manager and stop reusing.</strong> Nothing in this case file would have mattered to an individual user with a unique password per site, see <a href="/guides/strong-passwords-guide.html">the practical version of that advice</a>.</li>
-</ol>
+<h2>Practical lessons for security teams and affected individuals</h2>
+<h3>Never use reversible encryption or ECB mode for passwords</h3>
+<p>The <strong>Adobe data breach 2013</strong> remains a textbook warning against reversible symmetric password encryption, Electronic Codebook (ECB) pattern leakage, and storing unencrypted password hints beside authentication secrets. Instead of salting and hashing passwords with a one-way function such as bcrypt or PBKDF2, Adobe stored <strong>Adobe 2013 encrypted passwords ECB</strong> style using 3DES, paired with plaintext password hints. Because ECB mode produces identical ciphertext blocks for identical plaintext inputs, outside analysts could immediately group millions of rows sharing common passwords—such as <code>"123456"</code> across 1.9 million accounts—and cross-reference them against adjacent plaintext hints without ever breaking the 3DES keys. Engineering teams should treat password hints as sensitive data or eliminate them entirely, and enforce salted, one-way password hashing.</p>
+<h3>Isolate payment systems, patch public servers, and guard source code</h3>
+<p>The <strong>Adobe 2013 data breach settlement</strong> with 15 state attorneys general underscored how flat internal networks turn a single perimeter breach into a multi-system failure. Attackers broke into a public-facing server—with Adobe CSO Brad Arkin acknowledging they appeared to enter through "some type of out-of-date" software—and pivoted to payment systems, user credentials, and source-code repositories. Security teams should adopt the architectural controls mandated in that November 2016 settlement: segregate payment card data from public-facing servers, deploy tokenization for merchant payment card numbers, run ongoing risk assessments and penetration testing, train employees on security policies, and review internal security policies at least twice a year.</p>
+<p>For software vendors, the <strong>Adobe ColdFusion source code theft Krebs</strong> and Hold Security uncovered also shows why code repositories require strict access controls and post-incident integrity reviews. Stolen repositories for ColdFusion, Acrobat, and Reader gave attackers material to hunt for zero-day flaws, and researchers observed targeted attacks exploiting ColdFusion vulnerabilities in the wild shortly afterward.</p>
+<h3>Don't wait on breach notices—and know the limits of credit monitoring</h3>
+<p>Affected users learned quickly that corporate notifications lag behind public leaks. Adobe's email alerts took up to 10 weeks for some customers because the company had to validate addresses and throttle batches to avoid spam filters, while physical warning letters took roughly a month to reach international recipients in Finland and Australia. By then, the full <strong>Adobe 153 million records breach</strong> was already circulating online. Users also saw that free credit monitoring—such as the one-year Experian offer Adobe provided—cannot stop fraudulent new accounts or synthetic identity theft, and primarily alerts after the fact rather than blocking unauthorized credit checks.</p>
+<h2>Concrete remediation steps for people whose records were exposed</h2>
+<h3>Check exposure and replace reused or hint-linked passwords</h3>
+<ul>
+<li><strong>Verify whether your address was exposed:</strong> Anyone asking <strong>was my email in Adobe breach</strong> can search their email address on Have I Been Pwned, which indexed 152,445,165 unique email addresses from the leak on December 4, 2013.</li>
+<li><strong>Change every reused or hint-adjacent password:</strong> Because the 153-million-record corpus entered public combolist circulation (including Collection #1 and Have I Been Pwned), treat any password associated with an older Adobe ID—or any passphrase resembling its exposed plaintext hint—as permanently compromised. Change that password immediately on every website or account where it was used.</li>
+<li><strong>Use a password manager and enable 2FA:</strong> Generate and store strong, unique passwords for each service using a password manager, and turn on two-factor authentication (2FA) wherever supported to add an extra layer of account security.</li>
+<li><strong>Watch out for phishing:</strong> Treat unexpected breach-notification emails or password-reset links with caution, and navigate directly to official websites rather than clicking links in unsolicited messages.</li>
+</ul>
+<h3>Protect your payment cards and credit file</h3>
+<ul>
+<li><strong>Monitor payment card statements:</strong> While major card associations maintain zero-liability policies for fraudulent charges, anyone whose payment card was on file with Adobe should review statements closely for unauthorized activity.</li>
+<li><strong>Pull free credit reports on a schedule:</strong> Rather than paying for commercial monitoring, U.S. consumers can obtain one free credit report per year from each of the three major bureaus through <code>annualcreditreport.com</code>—rotating every four months to catch errors or unauthorized accounts.</li>
+<li><strong>Place a fraud alert:</strong> A fraud alert requires potential creditors to confirm your identity, such as by phone, before opening new lines of credit. Filing with one bureau legally requires it to notify the other two; standard 90-day alerts can be renewed online, and documented identity theft victims qualify for a seven-year alert.</li>
+<li><strong>Consider a security freeze:</strong> A credit freeze blocks creditors from accessing your credit reports until you lift it—typically costing $10 to place and $10 to thaw when applying for new credit, but offering stronger protection than paying monthly monitoring fees or renewing 90-day alerts.</li>
+</ul>

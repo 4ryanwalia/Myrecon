@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -51,14 +51,14 @@
         "The reported exposed data includes Dates of birth, Email addresses, Genders, Geographic locations, Names, Phone numbers."
       ],
       "editorial": [
-        "The important boundary in this record is a marketing platform. Have I Been Pwned attributes the customer-data exposure to an attack on Mindbox and describes records spanning 2018 to August 2024. A person can appear in an old marketing dataset even if they no longer use the restaurant's account or app.",
-        "The addition date in a breach index is also different from the date the incident occurred. The source lists names, contact details, birthdays and approximate location, and reports the company's statement that payment and passport details were not included. That statement should not be expanded into either a guarantee that no other risk exists or a claim that cards were stolen.",
-        "The listed fields can help make a fake loyalty reward or account-support message sound personal. This is a risk interpretation, not a report of an observed follow-on scam. If you receive an unexpected reward or account message, open the official app or a known website yourself. A correct name or birthday does not authenticate the sender.",
-        "Do not send a one-time code in reply or enter payment details through the message. Report suspicious communication using the service's official support channel and your normal email or device reporting controls. For a company reviewing its own exposure, this case illustrates why account deletion and marketing-data retention need separate questions.",
-        "Ask which provider holds historical contact records, what the retention policy covers and how a deletion request propagates to that provider. These are review questions, not a claim about the current Mindbox configuration. The available description does not give the exact intrusion mechanism, so this article leaves that cause unresolved.",
-        "The record gives a date range, 2018 to August 2024, which tells you something specific: anyone who signed up for the restaurant's marketing or loyalty programme in those six years may be included, even if they have since deleted the app or changed phone.",
-        "Marketing platforms often keep records after the customer relationship ends, which is why a person can be surprised to find themselves in a dataset for a service they stopped using years before. The gap between the August 2024 attack and the September 2026 HIBP date is also long, more than two years.",
-        "During that time the data was available to anyone who obtained it, and a birthday and approximate location are fields that do not go out of date. Treat birthday rewards and location-based offers from restaurant brands as the likeliest disguise for a follow-up message, and claim any real reward from inside the app rather than from a link."
+        "What happened: On 10 October 2024, Russian threat monitor DLBI reported that a database containing more than 5.6 million Burger King Russia (burgerkingrus.ru) mobile app and loyalty records spanning 31 May 2018 through 25 August 2024 had surfaced publicly on Telegram.",
+        "The dump included roughly 4.9 million unique phone numbers and 3,155,792 unique email addresses later verified by Have I Been Pwned (HIBP) on 21 September 2026 (with a breach date of 25 August 2024). HIBP confirmed six exposed data classes: dates of birth, email addresses, genders, geographic locations, names, and phone numbers, alongside order histories and menu preferences noted in press coverage.",
+        "Burger King Russia confirmed that passwords, bank cards, payment details, and passport numbers were not exposed. How it happened (technical root cause): The intrusion did not breach Burger King Russia's core payment or restaurant infrastructure directly; instead, it flowed through Mindbox, a Russian marketing automation platform serving over 1,100 businesses.",
+        "Mindbox disclosed that in August 2024 it detected unauthorized access to logs inside several clients' administrative panels and shut it down, asserting core databases were untouched. Neither company published a full technical post-mortem, though Mindbox's 2024 annual review noted it subsequently restricted staff roles, limited project access, required two-person approval for access, and mandated two-factor authentication, pointing toward compromised staff credentials or over-privileged admin access.",
+        "Why it happened (motive and threat actor context): DLBI founder Ashot Oganesyan told Habr that the same unidentified actor appeared responsible for both the Burger King Russia dump and a Detsky Mir retail database published the same day, stealing the files in August, sharing them privately first, and dumping them publicly in October.",
+        "In Russian underground markets, clean bundles pairing real names, phone numbers, emails, and dates of birth feed Telegram lookup bots and loyalty-reward phishing. What happened next (timeline and remediation): Burger King Russia acknowledged the Mindbox exposure on 10 October 2024 via Gazeta.Ru and RIAMO, though Roskomnadzor stated it had not received mandatory 24-hour notification by midday on October 10.",
+        "Mindbox pledged a follow-up investigation report that never appeared publicly, and no regulatory fine was announced before HIBP cataloged the 3.16 million unique emails on 21 September 2026.",
+        "Because marketing automation platforms retain historical order and loyalty profiles for years even after customers stop ordering or delete an app, individuals who used Burger King Russia between 2018 and August 2024 face persistent birthday-offer and loyalty-reward phishing risks and should verify any promotions strictly inside the official app."
       ]
     },
     "check_targets": [

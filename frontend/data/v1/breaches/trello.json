@@ -1,0 +1,88 @@
+{
+  "api_version": 1,
+  "generated": "2026-12-16",
+  "documentation": "https://www.myrecon.xyz/developers.html",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": {
+    "required": true,
+    "source": "Have I Been Pwned",
+    "source_url": "https://haveibeenpwned.com/",
+    "distributor": "MyRecon",
+    "distributor_url": "https://www.myrecon.xyz",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+  },
+  "breach": {
+    "name": "Trello",
+    "title": "Trello",
+    "slug": "trello",
+    "url": "https://www.myrecon.xyz/breaches/trello.html",
+    "domain": "trello.com",
+    "breach_date": "2024-01-16",
+    "added_date": "2024-01-22T19:41:05Z",
+    "accounts": 15111945,
+    "data_classes": [
+      "Email addresses",
+      "Names",
+      "Usernames"
+    ],
+    "verified": true,
+    "sensitive": false,
+    "stealer_log": false,
+    "logo": "https://logos.haveibeenpwned.com/Trello.png",
+    "severity": 50,
+    "band": "Serious",
+    "data_provider": null,
+    "summary": "In January 2024, data was scraped from Trello and posted for sale on a popular hacking forum. Containing over 15M email addresses, names and usernames, the data was obtained by enumerating a publicly accessible resource using email addresses from previous breach corpuses. Trello advised that no unauthorised access had occurred.",
+    "story": {
+      "background": [
+        "In January 2024, data was scraped from Trello and posted for sale on a popular hacking forum . Containing over 15M email addresses, names and usernames, the data was obtained by enumerating a publicly accessible resource using email addresses from previous breach corpuses. Trello advised that no unauthorised access had occurred."
+      ],
+      "how": [
+        "In January 2024, data was scraped from Trello and posted for sale on a popular hacking forum .",
+        "Trello advised that no unauthorised access had occurred."
+      ],
+      "motive": [
+        "In January 2024, data was scraped from Trello and posted for sale on a popular hacking forum ."
+      ],
+      "outcome": [
+        "Have I Been Pwned lists 15,111,945 email addresses in this breach record. An address total measures the source record's coverage.",
+        "The reported exposed data includes Email addresses, Names, Usernames."
+      ],
+      "editorial": [
+        "In January 2024, project-management platform Trello, owned by Atlassian, became the subject of a 15-million-user data compilation posted for sale on BreachForums. On January 22, 2024, Have I Been Pwned (HIBP) verified and indexed 15,111,945 unique email addresses from the listing with an incident date of January 16, 2024.",
+        "Exposed data classes consisted of email addresses, full names, and Trello usernames (plus public profile metadata), while passwords, private board contents, and payment details were not present. Crucially, Trello's internal servers were not breached or compromised by an intrusion. Instead, the dataset was assembled through mass API enumeration and scraping.",
+        "Trello exposed an unauthenticated public REST API endpoint that allowed callers to query public user profile information by supplying an email address or identifier.",
+        "A threat actor fed roughly 500 million email addresses drawn from older, unrelated data breaches into that endpoint; whenever an address matched a registered Trello account, the API returned the user's public profile fields (username and full name), allowing the actor to map private email addresses to public Trello profiles at scale.",
+        "The threat actor operating on BreachForums under the alias \"emo\" advertised the 15.1-million-record compilation on January 16, 2024 for a nominal forum credit price (around eight forum credits, roughly a few dollars), driven by forum reputation and minor resale rather than corporate ransomware extortion.",
+        "By tying email addresses to specific workspace usernames and full names, the compilation created heightened spear-phishing and social-engineering exposure for teams and individual users. Parent company Atlassian published a community update titled \"Setting the record straight about Trello user profile data,\" confirming that no unauthorized access to Trello's private databases had occurred and that only publicly accessible profile fields were returned.",
+        "Nevertheless, Atlassian swiftly modified the unauthenticated REST API endpoint so unauthenticated callers could no longer query public user profiles by email address, closing the enumeration vector. Have I Been Pwned indexed all 15,111,945 unique emails under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/Trello) on January 22, 2024.",
+        "Security analysts advised Trello users to watch for spear-phishing impersonating Atlassian workspace notifications or project-board invitations, verify that any password used on Trello is unique and backed by two-factor authentication, and audit public profile visibility settings."
+      ]
+    },
+    "check_targets": [
+      {
+        "name": "Trello",
+        "breach_date": "2024-01-16"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Names",
+        "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+      },
+      {
+        "name": "Email addresses",
+        "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+      },
+      {
+        "name": "Usernames",
+        "why": "A matching handle can be a lead to other profiles, but does not prove shared ownership."
+      }
+    ],
+    "actions": [
+      "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+    ],
+    "scale_line": "The address count is about 56% of the population of Australia."
+  }
+}

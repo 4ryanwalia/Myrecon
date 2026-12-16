@@ -5,65 +5,94 @@
   "description": "Review public social media profile candidates with permission. Use usernames and source evidence, and keep uncertain ownership matches unconfirmed.",
   "category": "OSINT Investigation",
   "datePublished": "2026-10-14",
-  "dateModified": "2026-11-28"
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "find public social media accounts",
+    "ethical OSINT social media search",
+    "how to verify social account ownership",
+    "reverse image search profile photo",
+    "Computer Fraud and Abuse Act OSINT bounds"
+  ],
+  "faq": [
+    {
+      "question": "Can I use Have I Been Pwned to monitor someone else's email address?",
+      "answer": "No. HIBP's notification service sends alerts only to the email address being monitored, so you cannot subscribe to notifications for an address you do not control. Public on-demand searches also omit the 91 \"sensitive\" breaches in the system, which are visible only to the verified email owner via the HIBP dashboard."
+    },
+    {
+      "question": "Does accessing a public profile without logging in stay within Computer Fraud and Abuse Act OSINT bounds?",
+      "answer": "Viewing unauthenticated, intentionally public web pages or documented public APIs avoids the unauthorized access and \"exceeds authorized access\" prohibitions under 18 U.S.C. § 1030(a)(2)(C) and (e)(6). Crossing login walls, guessing credentials, or impairing system availability can trigger criminal penalties and civil liability for losses aggregating at least $5,000 in a one-year period."
+    },
+    {
+      "question": "Why do my automated lookups miss pages that I know exist?",
+      "answer": "Automated tools fail for routine technical reasons. On Gravatar, failing to trim whitespace and lowercase an email before SHA-256 hashing produces the wrong hash and returns no profile. On the Wayback Machine, pages blocked by robots.txt , gated behind logins, or built with dynamic JavaScript are often excluded or unarchived."
+    }
+  ]
 }
 -->
-<p class="lead">Whether you are conducting authorized pre-employment due diligence, investigating online fraud, or auditing your own digital footprint, locating public social media accounts is one of the most common open-source intelligence (OSINT) workflows. Here is the complete step-by-step methodology used by professional researchers.</p>
+<p class="lead">When security analysts, threat researchers, or journalists need to <strong>find public social media accounts</strong>, speed without verification creates false positives that can derail an investigation. An <strong>ethical OSINT social media search</strong> rests on two rules: verify attribution before drawing conclusions, and stay strictly within public, authorized boundaries.</p>
+<h2>How to Verify Social Account Ownership Before Drawing Conclusions</h2>
+<p>The golden rule of account attribution is that a matching display name or matching username across two networks is only a candidate lead, never standalone proof that one person controls both profiles. Common names collide, popular handles get reused by different people, and abandoned accounts are often re-registered.</p>
+<p>To practice <strong>how to verify social account ownership</strong>, separate discovery from corroboration. Discovery surfaces candidate profiles; corroboration tests whether independent evidence ties those candidates to the same operator. Reliable corroborating signals include reciprocal links between profiles, shared original domains, or overlapping creation and posting timelines. If two accounts link to the same personal website and that site links back to both profiles, you have a verifiable bridge. When no such bridge exists, preserve unconfirmed matches as uncertain rather than guessing.</p>
+<h2>Legal and Ethical Guardrails: Computer Fraud and Abuse Act OSINT Bounds</h2>
+<p>Lawful open-source intelligence examines only information intentionally made public. Bypassing login walls, guessing passwords, pretexting, scraping private accounts, or exceeding authorized access violates platform terms of service and creates legal exposure under GDPR, state privacy laws, and federal statutes.</p>
+<p>In the United States, understanding <strong>Computer Fraud and Abuse Act OSINT bounds</strong> begins with 18 U.S.C. § 1030. Under subsection (a)(2)(C), intentionally accessing a computer without authorization—or exceeding authorized access—to obtain information from any protected computer is a federal offense. Subsection (e)(6) defines "exceeds authorized access" as accessing a computer with authorization and using that access to obtain or alter information the accesser is not entitled to obtain or alter.</p>
+<p>Other provisions address fraud and system harm: subsection (a)(4) covers knowingly accessing a protected computer without authorization or exceeding authorized access with intent to defraud, while subsection (a)(5) addresses causing "damage", defined in (e)(8) as any impairment to the integrity or availability of data, a program, a system, or information. Civil actions under subsection (g) can also follow conduct that causes "loss"—such as incident response, damage assessment, or restoration costs—aggregating at least $5,000 in value during any one-year period. In practice, keep your collection limited to unauthenticated, publicly accessible pages and documented public APIs.</p>
+<h2>Core Discovery Methods for Ethical OSINT Social Media Search</h2>
+<p>With legal boundaries and verification standards established, four standard public OSINT methods surface candidate accounts for review: reverse username lookups, public email pivots, reverse image searches on public avatars, and search-operator or web-archive queries. Each technique yields leads that still require independent corroboration.</p>
+<h3>Reverse Username Lookups Across Platforms</h3>
+<p>A common first step to <strong>find public social media accounts</strong> is running a reverse username lookup across 500 or more platforms to see where an exact handle resolves. Automated checkers test whether a specific handle returns an active profile across developer hubs, forums, and social networks. Even so, an active page only shows that the handle exists on that service—it never confirms that the same person owns it. Treat the output as a triage list, prioritizing profiles whose bios, linked domains, or timelines can be cross-checked.</p>
+<h3>Pivoting From Public Emails via Gravatar SHA-256 Hashes</h3>
+<p>When a subject has publicly shared a business or personal email address, you can pivot from that address to linked identities using Gravatar. Gravatar bases all of its profile and avatar URLs on the hashed value of an email address, making that hash the primary identifier within the system. To generate a consistent hash, follow three exact steps: trim leading and trailing whitespace, force all characters to lowercase, and hash the final string with SHA-256.</p>
+<p>Skipping normalization breaks the lookup. Hashing <code>"MyEmailAddress@example.com "</code> directly produces <code>bbb8db824654275128ce09499cbbeff439840ae68f19f83861c243450dc1d6c7</code>, whereas trimming and lowercasing it to <code>"myemailaddress@example.com"</code> yields <code>84059b07d4be67b806386c0aad8070a23f18836bbaae342275dc0a83414c32ee</code>. With the normalized SHA-256 hash in hand, you can request the associated avatar image or profile via URL.</p>
+<h3>Querying GitHub REST API User and Commit Records</h3>
+<p>Developer profiles frequently bridge technical work and social accounts. GitHub's REST API lets you query public user resources without authentication by requesting <code>https://api.github.com/users/USERNAME</code>. A valid handle returns <code>200 OK</code> (while a missing handle returns <code>404 Resource not found</code>) and exposes public fields such as <code>login</code>, <code>id</code>, <code>avatar_url</code>, <code>gravatar_id</code>, <code>blog</code>, <code>location</code>, <code>email</code>, <code>bio</code>, <code>twitter_username</code>, <code>created_at</code>, and <code>updated_at</code>. Public commit records can also be reviewed alongside user endpoints to surface email addresses or cross-links.</p>
+<h3>Checking Public Breach Disclosures and Avatar Reuse</h3>
+<p>Public breach-notification services offer a narrow pivot when you already hold a publicly shared email address or username. On Have I Been Pwned (HIBP), which aggregates data inadvertently exposed in vulnerable systems, no passwords are stored alongside breached email addresses. The public search facility returns results for only a single user-provided email address or username at a time, and searches are unlogged over encrypted connections. Retrieving multiple breached addresses through HIBP's domain search feature requires verifying authorization to access assets on that domain.</p>
+<p>Finally, a <strong>reverse image search profile photo</strong> check on a public avatar helps detect recycled stock photos, impersonation, or linked accounts operating under different handles.</p>
 
-<h2>The Golden Rule of Account Attribution</h2>
-<p>Before launching any search, understand the foundational principle of digital footprint analysis: <strong>A matching username is a lead, not proof of identity.</strong></p>
-<p>If you search for a generic handle like <code>alex_dev</code>, you will discover profiles across GitHub, Instagram, and Reddit that belong to entirely different human beings who happen to share a common nickname. Valid attribution requires establishing a <em>chain of corroborating evidence</em>:</p>
+<h2>Practical Step-by-Step Verification Workflows</h2>
+<p>Once discovery tools surface candidate profiles, an <strong>ethical OSINT social media search</strong> shifts from gathering leads to testing them. A structured workflow keeps you from mistaking coincidence for proof.</p>
+<h3>Step 1: Pivot Through Durable Identifiers and Search Operators</h3>
+<p>Handles change, so anchor your checks to durable records whenever possible. On GitHub, for example, a user's <code>login</code> can change over time, whereas their numeric account ID remains permanent via the <code>GET /user/{account_id}</code> endpoint. When you have a developer's handle, you can also check contextual hovercard data—such as repository or organization relationships—using <code>GET /users/{username}/hovercard</code> with an authenticated token carrying the <code>repo</code> scope.</p>
+<p>To surface historical bios, old handles, or cross-links that no longer appear on live profiles, pair targeted web search operators (<code>site:</code>, exact quotes, and <code>inurl:</code>) with the Internet Archive's Wayback Machine. Replacing the timestamp in a Wayback Machine URL with an asterisk (<code>http://web.archive.org/*/example.com</code>) lists every captured date for that URL. When inspecting a specific capture, check the 14-digit <code>yyyymmddhhmmss</code> date code in the URL to verify exactly when the snapshot was crawled. If you need to preserve a live public profile page before it disappears, the Wayback Machine's "Save Page Now" feature captures that single page once, though it takes 3 to 10 hours for a newly crawled page to appear in the archive.</p>
+<h3>Step 2: Corroborate Attribution and Document Your Trail</h3>
+<p>To practice <strong>how to verify social account ownership</strong>, require independent corroboration across at least two unrelated signals—such as reciprocal links between a personal domain and social profiles, matching original domains, or overlapping creation and posting timelines. Running a <strong>reverse image search profile photo</strong> check on a public avatar helps confirm whether a photo is unique to one person or recycled from a stock library.</p>
+<p>Every finding should be logged in a structured case note containing five elements: the exact URL observed, the access date, the collection method used, the specific corroborating links, and any open uncertainties. If an archived page may be needed in legal proceedings, the Internet Archive provides a standard affidavit process for certified records.</p>
+<h2>Common Pitfalls and False-Positive Traps</h2>
+<p>Even experienced analysts misattribute accounts when they overlook how underlying platforms and archives behave.</p>
+<h3>Username Collisions and Breach-Data Traps</h3>
+<p>Seeing an identical handle on two services proves nothing by itself. With several billion internet users worldwide, there is a strong probability that even an unusual username has been registered by different people across different sites. The same trap applies to breach lookups: Have I Been Pwned (HIBP) notes that a username appearing in a breach on an unfamiliar site often simply belongs to someone else who chose that handle.</p>
+<p>Be equally cautious with HIBP's other classifications. Finding an email address in a transient "paste" (indexed from sites like Pastebin, often within 40 seconds of posting) does not automatically prove an account was compromised. Likewise, some entries are flagged as "unverified" or "fabricated" breaches because their origin could not be established beyond reasonable doubt. Conversely, "absence of evidence is not evidence of absence"—an email absent from HIBP may still have been exposed in an undetected or private breach, or removed via opt-out.</p>
+<h3>Archive Artifacts and API Blind Spots</h3>
+<p>The Wayback Machine can mislead analysts who miss its technical quirks:</p>
 <ul>
-  <li><strong>Cross-linked URLs:</strong> Does profile A link directly to website B or profile C?</li>
-  <li><strong>Matching Avatars:</strong> Does the user share the exact same profile image across accounts (verifiable via reverse image search)?</li>
-  <li><strong>Stylometric Consistency:</strong> Are the language patterns, location references, and interests aligned?</li>
-  <li><strong>Temporal Overlap:</strong> Do the account creation dates and activity schedules match?</li>
+<li><strong>Live-web fallbacks:</strong> If a linked page or image was never archived, the Wayback Machine may pull it from the live web instead—and browsing with JavaScript disabled causes images and links to load from the live web rather than the archive.</li>
+<li><strong>Capture status colors:</strong> On the Wayback Machine calendar, blue dots indicate HTTP <code>2xx</code> responses, green indicates <code>3xx</code> redirects, orange indicates <code>4xx</code> client errors, and red indicates <code>5xx</code> server errors.</li>
+<li><strong>Missing or broken pages:</strong> Sites using heavy JavaScript, server-side image maps, <code>robots.txt</code> blocks, or password protection often fail to archive completely. Furthermore, Wayback Site Search indexes homepage links across more than 350 million sites rather than full-text page contents.</li>
+</ul>
+<p>API fields have similar blind spots. On GitHub, the <code>email</code> field returns <code>null</code> unless the user explicitly sets a public primary email, and unauthenticated requests do not display it at all. Enterprise-managed users with unverified emails return a placeholder formatted as <code>email+shortcode@domain.com</code>, and private GitHub profiles return <code>0</code> for <code>followers</code> and <code>following</code> counts to unauthenticated callers.</p>
+<h2>Concrete Cleanup and Mitigation Actions</h2>
+<p>When an investigation uncovers unwanted exposure—or when you audit your own digital footprint—take targeted steps to reduce risk without overstepping <strong>Computer Fraud and Abuse Act OSINT bounds</strong>:</p>
+<ul>
+<li><strong>Rotate exposed credentials and opt out of public breach listings:</strong> Changing a password does not erase the historic record that an email appeared in a breach. If a password appears in HIBP's Pwned Passwords database, stop using it immediately. If you do not want breaches publicly searchable against your email address, use HIBP's opt-out feature.</li>
+<li><strong>Tighten developer profile visibility:</strong> On GitHub, toggle your email address to private and enable the private profile setting so public API queries do not expose your email or follower graph.</li>
+<li><strong>Control web-archive indexing:</strong> To prevent future crawling, configure <code>robots.txt</code> rules and in-page <code>META</code> robots directives. To request exclusion of existing captures from the Wayback Machine, email <code>info@archive.org</code> with the exact URLs, the time period to exclude, and the dates you controlled the site or account.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>Can I use Have I Been Pwned to monitor someone else's email address?</h3>
+<p>No. HIBP's notification service sends alerts only to the email address being monitored, so you cannot subscribe to notifications for an address you do not control. Public on-demand searches also omit the 91 "sensitive" breaches in the system, which are visible only to the verified email owner via the HIBP dashboard.</p>
+<h3>Does accessing a public profile without logging in stay within Computer Fraud and Abuse Act OSINT bounds?</h3>
+<p>Viewing unauthenticated, intentionally public web pages or documented public APIs avoids the unauthorized access and "exceeds authorized access" prohibitions under 18 U.S.C. § 1030(a)(2)(C) and (e)(6). Crossing login walls, guessing credentials, or impairing system availability can trigger criminal penalties and civil liability for losses aggregating at least $5,000 in a one-year period.</p>
+<h3>Why do my automated lookups miss pages that I know exist?</h3>
+<p>Automated tools fail for routine technical reasons. On Gravatar, failing to trim whitespace and lowercase an email before SHA-256 hashing produces the wrong hash and returns no profile. On the Wayback Machine, pages blocked by <code>robots.txt</code>, gated behind logins, or built with dynamic JavaScript are often excluded or unarchived.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://docs.gravatar.com/rest/hash/" rel="noopener noreferrer">Gravatar Documentation: Gravatar Hashing and REST API</a></li>
+  <li><a href="https://docs.github.com/en/rest/users/users" rel="noopener noreferrer">GitHub Docs: GitHub REST API Users Endpoint</a></li>
+  <li><a href="https://haveibeenpwned.com/FAQs" rel="noopener noreferrer">Have I Been Pwned: Have I Been Pwned FAQs</a></li>
+  <li><a href="https://help.archive.org/help/using-the-wayback-machine/" rel="noopener noreferrer">Internet Archive: Using the Wayback Machine</a></li>
+  <li><a href="https://www.law.cornell.edu/uscode/text/18/1030" rel="noopener noreferrer">Cornell LII: 18 U.S.C. § 1030 - Fraud and Related Activity in Connection with Computers (CFAA)</a></li>
 </ul>
 
-<h2>Method 1: Reverse Username Lookup Across 560+ Platforms</h2>
-<p>Many internet users reuse a favorite handle across multiple platforms, from mainstream networks like X, YouTube, and Instagram to developer hubs, gaming networks, and niche forums.</p>
-<p>Rather than manually typing URLs into dozens of websites, automated username checkers query platform registration endpoints in parallel. To begin an investigation:</p>
-<ol>
-  <li>Collect known handles, variations, and past gaming or forum handles.</li>
-  <li>Enter the handle into the <a href="/#tool">MyRecon username checker</a> to scan across 560+ supported public networks.</li>
-  <li>Examine the outcome labels: MyRecon distinguishes between confirmed profiles (<code>found</code>), confirmed absences (<code>not_found</code>), and ambiguous responses like rate limits or login walls (<code>unknown</code>).</li>
-  <li>Open each positive lead directly on its official platform to inspect the bio and recent activity.</li>
-</ol>
-
-<h2>Method 2: Email Reverse Search and Identity Pivots</h2>
-<p>If you have a known email address, you can pivot from the email to connected social identities without sending any communication:</p>
-<ul>
-  <li><strong>Gravatar &amp; Automattic Avatars:</strong> Per the <a href="https://docs.gravatar.com/rest/hash/" target="_blank" rel="noopener noreferrer">Gravatar email-hashing specification</a> and <a href="https://docs.gravatar.com/json/" target="_blank" rel="noopener noreferrer">Gravatar JSON profile docs</a> (checked 28 Nov 2026), Gravatar indexes trimmed, lowercased email addresses using SHA-256 (with legacy MD5 support) at endpoints such as <code>https://gravatar.com/&lt;hash&gt;.json</code>, revealing only details the owner voluntarily published.</li>
-  <li><strong>GitHub Commit Logs &amp; User API:</strong> If the target has contributed to public open-source repositories, public Git commit metadata and the <a href="https://docs.github.com/en/rest/users/users" target="_blank" rel="noopener noreferrer">GitHub REST Users API</a> (checked 28 Nov 2026) can show public handles, bios, and configured commit emails.</li>
-  <li><strong>Breach Intelligence:</strong> Public breach notifications (such as those indexed by <a href="/#tool">MyRecon email breach search</a> and explained in the <a href="https://haveibeenpwned.com/FAQs" target="_blank" rel="noopener noreferrer">Have I Been Pwned FAQ</a>, checked 28 Nov 2026) associate emails with disclosed incidents, showing where an address appeared historically.</li>
-</ul>
-
-<h2>Method 3: Reverse Image Search on Profile Pictures</h2>
-<p>People frequently crop the same headshot or use the same illustration as their avatar across LinkedIn, X, Telegram, and Discord. You can isolate this avatar to find connected accounts:</p>
-<ol>
-  <li>Download the highest resolution version of the subject's profile picture.</li>
-  <li>Crop out background distractions and watermark artifacts.</li>
-  <li>Upload the image to visual search engines: Google Lens, Yandex Visual Search, and TinEye.</li>
-  <li>Review the visual matches for alternative platforms, portfolio websites, or school directories.</li>
-</ol>
-
-<h2>Method 4: Google Dorking and Search Engine Operators</h2>
-<p>Search engines index billions of pages that platform-specific search forms hide behind algorithm walls. Using advanced search operators allows you to surface hidden profiles:</p>
-<pre><code>site:instagram.com "username" OR "Full Name"
-site:linkedin.com/in/ "username"
-site:reddit.com/user/ "username"
-"username" (site:tiktok.com OR site:youtube.com OR site:twitch.tv)
-"known_email@gmail.com" -site:google.com</code></pre>
-<p>To inspect historical captures of changed or deleted public profile pages, search the profile URL using the <a href="https://help.archive.org/help/using-the-wayback-machine/" target="_blank" rel="noopener noreferrer">Internet Archive Wayback Machine guide</a> (checked 28 Nov 2026).</p>
-
-<h2>Legal and Ethical Boundaries</h2>
-<p>OSINT investigations must adhere strictly to legal guidelines:</p>
-<ul>
-  <li><strong>Public data only:</strong> Never attempt to guess passwords, send malicious phishing lures, or bypass access control systems, which can violate the US Computer Fraud and Abuse Act (<a href="https://www.law.cornell.edu/uscode/text/18/1030" target="_blank" rel="noopener noreferrer">18 U.S.C. &sect; 1030</a>, checked 28 Nov 2026) or international equivalents.</li>
-  <li><strong>No harassment or doxxing:</strong> Gathering intelligence to intimidate, harass, or publish sensitive private details is unethical and illegal.</li>
-  <li><strong>Respect opt-outs:</strong> Honor data subject requests and service terms of use.</li>
-</ul>
-
-<h2>Next Steps for Your Investigation</h2>
-<p>Ready to put these methods into action? Start by auditing your own public footprint to understand what strangers can uncover about you:</p>
-<p><a href="/#tool">Run a free username audit on MyRecon</a> · <a href="/reverse-username-lookup.html">Read our reverse username guide</a> · <a href="/digital-footprint-checker.html">Download the digital footprint checklist</a> · <a href="/about.html#editorial-method">Editorial method</a>. External sources checked <time datetime="2026-11-28">28 Nov 2026</time>.</p>
+<p>Audit public handles across platforms in your browser using the <a href="/username-checker.html">MyRecon username checker</a> or run a <a href="/reverse-username-lookup.html">reverse username lookup</a>.</p>

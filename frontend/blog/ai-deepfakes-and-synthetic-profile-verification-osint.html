@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Deepfakes &amp; Synthetic Profile OSINT | MyRecon</title>
+  <meta name="description" content="Detect AI-generated avatars, synthetic personas, and deepfake media using C2PA Content Credentials, GAN artifact checks, and cross-platform corroboration.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/blog/ai-deepfakes-and-synthetic-profile-verification-osint.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="AI Deepfakes &amp; Synthetic Profile OSINT | MyRecon">
+  <meta property="og:description" content="Detect AI-generated avatars, synthetic personas, and deepfake media using C2PA Content Credentials, GAN artifact checks, and cross-platform corroboration.">
+  <meta property="og:url" content="https://www.myrecon.xyz/blog/ai-deepfakes-and-synthetic-profile-verification-osint.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyRecon: public-source research and online privacy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Deepfakes &amp; Synthetic Profile OSINT | MyRecon">
+  <meta name="twitter:description" content="Detect AI-generated avatars, synthetic personas, and deepfake media using C2PA Content Credentials, GAN artifact checks, and cross-platform corroboration.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/blog.css">
+  <meta name="google-adsense-account" content="ca-pub-6109270472398539">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+  <meta property="article:published_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:section" content="Research workflows">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Verifying AI deepfakes and synthetic social profiles with OSINT","description":"Detect AI-generated avatars, synthetic personas, and deepfake media using C2PA Content Credentials, GAN artifact checks, and cross-platform corroboration.","datePublished":"2026-12-16","dateModified":"2026-12-16","articleSection":"Research workflows","inLanguage":"en","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".article-body > p:first-of-type"]},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/blog/ai-deepfakes-and-synthetic-profile-verification-osint.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.myrecon.xyz/blog/"},{"@type":"ListItem","position":3,"name":"Verifying AI deepfakes and synthetic social profiles with OSINT","item":"https://www.myrecon.xyz/blog/ai-deepfakes-and-synthetic-profile-verification-osint.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.myrecon.xyz/blog/ai-deepfakes-and-synthetic-profile-verification-osint.html#faq","mainEntity":[{"@type":"Question","name":"Can a missing C2PA Content Credential prove a profile picture is AI-generated?","acceptedAnswer":{"@type":"Answer","text":"No. Social media platforms routinely strip embedded metadata during upload and re-encoding, and screenshots break the cryptographic linkage. While Durable Content Credentials can help recover detached manifests via soft bindings, the absence of provenance data only means the asset's history is unverified, not that it is synthetic."}},{"@type":"Question","name":"Why do AI image detectors flag real photos on social media?","acceptedAnswer":{"@type":"Answer","text":"Automated classifiers degrade when exposed to cropping, film grain, JPEG re-compression, and unfamiliar editing workflows. Heavily retouched genuine portraits often resemble synthetic outputs at the pixel level, producing false positives if an analyst relies on a single percentage score without cross-source corroboration."}},{"@type":"Question","name":"What is the fastest way to verify an AI deepfake profile with OSINT?","acceptedAnswer":{"@type":"Answer","text":"Combine a quick provenance and visual check with cross-source corroboration. Check account creation timestamps, test handle reuse with People tools like Sherlock or WhatsMyName, confirm claimed employers through independent domains or Whois records, and inspect background landmarks or shadow angles with geolocation tools before drawing conclusions."}}]}</script>
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+  <link rel="alternate" type="text/markdown" href="/blog/ai-deepfakes-and-synthetic-profile-verification-osint.md">
+  <link rel="describedby" href="/llms.txt">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="font-size:.88rem;margin:16px 0 20px;color:var(--text-dim)">
+      <a href="/" style="color:var(--text-dim);text-decoration:none">Home</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <a href="/blog/" style="color:var(--text-dim);text-decoration:none">Blog</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <span style="color:var(--text);font-weight:500" aria-current="page">Verifying AI deepfakes and synthetic social profiles with OSINT</span>
+    </nav>
+    <article class="article">
+      <span class="kicker">Research workflows</span>
+      <h1>Verifying AI deepfakes and synthetic social profiles with OSINT</h1>
+      <p class="meta">Updated <time datetime="2026-12-16">16 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">How we check facts</a></p>
+      <p class="lead">Investigating a suspicious social media account used to mean running its avatar through a reverse image search and waiting for a stolen stock photo or recycled headshot to surface. When you need to <strong>verify ai deepfake profile osint</strong> targets today, that reflex fails because generative models produce brand-new faces that have never appeared anywhere else on the web.</p>
+<figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#why-traditional-osint-fails-on-synthetic-profiles">Why Traditional OSINT Fails on Synthetic Profiles</a></li><li><a href="#layer-1-cryptographic-provenance-and-c2pa-content-credentials">Layer 1: Cryptographic Provenance and C2PA Content Credentials</a></li><li><a href="#layer-2-pixel-forensics-and-why-ai-detectors-degrade">Layer 2: Pixel Forensics and Why AI Detectors Degrade</a></li><li><a href="#layer-3-step-by-step-bellingcat-style-verification-workflows">Layer 3: Step-by-Step Bellingcat-Style Verification Workflows</a></li><li><a href="#common-pitfalls-and-false-positive-traps">Common Pitfalls and False-Positive Traps</a></li><li><a href="#concrete-mitigation-and-workflow-cleanup-actions">Concrete Mitigation and Workflow Cleanup Actions</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></nav>
+<h2 id="why-traditional-osint-fails-on-synthetic-profiles">Why Traditional OSINT Fails on Synthetic Profiles</h2>
+<p>For years, investigators relied on tools like Google Lens or InVID to trace a profile picture back to its original upload. That workflow breaks down against GANs and diffusion models—including StyleGAN, Midjourney, Flux, and Stable Diffusion—which synthesize unique portraits from scratch and leave traditional reverse image searches returning zero hits.</p>
+<p>Reliable <strong>synthetic profile verification</strong> therefore depends on separating what different technical checks can actually prove. Rather than hunting for a single score or silver bullet, practitioners combine three independent layers: cryptographic provenance, pixel forensics, and behavioral open-source intelligence. Each layer answers a narrow question, and each fails in predictable ways when pushed beyond its design. Before turning to a <strong>bellingcat verification workflow</strong> for cross-source corroboration, an analyst has to understand what the technical layers below it can—and cannot—establish.</p>
+<h2 id="layer-1-cryptographic-provenance-and-c2pa-content-credentials">Layer 1: Cryptographic Provenance and C2PA Content Credentials</h2>
+<p>At the provenance layer, <strong>c2pa content credentials</strong> offer the clearest cryptographic signal available for digital media. Developed by the Coalition for Content Provenance and Authenticity (C2PA), the open, royalty-free standard embeds a tamper-evident, digitally signed manifest directly into an image, video, audio file, or document. The standard functions like a nutrition label for digital media, recording when and where an asset was created, which camera or AI tool generated it, and what edits followed.</p>
+<h3>How Content Credentials Work Under the Hood</h3>
+<p>C2PA manifests rely on SHA-256 hashes, X.509 certificates, and digital signatures to bind provenance data to the underlying asset. Any modification to the file or its metadata—whether deliberate tampering or an accidental re-save—breaks that cryptographic hash and invalidates the signature. Because C2PA interoperates with legacy metadata formats like EXIF, IPTC, and XMP, it can encapsulate those fields as signed assertions rather than leaving them exposed to trivial spoofing.</p>
+<p>Trust in a manifest flows from the C2PA Trust List, a curated roster of Certification Authorities authorized to issue C2PA Claim Signing Certificates. Before a camera manufacturer or software vendor receives a certificate, its product must pass a security evaluation under the C2PA Conformance Program and earn a spot on the Conforming Products List, with an Assurance Level recorded inside the certificate itself. Devices such as field cameras can even sign credentials offline using locally stored cryptographic keys. For composite media, C2PA also supports "ingredient" metadata that references source assets, though verifying an ingredient's full history requires access to that underlying file rather than just the parent manifest. Implementations are moving from legacy 1.x and older trust models toward the 2.x specification, which introduces stronger security guarantees.</p>
+<h3>Where Provenance Breaks Down in Social OSINT</h3>
+<p>Even when a C2PA manifest is intact, analysts have to read it carefully. A valid signature proves origin and edit history—not real-world truth. A bad actor can photograph a staged scene with a compliant camera and generate a valid manifest, just as an AI generator can attach credentials showing a synthetic portrait was produced by a specific model. Moreover, the core C2PA specification intentionally omits attribution to specific individuals or organizations to remain privacy-preserving, leaving identity claims outside the standard's baseline guarantees.</p>
+<p>In practice, the bigger obstacle during <strong>deepfake verification osint</strong> is that manifests rarely survive the social web. Social platforms routinely strip metadata during upload and re-encoding, and anyone can defeat embedded credentials through the "analog hole" by taking a screenshot or filming a display. C2PA addresses stripping through Durable Content Credentials—soft bindings such as invisible watermarking or fingerprinting paired with cloud retrieval—that help recover detached manifests. Still, the absence of C2PA data never proves an image is synthetic or deceptive; it only means the provenance chain is missing.</p>
+<h2 id="layer-2-pixel-forensics-and-why-ai-detectors-degrade">Layer 2: Pixel Forensics and Why AI Detectors Degrade</h2>
+<p>When cryptographic provenance is absent, investigators often try to <strong>detect ai generated profile picture</strong> artifacts at the pixel level. That approach mixes manual visual inspection with automated classification tools, and both require strict guardrails.</p>
+<h3>Visual Artifacts and Automated Scoring Traps</h3>
+<p>Manual inspection targets telltale rendering flaws: asymmetrical pupils or mismatched earrings, warped background text, and the rigid eye-alignment common in StyleGAN portraits. Automated detectors, meanwhile, output a probability or percentage score estimating whether an image is synthetic. Treating a high detector score as proof of fabrication is a common mistake. Heavily edited genuine photographs—sharpened, filtered, or cropped for a social avatar—routinely trigger false positives on single-score detectors.</p>
+<h3>What NIST's Guardians of Forensic Evidence Reveals About Robustness</h3>
+<p>The fragility of automated detection is documented by the National Institute of Standards and Technology (NIST) through its Guardians of Forensic Evidence (GoFE) program, created in May 2026 and updated in December 2026. Cited in America's AI Action Plan, GoFE was built to bridge the gap between impressive lab benchmarks and the messy realities of operational casework.</p>
+<p>In controlled evaluations—including GoFE and OpenMFC testing—detectors trained on older generators such as StyleGAN and Stable Diffusion lose accuracy rapidly when confronted with newer model architectures, Gaussian blur, cropping, added film grain, JPEG re-compression, or low-bitrate video compression. To measure real-world durability rather than lab-only accuracy, NIST's framework stresses testing against "dirty," post-processed evidence typical of social media redistribution, tracking performance with Receiver Operating Characteristic (ROC) curves and Area Under the Curve (AUC) metrics across continuous validation lifecycles. Through its Deepfake Challenge Kit—combining a Preliminary Study Dataset, a Scoring Package, and a Technical Framework Document—NIST trains examiners to act as active validators rather than passive consumers of detector scores.</p>
+<p>Pixel forensics can flag anomalies worth investigating, but compression and model drift prevent it from settling an investigation on its own. Determining whether a persona is real requires moving up to behavioral and cross-source OSINT.</p>
+
+<h2 id="layer-3-step-by-step-bellingcat-style-verification-workflows">Layer 3: Step-by-Step Bellingcat-Style Verification Workflows</h2>
+<p>When cryptographic provenance is missing and pixel checks remain inconclusive, the decisive layer in <strong>deepfake verification osint</strong> is cross-source corroboration modeled on a <strong>bellingcat verification workflow</strong>. Rather than treating an avatar in isolation, investigators evaluate the surrounding account footprint using specialized open-source categories documented in Bellingcat’s Online Investigation Toolkit.</p>
+<h3>Auditing Account History, Handles, and Affiliated Domains</h3>
+<p>Start by preserving the profile and its posts using web archiving tools before the operator edits or deletes them. Next, audit account creation timestamps and posting cadence across social platforms such as Twitter, Facebook, and Instagram. Newly registered accounts that immediately post polished studio portraits or industry commentary warrant closer scrutiny.</p>
+<p>From there, pivot from the profile picture to the persona’s username and claimed affiliations. Investigators can check handle reuse across platforms with People-category tools like Blackbird, Sherlock, and WhatsMyName. When a profile claims a corporate role, academic post, or consulting practice, verify whether independent primary-source domains or institutional directories actually corroborate that employment. Website-category tools such as DomainTools Whois Lookup, the Wayback Machine, and Intelx.io help confirm whether a claimed company site has a verifiable registration history or was spun up alongside the persona.</p>
+<h3>Geolocation, Shadow Geometry, and Live Interaction Checks</h3>
+<p>If the account posts lifestyle photos or workplace snapshots alongside its avatar, shift to the background details rather than the face. Reverse-search background landmarks using Image/Video tools like Google Lens and InVID, then cross-check street-level features against Maps &amp; Satellites resources such as Google Maps, Google Earth Pro, and Street View.</p>
+<p>Geolocation tools—including OpenStreetMap, GeoHints, and SunCalc—let analysts test whether shadows and weather match the claimed time and location. A portrait claiming to be taken outdoors in winter light that contradicts local sun angles points to staging or synthesis. Finally, when personal safety, hiring, or financial fraud is at stake, request a live, unscripted video interaction to test whether the persona can respond naturally outside pre-rendered clips.</p>
+<h2 id="common-pitfalls-and-false-positive-traps">Common Pitfalls and False-Positive Traps</h2>
+<p>Even experienced analysts make avoidable errors when trying to <strong>verify ai deepfake profile osint</strong> leads under time pressure. Most mistakes stem from over-interpreting weak signals or ignoring how social platforms alter media.</p>
+<h3>Misreading Provenance and Detector Scores</h3>
+<p>Treating an automated classifier’s percentage score as proof is the fastest way to accuse a real person of running a fake account. As NIST’s Guardians of Forensic Evidence program notes, detectors trained on older generators lose reliability on newer architectures and post-processed uploads. Heavily edited genuine photos—cropped, sharpened, or re-compressed for an avatar—routinely trigger false positives on single-score detectors.</p>
+<p>Equally risky is misreading <strong>c2pa content credentials</strong>. An intact signature proves origin and edit history, not real-world truth or individual identity. Because the core C2PA specification omits personal or organizational attribution to preserve privacy, a valid manifest cannot by itself confirm who stands behind an account unless a community extension is used. Conversely, a missing manifest never proves an image is synthetic, because social-media re-encoding and the analog hole (screenshotting or filming a screen) routinely strip metadata.</p>
+<h3>Overlooking Tool Caveats and Analog-Hole Losses</h3>
+<p>Analysts also run into trouble when they treat open-source directories as infallible. Bellingcat explicitly notes that listing a tool in its Online Investigation Toolkit does not constitute an endorsement, and several listed utilities carry significant caveats. Relying on a single username-enumeration script or uncalibrated <strong>detect ai generated profile picture</strong> browser extension without understanding its error rates introduces unnecessary noise into an investigation.</p>
+<h2 id="concrete-mitigation-and-workflow-cleanup-actions">Concrete Mitigation and Workflow Cleanup Actions</h2>
+<p>Cleaning up an investigative or organizational <strong>synthetic profile verification</strong> pipeline requires both disciplined case notes and better technical validation.</p>
+<h3>Separating Observations and Hardening Detector Validation</h3>
+<p>At the analyst level, log every provenance, forensic, and OSINT check separately in your case file. Recording each test independently keeps unproven suspicion distinct from verified fabrication. If an account fails a shadow-geometry check or lacks corroborating institutional records, document that exact discrepancy rather than summarizing it as "confirmed AI".</p>
+<p>For teams deploying automated classifiers, adopt the active-validator model outlined by NIST’s Guardians of Forensic Evidence initiative. Instead of trusting vendor accuracy claims, test tools against "dirty," post-processed reference sets that include low-bitrate video and social-media JPEG compression. Track performance with Receiver Operating Characteristic (ROC) curves and Area Under the Curve (AUC) metrics, and run regression tests whenever detection software updates. Examiners can use NIST’s Deepfake Challenge Kit—its Preliminary Study Dataset, Scoring Package, and Technical Framework Document—to build agency-specific validation benchmarks.</p>
+<h3>Upgrading Provenance Chains and Archiving Early</h3>
+<p>Organizations publishing legitimate portraits or executive media can harden their own assets against impersonation. Implement the C2PA 2.x specification rather than legacy 1.x implementations, and ensure signing certificates chain to the official C2PA Trust List rather than expiring interim trust roots. Where platforms strip embedded headers, pair manifests with Durable Content Credentials—using soft bindings such as invisible watermarking or fingerprinting with cloud retrieval—to help verifiers recover detached provenance data. When verifying composite assets, remember that validating ingredient provenance fully requires access to the underlying source files, not just the parent manifest.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Can a missing C2PA Content Credential prove a profile picture is AI-generated?</h3>
+<p>No. Social media platforms routinely strip embedded metadata during upload and re-encoding, and screenshots break the cryptographic linkage. While Durable Content Credentials can help recover detached manifests via soft bindings, the absence of provenance data only means the asset's history is unverified, not that it is synthetic.</p>
+<h3>Why do AI image detectors flag real photos on social media?</h3>
+<p>Automated classifiers degrade when exposed to cropping, film grain, JPEG re-compression, and unfamiliar editing workflows. Heavily retouched genuine portraits often resemble synthetic outputs at the pixel level, producing false positives if an analyst relies on a single percentage score without cross-source corroboration.</p>
+<h3>What is the fastest way to verify an AI deepfake profile with OSINT?</h3>
+<p>Combine a quick provenance and visual check with cross-source corroboration. Check account creation timestamps, test handle reuse with People tools like Sherlock or WhatsMyName, confirm claimed employers through independent domains or Whois records, and inspect background landmarks or shadow angles with geolocation tools before drawing conclusions.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://c2pa.org/" rel="noopener noreferrer">C2PA: Coalition for Content Provenance and Authenticity (C2PA)</a></li>
+  <li><a href="https://c2pa.org/faqs/" rel="noopener noreferrer">C2PA: C2PA Frequently Asked Questions</a></li>
+  <li><a href="https://www.nist.gov/programs-projects/guardians-forensic-evidence" rel="noopener noreferrer">NIST: NIST Guardians of Forensic Evidence (GFE)</a></li>
+  <li><a href="https://bellingcat.gitbook.io/toolkit" rel="noopener noreferrer">Bellingcat: Bellingcat Online Investigation Toolkit</a></li>
+</ul>
+
+<p>Audit public handles across platforms in your browser using the <a href="/username-checker.html">MyRecon username checker</a> or run a <a href="/reverse-username-lookup.html">reverse username lookup</a>.</p>
+      <div class="callout">
+        <p><strong>Use these checks for your own accounts or work you are authorised to do.</strong> MyRecon reports public-source results; a matching handle is not proof that two accounts belong to the same person. See our <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
+      </div>
+      <aside class="blog-related" aria-label="Related articles"><h2 id="continue-your-research">Continue your research</h2><ul><li><a href="/blog/osint-tools-for-journalists.html">OSINT Tools for Journalists: Sources, Media and Verification</a></li><li><a href="/blog/check-someone-before-a-first-date.html">How to check someone is real before a first date</a></li><li><a href="/blog/osint-industries-and-footprintiq-alternatives.html">Free and Open-Source Alternatives to OSINT Industries, FootprintIQ, and UserSearch</a></li></ul></aside>
+      <p><a href="/#tool">Try the MyRecon OSINT tool</a> · <a href="/username-checker.html">Username checker</a> · <a href="/blog/">More from the MyRecon blog</a> · <a href="/guides/">Browse all guides</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/consent.js?v=10"></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+</body>
+</html>

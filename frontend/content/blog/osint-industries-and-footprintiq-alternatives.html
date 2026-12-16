@@ -5,75 +5,88 @@
   "description": "Compare free and open-source alternatives to OSINT Industries, FootprintIQ, and UserSearch for username lookup, digital footprint audits, and breach checks.",
   "category": "Tool comparisons",
   "datePublished": "2026-12-05",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "OSINT Industries alternatives",
+    "FootprintIQ alternatives",
+    "free OSINT username tools",
+    "holehe email osint",
+    "maigret vs sherlock",
+    "whatsmyname alternative"
+  ],
   "faq": [
     {
-      "question": "What is the best free alternative to OSINT Industries for username searches?",
-      "answer": "For zero-install browser checks, MyRecon combines username search, breach lookups, DNS/WHOIS, and EXIF inspection in one free suite. For local terminal automation, Sherlock and Maigret are the leading open-source CLI alternatives."
+      "question": "Are free OSINT username tools as accurate as OSINT Industries or FootprintIQ?",
+      "answer": "In practice, they can be more accurate when paired with manual verification. Commercial platforms bundle automated confidence scores and cached aggregator profiles, but they still run into the same soft-404 responses and WAF blocks as open-source tools; opening each candidate URL, checking capture dates, and confirming reciprocal links gives you higher certainty than any automated badge."
     },
     {
-      "question": "Can free OSINT tools match FootprintIQ false-positive filtering?",
-      "answer": "Automated confidence scores save triage time, but manual source verification remains the gold standard on both free and paid tools. Opening each candidate URL, checking reciprocal links from an official domain, and logging inconclusive login walls achieves higher accuracy than trusting any automated score blindly."
+      "question": "Should I pick Maigret vs Sherlock for my first local setup?",
+      "answer": "Start with Sherlock if you want a fast, MIT-licensed tool covering 400+ social networks with built-in exclusions and clean --csv or --xlsx exports. Pick Maigret—originally forked from Sherlock—when your case requires broader sweeps across 2,500+ to 5,000+ tagged sites."
     },
     {
-      "question": "Do free username lookup tools reveal private emails or phone numbers?",
-      "answer": "No legitimate public-source username tool can expose private registration emails or phone numbers from a handle alone. Public lookup tools inspect openly reachable profile pages and documented breach disclosures only."
-    },
-    {
-      "question": "How can developers access breach data without an enterprise API contract?",
-      "answer": "Developers and security teams can query the MyRecon free Data Breach JSON API with no API key required for documented public incident summaries and timelines."
+      "question": "What is the best WhatsMyName alternative now that the repository is archived?",
+      "answer": "You can move to actively maintained CLI tools like Sherlock and Maigret, or use independent tools that pair the frozen 691-site wmn-data.json dataset with modern engines, such as whatsmyname.app , FreeUsername , or Naminter . Whichever option you choose, treat every hit as an unverified lead until you inspect the live page yourself."
     }
   ]
 }
 -->
-<p>Commercial open-source intelligence platforms such as OSINT Industries, FootprintIQ, and UserSearch bundle multi-source account lookup, automated scoring, and case dashboards behind paid subscriptions or per-lookup credits. For individual privacy self-audits, journalism checks, student labs, and lightweight brand protection, a combination of free browser tools and open-source CLI utilities covers the core workflow without enterprise licensing.</p>
-<p>Choosing the right alternative depends on the exact question in front of you: whether you need fast zero-install <a href="/reverse-username-lookup.html">reverse username lookup</a>, repeatable local terminal sweeps, email breach verification, or technical domain and image metadata checks.</p>
+<p class="lead">Commercial platforms like OSINT Industries, FootprintIQ, and UserSearch bundle multi-source lookups, confidence scoring, and export dashboards behind paid credits or subscriptions. Building reliable <strong>OSINT Industries alternatives</strong> and <strong>FootprintIQ alternatives</strong> from free software starts with separating your workflow by identifier type: username enumeration on one side, and email or phone account discovery on the other.</p>
+<h2>Separating Username Sweeps from Email Pivots</h2>
+<p>Commercial platforms present a unified search bar, but open-source tooling splits along technical lines. For username searches, local Python tools and public JSON datasets replicate broad handle sweeps at zero software cost. Browser-based suites such as MyOSINT and MyRecon also combine public-handle lookups with DNS, WHOIS, EXIF inspection, and public breach lookups without requiring local Python setup or API contracts.</p>
+<p>For email and phone pivots—where OSINT Industries focuses on querying live registration endpoints—practitioners rely on tools like Holehe alongside manual search-engine and breach-corpus verification. The other major difference is transparency: paid dashboards often surface automated confidence scores or cached aggregator profiles, whereas open-source workflows require you to inspect the live destination URL, check capture dates, and record raw HTTP status outcomes yourself.</p>
+<h2>Free OSINT Username Tools: Maigret vs Sherlock</h2>
+<p>When analysts look for <strong>free OSINT username tools</strong>, the <strong>maigret vs sherlock</strong> comparison is usually the first decision. Sherlock, created by Siddharth Dushantha under an MIT license, checks a username across more than 400 social networks. You can install it via <code>pipx install sherlock-project</code>, <code>uv</code>, <code>pip</code>, <code>dnf install sherlock-project</code>, or run it in Docker with <code>docker run -it --rm sherlock/sherlock</code>, though the project warns that third-party packages for ParrotOS and Ubuntu 24.04 appear to be broken.</p>
+<p>In daily use, running <code>sherlock user123</code> writes matching accounts to a text file, while <code>--csv</code> and <code>--xlsx</code> export structured tables for case documentation. Sherlock also checks multiple usernames in one command, substitutes <code>{?}</code> for <code>_</code>, <code>-</code>, and <code>.</code> variations, routes requests through a SOCKS5 proxy via <code>--proxy</code>, limits sweeps to specific platforms with <code>--site</code>, and prints raw HTTP output with <code>--dump-response</code>. Its <code>--ignore-exclusions</code> flag bypasses upstream exclusion lists, which can surface additional sites at the cost of more false positives.</p>
+<h3>Maigret vs Sherlock: Coverage and Tagging</h3>
+<p>Maigret, originally forked from Sherlock, expands that same local command-line model to between 2,500+ and 5,000+ tagged sites. While Sherlock maintains a tighter list of 400+ social networks with built-in exclusions to reduce noise, Maigret trades that narrower scope for broader site coverage and category tagging. Both tools run locally at zero software cost, making them straightforward replacements for the username-sweep modules inside paid dashboards.</p>
+<h2>The WhatsMyName Archive and Finding a WhatsMyName Alternative</h2>
+<p>For eleven years, the third pillar of open-source username enumeration was WhatsMyName, started by Micah "WebBreacher" Hoffman in 2015 because existing username checkers produced too many false positives. On November 9, 2026, Hoffman archived the repository and ended active maintenance, leaving <code>wmn-data.json</code> frozen at 691 sites alongside <code>wmn-data-schema.json</code> under a Creative Commons Attribution-ShareAlike 4.0 International License. Hoffman closed the project because his interests shifted toward bookmarklets and other work, maintenance had fallen to a small handful of people, and newer username enumeration tools had caught up.</p>
+<p>Because websites change constantly and no one is updating those detections, the repository warns that the dataset will lose accuracy over time and results should be treated as leads to verify rather than facts. Even as a static reference, the WhatsMyName schema shows why naive checkers fail: to qualify for inclusion, a site had to be publicly accessible without a login wall, place the username directly in the URL, and avoid swapping usernames for numeric IDs. Checkers reading <code>wmn-data.json</code> must verify both HTTP status codes (<code>e_code</code> and <code>m_code</code>) and specific response-body strings (<code>e_string</code> and <code>m_string</code>), because many websites return HTTP <code>200</code> whether an account exists or not.</p>
+<h3>Choosing a WhatsMyName Alternative</h3>
+<p>Anyone looking for a <strong>whatsmyname alternative</strong> today has two practical paths: rely on actively maintained CLI tools like Sherlock and Maigret, or use independent tools that pair the frozen <code>wmn-data.json</code> dataset with newer engines. Browser interfaces such as <code>whatsmyname.app</code> (maintained by the OSINT Combine team) and <code>FreeUsername</code> run without local installation, with <code>FreeUsername</code>—also available on Android—combining WhatsMyName data with Sherlock and Maigret and exporting to JSON or CSV. On the command line and desktop, <code>Naminter</code> (built specifically for the dataset with Cloudflare bypass and browser impersonation), <code>Blackbird</code>, <code>NameSeeker</code>, <code>Maltego WhatsMyName Transforms</code>, and the <code>Who Am I</code> Chrome and Brave extension offer similar multi-source sweeps.</p>
+<h2>Holehe Email OSINT for Account Discovery</h2>
+<p>Username tools cannot pivot from an email address, which is where <strong>holehe email osint</strong> fills the gap as one of the most practical <strong>OSINT Industries alternatives</strong>. In fact, Holehe's own GitHub repository links directly to <code>osint.industries</code> as the "Holehe Online Version". Distributed under the GNU General Public License v3.0 for educational use, Holehe checks whether an email address is registered on more than 120 websites—including Twitter, Instagram, Imgur, GitHub, Spotify, and Discord—using forgotten-password, login, and registration endpoints without alerting the target email.</p>
+<p>You can install Holehe on Python 3 with <code>pip3 install holehe</code>, build it from GitHub, or run it in Docker, then execute <code>holehe test@gmail.com</code> from the terminal or embed its <code>trio</code> and <code>httpx.AsyncClient</code> modules inside custom Python scripts. Each module returns a structured dictionary containing <code>exists</code>, <code>rateLimit</code>, and—when a site exposes them—partially obfuscated <code>emailrecovery</code> (such as <code>ex****e@gmail.com</code>) and <code>phoneNumber</code> (such as <code>0*******78</code>) fields. The main operational constraint is throttling: Holehe's module table flags frequent rate limits on major targets including Google, Instagram, Imgur, Spotify, Venmo, Yahoo, Zoho, and Office365, and the documentation's advice when you hit a limit is to change your IP.</p>
 
-<h2>Quick comparison: commercial OSINT platforms vs. free alternatives</h2>
-<table>
-  <thead>
-    <tr><th>Tool</th><th>Deployment</th><th>Pricing model</th><th>Primary strength</th><th>Main limitation</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><a href="/#tool">MyRecon</a></td><td>Web browser, Android app, Python CLI, Desktop</td><td>Free tier + optional Pro</td><td>Zero-install username search, Deep Search, breach archive, WHOIS/DNS, EXIF, and email header analysis</td><td>Guest preview limits full platform list until signed in or unlocked</td></tr>
-    <tr><td><a href="/vs/sherlock">Sherlock</a></td><td>Local Python CLI</td><td>Free, open-source (MIT)</td><td>Scriptable terminal sweeps across 400+ site definitions with local control</td><td>Requires Python setup; prone to soft-404s and residential IP rate limits</td></tr>
-    <tr><td><a href="/vs/maigret">Maigret</a></td><td>Local Python CLI</td><td>Free, open-source (MIT)</td><td>Broad 2,500+ site signature database with HTML/PDF report exports</td><td>Higher noise ratio on common handles; requires manual verification</td></tr>
-    <tr><td>OSINT Industries</td><td>Commercial web platform</td><td>Paid credits / enterprise</td><td>High-signal email and phone-linked platform enrichment for licensed investigators</td><td>Not free for casual self-audits; commercial onboarding required</td></tr>
-    <tr><td>FootprintIQ</td><td>Commercial web platform</td><td>Freemium / paid reports</td><td>Automated confidence scoring and cross-profile correlation layer</td><td>Full correlation reports sit behind paid plans</td></tr>
-    <tr><td>UserSearch</td><td>Commercial web platform</td><td>Paid credits / subscription</td><td>Multi-input search across usernames, names, emails, and crypto addresses</td><td>Credit-gated lookups; automated hits still require manual verification</td></tr>
-  </tbody>
-</table>
-
-<h2>When a free browser workflow replaces paid OSINT subscriptions</h2>
-<p>Many searchers land on commercial OSINT platforms because they want to answer one of four everyday questions: finding forgotten accounts under an old handle, checking whether an email appeared in a documented data breach, auditing a brand handle across social networks, or verifying a suspicious domain or email header.</p>
-<p>None of those workflows require an enterprise credit pack. You can run an end-to-end public-source audit with zero local installation by chaining focused tools:</p>
-<ol>
-  <li><strong>Username discovery:</strong> Start with the <a href="/username-checker.html">MyRecon username checker</a> or <a href="/reverse-username-lookup.html">reverse username lookup</a> to scan public profile URLs for an exact handle.</li>
-  <li><strong>Breach and password hygiene:</strong> Cross-check email exposure in the <a href="/breaches/">MyRecon data breach archive</a> or <a href="/digital-footprint-checker.html">digital footprint checker</a> and verify whether any password hash appears in known leaks.</li>
-  <li><strong>Search-engine fallback for login-walled networks:</strong> Use targeted Google operators to surface indexed bios and mentions on platforms that block automated HTTP checks. See our <a href="/blog/google-dorking-for-username-and-social-media-osint.html">Google Dorking guide for username OSINT</a>.</li>
-  <li><strong>Technical pivoting:</strong> Inspect linked websites with <a href="/whois-lookup.html">WHOIS and RDAP lookup</a> and <a href="/dns-lookup.html">DNS lookup</a>, verify suspicious messages with the <a href="/email-header-analyzer.html">email header analyzer</a>, and inspect original images locally in the <a href="/exif-viewer.html">EXIF metadata viewer</a>.</li>
-</ol>
-
-<h2>Username enumeration vs. identity recognition: why false positives still happen</h2>
-<p>Both paid platforms and free tools face the same fundamental constraint of open web data: <strong>profile existence is not proof of identity</strong>. When two websites return HTTP 200 for the handle <code>alex_dev</code>, automated enumeration only proves that the string is registered on both sites.</p>
-<p>Commercial tools advertise a recognition or correlation layer that compares avatars, bio text, and posting patterns to score whether two accounts belong to the same owner. You can apply the exact same verification discipline manually in minutes without paying per lookup:</p>
+<h2>A Step-by-Step Verification Workflow</h2>
+<p>Commercial dashboards bundle everything behind a single search button, which makes it easy to forget that open-source <strong>OSINT Industries alternatives</strong> and <strong>FootprintIQ alternatives</strong> work best as a staged pipeline. Treating every tool output as a raw lead rather than a finished answer keeps your case notes defensible.</p>
+<h3>Step 1: Run Separate Sweeps by Identifier</h3>
+<p>Start by separating usernames from email addresses. For handles, run <strong>free OSINT username tools</strong> locally—such as <code>sherlock</code> with <code>--csv</code> or <code>--xlsx</code> export flags, Maigret for broader tagged coverage, or a <strong>whatsmyname alternative</strong> like <code>FreeUsername</code> or <code>Naminter</code>—and save the raw output. In a separate pass, run <strong>holehe email osint</strong> (<code>holehe target@domain.com</code>) against live password-recovery, login, and registration endpoints across more than 120 sites, noting any <code>exists</code> flags alongside partially obfuscated <code>emailrecovery</code> or <code>phoneNumber</code> strings.</p>
+<h3>Step 2: Inspect Live URLs and Reciprocal Links</h3>
+<p>Never stop at a green checkmark or an automated confidence badge. Open each candidate profile URL directly in a browser, record the capture date, and note the raw HTTP status code you observe. To confirm that two accounts actually belong to the same person rather than someone else who happened to register the same handle, look for reciprocal links published on the owner's official domain, matching bio details, or shared cross-platform references.</p>
+<h3>Step 3: Layer Infrastructure and Breach Checks</h3>
+<p>Once you have verified a handful of handles and email registrations, pivot into browser-based suites such as MyOSINT or MyRecon to check DNS, WHOIS, EXIF metadata, and public breach disclosures without local Python setup. When you need automated incident summaries without signing an enterprise contract, query MyRecon's free, keyless Data Breach JSON API (<code>/developers.html</code>) and cross-check findings with manual search-engine and public breach-corpus verification.</p>
+<h2>Common Pitfalls and False-Positive Traps</h2>
+<p>Paid scoring engines and open-source scripts both hit the same underlying web mechanics. Knowing where those tools break prevents you from chasing phantom profiles or missing real ones.</p>
+<h3>Soft-404s, WAF Blocks, and Login Walls</h3>
+<p>Many websites return an HTTP <code>200</code> status code whether a username exists or not—a "soft-404" behavior that generates false positives if a checker only looks at status codes. That exact problem is why the WhatsMyName schema required both expected HTTP codes (<code>e_code</code> and <code>m_code</code>) and specific response-body strings (<code>e_string</code> and <code>m_string</code>). On the flip side, anti-bot Web Application Firewalls returning HTTP <code>403</code> or <code>429</code>, login walls, and strict rate limits create false negatives. Holehe's own module table flags frequent rate limits on Google, Instagram, Imgur, Spotify, Venmo, Yahoo, Zoho, and Office365, and its documentation advises changing your IP when throttling kicks in.</p>
+<h3>The Myth of Private Data from Public Handles</h3>
+<p>No legitimate public-source username tool can expose private registration emails, phone numbers, or home addresses from a public handle alone. Username checkers only inspect openly reachable profile endpoints, and email tools like Holehe only surface what a site's public recovery flow or documented breach disclosures already expose. Finally, keep dataset decay in mind: because WhatsMyName was archived on November 9, 2026, its 691-site <code>wmn-data.json</code> file is frozen in time and will steadily lose accuracy as platforms change their URL structures.</p>
+<h2>Concrete Cleanup and Mitigation Actions</h2>
+<p>The same mechanics that make open-source tools useful for investigators also give defenders a straightforward checklist for reducing unnecessary exposure and keeping investigation logs accurate.</p>
+<h3>Reducing Your Exposure to Automated Sweeps</h3>
+<p>If you are auditing your own digital footprint using <strong>FootprintIQ alternatives</strong>, focus on the specific signals these tools query:</p>
 <ul>
-  <li><strong>Check for reciprocal domain links:</strong> Does the user personal website or organization domain link directly to both social profiles?</li>
-  <li><strong>Compare creation dates and activity windows:</strong> A handle registered in 2025 cannot be the author of a 2018 forum post under the same name, which often points to a <a href="/blog/username-reuse-privacy.html">recycled username</a>.</li>
-  <li><strong>Separate login walls from absences:</strong> When Instagram, LinkedIn, or X redirects a scanner to a sign-in page, record the check as inconclusive rather than absent. See <a href="/guides/username-osint-search.html">why profiles return login walls</a>.</li>
-  <li><strong>Document every step cleanly:</strong> Log the exact URL, UTC capture date, and confidence tier using our <a href="/templates/osint-evidence-log-template.html">free OSINT evidence log template</a>.</li>
+<li><strong>Break username reuse</strong>: Sherlock, Maigret, and the frozen WhatsMyName dataset all rely on predictable URLs where a public handle sits directly in the path. Using distinct handles across unrelated services breaks that link immediately.</li>
+<li><strong>Audit recovery hints and public metadata</strong>: Run Holehe on your own email addresses to see which platforms expose masked <code>emailrecovery</code> (<code>ex****e@gmail.com</code>) or <code>phoneNumber</code> (<code>0*******78</code>) strings during password recovery, and check MyRecon's public breach lookups, WHOIS records, and image EXIF data for unintended leaks.</li>
+<li><strong>Prune stale reciprocal links</strong>: Remove outdated links from personal domains or forgotten bios that tie old hobby accounts to your current professional identity.</li>
+</ul>
+<h3>Keeping Analyst Logs Clean</h3>
+<p>For investigators running sweeps, log any WAF-blocked (<code>403</code>), rate-limited (<code>429</code>), or login-walled check as <strong>unresolved</strong> rather than marking the account absent. When Sherlock returns noisy hits, use <code>--dump-response</code> to inspect the raw HTTP output or route traffic with <code>--proxy</code>, and avoid <code>--ignore-exclusions</code> unless you are ready to manually triage extra false positives.</p>
+<h2>Frequently asked questions</h2>
+<h3>Are free OSINT username tools as accurate as OSINT Industries or FootprintIQ?</h3>
+<p>In practice, they can be more accurate when paired with manual verification. Commercial platforms bundle automated confidence scores and cached aggregator profiles, but they still run into the same soft-404 responses and WAF blocks as open-source tools; opening each candidate URL, checking capture dates, and confirming reciprocal links gives you higher certainty than any automated badge.</p>
+<h3>Should I pick Maigret vs Sherlock for my first local setup?</h3>
+<p>Start with Sherlock if you want a fast, MIT-licensed tool covering 400+ social networks with built-in exclusions and clean <code>--csv</code> or <code>--xlsx</code> exports. Pick Maigret—originally forked from Sherlock—when your case requires broader sweeps across 2,500+ to 5,000+ tagged sites.</p>
+<h3>What is the best WhatsMyName alternative now that the repository is archived?</h3>
+<p>You can move to actively maintained CLI tools like Sherlock and Maigret, or use independent tools that pair the frozen 691-site <code>wmn-data.json</code> dataset with modern engines, such as <code>whatsmyname.app</code>, <code>FreeUsername</code>, or <code>Naminter</code>. Whichever option you choose, treat every hit as an unverified lead until you inspect the live page yourself.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://github.com/sherlock-project/sherlock" rel="noopener noreferrer">GitHub (sherlock-project): Sherlock Project Repository</a></li>
+  <li><a href="https://github.com/soxoj/maigret" rel="noopener noreferrer">GitHub (soxoj): Maigret Repository</a></li>
+  <li><a href="https://github.com/WebBreacher/WhatsMyName" rel="noopener noreferrer">GitHub (WebBreacher): WhatsMyName Data Repository</a></li>
+  <li><a href="https://github.com/megadose/holehe" rel="noopener noreferrer">GitHub (megadose): Holehe Email-to-Account Checker</a></li>
 </ul>
 
-<h2>When paid commercial platforms still make sense</h2>
-<p>Free and open-source tools are not a drop-in replacement for every corporate or law-enforcement use case. Enterprise platforms such as OSINT Industries or commercial threat-intelligence suites justify their cost when an authorized team needs high-volume batch API quotas, formal SLA support, dedicated analyst case management, or licensed third-party data feeds that are not available on the open web.</p>
-<p>For personal privacy audits, journalist verification, bug-bounty reconnaissance, and small security teams, starting with <a href="/free-osint-tool.html">free browser OSINT tools</a> plus local open-source utilities like <a href="/vs/sherlock">Sherlock</a> or <a href="/vs/maigret">Maigret</a> avoids paying for raw hits you still have to inspect manually.</p>
-
-<h2>Frequently asked questions</h2>
-<h3>What is the best free alternative to OSINT Industries for username searches?</h3>
-<p>For zero-install browser checks, <a href="/username-checker.html">MyRecon</a> combines username search, breach lookups, DNS/WHOIS, and EXIF inspection in one free suite. For local terminal automation, <a href="/vs/sherlock">Sherlock</a> and <a href="/vs/maigret">Maigret</a> are the leading open-source CLI alternatives.</p>
-<h3>Can free OSINT tools match FootprintIQ false-positive filtering?</h3>
-<p>Automated confidence scores save triage time, but manual source verification remains the gold standard on both free and paid tools. Opening each candidate URL, checking reciprocal links from an official domain, and logging inconclusive login walls achieves higher accuracy than trusting any automated score blindly.</p>
-<h3>Do free username lookup tools reveal private emails or phone numbers?</h3>
-<p>No legitimate public-source username tool can expose private registration emails or phone numbers from a handle alone. Public lookup tools inspect openly reachable profile pages and documented breach disclosures only.</p>
-<h3>How can developers access breach data without an enterprise API contract?</h3>
-<p>Developers and security teams can query the <a href="/developers.html">MyRecon free Data Breach JSON API</a> with no API key required for documented public incident summaries and timelines.</p>
+<p>Audit public handles across platforms in your browser using the <a href="/username-checker.html">MyRecon username checker</a> or run a <a href="/reverse-username-lookup.html">reverse username lookup</a>.</p>

@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -47,13 +47,14 @@
         "The reported exposed data includes Email addresses, Passwords, Usernames."
       ],
       "editorial": [
-        "The detail that sets this collection apart from an ordinary password dump is in the description: in many cases the records include the website the credentials were entered into .",
-        "That turns a list of email-and-password pairs into a targeting list, an attacker no longer has to spray a credential across a hundred services hoping for a match, because the file already says where it worked. The other half of the source is information-stealing malware, which changes what the data means for the person in it.",
-        "Credentials harvested from an infected device were captured as they were typed. They can include accounts at sites that have never been breached, passwords created after every previous breach notification, and sessions from a browser's saved-password store in one sweep.",
-        "So the honest read of an appearance here is: your password is known, possibly with the site it belongs to, and possibly because a machine you used was compromised rather than a company you trusted. Clean the device first if there is any chance it was the source. Then rotate credentials in order of what they can unlock, email before everything, because email resets everything.",
-        "A combolist is a text file of email and password pairs, usually stitched together from older breaches, and the record says this collection mixes those with stealer output. That mix matters when you check yourself. An entry could be a password from a breach you already know about and changed years ago, or a credential captured last month from an infected device.",
-        "The two call for very different responses, and the only way to tell them apart is to look at whether the password shown is one you still use. The scale also shows how stolen credentials now move. 122GB across 1,700 files, collected from Telegram channels, is a distribution network rather than a breach, and it rewards attackers who automate.",
-        "For individuals, that makes two defences more valuable than any single password change: unique passwords per site, so one leaked pair opens one account, and multi-factor sign-in on email and financial accounts, so that a correct password alone is not enough."
+        "In May 2024, Have I Been Pwned (HIBP) received a massive credential collection harvested from cybercrime channels on Telegram: 122 gigabytes spread across 1,748 text files totaling roughly 2 billion lines.",
+        "After deduplication and cleanup, HIBP indexed the collection on June 3, 2024 as \"Combolists Posted to Telegram\" with a catalogue date of May 28, 2024, tallying 361,468,099 unique email addresses alongside usernames, plaintext passwords, and in many cases the website URL where the credentials were entered. Notably, 151 million of those email addresses had never appeared in any previous HIBP breach record.",
+        "Crucially, Telegram itself was not hacked or breached; Telegram served solely as the public and semi-public distribution platform used by cybercriminal channels. Technically, the collection blended two credential-theft pipelines: recycled email-and-password combolists stitched together from older corporate breaches, and fresh output harvested directly from victims' browsers by infostealer malware.",
+        "Unlike server breaches where a single database table leaks, stealer-derived lines carry website:email:password triplets extracted from Chrome, Edge, or Firefox password stores and session logs on infected PCs. As BleepingComputer noted, the combolist files lack reliable per-line timestamps, making it impossible to tell from the raw text alone whether a specific password was captured yesterday or years earlier.",
+        "The collection reflects the decentralized Telegram cybercrime ecosystem rather than a single hacker group. Anonymous channel operators routinely dump free combolists and stealer-log samples on Telegram to build credibility, attract subscribers to paid credential feeds, and fuel automated credential-stuffing attacks as well as blackmail and sextortion schemes.",
+        "Prior to indexing on June 3, 2024 under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/TelegramCombolists), Troy Hunt verified authenticity by testing sample records against registration flows on retail sites listed in the files and reaching out to affected HIBP subscribers.",
+        "One subscriber confirmed a Telekom password matched a login saved in Firefox, confirming infostealer origins, while another teenage subscriber reported already receiving Bitcoin sextortion threats leveraging leaked details. Researchers also alerted BleepingComputer after discovering forum user logins in the dataset, prompting password resets and malware warnings.",
+        "Hunt withheld website names and plaintext passwords from HIBP's public search display to limit victim exposure, while noting that additional combolists continued circulating on Telegram. Security guidance emphasizes running full endpoint malware scans before rotating browser-saved passwords, signing out of active web sessions, auditing email forwarding rules, and enabling multi-factor authentication."
       ]
     },
     "check_targets": [

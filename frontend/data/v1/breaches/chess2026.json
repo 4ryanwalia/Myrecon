@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -50,12 +50,16 @@
         "The reported exposed data includes Email addresses, Geographic locations, Names, Usernames."
       ],
       "editorial": [
-        "Two details in this record deserve more weight than the total. The first is that analysis indicated the data was scraped rather than taken from a database, collected through interfaces that were working as designed, at a scale nobody intended. The second is that 99% of the addresses had already appeared in earlier breaches.",
-        "Both facts cut the same way, and not in the direction most people assume. A scrape means no password was exposed, so there is nothing to reset. A 99% overlap with previous incidents means almost nobody in this file is newly exposed.",
-        "If you are in it, this is very unlikely to be the breach that matters to you, one of the earlier ones already was. What it does add is linkage. A username joined to a real name, a country and a confirmed email address is exactly the material used to connect a pseudonymous account to a person.",
-        "If your chess handle is one you also use elsewhere, that connection is now easier for anyone to make, and no password change undoes it. The record counts 7.3 million rows but 4.6 million unique email addresses, which says something about how the data was collected.",
-        "A scrape that returns several rows per person, or records for the same account seen more than once, inflates the raw total. The unique count is the better measure, and even that includes accounts that may no longer be active. Online games with rating systems and public profiles are also a place where children and adults mix.",
-        "A username, a real name and a country are exactly the fields a parent would least want connected for a young player. If a child in your household plays online chess, this is a good moment to check that their profile shows a display name rather than their full name, and that the email on the account is one an adult manages."
+        "What happened: On 12 August 2026, a 15.5 GB file containing 7,337,395 Chess.com (chess.com) user records was posted for free on two hacking forums and Telegram by a user named V0idix.",
+        "When Have I Been Pwned (HIBP) indexed the leak on 13 September 2026 (recording a breach date of 3 August 2026), it verified 4,653,212 unique email addresses across four data classes: email addresses, geographic locations (countries), names, and usernames, along with Elo ratings, membership tiers, registration and last-login timestamps, and Google Ad Manager audience-targeting tags.",
+        "Researchers at Hackread and Ransomnews confirmed that no passwords, password hashes, or payment card numbers were exposed. How it happened (technical root cause): Forensic analysis indicated large-scale automated scraping rather than a wholesale database dump.",
+        "Ransomnews decoded timestamps inside 169,289 account IDs to confirm authenticity and showed records were collected across nine daily batches from 26 July to 3 August 2026, with 7.4% duplicate accounts captured on multiple days.",
+        "Furthermore, HIBP found that 99% of the exposed email addresses had already appeared in prior unrelated breaches, strongly suggesting the scraper fed existing breached email lists into a Chess.com lookup endpoint (such as a friend-finder or account-matching API) to correlate emails with profiles.",
+        "However, because emails and Google Ad Manager tags are not exposed on public profiles, researchers noted an authenticated or internal-facing endpoint was likely abused, though the exact endpoint remains unconfirmed. Why it happened (motive and threat actor context): No ransom was demanded.",
+        "V0idix distributed the 15.5 GB archive free of charge alongside other free corporate dumps to build underground forum reputation and credits, while downstream fraudsters gain ratings, trial-eligibility tags, and real names for targeted chess-community phishing.",
+        "What happened next (timeline and remediation): Chess.com did not issue a public disclosure or respond substantively to press inquiries in August 2026, echoing its 2023 response to an earlier 1.3-million-record scrape (and remaining distinct from a smaller 2025 third-party file-transfer incident affecting roughly 4,500 people). HIBP added the 4.65 million unique emails on 13 September 2026.",
+        "Although passwords were not exposed in the scraped dump, Techlicious highlighted that Chess.com lacked two-factor authentication (2FA), making unique, strong passwords essential against credential-stuffing attacks reusing the 99% of email addresses already present in prior leaks.",
+        "Players and titled accounts were also advised to watch for phishing citing Elo ratings, free-trial eligibility tags, or fair-play reviews, and parents were urged to verify minors' profiles omit full names."
       ]
     },
     "check_targets": [

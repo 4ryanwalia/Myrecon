@@ -4,7 +4,7 @@
   "seoTitle": "MySpace Breach: 360 Million Old Accounts, Still Dangerous",
   "subject": "MySpace data breach",
   "kicker": "2008 · Social network",
-  "description": "The MySpace passwords were years old and the site was long abandoned. That is exactly why the breach worked, abandoned accounts still hold passwords people reuse.",
+  "description": "Around 360 million MySpace accounts from 2008 surfaced for sale in May 2016, showing how unsalted SHA-1 hashes from abandoned sites still power attacks.",
   "cardBlurb": "Dead site, live passwords. The largest breach on record at the time, and a lesson in why abandoning an account is not the same as closing it.",
   "records": "about 360 million accounts",
   "peopleCount": 360000000,
@@ -12,65 +12,137 @@
   "disclosed": "May 2016",
   "vector": "Never publicly detailed; passwords stored as unsalted SHA-1 of the first ten characters, lowercased",
   "actor": "Offered for sale by a seller using the name Peace, the same handle that sold the LinkedIn and Tumblr data",
-  "exposed": ["Email addresses", "Usernames", "Unsalted SHA-1 password hashes"],
+  "exposed": [
+    "Email addresses",
+    "Usernames",
+    "Unsalted SHA-1 password hashes"
+  ],
   "sortDate": "2016-05-27",
   "published": "2026-09-14",
-  "updated": "2026-09-14",
-  "related": ["linkedin-2012", "dropbox-2012", "rockyou-2009"],
+  "updated": "2026-12-16",
+  "related": [
+    "linkedin-2012",
+    "dropbox-2012",
+    "rockyou-2009"
+  ],
   "faq": [
-    { "q": "Why does a breach of an abandoned site matter?", "a": "Because the password is not abandoned. People who used a password on MySpace in 2008 frequently used it, or a small variation of it, on accounts they still hold. The site's irrelevance is what makes it dangerous: nobody thinks to change a password for a service they have not opened in fifteen years." },
-    { "q": "What was wrong with how the passwords were stored?", "a": "Three things at once. SHA-1 is fast, so guessing is cheap. There was no salt, so identical passwords produced identical hashes and one crack solved many accounts. And only the first ten characters were used, lowercased, so a 20-character password with careful capitalisation was reduced to ten lowercase characters before hashing." },
-    { "q": "When did the breach actually happen?", "a": "The data dates to around 2008, but it did not surface publicly until May 2016, when it was offered for sale alongside other large old datasets. Eight years is a long time for data to circulate privately, and it is a good reason to treat every old password as compromised regardless of whether you have heard of a breach." },
-    { "q": "Is MySpace data still being used?", "a": "Yes, indirectly. It was absorbed into the combination lists used for credential stuffing, so those email-and-password pairs are still tried automatically against current services." }
+    {
+      "q": "Why does a breach of an abandoned site matter?",
+      "a": "Because the password is not abandoned. People who used a password on MySpace in 2008 frequently used it, or a small variation of it, on accounts they still hold. The site's irrelevance is what makes it dangerous: nobody thinks to change a password for a service they have not opened in fifteen years."
+    },
+    {
+      "q": "What was wrong with how the passwords were stored?",
+      "a": "Three things at once. SHA-1 is fast, so guessing is cheap. There was no salt, so identical passwords produced identical hashes and one crack solved many accounts. And only the first ten characters were used, lowercased, so a 20-character password with careful capitalisation was reduced to ten lowercase characters before hashing."
+    },
+    {
+      "q": "When did the breach actually happen?",
+      "a": "The data dates to around 2008, but it did not surface publicly until May 2016, when it was offered for sale alongside other large old datasets. Eight years is a long time for data to circulate privately, and it is a good reason to treat every old password as compromised regardless of whether you have heard of a breach."
+    },
+    {
+      "q": "Is MySpace data still being used?",
+      "a": "Yes, indirectly. It was absorbed into the combination lists used for credential stuffing, so those email-and-password pairs are still tried automatically against current services."
+    }
   ],
   "sources": [
-    { "label": "Time Inc. statement on the MySpace account data, May 2016" },
-    { "label": "Have I Been Pwned, MySpace breach record", "url": "https://haveibeenpwned.com/PwnedWebsites#MySpace" },
-    { "label": "LeakedSource analysis of the dataset, 2016" }
+    {
+      "label": "Have I Been Pwned, MySpace breach record",
+      "url": "https://haveibeenpwned.com/PwnedWebsites#MySpace",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "TechCrunch, \"Recently confirmed MySpace hack could be the largest yet\", May 2016",
+      "url": "https://techcrunch.com/2016/05/31/recently-confirmed-myspace-hack-could-be-the-largest-yet/",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "ESET, \"MySpace data breach: 360 million accounts affected\", May 2016",
+      "url": "https://www.eset.com/blog/en/miscellaneous/myspace-data-breach-360-million-accounts-affected/",
+      "note": "Primary or investigative reporting on the incident."
+    },
+    {
+      "label": "Recorded Future, \"Tessa88 Identity Revealed\"",
+      "url": "https://www.recordedfuture.com/research/tessa88-identity-revealed",
+      "note": "Primary or investigative reporting on the incident."
+    }
+  ],
+  "motive": "Financial sale on dark-web marketplaces by brokers \"Peace\" (Peace_of_Mind) and \"Tessa88\", who monetized mega-breach dumps for credential stuffing.",
+  "keywords": [
+    "MySpace data breach 2016",
+    "MySpace 360 million accounts hack",
+    "Peace_of_Mind MySpace",
+    "MySpace unsalted SHA-1",
+    "Tessa88 MySpace"
   ]
 }
 -->
-<p class="lead">When roughly 360 million MySpace accounts appeared for sale in May 2016, the reaction in most places was amusement. MySpace? The data was eight years old, from a site that had been culturally irrelevant for most of a decade. The amusement was misplaced: it was the largest breach loaded into public breach databases at the time, and its age was the point rather than the punchline.</p>
+<p>In late May 2016, Time Inc. confirmed that a massive archive of stolen user credentials from its newly acquired social network, MySpace, had surfaced for sale on an underground hacker forum. While Time Inc. declined to state how many records were exposed, breach-indexing services LeakedSource and Have I Been Pwned catalogued 359,420,698 unique email addresses—roughly 360 million accounts—and more than 427 million total passwords. That volume made the <strong>MySpace data breach 2016</strong> the largest single credential dump publicly documented at the time of its disclosure, dwarfing the 117 million LinkedIn records that had surfaced earlier that month.</p>
+<p>The stolen database came from the legacy MySpace platform prior to a June 11, 2013 security overhaul, with most underlying records dating to around 2008. At the center of the <strong>MySpace 360 million accounts hack</strong> sat a three-part cryptographic failure: the old platform stored passwords using unsalted SHA-1 hashes, forced every character to lowercase, and silently truncated anything past the tenth character. Even though millions of former users had abandoned MySpace years earlier, widespread password reuse meant that cracking those legacy records immediately exposed active email, banking, retail, and corporate accounts.</p>
+<h2>Timeline of intrusion, dark-web brokerage, and discovery</h2>
+<h3>Legacy compromise and the 2013 platform relaunch</h3>
+<p>Neither Time Inc. nor independent threat researchers have established the exact date the legacy database was exfiltrated. Based on the structure of the leaked data, Time Inc. was able to date the compromise to before June 11, 2013, when MySpace relaunched its site with strengthened authentication controls, including double-salted password hashes. The bulk of the exposed user records originated around 2008.</p>
+<p>By the time the archive reached public view, MySpace had changed hands. Time Inc. acquired the property alongside an ad-tech network when it purchased Viant (formerly Specific Media) in early 2016.</p>
+<h3>Underground sales: Tessa88, Peace_of_Mind, and disputed attribution</h3>
+<p>Before the MySpace dump hit mainstream news, the data circulated through competing dark-web brokers. Recorded Future observed an actor using the alias Tessa88 selling personally identifiable information from high-profile databases on a Russian hacking forum as early as February 2, 2016. Between February and May 2016, the <strong>Tessa88 MySpace</strong> listings appeared alongside stolen databases from LinkedIn, VKontakte, Yahoo, Dropbox, and Twitter.</p>
+<p>In late May 2016, a second seller known as "Peace" or Peace_of_Mind—who had already listed stolen databases from LinkedIn and Tumblr—put the <strong>Peace_of_Mind MySpace</strong> archive up for sale on The Real Deal dark-web marketplace for 6 Bitcoin, worth roughly $2,800 to $3,000 at the time.</p>
+<p>Attribution for both the theft and the brokerage remains disputed in public reporting:</p>
+<ul>
+<li><strong>Company attribution</strong>: Myspace attributed the breach to the Russian cyberhacker known as Peace.</li>
+<li><strong>Broker rivalry</strong>: In an interview with Motherboard, Tessa88 accused Peace_of_Mind of stealing the databases Tessa88 was selling; Peace_of_Mind countered that Tessa88 had stolen them from a friend.</li>
+<li><strong>Proxy claims</strong>: Cybersecurity firm InfoArmor reported that Tessa88 acted as a proxy for a hacking group called "Group E" and struck a data-sharing agreement with Peace_of_Mind around May 2016 to speed up monetization, before the partnership collapsed over complaints about poor data quality.</li>
+<li><strong>Identity findings</strong>: In November 2018, Recorded Future's Insikt Group assessed with high confidence that Tessa88—also linked to the aliases Paranoy777, Daykalif, and tarakan72511—was Russian resident Maksim Vladimirovich Donakov, whose confirmed Bitcoin wallet received at least 168 Bitcoins (about $90,000) largely laundered through LocalBitcoins. Meanwhile, although Russian national Yevgeniy Nikulin was arrested by the FBI in October 2016 in connection with the LinkedIn breach, Recorded Future noted that no clear evidence linked Nikulin to Peace_of_Mind.</li>
+</ul>
+<h3>Public confirmation and incident response</h3>
+<p>Alerted just ahead of the Memorial Day holiday weekend in the United States, MySpace's security team verified that the sample offered on the underground forum was genuine. Time Inc. publicly confirmed the breach on May 31, 2016. The company stated that the incident did not affect any of its other systems, subscriber records, or media properties, and that the leaked archive contained no financial information. Myspace invalidated all remaining passwords for accounts created prior to June 2013, notified active affected users, deployed automated tools to block suspicious account activity, and began working with law enforcement.</p>
+<h2>How the breach happened</h2>
+<h3>Unconfirmed initial vector and missing forensic trail</h3>
+<p>How the attackers originally broke into MySpace's legacy infrastructure and extracted the database remains unconfirmed in public disclosures. Time Inc. did not publish a technical post-mortem detailing the entry point, and Recorded Future noted that contradictory accounts surrounding the 2016 mega-breaches make it difficult to determine the exact tactics, techniques, and procedures used by the original intruders.</p>
+<p>What the leaked archive itself proves is the scope of the stored credentials: each compromised record contained an email address, a username, and a password—with some accounts carrying a second password, bringing the total to more than 427 million credentials across roughly 360 million accounts.</p>
+<h3>The three-part cryptographic flaw: MySpace unsalted SHA-1</h3>
+<p>While the entry vector is unverified, the reason those 427 million passwords fell so quickly is documented in the database itself. Rather than protecting credentials with a salted, slow key-derivation function, the legacy <strong>MySpace unsalted SHA-1</strong> scheme stripped away most of its own cryptographic strength through three compounding design flaws:</p>
+<ul>
+<li><strong>Fast, unsalted hashing</strong>: Passwords were stored as raw, unsalted SHA-1 hashes—the same weak approach used in the 2012 LinkedIn breach. Because SHA-1 is computationally rapid and lacked a unique random salt per account, attackers running commodity GPU rigs could test massive candidate lists at high speed, and identical passwords held by different users produced identical hashes that cracked simultaneously.</li>
+<li><strong>Forced lowercase normalization</strong>: Before hashing, the system converted every character to lowercase, eliminating the entropy added by mixed-case letters.</li>
+<li><strong>Silent ten-character truncation</strong>: The legacy authentication routine silently discarded every character after the tenth position before computing the hash. As a result, a careful 20-character mixed-case passphrase ending in punctuation generated the exact same SHA-1 digest as its first ten lowercase letters.</li>
+</ul>
+<p>Verifiable cracking results demonstrated how severely these choices weakened user security. LeakedSource reported that the top 50 cracked passwords alone accounted for more than 6 million passwords—roughly 1.5 percent of the entire dataset. By contrast, when the 65 million-plus Tumblr passwords from a 2013 breach surfaced during the same period, they had been salted, making them substantially harder to crack.</p>
+<h3>Operational aftermath and credential-stuffing fallout</h3>
+<p>The operational damage outlived the legacy platform by years. Because users rarely remembered what password they had chosen on MySpace nearly a decade earlier—and routinely reused the same credentials across multiple websites—automated credential-stuffing bots immediately folded cracked MySpace email-and-password pairs into combolists such as Collection #1. Attackers tested those recycled pairs against live banking, airline, retail, email, and corporate VPN portals.</p>
+<p>For authentication engineers, the disclosure helped end the use of unsalted fast hashes like MD5 and SHA-1. Modern NIST SP 800-63B and OWASP guidelines now mandate memory-hard, salted key-derivation functions such as Argon2id, scrypt, or bcrypt, prohibit silent truncation or case-folding, and require screening new passwords against known breach corpora such as Have I Been Pwned so recycled 2008 passwords cannot be reused on modern accounts.</p>
 
-<h2>What happened</h2>
+<h2>Why it happened and attacker motive</h2>
+<h3>Financial monetization on dark-web markets</h3>
+<p>The actors behind the <strong>MySpace data breach 2016</strong> were driven by direct financial gain rather than state espionage or corporate extortion. By early 2016, stolen credential archives from major consumer platforms had become commodities traded openly on Russian-language hacking forums and dark-web marketplaces. Recorded Future observed the actor known as tessa88 selling personally identifiable information from high-profile databases on a Russian forum as early as February 2, 2016, with <strong>Tessa88 MySpace</strong> listings appearing alongside stolen records from LinkedIn, VKontakte, Yahoo, Dropbox, and Twitter. Blockchain tracing by Insikt Group using Crystal Blockchain later established that tessa88's confirmed Bitcoin wallet received at least 168 Bitcoins—worth roughly $90,000—with the majority of those proceeds laundered through the peer-to-peer exchange LocalBitcoins.</p>
+<p>In late May 2016, a second broker operating under the handles "Peace" and Peace_of_Mind—who had already listed stolen databases from LinkedIn and Tumblr—placed the <strong>Peace_of_Mind MySpace</strong> archive for sale on The Real Deal dark-web marketplace for 6 Bitcoin, or approximately $2,800 to $3,000 at the time. According to cybersecurity firm InfoArmor, tessa88 served as a sales proxy for a hacking group called "Group E" and entered a data-sharing arrangement with Peace_of_Mind around May 2016 specifically to accelerate the monetization of their massive credential caches. That partnership quickly broke down after forum buyers complained that the data was of poor quality, and tessa88 was eventually banned from multiple underground communities over accusations of fraudulent activity.</p>
+<h3>Systemic incentives: password reuse and legacy technical debt</h3>
+<p>A decade-old database from a fading social network remained valuable because user credentials outlive the websites where they were created. Millions of former users had abandoned MySpace years before 2016 and assumed an old 2008-era account could no longer harm them. Yet widespread password reuse across websites meant that cracking a legacy MySpace login gave attackers a direct key to active email, banking, airline, retail, and corporate VPN accounts.</p>
+<p>Technical shortcuts inside the legacy platform made harvesting those passwords cheap. Because the old system relied on <strong>MySpace unsalted SHA-1</strong> hashes—while forcing every character to lowercase and silently truncating anything past the tenth character—attackers running commodity GPU rigs could crack hundreds of millions of entries within days, collapsing identical hashes across users simultaneously. Cracked email-and-password pairs from the <strong>MySpace 360 million accounts hack</strong> were folded straight into automated credential-stuffing combolists, including Collection #1, fueling automated account-takeover campaigns years after the original theft.</p>
+<h2>What happened next: investigation, regulatory response, and aftermath</h2>
+<h3>Law enforcement investigations and unmasking the brokers</h3>
+<p>When Time Inc. confirmed the breach on May 31, 2016, Myspace stated that an active investigation was underway and that it was working with law enforcement. In October 2016, the FBI arrested Russian national Yevgeniy Nikulin in the Czech Republic in connection with the 2012 LinkedIn breach, and he was later extradited to the United States. The Russian government denounced the arrest as politically motivated and issued its own warrant in November 2016 alleging Nikulin had stolen $3,450 in WebMoney. Recorded Future noted, however, that no clear evidence linked Nikulin to Peace_of_Mind, leaving the original intrusion vector and the true identity of Peace_of_Mind unresolved in public reporting.</p>
+<p>More concrete progress came in tracking tessa88. Although the persona vanished from public forums by May 2016, Recorded Future's Insikt Group published an open-source intelligence report on November 20, 2018 assessing with high confidence that tessa88—along with the linked aliases Paranoy777, Daykalif, and tarakan72511—was Russian resident Maksim Vladimirovich Donakov, born July 2, 1989, who lived in Penza. Investigators tied those handles together through shared Jabber accounts, leaked profile records, matching photographs, and a confirmed Bitcoin wallet that Donakov continued using until August 2017.</p>
+<h3>Architectural changes, corporate response, and unrecorded legal outcomes</h3>
+<p>Architecturally, MySpace had already replaced its legacy authentication system nearly three years before the dump surfaced. During its June 11, 2013 site relaunch, the platform introduced strengthened account security that included double-salted password hashes. Following the May 2016 confirmation, Myspace invalidated all remaining passwords for accounts created prior to June 2013, notified active affected users, and deployed automated monitoring tools to detect and block suspicious account activity.</p>
+<p>Corporate ownership complicated the fallout. Time Inc. had acquired MySpace earlier in 2016 when it purchased Viant (formerly Specific Media). Time Inc. emphasized that the breach did not touch its other systems, subscriber records, media properties, or financial data, while EVP and CFO Jeff Bairstow stated that the parent company's security and privacy teams were supporting Myspace. Available public sources do not document any leadership shakeups, regulatory rulings, fines, class-action lawsuits, or legal settlements resulting from the <strong>MySpace data breach 2016</strong>. (In an unrelated operational incident in 2019, MySpace lost roughly 50 million user-uploaded songs from 2003 to 2015 during a botched server migration.)</p>
+<h3>Verified record counts and long-term defensive standards</h3>
+<p>Time Inc. never disclosed an exact total of affected accounts. Independent indexing by LeakedSource and Have I Been Pwned verified 359,420,698 unique email addresses—roughly 360 million accounts—and more than 427 million total passwords, because some accounts carried a second password. Available public sources record no subsequent upward or downward revision to those figures, leaving the <strong>MySpace 360 million accounts hack</strong> as the largest single credential dump catalogued at the time of its 2016 disclosure.</p>
+<p>Over the longer term, the disclosure—viewed alongside contemporaneous mega-breaches at LinkedIn, Tumblr, Dropbox, and Adobe—helped end the use of unsalted fast hashes such as MD5 and SHA-1 in authentication engineering. Modern NIST SP 800-63B and OWASP guidelines now mandate memory-hard, salted key-derivation functions such as Argon2id, scrypt, or bcrypt, prohibit silent password truncation or case-folding, and require screening new passwords against breached-password corpora like Have I Been Pwned's Pwned Passwords list so recycled 2008 credentials cannot be reused on modern services.</p>
 
-<p>The dataset contained email addresses, usernames and password hashes for accounts dating to around 2008. It surfaced in the same 2016 wave that brought the full <a href="/breaches/case-files/linkedin-2012.html">LinkedIn</a> file and the Tumblr data to market, offered by the same seller, a period when several enormous old breaches were monetised at once.</p>
-
-<p>MySpace, by then owned by Time Inc., invalidated passwords for affected accounts. For most users this was a notification about a service they had forgotten they had.</p>
-
-<h2>The password storage, which was remarkable</h2>
-
-<p>The hashing scheme deserves its own paragraph because it manages three separate failures simultaneously:</p>
-
-<ol class="cf-timeline">
-  <li><b>SHA-1, unsalted.</b> Fast to compute and identical for identical inputs, so one cracking run resolves every account sharing a password.</li>
-  <li><b>Lowercased.</b> Capitalisation was discarded before hashing, collapsing the search space.</li>
-  <li><b>Truncated to ten characters.</b> Only the first ten characters were used. A careful user with a 24-character passphrase was protected by the first ten characters of it, in lowercase.</li>
-</ol>
-
-<div class="callout">
-  <p><strong>What truncation destroys.</strong> Every additional character in a password multiplies the work an attacker must do. Truncating at ten caps that work at a fixed, modest ceiling regardless of what the user chose, which means the site silently overrode its most security-conscious users. If you ever wonder why security people are suspicious of undocumented password length limits, this is the reason: a limit usually implies something is being done to the password before it is stored.</p>
-</div>
-
-<h2>Why old breaches keep working</h2>
-
-<p>The value of a fifteen-year-old password file rests on a simple, well-evidenced fact about people: passwords are sticky. Someone who chose a password in 2008 often still uses it, or a version with a digit incremented, or the same base word with a different site's name appended. Human-generated passwords evolve; they rarely get replaced.</p>
-
-<p>Meanwhile the account itself sits abandoned. No one monitors it, no one receives its notifications, often the registered email address is itself defunct, and no one ever changes its password because they have no reason to think about it.</p>
-
-<p>That combination is why the MySpace file went straight into combination lists and is still being tried against banks and mailboxes today. It is also why the honest answer to "should I worry about a breach at a site I stopped using?" is yes, if you ever reused that password.</p>
-
-<h2>The other MySpace data loss</h2>
-
-<p>Worth recording alongside it: in 2019 MySpace confirmed that a server migration had destroyed roughly twelve years of user-uploaded music, photos and video, an estimated fifty million tracks from fourteen million artists, gone with no recoverable backup.</p>
-
-<p>That is not a breach, and it belongs here anyway, because it is the other half of the same lesson. Handing your only copy of something to a platform means accepting its retention decisions, its migration competence and its survival. Availability failures rarely make the news the way breaches do, and for the person who lost the only recording of a song they wrote, the outcome is worse.</p>
-
-<h2>What to do about accounts you abandoned</h2>
-
-<ol class="bx-actions">
-  <li><strong>List the services you used before about 2015</strong>: forums, games, social networks, shopping sites. Most people can name fifteen in five minutes, which is fifteen more than they were thinking about.</li>
-  <li><strong>Check which of them have appeared in breaches</strong>, using the addresses you had then, <a href="/guides/check-email-data-breach.html">how to do that safely</a>.</li>
-  <li><strong>Retire the password family, not just one password.</strong> If your 2008 password was a word plus a number, every variation on that theme should be considered known.</li>
-  <li><strong>Close what you can, and secure what you cannot.</strong> Where deletion is not offered, change the password, remove saved payment details, and unlink recovery addresses you still use for anything important.</li>
-</ol>
+<h2>Practical lessons for security teams and affected individuals</h2>
+<h3>Engineering lessons: retiring weak hashing and legacy technical debt</h3>
+<p>The <strong>MySpace data breach 2016</strong> exposed how long bad cryptographic choices can haunt a company and its users. On the legacy platform, <strong>MySpace unsalted SHA-1</strong> storage combined three compounding mistakes: passwords were hashed with fast, unsalted SHA-1, converted to lowercase, and silently truncated after the tenth character. A careful 20-character mixed-case passphrase ending in punctuation produced the exact same hash as its first ten lowercase letters. Because SHA-1 is computationally rapid and lacked per-account random salts, attackers running commodity GPU rigs cracked hundreds of millions of passwords within days, and identical passwords across different accounts collapsed simultaneously. LeakedSource reported that the top 50 cracked passwords alone accounted for more than 6 million entries, or 1.5 percent of the dataset. By comparison, when more than 65 million Tumblr passwords surfaced in the same wave of leaks, they were salted, making them much harder to crack.</p>
+<p>For engineering teams, the lesson is straightforward: fast, unsalted hashes like MD5 and SHA-1 have no place in authentication. Modern NIST SP 800-63B and OWASP standards require memory-hard, salted key-derivation functions—such as Argon2id, scrypt, or bcrypt—ban silent truncation or case-folding, and call for screening new passwords against breached-password corpora like Have I Been Pwned's Pwned Passwords list so recycled 2008 credentials cannot be used on current systems. MySpace itself moved to double-salted password hashes during its June 11, 2013 relaunch, yet Time Inc. still inherited the fallout when it acquired MySpace through Viant earlier in 2016. Any organization acquiring an older web property needs to audit legacy credential stores immediately and force resets on dormant accounts before an old database surfaces on an underground forum.</p>
+<h3>Lessons for individuals: dormant accounts still carry live risk</h3>
+<p>When the <strong>MySpace 360 million accounts hack</strong> hit the news in May 2016, millions of former users had not visited the site in years and assumed an abandoned 2008 profile could no longer hurt them. User data, however, does not expire when a website fades. Once <strong>Tessa88 MySpace</strong> listings appeared on Russian hacking forums and <strong>Peace_of_Mind MySpace</strong> archives went up for sale on The Real Deal marketplace, 359,420,698 unique email addresses and more than 427 million passwords entered wide circulation.</p>
+<p>Cracked email-and-password pairs from the dump were folded directly into automated credential-stuffing combolists, including Collection #1, and tested by bots against live banking, airline, retail, email, and corporate VPN portals. Because people routinely reuse the same password across multiple websites—and rarely remember what password they picked on MySpace nearly a decade earlier—an ignored 2008 account became an active liability on every other service sharing that login.</p>
+<h2>Concrete remediation steps for exposed users</h2>
+<h3>Verify exposure and trace where old passwords still live</h3>
+<p>Start by checking whether your email address appears in the <strong>MySpace data breach 2016</strong> using Have I Been Pwned's email search. Reviewing the breach entry shows which types of personal information—such as email addresses, usernames, and passwords—were exposed in the incident.</p>
+<p>After confirming the leak, MySpace invalidated all remaining passwords for accounts created prior to June 2013 and deployed automated tools to block suspicious activity on its own platform. That means the main danger is rarely the old MySpace profile itself; it is every active account elsewhere that still uses the same password. Because the exposed MySpace records date primarily to around 2008, audit any email, financial, shopping, airline, or work logins from that era—including accounts where you used a longer passphrase whose first ten lowercase letters matched an older password.</p>
+<h3>Replace reused credentials and monitor future leaks</h3>
+<p>If there is any chance an active account shares—or even resembles—your old MySpace password, change it immediately. Prioritize your primary email account first, followed by banking, retail, and workplace portals, since attackers feed leaked pairs straight into automated credential-stuffing tools targeting those services.</p>
+<p>To break the cycle of password reuse, follow three practical habits grounded in the case findings:</p>
+<ul>
+<li><strong>Use unique, complex passwords everywhere</strong>: Avoid repeating the same password across different websites, and reset important passwords periodically.</li>
+<li><strong>Rely on a password manager</strong>: Tools such as Dashlane or LastPass can generate and track distinct, complicated logins so you never have to fall back on memorable patterns from years ago.</li>
+<li><strong>Screen against breached-password lists and enable alerts</strong>: Check that your chosen passwords do not appear in public breach corpora like Have I Been Pwned's Pwned Passwords list, and sign up for breach-notification alerts so you find out quickly if your email address surfaces in a future leak.</li>
+</ul>

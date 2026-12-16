@@ -5,75 +5,97 @@
   "description": "Build a free beginner OSINT workflow with public web search, username checks, archives and metadata. Learn what free access includes and how to verify leads.",
   "category": "OSINT beginners",
   "datePublished": "2026-10-08",
-  "dateModified": "2026-12-08",
-  "editorial_review": "2026-10-08",
-  "keywords": ["free osint tools", "osint tools for beginners", "free username search", "osint tutorial", "open source intelligence tools"],
+  "dateModified": "2026-12-16",
+  "keywords": [
+    "free OSINT tools for beginners",
+    "beginner OSINT investigation workflow",
+    "Bellingcat online open source toolkit",
+    "Trace Labs and Berkeley Protocol OSINT",
+    "how to start learning OSINT safely",
+    "free osint tools",
+    "osint tools for beginners",
+    "free username search",
+    "osint tutorial",
+    "open source intelligence tools"
+  ],
+  "editorial_review": "2026-12-16",
   "faq": [
-    {"question": "Can I learn OSINT without paying for tools?", "answer": "Yes. Practice with your own public accounts, ordinary web search, available web archives and files you own. Local open-source tools can add automation, but you still need to review source evidence."},
-    {"question": "Is every MyRecon result free to view?", "answer": "No. MyRecon offers guest previews, while fuller results and other access depend on sign-in, allowances and the current plan. Check the live interface and pricing page before choosing a workflow."},
-    {"question": "What should I record when a free tool finds nothing?", "answer": "Record the tool, query, source, check time and any block or error. No returned lead is not proof of absence, especially when the source was inaccessible or the platform was outside the tool's scope."}
+    {
+      "question": "How can I start learning OSINT safely without breaking the law?",
+      "answer": "Begin with a ground-truth exercise you already have permission to examine, such as auditing your own digital footprint or inspecting a public corporate domain. Pair that with passive-only training events like Trace Labs' Search Party CTFs—which strictly prohibit contacting subjects—and follow the ethical and legal standards in the Berkeley Protocol on Digital Open Source Investigations."
+    },
+    {
+      "question": "What free OSINT tools for beginners should I learn first?",
+      "answer": "Start with five core categories: search-engine operators on Google and DuckDuckGo, a username checker (Sherlock, Maigret, or WhatsMyName datasets), the Internet Archive's Wayback Machine for historical snapshots, local ExifTool for offline metadata checks, and curated directories like the OSINT Framework and the Bellingcat online open source toolkit."
+    },
+    {
+      "question": "Why shouldn't I use online metadata viewers for sensitive documents?",
+      "answer": "Uploading sensitive files to untrusted web viewers exposes your documents to third-party servers. Running ExifTool offline keeps files on your own machine, though you should still remember that ExifTool cannot securely strip PDF metadata on its own because PDF updates remain reversible inside the file."
+    }
   ]
 }
 -->
-<p class="lead"><strong>Quick answer:</strong> a beginner can start OSINT with a browser, a private source log and a question about their own public footprint. Add free local tools only when they solve a specific gap. Free software, free previews and free external data are different things.</p>
+<p class="lead">Beginners learning open-source intelligence (OSINT) often stall by installing dozens of fragile command-line scripts before they have mastered basic verification habits. A sustainable <strong>beginner OSINT investigation workflow</strong> starts with a low-risk, ground-truth exercise and a focused set of <strong>free OSINT tools for beginners</strong> rather than an overcrowded terminal.</p>
+<h2 id="choose-a-first-exercise-with-a-known-answer">Why Most Beginners Stall Before Their First Real Case</h2>
+<p>Newcomers frequently equate tool volume with investigative skill, installing dozens of fragile command-line scripts before learning how to verify a single claim. Instead of jumping straight into complex targets, you should begin with a controlled exercise that already has a known ground-truth answer, such as auditing your own digital footprint or verifying a public corporate domain. Working on a target where you can confirm what is true lets you test whether a tool's output actually matches reality.</p>
+<p>Equally important is resisting the urge to collect everything at once. Adding web archives or metadata checks only when they directly serve your question keeps your notes focused and prevents you from gathering bulk noise. Reliable open-source work depends on disciplined documentation from day one—recording exact URLs, tool versions, HTTP status codes, and observation timestamps so your findings are reproducible and you avoid wasted duplicate checks.</p>
+<h2>How to Start Learning OSINT Safely: Standards Before Scripts</h2>
+<p>Before running your first query, you need a clear framework for <strong>how to start learning OSINT safely</strong>—both to protect the people you research and to protect yourself from legal or operational mistakes. Two established references anchor <strong>Trace Labs and Berkeley Protocol OSINT</strong> practice for newcomers: an international human rights standard and a supervised, passive-reconnaissance training ground.</p>
+<h3>The Berkeley Protocol on Digital Open Source Investigations</h3>
+<p>Published on December 2, 2020, by the Human Rights Center at UC Berkeley in partnership with the UN Office of the High Commissioner for Human Rights (OHCHR), the Berkeley Protocol sets international standards for researching alleged violations of international criminal, human rights, and humanitarian law online. While it was designed for legal professionals, human rights defenders, and journalists, its core principles translate directly to any beginner's notebook.</p>
+<p>The protocol lays out methodologies and procedures for gathering, analyzing, and preserving digital information in a professional, legal, and ethical manner. For someone just starting out, its most practical lessons center on chain-of-custody standards, verification rigor, accuracy, data minimization, and security by design. It also addresses privacy, data protection, and the measures investigators must take to protect the digital, physical, and psychosocial safety of themselves as well as witnesses, victims, and first responders. Available in English, Arabic, French, Spanish, Mandarin, and Russian, the protocol is free to read and gives beginners a benchmark for what defensible evidence looks like.</p>
+<h3>Practicing Legally with Trace Labs</h3>
+<p>Reading standards is only half the equation; you also need a legal, controlled environment to test your skills. Trace Labs provides that through its Search Party Capture the Flag (CTF) events, which focus strictly on passive reconnaissance. The rules of engagement are explicit: participants are strictly prohibited from interacting with or contacting subjects. Practicing inside a structured, passive-only framework trains you to gather and corroborate public information without crossing ethical or legal lines.</p>
+<h2>Five Core Categories of Free OSINT Tools for Beginners</h2>
+<p>Once you have a ground-truth target and clear safety boundaries, you only need five categories of <strong>free OSINT tools for beginners</strong> to run a complete starter investigation. Each category solves a distinct problem without requiring paid subscriptions or fragile custom code.</p>
+<h3>Curated Directories: OSINT Framework and the Bellingcat Online Open Source Toolkit</h3>
+<p>Rather than bookmarking scattered links, anchor your toolkit in two curated directories: the <strong>Bellingcat online open source toolkit</strong> and the OSINT Framework. Both organize publicly accessible tools by investigative category, giving you a structured starting point instead of forcing you to hunt for unverified scripts. Use them as reference desks—pick the specific tool category your question demands, then move on.</p>
+<h3>Search-Engine Operators and Username Checkers</h3>
+<p>Search-engine operators on Google and DuckDuckGo remain the fastest way to narrow public web results before touching specialized utilities. When your question involves tracking an alias across platforms, pair search operators with a browser-based or command-line username checker—such as Sherlock, Maigret, or tools built on WhatsMyName datasets. Keep in mind that automated username checks only generate leads; you still have to inspect the returned pages manually to rule out false positives like soft-404s.</p>
+<h3>Web Archives and Local Metadata Inspection</h3>
+<p>When historical context matters for your question, the Internet Archive's Wayback Machine is an essential free resource for checking archived web snapshots. For files you have saved locally, running ExifTool on your own machine lets you inspect metadata offline rather than uploading sensitive documents to untrusted online metadata viewers.</p>
+<p>ExifTool, free software copyrighted 2003–2026 by Phil Harvey under the same terms as Perl itself, is a command-line interface to <code>Image::ExifTool</code> for reading and writing metadata across a wide variety of file types. You can run it against individual files, directories, or standard input, printing readable output to the console or writing results to text files with <code>-w</code>. When inspecting an image, <code>exiftool -a -u -g1 &lt;file&gt;</code> prints all metadata—including duplicate and unknown tags—sorted by group. Be aware of its built-in performance boundaries, though: by default, it may skip metadata inside embedded documents or fields requiring excessive processing time unless you add <code>-ee3</code> and <code>-api RequestAll=3</code>. If you need raw, machine-readable tag values instead of human-friendly formatting, pass <code>-n</code> to disable print conversion. If you ever use ExifTool to edit or strip metadata on PDFs, remember one important limitation documented in its manual: changes to PDF files are reversible (via <code>-PDF-update:all=</code>) because the original information is never actually deleted from the file, meaning ExifTool alone cannot securely edit PDF metadata.</p>
 
-<h2>Choose a first exercise with a known answer</h2>
-<p>Audit one handle you currently use. List two or three public profiles you control, then write the question: “Which of my known profiles can a public visitor discover from this handle?” This gives you something to check against. Avoid starting with a stranger's name or gathering a large collection that you cannot validate.</p>
-<p>Create a private note with columns for the query, profile URL, check time, observation and next action. Keep passwords, recovery codes and session cookies out of it. Your first goal is to make a small, accurate record, not to maximize the number of rows. The <a href="/guides/what-is-osint.html">OSINT introduction</a> explains how public information becomes a supported finding.</p>
-
-<h2>A free starter toolkit</h2>
-<table>
-  <caption>What each beginner option provides and where free access stops</caption>
-  <thead><tr><th scope="col">Option</th><th scope="col">First use</th><th scope="col">Access or setup limit</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Browser and web search</th><td>Open known pages and discover indexed mentions.</td><td>Results are incomplete; sites may restrict viewing.</td></tr>
-    <tr><th scope="row">OSINT Framework</th><td>Find a resource for a specific question.</td><td>Linked services have their own registration and cost rules.</td></tr>
-    <tr><th scope="row">MyRecon guest preview</th><td>Try a public username check in a browser.</td><td>Fuller access depends on sign-in, allowances and plan.</td></tr>
-    <tr><th scope="row">Sherlock</th><td>Run local username checks.</td><td>Install and maintain the software; supported sites can block responses.</td></tr>
-    <tr><th scope="row">Maigret</th><td>Organize a local username research report.</td><td>Check scope and report settings before adding follow-up searches.</td></tr>
-    <tr><th scope="row">Wayback Machine</th><td>Inspect an available historical page capture.</td><td>A page or its assets may never have been archived.</td></tr>
-    <tr><th scope="row">ExifTool</th><td>Read metadata from a file you own.</td><td>Installation is required; the file may contain no useful metadata.</td></tr>
-  </tbody>
-</table>
-<p>The <a href="https://osintframework.com/">OSINT Framework notes</a> distinguish free resources from registration or paid extras. The official <a href="https://github.com/sherlock-project/sherlock">Sherlock</a> and <a href="https://github.com/soxoj/maigret">Maigret</a> repositories describe how to run their software locally. MyRecon publishes this guide. Its <a href="/free-osint-tool.html">free online OSINT tools</a> show which checks guests can run and when you need an account.</p>
-
-<h2>Complete one exercise in five steps</h2>
-<ol>
-  <li><strong>Inspect known profiles first.</strong> Open the exact public URLs of the accounts you control. Note what a visitor can actually see.</li>
-  <li><strong>Search the handle.</strong> Use web search and, if useful, one username tool. Do not run many tools merely to accumulate repeated links.</li>
-  <li><strong>Review candidates.</strong> Open each result, compare its exact handle and distinguish the profile from an indexed mention.</li>
-  <li><strong>Label the outcome.</strong> Use supported, contradicted or unresolved for account existence. Track ownership separately.</li>
-  <li><strong>Take a useful action.</strong> Update an old bio, remove a public link or secure an account only after confirming control.</li>
-</ol>
-<p>A possible result is that your forum profile is visible, your portfolio appears in search and another platform presents a login prompt. That is two accessible observations plus one unresolved check. It is not evidence that the restricted account disappeared. This distinction is the main skill to learn before automating larger searches.</p>
-
-<h2>Add archives and metadata only when relevant</h2>
-<p>If your question concerns an old version of a page, consult the <a href="https://help.archive.org/help/using-the-wayback-machine/">Wayback Machine help</a> and look for an available capture. Record the archive address and capture date separately from the current page. Missing captures are gaps; they cannot tell you that a page never existed.</p>
-<p>For an original image you own, <a href="https://exiftool.org/exiftool_pod.html">ExifTool's read workflow</a> can reveal embedded metadata. Work on a copy and preserve the original. If a timestamp or coordinate appears, compare it with information you already know. If metadata is absent, do not invent it from a screenshot or assume that absence proves editing.</p>
-
-<h2>Where beginners can practise next</h2>
-<p>Once a self-audit feels routine, three free resources give you structured practice. Each sets its own rules about what is in scope.</p>
-<table>
-  <caption>Free next steps after your first exercise</caption>
-  <thead><tr><th scope="col">Resource</th><th scope="col">What it is</th><th scope="col">Why it suits a beginner</th></tr></thead>
-  <tbody>
-    <tr><th scope="row"><a href="https://bellingcat.gitbook.io/toolkit" target="_blank" rel="noopener noreferrer">Bellingcat Online Investigations Toolkit</a></th><td>A searchable catalogue of open-source tools, launched in September 2024 and developed during a Nieman-Berkman fellowship (<a href="https://cyber.harvard.edu/story/2024-09/introducing-bellingcats-collaborative-open-source-toolkit" target="_blank" rel="noopener noreferrer">Berkman Klein Center</a>).</td><td>It is built to help researchers understand each tool's uses and limitations, so you learn when to use a tool, not just its name.</td></tr>
-    <tr><th scope="row"><a href="https://www.tracelabs.org/about/what-we-do" target="_blank" rel="noopener noreferrer">Trace Labs Search Party</a></th><td>A nonprofit that crowdsources OSINT on real missing-persons cases through capture-the-flag events. Volunteer analysts triage the findings into reports for the law enforcement agencies it works with.</td><td>Trace Labs pairs these events with OSINT training from its community. Its rules allow only passive collection: no active engagement and no speculation.</td></tr>
-    <tr><th scope="row"><a href="https://humanrights.berkeley.edu/publications/berkeley-protocol-on-digital-open-source-investigations/" target="_blank" rel="noopener noreferrer">Berkeley Protocol on Digital Open Source Investigations</a></th><td>International standards for online research into alleged violations of international criminal, human rights and humanitarian law, published in December 2020 by UC Berkeley's Human Rights Center with the UN Human Rights Office.</td><td>Its guidance on gathering, analysing and preserving digital information in a professional, legal and ethical way applies just as well to a personal self-audit. Reading it will improve your notes more than any new tool.</td></tr>
-  </tbody>
-</table>
-<p>A good order is: finish two or three self-audits, then browse the Bellingcat toolkit for one gap you hit (for example, checking an old page version), then read the Berkeley Protocol's guidance on gathering and preserving information. Join a Trace Labs event only when you can keep a clean source log under time pressure, because the cases are real and the people are not practice targets.</p>
-
-<h2>Avoid three expensive beginner mistakes</h2>
-<p><strong>Buying reach before learning validation.</strong> More data sources increase review work. Find out which gap a paid tool would fill before spending money. <strong>Treating output as identity.</strong> The same string on multiple websites can belong to unrelated people. <strong>Ignoring unknowns.</strong> A tool can return a clean-looking report while important sources remain inaccessible.</p>
-<p>When a check times out or shows a challenge, record the reason and use an ordinary permitted source view if one is available. Do not try repeated automated requests to force a result. You can still finish the exercise with a precise limitation and a short list of accounts you confirmed. Our <a href="/guides/verify-an-osint-finding.html">verification guide</a> shows how to state that boundary clearly.</p>
-
+<h2>A Five-Step Beginner OSINT Investigation Workflow</h2>
+<p>With your five tool categories ready, you can run a repeatable <strong>beginner OSINT investigation workflow</strong> on a low-risk, ground-truth target such as your own digital footprint or a public corporate domain. Moving through the same five steps on every exercise keeps your notes structured and prevents confirmation bias.</p>
+<h3>Step 1 and Step 2: Define One Question and Collect Only Public Sources</h3>
+<p>Start by writing down one specific, answerable question rather than browsing aimlessly. When you know exactly what you are trying to verify, you can select only the public sources needed to answer it. If you are looking up tools in the OSINT Framework, pay attention to its single-letter notations so you know what each resource requires before you click: <code>T</code> marks tools that must be installed and run locally, <code>D</code> indicates a Google Dork, <code>R</code> flags sites requiring registration, and <code>M</code> signals a URL whose search term must be edited manually.</p>
+<p>In the <strong>Bellingcat online open source toolkit</strong>, tools are organized by investigative subject—including People, Websites, Social Media, Image/Video, Geolocation, Maps &amp; Satellites, and Archiving—and the directory can even be downloaded as a CSV. Align your collection with the Berkeley Protocol's principle of data minimization, gathering only what directly addresses your question rather than hoarding unrelated files.</p>
+<h3>Step 3 and Step 4: Preserve Timestamps and Corroborate Leads</h3>
+<p>As you collect public pages, archive or screenshot every finding with observation timestamps, exact URLs, tool versions, and HTTP status codes. Recording those details makes your work reproducible and stops you from repeating the same checks later.</p>
+<p>Never treat a single tool output as proof; corroborate every lead with a second independent source. That habit is especially important when using community directories: Bellingcat explicitly notes that inclusion in its toolkit does not constitute an endorsement, and some listed tools carry significant caveats. Similarly, OSINT Framework warns that while its focus is on free resources, some listed sites require registration or charge for deeper data.</p>
+<h3>Step 5: Record Unresolved Unknowns</h3>
+<p>Close every exercise by writing down what you could not verify. Logging unresolved unknowns explicitly keeps you from filling gaps with guesswork and gives you a clear starting point if new public information appears later.</p>
+<h2>Common Beginner Pitfalls and False-Positive Traps</h2>
+<p>Even with <strong>free OSINT tools for beginners</strong>, three recurring mistakes derail early investigations by introducing bad data or unnecessary exposure.</p>
+<h3>Trusting Automated Hit Counts and Soft-404s</h3>
+<p>Username checkers like Sherlock, Maigret, and tools built on WhatsMyName datasets speed up discovery, but raw hit counts are not verified matches. Many websites return a "soft-404"—an HTTP 200 status page that displays a "user not found" message in the browser—causing automated scripts to report a false positive. Always open the target URL and inspect the page yourself before logging a match.</p>
+<h3>Browsing from Personal Logged-In Accounts</h3>
+<p>Checking suspect or target social media profiles while signed into your personal account links your real identity to the query and creates avoidable operational and legal risk. Keep investigative browsing separated from personal accounts, and follow the Berkeley Protocol's guidance on protecting the digital and physical safety of everyone involved.</p>
+<h3>Uploading Sensitive Files to Online Metadata Viewers</h3>
+<p>When inspecting documents or photos, uploading sensitive files to untrusted online metadata viewers hands copies of those files to third parties. Running ExifTool offline on your own machine keeps the file local. Even locally, watch for two technical traps in ExifTool's behavior: default reads skip embedded documents and time-consuming fields unless you pass <code>-ee3</code> and <code>-api RequestAll=3</code>, and default output applies human-friendly print conversion unless you pass <code>-n</code> to see raw machine-readable values.</p>
+<h2>Concrete Cleanup and Mitigation Steps</h2>
+<p>Good investigative hygiene means knowing how to clean up your own workspace and verify what your tools actually modify.</p>
+<h3>Isolating Metadata Inspection and Stripping Files Safely</h3>
+<p>When you use ExifTool to edit or remove metadata before sharing a file, ExifTool preserves the original by appending <code>_original</code> to its filename. Verify that the modified file opens cleanly before removing backups with <code>-delete_original</code>, or revert a mistake using <code>-restore_original</code>.</p>
+<p>If you strip metadata from a JPEG with <code>-all=</code>, note that ExifTool leaves the JPEG APP14 "Adobe" group intact by default because removing it can alter the image's appearance, though deleting EXIF or IFD0 will also delete contained groups such as ExifIFD, GPS, MakerNotes, and SubIFD. For PDFs, never rely on ExifTool alone to sanitize sensitive documents: its manual explicitly warns that PDF edits are reversible with <code>-PDF-update:all=</code> because the original information is never actually deleted from the file.</p>
+<h3>Staying Safe and Accountable While Practicing</h3>
+<p>If you are wondering <strong>how to start learning OSINT safely</strong>, combine technical habits with clear legal boundaries. Study <strong>Trace Labs and Berkeley Protocol OSINT</strong> standards together: use the Berkeley Protocol to build habits around accuracy, chain-of-custody, privacy, and investigator safety, and practice inside Trace Labs' passive-reconnaissance Search Party CTFs, where contacting or interacting with subjects is strictly forbidden.</p>
 <h2>Frequently asked questions</h2>
-<h3>Can I learn OSINT without paying for tools?</h3>
-<p>Yes. Practice with your own public accounts, ordinary web search, available web archives and files you own. Local open-source tools can add automation, but you still need to review source evidence.</p>
-<h3>Is every MyRecon result free to view?</h3>
-<p>No. MyRecon offers guest previews, while fuller results and other access depend on sign-in, allowances and the current plan. Check the live interface and pricing page before choosing a workflow.</p>
-<h3>What should I record when a free tool finds nothing?</h3>
-<p>Record the tool, query, source, check time and any block or error. No returned lead is not proof of absence, especially when the source was inaccessible or the platform was outside the tool's scope.</p>
+<h3>How can I start learning OSINT safely without breaking the law?</h3>
+<p>Begin with a ground-truth exercise you already have permission to examine, such as auditing your own digital footprint or inspecting a public corporate domain. Pair that with passive-only training events like Trace Labs' Search Party CTFs—which strictly prohibit contacting subjects—and follow the ethical and legal standards in the Berkeley Protocol on Digital Open Source Investigations.</p>
+<h3>What free OSINT tools for beginners should I learn first?</h3>
+<p>Start with five core categories: search-engine operators on Google and DuckDuckGo, a username checker (Sherlock, Maigret, or WhatsMyName datasets), the Internet Archive's Wayback Machine for historical snapshots, local ExifTool for offline metadata checks, and curated directories like the OSINT Framework and the Bellingcat online open source toolkit.</p>
+<h3>Why shouldn't I use online metadata viewers for sensitive documents?</h3>
+<p>Uploading sensitive files to untrusted web viewers exposes your documents to third-party servers. Running ExifTool offline keeps files on your own machine, though you should still remember that ExifTool cannot securely strip PDF metadata on its own because PDF updates remain reversible inside the file.</p>
 
-<p>Official sources were reviewed on 27 November 2026; the practice resources were checked on 8 December 2026.<a href="/#tool">Try a username self-audit</a>, or turn confirmed findings into actions with the <a href="/guides/digital-footprint-audit-checklist">personal footprint checklist</a>.</p>
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://bellingcat.gitbook.io/toolkit" rel="noopener noreferrer">Bellingcat: Bellingcat's Online Investigation Toolkit</a></li>
+  <li><a href="https://humanrights.berkeley.edu/publications/berkeley-protocol-on-digital-open-source-investigations/" rel="noopener noreferrer">UC Berkeley Human Rights Center & UN OHCHR: Berkeley Protocol on Digital Open Source Investigations</a></li>
+  <li><a href="https://osintframework.com/" rel="noopener noreferrer">OSINT Framework: OSINT Framework</a></li>
+  <li><a href="https://www.tracelabs.org/about/what-we-do" rel="noopener noreferrer">Trace Labs: Trace Labs - What We Do</a></li>
+  <li><a href="https://exiftool.org/exiftool_pod.html" rel="noopener noreferrer">ExifTool: ExifTool Command-Line Manual</a></li>
+</ul>
+
+<p>Audit public handles across platforms in your browser using the <a href="/username-checker.html">MyRecon username checker</a> or run a <a href="/reverse-username-lookup.html">reverse username lookup</a>.</p>

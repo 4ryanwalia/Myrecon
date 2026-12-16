@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="/assets/js/recommendation-analytics.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+    send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIM Swapping Prevention &amp; Phone OSINT | MyRecon</title>
+  <meta name="description" content="Understand how attackers exploit carrier porting and SS7 risks, what phone number OSINT reveals, and how carrier PINs and hardware keys block SIM swaps.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/blog/sim-swapping-prevention-and-phone-number-osint.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:title" content="SIM Swapping Prevention &amp; Phone OSINT | MyRecon">
+  <meta property="og:description" content="Understand how attackers exploit carrier porting and SS7 risks, what phone number OSINT reveals, and how carrier PINs and hardware keys block SIM swaps.">
+  <meta property="og:url" content="https://www.myrecon.xyz/blog/sim-swapping-prevention-and-phone-number-osint.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyRecon: public-source research and online privacy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SIM Swapping Prevention &amp; Phone OSINT | MyRecon">
+  <meta name="twitter:description" content="Understand how attackers exploit carrier porting and SS7 risks, what phone number OSINT reveals, and how carrier PINs and hardware keys block SIM swaps.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4275d832b8">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/blog.css">
+  <meta name="google-adsense-account" content="ca-pub-6109270472398539">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6109270472398539" crossorigin="anonymous"></script>
+  <meta property="article:published_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:section" content="Personal Security">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SIM swapping prevention and phone number OSINT exposure","description":"Understand how attackers exploit carrier porting and SS7 risks, what phone number OSINT reveals, and how carrier PINs and hardware keys block SIM swaps.","datePublished":"2026-12-16","dateModified":"2026-12-16","articleSection":"Personal Security","inLanguage":"en","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".article-body > p:first-of-type"]},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","jobTitle":"Penetration Tester and Founder","url":"https://www.myrecon.xyz/founder.html"},"editor":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},"isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"mainEntityOfPage":"https://www.myrecon.xyz/blog/sim-swapping-prevention-and-phone-number-osint.html","image":"https://www.myrecon.xyz/assets/img/og-image-2026-12.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.myrecon.xyz/blog/"},{"@type":"ListItem","position":3,"name":"SIM swapping prevention and phone number OSINT exposure","item":"https://www.myrecon.xyz/blog/sim-swapping-prevention-and-phone-number-osint.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.myrecon.xyz/blog/sim-swapping-prevention-and-phone-number-osint.html#faq","mainEntity":[{"@type":"Question","name":"How does a carrier port out pin help with sim swapping prevention?","acceptedAnswer":{"@type":"Answer","text":"A carrier port out pin —also called a Number Transfer PIN—adds a dedicated secret code that must be provided before your wireless carrier will release your phone number to another provider or SIM. Paired with a SIM Lock / Fraud Block and an in-person photo ID requirement for overrides, it prevents attackers from transferring your number using only leaked knowledge-based details like your billing address or date of birth."}},{"@type":"Question","name":"Do FCC SIM swap rules eliminate sms 2fa risks completely?","acceptedAnswer":{"@type":"Answer","text":"No. While fcc sim swap rules under FCC Order 23-95 require U.S. wireless carriers to use stronger authentication before executing SIM changes or port-outs and to send immediate multi-channel alerts when a request starts, they do not eliminate sms 2fa risks . If a representative is bribed or a transfer still goes through, any account relying on SMS or voice calls for MFA or recovery remains exposed, which is why CISA recommends replacing SMS with TOTP apps or hardware FIDO2 security keys."}},{"@type":"Question","name":"Why does phone number osint exposure matter if I already use strong passwords?","acceptedAnswer":{"@type":"Answer","text":"Strong passwords do not stop an attacker from targeting your mobile carrier instead of your login screen. Public phone number osint exposure —combining HLR or carrier lookup APIs with data-broker listings and leaked breaches—gives attackers the exact carrier hosting your number plus the billing address, date of birth, mother's maiden name, or partial SSN digits used in legacy verification, making it easier to hijack your SMS-based password resets."}}]}</script>
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+<link rel="stylesheet" href="/assets/css/article-story.css">
+  <link rel="alternate" type="text/markdown" href="/blog/sim-swapping-prevention-and-phone-number-osint.md">
+  <link rel="describedby" href="/llms.txt">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="MyRecon OSINT: home"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary"><a href="/#tool">Tool</a><a href="/services.html">Services</a><a href="/breaches/">Breaches</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/vs/">Compare</a><a href="/pricing">Pricing</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="font-size:.88rem;margin:16px 0 20px;color:var(--text-dim)">
+      <a href="/" style="color:var(--text-dim);text-decoration:none">Home</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <a href="/blog/" style="color:var(--text-dim);text-decoration:none">Blog</a>
+      <span style="margin:0 8px;opacity:0.6">/</span>
+      <span style="color:var(--text);font-weight:500" aria-current="page">SIM swapping prevention and phone number OSINT exposure</span>
+    </nav>
+    <article class="article">
+      <span class="kicker">Personal Security</span>
+      <h1>SIM swapping prevention and phone number OSINT exposure</h1>
+      <p class="meta">Updated <time datetime="2026-12-16">16 December 2026</time> · <a href="/about.html">MyRecon editorial</a> · <a href="/about.html#editorial-method">How we check facts</a></p>
+      <p class="lead">SIM swapping and unauthorized number port-out fraud occur when an attacker takes over your phone number at the carrier level to intercept incoming calls and SMS one-time passcodes. Effective sim swapping prevention requires combining carrier-side transfer locks and phishing-resistant authentication with steps that reduce phone number osint exposure before an attacker can gather the personal details needed to impersonate you.</p>
+<figure class="story-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy" decoding="async"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8" target="_blank" rel="noopener">Logan Jeffrey / Unsplash</a> · Personal research · context photograph, not an affected user</figcaption></figure><nav class="blog-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#how-sim-swapping-and-number-port-out-fraud-work">How SIM Swapping and Number Port-Out Fraud Work</a></li><li><a href="#phone-number-osint-exposure-and-attacker-reconnaissance">Phone Number OSINT Exposure and Attacker Reconnaissance</a></li><li><a href="#fcc-sim-swap-rules-and-regulatory-protections">FCC SIM Swap Rules and Regulatory Protections</a></li><li><a href="#how-to-prevent-a-sim-swap-attack-the-three-layer-defense-model">How to Prevent a SIM Swap Attack: The Three-Layer Defense Model</a></li><li><a href="#layer-2-and-layer-3-carrier-locks-and-osint-reduction">Layer 2 and Layer 3: Carrier Locks and OSINT Reduction</a></li><li><a href="#practical-verification-workflows-for-defenders-and-osint-analysts">Practical Verification Workflows for Defenders and OSINT Analysts</a></li><li><a href="#common-pitfalls-and-false-positive-traps">Common Pitfalls and False-Positive Traps</a></li><li><a href="#immediate-mitigation-and-cleanup-actions">Immediate Mitigation and Cleanup Actions</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></nav>
+<h2 id="how-sim-swapping-and-number-port-out-fraud-work">How SIM Swapping and Number Port-Out Fraud Work</h2>
+<h3>The Carrier Transfer Mechanism</h3>
+<p>At its core, a SIM swap or unauthorized port-out targets the mobile carrier rather than the victim's handset directly. An attacker either convinces or bribes a mobile carrier representative—or exploits weak carrier self-service authentication—to transfer the victim's phone number onto a physical SIM or eSIM that the attacker controls. Once the carrier processes that request, ownership of the phone number shifts to the attacker's device without the attacker ever needing physical access to the victim's phone.</p>
+<h3>What Happens When a Number Migrates</h3>
+<p>From the victim's perspective, the first visible sign of a successful transfer is an abrupt loss of cellular connectivity. The victim's phone drops off the network and displays "SOS only" or "No service". At that exact moment, incoming voice calls and SMS one-time passcodes begin routing directly to the attacker's physical SIM or eSIM. Attackers then use those intercepted calls and text messages to reset passwords and take over high-value email, banking, and cryptocurrency accounts.</p>
+<h3>Understanding SMS 2FA Risks</h3>
+<p>The downstream damage of a SIM swap stems directly from <strong>sms 2fa risks</strong> across consumer and enterprise services. When email, financial, cloud, and social accounts rely on SMS text messages or voice calls as multi-factor authentication or account-recovery channels, a single hijacked phone number undermines all of them at once. Because password resets on many services route through a primary email inbox or a recovery phone number, losing control of SMS and voice delivery gives an attacker a direct path into multiple accounts.</p>
+<h2 id="phone-number-osint-exposure-and-attacker-reconnaissance">Phone Number OSINT Exposure and Attacker Reconnaissance</h2>
+<h3>Identifying the Target Carrier or MVNO</h3>
+<p>SIM swaps rarely begin at random; attackers routinely prepare them using public <strong>phone number osint exposure</strong> and data-broker leaks. Before contacting a carrier or attempting a self-service transfer, an attacker needs to know which wireless network actually hosts the target's number. Using HLR and carrier lookup APIs, an attacker can query a phone number to identify the exact wireless carrier or MVNO behind it.</p>
+<h3>Harvesting Knowledge-Based Verification Data</h3>
+<p>Once the hosting carrier or MVNO is known, the attacker gathers the personal details required to pass legacy customer-service knowledge-based verification. Leaked data breaches and commercial people-search sites routinely supply the specific attributes carriers have historically used to verify callers, including:</p>
+<ul>
+<li><strong>Billing address</strong></li>
+<li><strong>Date of birth</strong></li>
+<li><strong>Mother's maiden name</strong></li>
+<li><strong>Partial SSN digits</strong></li>
+</ul>
+<p>When public people-search listings and breach dumps expose these records alongside a phone number, legacy knowledge-based verification ceases to act as a meaningful barrier against social engineering or weak self-service flows.</p>
+<h2 id="fcc-sim-swap-rules-and-regulatory-protections">FCC SIM Swap Rules and Regulatory Protections</h2>
+<h3>Requirements Under FCC Order 23-95</h3>
+<p>Regulatory standards have tightened in response to carrier-level account takeovers. Under <strong>fcc sim swap rules</strong> established in FCC Order 23-95, U.S. wireless carriers are required to implement stronger authentication before executing SIM changes or port-outs. Rather than relying solely on easily researched personal details, carriers must apply stronger verification before moving a subscriber's number to a new SIM or another provider.</p>
+<h3>Mandatory Multi-Channel Alerts</h3>
+<p>FCC Order 23-95 also requires U.S. wireless carriers to send immediate multi-channel alerts whenever a SIM swap or port-out request begins. For defenders, these alerts provide an early warning signal that someone is attempting to move a number, giving the legitimate subscriber a narrow window to contact the carrier and lock down linked accounts. Still, alerts are a detection control rather than a standalone fix: if an account still depends on SMS or voice recovery, an attacker who clears the transfer can move quickly once messages begin arriving on their device.</p>
+<h2 id="how-to-prevent-a-sim-swap-attack-the-three-layer-defense-model">How to Prevent a SIM Swap Attack: The Three-Layer Defense Model</h2>
+<h3>Overview of the Coordinated Approach</h3>
+<p>Understanding <strong>how to prevent sim swap attack</strong> scenarios means treating phone-number security as a three-layer problem rather than a single setting. A complete defense coordinates three distinct layers:</p>
+<ul>
+<li><strong>Authentication hardening:</strong> Removing SMS and voice calls from MFA and account recovery in favor of TOTP authenticator apps or hardware FIDO2 security keys.</li>
+<li><strong>Carrier and device locks:</strong> Enabling a <strong>carrier port out pin</strong> (Number Transfer / Port-Out PIN), SIM Lock / Fraud Block, eSIM transfer protections tied to a hardened Apple or Google account, and requesting in-person photo ID for overrides.</li>
+<li><strong>OSINT reduction:</strong> Minimizing phone-number exposure by opting out of commercial data brokers and using secondary VoIP numbers for public listings, loyalty programs, and delivery forms.</li>
+</ul>
+<h3>Layer 1: Eliminating SMS and Voice Recovery</h3>
+<p>The first and most direct layer of <strong>sim swapping prevention</strong> is removing the phone number as a trust anchor on your online accounts. Eliminate both SMS text messages and voice calls as MFA methods and as account-recovery channels across your email, financial, cloud, and social accounts. Replace them with TOTP authenticator apps or hardware FIDO2 security keys, which are not tied to your cellular carrier and cannot be intercepted if your SIM is reassigned. Paying particular attention to your primary email and cloud accounts matters because those accounts often sit upstream of password resets and eSIM transfer protections.</p>
+
+<h2 id="layer-2-and-layer-3-carrier-locks-and-osint-reduction">Layer 2 and Layer 3: Carrier Locks and OSINT Reduction</h2>
+<h3>Setting Up a Carrier Port-Out PIN and Override Rules</h3>
+<p>Once your accounts no longer depend on text messages or voice calls for login and recovery, the second layer of <strong>sim swapping prevention</strong> focuses on the wireless account itself. Enable a <strong>carrier port out pin</strong>—often labeled a Number Transfer PIN or Port-Out PIN—alongside a SIM Lock or Fraud Block on your line. If your device uses an eSIM, turn on eSIM transfer protections tied to a hardened Apple or Google account so a SIM cannot be moved without passing that account's stronger authentication. Finally, contact your wireless provider and ask them to add a note or policy requiring in-person photo ID before any representative overrides those locks or approves a SIM change.</p>
+<h3>Cutting Down Phone Number OSINT Exposure</h3>
+<p>The third layer addresses <strong>phone number osint exposure</strong> before an attacker ever dials your carrier. Opt out of commercial data brokers and people-search sites that bundle your phone number with your billing address, date of birth, mother's maiden name, or partial SSN digits. At the same time, stop handing out your primary mobile number to everyday storefronts: reserve secondary VoIP numbers for public listings, loyalty programs, and delivery forms so your real carrier-hosted number stays out of marketing databases and future breach dumps.</p>
+<h2 id="practical-verification-workflows-for-defenders-and-osint-analysts">Practical Verification Workflows for Defenders and OSINT Analysts</h2>
+<h3>Auditing Your Carrier and Account Recovery Baseline</h3>
+<p>A reliable <strong>how to prevent sim swap attack</strong> routine starts with a structured audit of both your online accounts and your wireless line rather than assuming old settings are still intact. Work through these checks in order:</p>
+<ul>
+<li><strong>Audit MFA and recovery channels:</strong> Open your primary email, banking, cryptocurrency, cloud, and social accounts and confirm that SMS and voice calls are disabled for both multi-factor authentication and password recovery, leaving only TOTP authenticator apps or hardware FIDO2 security keys as outlined in CISA phishing-resistant MFA guidance.</li>
+<li><strong>Verify Apple or Google account hardening:</strong> Confirm that the Apple or Google account linked to your phone's eSIM transfer protections is itself protected by phishing-resistant authentication rather than SMS fallback.</li>
+<li><strong>Confirm carrier-level locks:</strong> Log into your carrier portal or speak with support to verify that a <strong>carrier port out pin</strong> and SIM Lock / Fraud Block are active, and confirm that an in-person photo ID requirement is recorded for overrides.</li>
+<li><strong>Check alert destinations:</strong> Make sure your carrier has an up-to-date non-SMS contact method on file so you actually see the immediate multi-channel alerts required under FCC Order 23-95 if a transfer begins.</li>
+</ul>
+<h3>Checking Your Own Phone Number OSINT Footprint</h3>
+<p>Defenders and OSINT practitioners can also audit their own exposure using the same reconnaissance lens an attacker applies. Run a check with an HLR or carrier lookup to see which wireless carrier or MVNO is publicly associated with your primary number, because that tells you which customer-service desk an attacker would target. Next, search major people-search sites and check whether your number is linked to leaked data breaches alongside legacy verification attributes such as your billing address, date of birth, mother's maiden name, or partial SSN digits. Wherever those attributes appear together, submit data-broker opt-outs and replace your primary number with a secondary VoIP number on any public listings, loyalty programs, or delivery forms you still use.</p>
+<h2 id="common-pitfalls-and-false-positive-traps">Common Pitfalls and False-Positive Traps</h2>
+<h3>Treating Network Drops as Automatic Attacks</h3>
+<p>Seeing "SOS only" or "No service" on your screen is the classic symptom of a completed SIM swap, but it can also happen during routine dead zones, tower maintenance, or local outages. Before assuming your number has been hijacked, check whether you received a multi-channel alert from your carrier under <strong>fcc sim swap rules</strong> and test whether another device on the same carrier also lacks signal. Conversely, if an unexpected swap or port-out alert arrives while your phone suddenly drops to "SOS only" or "No service," treat it as an active transfer rather than a temporary glitch.</p>
+<h3>Mistaking Carrier Controls for Complete Protection</h3>
+<p>A common mistake in <strong>sim swapping prevention</strong> is treating one control as a silver bullet. Enabling a <strong>carrier port out pin</strong> helps block unauthorized transfers, yet leaving <strong>sms 2fa risks</strong> active on your email or bank account means a single bribed representative or weak carrier self-service flow can still hand an attacker your resets. Likewise, switching from a physical SIM to an eSIM does not make a number immune if an attacker can exploit weak carrier self-service authentication or compromise an unhardened Apple or Google account. Nor do data-broker opt-outs alone erase records already circulating in leaked breaches—which is why carrier locks and phishing-resistant MFA remain essential even after cleanup.</p>
+<h2 id="immediate-mitigation-and-cleanup-actions">Immediate Mitigation and Cleanup Actions</h2>
+<h3>Responding to a Suspected SIM Swap</h3>
+<p>If your phone abruptly loses cellular signal and shows "SOS only" or "No service," or if an unexpected multi-channel alert under FCC Order 23-95 warns you that a SIM change or port-out has started, act immediately:</p>
+<ul>
+<li><strong>Contact your carrier right away:</strong> Report the unauthorized SIM transfer or port-out attempt so the provider can freeze the line and reclaim your number onto a legitimate physical SIM or eSIM.</li>
+<li><strong>Lock down high-value accounts:</strong> Because intercepted calls and SMS one-time passcodes let attackers reset passwords on email, banking, and cryptocurrency accounts, sign in from a trusted device and lock or secure those accounts first.</li>
+<li><strong>Document and report the incident:</strong> Preserve alert timestamps and carrier ticket details, and follow FBI SIM swapping fraud guidance to report the takeover.</li>
+</ul>
+<h3>Long-Term Post-Incident Hardening</h3>
+<p>Once you regain control of your phone number, close the gaps that made the takeover profitable. Following CISA phishing-resistant MFA guidance, strip SMS and voice calls out of every MFA and account-recovery setting across your email, financial, cloud, and social accounts, moving them to hardware FIDO2 security keys or TOTP authenticator apps. Reset your <strong>carrier port out pin</strong>, re-enable SIM Lock / Fraud Block and eSIM transfer protections tied to a hardened Apple or Google account, and ask the carrier to require in-person photo ID for future overrides. Finally, reduce ongoing <strong>phone number osint exposure</strong> by opting out of commercial data brokers and moving public listings, loyalty programs, and delivery forms to a secondary VoIP number.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>How does a carrier port out pin help with sim swapping prevention?</h3>
+<p>A <strong>carrier port out pin</strong>—also called a Number Transfer PIN—adds a dedicated secret code that must be provided before your wireless carrier will release your phone number to another provider or SIM. Paired with a SIM Lock / Fraud Block and an in-person photo ID requirement for overrides, it prevents attackers from transferring your number using only leaked knowledge-based details like your billing address or date of birth.</p>
+<h3>Do FCC SIM swap rules eliminate sms 2fa risks completely?</h3>
+<p>No. While <strong>fcc sim swap rules</strong> under FCC Order 23-95 require U.S. wireless carriers to use stronger authentication before executing SIM changes or port-outs and to send immediate multi-channel alerts when a request starts, they do not eliminate <strong>sms 2fa risks</strong>. If a representative is bribed or a transfer still goes through, any account relying on SMS or voice calls for MFA or recovery remains exposed, which is why CISA recommends replacing SMS with TOTP apps or hardware FIDO2 security keys.</p>
+<h3>Why does phone number osint exposure matter if I already use strong passwords?</h3>
+<p>Strong passwords do not stop an attacker from targeting your mobile carrier instead of your login screen. Public <strong>phone number osint exposure</strong>—combining HLR or carrier lookup APIs with data-broker listings and leaked breaches—gives attackers the exact carrier hosting your number plus the billing address, date of birth, mother's maiden name, or partial SSN digits used in legacy verification, making it easier to hijack your SMS-based password resets.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://www.fcc.gov/consumer-governmental-affairs/fcc-announces-effective-compliance-date-sim-swapping-item" rel="noopener noreferrer">Federal Communications Commission: FCC Rules to Protect Consumers from SIM Swapping and Port-Out Fraud</a></li>
+  <li><a href="https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/sim-swapping" rel="noopener noreferrer">Federal Bureau of Investigation: FBI SIM Swapping Fraud Guidance</a></li>
+  <li><a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf" rel="noopener noreferrer">CISA: CISA Phishing-Resistant MFA Guidance</a></li>
+  <li><a href="https://owasp.org/" rel="noopener noreferrer">OWASP: OWASP Mobile / Telecom Authentication Threat Context</a></li>
+</ul>
+
+<p>Audit public handles across platforms in your browser using the <a href="/username-checker.html">MyRecon username checker</a> or run a <a href="/reverse-username-lookup.html">reverse username lookup</a>.</p>
+      <div class="callout">
+        <p><strong>Use these checks for your own accounts or work you are authorised to do.</strong> MyRecon reports public-source results; a matching handle is not proof that two accounts belong to the same person. See our <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
+      </div>
+      <aside class="blog-related" aria-label="Related articles"><h2 id="continue-your-research">Continue your research</h2><ul><li><a href="/blog/doxxing-prevention-personal-cybersecurity-guide.html">Doxxing Prevention and What to Do If You’re Doxxed</a></li><li><a href="/blog/reverse-phone-lookup-and-osint-techniques.html">Reverse Phone Lookup: How to Check a Suspicious Call</a></li><li><a href="/blog/ai-deepfakes-and-synthetic-profile-verification-osint.html">Verifying AI deepfakes and synthetic social profiles with OSINT</a></li></ul></aside>
+      <p><a href="/#tool">Try the MyRecon OSINT tool</a> · <a href="/username-checker.html">Username checker</a> · <a href="/blog/">More from the MyRecon blog</a> · <a href="/guides/">Browse all guides</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="/" aria-label="MyRecon home"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+        <p>Public-source research tools for personal audits and authorized work.</p>
+        <a class="site-footer__email" href="/contact.html">Contact MyRecon</a>
+        <p><a class="site-footer__email" data-preferred-source href="https://www.google.com/preferences/source?q=myrecon.xyz" target="_blank" rel="noopener noreferrer" style="margin-top:0">Add MyRecon as a preferred source on Google <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <nav class="site-footer__group" aria-label="Tools">
+  <p class="site-footer__heading">Tools</p>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Explore">
+  <p class="site-footer__heading">Explore</p>
+  <ul><li><a href="/guides/">OSINT guides</a></li><li><a href="/guides/questions-answered.html">Questions answered</a></li><li><a href="/osint-glossary.html">OSINT glossary</a></li><li><a href="/blog/">Blog</a></li><li><a href="/breaches/">Breach archive</a></li><li><a href="/breaches/case-files/">Breach case files</a></li><li><a href="/find/">Platform lookups</a></li><li><a href="/find/instagram-account">Instagram username lookup</a></li><li><a href="/find/github-profile">GitHub profile lookup</a></li><li><a href="/find/discord-user">Discord user lookup</a></li><li><a href="/privacy/">Privacy guides</a></li><li><a href="/templates/">Free templates</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Compare">
+  <p class="site-footer__heading">Compare</p>
+  <ul><li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li><li><a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a></li><li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools</a></li><li><a href="/osint-tool-pricing.html">OSINT tool prices</a></li><li><a href="/vs/">Choose a research workflow</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Company">
+  <p class="site-footer__heading">Company</p>
+  <ul><li><a href="/about.html">About MyRecon</a></li><li><a href="/founder.html">Founder</a></li><li><a href="/services.html">Services</a></li><li><a href="/contact.html">Contact</a></li></ul>
+</nav>
+<nav class="site-footer__group" aria-label="Legal">
+  <p class="site-footer__heading">Legal</p>
+  <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
+</nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 MyRecon. Built by Aryan Walia.</span>
+      <span class="site-footer__note">Public sources. Careful review.</span>
+      <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html" aria-label="Contact MyRecon">Contact</a></div>
+    </div>
+  </div>
+</footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/consent.js?v=10"></script>
+  <script src="/assets/js/fx.js?v=a7f09da452" defer></script>
+</body>
+</html>

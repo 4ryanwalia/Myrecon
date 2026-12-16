@@ -1,22 +1,7 @@
-<p>A florist's database has a property most retail data does not: a large share
-of the people in it never bought anything. Gift orders carry a recipient, a
-name, an address, often a phone number, belonging to somebody who has no
-account, agreed to no terms, and will never receive a notification because the
-company has no relationship with them to notify.</p>
+<p>What happened: In April 2024, a database containing 15 million order and customer records from U.S. online florist Blooms Today (bloomstoday.com) appeared on a popular hacking forum. The most recent timestamps inside the dump were dated 11 November 2023, which Have I Been Pwned (HIBP) recorded as the breach date when it indexed the leak on 3 September 2024. Deduplicating the 15 million raw rows yielded 3,184,010 unique email addresses alongside names, phone numbers, physical street addresses, and partial credit card data (card type, expiry date, and four digits of the card number). Neither passwords, full card numbers, nor CVV codes were exposed, meaning attackers could not directly execute card purchases. Uniquely for a floral retailer, delivery records also exposed names, phone numbers, and street addresses of gift recipients who never created accounts on the site.</p>
 
-<p>Whether this particular corpus separates buyers from recipients is not
-something the breach record can tell you, and it is worth being precise about
-that rather than assuming the worst. What the record does say is that 3.2
-million addresses appeared alongside names, phone numbers, physical addresses
-and partial card data, in a file offered for sale roughly five months after the
-most recent data in it was created. Nobody was watching in between.</p>
+<p>How it happened (technical root cause): Because Blooms Today never publicly acknowledged the incident or published an investigation, the exact technical entry vector remains unknown. Whether attackers exploited a web application flaw such as SQL injection, compromised administrative credentials, or accessed an exposed database backup cannot be confirmed from public evidence. The dataset itself reflects long-term retention of 15 million historical order rows and payment metadata in a single accessible repository.</p>
 
-<p>The exposure that follows is a delivery scam, and flowers make it unusually
-effective. An unexpected delivery is plausible for almost anyone, confirming an
-address for one feels harmless, and a message that already has your address and
-the last four digits of a card reads as legitimate. A courier that cannot
-deliver does not need your card details to try again, and a florist does not
-ask for them by text.</p>
+<p>Why it happened (motive and threat actor context): In April 2024, Daily Dark Web reported the 15-million-record file listed for sale at $5,000 before threat actor KryptonZambie distributed the corpus for free on BreachForums (with subsequent reposts through August 2024). The motive was financial monetization followed by forum reputation. Even without full card numbers, pairing names, physical addresses, phone numbers, and last-four card digits fuels highly believable failed-delivery smishing and fake bank fraud-alert calls timed around gift-giving holidays.</p>
 
-<p>The record also notes that Blooms Today did not respond when contacted about the incident. That leaves people in the file without the usual next steps from a company notice, such as an explanation of what was taken, an offer of monitoring, or a contact for questions. When a company is silent, the HIBP record is often the most complete public account of what happened, and the safest reading is the full field list.</p>
-<p>Gift-giving is also seasonal. Florists see peaks around specific holidays, and a delivery scam timed to one of those dates has an even better chance of being believed. If you are in this file, or if you regularly receive flowers, a sensible rule is to treat any request for payment or card details that arrives with a delivery notice as fraud, and to contact the sender of the gift directly if something seems to be stuck.</p>
+<p>What happened next (timeline and remediation): Blooms Today did not respond to multiple outreach attempts when the breach was reported, issued no public customer advisory, and had no publicly reported regulatory enforcement action. HIBP verified and added the 3.18 million email addresses on 3 September 2024 so affected shoppers could discover their exposure. Because no official notification or monitoring offer arrived from the merchant, HIBP remains the primary public record for buyers, while gift recipients whose names, phone numbers, and street addresses were entered at checkout may not appear in email-based lookups at all. Affected consumers and gift recipients are advised to treat unexpected holiday flower delivery alerts, redelivery fee links, and calls reciting the last four digits of a payment card as social engineering attempts.</p>
