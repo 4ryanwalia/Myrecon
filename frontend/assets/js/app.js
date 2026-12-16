@@ -677,8 +677,9 @@
     const instagramLink = instagramLinkCard(data, profiles);
     // The Standard offer belongs to the finished guest grid only. Keep it
     // outside the findings so it never reaches counts, exports or the map.
-    const offerStandard = !preview && !loggedIn && window.MyReconAccount?.enabled
-      && !data.coverage && !["full", "extended"].includes(data.query.scope);
+    const quick = !data.coverage && !["full", "extended"].includes(data.query.scope);
+    const offerStandard = quick && !preview && !loggedIn && window.MyReconAccount?.enabled;
+    const extendedCard = !guest && !preview ? extendedOfferCard(data) : "";
     let html = resultsHeader(`Results for “${data.query.username}”`, `${s.total || 0} ${preview ? "visible findings" : "findings"}`);
     html += window.MyReconPartial?.notice(data) || "";
     if (data.supplied_profile) html += `<p class="hint">User-supplied profile (not verification): ${esc(data.supplied_profile)}</p>`;
@@ -709,7 +710,7 @@
     if (empty) {
       html += emptyState(data.partial ? "No confirmed findings from the completed checks. Some sources could not be checked." : "No public profiles were found for this username.");
     }
-    if (!empty || offerStandard) {
+    if (!empty || offerStandard || extendedCard) {
       let cards = `<div class="card-grid">`;
       guestCards.forEach((item) => { cards += profileCard(item); });
       cards += instagramLink;
@@ -718,7 +719,7 @@
       } else {
         for (let i = 0; i < hiddenCards; i++) cards += lockedProfileCard();
       }
-      cards += `</div>`;
+      cards += extendedCard + `</div>`;
       // The account map is for signed-in reports, and it replaces the cards
       // rather than sitting above them: one view of the same profiles at a time.
       if (!guest && !preview && profiles.length) {
@@ -734,8 +735,9 @@
       }
     }
 
-    // Only Standard and Extended reports carry coverage; those get their own note.
-    if (!preview && (guest || !data.coverage)) html += goFurtherPanel(guest, hiddenCards, guestCards.length, offerStandard);
+    if (!preview && (guest || quick)) {
+      html += goFurtherPanel(guest, hiddenCards, guestCards.length, offerStandard);
+    }
     // Weak matches are pages a site serves for any username; Quick cannot
     // tell them from a real profile, so guests get a count, not cards.
     const unconfirmed = guest ? Number(data.guest_preview?.unconfirmed) || 0 : 0;
@@ -753,15 +755,10 @@
     }
     if (data.coverage && !guest && !preview) {
       html = html.replace(`<div class="summary-grid">`, coverageLine(data.coverage) + `<div class="summary-grid">`);
-      // Above the full per-platform log so it is seen without scrolling past 560 rows.
-      const nudge = extendedNudge(data.coverage);
-      if (nudge) {
-        const log = html.indexOf(`<details class="panel rejected platform-checks">`);
-        html = log >= 0 ? html.slice(0, log) + nudge + html.slice(log) : html + nudge;
-      }
     }
     if (preview) html += previewUnlock(preview);
     r.innerHTML = html;
+    if (extendedCard) trackExtendedOffer();
     window.MyReconMatchChoices?.paint();
     updateDiscoveryCount();
     wireMapFavicons(r);
@@ -859,29 +856,38 @@
     </div>`;
   }
 
-  function guestStandardCard(username, hidden, empty) {
-    const coverage = "500+ platforms";
-    const note = hidden > 0
-      ? `${hidden} more Quick ${hidden === 1 ? "result is" : "results are"} locked.`
-      : "See every result";
-    return `<aside class="card profile-card guest-standard-card" aria-labelledby="standardOfferTitle">
+  // Both upgrade paths share the profile-card layout. Only the CTA contains controls.
+  function scanOfferCard({ username, kind, title, mark, from, to, percent, action, symbol, benefit, detail }) {
+    return `<aside class="card profile-card scan-offer ${kind}" aria-labelledby="scanOfferTitle">
       <div class="card-head">
-        <div class="avatar" aria-hidden="true"><span class="avatar-fallback">${icon("globe", 28)}</span></div>
+        <div class="avatar" aria-hidden="true"><span class="avatar-fallback">${icon(mark, 28)}</span></div>
         <div class="card-id">
-          <h3 class="card-title" id="standardOfferTitle">${empty ? "Try a wider search" : "Find more accounts?"}</h3>
+          <h3 class="card-title" id="scanOfferTitle">${esc(title)}</h3>
           <div class="card-name">@${esc(String(username).replace(/^@+/, ""))}</div>
         </div>
       </div>
-      <dl class="scan-comparison">
-        <div><dt>Quick</dt><dd>100 platforms</dd></div>
-        <div><dt>Standard</dt><dd>${coverage}</dd></div>
+      <dl class="scan-comparison" style="--scan-share:${percent}%">
+        <div><dt>${from.label}</dt><dd>${from.size} platforms</dd></div>
+        <div><dt>${to.label}</dt><dd>${to.size} platforms</dd></div>
       </dl>
-      <button type="button" class="card-open" data-gate="signin-full">Sign in &amp; scan ${coverage}</button>
-      <div class="standard-benefit">
-        <strong>${icon(hidden > 0 ? "lock" : "eye", 17)}${note}</strong>
-        <p class="hint">Sign in with Google for 5 free Standard scans a day with full results.</p>
+      ${action}
+      <div class="scan-benefit">
+        <strong>${icon(symbol, 17)}${benefit}</strong>
+        <p class="hint">${detail}</p>
       </div>
     </aside>`;
+  }
+
+  function guestStandardCard(username, hidden, empty) {
+    return scanOfferCard({
+      username, kind: "guest-standard-card", mark: "globe",
+      title: empty ? "Try a wider search" : "Find more accounts?",
+      from: { label: "Quick", size: "100" }, to: { label: "Standard", size: "500+" }, percent: 20,
+      action: `<button type="button" class="card-open" data-gate="signin-full">Sign in &amp; scan 500+ platforms</button>`,
+      symbol: hidden > 0 ? "lock" : "eye",
+      benefit: hidden > 0 ? `${hidden} more Quick ${hidden === 1 ? "result is" : "results are"} locked.` : "See every result",
+      detail: "Sign in with Google for 5 free Standard scans a day with full results.",
+    });
   }
 
   // Below Quick scans, offer the remaining options for this visitor.
@@ -927,34 +933,45 @@
       ${lead}<h3 id="goFurther">${offerStandard ? "More search options" : "Want to find more?"}</h3><ul class="go-further">${html}</ul></section>`;
   }
 
-  // Shown under a finished signed-in Standard scan, the moment someone has just
-  // seen what 560 sites turn up. It says what Extended covers, never that it
-  // will find more. Extended results (thousands of platforms) get no nudge.
-  function extendedNudge(coverage) {
+  // The API calls Standard "full". Older reports may only carry a coverage total.
+  function extendedOfferCard({ query, coverage, partial }) {
+    const total = Number(coverage?.total);
+    const known = Number.isSafeInteger(total) && total > 0;
+    if (query.scope && query.scope !== "full") return "";
+    if (!query.scope && (!known || total >= 1500)) return "";
     const A = window.MyReconAccount;
     const st = A && A.enabled ? A.state() : null;
     const acct = st && st.user ? st.account : null;
-    const total = Number(coverage && coverage.total) || 0;
-    if (!acct || !total || total >= 1500) return "";
+    if (!acct) return "";
     const left = Number(acct.extended_scans_left) || 0;
     const paid = !!acct.standard_scans_unlimited;
     const unlimited = !!acct.extended_scans_unlimited;
     if (paid && !unlimited && left <= 0) return "";
-    const lead = `<p>This Standard scan checked ${total.toLocaleString("en-US")} sites. An <strong>Extended scan checks ${EXTENDED_LABEL}</strong>,
-      over 5 times as many, adding thousands of smaller forums and community sites. It takes about 5 minutes.</p>`;
-    if (unlimited || left > 0) {
-      return `<div class="panel gate slim extended-nudge">${lead}
-        <div class="gate-actions"><button type="button" class="btn btn-sm" data-gate="extended">Run Extended scan</button>
-        <span class="hint">${unlimited ? "Unlimited with your plan." : `Uses 1 of your ${left} Extended ${left === 1 ? "scan" : "scans"}.`}</span></div></div>`;
+    const included = unlimited || left > 0;
+    const trial = acct.trial_eligible === true;
+    const size = known ? total.toLocaleString("en-US") : FULL_LABEL;
+    return scanOfferCard({
+      username: query.username, kind: "extended-offer-card", mark: "compass",
+      title: known && !partial && !coverage.unchecked ? `${size} sites not enough?` : "Still looking?",
+      from: { label: "Standard", size }, to: { label: "Extended", size: EXTENDED_LABEL },
+      percent: Math.min(100, 100 * (known ? total : parseInt(FULL_LABEL, 10)) / EXTENDED_SIZE),
+      action: included
+        ? `<button type="button" class="card-open" data-gate="extended">Run Extended scan</button>`
+        : `<a class="card-open" href="/pricing#plans" data-trial-offer="extended_nudge">${trial ? "Try Pro free for 3 days" : "See Pro plans"}</a>`,
+      symbol: "search",
+      benefit: included ? (unlimited ? "Unlimited with your plan" : `Uses 1 of your ${left} Extended ${left === 1 ? "scan" : "scans"}`)
+        : "Unlimited Extended scans",
+      detail: "Explore niche forums. Review profile details and any public emails found."
+        + (included ? " Takes about 5 minutes." : trial
+          ? '<span class="offer-terms">Payment authorization required. Renews automatically until cancelled.</span>' : ""),
+    });
+  }
+
+  function trackExtendedOffer() {
+    const offer = $('#results [data-trial-offer="extended_nudge"]');
+    if (offer?.getClientRects().length) {
+      window.MyReconAnalytics?.trialOfferView?.("extended_nudge", true, window.MyReconAccount.state().account?.trial_eligible);
     }
-    const trial = acct.trial_eligible !== false;
-    // The caller always inserts what this returns, so the offer is on the page.
-    window.MyReconAnalytics?.trialOfferView?.("extended_nudge", true, acct.trial_eligible);
-    return `<div class="panel gate slim extended-nudge">${lead}
-      <div class="gate-actions"><a class="btn btn-sm" href="/pricing#plans" data-trial-offer="extended_nudge">${trial ? "Try Pro free for 3 days" : "See Pro plans"}</a>
-      <span class="hint">${trial
-        ? "Unlimited Extended scans during the trial and after. Payment authorization required. Renews automatically until cancelled."
-        : "Pro includes unlimited Extended scans."}</span></div></div>`;
   }
 
   // Addresses and identifiers the handle leaks, as opposed to where it exists.
@@ -2258,6 +2275,7 @@
     try { localStorage.setItem("myrecon.resultsView", view); } catch { /* ignore */ }
     $$("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
     $$("[data-view-pane]").forEach((p) => { p.hidden = p.dataset.viewPane !== view; });
+    if (view === "cards") trackExtendedOffer();
   }
 
   // Once a lookup runs, the homepage becomes the tool: the marketing sections
@@ -2273,7 +2291,8 @@
   const FULL_LABEL = "560+";
   // Result cards a guest sees in full (Instagram is shown on top of these).
   const GUEST_FULL_CARDS = 5;
-  const EXTENDED_LABEL = "3,000+";
+  const EXTENDED_SIZE = 3000;
+  const EXTENDED_LABEL = EXTENDED_SIZE.toLocaleString("en-US") + "+";
 
   function currentScope() {
     const picked = document.querySelector('input[name="scope"]:checked');
@@ -3416,8 +3435,6 @@
             if (full) full.checked = true;
           }
           if (want === "signin-full") {
-            // The offer names the handle in the report, even if the input was edited.
-            if (el.closest(".guest-standard-card") && lastResult?.tool === "username") $("#queryInput").value = lastResult.query;
             const full = document.querySelector('input[name="scope"][value="full"]');
             if (full) full.checked = true;
           }
@@ -3425,6 +3442,8 @@
           const radio = document.querySelector(`input[name="scope"][value="${want}"]`);
           if (radio) radio.checked = true;
         }
+        // Each offer names the handle in the report, even if the input was edited.
+        if (el.closest(".scan-offer") && lastResult?.tool === "username") $("#queryInput").value = lastResult.query;
         refreshScopeNote(false);
         if ($("#queryInput").value.trim()) run();
       });

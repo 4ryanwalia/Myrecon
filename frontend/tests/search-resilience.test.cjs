@@ -38,7 +38,7 @@ function appRenderer() {
 }
 
 // Only profile links count as findings. The Standard offer has its own button.
-const fullCards = (html) => (html.match(/<a class="card-open/g) || []).length;
+const fullCards = (html) => (html.match(/<a class="card-open[^"]*" href="https?:/g) || []).length;
 
 test("username results keep completed profiles beside an outage warning and in copied reports", () => {
   const { api, results } = appRenderer();
@@ -155,6 +155,42 @@ test("after a signed-in Quick scan each deeper scan matches the plan; a Standard
   assert.match(pack, /Uses 1 of your 1 Extended scan\./);
   assert.doesNotMatch(render(null), /Want to find more/);
   assert.doesNotMatch(render({ standard_scans_left: 4 }, { ...quick, coverage: { total: 561, found: 1, not_found: 500 } }), /Want to find more/);
+});
+
+test("Standard ends with one Pro card reflecting coverage and actual eligibility", () => {
+  const { api, results, window } = appRenderer();
+  const report = { query: { username: "fixture", scope: "full" }, summary: { total: 1, profiles: 1 },
+    coverage: { total: 356, found: 1 }, instagram_check: { verdict: "unknown" },
+    results: { profiles: [{ platform: "First", url: "https://first.example/fixture" }] } };
+  const render = (account, changes = {}) => {
+    window.MyReconAccount = { enabled: true, state: () => ({ user: { uid: "u" }, account }) };
+    api.renderUsername({ ...report, ...changes });
+    return results.innerHTML;
+  };
+  const free = render({ trial_eligible: true });
+  assert.equal((free.match(/extended-offer-card/g) || []).length, 1);
+  assert.ok(free.indexOf("instagram-link-card") < free.indexOf("extended-offer-card"));
+  assert.ok(free.indexOf("extended-offer-card") < free.indexOf('data-view-pane="map"'));
+  assert.match(free, /356 sites not enough\?/);
+  assert.match(free, /3,000\+ platforms/);
+  assert.match(free, /href="\/pricing#plans" data-trial-offer="extended_nudge">Try Pro free for 3 days/);
+  assert.match(free, /Payment authorization required. Renews automatically until cancelled/);
+  assert.doesNotMatch(free, /extended-nudge|guest-standard-card|verified identities/i);
+  assert.doesNotMatch(api.buildTextSummary({ tool: "username", query: "fixture", data: report }), /Try Pro|3,000\+/);
+  const empty = render({ trial_eligible: false }, { results: {}, instagram_check: null, summary: { total: 0 } });
+  assert.match(empty, /No public profiles were found/);
+  assert.match(empty, /See Pro plans/);
+  assert.doesNotMatch(empty, /Try Pro free|data-gate="extended"/);
+  assert.match(render({}, { partial: true }), /Still looking\?/);
+  assert.doesNotMatch(render(null), /extended-offer-card/);
+  assert.doesNotMatch(render({}, { query: { username: "fixture", scope: "extended" } }), /extended-offer-card/);
+  assert.doesNotMatch(render({}, { query: { username: "fixture" }, coverage: { total: 3100 } }), /extended-offer-card/);
+  const pro = render({ extended_scans_unlimited: true });
+  assert.match(pro, /data-gate="extended">Run Extended scan/);
+  assert.match(pro, /Unlimited with your plan/);
+  const pack = render({ extended_scans_left: 2 });
+  assert.match(pack, /Uses 1 of your 2 Extended scans/);
+  assert.doesNotMatch(pro + pack, /data-trial-offer|See Pro plans/);
 });
 
 test("guest sees five cards, then Instagram; extra visible cards stay locked", () => {

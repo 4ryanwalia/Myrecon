@@ -70,36 +70,43 @@ a.card-open:focus-visible { border-radius: 12px; }
 .email-profile-links .card-open { flex: 1 1 100%; margin-top: 0; font-size: .93rem; text-decoration: none; }
 .card-open.is-quiet { color: var(--text); background: transparent; box-shadow: inset 0 0 0 1px var(--border-control); }
 
-/* The guest offer uses the same band, avatar and wide action as a result. */
+/* Scan offers use the same band, avatar and wide action as a result. */
 .guest-standard-card {
   --brand-accent: #8665ff;
   --brand-grad: linear-gradient(110deg, #427aff, #8755f6 65%, #bb63eb);
   --brand-button: linear-gradient(110deg, #305edc, #7139d8);
   --brand-on: #fff;
 }
-.guest-standard-card:only-child { max-width: 400px; }
-.results .guest-standard-card[hidden] { display: none; }
-.guest-standard-card .card-title { white-space: normal; }
-#results .guest-standard-card .avatar svg { fill: none; }
-.guest-standard-card .scan-comparison { display: grid; gap: 16px; margin: 16px 0 34px; font-size: .875rem; }
+.extended-offer-card {
+  --brand-accent: #ef9424;
+  --brand-grad: linear-gradient(110deg, #ffdc76, #ffac38 60%, #ff8154);
+  --brand-button: linear-gradient(110deg, #ffd76d, #ffa244);
+  --brand-on: #301b05;
+}
+.scan-offer:only-child { max-width: 400px; }
+.results .scan-offer[hidden] { display: none; }
+.scan-offer .card-title { white-space: normal; }
+#results .scan-offer .avatar svg { fill: none; }
+.scan-offer .scan-comparison { display: grid; gap: 16px; margin: 16px 0 34px; font-size: .875rem; }
 .scan-comparison > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-weight: 650; }
 .scan-comparison > div::after {
   content: ""; width: 100%; height: 6px; border-radius: 6px; background: var(--brand-grad);
 }
 .scan-comparison > div:first-child { color: var(--text-dim); font-weight: 500; }
 .scan-comparison > div:first-child::after {
-  background: linear-gradient(to right, var(--text-mute) 20%, var(--border) 20%);
+  background: linear-gradient(to right, var(--text-mute) var(--scan-share), var(--border) var(--scan-share));
 }
-.guest-standard-card .card-open { cursor: pointer; border: 0; width: 100%; margin-top: 0; }
-.guest-standard-card .card-open:hover { filter: brightness(1.08); }
-.guest-standard-card .card-open:disabled { cursor: wait; opacity: .75; }
-.standard-benefit {
+.scan-offer .card-open { cursor: pointer; border: 0; width: 100%; margin-top: 0; text-decoration: none; }
+.scan-offer .card-open:hover { filter: brightness(1.08); }
+.scan-offer .card-open:disabled { cursor: wait; opacity: .75; }
+.scan-benefit {
   display: flex; flex-direction: column; justify-content: center; flex: 1;
   margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
 }
-.standard-benefit strong { display: flex; align-items: center; gap: 8px; font-size: .88rem; }
-.standard-benefit svg { flex: none; }
-.standard-benefit .hint { margin: 8px 0 0; line-height: 1.55; }
+.scan-benefit strong { display: flex; align-items: center; gap: 8px; font-size: .88rem; }
+.scan-benefit svg { flex: none; }
+.scan-benefit .hint { margin: 8px 0 0; line-height: 1.55; }
+.scan-benefit .offer-terms { display: block; margin-top: 8px; font-size: .8rem; color: var(--text-mute); }
 
 /* "Is this you?" */
 .match-choice { margin-top: 14px; font-size: .84rem; }
@@ -135,5 +142,5 @@ a.card-open:focus-visible { border-radius: 12px; }
   .match-choice { display: none; }
   .card-open { display: none; }
   .results .profile-card { display: block; }
-  .results .guest-standard-card { display: none !important; }
+  .results .scan-offer { display: none !important; }
 }

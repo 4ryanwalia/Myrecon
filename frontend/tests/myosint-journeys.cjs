@@ -84,7 +84,8 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
         if(outcome==='limit')return route.fulfill({status:429,json:{code:'guest_limit',error:'Daily limit reached'}});
         if(loc==='/api/username/stream')return route.fulfill(stream(outcome==='empty'
           ? {...result,summary:{total:0,profiles:0,checked:4},results:{profiles:[],mentions:[],documents:[]},platform_checks:[]}
-          : {...result,partial:outcome==='partial'}));
+          : {...result,query:body,partial:outcome==='partial',
+             ...(body.scope==='standard'?{}:{coverage:{total:body.scope==='extended'?3100:561,found:1}})}));
         if(loc==='/api/investigate/stream')return route.fulfill(stream({mode:'handle',subject:'sam_lens',status:'ok',
           source_checks:[],accounts:[],notes:[],partial:true}));
         if(loc==='/api/email')return json({query:{email:'sam@example.org'},breaches:{status:'ok',breached:false},
@@ -224,6 +225,17 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     await q('#results .ms-report-note').waitFor();
     assert.equal(calls.length,count+1);
     assert.equal(calls.at(-1).body.scope,'full');
+    const offer=q('.card-grid > .extended-offer-card:last-child');
+    await offer.waitFor();
+    assert.equal(await offer.locator('a').getAttribute('href'),'/pricing#plans');
+    assert.equal(await offer.locator('.avatar svg').evaluate(svg=>getComputedStyle(svg).fill), 'none');
+    // The account map is a desktop-only view.
+    await p.setViewportSize({width:1280,height:900});
+    await q('[data-view=map]').click();
+    assert.equal(await offer.isVisible(),false);
+    await q('[data-view=cards]').click();
+    assert.equal(await offer.isVisible(),true);
+    await p.setViewportSize({width:390,height:844});
     await p.evaluate(()=>window.MyReconAccount.signOut());
     await q('#ms-free-signin').waitFor();
     await q('input[value=extended]').check();
@@ -270,6 +282,8 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
       outcome='partial';await enter('sam_lens');
       await q('#results .ms-report-note').waitFor();
       assert.equal(calls.at(-1).body.scope,'full');
+      assert.equal(await offer.locator('[data-gate=extended]').count(),1);
+      assert.equal(await offer.locator('a').count(),0);
       assert.match(await q('#results .ms-insight').innerText(),/2 of 4 logged checks remain uncertain/);
       assert.equal(await q('#results .summary-grid .stat .lbl').first().textContent(), 'Profile finding');
       assert(!await q('.error-box').count());
@@ -279,6 +293,12 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
       assert(await q('#results .ms-action-jump').count());
       await q('#results .ms-action-jump').click();
       assert(await q('.ms-action-group button:focus').count());
+      await q('#queryInput').fill('later_edit');
+      await offer.locator('[data-gate=extended]').click();
+      await q('#results .ms-report-note').waitFor();
+      assert.equal(calls.at(-1).body.scope,'extended');
+      assert.equal(calls.at(-1).body.username,'sam_lens');
+      assert.equal(await offer.count(),0);
       await tab('username');
     }
     console.log('PASS mocked SDK sign-in, session restoration, free and Pro access, trial/paid allowances, report actions');

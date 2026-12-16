@@ -206,7 +206,8 @@ const server = http.createServer((req, res) => {
         await page.screenshot({ path: path.resolve(root, `../artifacts/guest-${isSignedIn ? 'standard' : 'quick'}-live-${width}.png`), fullPage: true });
         pendingStream.complete();
         await page.getByText('Results for “live-fixture”', { exact: true }).waitFor();
-        assert.equal(await page.locator('.card-grid .card:not(.guest-standard-card)').count(), isSignedIn ? 7 : GUEST_CARDS);
+        assert.equal(await page.locator('.card-grid .card:not(.scan-offer)').count(), isSignedIn ? 7 : GUEST_CARDS);
+        assert.equal(await page.locator('.card-grid .extended-offer-card:last-child').count(), isSignedIn ? 1 : 0);
         assert.equal(await page.locator('.card-grid .guest-standard-card:last-child').count(), isSignedIn ? 0 : 1);
         if (!isSignedIn) {
           assert.doesNotMatch(await page.locator('#results').innerHTML(), /sixth\.example|seventh\.example/);
