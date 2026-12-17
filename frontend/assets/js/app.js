@@ -423,6 +423,15 @@
     }
   }
 
+  // The cheapest way in, worded the same wherever it is offered.
+  const PASS_FROM = "Or pay once from US$1.99 (₹149 in India) for 7 days. No renewal.";
+  const proGateLabel = (acct) => acct.payment_overdue ? "Pay once and continue"
+    : acct.trial_eligible === false ? "See Pro plans" : "Try Pro free for 3 days";
+  function proGateCopy(acct, lead) {
+    if (acct.payment_overdue) return `${lead} Your subscription payment was not collected, so Pro is paused. You can pay once to get back in, from US$1.99 (₹149 in India) for 7 days.`.trim();
+    return `${lead} ${acct.trial_eligible === false ? "" : "Subscribe with 3 days free; it then renews automatically, so cancel before the trial ends to avoid the first charge. "}${PASS_FROM}`;
+  }
+
   // What to show when the server refuses a scan for a reason the visitor can
   // fix. Each one says what happened and offers the one action that helps.
   function setGate(err) {
@@ -441,8 +450,8 @@
         break;
       case "standard_daily_limit":
         title = "You have used today's 5 standard scans";
-        body = "Your free allowance resets at midnight UTC. Want to keep exploring? Try Pro free for 3 days with unlimited Standard scans, Extended scans and Deep Search. Then your selected plan renews automatically; cancel before the trial ends to avoid the first charge.";
-        action = `<a class="btn btn-primary" href="/pricing" data-trial-offer="gate_standard_limit">Try Pro free for 3 days</a>`;
+        body = proGateCopy(acct, "Your free allowance resets at midnight UTC. Pro has no daily limit and adds Extended scans and Deep Search.");
+        action = `<a class="btn btn-primary" href="/pricing#plans" data-trial-offer="gate_standard_limit">${proGateLabel(acct)}</a>`;
         offer = "gate_standard_limit";
         break;
       case "sign_in_required":
@@ -456,9 +465,9 @@
           + `<button type="button" class="btn btn-ghost" data-gate="standard">Run a Quick scan</button>`;
         break;
       case "upgrade_required": {
-        title = "Extended scans are part of Pro";
-        body = "Pro includes unlimited Extended scans across 3,000+ platforms. Subscribe with a 3-day free trial and cancel before it ends to avoid the first charge, or pay once for a pass that never renews.";
-        action = `<a class="btn btn-primary" href="/pricing" data-trial-offer="gate_extended">Try Pro free for 3 days</a>
+        title = acct.payment_overdue ? "Your last payment did not go through" : "Extended scans are part of Pro";
+        body = proGateCopy(acct, `Pro includes unlimited Extended scans across ${EXTENDED_LABEL} platforms.`);
+        action = `<a class="btn btn-primary" href="/pricing#plans" data-trial-offer="gate_extended">${proGateLabel(acct)}</a>
           <button type="button" class="btn btn-ghost" data-gate="full">Run a free standard scan</button>`;
         offer = "gate_extended";
         break;
@@ -470,9 +479,10 @@
     if (offer && $("#ms-ideas")) {
       const eligible = (acct.trial_eligible ?? window.MyReconAccount?.state?.().account?.trial_eligible) !== false;
       body = (offer === "gate_standard_limit" ? "Your free allowance resets at midnight UTC. " : "") +
-        (eligible ? "New subscribers can try Pro for 3 days, with unlimited scans. Payment authorization is required. Cancel before renewal to avoid the first subscription charge. One-time passes are also available."
-          : "Review Pro pricing and your remaining allowance. A new subscription renews automatically until cancelled; a one-time pass does not renew.");
-      action = action.replace("Try Pro free for 3 days", eligible ? "Review Pro and trial terms" : "Review Pro plans");
+        (acct.payment_overdue ? proGateCopy(acct, "")
+          : eligible ? `New subscribers can try Pro for 3 days, with unlimited scans. Payment authorization is required. Cancel before renewal to avoid the first subscription charge. ${PASS_FROM}`
+          : `A new subscription renews automatically until cancelled. ${PASS_FROM}`);
+      action = action.replace("Try Pro free for 3 days", "Review Pro and trial terms").replace("See Pro plans", "Review Pro plans");
     }
     resultsEl().innerHTML = `<div class="panel gate" role="alert">
       <h3>${esc(title)}</h3><p>${body}</p><div class="gate-actions">${action}</div></div>`;
@@ -680,7 +690,8 @@
     const quick = !data.coverage && !["full", "extended"].includes(data.query.scope);
     const offerStandard = quick && !preview && !loggedIn && window.MyReconAccount?.enabled;
     const extendedCard = !guest && !preview ? extendedOfferCard(data) : "";
-    let html = resultsHeader(`Results for “${data.query.username}”`, `${s.total || 0} ${preview ? "visible findings" : "findings"}`);
+    const extendedPreview = !guest && data.extended_preview || null;
+    let html = resultsHeader(`Results for “${data.query.username}”`, `${s.total || 0} ${preview || extendedPreview?.hidden ? "visible findings" : "findings"}`);
     html += window.MyReconPartial?.notice(data) || "";
     if (data.supplied_profile) html += `<p class="hint">User-supplied profile (not verification): ${esc(data.supplied_profile)}</p>`;
 
@@ -706,6 +717,7 @@
 
     if (!guest) html += exposuresPanel(data.exposures || []);
 
+    if (extendedPreview) html += extendedPreviewPanel(data);
     const empty = !allCards.length && !instagramLink;
     if (empty) {
       html += emptyState(data.partial ? "No confirmed findings from the completed checks. Some sources could not be checked." : "No public profiles were found for this username.");
@@ -746,7 +758,7 @@
 
     const platformChecks = guest ? [] : data.platform_checks || [];
     if (platformChecks.length) {
-      html += platformChecksPanel(platformChecks, s.checked || 0, data.query.username);
+      html += platformChecksPanel(platformChecks, extendedPreview ? 0 : s.checked || 0, data.query.username);
     } else if (!guest) {
       // Older saved reports predate the complete platform-check log. Keep their
       // original disclosures useful instead of rendering an empty new panel.
@@ -921,6 +933,8 @@
     if (unlimited || credits > 0) {
       rows.push(row("Extended scan", `${wider} ${unlimited ? "Unlimited with your plan." : `Uses 1 of your ${credits} Extended ${credits === 1 ? "scan" : "scans"}.`}`,
         gate("extended", "Run Extended scan")));
+    } else if (acct?.extended_preview_available) {
+      rows.push(row("Extended scan", `${wider} One free preview: ${PREVIEW_TERMS}`, gate("extended", "Run free preview")));
     } else if (enabled) rows.push(row("Extended scan", `${wider} Included with Pro.`, offer));
     const html = rows.join("");
     // The caller always inserts what this returns, so an offer is on the page.
@@ -931,6 +945,28 @@
       : "this was the 100-platform Quick scan."}${enabled ? "" : " Sign-in is temporarily unavailable. Your visible results remain above."}</p>`;
     return `<section class="panel gate slim ${guest ? "guest-preview-panel" : "go-further-panel"}" aria-labelledby="goFurther">
       ${lead}<h3 id="goFurther">${offerStandard ? "More search options" : "Want to find more?"}</h3><ul class="go-further">${html}</ul></section>`;
+  }
+
+  const PREVIEW_TERMS = "every Standard match, the best 3 extra matches, and how many more were found.";
+
+  // The one free Extended report. The server sent only a count for the rest,
+  // so this can state a number but never hints at which platforms they are.
+  function extendedPreviewPanel(data) {
+    const { shown = 0, hidden = 0, unconfirmed = 0 } = data.extended_preview;
+    const weak = unconfirmed ? ` ${unconfirmed} weak ${unconfirmed === 1 ? "match" : "matches"} we could not confirm ${unconfirmed === 1 ? "is" : "are"} not counted.` : "";
+    if (!hidden) {
+      return `<section class="panel gate slim extended-preview" aria-labelledby="extendedPreview"><h3 id="extendedPreview">Nothing is locked in this report</h3>
+        <p>${shown ? `Extended found ${shown} extra ${shown === 1 ? "match" : "matches"} and you can see ${shown === 1 ? "it" : "them all"} below.`
+          : "Extended found no extra matches beyond the Standard platforms for this username."}${weak} This was your free Extended preview.</p></section>`;
+    }
+    const acct = window.MyReconAccount?.state?.().account || {};
+    const trial = acct.trial_eligible !== false;
+    window.MyReconAnalytics?.trialOfferView?.("extended_preview", true, acct.trial_eligible);
+    return `<section class="panel gate extended-preview" aria-labelledby="extendedPreview">
+      <h3 id="extendedPreview">${hidden} more ${hidden === 1 ? "match is" : "matches are"} locked</h3>
+      <p>Extended found ${shown + hidden} matches outside the Standard platforms. You can see ${shown} below.${weak} A shared username is a lead, not proof of the same person.</p>
+      <div class="gate-actions"><a class="btn btn-primary" href="/pricing#plans" data-trial-offer="extended_preview">Unlock Extended from US$1.99</a></div>
+      <p class="hint" style="margin-top:12px">US$1.99 (₹149 in India) for 7 days, paid once, no renewal.${trial ? " New subscribers can start with 3 days free instead." : ""} We do not store your results, so run the scan again after you unlock Pro.</p></section>`;
   }
 
   // The API calls Standard "full". Older reports may only carry a coverage total.
@@ -949,19 +985,20 @@
     if (paid && !unlimited && left <= 0) return "";
     const included = unlimited || left > 0;
     const trial = acct.trial_eligible === true;
+    const free = !included && acct.extended_preview_available === true;
     const size = known ? total.toLocaleString("en-US") : FULL_LABEL;
     return scanOfferCard({
       username: query.username, kind: "extended-offer-card", mark: "compass",
       title: known && !partial && !coverage.unchecked ? `${size} sites not enough?` : "Still looking?",
       from: { label: "Standard", size }, to: { label: "Extended", size: EXTENDED_LABEL },
       percent: Math.min(100, 100 * (known ? total : parseInt(FULL_LABEL, 10)) / EXTENDED_SIZE),
-      action: included
-        ? `<button type="button" class="card-open" data-gate="extended">Run Extended scan</button>`
+      action: included || free
+        ? `<button type="button" class="card-open" data-gate="extended">${free ? "Run one Extended scan free" : "Run Extended scan"}</button>`
         : `<a class="card-open" href="/pricing#plans" data-trial-offer="extended_nudge">${trial ? "Try Pro free for 3 days" : "See Pro plans"}</a>`,
       symbol: "search",
       benefit: included ? (unlimited ? "Unlimited with your plan" : `Uses 1 of your ${left} Extended ${left === 1 ? "scan" : "scans"}`)
-        : "Unlimited Extended scans",
-      detail: "Explore niche forums. Review profile details and any public emails found."
+        : free ? "One free preview, no card needed" : "Unlimited Extended scans",
+      detail: free ? `Checks ${EXTENDED_LABEL} platforms for this username in about 5 minutes. You see ${PREVIEW_TERMS}` : "Explore niche forums. Review profile details and any public emails found."
         + (included ? " Takes about 5 minutes." : trial
           ? '<span class="offer-terms">Payment authorization required. Renews automatically until cancelled.</span>' : ""),
     });
@@ -2408,8 +2445,8 @@
       return;
     }
     if (scope === "extended" && (!st || !st.user)) {
-      note.textContent = $("#ms-ideas") ? "Extended is unlimited with Pro. The 3-day trial requires payment authorization; one-time passes are paid upfront."
-        : `Checks ${EXTENDED_LABEL} platforms in about 5 minutes. Sign in and try Pro free for 3 days.`;
+      note.textContent = $("#ms-ideas") ? "Sign in for one free Extended preview. Pro makes it unlimited; the 3-day trial requires payment authorization."
+        : `Checks ${EXTENDED_LABEL} platforms in about 5 minutes. Sign in for one free preview.`;
       return;
     }
     if (!st || !st.user) {
@@ -2426,6 +2463,7 @@
             ? `${acct.extended_legacy_scans_left} from a previous pass expire ${new Date(acct.extended_legacy_until).toLocaleDateString()}. ` : "")
           + (acct.extended_pack_scans_left > 0
             ? `${acct.extended_pack_scans_left} previously purchased credits never expire.` : "")
+        : acct?.extended_preview_available ? `One free preview: ${PREVIEW_TERMS}`
         : "Unlimited Extended scans are included with Pro.");
       return;
     }
@@ -2443,9 +2481,11 @@
   let liveVisible = 0; // live cards drawn in full
 
   function lockedProfileCard(live = false) {
+    const member = signedIn(); // only during a free Extended preview
     return `<div class="card card-locked" aria-label="Locked result card">
       <div class="locked-card-shape" aria-hidden="true"><div class="card-head"><div class="avatar"></div><div class="locked-lines"><i></i><i></i></div></div><div class="locked-lines"><i></i><i></i><i></i></div></div>
-      <div class="locked-card-overlay">${icon("lock", 20)}<strong>Guest preview</strong><span class="hint">Only ${GUEST_FULL_CARDS} cards are shown</span>${live
+      <div class="locked-card-overlay">${icon("lock", 20)}<strong>${member ? "Extended preview" : "Guest preview"}</strong><span class="hint">${member ? "Found outside the Standard platforms" : `Only ${GUEST_FULL_CARDS} cards are shown`}</span>${member
+        ? `<span class="hint">The best 3 open when the scan ends</span>` : live
         ? `<span class="hint">Sign in to see all</span>`
         : `<button type="button" class="btn btn-ghost btn-sm" data-gate="signin-full">Sign in to see all</button>`}</div>
     </div>`;

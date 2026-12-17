@@ -600,3 +600,100 @@ def test_subscription_is_refused_while_a_pass_is_active(monkeypatch):
     monkeypatch.setattr(paypal, "_call", lambda *a, **k: pytest.fail("must not contact PayPal"))
     with pytest.raises(ValueError, match="one-time Pro pass"):
         sub.checkout(UID, "monthly")
+
+
+# ── A declined first charge must not trap the customer ─────────────
+# PayPal keeps such a subscription ACTIVE while it retries for days, so the
+# account has no access and, before 2026-12-18, could not buy Pro either way.
+
+def declined(monkeypatch, calls=None, until_days=-2):
+    """A finished trial whose first charge PayPal could not collect."""
+    seed()
+    store.store.transaction(sub._user(UID), lambda cur: {**cur, "basic_trial_used": SID, "subscription": {
+        **cur["subscription"], "status": "active", "period": "trial", "until": (NOW + until_days * 86400) * 1000}})
+
+    def call(method, path, **kwargs):
+        if calls is not None:
+            calls.append((method, path))
+        if method == "GET" and "/billing/subscriptions/" in path:
+            return {**remote(), "start_time": iso(NOW - 5 * 86400)}
+        if method == "POST" and path.endswith("/cancel"):
+            return {}
+        if method == "POST" and path == "/v2/checkout/orders":
+            return {"id": "5O190127TN364715T", "links": [{"rel": "payer-action",
+                    "href": "https://www.sandbox.paypal.com/checkoutnow?token=5O190127TN364715T"}]}
+        pytest.fail(f"unexpected {method} {path}")
+    monkeypatch.setattr(paypal, "_call", call)
+
+
+def buy_pass(**extra):
+    return app_module.app.test_client().post(
+        "/api/billing/pass", json={"plan": "pass_month", "provider": "paypal", **extra})
+
+
+def test_declined_customer_is_marked_overdue_and_can_buy_a_pass(monkeypatch):
+    calls = []
+    declined(monkeypatch, calls)
+    assert sub.current(UID)["overdue"] is True and sub.current(UID)["active"] is False
+    response = buy_pass(replace_overdue=True)
+    assert response.status_code == 200, response.get_json()
+    # The unpaid subscription is closed before the order exists, so PayPal's
+    # next retry can never charge this person on top of the pass.
+    posts = [path for method, path in calls if method == "POST"]
+    assert posts == [f"/v1/billing/subscriptions/{SID}/cancel", "/v2/checkout/orders"]
+    assert store.store.get(sub._user(UID))["subscription"]["status"] == "cancelled"
+
+
+def test_overdue_subscription_is_never_closed_without_the_customers_word(monkeypatch):
+    calls = []
+    declined(monkeypatch, calls)
+    response = buy_pass()
+    assert response.status_code == 422 and "did not go through" in response.get_json()["error"]
+    assert not [c for c in calls if c[0] == "POST"]
+
+
+def test_running_subscription_is_not_overdue_and_still_blocks_a_pass(monkeypatch):
+    calls = []
+    declined(monkeypatch, calls, until_days=2)
+    monkeypatch.setattr(sub, "current", lambda uid: sub.public(store.store.get(sub._user(uid))))
+    assert sub.current(UID)["overdue"] is False
+    response = buy_pass(replace_overdue=True)
+    assert response.status_code == 422 and "renews automatically" in response.get_json()["error"]
+    assert not calls
+
+
+def test_charge_that_succeeds_at_the_last_moment_keeps_the_subscription(monkeypatch):
+    """The stored record says overdue, but PayPal has just been paid."""
+    declined(monkeypatch)
+    calls = []
+    monkeypatch.setattr(paypal, "_call", lambda method, path, **k: calls.append(method) or remote(paid=True))
+    response = buy_pass(replace_overdue=True)
+    assert response.status_code == 422 and calls == ["GET"]
+    assert plans.get_account(UID)["standard_scans_unlimited"]
+
+
+def test_failed_cancellation_creates_no_order(monkeypatch):
+    declined(monkeypatch)
+    inner = paypal._call
+
+    def call(method, path, **kwargs):
+        if path.endswith("/cancel"):
+            raise paypal.PayPalError("down")
+        assert path != "/v2/checkout/orders", "must not take money while the old charge can still succeed"
+        return inner(method, path, **kwargs)
+    monkeypatch.setattr(paypal, "_call", call)
+    assert buy_pass(replace_overdue=True).status_code == 502
+
+
+def test_a_charge_still_being_collected_is_not_called_declined(monkeypatch):
+    """PayPal charges up to ~14 hours after the period ends."""
+    assert not plans.overdue({"id": SID, "period": "trial", "status": "active", "until": (NOW - 20 * 3600) * 1000})
+    assert plans.overdue({"id": SID, "period": "trial", "status": "active", "until": (NOW - 25 * 3600) * 1000})
+    # Razorpay calls a failed charge it is still retrying "pending", then "halted".
+    for status in ("pending", "halted"):
+        assert plans.overdue({"id": "sub_1", "provider": "razorpay", "period": "trial", "status": status,
+                              "until": (NOW - 2 * 86400) * 1000})
+    assert not plans.overdue({"id": "sub_1", "provider": "razorpay", "status": "pending", "until": 0})
+    # Never approved, or already ended: there is no unpaid bill.
+    assert not plans.overdue({"id": SID, "status": "approval_pending", "until": 0})
+    assert not plans.overdue({"id": SID, "period": "trial", "status": "cancelled", "until": (NOW - 9 * 86400) * 1000})

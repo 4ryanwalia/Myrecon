@@ -31,9 +31,17 @@ from modules.sweep import TOTAL as FULL_PLATFORMS  # noqa: E402
 from modules.sweep import EXTENDED_TOTAL as EXTENDED_PLATFORMS  # noqa: E402
 GUEST_SCANS_PER_DAY = config.GUEST_SCANS_PER_DAY
 FREE_STANDARD_SCANS_PER_DAY = 5
+# One look at Extended for a free account that has never had Pro: a real scan
+# of its own search, with most Extended-only finds locked (app._extended_preview).
+PREVIEW_SOURCE = "extended_preview"
+# PayPal collects a due payment up to about 14 hours after the period ends
+# (measured on first charges, Dec 2026). Only after a full day is it overdue.
+OVERDUE_GRACE_MS = 86_400_000
 # One payment, full access until the end date, no renewal and no trial.
 # Prices are in minor units, per provider.
 PASSES = {
+    "pass_week": {"id": "pass_week", "label": "Pro 7-day pass", "days": 7,
+                  "paypal": 199, "razorpay": 14900},
     "pass_month": {"id": "pass_month", "label": "Pro 30-day pass", "days": 30,
                    "paypal": 399, "razorpay": 39900},
     "pass_year": {"id": "pass_year", "label": "Pro 1-year pass", "days": 365,
@@ -96,6 +104,25 @@ def _standard_reset(now_ms: int) -> int:
     return int(tomorrow.timestamp() * 1000)
 
 
+def overdue(sub, now_ms=None) -> bool:
+    """Approved, but the payment due was not collected, so there is no access.
+
+    PayPal keeps such a subscription ACTIVE and retries for days; its API does
+    not report the decline until the last retry. The clock is the evidence: the
+    period ended over a day ago and no payment has extended it since.
+    """
+    now = now_ms if now_ms is not None else _now_ms()
+    until = (sub or {}).get("until", 0)
+    return (bool(until and sub.get("id") and sub.get("period"))
+            and sub.get("status") in ("active", "pending", "suspended", "halted")
+            and until < now - OVERDUE_GRACE_MS)
+
+
+def _preview_available(record) -> bool:
+    had_pro = any(record.get(key) for key in ("basic_trial_used", "pass", "pro", "extended"))
+    return not had_pro and not record.get("extended_preview_used")
+
+
 def entitlements(record, now_ms=None) -> dict:
     """What this account can do right now. Pure: no I/O."""
     now = now_ms if now_ms is not None else _now_ms()
@@ -145,6 +172,8 @@ def entitlements(record, now_ms=None) -> dict:
         "extended_legacy_until": pro.get("until") if legacy_left else None,
         # Lets result pages offer the free trial only to accounts that still have it.
         "trial_eligible": not bool(record.get("basic_trial_used")),
+        "extended_preview_available": _preview_available(record),
+        "payment_overdue": not unlimited and overdue(sub, now),
     }
 
 
@@ -258,7 +287,8 @@ def consume_standard_scan(uid: str, job_id=None):
 
 def consume_extended_scan(uid: str, job_id=None):
     """Nothing for an active subscription or pass. Otherwise spend expiring
-    legacy scans first, then a non-expiring pack credit."""
+    legacy scans first, then a non-expiring pack credit, then the one preview
+    a free account gets (PREVIEW_SOURCE: the caller must lock the report)."""
     denied = {}
     spent = {}
 
@@ -274,9 +304,12 @@ def consume_extended_scan(uid: str, job_id=None):
             _record_job(cur, job_id, None)
             return cur
         if ent["extended_scans_left"] <= 0:
-            denied["ent"] = ent
-            raise Abort()
-        if ent["extended_legacy_scans_left"] > 0:
+            if not ent["extended_preview_available"]:
+                denied["ent"] = ent
+                raise Abort()
+            cur["extended_preview_used"] = _now_ms()
+            spent["source"] = PREVIEW_SOURCE
+        elif ent["extended_legacy_scans_left"] > 0:
             cur["pro"]["extended_left"] = ent["extended_legacy_scans_left"] - 1
             spent["source"] = "extended"
         else:
@@ -314,6 +347,8 @@ def refund_full_scan(uid: str, source: str, job_id=None) -> None:
             sub = cur.get("subscription") or {}
             if source == "subscription:" + sub.get("id", "") + ":" + sub.get("period", ""):
                 sub["scans_left"] = int(sub.get("scans_left", 0)) + 1
+        elif source == PREVIEW_SOURCE:
+            cur.pop("extended_preview_used", None)
         elif source == "extended_pack":
             pack = cur.setdefault("extended", {})
             pack["scans_left"] = int(pack.get("scans_left", 0)) + 1

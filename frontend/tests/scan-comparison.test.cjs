@@ -5,6 +5,7 @@ const report=(checks,extra={})=>({tool:'username',query:'sam',data:{query:{usern
 test('snapshots reject locked reports and do not retain arbitrary report fields',()=>{
   assert.equal(normalize(report([],{guest_access:{}})),null);
   assert.equal(normalize(report([],{guest_preview:{requires_sign_in:true}})),null);
+  assert.equal(normalize(report([],{extended_preview:{hidden:2}})),null);
   const row=normalize(report([{platform:'Test',verdict:'found',url:'javascript:alert(1)',reason:'source evidence'}],{secret:'not stored'}));
   assert.equal(row.rows[0].url,'');assert(!JSON.stringify(row).includes('not stored'));
 });

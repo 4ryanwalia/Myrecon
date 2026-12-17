@@ -102,7 +102,7 @@ def _owner(api):
 
 def _visible(api, job, data):
     if job.get("uid"):
-        return data
+        return api._extended_preview(data) if job.get("charged") == plans.PREVIEW_SOURCE else data
     limit = api.GUEST_VISIBLE_CARDS
     # Reconstruct the same arrival-order visible cards for streams and job
     # polls, with the same slot rule as api._guest_quick_event.
@@ -176,8 +176,8 @@ def _handle(api, body, streaming):
                else api._cache_key("username", username, deep))
         cached = api._cache.get(key) if config.CACHE_ENABLED else None
         if cached is not None:
-            cached_uid, _ = api._admit_scan(scope, True)
-            shown = api._standard_response("username", cached, cached_uid)
+            cached_uid, charged = api._admit_scan(scope, True)
+            shown = api._standard_response("username", cached, cached_uid, charged)
             history_id = api._remember(cached_uid, cached)
             if streaming:
                 response = Response(json.dumps({"type": "complete", "data": shown,
@@ -226,7 +226,7 @@ def _handle(api, body, streaming):
 def events(api, job_id):
     yield json.dumps({"type": "job", "job_id": job_id, "resumable": True}) + "\n"
     seen = set()
-    guest_seen, guest_visible = set(), []
+    guest_seen, guest_visible, preview_locked = set(), [], set()
     while True:
         job = jobs.get(job_id)
         if not job:
@@ -266,6 +266,8 @@ def events(api, job_id):
                     if not job.get("uid"):
                         event = api._guest_quick_event(event, guest_seen, guest_visible,
                                                        api.GUEST_VISIBLE_CARDS)
+                    elif job.get("charged") == plans.PREVIEW_SOURCE:
+                        event = api._extended_preview_event(event, preview_locked)
                     if event is not None:
                         yield json.dumps(event) + "\n"
         time.sleep(3)

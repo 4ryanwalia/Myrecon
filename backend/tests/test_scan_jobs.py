@@ -393,6 +393,37 @@ def test_guest_stream_and_result_do_not_leak_locked_platforms(setup, monkeypatch
     assert result["guest_preview"]["visible_cards"] == 0
 
 
+@pytest.mark.parametrize("reader", ["poll", "stream"])
+@pytest.mark.parametrize("charged,locked", [(plans.PREVIEW_SOURCE, True), (None, False)])
+def test_free_extended_preview_locks_the_durable_stream_and_poll(setup, monkeypatch, charged, locked, reader):
+    """Production path: the poll, and the live and final stream, hide the same finds."""
+    monkeypatch.setattr(api, "_standard_platform_names", lambda: frozenset({"GitHub"}))
+    monkeypatch.setattr(api, "EXTENDED_PREVIEW_CARDS", 1)
+    monkeypatch.setattr(api, "_signed_in_user", lambda: {"sub": "u"})
+    jobs.reserve("a" * 32, "fixture", "extended", False, scan_job_api._owner(api)[0], "u")
+    jobs.admit("a" * 32, charged)
+    # The real fingerprint is cached for the process, so ask for the one in use.
+    remote = jobs.claim("colab:worker", {"extended": jobs.engine_fingerprint("extended", False)})
+    rows = [hit(), hit("Reddit"), hit("SecretForum")]
+    monkeypatch.setattr(jobs, "chunk", lambda *a: rows)  # what the workers saved so far
+    jobs.checkpoint(remote["id"], remote["token"], 0, [hit(), hit("Reddit")])
+    live = scan_job_api.events(api, remote["id"])
+    text = "".join(next(live) for _ in range(5))  # job, progress, three finds
+    live.close()
+    jobs.raw_done(remote["id"], remote["token"])
+    finalizer = jobs.claim("render")
+    jobs.finish(remote["id"], finalizer["token"], {
+        "status": "ok", "query": {"username": "fixture", "scope": "extended"}, "errors": [],
+        "results": {"profiles": rows, "documents": [], "mentions": []}, "summary": {"profiles": 3, "total": 3},
+        "identity_clusters": [], "platform_checks": rows, "unverified": [], "rejected": []})
+    # Reading a finished report deletes it, so each reader gets its own job.
+    body = setup[1].get(f"/api/username/jobs/{remote['id']}" + ("/stream" if reader == "stream" else "")).get_data(as_text=True)
+    assert ('"found_locked"' in text) is locked and ("SecretForum" in text) is not locked
+    assert ("SecretForum" in body) is not locked
+    assert ('"extended_preview"' in body) is locked
+    assert "GitHub" in body
+
+
 def test_render_fallback_skips_completed_checkpoints(setup, monkeypatch):
     queued()
     remote = jobs.claim("colab:worker", versions())

@@ -60,12 +60,13 @@ def paypal_fake(monkeypatch, status="COMPLETED", amount=None):
 def test_offer_is_public_with_both_providers():
     passes = client().get("/api/plans").get_json()["passes"]
     assert [(p["id"], p["provider"], p["currency"], p["amount"], p["days"]) for p in passes] == [
+        ("pass_week", "paypal", "USD", 199, 7),
         ("pass_month", "paypal", "USD", 399, 30), ("pass_year", "paypal", "USD", 2299, 365),
-        ("pass_month", "razorpay", "INR", 39900, 30), ("pass_year", "razorpay", "INR", 229900, 365)]
+        ("pass_week", "razorpay", "INR", 14900, 7), ("pass_month", "razorpay", "INR", 39900, 30), ("pass_year", "razorpay", "INR", 229900, 365)]
     assert all(p["enabled"] for p in passes)
 
 
-@pytest.mark.parametrize("plan_id,price,days", [("pass_month", "3.99", 30), ("pass_year", "22.99", 365)])
+@pytest.mark.parametrize("plan_id,price,days", [("pass_week", "1.99", 7), ("pass_month", "3.99", 30), ("pass_year", "22.99", 365)])
 def test_paypal_pass_asks_for_the_card_page_and_grants_the_paid_days(monkeypatch, plan_id, price, days):
     state = paypal_fake(monkeypatch, status="APPROVED")
     started = client().post("/api/billing/pass", json={"plan": plan_id, "provider": "paypal"},

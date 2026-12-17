@@ -57,8 +57,11 @@ test("extended balances show permanent pack credits and legacy expiry separately
   await legacy.api.refreshScopeNote(false);
   assert.match(legacy.note.textContent, /2 from a previous pass expire/);
   pack.api.setGate({ code: "upgrade_required", scope: "extended", account: {} });
-  assert.match(pack.results.innerHTML, /unlimited Extended scans.*3-day free trial.*pass that never renews/);
+  assert.match(pack.results.innerHTML, /unlimited Extended scans.*3 days free; it then renews automatically.*pay once from US\$1\.99 \(₹149 in India\) for 7 days\. No renewal/);
   assert.match(pack.results.innerHTML, /Run a free standard scan/);
+  pack.api.setGate({ code: "upgrade_required", scope: "extended", account: { payment_overdue: true, trial_eligible: false } });
+  assert.match(pack.results.innerHTML, /last payment did not go through.*Pay once and continue/s);
+  assert.doesNotMatch(pack.results.innerHTML, /3 days/);
 });
 
 test("account summary shows free standard scans alongside extended pack balance", () => {
@@ -88,7 +91,7 @@ test("free daily limit is visible in scope notes and gives a paid upgrade action
   assert.match(free.note.textContent, /midnight UTC/);
   free.api.setGate({ code: "standard_daily_limit", account: {} });
   assert.match(free.results.innerHTML, /used today&#39;s 5 standard scans/);
-  assert.match(free.results.innerHTML, /Try Pro free for 3 days with unlimited Standard scans, Extended scans/);
+  assert.match(free.results.innerHTML, /Pro has no daily limit.*renews automatically.*Try Pro free for 3 days/);
   assert.match(free.results.innerHTML, /cancel before the trial ends/);
   assert.doesNotMatch(free.results.innerHTML, /data-gate="signin"/);
   const quick = app({ user: { uid: "u" }, account: { standard_scans_left: 2 } }, "standard");

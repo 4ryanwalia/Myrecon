@@ -26,6 +26,8 @@ async function open(t, { variant = false, query = '?region=intl', signedIn = tru
       window.MyReconAccount = { enabled: true, ready: Promise.resolve(), state: () => ({ user, account }),
         signIn: async () => { user = { uid: "fixture" }; }, authHeaders: async () => ({}), friendly: e => e.message, onChange() {},
         refreshAccount: async () => { account = await (await fetch('/fixture-account')).json(); } };
+      window.steps = [];
+      window.MyReconAnalytics = { passStep: (...step) => { window.steps.push(step); } };
       window.Razorpay = function (options) { window.options = options; this.on = () => {}; this.open = () => { window.opened = true; }; };
       </script><script src="/assets/js/subscriptions.js"></script></body>`);
   await page.route('**/*', async route => {
@@ -36,7 +38,7 @@ async function open(t, { variant = false, query = '?region=intl', signedIn = tru
     if (url.pathname === '/fixture-account') return route.fulfill({ json: { pass_until: state.passUntil } });
     if (url.pathname === '/api/plans') return route.fulfill({ json: {
       subscriptions: ['monthly', 'yearly', 'inr_monthly', 'inr_yearly'].map(id => ({ id, enabled: true })),
-      passes: ['paypal', 'razorpay'].flatMap(provider => ['pass_month', 'pass_year'].map(id => ({ id, provider, enabled: true }))) } });
+      passes: ['paypal', 'razorpay'].flatMap(provider => ['pass_week', 'pass_month', 'pass_year'].map(id => ({ id, provider, enabled: true }))) } });
     if (url.pathname === '/api/billing/subscriptions') return route.fulfill({ json: { subscription: state.subscription } });
     if (url.pathname === '/api/billing/pass') {
       const body = request.postDataJSON();
@@ -63,8 +65,10 @@ for (const variant of [false, true]) {
   test(`${variant ? 'MyOSINT' : 'MyRecon'} explains the pass, then opens PayPal for the chosen length`, async t => {
     const { page, state, get } = await open(t, { variant });
     await get('#buyPass:enabled').waitFor();
-    assert.equal(await get('#buyPass').innerText(), 'Pay once: US$3.99 for 30 days');
-    assert.match(await get('#passNote').innerText(), /no renewal.*card without a PayPal account where PayPal offers it/);
+    assert.equal(await get('#passLead').innerText(), 'Or pay once. No renewal.');
+    assert.equal(await get('#buyWeek').innerText(), '7 days for US$1.99');
+    assert.equal(await get('#buyPass').innerText(), '30 days for US$3.99');
+    assert.match(await get('#passNote').innerText(), /charged today.*card without a PayPal account where PayPal offers it/);
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('main *')].filter(n => n.getBoundingClientRect().right > innerWidth + 1 && n.checkVisibility()).map(n => n.id || n.className || n.tagName).slice(0, 5)), [], `${width} overflow`);
@@ -128,7 +132,44 @@ test('India pays the pass through Razorpay and the server verifies it', async t 
   await page.evaluate(() => options.handler({ razorpay_order_id: 'order_1', razorpay_payment_id: 'pay_1', razorpay_signature: 's' }));
   assert.equal(state.confirms[0][0], '/api/billing/verify');
   assert.equal(await get('#pricingHeading').innerText(), 'Your Pro pass');
+  assert.deepEqual(await page.evaluate(() => steps), [['review', 'inr_pass_month'], ['handoff', 'inr_pass_month'], ['confirmed', 'inr_pass_month']]);
 });
+
+for (const region of ['intl', 'in']) {
+  test(`the 7-day pass keeps its own price in every billing period (${region})`, async t => {
+    const { page, state, get } = await open(t, { query: '?region=' + region });
+    const price = region === 'in' ? '₹149' : 'US$1.99';
+    await get('#buyWeek:enabled').waitFor();
+    await get('[data-billing="yearly"]').click();
+    await get('#buyWeek').click();
+    assert.equal(await get('#passHeading').innerText(), 'Pro for 7 days');
+    assert.ok((await get('#passTerms').innerText()).includes(`One payment of ${price} today`));
+    assert.equal(await get('#payPass').innerText(), `Pay ${price}`);
+    await get('#payPass').click();
+    if (region === 'in') await page.waitForFunction(() => window.opened);
+    else await page.waitForURL(/www\.paypal\.com/);
+    assert.deepEqual(state.orders, [{ plan: 'pass_week', provider: region === 'in' ? 'razorpay' : 'paypal' }]);
+  });
+}
+
+for (const variant of [false, true]) {
+  test(`${variant ? 'MyOSINT' : 'MyRecon'} lets a customer whose charge failed pay once, saying the old subscription closes`, async t => {
+    const { page, state, get } = await open(t, { variant, subscription: { id: 'I-UNPAID', provider: 'paypal', plan: 'monthly', amount: 399,
+      status: 'active', active: false, overdue: true, period: 'trial', until: Date.now() - 2 * DAY, trial_eligible: false } });
+    await get('#pricingHeading').filter({ hasText: 'did not go through' }).waitFor();
+    assert.equal(await get('[data-subscribe]:visible').count(), 0, 'No second subscription beside an unpaid one');
+    assert.equal(await get('#passLead').innerText(), 'Pay once to get back in');
+    assert.match(await get('#subscriptionDetails').innerText(), /did not go through, so Pro is paused/);
+    assert.ok(await get('#cancelSubscription').isVisible());
+    assert.ok(!/free for 3 days|free trial/i.test(await get('[data-plan-card="basic"]').innerText()), 'The used trial is not offered again');
+    await get('#buyPass').click();
+    assert.match(await get('#passTerms').innerText(), /unpaid US\$3\.99\/month subscription is closed first/);
+    await get('#payPass').click();
+    await page.waitForURL(/www\.paypal\.com/);
+    assert.deepEqual(state.orders, [{ plan: 'pass_month', provider: 'paypal', replace_overdue: true }]);
+    assert.deepEqual(state.errors, []);
+  });
+}
 
 test('a renewing subscriber sees their own price and is not offered a second payment', async t => {
   const { get } = await open(t, { subscription: { id: 'I-OLD', provider: 'paypal', plan: 'yearly', amount: 1999, status: 'active',

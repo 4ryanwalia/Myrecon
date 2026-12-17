@@ -363,6 +363,8 @@ def test_refund_for_yesterday_cannot_increase_todays_allowance(monkeypatch):
 
 def test_extended_requires_paid_credits_and_standard_stays_free(client):
     t = _token()
+    # A free account gets one locked preview (tests/test_extended_preview.py), then Pro.
+    assert "extended_preview" in _scan(client, t, "extended").get_json()
     body = _scan(client, t, "extended").get_json()
     assert body["code"] == "upgrade_required" and body["scope"] == "extended"
     assert _scan(client, t, "full").status_code == 200
@@ -476,6 +478,7 @@ def test_extended_cache_is_disabled_and_each_new_scan_spends_credit(client, monk
     monkeypatch.setattr(config, "CACHE_ENABLED", True)
     app_module._cache.set(app_module._cache_key("username_extended", "octocat"), _full_result())
     t = _token()
+    assert "extended_preview" in _scan(client, t, "extended").get_json()
     assert _scan(client, t, "extended").status_code == 402
     plans.grant_pass("user-1", "extended", "order_pack")
     assert _scan(client, t, "extended").status_code == 200

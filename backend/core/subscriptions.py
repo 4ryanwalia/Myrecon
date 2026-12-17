@@ -15,7 +15,7 @@ from decimal import Decimal
 from urllib.parse import urlsplit
 
 import config
-from core import notifications, paypal, razorpay, store, trial_tracking
+from core import notifications, paypal, plans, razorpay, store, trial_tracking
 
 # New trials only. A trial already running keeps the length it was sold with
 # (stored on its checkout intent; intents from before this field are 3 days).
@@ -501,6 +501,24 @@ def sync(provider, sid, uid=None):
     return result
 
 
+def close_overdue(uid, confirmed):
+    """Cancel an unpaid subscription so its owner can buy a pass instead.
+
+    It runs before any order is created: otherwise a later retry could charge
+    the same person a second time. The provider is asked first, because the
+    missing payment may have arrived since we last looked.
+    """
+    sub = (store.store.get(_user(uid)) or {}).get("subscription") or {}
+    if not plans.overdue(sub):
+        return
+    if not confirmed:
+        raise ValueError("Your last subscription payment did not go through. Confirm that the unpaid "
+                         "subscription should be closed, then pay once instead.")
+    fresh = current(uid)
+    if fresh["overdue"]:
+        cancel(uid, fresh["id"])
+
+
 def public(record):
     sub = (record or {}).get("subscription") or {}
     if not sub:
@@ -509,6 +527,7 @@ def public(record):
     if sub.get("plan") in CATALOG:
         result["amount"] = amount_for(sub)  # older subscribers keep seeing the price they pay
     result["active"] = sub.get("until", 0) > time.time() * 1000
+    result["overdue"] = plans.overdue(sub)
     result["trial_eligible"] = not bool((record or {}).get("basic_trial_used"))
     return result
 

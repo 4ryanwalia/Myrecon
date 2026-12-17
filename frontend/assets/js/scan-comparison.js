@@ -4,7 +4,7 @@
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function safeUrl(raw) {try{const u=new URL(raw);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)return '';u.hash='';return u.href;}catch{return '';}}
   function normalize(report, savedAt=Date.now()) {
-    if(report.tool!=='username'||report.data?.guest_access||report.data?.guest_preview?.requires_sign_in||report.data?.guest_preview?.hidden_cards>0) return null;
+    if(report.tool!=='username'||report.data?.guest_access||report.data?.guest_preview?.requires_sign_in||report.data?.guest_preview?.hidden_cards>0||report.data?.extended_preview) return null;
     const d=report.data||{}, rows=new Map();
     for(const c of d.platform_checks||[]) {
       const key=String(c.platform||'').trim().toLowerCase();if(!key)continue;

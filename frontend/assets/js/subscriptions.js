@@ -4,7 +4,7 @@
   const A = window.MyReconAccount;
   const base = (window.MYRECON || {}).apiBase || "";
   const $ = (s) => document.querySelector(s);
-  let offers = [], passes = [], busy = false, subscription = null, userId = null, period = "monthly";
+  let offers = [], passes = [], busy = false, subscription = null, userId = null, period = "monthly", weekPass = false;
   let paypalClientId = "", sdkPromise, sdkClientId, card;
   const say = (s) => { $("#subscriptionStatus").textContent = s; if ($("#checkoutStatus")) $("#checkoutStatus").textContent = s; };
   const date = (ms) => new Date(ms).toLocaleString();
@@ -21,12 +21,14 @@
   // in INR through Razorpay. The yearly anchor is 12 monthly payments.
   const COPY = {
     intl: {
+      week: { pass: "US$1.99" },
       monthly: { price: "$3.99", period: "/ month", anchor: "", discount: "", summary: "US$3.99/month", zero: "$0",
         caption: "Or US$22.99/year (about US$1.92/month)", charge: "Pro continues at $3.99/mo.", pass: "US$3.99" },
       yearly: { price: "$22.99", period: "/ year", anchor: "$47.88", discount: "52% OFF", summary: "US$22.99/year", zero: "$0",
         caption: "About US$1.92/month · US$22.99 billed annually", charge: "Pro continues at $22.99/yr.", pass: "US$22.99" },
     },
     in: {
+      week: { pass: "₹149" },
       monthly: { price: "₹399", period: "/ month", anchor: "", discount: "", summary: "₹399/month", zero: "₹0",
         caption: "Or ₹2,299/year (about ₹192/month)", charge: "Pro continues at ₹399/mo.", pass: "₹399" },
       yearly: { price: "₹2,299", period: "/ year", anchor: "₹4,788", discount: "52% OFF", summary: "₹2,299/year", zero: "₹0",
@@ -82,7 +84,12 @@
     return !replaceable();
   }
 
+  // Approved earlier, but the payment due was never collected. Pro is off and
+  // the provider may still retry, so paying once closes this one first.
+  const overdue = () => Boolean(subscription?.overdue) && !passUntil();
+
   function conflictMessage() {
+    if (overdue()) return "Your last subscription payment did not go through. Close this and choose a one-time pass to get back in.";
     return `You already have ${subscription?.provider === "razorpay" ? "a Razorpay" : "a PayPal"} ${labelOf(subscription)} checkout or subscription. Manage it first, or resume that same plan. A second subscription has not been created.`;
   }
 
@@ -122,7 +129,7 @@
   function render() {
     const offer = offers.find((o) => o.id === selected());
     const active = Boolean(subscription?.active);
-    const trial = !active && !passUntil() && subscription?.trial_eligible !== false;
+    const trial = !active && !overdue() && !passUntil() && subscription?.trial_eligible !== false;
     $("#basicTerms").textContent = active ? "You already have Pro access. Check your next charge or cancellation status in Manage Pro." : trial
       ? `${TRIAL_DAYS} days free, then ${labels[selected()]} automatically until cancelled. Cancel before the first charge to pay no subscription fee. One trial per account. Your exact first charge date is shown by the payment provider.`
       : `${labels[selected()]} starting today, automatically renewing until cancelled. Your account has already used its free trial.`;
@@ -222,7 +229,7 @@
         + (isRazorpay(reviewedPlan) ? `Razorpay may require a refundable authorization. Up to ${schedule} charges per authorization.` : "PayPal requires payment authorization."));
       if (!busy && isRazorpay(reviewedPlan)) setText("#startBasic", "Continue to Razorpay");
     }
-    renderPass(copy);
+    renderPass();
     renderCard();
     $("#manageSubscription").hidden = !A?.state().user;
     $("#refreshSubscription").disabled = busy;
@@ -246,6 +253,7 @@
       + (subscription.active ? `Unlimited scans and Deep Search. Access until ${date(subscription.until)}. ` : "")
       + (subscription.status === "cancelled" ? "Automatic billing is cancelled."
         : subscription.status === "expired" && !subscription.active ? "This subscription has ended or its checkout was never completed. Nothing more will be charged. Choose a plan above to subscribe."
+        : overdue() ? `Your last payment did not go through, so Pro is paused. ${subscription.provider === "razorpay" ? "Razorpay" : "PayPal"} may try it again. Choose a one-time pass above and we close this subscription first, or cancel it here.`
         : subscription.active ? `Next charge: ${date(subscription.until)}. Cancel before then to stop renewal.`
         : replaceable() ? "Unfinished Razorpay checkout: never authorized, nothing charged. Resume it, or choose another plan above and it will be closed for you."
         : "Check status after completing checkout. If checkout was interrupted, contact support before starting another subscription.");
@@ -255,28 +263,40 @@
   // One payment, no trial and no renewal. PayPal can take a card without a
   // PayPal account here, which it does not do for subscriptions; it decides
   // that for each buyer, so the copy never promises it.
-  const passId = () => period === "yearly" ? "pass_year" : "pass_month";
-  const passLength = () => period === "yearly" ? "1 year" : "30 days";
+  const passId = (week = weekPass) => week ? "pass_week" : period === "yearly" ? "pass_year" : "pass_month";
+  const passLength = (week = weekPass) => week ? "7 days" : period === "yearly" ? "1 year" : "30 days";
+  const passPrice = (week = weekPass) => COPY[region()][week ? "week" : period].pass;
   const passUntil = () => {
     const until = A?.state().account?.pass_until || 0;
     return until > Date.now() ? until : 0;
   };
-  const renewing = () => ["active", "authenticated"].includes(subscription?.status);
+  const renewing = () => ["active", "authenticated"].includes(subscription?.status) && !overdue();
   const sayPass = (text) => { $("#passStatus").textContent = text; say(text); };
 
-  function renderPass(copy) {
-    const button = $("#buyPass");
-    if (!button) return;
+  function renderPass() {
+    if (!$("#buyPass")) return;
     const inIndia = region() === "in";
-    const until = passUntil();
-    const offer = passes.find((p) => p.id === passId() && p.provider === provider());
-    button.hidden = renewing() || !offer?.enabled;
-    $("#passNote").hidden = button.hidden;
-    button.disabled = busy || !regionReady || !A?.enabled;
-    button.textContent = until ? `Add ${passLength()} for ${copy.pass}` : `Pay once: ${copy.pass} for ${passLength()}`;
+    const until = passUntil(), unpaid = overdue();
+    [["#buyWeek", true], ["#buyPass", false]].forEach(([id, week]) => {
+      const button = $(id);
+      button.hidden = renewing() || !passes.some((p) => p.id === passId(week) && p.provider === provider() && p.enabled);
+      button.disabled = busy || !regionReady || !A?.enabled;
+      button.textContent = `${until ? "Add " : ""}${passLength(week)} for ${passPrice(week)}`;
+    });
+    $("#passLead").hidden = $("#passNote").hidden = $("#buyWeek").hidden && $("#buyPass").hidden;
+    $("#passLead").textContent = until ? "Add more time" : unpaid ? "Pay once to get back in" : "Or pay once. No renewal.";
     $("#passNote").textContent = until ? `Your pass is active until ${date(until)}. It does not renew.`
-      : inIndia ? "No subscription and no renewal. UPI, cards or netbanking."
-      : "No subscription and no renewal. Pay by card without a PayPal account where PayPal offers it.";
+      : inIndia ? "Unlimited Pro, charged today. UPI, cards or netbanking."
+      : "Unlimited Pro, charged today. Pay by card without a PayPal account where PayPal offers it.";
+    const trialNote = $(".provider-buttons .provider-note");
+    if (trialNote) trialNote.hidden = Boolean(until || unpaid);
+    if (unpaid) {
+      document.querySelectorAll("[data-subscribe]").forEach((b) => { b.hidden = true; });
+      $("#pricingHeading").textContent = "Your last payment did not go through";
+      $("#pricingIntroCopy").textContent = "Pro is paused. Pay once to get back in now. We close the unpaid subscription first, so it cannot charge you as well.";
+      $("#trialSummary").textContent = "Nothing renews after a one-time pass.";
+      $("#pricingReassurance").textContent = "You can also cancel the unpaid subscription in Manage Pro.";
+    }
     // A second, renewing payment on top of a paid pass would be charged twice.
     if (until) {
       document.querySelectorAll("[data-subscribe]").forEach((b) => { b.hidden = true; });
@@ -285,14 +305,15 @@
       $("#trialSummary").textContent = "You can subscribe after your pass ends.";
     }
     $("#passHeading").textContent = `Pro for ${passLength()}`;
-    $("#passTerms").textContent = `One payment of ${copy.pass} today. There is no free trial and nothing renews. `
-      + (until ? `${passLength()} will be added to your current pass.`
+    $("#passTerms").textContent = `One payment of ${passPrice()} today. There is no free trial and nothing renews. `
+      + (unpaid ? `Your unpaid ${labelOf(subscription)} subscription is closed first. Pro ends ${passLength()} after payment.`
+        : until ? `${passLength()} will be added to your current pass.`
         : subscription?.active ? `${passLength()} will be added after your current access ends on ${date(subscription.until)}.`
         : `Pro ends ${passLength()} after payment.`);
     $("#passCardNote").textContent = inIndia ? "Secure checkout with Razorpay."
       : "PayPal opens next. Choose the debit or credit card option to pay without an account. PayPal decides when that option is available.";
     $("#payPass").disabled = busy;
-    $("#payPass").textContent = busy ? "Please wait…" : A?.state().user ? `Pay ${copy.pass}` : "Sign in with Google";
+    $("#payPass").textContent = busy ? "Please wait…" : A?.state().user ? `Pay ${passPrice()}` : "Sign in with Google";
   }
 
   async function confirmPass(path, body) {
@@ -301,6 +322,9 @@
       if (attempt) await new Promise((resolve) => setTimeout(resolve, 2500));
       if ((await request(path, body)).applied) {
         await refresh();
+        const bought = readStore(PENDING_PASS_KEY);
+        writeStore(PENDING_PASS_KEY, null);
+        window.MyReconAnalytics?.passStep?.("confirmed", bought);
         sayPass(`Payment confirmed. Pro is active until ${date(passUntil())}. It does not renew.`);
         return;
       }
@@ -316,13 +340,20 @@
         sayPass("Finish signing in with Google, then review and pay.");
         await A.signIn("pricing");
         await refresh();
-        sayPass(renewing() ? "You already have a Pro subscription. Manage it below." : "Signed in. Review the price, then pay.");
+        sayPass(renewing() ? "You already have a Pro subscription. Manage it below."
+          : overdue() ? "Signed in. Your last subscription payment did not go through. Review the updated terms, then pay."
+          : "Signed in. Review the price, then pay.");
         return;
       }
       sayPass("Opening secure checkout…");
       const usingRazorpay = region() === "in";
       if (usingRazorpay) await loadRazorpay();
-      const order = await request("/api/billing/pass", { plan: passId(), provider: provider() });
+      const key = (usingRazorpay ? "inr_" : "") + passId();
+      // Sent only after the dialog has said the unpaid subscription is closed.
+      const order = await request("/api/billing/pass", { plan: passId(), provider: provider(),
+        ...(overdue() ? { replace_overdue: true } : {}) });
+      writeStore(PENDING_PASS_KEY, key);
+      window.MyReconAnalytics?.passStep?.("handoff", key);
       if (!usingRazorpay) {
         const url = new URL(order.url);
         if (url.protocol !== "https:" || !["www.paypal.com", "www.sandbox.paypal.com"].includes(url.hostname)
@@ -359,6 +390,7 @@
   }
 
   const PENDING_SUB_KEY = "mr_pending_sub_id";
+  const PENDING_PASS_KEY = "mr_pending_pass";
   const TRACKED_SUBS_KEY = "mr_tracked_sub_ids";
   const trackedSubsMemory = new Set();
   function readStore(key) { try { return localStorage.getItem(key); } catch { return null; } }
@@ -748,10 +780,13 @@
       render();
       $("#subscriptionDialog").showModal();
     });
-    $("#buyPass")?.addEventListener("click", () => {
+    [["#buyWeek", true], ["#buyPass", false]].forEach(([id, week]) => $(id)?.addEventListener("click", () => {
+      weekPass = week;
       $("#passStatus").textContent = "";
+      render();
       $("#passDialog").showModal();
-    });
+      window.MyReconAnalytics?.passStep?.("review", (region() === "in" ? "inr_" : "") + passId());
+    }));
     $("#payPass")?.addEventListener("click", buyPass);
     $("#closePass")?.addEventListener("click", () => $("#passDialog").close());
     $("#closeSubscription")?.addEventListener("click", () => $("#subscriptionDialog").close());

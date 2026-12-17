@@ -364,10 +364,10 @@ def _admit_scan(scope: str, cached: bool, job_id=None):
         return uid, None if account["standard_scans_unlimited"] else plans.consume_standard_scan(uid)
     if scope == "extended":
         # Unlimited with a subscription or pass. Older purchases spend credits,
-        # except on cached results.
-        if cached:
-            if not account["extended_scans_unlimited"] and account["extended_scans_left"] <= 0:
-                raise NoAllowance(account, "extended")
+        # except on cached results. A free account gets one locked preview:
+        # `charged` is then plans.PREVIEW_SOURCE and the report must go through
+        # _extended_preview before it leaves the server.
+        if cached and (account["extended_scans_unlimited"] or account["extended_scans_left"] > 0):
             return uid, None
         return uid, (plans.consume_extended_scan(uid, job_id=job_id) if job_id
                      else plans.consume_extended_scan(uid))
@@ -499,10 +499,78 @@ def _guest_quick_event(event: dict, seen: set, visible: list, limit=GUEST_VISIBL
     return event if kind == "heartbeat" else None
 
 
-def _standard_response(tool, data, user=None):
-    """Never mutate the full cached report when projecting it for a guest."""
-    if user:
+# Extended-only finds a free account's single preview shows in full.
+EXTENDED_PREVIEW_CARDS = 3
+
+
+def _standard_platform_names() -> frozenset:
+    from modules.sweep import CATALOGUE
+    return frozenset(platform["name"] for platform in CATALOGUE)
+
+
+def _extended_preview(data: dict) -> dict:
+    """One Extended report for a free account, with most new finds locked.
+
+    Everything on the Standard platforms stays open, because the same account
+    can scan those for free. Of the finds only Extended can make, the best
+    EXTENDED_PREVIEW_CARDS are shown and the rest leave as a number. The check
+    log and identity links are trimmed as well: they name every platform that
+    answered "found", which would give the locked ones away.
+    """
+    if not isinstance(data, dict) or data.get("status") == "error":
         return data
+    standard = _standard_platform_names()
+    groups = data.get("results") or {}
+    extra = [card for kind in ("profiles", "documents", "mentions") for card in groups.get(kind, [])
+             if card.get("platform") not in standard]
+    # A "low" find is a page we could not tell from a missing account. It is
+    # not something to sell, so it is reported apart and never counted as locked.
+    strong = sorted((card for card in extra if _guest_slot_eligible(card)), key=_confidence_rank)
+    shown = strong[:EXTENDED_PREVIEW_CARDS]
+    open_names = standard | {card.get("platform") for card in shown}
+    results = {kind: [card for card in groups.get(kind, [])
+                      if card.get("platform") in standard or any(card is item for item in shown)]
+               for kind in ("profiles", "documents", "mentions")}
+
+    def is_open(row):
+        return row.get("platform") in open_names
+
+    clusters = [cluster for cluster in data.get("identity_clusters") or []
+                if all(is_open(row) for row in cluster.get("platforms") or [])]
+    summary = {**(data.get("summary") or {}), **{kind: len(rows) for kind, rows in results.items()},
+               "total": sum(len(rows) for rows in results.values()), "clusters": len(clusters)}
+    return {**data, "results": results, "identity_clusters": clusters, "summary": summary,
+            **{key: [row for row in data.get(key) or [] if row.get("platform") in standard]
+               for key in ("platform_checks", "unverified", "rejected")},
+            "extended_preview": {"shown": len(shown), "hidden": len(strong) - len(shown),
+                                 "unconfirmed": len(extra) - len(strong)}}
+
+
+def _extended_preview_event(event: dict, locked: set):
+    """Live view of the same scan: Extended-only finds arrive only as a count."""
+    kind = event.get("type")
+    if kind == "complete":
+        return {**event, "data": _extended_preview(event.get("data"))}
+    if kind == "progress":  # the detail line can name a platform and its verdict
+        return {"type": "progress", "percent": event.get("percent", 0),
+                "phase": event.get("phase", "Checking platforms"), "detail": "Extended scan in progress…"}
+    if kind != "found":
+        return event
+    result = event.get("result") or {}
+    if result.get("platform") in _standard_platform_names():
+        return event
+    key = _card_key(result)
+    if not _guest_slot_eligible(result) or key in locked:
+        return None
+    locked.add(key)
+    return {"type": "found_locked", "count": len(locked)}
+
+
+def _standard_response(tool, data, user=None, charged=None):
+    """Never mutate the full cached report when projecting it for a guest."""
+    from core import plans
+    if user:
+        return _extended_preview(data) if charged == plans.PREVIEW_SOURCE else data
     if tool == "username":
         return _guest_quick_preview(data, limit=GUEST_VISIBLE_CARDS)
     return guest_reports.standard(tool, data)
@@ -640,7 +708,7 @@ def _register_routes(app: Flask) -> None:
             hit = _cache.get(key) if config.CACHE_ENABLED else None
             uid, charged = _admit_scan(scope, hit is not None)
             if hit is not None:
-                shown = _standard_response("username", hit, uid)
+                shown = _standard_response("username", hit, uid, charged)
                 return responses.ok({**shown, "history_id": _remember(uid, hit)})
             with _full_slots:
                 try:
@@ -650,7 +718,7 @@ def _register_routes(app: Flask) -> None:
                     raise
             if config.CACHE_ENABLED and not data.get("partial"):
                 _cache.set(key, data)
-            shown = _standard_response("username", data, uid)
+            shown = _standard_response("username", data, uid, charged)
             return responses.ok({**shown, "history_id": _remember(uid, data)})
         uid, charged = _admit_scan("standard", False)
         try:
@@ -690,9 +758,9 @@ def _register_routes(app: Flask) -> None:
 
         def generate():
             from core import plans
-            guest_seen, guest_visible = set(), []
+            guest_seen, guest_visible, preview_locked = set(), [], set()
             if cached_hit is not None:
-                shown = _standard_response("username", cached_hit, uid)
+                shown = _standard_response("username", cached_hit, uid, charged)
                 yield json.dumps({"type": "complete", "data": shown,
                                   "history_id": _remember(uid, cached_hit)}) + "\n"
                 return
@@ -719,6 +787,8 @@ def _register_routes(app: Flask) -> None:
                         event = {**event, "history_id": _remember(uid, data)}
                     if guest:
                         event = _guest_quick_event(event, guest_seen, guest_visible, limit)
+                    elif charged == plans.PREVIEW_SOURCE:
+                        event = _extended_preview_event(event, preview_locked)
                     if event is not None:
                         yield json.dumps(event) + "\n"
             except Exception:
@@ -1156,6 +1226,7 @@ def _register_routes(app: Flask) -> None:
             return responses.error("This checkout is temporarily unavailable.", status=503,
                                    code="payments_unavailable")
         try:
+            subscriptions.close_overdue(user["sub"], body.get("replace_overdue") is True)
             plans.check_pass_purchase(user["sub"])
             if provider == "paypal":
                 return responses.ok(paypal.pass_checkout(user["sub"], plan_id))
