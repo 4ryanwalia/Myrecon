@@ -5,6 +5,7 @@
   const base = (window.MYRECON || {}).apiBase || "";
   const $ = (s) => document.querySelector(s);
   let offers = [], passes = [], busy = false, subscription = null, userId = null, period = "monthly", weekPass = false;
+  let awaitingApproval = false, returnAfterSignIn = false;
   let paypalClientId = "", sdkPromise, sdkClientId, card;
   const say = (s) => { $("#subscriptionStatus").textContent = s; if ($("#checkoutStatus")) $("#checkoutStatus").textContent = s; };
   const date = (ms) => new Date(ms).toLocaleString();
@@ -88,7 +89,19 @@
   // the provider may still retry, so paying once closes this one first.
   const overdue = () => Boolean(subscription?.overdue) && !passUntil();
 
+  // PayPal reports approval_pending only while nothing is authorized, so this
+  // is the one state where "nothing was charged" is certain.
+  const unapproved = () => subscription?.provider === "paypal" && subscription?.status === "approval_pending" && !subscription?.active;
+
+  function approvalLink() {
+    if (!unapproved() || !subscription.approval_url) return "";
+    const url = new URL(subscription.approval_url);
+    return url.protocol === "https:" && ["www.paypal.com", "www.sandbox.paypal.com"].includes(url.hostname) && !url.username && !url.password
+      && (!url.port || url.port === "443") ? url.href : "";
+  }
+
   function conflictMessage() {
+    if (unapproved()) return `Your PayPal checkout for ${labelOf(subscription)} was not finished and nothing was charged. Close this, then finish that checkout or pay once instead.`;
     if (overdue()) return "Your last subscription payment did not go through. Close this and choose a one-time pass to get back in.";
     return `You already have ${subscription?.provider === "razorpay" ? "a Razorpay" : "a PayPal"} ${labelOf(subscription)} checkout or subscription. Manage it first, or resume that same plan. A second subscription has not been created.`;
   }
@@ -240,12 +253,7 @@
     const resume = $("#resumeSubscription");
     if (resume) {
       resume.hidden = true; resume.removeAttribute("href");
-      if (subscription?.approval_url && subscription.status === "approval_pending") {
-        const url = new URL(subscription.approval_url);
-        if (url.protocol === "https:" && ["www.paypal.com", "www.sandbox.paypal.com"].includes(url.hostname) && !url.username && !url.password && (!url.port || url.port === "443")) {
-          resume.href = url.href; resume.hidden = false;
-        }
-      }
+      if (approvalLink() && !passUntil()) { resume.href = approvalLink(); resume.hidden = false; }
     }
     $("#cancelSubscription").disabled = busy;
     $("#subscriptionDetails").textContent = !subscription ? "No Pro subscription on this account."
@@ -256,7 +264,56 @@
         : overdue() ? `Your last payment did not go through, so Pro is paused. ${subscription.provider === "razorpay" ? "Razorpay" : "PayPal"} may try it again. Choose a one-time pass above and we close this subscription first, or cancel it here.`
         : subscription.active ? `Next charge: ${date(subscription.until)}. Cancel before then to stop renewal.`
         : replaceable() ? "Unfinished Razorpay checkout: never authorized, nothing charged. Resume it, or choose another plan above and it will be closed for you."
-        : "Check status after completing checkout. If checkout was interrupted, contact support before starting another subscription.");
+        : unapproved() ? (awaitingApproval ? "PayPal has not confirmed your approval yet. Check the status again in a minute."
+          : passUntil() ? "This PayPal checkout was not finished. Nothing was charged for it."
+          : "This PayPal checkout was not finished and nothing was charged. Finish it, or choose a one-time pass above.")
+        : "Your checkout is still being confirmed. Check the status again in a minute.");
+    renderUnfinished();
+  }
+
+  // Shown to anyone who opened PayPal and came back without approving.
+  function renderUnfinished() {
+    const panel = $("#unfinishedCheckout");
+    if (!panel) return;
+    const link = approvalLink();
+    panel.hidden = !link || awaitingApproval || Boolean(passUntil());
+    if (panel.hidden) return;
+    const trial = subscription.trial_eligible !== false;
+    const week = passes.some((p) => p.id === "pass_week" && p.provider === provider() && p.enabled);
+    $("#unfinishedCopy").textContent = trial
+      ? `You left PayPal before approving, so your ${TRIAL_DAYS}-day free trial has not started and is still yours to use.`
+      : "You left PayPal before approving, so your subscription has not started.";
+    $("#unfinishedResume").href = link;
+    $("#unfinishedResume").textContent = trial ? "Finish my free trial" : "Finish on PayPal";
+    $("#unfinishedPass").hidden = !week;
+    $("#unfinishedPass").disabled = busy || !regionReady;
+    $("#unfinishedPass").textContent = `Pay ${passPrice(true)} once for 7 days`;
+    $("#unfinishedTerms").textContent = (trial ? `Free trial: ${TRIAL_DAYS} days free, then ${labelOf(subscription)} until you cancel.`
+      : `Subscription: ${labelOf(subscription)} until you cancel.`) + (week ? " One-time pass: no renewal." : "");
+  }
+
+  // PayPal returns here with ?subscription=return or ?subscription=cancel.
+  async function finishSubscriptionReturn() {
+    const outcome = new URLSearchParams(location.search).get("subscription");
+    if (!outcome) return;
+    if (!userId) {
+      returnAfterSignIn = true;
+      say(outcome === "cancel" ? "You left PayPal before approving. Nothing was charged. Sign in to finish, or pay once instead."
+        : "Sign in to the same account to confirm your subscription.");
+      return;
+    }
+    if (outcome === "return") {
+      // Approval can take a moment to reach us. Do not call it unfinished yet.
+      for (let attempt = 0; unapproved() && attempt < 3; attempt++) {
+        say("Confirming your approval with PayPal…");
+        await new Promise((resolve) => setTimeout(resolve, 2500));
+        await refresh().catch(() => {});
+      }
+    }
+    if (subscription?.active) say("Pro is ready. Manage or cancel your subscription below.");
+    else if (outcome === "return") say("PayPal has not confirmed your approval yet. Wait a minute, then choose Check subscription status below. Please do not subscribe again.");
+    else say(unapproved() || !subscription ? "You left PayPal before approving. Nothing was charged." : "Check your subscription status below.");
+    history.replaceState(history.state, "", location.pathname + location.hash);
   }
 
   // ---- One-time passes ------------------------------------------------
@@ -788,6 +845,13 @@
       window.MyReconAnalytics?.passStep?.("review", (region() === "in" ? "inr_" : "") + passId());
     }));
     $("#payPass")?.addEventListener("click", buyPass);
+    $("#unfinishedPass")?.addEventListener("click", () => $("#buyWeek").click());
+    // The browser's Back button restores this page as it was before PayPal.
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted || !userId) return;
+      $("#subscriptionDialog")?.close();
+      refresh().then(() => { if (unapproved()) say("You left PayPal before approving. Nothing was charged."); }).catch((e) => say(e.message));
+    });
     $("#closePass")?.addEventListener("click", () => $("#passDialog").close());
     $("#closeSubscription")?.addEventListener("click", () => $("#subscriptionDialog").close());
     $("#subscriptionDialog")?.addEventListener("close", () => {
@@ -800,7 +864,7 @@
     $("#basicConsent").addEventListener("change", render);
     $("#startBasic").addEventListener("click", start);
     $("#refreshSubscription").addEventListener("click", async () => {
-      busy = true; render();
+      busy = true; awaitingApproval = false; render();
       try { await refresh(); say("Subscription status updated."); }
       catch (e) { say(e.message); }
       finally { busy = false; render(); }
@@ -877,13 +941,18 @@
         if (cancelDialog?.open) cancelDialog.close();
         if (cancelStatus) cancelStatus.textContent = "";
         userId = uid; subscription = null; paypalClientId = "";
-        if (uid) refresh().catch((e) => say(e.message));
+        if (uid) refresh().then(() => {
+          if (!returnAfterSignIn) return;
+          returnAfterSignIn = false;
+          return finishSubscriptionReturn();
+        }).catch((e) => say(e.message));
       }
       render();
     });
     userId = A.state().user?.uid || null;
+    awaitingApproval = new URLSearchParams(location.search).get("subscription") === "return";
     if (userId) await refresh().catch((e) => say(e.message));
-    if (new URLSearchParams(location.search).has("subscription")) say(userId ? "Check your subscription status below. Returning from checkout alone does not confirm authorization." : "Sign in to the same account to confirm your subscription.");
+    await finishSubscriptionReturn();
     render();
     if ($("#buyPass")) await finishPassReturn();
     // Sent once sign-in state is known, so signed_in is truthful.

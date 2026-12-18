@@ -178,3 +178,82 @@ test('a renewing subscriber sees their own price and is not offered a second pay
   assert.match(await get('#subscriptionDetails').innerText(), /Unlimited scans/);
   assert.ok(await get('#buyPass').isHidden());
 });
+
+const unapproved = (extra = {}) => ({ id: 'I-OPEN', provider: 'paypal', plan: 'monthly', amount: 399, status: 'approval_pending',
+  active: false, overdue: false, until: 0, trial_eligible: true, approval_url: 'https://www.paypal.com/webapps/billing/subscriptions?ba_token=BA-1', ...extra });
+
+for (const variant of [false, true]) {
+  test(`${variant ? 'MyOSINT' : 'MyRecon'} tells someone back from PayPal that nothing was charged and what they can do`, async t => {
+    const { page, state, get } = await open(t, { variant, query: '?region=intl&subscription=cancel&ba_token=BA-1', subscription: unapproved() });
+    await get('#unfinishedCheckout').waitFor();
+    assert.equal(await get('#unfinishedHeading').innerText(), 'Nothing was charged');
+    assert.match(await get('#unfinishedCopy').innerText(), /3-day free trial has not started and is still yours/);
+    assert.match(await get('#unfinishedTerms').innerText(), /3 days free, then US\$3\.99\/month until you cancel.*no renewal/);
+    assert.equal(await get('#unfinishedResume').getAttribute('href'), unapproved().approval_url);
+    assert.match(await get('#subscriptionStatus').innerText(), /Nothing was charged/);
+    assert.ok(!/contact support/i.test(await get('#subscriptionDetails').innerText()));
+    assert.equal(new URL(page.url()).search, '');
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.ok(await get('#unfinishedCheckout').evaluate(n => n.scrollWidth <= n.clientWidth + 1 && n.getBoundingClientRect().right <= innerWidth), `${width} overflow`);
+    }
+    assert.equal(await get('#unfinishedPass').innerText(), 'Pay US$1.99 once for 7 days');
+    await get('#unfinishedPass').click();
+    assert.equal(await get('#passHeading').innerText(), 'Pro for 7 days');
+    assert.deepEqual(state.orders, [], 'Opening the review creates no order');
+    await get('#payPass').click();
+    await page.waitForURL(/www\.paypal\.com\/checkoutnow/);
+    assert.deepEqual(state.orders, [{ plan: 'pass_week', provider: 'paypal' }]);
+    assert.deepEqual(state.errors, []);
+  });
+}
+
+test('a used trial is not described as unused after an unfinished checkout', async t => {
+  const { get } = await open(t, { subscription: unapproved({ trial_eligible: false }) });
+  await get('#unfinishedCheckout').waitFor();
+  assert.ok(!/trial/i.test(await get('#unfinishedCheckout').innerText()));
+  assert.equal(await get('#unfinishedResume').innerText(), 'Finish on PayPal');
+});
+
+test('a late approval is waited for, never called unfinished', async t => {
+  const { state, get } = await open(t, { query: '?region=intl&subscription=return', subscription: unapproved() });
+  await get('#subscriptionStatus').filter({ hasText: 'Confirming your approval' }).waitFor();
+  assert.ok(await get('#unfinishedCheckout').isHidden());
+  state.subscription = { ...unapproved(), approval_url: undefined, status: 'active', active: true, period: 'trial', until: Date.now() + 3 * DAY };
+  await get('#subscriptionStatus').filter({ hasText: 'Pro is ready' }).waitFor();
+  assert.ok(await get('#unfinishedCheckout').isHidden());
+});
+
+test('an approval that never arrives asks for a status check, which then shows the options', async t => {
+  const { get } = await open(t, { query: '?region=intl&subscription=return', subscription: unapproved() });
+  await get('#subscriptionStatus').filter({ hasText: 'not confirmed your approval yet' }).waitFor();
+  assert.ok(await get('#unfinishedCheckout').isHidden());
+  await get('#refreshSubscription').click();
+  await get('#unfinishedCheckout').waitFor();
+});
+
+test('an untrusted or missing approval link never reaches the panel, and others do not see it', async t => {
+  for (const subscription of [unapproved({ approval_url: 'https://www.paypal.com.evil.test/x' }), unapproved({ approval_url: undefined }), null]) {
+    const { get } = await open(t, { subscription });
+    await get('#buyPass:enabled').waitFor();
+    await get('#subscriptionDetails').filter({ hasText: subscription ? 'not finished' : 'No Pro subscription' }).waitFor();
+    assert.ok(await get('#unfinishedCheckout').isHidden());
+  }
+});
+
+test('signed out after leaving PayPal still hears that nothing was charged', async t => {
+  const { get } = await open(t, { signedIn: false, query: '?region=intl&subscription=cancel' });
+  await get('#subscriptionStatus').filter({ hasText: 'Nothing was charged. Sign in' }).waitFor();
+});
+
+test('the browser Back button from PayPal shows the unfinished checkout instead of a stale page', async t => {
+  const { page, state, get } = await open(t);
+  await get('[data-subscribe="paypal"]:enabled').click();
+  assert.ok(await get('#subscriptionDialog').evaluate(n => n.open));
+  state.subscription = unapproved();
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await get('#unfinishedCheckout').waitFor();
+  await get('#subscriptionStatus').filter({ hasText: 'Nothing was charged' }).waitFor();
+  assert.ok(!await get('#subscriptionDialog').evaluate(n => n.open));
+  assert.deepEqual(state.errors, []);
+});
