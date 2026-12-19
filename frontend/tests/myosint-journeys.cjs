@@ -14,7 +14,7 @@ assert.doesNotMatch(fs.readFileSync(path.join(root, 'reverse-email-lookup.html')
   /on by default|uncheck|opt-out available/i);
 const SDK = `
   export const getAuth=()=>({}), getRedirectResult=async()=>null;
-  const user={uid:"test", displayName:"Fictional User", email:"sam@example.org", getIdToken:async()=>"fixture"};
+  const user={uid:localStorage.getItem("fixture_uid")||"test", displayName:"Fictional User", email:"sam@example.org", getIdToken:async()=>"fixture"};
   let notify;
   export const onAuthStateChanged=(_,cb)=>{notify=cb;cb(localStorage.getItem("mr_signed_in")==="1"?user:null)};
   export class GoogleAuthProvider {setCustomParameters(){}}
@@ -67,10 +67,11 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
         if(slowGoogle)await slowGoogle;
         return script(SDK);
       }
+      if(url.origin==='https://provider.test')return route.fulfill({contentType:'text/html',body:'<title>Mock payment</title>'});
       if(url.origin!==base)return route.fulfill({status:204});
       if(loc==='/api/me')return json({account:{plan:plan==='free'?'free':'basic',standard_scans_unlimited:plan!=='free',
-        standard_scans_left:4,extended_scans_left:plan==='trial'?3:plan==='paid'?10:0,trial_eligible:eligible,
-        extended_preview_available:eligible,deep_search_enabled:plan!=='free'}});
+        standard_scans_left:4,standard_resets_at:Date.now()+3600000,extended_scans_left:plan==='trial'?3:plan==='paid'?10:0,trial_eligible:eligible,
+        extended_preview_available:eligible,extended_scans_unlimited:plan==='upgraded',deep_search_enabled:plan!=='free'}});
       if(loc==='/api/geo')return json({country});
       if(loc==='/api/plans')return json({subscriptions:['monthly','yearly','inr_monthly','inr_yearly'].map(id=>({id,enabled:true})),
         passes:['paypal','razorpay'].map(provider=>({id:'pass_week',provider,enabled:true})),
@@ -91,6 +92,7 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
              ...(body.scope==='extended' && eligible ? {extended_preview:{shown:3,hidden:outcome==='locked'?5:0}} : {}),
              ...(body.scope==='standard'?{}:{coverage:{total:body.scope==='extended'?3100:561,found:1}})}));
         if(loc==='/api/investigate/stream')return route.fulfill(stream({mode:'handle',subject:'sam_lens',status:'ok',
+          ...(outcome==='deep-preview'?{guest_access:{locked:true,sections:[{label:'Mentions',count:2}],preview:{section:'Mentions',data:{title:'Public example'}}}}:{}),
           source_checks:[],accounts:[],notes:[],partial:true}));
         if(loc==='/api/email')return json({query:{email:'sam@example.org'},breaches:{status:'ok',breached:false},
           summary:{breached:false,breach_count:0},partial:outcome==='partial'});
@@ -369,6 +371,40 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     };
     await trial.click(); await checkReview('monthly');
     await q('#ms-account-trial').click(); await checkReview('monthly');
+    const checkoutCopy=()=>p.evaluate(()=>sessionStorage.getItem('myosint.checkout-return.v1'));
+    assert(await checkoutCopy());
+    assert.doesNotMatch(await checkoutCopy(),/sam_lens|later_edit|photo\.example/);
+    assert(!p.url().includes('sam_lens'));
+    await q('#ms-back-results').waitFor();
+    await shot('return-button');
+    await p.goBack();
+    await q('#results .ms-return-note').waitFor();
+    assert.equal(await checkoutCopy(),null);
+    assert(await q('input[value=extended]').isChecked());
+    assert.equal(await q('#queryInput').inputValue(),'sam_lens');
+    assert.match(await q('.extended-preview').innerText(),/5 more matches are locked/);
+    assert.equal(await q('.card-grid .ms-profile').count(),1);
+    assert.equal(calls.length,beforeReviews);
+    await shot('restored-preview');
+    await q('.extended-preview [href="/pricing#week-pass"]').click();
+    await q('#passDialog[open]').waitFor();
+    await q('#closePass').click();
+    plan='upgraded';
+    // A provider return may add entries between pricing and the report.
+    if(await p.evaluate(()=>!!window.navigation?.traverseTo)){
+      await p.goto('https://provider.test/approval');
+      await p.goto(base+'/pricing?pass=cancel');
+    }
+    await q('#ms-back-results').click();
+    await q('#results .ms-return-note').waitFor();
+    assert.equal(await q('.extended-preview [href="/pricing#trial"]').count(),0);
+    assert.match(await q('.extended-preview').innerText(),/Pro is active/);
+    assert.equal(calls.length,beforeReviews);
+    assert.equal(await checkoutCopy(),null);
+    await p.reload();
+    assert.equal(await q('#results .ms-return-note').count(),0);
+    plan='free';
+    console.log('PASS browser Back and one-time pass return preserve the original preview without replaying the scan');
     country='IN';
     await p.goto(base+'/');
     await tab('deepsearch');
@@ -394,7 +430,53 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     await q('.extended-preview').waitFor();
     assert.match(await q('.extended-preview').innerText(),/Nothing is locked/);
     assert.equal(await trial.count(),0);
-    await p.evaluate(()=>window.MyReconAccount.signOut());
+    // The same report must not be visible to a different account on Back.
+    await q('.ms-header .ms-pro').click();
+    await q('#ms-back-results').waitFor();
+    await p.evaluate(()=>localStorage.setItem('fixture_uid','different'));
+    await p.goBack();
+    await p.evaluate(()=>window.MyReconAccount.ready);
+    assert.equal(await checkoutCopy(),null);
+    assert.equal(await q('#results .ms-profile').count(),0);
+    await p.evaluate(()=>localStorage.removeItem('fixture_uid'));
+    await p.reload();await q('.nav-tier').waitFor({state:'attached'});
+    await enter('sam_lens');await trial.waitFor();
+    await q('.ms-header .ms-pro').click();
+    await q('#ms-back-results').waitFor();
+    await p.evaluate(()=>{
+      const key='myosint.checkout-return.v1';
+      sessionStorage.setItem(key,JSON.stringify({...JSON.parse(sessionStorage.getItem(key)),expires:Date.now()-1}));
+    });
+    await p.goBack();
+    await p.evaluate(()=>window.MyReconAccount.ready);
+    assert.equal(await checkoutCopy(),null);
+    assert.equal(await q('#results .ms-profile').count(),0);
+    await enter('sam_lens');await trial.waitFor();
+    await q('.ms-header .ms-pro').click();
+    await q('#ms-back-results').waitFor();
+    await q('#signOutBtn').click();
+    await q('#navAccount[role=button]').waitFor();
+    assert.equal(await checkoutCopy(),null);
+    await p.goBack();
+    await q('#ms-free-signin:enabled').waitFor();
+    assert.equal(await q('#results .ms-profile').count(),0);
+    assert.equal(await q('#queryInput').inputValue(),'');
+    await tab('deepsearch');outcome='deep-preview';await enter('sam_lens');
+    await q('#dsOut .ds-summary').waitFor();
+    const beforeDeepReturn=calls.length;
+    await q('.ms-header .ms-pro').click();
+    await q('#ms-back-results').click();
+    await q('#dsOut .ms-return-note').waitFor();
+    assert.match(await q('#dsOut').innerText(),/1 more locked/);
+    assert.equal(calls.length,beforeDeepReturn);
+    await tab('password');
+    await q('#queryInput').fill('local-only-password');
+    await q('.ms-header .ms-pro').click();
+    await p.waitForURL('**/pricing#plans');
+    assert.equal(await checkoutCopy(),null);
+    assert(!await q('#ms-back-results').isVisible());
+    outcome='success';
+    console.log('PASS checkout expiry, account changes, sign-out, locked Deep Search and password exclusion');
     // Reload the SDK in the slow-Google test, even when the last URL was /.
     await p.goto('about:blank');
     console.log('PASS mobile free header, signup, Quick and Standard offers, locked preview, US/IN review, pending checkout, no automatic payment');

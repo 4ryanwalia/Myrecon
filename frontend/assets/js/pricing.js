@@ -143,7 +143,8 @@
     if (!st.user) { box.hidden = true; return; }
     box.hidden = false;
     $("#clearScans").hidden = true;
-    list.innerHTML = `<p class="hint">Searches are not saved. Results stay on the current page. Scan count: ${Number(st.account?.scan_count) || 0}.</p>`;
+    const storage = window.MyOsintCheckout ? "This tab can restore your last report for up to 30 minutes during checkout. No search history is saved on our servers." : "Searches are not saved. Results stay on the current page.";
+    list.innerHTML = `<p class="hint">${storage} Scan count: ${Number(st.account?.scan_count) || 0}.</p>`;
   }
 
   document.addEventListener("DOMContentLoaded", async () => {

@@ -89,6 +89,12 @@ function workspacePage(html, page) {
   const home = page === '/index.html';
   const deep = page === '/deep-search.html';
   const pricing = page === '/pricing.html';
+  if (home || deep || pricing) {
+    html = html.replace('</head>', '<script src="/assets/js/myosint-checkout-return.js" defer></script>\n</head>');
+  }
+  if (page === '/privacy.html') {
+    html = html.replace('Results remain in the current page.', 'If you open pricing from a completed report, this tab keeps one encrypted copy for up to 30 minutes so you can return without another scan. The key stays with the original browser history entry. The copy is cleared on return or sign-out. Password checks are excluded.');
+  }
   // Keep both the visible FAQ and its JSON-LD consistent with the opt-in form.
   if (page === '/reverse-email-lookup.html') {
     html = html.replaceAll('Uncheck the linked-accounts option for a breach-only lookup.', 'Linked-account checks are optional and off by default.')

@@ -154,3 +154,21 @@ body[data-ms-site] .ms-deep .search-breadcrumbs { color:var(--ms-muted) }
   .ms-header .ms-pro { border:1px solid ButtonText }
 }
 @media print { body[data-ms-site] .ms-header { display:none } }
+.ms-return-note {
+  margin:0 0 12px; color:var(--ms-good); font:550 .875rem/1.5 var(--ms-sans);
+  scroll-margin-top:calc(var(--nav-h, 64px) + 16px);
+}
+.ms-header:has(#ms-back-results:not([hidden])) .ms-pro { display:none }
+.ms-header #ms-back-results:not([hidden]) {
+  order:3; min-height:40px; padding:8px 12px; cursor:pointer; white-space:nowrap;
+  color:var(--ms-text); background:var(--ms-surface); border:1px solid var(--ms-line);
+  border-radius:8px; font:600 .875rem/1.4 var(--ms-sans);
+}
+.ms-header #ms-back-results:hover { background:var(--ms-hover) }
+@media (max-width:550px) {
+  .ms-header #ms-back-results span, .ms-header:has(#ms-back-results:not([hidden])) .nav-tier { display:none }
+  .ms-header #ms-back-results:not([hidden]) { padding:6px 8px; font-size:.81rem; text-transform:capitalize }
+}
+@media (max-width:360px) {
+  .ms-header:has(#ms-back-results:not([hidden])) #themeToggle { display:none }
+}

@@ -235,7 +235,7 @@ function main() {
     fs.copyFileSync(path.join(variantAssets, 'social.png'), path.join(ROOT, 'assets/img', filename));
   }
   fs.copyFileSync(path.join(variantAssets, 'home.css'), path.join(ROOT, 'assets/css/myosint-home.css'));
-  copyAssets(variantAssets, ROOT, ['shared.css', 'workspace.js', 'orbit.js', 'pricing.css', 'reports.css', 'reference.css', 'reports.js', 'measurement.js']);
+  copyAssets(variantAssets, ROOT, ['shared.css', 'workspace.js', 'checkout-return.js', 'orbit.js', 'pricing.css', 'reports.css', 'reference.css', 'reports.js', 'measurement.js']);
   fs.copyFileSync(path.join(variantAssets, 'mobile.css'), path.join(ROOT, 'assets/css/myosint-mobile.css'));
   fs.copyFileSync(path.join(variantAssets, 'favicon.ico'), path.join(ROOT, 'favicon.ico'));
 

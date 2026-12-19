@@ -299,10 +299,11 @@
       lastExposure = null;
       resultsEl().innerHTML = defaultEmpty();
     }
-    if (lastResult && lastResult.tool !== "email" && resultUid && resultUid !== uid) {
+    if (lastResult && resultUid && resultUid !== uid) {
       lastResult = null;
       lastExposure = null;
       resultUid = null;
+      if ($("#free-account")) $("#queryInput").value = "";
       if (guestSnapshot && guestSnapshot.tool === activeTool) {
         lastResult = guestSnapshot;
         renderSafely(RENDERERS[activeTool], guestSnapshot.data);
@@ -992,8 +993,14 @@
     const acct = window.MyReconAccount?.state?.().account || {};
     if ($("#free-account")) {
       const heading = `${hidden} more ${hidden === 1 ? "match is" : "matches are"} locked`;
+      if (acct.extended_scans_unlimited) {
+        return `<aside class="ms-upgrade extended-preview" aria-labelledby="ms-offer-heading">
+          <div><h3 id="ms-offer-heading">Your Extended preview</h3>
+            <p>These are your original results. The preview left out ${hidden} more ${hidden === 1 ? "match" : "matches"}. Pro is active. Run a new Extended scan to check for all available matches.</p></div>
+          <div class="ms-offer-actions"><button type="button" class="btn" data-gate="extended">Run full Extended scan</button></div></aside>`;
+      }
       const details = `<h3 id="ms-offer-heading">${heading}</h3>
-        <p>Extended found ${shown + hidden} extra matches. You can see ${shown} below.${weak} A shared username alone cannot confirm identity. Run the scan again with Pro to see all available results.</p>`;
+        <p>Extended found ${shown + hidden} extra matches. You can see ${shown} below.${weak} A shared username alone cannot confirm identity. A new Pro scan can check for the hidden matches.</p>`;
       if (window.MyReconAccount.canTryPro?.()) {
         window.MyReconAnalytics?.trialOfferView?.("extended_preview", true, true);
         return proReportOffer(false, details);
@@ -2786,6 +2793,27 @@
     }
   }
 
+  // Rebuild a completed report through the normal renderer. Never replay the
+  // request, trust saved HTML, spend a scan, or count a second completion.
+  function restoreCheckoutReport(report) {
+    const { tool, query, data } = report;
+    if (!Object.hasOwn(RENDERERS, tool) || typeof query !== "string" || !data || lastResult || $("#runBtn").disabled) return;
+    switchTool(tool);
+    enterToolMode();
+    $("#queryInput").value = query;
+    if (tool === "username") {
+      const scope = data.query?.scope;
+      const value = ["full", "extended"].includes(scope) ? scope : "standard";
+      $(`input[name="scope"][value="${value}"]`).checked = true;
+      refreshScopeNote(false);
+    }
+    resultUid = window.MyReconAccount?.state().user?.uid || null;
+    lastResult = { tool, query, data };
+    renderSafely(RENDERERS[tool], data);
+    bindActions();
+    return resultsEl();
+  }
+
   async function runUsernameFallback(value, body, requestId = (typeof activeRequestId === "number" ? activeRequestId : 0)) {
     const isStale = (id) => typeof activeRequestId === "number" && id !== activeRequestId;
     if (isStale(requestId)) return;
@@ -3564,6 +3592,11 @@
       if (window.MyReconAccount) window.MyReconAccount.onChange(accountChanged);
       refreshScopeNote(false);
       initFreeAccount();
+      window.MyOsintCheckout?.register("lookup", () => {
+        if (lastResult?.tool !== activeTool || !Object.hasOwn(RENDERERS, activeTool) ||
+            $("#runBtn").disabled || !resultsEl().querySelector(".results-bar")) return;
+        return lastResult;
+      }, restoreCheckoutReport);
       $("#revealBtn")?.addEventListener("click", () => {
         setReveal($("#queryInput").type === "password");
         $("#queryInput").focus();

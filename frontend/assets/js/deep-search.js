@@ -734,6 +734,24 @@
   document.addEventListener("DOMContentLoaded", async () => {
     if (!inputNode()) return;
     if (!initEmbedded()) initChrome();
+    window.MyOsintCheckout?.register("deep", () => {
+      if ((embedded && !embeddedActive) || running || restoring || !renderedReport ||
+          !$("#dsConsole").classList.contains("done")) return;
+      return renderedReport;
+    }, data => {
+      if (running || renderedReport || (!isLocked(data) && !hasAccess())) return;
+      if (embedded) {
+        $("#tab-deepsearch").click();
+        document.body.classList.add("tool-mode");
+      }
+      inputNode().value = [data.subject, data.context].filter(Boolean).join(", ");
+      modeHint();
+      resetConsole();
+      handleEvent({ type:"complete", data });
+      $("#dsOut").removeAttribute("aria-busy");
+      renderAccess(accountState());
+      return $("#dsOut");
+    });
     modeHint();
     try {
       sessionStorage.removeItem("myrecon.deep-search.launch");
