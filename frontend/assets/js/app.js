@@ -258,6 +258,7 @@
   let activeTool = "username";
   let activeRequestId = 0;
   let lastResult = null;
+  let scopeChosen = false, welcomeStandard = false;
   let lastExposure = null;
   let guestSnapshot = null, resultUid = null, activeScanUid = null, revealingGuest = false;
   const GUEST_REPORT_KEY = "myrecon.guest-report";
@@ -283,6 +284,10 @@
   }
 
   function accountChanged(state) {
+    if (!state.user && welcomeStandard) {
+      welcomeStandard = false;
+      $('input[name="scope"][value="standard"]').checked = true;
+    }
     refreshScopeNote(false);
     const uid = state.user?.uid || null;
     // A guest can also sign in from the header without starting another scan.
@@ -689,8 +694,10 @@
     // outside the findings so it never reaches counts, exports or the map.
     const quick = !data.coverage && !["full", "extended"].includes(data.query.scope);
     const offerStandard = quick && !preview && !loggedIn && window.MyReconAccount?.enabled;
-    const extendedCard = !guest && !preview ? extendedOfferCard(data) : "";
     const extendedPreview = !guest && data.extended_preview || null;
+    const proOffer = !guest && !preview && !extendedPreview && (quick || data.query.scope === "full")
+      && $("#free-account") && window.MyReconAccount?.canTryPro?.();
+    const extendedCard = !guest && !preview && !proOffer ? extendedOfferCard(data) : "";
     let html = resultsHeader(`Results for “${data.query.username}”`, `${s.total || 0} ${preview || extendedPreview?.hidden ? "visible findings" : "findings"}`);
     html += window.MyReconPartial?.notice(data) || "";
     if (data.supplied_profile) html += `<p class="hint">User-supplied profile (not verification): ${esc(data.supplied_profile)}</p>`;
@@ -710,6 +717,9 @@
       ${s.mentions ? stat(s.mentions, "Mentions") : ""}
     </div>`;
 
+    if (proOffer) html += proReportOffer(quick);
+    if (extendedPreview && $("#free-account")) html += extendedPreviewPanel(data);
+
     const relDomains = guest ? [] : usernameRelatedDomains(data);
     if (relDomains.length) html += pivotRow("Related domains", relDomains.map((d) => pivotChip("domain", d, d)));
 
@@ -717,7 +727,7 @@
 
     if (!guest) html += exposuresPanel(data.exposures || []);
 
-    if (extendedPreview) html += extendedPreviewPanel(data);
+    if (extendedPreview && !$("#free-account")) html += extendedPreviewPanel(data);
     const empty = !allCards.length && !instagramLink;
     if (empty) {
       html += emptyState(data.partial ? "No confirmed findings from the completed checks. Some sources could not be checked." : "No public profiles were found for this username.");
@@ -747,7 +757,7 @@
       }
     }
 
-    if (!preview && (guest || quick)) {
+    if (!preview && !proOffer && (guest || quick)) {
       html += goFurtherPanel(guest, hiddenCards, guestCards.length, offerStandard);
     }
     // Weak matches are pages a site serves for any username; Quick cannot
@@ -770,7 +780,7 @@
     }
     if (preview) html += previewUnlock(preview);
     r.innerHTML = html;
-    if (extendedCard) trackExtendedOffer();
+    if (extendedCard || proOffer) trackExtendedOffer();
     window.MyReconMatchChoices?.paint();
     updateDiscoveryCount();
     wireMapFavicons(r);
@@ -949,6 +959,26 @@
 
   const PREVIEW_TERMS = "every Standard match, the best 3 extra matches, and how many more were found.";
 
+  function proReportOffer(quick, locked = "") {
+    const acct = window.MyReconAccount.state().account;
+    const surface = locked ? "extended_preview" : quick ? "quick_results" : "extended_nudge";
+    let next = "";
+    if (locked) {
+      next = '<a class="ms-alternative" href="/pricing#week-pass">7-day pass · Pay once</a>';
+    } else if (quick && acct.standard_scans_left > 0) {
+      next = '<button type="button" class="ms-alternative" data-gate="full">Run Standard free · 560+ sites</button>';
+    } else if (acct.extended_preview_available) {
+      next = '<button type="button" class="ms-alternative" data-gate="extended">One free preview · Up to 3 extra matches</button>';
+    }
+    return `<aside class="ms-upgrade${locked ? " extended-preview" : ""}" aria-labelledby="ms-offer-heading">
+      <div>${locked || `<h3 id="ms-offer-heading">Beyond the ${quick ? "Quick" : "Standard"} scan</h3>
+        <p>Extended covers 3,000+ sites with Pro. Use Deep Search to look for public mentions and their sources.</p>`}
+        <p class="ms-terms">Payment authorization required. Auto-renews until cancelled.</p>
+      </div>
+      <div class="ms-offer-actions"><a class="btn" href="/pricing#trial" data-trial-offer="${surface}">Try Pro free for 3 days</a>${next}</div>
+    </aside>`;
+  }
+
   // The one free Extended report. The server sent only a count for the rest,
   // so this can state a number but never hints at which platforms they are.
   function extendedPreviewPanel(data) {
@@ -960,6 +990,17 @@
           : "Extended found no extra matches beyond the Standard platforms for this username."}${weak} This was your free Extended preview.</p></section>`;
     }
     const acct = window.MyReconAccount?.state?.().account || {};
+    if ($("#free-account")) {
+      const heading = `${hidden} more ${hidden === 1 ? "match is" : "matches are"} locked`;
+      const details = `<h3 id="ms-offer-heading">${heading}</h3>
+        <p>Extended found ${shown + hidden} extra matches. You can see ${shown} below.${weak} A shared username alone cannot confirm identity. Run the scan again with Pro to see all available results.</p>`;
+      if (window.MyReconAccount.canTryPro?.()) {
+        window.MyReconAnalytics?.trialOfferView?.("extended_preview", true, true);
+        return proReportOffer(false, details);
+      }
+      return `<aside class="ms-upgrade extended-preview" aria-labelledby="ms-offer-heading"><div>${details}</div>
+        <div class="ms-offer-actions"><a class="btn" href="/pricing#plans">Review Pro plans</a></div></aside>`;
+    }
     const trial = acct.trial_eligible !== false;
     window.MyReconAnalytics?.trialOfferView?.("extended_preview", true, acct.trial_eligible);
     return `<section class="panel gate extended-preview" aria-labelledby="extendedPreview">
@@ -1005,9 +1046,9 @@
   }
 
   function trackExtendedOffer() {
-    const offer = $('#results [data-trial-offer="extended_nudge"]');
+    const offer = $('#results [data-trial-offer="extended_nudge"], #results .ms-upgrade [data-trial-offer="quick_results"]');
     if (offer?.getClientRects().length) {
-      window.MyReconAnalytics?.trialOfferView?.("extended_nudge", true, window.MyReconAccount.state().account?.trial_eligible);
+      window.MyReconAnalytics?.trialOfferView?.(offer.dataset.trialOffer, true, window.MyReconAccount.state().account?.trial_eligible);
     }
   }
 
@@ -2245,7 +2286,10 @@
     }
 
     const body = { [tool.field]: value };
-    if (startedTool === "username") body.supplied_profile = window.MyReconProfileInput.parse(input.value).url || null;
+    if (startedTool === "username") {
+      welcomeStandard = false;
+      body.supplied_profile = window.MyReconProfileInput.parse(input.value).url || null;
+    }
     if (startedTool === "email") body.check_linked_accounts = !!$("#linkedAccountsToggle")?.checked;
     if (tool.deep) {
       const scope = currentScope();
@@ -2379,6 +2423,14 @@
     const button = $("#ms-free-signin");
     const status = $("#ms-signin-status");
     const fromGuide = () => location.hash === "#free-account";
+    box.addEventListener("account-entry", async () => {
+      await account.ready;
+      if (!signedIn() || activeTool !== "username" || scopeChosen || lastResult ||
+          $("#runBtn").disabled || currentScope() !== "standard") return;
+      $('input[name="scope"][value="full"]').checked = true;
+      welcomeStandard = true;
+      refreshScopeNote(false);
+    });
     const warm = () => account?.load();
     button.addEventListener("pointerenter", warm, { once:true });
     button.addEventListener("focus", warm, { once:true });
@@ -2411,6 +2463,7 @@
     const button = $("#runBtn");
     if (!button?.dataset?.quickLabel) return;
     const label = activeTool === "username" && needsStandardSignIn() ? "Sign in & search"
+      : activeTool === "username" && welcomeStandard && currentScope() === "full" ? "Run Standard scan"
       : activeTool === "username" && currentScope() === "standard" ? button.dataset.quickLabel : "Search";
     if (button.textContent !== label) button.textContent = label;
   }
@@ -2435,6 +2488,14 @@
     const trialLink = $("#scopeTrial");
     if (trialLink) {
       trialLink.hidden = !["full", "extended"].includes(scope) || !!acct?.standard_scans_unlimited || needsStandardSignIn();
+      if (entry && st?.user) {
+        const eligible = A.canTryPro?.();
+        trialLink.href = eligible ? "/pricing#trial" : "/pricing#plans";
+        trialLink.textContent = eligible ? "3-day Pro trial · Payment authorization required" : "Review Pro plans →";
+      } else if (entry) {
+        trialLink.href = "/pricing#plans";
+        trialLink.textContent = "Compare Pro and review trial terms →";
+      }
       trialLink.setAttribute("data-trial-offer", "scope_link");
       if (!trialLink.hidden) window.MyReconAnalytics?.trialOfferView?.("scope_link", !!(st && st.user), acct?.trial_eligible);
     }
@@ -2465,6 +2526,10 @@
             ? `${acct.extended_pack_scans_left} previously purchased credits never expire.` : "")
         : acct?.extended_preview_available ? `One free preview: ${PREVIEW_TERMS}`
         : "Unlimited Extended scans are included with Pro.");
+      return;
+    }
+    if (welcomeStandard && scope === "full" && acct && !acct.standard_scans_unlimited && acct.standard_scans_left > 0) {
+      note.textContent = `Standard unlocked. Enter a username to check 560+ sites with full results. ${acct.standard_scans_left} of 5 free scans left today.`;
       return;
     }
     const label = scope === "full" ? "Standard 560+ platform scans" : "Quick 100-platform scans";
@@ -3483,7 +3548,7 @@
           if (radio) radio.checked = true;
         }
         // Each offer names the handle in the report, even if the input was edited.
-        if (el.closest(".scan-offer") && lastResult?.tool === "username") $("#queryInput").value = lastResult.query;
+        if (el.closest(".scan-offer, .ms-upgrade") && lastResult?.tool === "username") $("#queryInput").value = lastResult.query;
         refreshScopeNote(false);
         if ($("#queryInput").value.trim()) run();
       });
@@ -3491,7 +3556,11 @@
         const b = e.target.closest("[data-view]");
         if (b) setResultsView(b.dataset.view);
       });
-      $$('input[name="scope"]').forEach((el) => el.addEventListener("change", () => refreshScopeNote(false)));
+      $$('input[name="scope"]').forEach((el) => el.addEventListener("change", () => {
+        scopeChosen = true;
+        welcomeStandard = false;
+        refreshScopeNote(false);
+      }));
       if (window.MyReconAccount) window.MyReconAccount.onChange(accountChanged);
       refreshScopeNote(false);
       initFreeAccount();

@@ -54,6 +54,18 @@
   const provider = () => region() === "in" ? "razorpay" : "paypal";
   const pricingReview = $("[data-pricing-review]");
   let regionReady = !pricingReview || Boolean(explicitRegion);
+  let checkedUserId = null;
+
+  // Only surface a shortcut after both account and subscription are known.
+  // Pending checkouts belong to the existing recovery UI, even if resumable.
+  function reviewButton(intent) {
+    if (!pricingReview || !regionReady || busy || !checkedUserId || checkedUserId !== A?.state().user?.uid
+        || !A.canTryPro?.() || passUntil() || overdue() || checkoutConflict()
+        || (subscription && !["expired", "completed", "cancelled"].includes(subscription.status))) return null;
+    if (intent === "#trial" && subscription?.trial_eligible === false) return null;
+    const button = intent === "#week-pass" ? $("#buyWeek") : $("[data-subscribe]:not([hidden])");
+    return button && !button.hidden && !button.disabled ? button : null;
+  }
   // Measurement must never block a payment or expose a provider response.
   function measureProvider(step, key) {
     if (!pricingReview) return;
@@ -243,6 +255,7 @@
       if (!busy && isRazorpay(reviewedPlan)) setText("#startBasic", "Continue to Razorpay");
     }
     renderPass();
+    if ($("#ms-account-trial")) $("#ms-account-trial").hidden = !reviewButton("#trial");
     renderCard();
     $("#manageSubscription").hidden = !A?.state().user;
     $("#refreshSubscription").disabled = busy;
@@ -488,6 +501,7 @@
     if (A.state().user?.uid !== uid) return;
     const wasTrial = subscription?.trial_eligible !== false;
     subscription = result.subscription;
+    checkedUserId = uid;
     if ($("#subscriptionDialog")?.open && !subscription?.active && $("#basicConsent").checked
         && wasTrial !== (subscription?.trial_eligible !== false)) {
       $("#basicConsent").checked = false;
@@ -800,10 +814,16 @@
       render();
       $("[data-subscribe]:not([hidden])")?.focus({ preventScroll: true });
     });
-    detectRegion().then(() => {
+    const regionCheck = detectRegion().then(() => {
       regionReady = true;
       if (!busy && !$("#subscriptionDialog")?.open) render();
     });
+    $("#ms-account-trial")?.addEventListener("click", () => reviewButton("#trial")?.click());
+    // A report link asks to review one option. Never interpret a provider
+    // return as a request, or interrupt another choice during a slow load.
+    const intent = pricingReview && !location.search && ["#trial", "#week-pass"].includes(location.hash) ? location.hash : "";
+    let interacted = false;
+    if (intent) document.addEventListener("click", () => { interacted = true; }, { once:true, capture:true });
     document.querySelectorAll("[data-billing]").forEach((button) => button.addEventListener("click", () => {
       if (busy) return;
       period = button.dataset.billing;
@@ -940,7 +960,7 @@
         if (userId) $("#basicConsent").checked = false;
         if (cancelDialog?.open) cancelDialog.close();
         if (cancelStatus) cancelStatus.textContent = "";
-        userId = uid; subscription = null; paypalClientId = "";
+        userId = uid; checkedUserId = null; subscription = null; paypalClientId = "";
         if (uid) refresh().then(() => {
           if (!returnAfterSignIn) return;
           returnAfterSignIn = false;
@@ -955,6 +975,17 @@
     await finishSubscriptionReturn();
     render();
     if ($("#buyPass")) await finishPassReturn();
+    if (intent) {
+      if (!regionReady) await regionCheck;
+      if (location.hash === intent) {
+        history.replaceState(history.state, "", location.pathname + "#plans");
+        if (!interacted && !$("dialog[open]")) {
+          $("#plans")?.scrollIntoView({ block:"start" });
+          // Reuse the normal review handler, which starts with consent off.
+          reviewButton(intent)?.click();
+        }
+      }
+    }
     // Sent once sign-in state is known, so signed_in is truthful.
     if (!checkoutConflict() && subscription?.trial_eligible !== false) {
       window.MyReconAnalytics?.trialOfferView?.("pricing_page", !!userId, subscription?.trial_eligible);

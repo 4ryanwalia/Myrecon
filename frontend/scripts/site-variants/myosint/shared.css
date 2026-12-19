@@ -129,16 +129,17 @@ body[data-ms-site] .ms-deep .search-breadcrumbs { color:var(--ms-muted) }
   .ms-header .ms-pro { font-size:.81rem; padding:6px 10px; min-height:36px; white-space:nowrap }
   .ms-header .ms-pro span { display:none }
   .ms-header #navAccount { white-space:nowrap; padding-inline:5px }
-  .ms-header:has(.nav-tier) .ms-pro { display:none }
+  .ms-header #navAccount:has(.nav-tier) { gap:4px }
 }
 @media (max-width:389px) {
+  .ms-header #navAccount .nav-tier:not(.pro) { display:none }
   .ms-header .brand { font-size:1rem; gap:5px }
   .ms-header .brand .logo { width:26px; height:26px }
   .ms-header .icon-btn { width:38px }
   .ms-header .ms-pro { padding-inline:8px }
 }
 @container (max-width:20rem) {
-  .ms-header:has(#navAccount:not([hidden])) .ms-pro { display:none }
+  .ms-header:has(#navAccount[role="button"]) .ms-pro { display:none }
 }
 @media (max-width:360px) {
   body[data-ms-site] .ms-header .nav-inner { gap:0; padding-inline:8px }

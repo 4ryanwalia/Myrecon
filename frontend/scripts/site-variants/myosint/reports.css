@@ -1,3 +1,22 @@
+/* The upgrade is separate from findings, including in map view. */
+#results .ms-upgrade {
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin:16px 0;
+  padding:clamp(14px,3vw,22px); border-radius:var(--ms-panel);
+  background:color-mix(in srgb,var(--ms-pro) 5%,var(--ms-surface));
+  border:1px solid color-mix(in srgb,var(--ms-pro) 38%,var(--ms-line));
+}
+#results .ms-upgrade > :first-child { flex:2 1 21rem }
+#results .ms-upgrade h3 { font:650 1.06rem/1.35 var(--ms-sans); color:var(--ms-text); margin:0 }
+#results .ms-upgrade p { font:450 .9rem/1.5 var(--ms-sans); color:var(--ms-sub); margin:5px 0 0 }
+#results .ms-upgrade .ms-terms { font-size:.8rem; color:var(--ms-muted) }
+#results .ms-offer-actions { flex:1 1 14rem; display:grid; gap:4px; text-align:center }
+#results .ms-offer-actions .btn { background:var(--ms-pro); color:var(--ms-on-pro); min-height:44px; white-space:normal }
+#results .ms-alternative {
+  display:grid; place-items:center; background:none; color:var(--ms-sub); cursor:pointer; min-height:40px;
+  border:none; font:550 .84rem/1.4 var(--ms-sans); text-decoration:underline; text-underline-offset:3px;
+}
+@media print { #results .ms-upgrade { display:none } }
+
 /* Interactive sample and local report annotations */
 #example-investigation {
   border-top: 1px solid var(--ms-line);

@@ -113,6 +113,12 @@ body.home-page #toolPanel .input-wrap .input {
 .input-wrap:has(input:focus,input:not(:placeholder-shown),input[type=password]) .ms-shortcut,.input-wrap.revealing .ms-shortcut { display:none }
 body.home-page .hero-tool #runBtn { width:auto; min-width:160px; min-height:52px; padding:0 22px; border-radius:9px; font:660 .98rem/1.3 var(--ms-sans); gap:12px; box-shadow:none }
 .hero-tool #runBtn::after { font-size:1.2rem }
+#tool:not([data-mode="deepsearch"]) #ms-deep-upgrade,
+body.home-page #tool[data-mode="deepsearch"]:has(#ms-deep-upgrade:not([hidden])) #runBtn { display:none }
+#tool[data-mode="deepsearch"] #ms-deep-upgrade:not([hidden]) {
+  display:flex; align-items:center; justify-content:center; min-height:48px; padding:10px 18px;
+  border-radius:9px; color:var(--ms-on-pro); background:var(--ms-pro); text-align:center;
+}
 body.home-page #toolPanel #panelSub { margin:0; color:var(--ms-sub); font:430 .9rem/1.5 var(--ms-sans); text-align:left }
 #ms-error { order:-2; color:var(--ms-error); font-size:.92rem }
 #detectHint { order:-1 }

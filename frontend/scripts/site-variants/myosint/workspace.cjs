@@ -61,6 +61,7 @@ function homepage(html) {
     .replace('<div class="email-options"', '<p class="ms-deep-context" id="ms-deep-context">Use your own details or information you have permission to review. Searches may reach external providers. <a href="/privacy.html">Privacy details</a></p><div class="email-options"')
     .replace('aria-describedby="panelSub"', 'aria-describedby="panelSub ms-error" aria-keyshortcuts="/"')
     .replace('id="queryInput"', 'id="queryInput" enterkeyhint="search"')
+    .replace('<button class="btn btn-ghost" id="dsStop"', '<a id="ms-deep-upgrade" class="btn" href="/pricing#plans" hidden>Review Pro plans</a><button class="btn btn-ghost" id="dsStop"')
     .replace('<button class="reveal-btn"', '<kbd class="ms-shortcut" aria-hidden="true">/</kbd><button class="reveal-btn"')
     .replace('<div class="detect-hint"', '<div id="ms-error" role="alert" hidden></div><div class="detect-hint"')
     .replace('aria-describedby="linkedAccountsHelp" checked','aria-describedby="linkedAccountsHelp"')

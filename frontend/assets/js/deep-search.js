@@ -203,10 +203,17 @@
     $("#dsSignIn").hidden = !!state.user || !A?.enabled;
     $("#dsUpgrade").hidden = paid || pending || guest;
     if (workspace) {
-      $("#dsUpgrade").textContent = state.account?.trial_eligible === false ? "Review Pro plans" : "Review Pro and trial terms";
+      const trial = A?.canTryPro?.();
+      for (const link of [$("#dsUpgrade"), $("#ms-deep-upgrade")]) {
+        if (!link) continue;
+        link.hidden = paid || pending || guest;
+        link.href = trial ? "/pricing#trial" : "/pricing#plans";
+        link.textContent = trial ? "Try Pro free for 3 days" : "Review Pro plans";
+      }
       if (guest) $("#dsAccessNote").textContent = "Preview up to one finding if available. A Pro account is required to see the full report.";
       else if (!paid && !pending && !guestReport) $("#dsAccessNote").textContent = "Review public mentions and their sources with Pro. Deep Search doesn’t use Extended credits.";
       else if (paid) $("#dsAccessNote").textContent = "Your plan includes Deep Search. It doesn’t use Extended credits.";
+      if (trial && !paid) $("#dsAccessNote").textContent += " Payment authorization required. Auto-renews until cancelled.";
     }
     $("#dsRetryAccess").hidden = !pending && !(state.user && guestReport);
     $("#dsRetryAccess").textContent = pending ? "Retry plan check" : paid && guestReport ? "Refresh retained results" : "Refresh access";

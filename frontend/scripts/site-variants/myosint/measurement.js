@@ -41,7 +41,7 @@
       if (pricing && name === 'subscription' && ['return', 'cancel'].includes(value)) continue;
       return false;
     }
-    return !location.hash || ['#example-investigation', '#tool', '#plans', '#manage', '#consent', '#deep-search',
+    return !location.hash || ['#example-investigation', '#tool', '#plans', '#trial', '#week-pass', '#account', '#manage', '#consent', '#deep-search',
       '#tab-password', '#benchmarks', '#dsHelp', '#free-account'].includes(location.hash)
       || tools.some(tool => location.hash === '#tool=' + tool);
   }

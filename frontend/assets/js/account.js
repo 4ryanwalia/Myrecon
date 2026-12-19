@@ -110,11 +110,20 @@
     if (source) showError(failure(code, source));
   }
 
+  function signedIn(cred, source) {
+    record("signUp", mod.getAdditionalUserInfo(cred)?.isNewUser, source);
+    // Only a deliberate account entry should change the workspace. A restored
+    // session or sign-in for a particular report must leave the selection alone.
+    if (["homepage", "guide", "nav"].includes(source)) {
+      document.getElementById("free-account")?.dispatchEvent(new Event("account-entry"));
+    }
+  }
+
   async function finishRedirect() {
     try {
       const cred = await mod.getRedirectResult(auth);
       if (cred?.user) {
-        record("signUp", mod.getAdditionalUserInfo(cred)?.isNewUser, pendingRedirect || "unknown");
+        signedIn(cred, pendingRedirect || "unknown");
         pendingRedirect = null;
       } else {
         // An ordinary page load has no pending attempt, even with a restored session.
@@ -209,7 +218,7 @@
         // A caller may need the token before the first auth-state notification.
         user = cred.user;
         hint(true);
-        record("signUp", mod.getAdditionalUserInfo(cred)?.isNewUser, source);
+        signedIn(cred, source);
         return cred;
       } catch (e) {
         // Falling back is still the same attempt, not a terminal failure.
@@ -341,10 +350,16 @@
     }
   }
 
+  // The pricing page also checks the subscription and provider before review.
+  function canTryPro() {
+    return !!user && account?.trial_eligible === true && !account.standard_scans_unlimited
+      && !account.payment_overdue && !account.extended_scans_unlimited && !account.pass_until;
+  }
+
   window.MyReconAccount = {
     get enabled() { return enabled; },
     ready, load, signIn, signInRedirect, signOut, authHeaders, token, refreshAccount, onChange, state,
-    friendly, avatarHtml, wireAvatar,
+    friendly, avatarHtml, wireAvatar, canTryPro,
   };
 
   // ---- start-up -------------------------------------------------------

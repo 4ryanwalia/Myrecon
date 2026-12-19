@@ -33,7 +33,9 @@ function pricingPage(html) {
         '<p class="visually-hidden" id="savingsBasis">Annual savings are compared with twelve monthly payments.</p>');
 
       free.querySelector('.plan-description').textContent = 'Everyday checks of your digital footprint';
-      pro.querySelector('.plan-description').textContent = 'Wider coverage and public mentions';
+      pro.querySelector('.plan-description').textContent = 'Check 3,000+ sites and trace public mentions to their sources';
+      find('#account .account-box').insertAdjacentHTML('afterend',
+        '<button type="button" class="btn" id="ms-account-trial" aria-haspopup="dialog" hidden>Try Pro free for 3 days</button>');
       find('#proPrice').parentNode.setAttribute('aria-live', 'polite');
       find('#proPeriod').after(find('#proAnchor'));
       find('#proAnchor').setAttribute('title', 'Cost of 12 monthly payments');
