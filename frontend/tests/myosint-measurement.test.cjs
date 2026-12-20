@@ -41,6 +41,60 @@ function fixture(pricing) {
     '<footer><div class="site-footer__bottom"></div></footer></body></html>', pricing ? '/pricing.html' : '/index.html');
 }
 
+test('account steps require explicit permission and distinguish real clicks from opening a review', async t => {
+  const browser = await chromium.launch({ channel:'chrome', headless:true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const steps = [];
+  await page.addInitScript(() => {
+    window.MyReconAccount = {
+      state: () => ({ user:{ uid:'private-id' } }), canTryPro: () => true,
+      authHeaders: async () => ({ Authorization:'Bearer fixture' })
+    };
+  });
+  await page.route('**/*', route => {
+    const req = route.request(), url = new URL(req.url());
+    if (url.hostname === 'www.googletagmanager.com') return route.fulfill({ body:'', contentType:'text/javascript' });
+    if (url.pathname === '/api/trial-steps') {
+      assert.equal(req.headers().authorization, 'Bearer fixture');
+      assert.equal(req.headers().referer, undefined);
+      assert.deepEqual(Object.keys(req.postDataJSON()), ['step']);
+      steps.push(req.postDataJSON().step);
+      return route.fulfill({status:204});
+    }
+    if (url.pathname === '/pricing') return route.fulfill({contentType:'text/html',body:fixture(true)
+      .replace('</dialog>', '<input id="basicConsent" type="checkbox"></dialog>')});
+    if (url.pathname === '/assets/js/myosint-measurement.js') return route.fulfill({
+      contentType:'text/javascript',body:read(variant + 'measurement.js')});
+    return route.fulfill({contentType:'text/javascript',body:''});
+  });
+  await page.goto(origin + '/pricing#trial');
+  await page.locator('[data-subscribe]').click();
+  await page.keyboard.press('Escape');
+  assert.deepEqual(steps, []);
+  await page.locator('summary').click();
+  await page.locator(settings).check();
+  await page.evaluate(() => document.querySelector('[data-subscribe]').click());
+  await page.locator('#basicConsent').check();
+  await page.evaluate(() => MyOsintMeasure.continuing());
+  await page.keyboard.press('Escape');
+  await page.waitForLoadState('networkidle');
+  assert(!steps.includes('trial_clicked'));
+  await page.locator('[data-subscribe]').click();
+  const handoff = page.waitForResponse(response => response.url().endsWith('/api/trial-steps')
+    && response.request().postDataJSON().step === 'provider_opened');
+  await page.evaluate(() => MyOsintMeasure.provider('opened','monthly'));
+  await handoff;
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('dialog').open);
+  const dismissal = page.waitForResponse(response => response.url().endsWith('/api/trial-steps')
+    && response.request().postDataJSON().step === 'provider_dismissed');
+  await page.evaluate(() => MyOsintMeasure.provider('dismissed','monthly'));
+  await dismissal;
+  assert.deepEqual(steps.sort(), ['eligible','pricing_viewed','trial_landed','offer_seen','review_opened',
+    'terms_checked','continue_clicked','review_closed','trial_clicked','provider_opened','provider_dismissed'].sort());
+});
+
 test('analytics consent, privacy signals, report visibility, checkout and redaction with a local mock tag', async t => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   t.after(() => browser.close());

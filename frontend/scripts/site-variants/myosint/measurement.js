@@ -132,18 +132,48 @@
     } catch { return false; }
   }
 
+  // A previous analytics-only choice never authorizes account-linked events.
+  let accountConsent = false;
+  const recorded = new Set();
+  const visibleOffers = new Set();
+  const trialEntry = pricing && location.hash === '#trial';
+  async function step(name) {
+    try {
+      const account = window.MyReconAccount;
+      const uid = account?.state?.().user?.uid;
+      if (!uid || !accountConsent || !accepted() || !publicAddress()) return;
+      const key = uid + ':' + name;
+      if (recorded.has(key)) return;
+      recorded.add(key);
+      const headers = await account.authHeaders();
+      if (!headers.Authorization || !accountConsent || !accepted() || uid !== account.state().user?.uid) return;
+      const response = await fetch((window.MYRECON?.apiBase || '') + '/api/trial-steps', {
+        method:'POST', keepalive:true, credentials:'omit', referrerPolicy:'no-referrer',
+        headers:{ ...headers, 'Content-Type':'application/json' }, body:JSON.stringify({step:name})
+      });
+      if (!response.ok) recorded.delete(key);
+    } catch { /* Measurement cannot block navigation or payment. */ }
+  }
+  function accountReady() {
+    if (!window.MyReconAccount?.canTryPro?.()) return;
+    step('eligible');
+    for (const el of visibleOffers) if (el.isConnected && isTrial(el)) step('offer_seen');
+    if (pricing) step('pricing_viewed');
+    if (trialEntry) step('trial_landed');
+  }
   function sync(value) {
-    control.checked = value === 'yes';
+    accountConsent = value === 'yes-checkout';
+    control.checked = accountConsent || value === 'yes';
     control.disabled = Boolean(blocked());
     status.textContent = control.disabled ? 'Analytics is disabled by privacy or testing preferences.'
       : !publicAddress() ? 'Analytics is paused for this address.' : '';
-    if (control.checked && !control.disabled) enable();
+    if (control.checked && !control.disabled) { enable(); accountReady(); }
     else if (frame) disable();
   }
   panel.hidden = false;
   try { sync(localStorage.getItem(key)); } catch { sync(null); }
   control.addEventListener('change', () => {
-    const value = control.checked ? 'yes' : 'no';
+    const value = control.checked ? 'yes-checkout' : 'no';
     sync(value);
     try { localStorage.setItem(key, value); }
     catch { status.textContent = 'This choice applies only to this page. Browser storage is unavailable.'; }
@@ -152,9 +182,52 @@
     if (e.key === key || e.key === null) sync(e.newValue);
   });
 
+  const offer = 'a[href="/pricing#trial"], #ms-account-trial, [data-subscribe], [data-trial-offer^="gate_"]';
+  function isTrial(el) {
+    return window.MyReconAccount?.canTryPro?.() && !el.disabled &&
+      (!pricing || $('#trialTimeline')?.hidden === false);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const account = window.MyReconAccount;
+    account?.onChange?.(accountReady);
+    Promise.resolve(account?.ready).then(accountReady);
+    if (!window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= .5 && entry.isIntersecting) {
+          visibleOffers.add(entry.target);
+          if (isTrial(entry.target)) step('offer_seen');
+        } else visibleOffers.delete(entry.target);
+      }
+    }, { threshold:.5 });
+    const watch = node => {
+      if (node.matches?.(offer)) observer.observe(node);
+      node.querySelectorAll?.(offer).forEach(el => observer.observe(el));
+    };
+    watch(document);
+    new MutationObserver(changes => {
+      for (const change of changes) {
+        if (change.type === 'attributes') watch(change.target);
+        else change.addedNodes.forEach(watch);
+      }
+      for (const el of visibleOffers) if (!el.isConnected) visibleOffers.delete(el);
+    }).observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['href'] });
+  });
+  document.addEventListener('click', event => {
+    const target = event.target.closest(offer);
+    // Pricing also opens reviews programmatically on arrival. Those are
+    // review impressions, never a second human button click.
+    if (!event.isTrusted) return;
+    if (target && isTrial(target)) step('trial_clicked');
+    else if (event.target.closest('.ms-header .ms-pro') && window.MyReconAccount?.canTryPro?.()) step('plans_clicked');
+  }, true);
+
   let sampleOpened = false, sampleComplete = false, firstPro = false;
   let reviewPlan, handedOff = false, dismissed = false, failed = false;
+  let trialReview = false;
   window.MyOsintMeasure = Object.freeze({
+    unavailable() { if (trialEntry) step('review_unavailable'); },
+    continuing() { if (trialReview) step('continue_clicked'); },
     sample(step) {
       if (step === 'opened' && !sampleOpened) sampleOpened = send('sample_report_opened');
       if (step === 'completed' && sampleOpened && !sampleComplete) sampleComplete = send('sample_report_completed');
@@ -191,6 +264,7 @@
     },
     provider(step, plan) {
       if (!pricing || !plans.includes(plan)) return;
+      if (trialReview) providerStep(step);
       if (step === 'opened') {
         handedOff = true;
         failed = dismissed = false;
@@ -229,8 +303,15 @@
       send('coverage_selected', { coverage: value === 'full' ? 'standard' : value === 'standard' ? 'quick' : value });
     }
   });
+  function providerStep(action) {
+    if (['opened', 'failed', 'dismissed'].includes(action)) step('provider_' + action);
+    else if (action === 'error') step('checkout_error');
+  }
   if (pricing) {
     const dialog = $('#subscriptionDialog');
+    $('#basicConsent')?.addEventListener('change', event => {
+      if (trialReview && dialog?.open) step(event.target.checked ? 'terms_checked' : 'terms_unchecked');
+    });
     document.addEventListener('click', event => {
       if (event.target.closest('.pricing-sample a')) send('sample_report_link_clicked');
       if (event.target.closest('#regionSwitch')) {
@@ -244,9 +325,16 @@
       if (!plans.includes(plan)) return;
       reviewPlan = plan;
       handedOff = false;
-      if ($('#trialTimeline')?.hidden === false) send('trial_cta_clicked', fields(plan));
+      trialReview = $('#trialTimeline')?.hidden === false;
+      if (trialReview) {
+        step('review_opened');
+        if (event.isTrusted) send('trial_cta_clicked', fields(plan));
+      }
     });
     dialog?.addEventListener('close', () => {
+      if (trialReview && !handedOff) step('review_closed');
+      // Razorpay closes the native dialog before reporting its own outcome.
+      if (!handedOff) trialReview = false;
       if (reviewPlan && !handedOff) send('checkout_review_closed', fields(reviewPlan));
       reviewPlan = null;
     });

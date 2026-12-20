@@ -59,6 +59,22 @@ def client():
     return app_module.app.test_client()
 
 
+def test_trial_steps_are_bounded_authenticated_and_separate_from_billing(client):
+    url = "/api/trial-steps"
+    headers = {"Origin": "https://www.myosintapp.com"}
+    step = {"step": "trial_clicked"}
+    assert client.post(url, headers=headers, json=step).status_code == 401
+    headers["Authorization"] = "Bearer " + _token()
+    for invalid in ({"step": "paid"}, {**step, "uid": "other"}, {**step, "query": "private"}, ["trial_clicked"]):
+        assert client.post(url, headers=headers, json=invalid).status_code == 400
+    assert client.post(url, headers={**headers, "Origin": "https://www.myrecon.xyz"}, json=step).status_code == 403
+    for _ in range(2):
+        assert client.post(url, headers=headers, json=step).status_code == 204
+    saved = store.store.get("web/analytics/myosint_steps/user-1")
+    assert set(saved) == {"trial_clicked"} and isinstance(saved["trial_clicked"], int)
+    assert not store.store.get("web/users/user-1")
+
+
 def _scan(client, token=None, scope="standard", ip="8.8.8.8"):
     headers = {"Content-Type": "application/json", "X-Forwarded-For": ip}
     if token:

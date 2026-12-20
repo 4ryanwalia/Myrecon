@@ -35,6 +35,7 @@ log = logging.getLogger("myrecon")
 
 _cache = TTLCache(ttl=config.CACHE_TTL)
 _limiter = RateLimiter(config.RATE_LIMIT_REQUESTS, config.RATE_LIMIT_WINDOW)
+_trial_event_limiter = RateLimiter(45, 60)
 _worker_limiter = RateLimiter(120, 60)
 _public_enrich_limiter = RateLimiter(10, 60)
 PUBLIC_ENRICH_PLATFORMS = frozenset({"Instagram", "Pinterest", "TikTok", "Threads"})
@@ -191,7 +192,9 @@ def _register_hooks(app: Flask) -> None:
             return None
         if not request.path.startswith("/api/"):
             return None
-        allowed, retry_after = _limiter.check(_client_ip())
+        # Optional measurement must never exhaust a buyer's checkout quota.
+        limiter = _trial_event_limiter if request.path == "/api/trial-steps" else _limiter
+        allowed, retry_after = limiter.check(_client_ip())
         if not allowed:
             resp = responses.error(
                 "Rate limit exceeded. Please slow down and try again shortly.",
@@ -1210,6 +1213,31 @@ def _register_routes(app: Flask) -> None:
             raise AccountsUnavailable()
         return responses.ok({"account": plans.get_account(
             user["sub"], user.get("email", ""), user.get("name", ""))})
+
+    @app.route("/api/trial-steps", methods=["POST", "OPTIONS"])
+    def trial_steps():
+        """Optional MyOSINT UI signals only. Billing records remain authoritative."""
+        if request.method == "OPTIONS":
+            return ("", 204)
+        import time
+        from core import store
+        if request.headers.get("Origin") not in ("https://www.myosintapp.com", "https://myosintapp.com"):
+            return ("", 403)
+        user = _require_user()
+        body = _json_body()
+        stages = ("eligible", "offer_seen", "trial_clicked", "plans_clicked", "pricing_viewed",
+                  "trial_landed", "review_opened", "terms_checked", "terms_unchecked",
+                  "continue_clicked", "review_closed", "provider_opened", "provider_dismissed",
+                  "provider_failed", "checkout_error", "review_unavailable")
+        if (not isinstance(body, dict) or set(body) != {"step"} or body["step"] not in stages
+                or any(c in user["sub"] for c in "/.#$[]")):
+            return ("", 400)
+        if not store.persistent():
+            raise AccountsUnavailable()
+        # Bounded to one server timestamp per step and account. Never write
+        # client-provided identifiers, search data, payment data or free text.
+        store.store.set(f"web/analytics/myosint_steps/{user['sub']}/{body['step']}", int(time.time() * 1000))
+        return ("", 204)
 
     @app.route("/api/billing/pass", methods=["POST", "OPTIONS"])
     def api_billing_pass():

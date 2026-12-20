@@ -3,8 +3,8 @@
 const tag = /<script\s+async\s+src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-3L8YYC6NKF"><\/script>/;
 const settings = `<details class="ms-measure" hidden>
   <summary>Tool analytics settings</summary>
-  <label><input type="checkbox" id="ms-measure-choice" autocomplete="off" aria-describedby="ms-measure-help"> Allow Google Analytics on tool and pricing pages</label>
-  <p id="ms-measure-help">Optional cookies help us measure tool use, sign-ins, sign-ups and checkout steps. We report plan conversions to Google Ads with ad storage denied. Search text, findings and payment credentials are excluded. This choice stays in this browser. <a href="/cookies.html#consent">Cookie policy</a></p>
+  <label><input type="checkbox" id="ms-measure-choice" autocomplete="off" aria-describedby="ms-measure-help"> Allow Google Analytics and MyOSINT checkout measurement</label>
+  <p id="ms-measure-help">Optional cookies help measure tool use and sign-ups. For signed-in users, MyOSINT also links trial button views, clicks and checkout steps to the account. We report plan conversions to Google Ads with ad storage denied. Search text, findings and payment credentials are excluded. This choice stays in this browser. <a href="/cookies.html#consent">Cookie policy</a></p>
   <p role="status"></p>
 </details>`;
 const style = `<style>

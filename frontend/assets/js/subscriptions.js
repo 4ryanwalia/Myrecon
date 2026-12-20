@@ -631,6 +631,7 @@
         },
         onClick: (_data, actions) => {
           if (!canStart()) return actions.reject();
+          window.MyOsintMeasure?.continuing?.();
           session.rejected = false;
           return actions.resolve();
         },
@@ -807,6 +808,7 @@
 
   document.addEventListener("DOMContentLoaded", async () => {
     if (!$("#startBasic")) return;
+    $("#startBasic").addEventListener("click", () => window.MyOsintMeasure?.continuing?.());
     $("#regionSwitch")?.addEventListener("click", () => {
       if (busy) return;
       explicitRegion = region() === "in" ? "intl" : "in";
@@ -982,7 +984,9 @@
         if (!interacted && !$("dialog[open]")) {
           $("#plans")?.scrollIntoView({ block:"start" });
           // Reuse the normal review handler, which starts with consent off.
-          reviewButton(intent)?.click();
+          const review = reviewButton(intent);
+          if (review) review.click();
+          else if (intent === "#trial") window.MyOsintMeasure?.unavailable?.();
         }
       }
     }
