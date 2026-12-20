@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "status": "measured",
-  "updated_at_utc": "2026-12-19T09:25:48Z",
-  "next_update_due_utc": "2026-12-20T09:25:48Z",
+  "updated_at_utc": "2026-12-20T09:33:39Z",
+  "next_update_due_utc": "2026-12-21T09:33:39Z",
   "schedule": {
     "interval_hours": 24,
     "cron_utc": "17 3 * * *",
@@ -83566,12 +83566,1088 @@
           }
         }
       ]
+    },
+    {
+      "started_at_utc": "2026-12-20T09:33:01Z",
+      "finished_at_utc": "2026-12-20T09:33:39Z",
+      "version_or_commit": "3ddde25005d3118cc90c4afb544dd01f8f23adf6",
+      "benchmark_harness_sha256": "40497ac985c6c0bdbe3ff89f299dbdf3c10e960afdf935c6777bb58c6c8420f5",
+      "dataset_id": "public-controls-v1",
+      "dataset_sha256": "40a7ac2534d4b500fd6095f752055d3b1eefae9338258fc6e3465b6db28c72ee",
+      "username_count": 10,
+      "platforms": [
+        "GitHub",
+        "GitLab",
+        "Hacker News"
+      ],
+      "cache_state": "application cache bypassed",
+      "network_environment": "GitHub Actions",
+      "tools": {
+        "myrecon": {
+          "TP": 11,
+          "TN": 19,
+          "FP": 0,
+          "FN": 0,
+          "unknown": 0,
+          "unscored": 0,
+          "unknown_negative": 0,
+          "total": 30,
+          "scored": 30,
+          "negative_denominator": 19,
+          "false_positive_rate_percent": 0.0,
+          "accuracy_percent": 100.0,
+          "coverage_percent": 100.0,
+          "p50_seconds": 0.27,
+          "p95_seconds": 0.311
+        },
+        "http200_baseline": {
+          "TP": 9,
+          "TN": 5,
+          "FP": 2,
+          "FN": 0,
+          "unknown": 14,
+          "unscored": 0,
+          "unknown_negative": 12,
+          "total": 30,
+          "scored": 16,
+          "negative_denominator": 7,
+          "false_positive_rate_percent": 28.57,
+          "accuracy_percent": 87.5,
+          "coverage_percent": 53.33,
+          "p50_seconds": 0.61,
+          "p95_seconds": 1.0
+        },
+        "sherlock": {
+          "TP": 9,
+          "TN": 12,
+          "FP": 1,
+          "FN": 0,
+          "unknown": 8,
+          "unscored": 0,
+          "unknown_negative": 6,
+          "total": 30,
+          "scored": 22,
+          "negative_denominator": 13,
+          "false_positive_rate_percent": 7.69,
+          "accuracy_percent": 95.45,
+          "coverage_percent": 73.33,
+          "p50_seconds": 0.459,
+          "p95_seconds": 0.737
+        },
+        "maigret": {
+          "TP": 11,
+          "TN": 19,
+          "FP": 0,
+          "FN": 0,
+          "unknown": 0,
+          "unscored": 0,
+          "unknown_negative": 0,
+          "total": 30,
+          "scored": 30,
+          "negative_denominator": 19,
+          "false_positive_rate_percent": 0.0,
+          "accuracy_percent": 100.0,
+          "coverage_percent": 100.0,
+          "p50_seconds": 0.271,
+          "p95_seconds": 0.346
+        }
+      },
+      "tool_metadata": {
+        "myrecon": {
+          "label": "MyRecon",
+          "version": "3ddde250",
+          "commit": "3ddde25005d3118cc90c4afb544dd01f8f23adf6",
+          "status": "measured",
+          "python_version": "3.12.16",
+          "requests_version": "2.34.2",
+          "max_connections": 3,
+          "connect_timeout_seconds": 6,
+          "read_timeout_seconds": 8,
+          "deadline_seconds": 45
+        },
+        "sherlock": {
+          "label": "Sherlock",
+          "package": "sherlock-project",
+          "version": "0.16.2",
+          "repository": "https://github.com/sherlock-project/sherlock",
+          "commit": "e40a45ec2a074b90703b3b4b842c8a3adbd6ada3",
+          "status": "measured",
+          "timeout_seconds": 8,
+          "max_connections": 3,
+          "parsing": false,
+          "enrichment": false,
+          "retries": 0,
+          "python_version": "3.12.16",
+          "requests_version": "2.34.2",
+          "site_database_sha256": "9be547309225fa83e62195188f16dcdb957c3aa6a81082d4a260489f8977f74a"
+        },
+        "maigret": {
+          "label": "Maigret",
+          "package": "maigret",
+          "version": "0.6.6",
+          "repository": "https://github.com/soxoj/maigret",
+          "commit": "b6642744988e7e6c2d21f75db60ec3093019ba25",
+          "status": "measured",
+          "timeout_seconds": 8,
+          "max_connections": 3,
+          "parsing": false,
+          "enrichment": false,
+          "retries": 0,
+          "python_version": "3.12.16",
+          "requests_version": "2.34.2",
+          "site_database_sha256": "d076e8bcd4517f215df28df7034431385bb12a085a28c4d1ca941cae66336d4b"
+        }
+      },
+      "username_timings_seconds": [
+        {
+          "username": "torvalds",
+          "myrecon": 0.308,
+          "http200_baseline": 0.833,
+          "sherlock": 0.54,
+          "maigret": 0.36
+        },
+        {
+          "username": "octocat",
+          "myrecon": 0.31,
+          "http200_baseline": 0.625,
+          "sherlock": 0.523,
+          "maigret": 0.324
+        },
+        {
+          "username": "defunkt",
+          "myrecon": 0.312,
+          "http200_baseline": 1.121,
+          "sherlock": 0.784,
+          "maigret": 0.32
+        },
+        {
+          "username": "mojombo",
+          "myrecon": 0.307,
+          "http200_baseline": 0.7,
+          "sherlock": 0.655,
+          "maigret": 0.328
+        },
+        {
+          "username": "sindresorhus",
+          "myrecon": 0.304,
+          "http200_baseline": 0.852,
+          "sherlock": 0.679,
+          "maigret": 0.317
+        },
+        {
+          "username": "mrbench-a7b32c91d8e04f6a",
+          "myrecon": 0.207,
+          "http200_baseline": 0.495,
+          "sherlock": 0.383,
+          "maigret": 0.217
+        },
+        {
+          "username": "mrbench-b9e61d03a4c72f85",
+          "myrecon": 0.211,
+          "http200_baseline": 0.503,
+          "sherlock": 0.386,
+          "maigret": 0.224
+        },
+        {
+          "username": "mrbench-c4f82a16b9d03e57",
+          "myrecon": 0.236,
+          "http200_baseline": 0.543,
+          "sherlock": 0.383,
+          "maigret": 0.216
+        },
+        {
+          "username": "mrbench-d6a91e38c2b74f05",
+          "myrecon": 0.207,
+          "http200_baseline": 0.595,
+          "sherlock": 0.375,
+          "maigret": 0.217
+        },
+        {
+          "username": "mrbench-e2c57b90d4a16f83",
+          "myrecon": 0.206,
+          "http200_baseline": 0.464,
+          "sherlock": 0.395,
+          "maigret": 0.218
+        }
+      ],
+      "checks": [
+        {
+          "username": "torvalds",
+          "platform": "GitHub",
+          "reference": {
+            "verdict": "found",
+            "status_code": 200,
+            "source_url": "https://api.github.com/users/torvalds",
+            "checked_at_utc": "2026-12-20T09:33:01Z"
+          },
+          "myrecon": {
+            "verdict": "found",
+            "reason_code": "api_user",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "found",
+            "status_code": 200
+          },
+          "sherlock": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "torvalds",
+          "platform": "GitLab",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://gitlab.com/api/v4/users?username=torvalds",
+            "checked_at_utc": "2026-12-20T09:33:02Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "found",
+            "status_code": 200
+          },
+          "sherlock": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "torvalds",
+          "platform": "Hacker News",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://hacker-news.firebaseio.com/v0/user/torvalds.json",
+            "checked_at_utc": "2026-12-20T09:33:02Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "found",
+            "status_code": 200
+          },
+          "sherlock": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "octocat",
+          "platform": "GitHub",
+          "reference": {
+            "verdict": "found",
+            "status_code": 200,
+            "source_url": "https://api.github.com/users/octocat",
+            "checked_at_utc": "2026-12-20T09:33:04Z"
+          },
+          "myrecon": {
+            "verdict": "found",
+            "reason_code": "api_user",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "found",
+            "status_code": 200
+          },
+          "sherlock": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "octocat",
+          "platform": "GitLab",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://gitlab.com/api/v4/users?username=octocat",
+            "checked_at_utc": "2026-12-20T09:33:04Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 403
+          },
+          "sherlock": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "octocat",
+          "platform": "Hacker News",
+          "reference": {
+            "verdict": "found",
+            "status_code": 200,
+            "source_url": "https://hacker-news.firebaseio.com/v0/user/octocat.json",
+            "checked_at_utc": "2026-12-20T09:33:05Z"
+          },
+          "myrecon": {
+            "verdict": "found",
+            "reason_code": "api_user",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "found",
+            "status_code": 200
+          },
+          "sherlock": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "defunkt",
+          "platform": "GitHub",
+          "reference": {
+            "verdict": "found",
+            "status_code": 200,
+            "source_url": "https://api.github.com/users/defunkt",
+            "checked_at_utc": "2026-12-20T09:33:06Z"
+          },
+          "myrecon": {
+            "verdict": "found",
+            "reason_code": "api_user",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "found",
+            "status_code": 200
+          },
+          "sherlock": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "defunkt",
+          "platform": "GitLab",
+          "reference": {
+            "verdict": "found",
+            "status_code": 200,
+            "source_url": "https://gitlab.com/api/v4/users?username=defunkt",
+            "checked_at_utc": "2026-12-20T09:33:07Z"
+          },
+          "myrecon": {
+            "verdict": "found",
+            "reason_code": "api_user",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "found",
+            "status_code": 200
+          },
+          "sherlock": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "defunkt",
+          "platform": "Hacker News",
+          "reference": {
+            "verdict": "found",
+            "status_code": 200,
+            "source_url": "https://hacker-news.firebaseio.com/v0/user/defunkt.json",
+            "checked_at_utc": "2026-12-20T09:33:07Z"
+          },
+          "myrecon": {
+            "verdict": "found",
+            "reason_code": "api_user",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 429
+          },
+          "sherlock": {
+            "verdict": "unknown",
+            "native_status": "AVAILABLE",
+            "status_code": 429
+          },
+          "maigret": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mojombo",
+          "platform": "GitHub",
+          "reference": {
+            "verdict": "found",
+            "status_code": 200,
+            "source_url": "https://api.github.com/users/mojombo",
+            "checked_at_utc": "2026-12-20T09:33:09Z"
+          },
+          "myrecon": {
+            "verdict": "found",
+            "reason_code": "api_user",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "found",
+            "status_code": 200
+          },
+          "sherlock": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mojombo",
+          "platform": "GitLab",
+          "reference": {
+            "verdict": "found",
+            "status_code": 200,
+            "source_url": "https://gitlab.com/api/v4/users?username=mojombo",
+            "checked_at_utc": "2026-12-20T09:33:09Z"
+          },
+          "myrecon": {
+            "verdict": "found",
+            "reason_code": "api_user",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "found",
+            "status_code": 200
+          },
+          "sherlock": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mojombo",
+          "platform": "Hacker News",
+          "reference": {
+            "verdict": "found",
+            "status_code": 200,
+            "source_url": "https://hacker-news.firebaseio.com/v0/user/mojombo.json",
+            "checked_at_utc": "2026-12-20T09:33:10Z"
+          },
+          "myrecon": {
+            "verdict": "found",
+            "reason_code": "api_user",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 429
+          },
+          "sherlock": {
+            "verdict": "unknown",
+            "native_status": "AVAILABLE",
+            "status_code": 429
+          },
+          "maigret": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "sindresorhus",
+          "platform": "GitHub",
+          "reference": {
+            "verdict": "found",
+            "status_code": 200,
+            "source_url": "https://api.github.com/users/sindresorhus",
+            "checked_at_utc": "2026-12-20T09:33:11Z"
+          },
+          "myrecon": {
+            "verdict": "found",
+            "reason_code": "api_user",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "found",
+            "status_code": 200
+          },
+          "sherlock": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "sindresorhus",
+          "platform": "GitLab",
+          "reference": {
+            "verdict": "found",
+            "status_code": 200,
+            "source_url": "https://gitlab.com/api/v4/users?username=sindresorhus",
+            "checked_at_utc": "2026-12-20T09:33:12Z"
+          },
+          "myrecon": {
+            "verdict": "found",
+            "reason_code": "api_user",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "found",
+            "status_code": 200
+          },
+          "sherlock": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "found",
+            "native_status": "CLAIMED",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "sindresorhus",
+          "platform": "Hacker News",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://hacker-news.firebaseio.com/v0/user/sindresorhus.json",
+            "checked_at_utc": "2026-12-20T09:33:12Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 429
+          },
+          "sherlock": {
+            "verdict": "unknown",
+            "native_status": "AVAILABLE",
+            "status_code": 429
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mrbench-a7b32c91d8e04f6a",
+          "platform": "GitHub",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 404,
+            "source_url": "https://api.github.com/users/mrbench-a7b32c91d8e04f6a",
+            "checked_at_utc": "2026-12-20T09:33:14Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 404
+          },
+          "http200_baseline": {
+            "verdict": "not_found",
+            "status_code": 404
+          },
+          "sherlock": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 404
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 404
+          }
+        },
+        {
+          "username": "mrbench-a7b32c91d8e04f6a",
+          "platform": "GitLab",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://gitlab.com/api/v4/users?username=mrbench-a7b32c91d8e04f6a",
+            "checked_at_utc": "2026-12-20T09:33:14Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 403
+          },
+          "sherlock": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mrbench-a7b32c91d8e04f6a",
+          "platform": "Hacker News",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://hacker-news.firebaseio.com/v0/user/mrbench-a7b32c91d8e04f6a.json",
+            "checked_at_utc": "2026-12-20T09:33:15Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 429
+          },
+          "sherlock": {
+            "verdict": "unknown",
+            "native_status": "AVAILABLE",
+            "status_code": 429
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mrbench-b9e61d03a4c72f85",
+          "platform": "GitHub",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 404,
+            "source_url": "https://api.github.com/users/mrbench-b9e61d03a4c72f85",
+            "checked_at_utc": "2026-12-20T09:33:16Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 404
+          },
+          "http200_baseline": {
+            "verdict": "not_found",
+            "status_code": 404
+          },
+          "sherlock": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 404
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 404
+          }
+        },
+        {
+          "username": "mrbench-b9e61d03a4c72f85",
+          "platform": "GitLab",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://gitlab.com/api/v4/users?username=mrbench-b9e61d03a4c72f85",
+            "checked_at_utc": "2026-12-20T09:33:16Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 403
+          },
+          "sherlock": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mrbench-b9e61d03a4c72f85",
+          "platform": "Hacker News",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://hacker-news.firebaseio.com/v0/user/mrbench-b9e61d03a4c72f85.json",
+            "checked_at_utc": "2026-12-20T09:33:17Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 429
+          },
+          "sherlock": {
+            "verdict": "unknown",
+            "native_status": "AVAILABLE",
+            "status_code": 429
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mrbench-c4f82a16b9d03e57",
+          "platform": "GitHub",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 404,
+            "source_url": "https://api.github.com/users/mrbench-c4f82a16b9d03e57",
+            "checked_at_utc": "2026-12-20T09:33:18Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 404
+          },
+          "http200_baseline": {
+            "verdict": "not_found",
+            "status_code": 404
+          },
+          "sherlock": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 404
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 404
+          }
+        },
+        {
+          "username": "mrbench-c4f82a16b9d03e57",
+          "platform": "GitLab",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://gitlab.com/api/v4/users?username=mrbench-c4f82a16b9d03e57",
+            "checked_at_utc": "2026-12-20T09:33:18Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 403
+          },
+          "sherlock": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mrbench-c4f82a16b9d03e57",
+          "platform": "Hacker News",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://hacker-news.firebaseio.com/v0/user/mrbench-c4f82a16b9d03e57.json",
+            "checked_at_utc": "2026-12-20T09:33:19Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 429
+          },
+          "sherlock": {
+            "verdict": "unknown",
+            "native_status": "AVAILABLE",
+            "status_code": 429
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mrbench-d6a91e38c2b74f05",
+          "platform": "GitHub",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 404,
+            "source_url": "https://api.github.com/users/mrbench-d6a91e38c2b74f05",
+            "checked_at_utc": "2026-12-20T09:33:20Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 404
+          },
+          "http200_baseline": {
+            "verdict": "not_found",
+            "status_code": 404
+          },
+          "sherlock": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 404
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 404
+          }
+        },
+        {
+          "username": "mrbench-d6a91e38c2b74f05",
+          "platform": "GitLab",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://gitlab.com/api/v4/users?username=mrbench-d6a91e38c2b74f05",
+            "checked_at_utc": "2026-12-20T09:33:20Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 403
+          },
+          "sherlock": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mrbench-d6a91e38c2b74f05",
+          "platform": "Hacker News",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://hacker-news.firebaseio.com/v0/user/mrbench-d6a91e38c2b74f05.json",
+            "checked_at_utc": "2026-12-20T09:33:21Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 429
+          },
+          "sherlock": {
+            "verdict": "unknown",
+            "native_status": "AVAILABLE",
+            "status_code": 429
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mrbench-e2c57b90d4a16f83",
+          "platform": "GitHub",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 404,
+            "source_url": "https://api.github.com/users/mrbench-e2c57b90d4a16f83",
+            "checked_at_utc": "2026-12-20T09:33:22Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 404
+          },
+          "http200_baseline": {
+            "verdict": "not_found",
+            "status_code": 404
+          },
+          "sherlock": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 404
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 404
+          }
+        },
+        {
+          "username": "mrbench-e2c57b90d4a16f83",
+          "platform": "GitLab",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://gitlab.com/api/v4/users?username=mrbench-e2c57b90d4a16f83",
+            "checked_at_utc": "2026-12-20T09:33:22Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 403
+          },
+          "sherlock": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        },
+        {
+          "username": "mrbench-e2c57b90d4a16f83",
+          "platform": "Hacker News",
+          "reference": {
+            "verdict": "not_found",
+            "status_code": 200,
+            "source_url": "https://hacker-news.firebaseio.com/v0/user/mrbench-e2c57b90d4a16f83.json",
+            "checked_at_utc": "2026-12-20T09:33:23Z"
+          },
+          "myrecon": {
+            "verdict": "not_found",
+            "reason_code": "api_absent",
+            "status_code": 200
+          },
+          "http200_baseline": {
+            "verdict": "unknown",
+            "status_code": 429
+          },
+          "sherlock": {
+            "verdict": "unknown",
+            "native_status": "AVAILABLE",
+            "status_code": 429
+          },
+          "maigret": {
+            "verdict": "not_found",
+            "native_status": "AVAILABLE",
+            "status_code": 200
+          }
+        }
+      ]
     }
   ],
   "latest": {
-    "started_at_utc": "2026-12-19T09:25:12Z",
-    "finished_at_utc": "2026-12-19T09:25:48Z",
-    "version_or_commit": "60fa5bc29a63c5c5880b83ece49baebc7e206e09",
+    "started_at_utc": "2026-12-20T09:33:01Z",
+    "finished_at_utc": "2026-12-20T09:33:39Z",
+    "version_or_commit": "3ddde25005d3118cc90c4afb544dd01f8f23adf6",
     "benchmark_harness_sha256": "40497ac985c6c0bdbe3ff89f299dbdf3c10e960afdf935c6777bb58c6c8420f5",
     "dataset_id": "public-controls-v1",
     "dataset_sha256": "40a7ac2534d4b500fd6095f752055d3b1eefae9338258fc6e3465b6db28c72ee",
@@ -83598,42 +84674,42 @@
         "false_positive_rate_percent": 0.0,
         "accuracy_percent": 100.0,
         "coverage_percent": 100.0,
-        "p50_seconds": 0.228,
-        "p95_seconds": 0.355
+        "p50_seconds": 0.27,
+        "p95_seconds": 0.311
       },
       "http200_baseline": {
-        "TP": 10,
+        "TP": 9,
         "TN": 5,
-        "FP": 3,
+        "FP": 2,
         "FN": 0,
-        "unknown": 12,
+        "unknown": 14,
         "unscored": 0,
-        "unknown_negative": 11,
+        "unknown_negative": 12,
         "total": 30,
-        "scored": 18,
-        "negative_denominator": 8,
-        "false_positive_rate_percent": 37.5,
-        "accuracy_percent": 83.33,
-        "coverage_percent": 60.0,
-        "p50_seconds": 0.731,
-        "p95_seconds": 1.01
+        "scored": 16,
+        "negative_denominator": 7,
+        "false_positive_rate_percent": 28.57,
+        "accuracy_percent": 87.5,
+        "coverage_percent": 53.33,
+        "p50_seconds": 0.61,
+        "p95_seconds": 1.0
       },
       "sherlock": {
-        "TP": 11,
-        "TN": 18,
+        "TP": 9,
+        "TN": 12,
         "FP": 1,
         "FN": 0,
-        "unknown": 0,
+        "unknown": 8,
         "unscored": 0,
-        "unknown_negative": 0,
+        "unknown_negative": 6,
         "total": 30,
-        "scored": 30,
-        "negative_denominator": 19,
-        "false_positive_rate_percent": 5.26,
-        "accuracy_percent": 96.67,
-        "coverage_percent": 100.0,
-        "p50_seconds": 0.348,
-        "p95_seconds": 0.533
+        "scored": 22,
+        "negative_denominator": 13,
+        "false_positive_rate_percent": 7.69,
+        "accuracy_percent": 95.45,
+        "coverage_percent": 73.33,
+        "p50_seconds": 0.459,
+        "p95_seconds": 0.737
       },
       "maigret": {
         "TP": 11,
@@ -83649,15 +84725,15 @@
         "false_positive_rate_percent": 0.0,
         "accuracy_percent": 100.0,
         "coverage_percent": 100.0,
-        "p50_seconds": 0.202,
-        "p95_seconds": 0.287
+        "p50_seconds": 0.271,
+        "p95_seconds": 0.346
       }
     },
     "tool_metadata": {
       "myrecon": {
         "label": "MyRecon",
-        "version": "60fa5bc2",
-        "commit": "60fa5bc29a63c5c5880b83ece49baebc7e206e09",
+        "version": "3ddde250",
+        "commit": "3ddde25005d3118cc90c4afb544dd01f8f23adf6",
         "status": "measured",
         "python_version": "3.12.16",
         "requests_version": "2.34.2",
@@ -83702,73 +84778,73 @@
     "username_timings_seconds": [
       {
         "username": "torvalds",
-        "myrecon": 0.309,
-        "http200_baseline": 0.805,
-        "sherlock": 0.428,
-        "maigret": 0.287
+        "myrecon": 0.308,
+        "http200_baseline": 0.833,
+        "sherlock": 0.54,
+        "maigret": 0.36
       },
       {
         "username": "octocat",
-        "myrecon": 0.345,
-        "http200_baseline": 1.008,
-        "sherlock": 0.415,
-        "maigret": 0.153
+        "myrecon": 0.31,
+        "http200_baseline": 0.625,
+        "sherlock": 0.523,
+        "maigret": 0.324
       },
       {
         "username": "defunkt",
-        "myrecon": 0.359,
-        "http200_baseline": 1.01,
-        "sherlock": 0.46,
-        "maigret": 0.254
+        "myrecon": 0.312,
+        "http200_baseline": 1.121,
+        "sherlock": 0.784,
+        "maigret": 0.32
       },
       {
         "username": "mojombo",
-        "myrecon": 0.349,
-        "http200_baseline": 0.829,
-        "sherlock": 0.533,
-        "maigret": 0.287
+        "myrecon": 0.307,
+        "http200_baseline": 0.7,
+        "sherlock": 0.655,
+        "maigret": 0.328
       },
       {
         "username": "sindresorhus",
-        "myrecon": 0.268,
-        "http200_baseline": 0.912,
-        "sherlock": 0.533,
-        "maigret": 0.27
+        "myrecon": 0.304,
+        "http200_baseline": 0.852,
+        "sherlock": 0.679,
+        "maigret": 0.317
       },
       {
         "username": "mrbench-a7b32c91d8e04f6a",
-        "myrecon": 0.159,
-        "http200_baseline": 0.657,
-        "sherlock": 0.247,
-        "maigret": 0.157
+        "myrecon": 0.207,
+        "http200_baseline": 0.495,
+        "sherlock": 0.383,
+        "maigret": 0.217
       },
       {
         "username": "mrbench-b9e61d03a4c72f85",
-        "myrecon": 0.162,
-        "http200_baseline": 0.58,
-        "sherlock": 0.238,
-        "maigret": 0.16
+        "myrecon": 0.211,
+        "http200_baseline": 0.503,
+        "sherlock": 0.386,
+        "maigret": 0.224
       },
       {
         "username": "mrbench-c4f82a16b9d03e57",
-        "myrecon": 0.142,
-        "http200_baseline": 0.613,
-        "sherlock": 0.277,
-        "maigret": 0.148
+        "myrecon": 0.236,
+        "http200_baseline": 0.543,
+        "sherlock": 0.383,
+        "maigret": 0.216
       },
       {
         "username": "mrbench-d6a91e38c2b74f05",
-        "myrecon": 0.148,
-        "http200_baseline": 0.589,
-        "sherlock": 0.273,
+        "myrecon": 0.207,
+        "http200_baseline": 0.595,
+        "sherlock": 0.375,
         "maigret": 0.217
       },
       {
         "username": "mrbench-e2c57b90d4a16f83",
-        "myrecon": 0.189,
-        "http200_baseline": 0.594,
-        "sherlock": 0.282,
-        "maigret": 0.186
+        "myrecon": 0.206,
+        "http200_baseline": 0.464,
+        "sherlock": 0.395,
+        "maigret": 0.218
       }
     ],
     "checks": [
@@ -83779,7 +84855,7 @@
           "verdict": "found",
           "status_code": 200,
           "source_url": "https://api.github.com/users/torvalds",
-          "checked_at_utc": "2026-12-19T09:25:12Z"
+          "checked_at_utc": "2026-12-20T09:33:01Z"
         },
         "myrecon": {
           "verdict": "found",
@@ -83808,7 +84884,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://gitlab.com/api/v4/users?username=torvalds",
-          "checked_at_utc": "2026-12-19T09:25:13Z"
+          "checked_at_utc": "2026-12-20T09:33:02Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -83837,7 +84913,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://hacker-news.firebaseio.com/v0/user/torvalds.json",
-          "checked_at_utc": "2026-12-19T09:25:13Z"
+          "checked_at_utc": "2026-12-20T09:33:02Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -83845,8 +84921,8 @@
           "status_code": 200
         },
         "http200_baseline": {
-          "verdict": "unknown",
-          "status_code": 429
+          "verdict": "found",
+          "status_code": 200
         },
         "sherlock": {
           "verdict": "found",
@@ -83866,7 +84942,7 @@
           "verdict": "found",
           "status_code": 200,
           "source_url": "https://api.github.com/users/octocat",
-          "checked_at_utc": "2026-12-19T09:25:15Z"
+          "checked_at_utc": "2026-12-20T09:33:04Z"
         },
         "myrecon": {
           "verdict": "found",
@@ -83895,7 +84971,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://gitlab.com/api/v4/users?username=octocat",
-          "checked_at_utc": "2026-12-19T09:25:15Z"
+          "checked_at_utc": "2026-12-20T09:33:04Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -83924,7 +85000,7 @@
           "verdict": "found",
           "status_code": 200,
           "source_url": "https://hacker-news.firebaseio.com/v0/user/octocat.json",
-          "checked_at_utc": "2026-12-19T09:25:16Z"
+          "checked_at_utc": "2026-12-20T09:33:05Z"
         },
         "myrecon": {
           "verdict": "found",
@@ -83932,8 +85008,8 @@
           "status_code": 200
         },
         "http200_baseline": {
-          "verdict": "unknown",
-          "status_code": 429
+          "verdict": "found",
+          "status_code": 200
         },
         "sherlock": {
           "verdict": "found",
@@ -83953,7 +85029,7 @@
           "verdict": "found",
           "status_code": 200,
           "source_url": "https://api.github.com/users/defunkt",
-          "checked_at_utc": "2026-12-19T09:25:18Z"
+          "checked_at_utc": "2026-12-20T09:33:06Z"
         },
         "myrecon": {
           "verdict": "found",
@@ -83982,7 +85058,7 @@
           "verdict": "found",
           "status_code": 200,
           "source_url": "https://gitlab.com/api/v4/users?username=defunkt",
-          "checked_at_utc": "2026-12-19T09:25:18Z"
+          "checked_at_utc": "2026-12-20T09:33:07Z"
         },
         "myrecon": {
           "verdict": "found",
@@ -84011,7 +85087,7 @@
           "verdict": "found",
           "status_code": 200,
           "source_url": "https://hacker-news.firebaseio.com/v0/user/defunkt.json",
-          "checked_at_utc": "2026-12-19T09:25:18Z"
+          "checked_at_utc": "2026-12-20T09:33:07Z"
         },
         "myrecon": {
           "verdict": "found",
@@ -84019,13 +85095,13 @@
           "status_code": 200
         },
         "http200_baseline": {
-          "verdict": "found",
-          "status_code": 200
+          "verdict": "unknown",
+          "status_code": 429
         },
         "sherlock": {
-          "verdict": "found",
-          "native_status": "CLAIMED",
-          "status_code": 200
+          "verdict": "unknown",
+          "native_status": "AVAILABLE",
+          "status_code": 429
         },
         "maigret": {
           "verdict": "found",
@@ -84040,7 +85116,7 @@
           "verdict": "found",
           "status_code": 200,
           "source_url": "https://api.github.com/users/mojombo",
-          "checked_at_utc": "2026-12-19T09:25:20Z"
+          "checked_at_utc": "2026-12-20T09:33:09Z"
         },
         "myrecon": {
           "verdict": "found",
@@ -84069,7 +85145,7 @@
           "verdict": "found",
           "status_code": 200,
           "source_url": "https://gitlab.com/api/v4/users?username=mojombo",
-          "checked_at_utc": "2026-12-19T09:25:21Z"
+          "checked_at_utc": "2026-12-20T09:33:09Z"
         },
         "myrecon": {
           "verdict": "found",
@@ -84098,7 +85174,7 @@
           "verdict": "found",
           "status_code": 200,
           "source_url": "https://hacker-news.firebaseio.com/v0/user/mojombo.json",
-          "checked_at_utc": "2026-12-19T09:25:21Z"
+          "checked_at_utc": "2026-12-20T09:33:10Z"
         },
         "myrecon": {
           "verdict": "found",
@@ -84106,13 +85182,13 @@
           "status_code": 200
         },
         "http200_baseline": {
-          "verdict": "found",
-          "status_code": 200
+          "verdict": "unknown",
+          "status_code": 429
         },
         "sherlock": {
-          "verdict": "found",
-          "native_status": "CLAIMED",
-          "status_code": 200
+          "verdict": "unknown",
+          "native_status": "AVAILABLE",
+          "status_code": 429
         },
         "maigret": {
           "verdict": "found",
@@ -84127,7 +85203,7 @@
           "verdict": "found",
           "status_code": 200,
           "source_url": "https://api.github.com/users/sindresorhus",
-          "checked_at_utc": "2026-12-19T09:25:23Z"
+          "checked_at_utc": "2026-12-20T09:33:11Z"
         },
         "myrecon": {
           "verdict": "found",
@@ -84156,7 +85232,7 @@
           "verdict": "found",
           "status_code": 200,
           "source_url": "https://gitlab.com/api/v4/users?username=sindresorhus",
-          "checked_at_utc": "2026-12-19T09:25:23Z"
+          "checked_at_utc": "2026-12-20T09:33:12Z"
         },
         "myrecon": {
           "verdict": "found",
@@ -84185,7 +85261,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://hacker-news.firebaseio.com/v0/user/sindresorhus.json",
-          "checked_at_utc": "2026-12-19T09:25:24Z"
+          "checked_at_utc": "2026-12-20T09:33:12Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84197,9 +85273,9 @@
           "status_code": 429
         },
         "sherlock": {
-          "verdict": "not_found",
+          "verdict": "unknown",
           "native_status": "AVAILABLE",
-          "status_code": 200
+          "status_code": 429
         },
         "maigret": {
           "verdict": "not_found",
@@ -84214,7 +85290,7 @@
           "verdict": "not_found",
           "status_code": 404,
           "source_url": "https://api.github.com/users/mrbench-a7b32c91d8e04f6a",
-          "checked_at_utc": "2026-12-19T09:25:25Z"
+          "checked_at_utc": "2026-12-20T09:33:14Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84243,7 +85319,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://gitlab.com/api/v4/users?username=mrbench-a7b32c91d8e04f6a",
-          "checked_at_utc": "2026-12-19T09:25:26Z"
+          "checked_at_utc": "2026-12-20T09:33:14Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84272,7 +85348,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://hacker-news.firebaseio.com/v0/user/mrbench-a7b32c91d8e04f6a.json",
-          "checked_at_utc": "2026-12-19T09:25:26Z"
+          "checked_at_utc": "2026-12-20T09:33:15Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84284,9 +85360,9 @@
           "status_code": 429
         },
         "sherlock": {
-          "verdict": "not_found",
+          "verdict": "unknown",
           "native_status": "AVAILABLE",
-          "status_code": 200
+          "status_code": 429
         },
         "maigret": {
           "verdict": "not_found",
@@ -84301,7 +85377,7 @@
           "verdict": "not_found",
           "status_code": 404,
           "source_url": "https://api.github.com/users/mrbench-b9e61d03a4c72f85",
-          "checked_at_utc": "2026-12-19T09:25:27Z"
+          "checked_at_utc": "2026-12-20T09:33:16Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84330,7 +85406,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://gitlab.com/api/v4/users?username=mrbench-b9e61d03a4c72f85",
-          "checked_at_utc": "2026-12-19T09:25:28Z"
+          "checked_at_utc": "2026-12-20T09:33:16Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84359,7 +85435,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://hacker-news.firebaseio.com/v0/user/mrbench-b9e61d03a4c72f85.json",
-          "checked_at_utc": "2026-12-19T09:25:28Z"
+          "checked_at_utc": "2026-12-20T09:33:17Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84371,9 +85447,9 @@
           "status_code": 429
         },
         "sherlock": {
-          "verdict": "not_found",
+          "verdict": "unknown",
           "native_status": "AVAILABLE",
-          "status_code": 200
+          "status_code": 429
         },
         "maigret": {
           "verdict": "not_found",
@@ -84388,7 +85464,7 @@
           "verdict": "not_found",
           "status_code": 404,
           "source_url": "https://api.github.com/users/mrbench-c4f82a16b9d03e57",
-          "checked_at_utc": "2026-12-19T09:25:29Z"
+          "checked_at_utc": "2026-12-20T09:33:18Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84417,7 +85493,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://gitlab.com/api/v4/users?username=mrbench-c4f82a16b9d03e57",
-          "checked_at_utc": "2026-12-19T09:25:30Z"
+          "checked_at_utc": "2026-12-20T09:33:18Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84446,7 +85522,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://hacker-news.firebaseio.com/v0/user/mrbench-c4f82a16b9d03e57.json",
-          "checked_at_utc": "2026-12-19T09:25:30Z"
+          "checked_at_utc": "2026-12-20T09:33:19Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84458,9 +85534,9 @@
           "status_code": 429
         },
         "sherlock": {
-          "verdict": "not_found",
+          "verdict": "unknown",
           "native_status": "AVAILABLE",
-          "status_code": 200
+          "status_code": 429
         },
         "maigret": {
           "verdict": "not_found",
@@ -84475,7 +85551,7 @@
           "verdict": "not_found",
           "status_code": 404,
           "source_url": "https://api.github.com/users/mrbench-d6a91e38c2b74f05",
-          "checked_at_utc": "2026-12-19T09:25:31Z"
+          "checked_at_utc": "2026-12-20T09:33:20Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84504,7 +85580,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://gitlab.com/api/v4/users?username=mrbench-d6a91e38c2b74f05",
-          "checked_at_utc": "2026-12-19T09:25:32Z"
+          "checked_at_utc": "2026-12-20T09:33:20Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84533,7 +85609,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://hacker-news.firebaseio.com/v0/user/mrbench-d6a91e38c2b74f05.json",
-          "checked_at_utc": "2026-12-19T09:25:32Z"
+          "checked_at_utc": "2026-12-20T09:33:21Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84541,13 +85617,13 @@
           "status_code": 200
         },
         "http200_baseline": {
-          "verdict": "found",
-          "status_code": 200
+          "verdict": "unknown",
+          "status_code": 429
         },
         "sherlock": {
-          "verdict": "not_found",
+          "verdict": "unknown",
           "native_status": "AVAILABLE",
-          "status_code": 200
+          "status_code": 429
         },
         "maigret": {
           "verdict": "not_found",
@@ -84562,7 +85638,7 @@
           "verdict": "not_found",
           "status_code": 404,
           "source_url": "https://api.github.com/users/mrbench-e2c57b90d4a16f83",
-          "checked_at_utc": "2026-12-19T09:25:33Z"
+          "checked_at_utc": "2026-12-20T09:33:22Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84591,7 +85667,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://gitlab.com/api/v4/users?username=mrbench-e2c57b90d4a16f83",
-          "checked_at_utc": "2026-12-19T09:25:34Z"
+          "checked_at_utc": "2026-12-20T09:33:22Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84620,7 +85696,7 @@
           "verdict": "not_found",
           "status_code": 200,
           "source_url": "https://hacker-news.firebaseio.com/v0/user/mrbench-e2c57b90d4a16f83.json",
-          "checked_at_utc": "2026-12-19T09:25:34Z"
+          "checked_at_utc": "2026-12-20T09:33:23Z"
         },
         "myrecon": {
           "verdict": "not_found",
@@ -84628,13 +85704,13 @@
           "status_code": 200
         },
         "http200_baseline": {
-          "verdict": "found",
-          "status_code": 200
+          "verdict": "unknown",
+          "status_code": 429
         },
         "sherlock": {
-          "verdict": "not_found",
+          "verdict": "unknown",
           "native_status": "AVAILABLE",
-          "status_code": 200
+          "status_code": 429
         },
         "maigret": {
           "verdict": "not_found",
