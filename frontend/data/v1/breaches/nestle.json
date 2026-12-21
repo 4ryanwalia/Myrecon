@@ -1,0 +1,95 @@
+{
+  "api_version": 1,
+  "generated": "2026-12-21",
+  "documentation": "https://www.myrecon.xyz/developers.html",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": {
+    "required": true,
+    "source": "Have I Been Pwned",
+    "source_url": "https://haveibeenpwned.com/",
+    "distributor": "MyRecon",
+    "distributor_url": "https://www.myrecon.xyz",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+  },
+  "breach": {
+    "name": "Nestle",
+    "title": "Nestlé",
+    "slug": "nestle",
+    "url": "https://www.myrecon.xyz/breaches/nestle.html",
+    "domain": "nestle.com",
+    "breach_date": "2026-12-07",
+    "added_date": "2026-12-20T07:18:08Z",
+    "accounts": 1048287,
+    "data_classes": [
+      "Email addresses",
+      "Employers",
+      "Geographic locations",
+      "Job titles",
+      "Names",
+      "Phone numbers"
+    ],
+    "verified": true,
+    "sensitive": false,
+    "stealer_log": false,
+    "logo": "https://logos.haveibeenpwned.com/Nestle.png",
+    "severity": 54,
+    "band": "Serious",
+    "data_provider": null,
+    "summary": "In December 2026, reports emerged of a data breach at Swiss food and beverage company Nestlé. The extortion group The Cabal subsequently published a copy of Nestlé's Microsoft Entra ID directory containing almost 1M employee and external guest accounts. The data included over 1M unique email addresses along with names, job titles, phone numbers, employers and geographic locations. In their…",
+    "story": {
+      "background": [
+        "In December 2026, reports emerged of a data breach at Swiss food and beverage company Nestlé . The extortion group The Cabal subsequently published a copy of Nestlé's Microsoft Entra ID directory containing almost 1M employee and external guest accounts. The data included over 1M unique email addresses along with names, job titles, phone numbers, employers and geographic locations.",
+        "In their disclosure statement , Nestlé advised that the breach contained \"information on employees as well as certain consumer and partner data\"."
+      ],
+      "how": [
+        "The published account does not explain the exact way the data was obtained."
+      ],
+      "motive": [
+        "The extortion group The Cabal subsequently published a copy of Nestlé's Microsoft Entra ID directory containing almost 1M employee and external guest accounts."
+      ],
+      "outcome": [
+        "Have I Been Pwned lists 1,048,287 email addresses in this breach record. An address total measures the source record's coverage.",
+        "The reported exposed data includes Email addresses, Employers, Geographic locations, Job titles, Names, Phone numbers."
+      ],
+      "editorial": []
+    },
+    "check_targets": [
+      {
+        "name": "Nestle",
+        "breach_date": "2026-12-07"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Phone numbers",
+        "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+      },
+      {
+        "name": "Geographic locations",
+        "why": "Where the account was used, which narrows a person down further than most people expect."
+      },
+      {
+        "name": "Employers",
+        "why": "Connects a personal account to a workplace, which is how attackers pivot from a person to a company."
+      },
+      {
+        "name": "Names",
+        "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+      },
+      {
+        "name": "Email addresses",
+        "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+      },
+      {
+        "name": "Job titles",
+        "why": "Identifies who has access to what, which is how targets for business email compromise are picked."
+      }
+    ],
+    "actions": [
+      "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+      "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+    ],
+    "scale_line": null
+  }
+}
