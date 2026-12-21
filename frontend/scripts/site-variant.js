@@ -217,6 +217,14 @@ function main() {
         text = measurePage(text, f);
         // Keep the original opt-in treatment even for reports with no lookup coverage.
         if (f.startsWith('/breaches/')) text = breachEntry(text, f);
+        // The delight layer goes last, so its states win over the page styles.
+        if (text.includes('<body data-ms-site')) {
+          // A browser settles the page transition at its first frame, so the opt-in has to be read before the stylesheets.
+          text = text.replace(/<meta charset="[^"]*"\s*\/?>/i, tag => tag +
+            '\n<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>' +
+            '\n<script>getComputedStyle(document.documentElement).color;addEventListener("pagereveal",function(e){if(e.viewTransition)e.viewTransition.ready.catch(function(){})})</script>');
+          text = text.replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-delight.css">\n<script src="/assets/js/myosint-delight.js" defer></script>\n</head>');
+        }
       }
       if (f === '/site.webmanifest') {
         const manifest = JSON.parse(text);
@@ -235,7 +243,7 @@ function main() {
     fs.copyFileSync(path.join(variantAssets, 'social.png'), path.join(ROOT, 'assets/img', filename));
   }
   fs.copyFileSync(path.join(variantAssets, 'home.css'), path.join(ROOT, 'assets/css/myosint-home.css'));
-  copyAssets(variantAssets, ROOT, ['shared.css', 'workspace.js', 'checkout-return.js', 'orbit.js', 'pricing.css', 'reports.css', 'reference.css', 'reports.js', 'measurement.js']);
+  copyAssets(variantAssets, ROOT, ['shared.css', 'workspace.js', 'checkout-return.js', 'orbit.js', 'pricing.css', 'reports.css', 'reference.css', 'reports.js', 'measurement.js', 'delight.css', 'delight.js']);
   fs.copyFileSync(path.join(variantAssets, 'mobile.css'), path.join(ROOT, 'assets/css/myosint-mobile.css'));
   fs.copyFileSync(path.join(variantAssets, 'favicon.ico'), path.join(ROOT, 'favicon.ico'));
 
@@ -439,11 +447,12 @@ function pruneHtmlLinks(html, isRemovedUrl, stats) {
     stats.links++;
     return '';
   });
-  // Card-style links (block content inside), removed with the anchor; inline links unwrapped.
+  // Card-style links (block content inside, or a title with a description),
+  // removed with the anchor; inline links unwrapped.
   html = html.replace(new RegExp(A, 'g'), (m, q, href, inner) => {
     if (!isRemovedUrl(href)) return m;
     stats.links++;
-    if (/<(?:h[1-6]|p|div|img|picture|span class="[^"]*card)\b/i.test(inner) || /class=["'][^"']*card/i.test(m.slice(0, m.indexOf('>')))) return '';
+    if (/<(?:h[1-6]|p|div|img|picture|span class="[^"]*card)\b|<\/strong>\s*(?:<br>\s*)?<span\b/i.test(inner) || /class=["'][^"']*card/i.test(m.slice(0, m.indexOf('>')))) return '';
     return inner;
   });
   // <link rel="alternate"/"prev"/"next"> pointing at removed pages.

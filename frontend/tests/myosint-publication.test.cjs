@@ -39,7 +39,9 @@ test('MyOSINT publishes its own articles and curated pages without a Search Cons
   write('/llms.txt', '<!-- BEGIN GENERATED BLOG LINKS -->\n<!-- END GENERATED BLOG LINKS -->\n');
   write(emailCheck, '<!doctype html><html><head><title>Check my email</title>' +
     '<link rel="canonical" href="' + legacyOrigin + emailCheck + '"></head>' +
-    '<body><h2 id="security-actions">What to do next</h2></body></html>');
+    '<body><h2 id="security-actions">What to do next</h2><div class="seo-link-grid">' +
+    '<a href="' + excluded + '"><strong>Unselected card</strong><br><span>Its description</span></a>' +
+    '<a href="' + retained + '"><strong>Selected card</strong><br><span>Its description</span></a></div></body></html>');
   writeArticle(retained, 'Shared account article');
   for (let i = 1; i <= 7; i++) {
     writeArticle('/blog/unselected-article-' + i + '.html', 'Unselected article ' + i);
@@ -82,6 +84,9 @@ test('MyOSINT publishes its own articles and curated pages without a Search Cons
     assert.ok(read(route).includes('href="' + guide + '"'), route);
     assert.ok(!read(route).includes(excluded), route);
   }
+  // A card goes away with its page; its title and text must not stay behind as loose grid items.
+  assert.doesNotMatch(read(emailCheck), /Unselected card/);
+  assert.match(read(emailCheck), /<a href="[^"]+"><strong>Selected card<\/strong>/);
 });
 
 test('the ranked AI article and its variants keep the same single-hop tutorial destination', () => {

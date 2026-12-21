@@ -1,0 +1,425 @@
+/* MyOSINT delight layer. Small characters and objects that answer the visitor.
+   Flat shapes only: no glow, no gradients that light up, no cursor trails.
+   Movement is transform and opacity, and shared.css switches it off for anyone
+   who asks for reduced motion, so every state here must also work as a still. */
+:root {
+  --ms-spring:cubic-bezier(.34,1.45,.5,1); --ms-spring-time:340ms;
+  --ms-prints:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 11'%3E%3Cg fill='%23000'%3E%3Cellipse cx='9.5' cy='2.8' rx='3.7' ry='1.9'/%3E%3Cellipse cx='3.7' cy='2.9' rx='1.6' ry='1.4'/%3E%3Cellipse cx='25.5' cy='8.2' rx='3.7' ry='1.9'/%3E%3Cellipse cx='19.7' cy='8.1' rx='1.6' ry='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  /* Worn ink for the stamps: a sheet with specks missing. A picture, not a live filter, which froze the page for half a second. */
+  --ms-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1320 480'%3E%3Cpath fill-rule='evenodd' d='M0 0h1320v480H0zM55 21l-21 9-6-23 16-4zM46 172l10 0-2 8-7 0zM71 260l-15-4 1-14 10-10 10 13zM73 324l7 10-13 8-4-14zM22 419l-5 14-13-4 7-12zM186 74l-5 9-8-4 4-8zM162 165l0-8 9-2 2 9zM145 223l3 11-13 8-1-14zM151 317l-11 1 0-11 10-10 9 12zM162 476l-3-15 19-7 10 13-9 11zM270 11l-11 6-8-3 2-12 11 0zM295 111l-2-8 5-5 5 4-2 7zM335 273l24-16 16 20-20 19zM331 299l7 7-7 7-6-6zM370 423l-11 17-18-8 7-26zM424 49l11 21-29 7-5-21zM473 158l14 7-13 10-12-9zM425 236l10-8 5 13-11 8zM457 318l-5-12 9-9 6 14zM435 478l-11 3-5-13 10-5 11 5zM472 67l12-11 10 3 4 11-14 4zM522 202l-16-5 4-15 14-9 12 16zM497 242l1-13 13 1 1 15zM564 321l-5 11-14-7 11-10zM538 421l-3-7 9-3 5 9zM613 99l-8 3-5-12 12-4zM637 148l6-10 19 3-6 12-10 8zM635 218l-9 6-4-7 5-8zM628 313l-6-8 7-5 9 2 2 9zM617 420l15 2-2 15-14-3zM759 103l-27-9-7-15 18-6 19 6zM778 180l13 6-6 14-21-7zM727 281l-9-1 4-11 7 4zM734 351l-10-11 16-8 9 16zM809 461l-9-10 14-7 9 11zM955 58l7 21-18 1-3-13zM843 166l19 4 1 17-20-2zM919 213l-20-15 20-23 18 24zM894 349l6-2 5 8-7 5-6-3zM850 395l14 6-9 12-10-6zM1007 7l-12 9-9-8 8-12zM1030 145l11 10-7 10-10-6zM980 216l7 13-17 5-3-13zM997 334l1-14 17-3 3 16zM993 428l7 7-10 6-4-9zM1185 32l20 2-5 15-17 0zM1191 136l-7-19 18-17 12 25zM1194 293l-12-1 1-11 14-2zM1161 326l8-7 13 5-5 11-13 0zM1100 412l5-10 11-4 9 13-12 3zM1257 87l-8 15-16-10 11-17zM1301 140l-9 15-17-15 17-12zM1298 199l1 7-13 6-2-13 7-5zM1262 336l7 2-4 8-9-3zM1218 391l1-11 12 1 8 7-10 7zM260 417l-8 14-16-6 10-16zM275 452l-10 9-8-16 16-5zM281 452l-12-23 22-4 6 15zM282 354l0-14 14-3 4 13zM135 423l4-8 6-6 4 10-4 6zM208 435l7 9-7 10-10-9zM248 340l6 21-13 15-10-23zM247 394l2-15 14 3 0 14zM150 450l-7-6 8-5 6 6zM711 52l-7-8 10-4 4 8zM726 77l-14 17-20-16 19-19zM835 42l-10-7 8-8 7 6zM769 41l9 1 0 12-7-2zM854 52l12 3-3 14-13-2zM680 83l-8-1-5-8 9-4 7 5zM818 83l14 5-11 11-15-8zM769 84l10 11-11 8-9-4 1-10zM772 47l-17-5-2-12 19-1zM1136 321l4-12 10-5 6 10-7 11zM1147 318l5 9-7 5-8-5 2-8zM1119 350l-16-16 13-12 12 9zM1183 341l10 2-4 10-8 1zM1217 379l-13 2 1-13 10 0zM1091 324l-9-6 7-12 13 2-1 12zM1214 397l-18-1 6-19 16 7zM1155 301l12 19-10 14-15-3 1-21zM1136 373l-4 11-14-2 3-15 11-2z'/%3E%3C/svg%3E")
+}
+
+/* ------------------------------------------------------------------ monkeys */
+.mk-perch { --mk-size:56px; position:relative; display:block; flex:none; width:var(--mk-size); height:var(--mk-size) }
+.mk {
+  --mk-fur:#a9744a; --mk-skin:#e3b889; --mk-face:#f3d9b5; --mk-paw:#7b4f30; --mk-cut:#5a371f; --mk-ink:#24160d;
+  display:block; width:100%; height:100%; overflow:visible; clip-path:inset(-60% -40% 0)
+}
+.mk-fur { fill:var(--mk-fur) }
+.mk-skin { fill:var(--mk-skin) }
+.mk-face { fill:var(--mk-face) }
+.mk-white { fill:#fff }
+.mk-ink { fill:var(--mk-ink) }
+.mk-palm,.mk-f { fill:var(--mk-paw) }
+.mk-f { stroke:var(--mk-cut); stroke-width:.9 }
+.mk-line { fill:none; stroke:var(--mk-ink); stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
+.mk-nose { stroke-width:2.3 }
+.mk-cap-a { fill:#ffcf6a }
+.mk-cap-b { fill:#e2a93a }
+.mk-cap-c { fill:none; stroke:#3a2705; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.mk-body { transform-origin:32px 64px }
+.mk-eye { transform-box:fill-box; transform-origin:center; transition:transform 160ms ease-out }
+.mk-pupil { transform:translate(var(--gx,0),var(--gy,0)); transition:transform 140ms ease-out }
+.mk-paw { transition:transform var(--ms-spring-time) var(--ms-spring) }
+.mk-f { transition:transform 220ms var(--ms-spring) }
+.mk-glad,.mk-gasp,.mk-cap { opacity:0 }
+
+/* Paws rest on the ledge unless a pose moves them. */
+.mk-l { transform:translate(13px,69px) rotate(-8deg) }
+.mk-r { transform:translate(51px,69px) rotate(8deg) }
+.mk[data-pose=half] .mk-l { transform:translate(15px,53px) rotate(4deg) }
+.mk[data-pose=half] .mk-r { transform:translate(49px,53px) rotate(-4deg) }
+.mk:is([data-pose=see],[data-pose=peek]) .mk-l { transform:translate(22.5px,32px) rotate(14deg) }
+.mk:is([data-pose=see],[data-pose=peek]) .mk-r { transform:translate(41.5px,32px) rotate(-14deg) }
+.mk:is([data-pose=see],[data-pose=peek]) .mk-eye:first-child,.mk[data-pose=see] .mk-eye { transform:scaleY(.1) }
+.mk[data-pose=peek] .mk-r { transform:translate(42.5px,34.5px) rotate(-9deg) }
+.mk[data-pose=peek] .mk-r .mk-f1 { transform:translateX(-2.2px) rotate(-12deg) }
+.mk[data-pose=peek] .mk-r .mk-f2 { transform:translateX(2.2px) rotate(12deg) }
+.mk[data-pose=hear] .mk-l { transform:translate(7.5px,36px) rotate(10deg) }
+.mk[data-pose=hear] .mk-r { transform:translate(56.5px,36px) rotate(-10deg) }
+.mk[data-pose=speak] .mk-l { transform:translate(25.5px,48px) rotate(58deg) }
+.mk[data-pose=speak] .mk-r { transform:translate(38.5px,46.5px) rotate(-58deg) }
+.mk[data-face=wide] .mk-eye { transform:scale(1.2) }
+.mk[data-face=glad] .mk-eyes { opacity:0 }
+.mk[data-face=glad] .mk-glad { opacity:1 }
+
+/* The guard hides behind the field's own border, inside the show/hide button. */
+@keyframes mk-rise { from { transform:translateY(105%) } }
+#revealBtn[hidden] ~ :is(.mk-guard,.mk-note) { display:none }
+#toolPanel #revealBtn:has(~ .mk-guard) { right:4px; width:56px; height:52px; border-color:transparent }
+#revealBtn:has(~ .mk-guard) svg { opacity:0 }
+.mk-guard { --mk-size:54px; position:absolute; right:5px; bottom:-7px; pointer-events:none }
+.mk-guard .mk { animation:mk-rise 460ms var(--ms-spring) backwards }
+/* The field clips its scan beam. Leave only the bottom edge open for the paws. */
+#toolPanel .input-wrap:has(.mk-guard):has(#revealBtn:not([hidden])) { overflow:visible; clip-path:inset(0 0 -7px) }
+#revealBtn:has(~ .mk-guard):focus-visible { outline-offset:-3px }
+body.home-page #toolPanel .input-wrap:has(.mk-guard):has(#revealBtn:not([hidden])) #queryInput { padding-right:68px }
+.mk-cap { transform:translateY(-34px) rotate(24deg); transform-origin:32px 16px; transition:transform 420ms cubic-bezier(.3,1.7,.5,1),opacity 90ms }
+.mk-caps .mk-guard .mk-cap { opacity:1; transform:rotate(-5deg) }
+.mk-note {
+  position:absolute; right:68px; top:50%; padding:5px 10px; border-radius:7px 7px 2px 7px; pointer-events:none;
+  color:#241906; background:#ffcf6a; font:640 .78rem/1.3 var(--ms-sans); white-space:nowrap;
+  transform:translateY(-50%); transform-origin:100% 60%; transition:transform 240ms var(--ms-spring),opacity 120ms
+}
+.mk-note:empty { opacity:0; transform:translateY(-50%) scale(.6) }
+body.home-page #toolPanel .input-wrap.mk-caps #queryInput { padding-right:196px }
+
+/* The oath: three promises, true ones, along the bottom ledge of the panel. */
+#tool:not([data-mode=password]) .mk-oath { display:none }
+.mk-oath {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 20px; margin:4px 0 0; padding:14px 0 0;
+  list-style:none; border-top:1px solid var(--ms-line)
+}
+body.home-page #tool[data-mode=password] #toolPanel:has(.mk-oath) { padding-bottom:0 }
+.mk-oath li { display:flex; align-items:flex-end; gap:14px; margin:0 }
+.mk-oath li > div { align-self:flex-start; min-width:0; padding-bottom:14px }
+.mk-oath b { display:grid; overflow:hidden; color:var(--ms-text); font:650 .95rem/1.4 var(--ms-sans); letter-spacing:-.015em }
+.mk-oath b span { grid-area:1/1; transition:transform 260ms var(--ms-ease),opacity 160ms,visibility 0s }
+.mk-oath b span + span { visibility:hidden; opacity:0; transform:translateY(100%) }
+.mk-oath[data-kept] b span { visibility:hidden; opacity:0; transform:translateY(-100%) }
+.mk-oath[data-kept] b span + span { visibility:visible; opacity:1; transform:none }
+.mk-oath p { margin:2px 0 0; color:var(--ms-sub); font:430 .82rem/1.45 var(--ms-sans) }
+/* The ledge hides them until they are up, so the cut stays on the still perch: on the moving drawing it would travel along. */
+.mk-oath .mk-perch { clip-path:inset(-90% -60% 0) }
+.mk-oath .mk { clip-path:none; animation:mk-rise 460ms var(--ms-spring) backwards }
+.mk-oath li:nth-child(2) .mk { animation-delay:80ms }
+.mk-oath li:nth-child(3) .mk { animation-delay:160ms }
+/* Touch or hover one and it holds its ground out loud. */
+@keyframes mk-nope { 18%,58% { transform:translateX(-2.5px) rotate(-4deg) } 38%,78% { transform:translateX(2.5px) rotate(4deg) } }
+@keyframes mk-say { 0% { opacity:0; transform:translate(-50%,6px) scale(.8) } 22%,72% { opacity:1; transform:translate(-50%,-4px) } 100% { opacity:0; transform:translate(-50%,-12px) } }
+.mk-oath .mk-perch::after {
+  content:attr(data-say); position:absolute; left:50%; bottom:100%; padding:3px 8px; border-radius:7px; opacity:0; pointer-events:none;
+  color:var(--ms-on-action); background:var(--ms-action); font:640 .74rem/1.3 var(--ms-sans); white-space:nowrap; transform:translateX(-50%)
+}
+.mk-oath li:hover .mk-body { animation:mk-nope 560ms ease-in-out }
+.mk-oath li:hover .mk-perch::after { animation:mk-say 1.1s ease-out }
+
+/* Hear no evil: paws on its ears and singing, so it can't listen. */
+@keyframes mk-sway { 50% { transform:rotate(5deg) } }
+@keyframes mk-la { 0% { opacity:0; transform:translate(0,6px) } 30% { opacity:1 } 100% { opacity:0; transform:translate(var(--mk-drift),-22px) rotate(var(--mk-tip)) } }
+.loading.mk-wait .spinner { display:none }
+.mk-singer { --mk-size:76px; margin:0 auto 10px }
+.mk-singer .mk { clip-path:inset(-30% -40% 0) }
+.mk-singer .mk-body { transform:rotate(-5deg); animation:mk-sway 900ms ease-in-out infinite }
+.mk-singer i {
+  --mk-drift:12px; --mk-tip:10deg; position:absolute; left:92%; top:8%; opacity:0;
+  color:var(--ms-sub); font:italic 640 .86rem/1 var(--ms-sans); white-space:nowrap; animation:mk-la 1.35s ease-out infinite
+}
+.mk-singer i:nth-of-type(2) { --mk-drift:-12px; --mk-tip:-10deg; left:-12%; top:0; animation-delay:450ms }
+.mk-singer i:nth-of-type(3) { left:102%; top:26%; animation-delay:900ms }
+
+/* Speak no evil: sits on the verdict card and keeps its mouth shut. */
+#results .results-bar.mk-told { position:relative }
+.mk-witness { --mk-size:66px; position:absolute; right:26px; bottom:-17px }
+.mk-witness em {
+  position:absolute; right:calc(100% + 10px); top:26%; padding:6px 11px; border-radius:9px 9px 2px 9px; white-space:nowrap;
+  color:var(--ms-on-action); background:var(--ms-action); font:normal 620 .82rem/1.35 var(--ms-sans);
+  transform-origin:100% 80%; animation:mk-bubble 260ms 260ms var(--ms-spring) backwards
+}
+@keyframes mk-bubble { from { opacity:0; transform:scale(.6) } }
+
+/* -------------------------------------------------------------- case folders
+   Each archive card is a folder: a tab behind, a front that leans open and a
+   sheet that slides out. The words never tilt, so they stay sharp. */
+body[data-ms-site] .bx-grid { gap:24px 14px; padding-top:6px }
+.bx-grid .bx-card { isolation:isolate; perspective:900px; perspective-origin:50% 100%; padding-top:27px; border-color:transparent; background:none }
+.bx-grid .bx-card:hover { border-color:transparent; transform:none }
+.bx-grid .bx-card::before,.bx-grid .bx-card::after,.bx-grid .bx-card-head::before { content:""; position:absolute; pointer-events:none }
+.bx-grid .bx-card-head::before {
+  z-index:-3; left:-1px; top:-1px; width:44%; height:26px; border:1px solid var(--ms-line); border-radius:9px 9px 0 0;
+  background:var(--ms-raised); transition:background var(--ms-motion)
+}
+.bx-grid .bx-card::before {
+  z-index:-1; inset:10px -1px -1px; border:1px solid var(--ms-line); border-radius:3px var(--ms-control) var(--ms-control);
+  background:var(--ms-surface); transform-origin:50% 100%; transition:transform 320ms var(--ms-spring),border-color var(--ms-motion)
+}
+.bx-grid .bx-card::after {
+  content:"Read what happened"; content:"Read what happened" / ""; z-index:-2; left:12px; right:12px; top:14px; height:60px; padding:4px 11px; border-radius:3px 3px 0 0;
+  color:#4d4839; background:#f1ecdd; font:640 .68rem/1.4 var(--ms-mono); letter-spacing:-.01em;
+  transition:transform 340ms var(--ms-spring)
+}
+:root[data-theme=light] .bx-grid .bx-card::after { background:#fffdf6; box-shadow:0 0 0 1px var(--ms-line) }
+.bx-grid .bx-card:focus-visible::before { transform:rotateX(-11deg); border-color:var(--border-strong) }
+.bx-grid .bx-card:focus-visible::after { transform:translateY(-27px) rotate(-.8deg) }
+@media (hover:hover) {
+  .bx-grid .bx-card:hover::before { transform:rotateX(-11deg); border-color:var(--border-strong) }
+  .bx-grid .bx-card:hover::after { transform:translateY(-27px) rotate(-.8deg) }
+  .bx-grid .bx-card:hover .bx-card-head::before { background:var(--ms-hover) }
+  .bx-grid .bx-card:hover .bx-badge { animation:ms-stamp 300ms var(--ms-ease) }
+}
+.bx-grid .bx-card:active::before { transform:rotateX(-5deg); transition-duration:90ms }
+.bx-grid .bx-card:active::after { transform:translateY(-20px) }
+/* Severity reads as a rubber stamp on the folder. */
+.bx-grid .bx-badge { padding:3px 7px; border-width:1.5px; border-radius:4px; background:none; transform:rotate(-2.5deg) }
+@keyframes ms-stamp {
+  0% { opacity:0; transform:rotate(-13deg) scale(1.9) }
+  60% { opacity:1; transform:rotate(-2.5deg) scale(.93) }
+  100% { transform:rotate(-2.5deg) }
+}
+
+/* ------------------------------------------------------------ breach pages */
+/* Exposed data leaks: each item lets a drop go when you touch it. */
+@keyframes ms-drip {
+  0% { opacity:0; transform:translateY(-4px) rotate(45deg) scale(.1) }
+  38%,52% { opacity:1; transform:translateY(1px) rotate(45deg) }
+  92% { opacity:1 }
+  100% { opacity:0; transform:translateY(44px) rotate(45deg) }
+}
+.story-exposure summary { position:relative; z-index:1 }
+.story-exposure summary span { transition:transform 260ms var(--ms-spring) }
+.story-exposure summary::after {
+  content:""; position:absolute; left:22px; bottom:-6px; width:10px; height:10px; border-radius:0 50% 50%; opacity:0; pointer-events:none;
+  background:var(--ms-error); transform:rotate(45deg) scale(.1)
+}
+.story-exposure details[open] summary::after { animation:ms-drip 1s ease-in }
+@media (hover:hover) { .story-exposure summary:hover::after { animation:ms-drip 1s ease-in } }
+
+/* Answers open at their own height instead of jumping. The site's reduced motion
+   rule cannot reach this part of a fold-out, so the slide is only for people who want it. */
+@media (prefers-reduced-motion:no-preference) {
+  @supports (interpolate-size:allow-keywords) {
+    body[data-ms-site] main { interpolate-size:allow-keywords }
+    body[data-ms-site] main :is(details:not([class]),.faq-more)::details-content {
+      block-size:0; overflow-y:clip; transition:block-size 280ms var(--ms-ease),content-visibility 280ms allow-discrete
+    }
+    body[data-ms-site] main :is(details:not([class]),.faq-more)[open]::details-content { block-size:auto }
+  }
+}
+
+/* Next steps: a pen tick, a pen stroke through the line, then the stamp. */
+.story-checklist { position:relative }
+.story-checklist input[type=checkbox] {
+  appearance:none; position:relative; width:21px; height:21px; margin-top:3px; border:1.5px solid var(--ms-muted); border-radius:5px; background:none;
+  transition:border-color var(--ms-fast),transform 260ms var(--ms-spring)
+}
+.story-checklist input[type=checkbox]::before {
+  content:""; position:absolute; left:1px; bottom:1px; width:25px; height:25px; background:var(--ms-good); clip-path:inset(0 100% 0 0); transition:clip-path 240ms ease-out;
+  -webkit-mask:var(--ms-tick) center/contain no-repeat; mask:var(--ms-tick) center/contain no-repeat;
+  --ms-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 25'%3E%3Cpath d='M3.5 14.2c1.7 1.5 3.3 3.7 4.7 6.3C11.3 13.4 15.6 7.6 22 3' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+.story-checklist label:hover input { border-color:var(--ms-text) }
+.story-checklist label:active input { transform:scale(.86) }
+.story-checklist input:checked { border-color:var(--ms-good) }
+.story-checklist input:checked::before { clip-path:inset(0) }
+.story-checklist label:has(.ms-strike):has(input:checked) span { text-decoration:none }
+.ms-strike { background:linear-gradient(currentColor,currentColor) 0 56%/0 1.5px no-repeat; transition:background-size 460ms var(--ms-ease) }
+label:has(input:checked) > span > .ms-strike { background-size:100% 1.5px }
+/* High contrast repaints backgrounds, which would hide the drawn tick. */
+@media (forced-colors:active) {
+  .story-checklist input[type=checkbox] { appearance:auto }
+  .story-checklist input[type=checkbox]::before { content:none }
+  .story-checklist label:has(.ms-strike):has(input:checked) > span { text-decoration:line-through }
+}
+.ms-stamp {
+  display:inline-block; padding:7px 13px 6px; border:3px solid currentColor; border-radius:6px; color:var(--ms-good); pointer-events:none; user-select:none;
+  font:800 1.05rem/1 var(--ms-mono); letter-spacing:.05em; text-transform:uppercase; white-space:nowrap; transform:rotate(-7deg);
+  -webkit-mask:var(--ms-grain) 0 0/132px 48px; mask:var(--ms-grain) 0 0/132px 48px
+}
+/* A stamp near the right edge comes in from the left while it is big, so its
+   right side never passes the place it lands and a phone page never gets wider. */
+.story-checklist .ms-stamp { --ms-in:-60%; position:absolute; right:20px; bottom:20px; opacity:0 }
+.story-checklist.ms-closed .ms-stamp { opacity:.94; animation:ms-land 340ms cubic-bezier(.5,0,.8,.4) }
+@keyframes ms-land {
+  0% { opacity:0; transform:translateX(var(--ms-in,0%)) rotate(-20deg) scale(2.2) }
+  72% { opacity:1; transform:rotate(-7deg) scale(.95) }
+  100% { transform:rotate(-7deg) }
+}
+
+/* "Was I in it?" is walked while it checks, then stamped. Only a real answer
+   earns a stamp: an unavailable or unsupported check stays plain text. */
+.bx-check-result { position:relative }
+.bx-check-result:is([data-state=found],[data-state=not_found]) { padding-right:172px }
+.bx-check-result:is([data-state=found],[data-state=not_found])::after {
+  content:"Match found"; content:"Match found" / ""; position:absolute; right:18px; top:50%; padding:6px 11px 5px; border:3px solid currentColor; border-radius:6px; pointer-events:none;
+  color:var(--ms-warning); font:800 .94rem/1 var(--ms-mono); letter-spacing:.03em; text-transform:uppercase; white-space:nowrap;
+  -webkit-mask:var(--ms-grain) 0 0/132px 48px; mask:var(--ms-grain) 0 0/132px 48px;
+  transform:translateY(-50%) rotate(-6deg); animation:ms-verdict 340ms cubic-bezier(.5,0,.8,.4)
+}
+.bx-check-result[data-state=not_found]::after { content:"No match"; content:"No match" / ""; color:var(--ms-good) }
+@keyframes ms-verdict { 0% { opacity:0; transform:translate(-60%,-50%) rotate(-19deg) scale(2.2) } 72% { opacity:1; transform:translateY(-50%) rotate(-6deg) scale(.95) } }
+.bx-check-result[data-state=loading]::after {
+  content:""; display:block; width:192px; height:11px; margin-top:9px; background:var(--ms-muted); animation:ms-steps 2.4s steps(12,jump-none) infinite;
+  -webkit-mask:var(--ms-prints) 0 0/32px 11px repeat-x; mask:var(--ms-prints) 0 0/32px 11px repeat-x
+}
+
+/* The timeline draws itself once, in the order it happened. */
+.ms-draw .bx-tl-line { transform-origin:74px 0; transition:transform 900ms var(--ms-ease) }
+.ms-draw g { transition:opacity 220ms }
+.ms-draw .bx-tl-dot { transition:transform 340ms var(--ms-spring) }
+.bx-tl-dot { transform-box:fill-box; transform-origin:center }
+.ms-draw :is(g,g .bx-tl-dot) { transition-delay:calc(var(--ms-step,0)*150ms) }
+.ms-draw:not(.ms-drawn) .bx-tl-line { transform:scaleX(0) }
+.ms-draw:not(.ms-drawn) g { opacity:0 }
+.ms-draw:not(.ms-drawn) .bx-tl-dot { transform:scale(0) }
+
+/* Reading leaves footprints along the header, and walking back lifts them. */
+@supports (animation-timeline:scroll()) {
+  body[data-ms-site] #fx-progress { display:none }
+  body[data-ms-site] .ms-header::before {
+    content:""; position:absolute; left:0; right:0; bottom:1px; height:11px; pointer-events:none; background:var(--ms-muted);
+    -webkit-mask:var(--ms-prints) 6px 0/32px 11px repeat-x; mask:var(--ms-prints) 6px 0/32px 11px repeat-x;
+    clip-path:inset(0 100% 0 0); animation:ms-walk steps(64) both; animation-timeline:scroll(root block)
+  }
+  @keyframes ms-walk { to { clip-path:inset(0) } }
+}
+
+/* Links in articles get a highlighter, not an underline that blinks. */
+::selection { color:#241906; background:#ffcf6a }
+body[data-ms-site] :is(.bx-tale,.prose,.bx-related,.bx-page) :is(p,li) > a:not(.btn,.bx-card) {
+  background:linear-gradient(rgb(255 207 106 / .32),rgb(255 207 106 / .32)) 0 78%/0 .62em no-repeat; transition:background-size 280ms var(--ms-ease)
+}
+body[data-ms-site] :is(.bx-tale,.prose,.bx-related,.bx-page) :is(p,li) > a:not(.btn,.bx-card):is(:hover,:focus-visible) { background-size:100% .62em }
+
+/* Articles are pages: the corner turns when you reach for one. */
+:where(a.guide-card,.seo-link-grid a,.e404-link) { position:relative }
+body[data-ms-site] :is(a.guide-card,.seo-link-grid a,.e404-link)::after {
+  content:""; position:absolute; top:-2px; right:-2px; width:25px; height:25px; border-radius:0 0 0 5px; pointer-events:none;
+  background:linear-gradient(to top right,#f1ecdd 50%,var(--ms-bg) 51%); transform:scale(0); transform-origin:100% 0; transition:transform 280ms var(--ms-spring)
+}
+:root[data-theme=light] body[data-ms-site] :is(a.guide-card,.seo-link-grid a,.e404-link)::after { background:linear-gradient(to top right,#e4dcc6 50%,var(--ms-bg) 51%) }
+body[data-ms-site] :is(a.guide-card,.seo-link-grid a,.e404-link):is(:hover,:focus-visible)::after { transform:none }
+
+/* The phone in the app card buzzes when you come near. */
+@keyframes ms-ring { 12%,36%,60%,84% { transform:rotate(-3.5deg) } 24%,48%,72% { transform:rotate(3.5deg) } }
+@media (hover:hover) { .android-promo:hover .promo-art svg { animation:ms-ring 520ms linear } }
+
+/* ------------------------------------------------------------------ buttons */
+/* Every press leaves a fingerprint on the button for a moment. */
+.ms-air { position:absolute; z-index:180; left:0; top:0; pointer-events:none }
+.ms-print { position:absolute; overflow:hidden }
+.ms-print svg {
+  position:absolute; left:var(--ms-x); top:var(--ms-y); width:var(--ms-w,34px); margin:calc(var(--ms-w,34px) * -.62) 0 0 calc(var(--ms-w,34px) * -.5);
+  opacity:0; rotate:var(--ms-tilt); animation:ms-press 1.5s ease-out
+}
+@keyframes ms-press { 0% { opacity:0; transform:scale(.72) } 9% { opacity:.5; transform:none } 45% { opacity:.38 } 100% { opacity:0 } }
+body[data-ms-site] :is(.btn,.ms-pro):active { transform:translateY(1px) scale(.975) }
+body[data-ms-site] :where(.btn,.ms-pro) { transition:background var(--ms-fast),border-color var(--ms-fast),transform 260ms var(--ms-spring) }
+.hero-tool #runBtn::after { transition:transform 260ms var(--ms-spring) }
+.hero-tool #runBtn:hover::after { transform:translateX(5px) }
+
+/* While a scan runs, its button and its progress bar are walked, not filled. */
+@keyframes ms-steps { 0% { clip-path:inset(0 100% 0 0) } 45%,55% { clip-path:inset(0) } 100% { clip-path:inset(0 0 0 100%) } }
+.hero-tool #runBtn:disabled::after {
+  content:""; width:32px; height:11px; margin:0 -6px; background:currentColor; transform:none; animation:ms-steps 1.2s steps(4,jump-none) infinite;
+  -webkit-mask:var(--ms-prints) 0 0/32px 11px no-repeat; mask:var(--ms-prints) 0 0/32px 11px no-repeat
+}
+#results .loading .progress {
+  height:13px; border-radius:0; background:var(--border-strong);
+  -webkit-mask:var(--ms-prints) 0 0/38px 13px repeat-x; mask:var(--ms-prints) 0 0/38px 13px repeat-x
+}
+#results .loading .progress > i { border-radius:0 }
+
+/* The dot of the chosen scan size jumps across; its new home waits for it. */
+.ms-hop { position:absolute; border:5px solid var(--ms-accent); border-radius:50%; background:var(--ms-bg) }
+#toolPanel .scope-opt input.ms-wait:checked { border:1.5px solid var(--ms-muted); background:none }
+
+/* The line under the tool names slides to the one you pick. */
+.ms-glide { position:absolute; left:0; top:0; width:100px; height:2px; border-radius:2px; background:var(--ms-accent); transform-origin:0 0; pointer-events:none }
+.ms-glide[data-ready] { transition:transform 380ms var(--ms-spring) }
+body.home-page .ms-modes:has(> .ms-glide) .tab::after { opacity:0 }
+
+/* Tool icons do what they are when you point at them. */
+.tab-ico svg { overflow:visible }
+.tab-ico svg * { transform-box:fill-box; transform-origin:center; transition:transform 320ms var(--ms-spring) }
+@keyframes ms-nod { 25%,65% { transform:translateY(2px) } 45% { transform:none } }
+@keyframes ms-scout { 25% { transform:translate(-2px,-1.5px) } 50% { transform:translate(1.5px,-2.5px) } 75% { transform:translate(2px,1px) } }
+@keyframes ms-turn { 50% { transform:scaleX(-1) } }
+@keyframes ms-needle { 40% { transform:rotate(200deg) } 65% { transform:rotate(150deg) } 82% { transform:rotate(190deg) } 100% { transform:rotate(180deg) } }
+@keyframes ms-hop { 35% { transform:translateY(-4px) } 65% { transform:translateY(0) scale(1.08,.9) } }
+#tab-username:hover circle { animation:ms-nod 560ms ease-in-out }
+#tab-email svg path { transform-origin:50% 0 }
+#tab-email:hover svg path { transform:scaleY(-1) }
+#tab-deepsearch:hover svg { animation:ms-scout 760ms ease-in-out }
+#tab-domain:hover path:last-child { animation:ms-turn 760ms ease-in-out }
+#tab-dns:hover path { animation:ms-needle 900ms ease-out }
+#tab-ip:hover svg { transform-origin:50% 100%; animation:ms-hop 480ms ease-out }
+#tab-password svg path { transform-origin:100% 100% }
+#tab-password:hover:not([aria-selected=true]) svg path { transform:translateY(-2px) rotate(16deg) }
+
+/* The light switch: the new theme spreads from the button, or drains into it. */
+.ms-lamp :is(.ms-header,.bx-head h1,.bx-card b) { view-transition-name:none !important }
+.ms-lamp::view-transition-old(root),.ms-lamp::view-transition-new(root) { animation:none; mix-blend-mode:normal }
+.ms-lamp.ms-dim::view-transition-old(root) { z-index:2 }
+.ms-header #themeToggle svg { transition:transform 420ms var(--ms-spring) }
+:root[data-theme=light] .ms-header #themeToggle svg { transform:rotate(-140deg) }
+.ms-header #themeToggle:active svg { transform:scale(.8) }
+.ms-header .brand .logo { transition:transform 380ms var(--ms-spring) }
+@media (hover:hover) { .ms-header .brand:hover .logo { transform:rotate(-9deg) scale(1.06) } }
+
+/* ------------------------------------------------------------ result cards */
+/* Your answer to "Is this you?" lands on the card as a stamp. */
+#results .ms-profile .card-meta { position:relative }
+#results .ms-profile:has([data-own][aria-pressed=true]) .card-meta::after {
+  content:"Mine"; content:"Mine" / ""; position:absolute; right:0; top:50%; padding:6px 11px 5px; border:3px solid currentColor; border-radius:6px; pointer-events:none;
+  color:var(--ms-good); font:800 .96rem/1 var(--ms-mono); letter-spacing:.05em; text-transform:uppercase; white-space:nowrap;
+  -webkit-mask:var(--ms-grain) 0 0/132px 48px; mask:var(--ms-grain) 0 0/132px 48px;
+  opacity:.92; transform:translateY(-58%) rotate(-7deg); animation:ms-own 340ms cubic-bezier(.5,0,.8,.4)
+}
+#results .ms-profile:has([data-own=not_mine][aria-pressed=true]) .card-meta::after { content:"Not mine"; content:"Not mine" / ""; color:var(--ms-error); animation-name:ms-own-b }
+#results .ms-profile:has([data-own=unsure][aria-pressed=true]) .card-meta::after { content:"Unsure"; content:"Unsure" / ""; color:var(--ms-warning); animation-name:ms-own-c }
+@keyframes ms-own { 0% { opacity:0; transform:translate(-60%,-58%) rotate(-20deg) scale(2.2) } 72% { opacity:1; transform:translateY(-58%) rotate(-7deg) scale(.95) } }
+@keyframes ms-own-b { 0% { opacity:0; transform:translate(-60%,-58%) rotate(8deg) scale(2.2) } 72% { opacity:1; transform:translateY(-58%) rotate(-7deg) scale(.95) } }
+@keyframes ms-own-c { 0% { opacity:0; transform:translate(-60%,-58%) rotate(-24deg) scale(2.2) } 72% { opacity:1; transform:translateY(-58%) rotate(-7deg) scale(.95) } }
+
+/* ---------------------------------------------------------------- page ends */
+/* The lookout: hidden behind the footer until you get there, then eyes and paws. */
+.site-footer__panel { position:relative }
+.mk-lookout { --mk-size:62px; position:absolute; right:clamp(18px,6%,84px); bottom:100%; clip-path:inset(-20px -190px 0); cursor:pointer; -webkit-tap-highlight-color:transparent }
+.mk-lookout .mk { clip-path:none; transform:translateY(102%); transition:transform 420ms var(--ms-spring) }
+.mk-lookout .mk[data-pose=open] .mk-l { transform:translate(13px,45px) rotate(-8deg) }
+.mk-lookout .mk[data-pose=open] .mk-r { transform:translate(51px,45px) rotate(8deg) }
+.mk-lookout[data-here] .mk { transform:translateY(38%) }
+@media (hover:hover) { .mk-lookout[data-here]:hover .mk { transform:translateY(28%) } }
+.mk-lookout[data-up] .mk { transform:none !important }
+.mk-lookout em {
+  position:absolute; right:calc(100% + 8px); top:24%; padding:6px 11px; border-radius:9px 9px 2px 9px; white-space:nowrap; opacity:0; pointer-events:none;
+  color:var(--ms-on-action); background:var(--ms-action); font:normal 620 .82rem/1.35 var(--ms-sans);
+  transform:scale(.6); transform-origin:100% 80%; transition:transform 240ms var(--ms-spring),opacity 120ms
+}
+.mk-lookout[data-up] em { opacity:1; transform:none }
+
+/* A missing page: the zero is a monkey that has seen nothing. */
+.e404-num .mk-zero { display:inline-block; position:relative; width:.86em; color:transparent }
+.e404-num .mk-perch { --mk-size:.92em; position:absolute; left:50%; top:52%; transform:translate(-50%,-50%) }
+.e404-num .mk { clip-path:none; overflow:hidden; border-radius:0 0 .3em .3em }
+
+/* Moving between pages: the header stays put and a folder's name becomes the headline. */
+::view-transition { pointer-events:none }
+::view-transition-old(root),::view-transition-new(root) { animation-duration:180ms }
+.ms-header { view-transition-name:ms-header }
+.bx-head h1 { view-transition-name:ms-title; width:fit-content }
+::view-transition-group(ms-title) { animation-duration:340ms; animation-timing-function:cubic-bezier(.3,1.2,.4,1) }
+
+@media (max-width:760px) {
+  .mk-oath { gap:0 8px; margin-top:2px }
+  .mk-oath li { flex-direction:column-reverse; align-items:center; justify-content:space-between; gap:8px; text-align:center }
+  .mk-oath li > div { align-self:auto; padding:0 }
+  .mk-oath b { font-size:.86rem }
+  .mk-oath p { font-size:.75rem }
+}
+@media (max-width:640px) {
+  .mk-guard { --mk-size:46px; right:4px; bottom:0 }
+  #toolPanel #revealBtn:has(~ .mk-guard) { right:0; width:56px; height:50px }
+  #toolPanel .input-wrap:has(.mk-guard):has(#revealBtn:not([hidden])) { overflow:hidden; clip-path:none }
+  body.home-page #toolPanel .input-wrap:has(.mk-guard):has(#revealBtn:not([hidden])) #queryInput { padding-right:58px }
+  .mk-note { right:56px }
+  .mk-witness { --mk-size:56px; right:14px }
+  .mk-witness em { display:none }
+}
+@media (max-width:560px) {
+  .bx-check-result:is([data-state=found],[data-state=not_found]) { padding-right:12px }
+  .bx-check-result:is([data-state=found],[data-state=not_found])::after { position:static; display:table; margin:12px 0 4px 2px; transform:rotate(-4deg); animation-name:ms-land }
+  .mk-lookout { --mk-size:50px }
+}
+@media (max-width:480px) { .story-checklist .ms-stamp { right:14px; bottom:14px; padding:5px 9px 4px; border-width:2.5px; font-size:.86rem } }
+@media print { .mk-perch,.mk-note,.ms-stamp { display:none } }
