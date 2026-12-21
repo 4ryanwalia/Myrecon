@@ -28,10 +28,15 @@ The webhook must include CHECKOUT.ORDER.APPROVED and PAYMENT.CAPTURE.COMPLETED.
 
 After sign-in and plan review, the pricing pages load PayPal’s subscription
 buttons SDK with the public app ID returned by the authenticated status endpoint.
-The only requested button is PayPal’s hosted debit or credit card button.
-PayPal determines eligibility for each visit and may still require an account.
-If the button is unavailable, the buyer can explicitly continue on PayPal’s
-approval page. India uses the existing Razorpay checkout.
+The review always shows “Continue to PayPal”, and PayPal’s hosted debit or credit
+card button appears below it when PayPal offers one. Never hide the first button:
+from 14 to 21 December 2026 only the card button was shown and trials fell from
+about one a day to two in eight days. PayPal determines eligibility for each visit and may still require an account.
+The PayPal button does not wait for the card check. India uses the existing Razorpay checkout.
+
+Each checkout stores the `site` it started on (`myrecon.xyz`, `myosintapp.com` or
+`unknown`) in the user, subscription and PayPal order records, and in the notes
+of a Razorpay pass order.
 
 Both paths use the same server-created subscription ID. Consent and trial
 eligibility are checked before creation. A failed or dismissed popup must never

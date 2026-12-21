@@ -103,7 +103,7 @@ def test_razorpay_pass_is_priced_by_the_server_and_applied_once(monkeypatch):
     monkeypatch.setattr(razorpay, "create_order", lambda amount, receipt, notes: made.update(
         amount=amount, receipt=receipt, notes=notes) or {"id": "order_PASS1"})
     started = client().post("/api/billing/pass", json={"plan": "pass_month", "provider": "razorpay", "amount": 1}).get_json()
-    assert started["amount"] == 39900 and made["notes"] == {"uid": UID, "plan": "pass_month"}
+    assert started["amount"] == 39900 and made["notes"] == {"uid": UID, "plan": "pass_month", "site": "unknown"}
     assert len(made["receipt"]) <= 40
     monkeypatch.setattr(razorpay, "fetch_order", lambda order_id: razorpay_order("pass_month", 39900))
     body = {"razorpay_order_id": "order_PASS1", "razorpay_payment_id": "pay_1",

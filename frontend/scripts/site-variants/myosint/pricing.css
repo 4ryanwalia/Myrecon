@@ -178,11 +178,12 @@ body[data-ms-site] .billing-switch button:focus-visible { outline: 2px solid cur
 }
 .subscription-dialog .dialog-close:hover { background: var(--ms-hover) }
 #checkoutProvider { font-size: 1rem; font-weight: 550 }
-#paypalCardButton { border-radius: 10px; overflow: hidden; color-scheme: normal }
+.subscription-dialog .consent-hint { margin: -4px 0 12px; font-size: .8125rem; font-weight: 600; color: var(--ms-text) }
+#paypalCardButton { margin-top: 10px; border-radius: 10px; overflow: hidden; color-scheme: normal }
 #subscriptionDialog:has(#cardProcessor:not([hidden])) #checkoutProvider { text-wrap: balance }
 #paypalCardButton:focus-within { outline: 2px solid currentColor; outline-offset: 3px }
 #paypalCardButton[inert] { opacity: .6 }
-#paypalCardButton[data-loading="true"] { visibility: hidden; height: 0 }
+#paypalCardButton[data-loading="true"] { visibility: hidden; height: 0; margin: 0 }
 #cardProcessor {
   display: flex; justify-content: center; align-items: center; gap: 6px;
   margin: 12px 0 0; font-size: .8125rem; line-height: 1.4; color: var(--ms-sub);

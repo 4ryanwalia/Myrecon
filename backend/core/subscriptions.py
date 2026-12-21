@@ -279,6 +279,7 @@ def checkout(uid, key, email=""):
     plan_id = _plan(provider, key, trial)
     binding = uuid.uuid4().hex
     now = int(time.time() * 1000)
+    site = paypal.site_host()
     def reserve(cur):
         cur = cur or {}
         sub = cur.get("subscription") or {}
@@ -288,7 +289,7 @@ def checkout(uid, key, email=""):
             raise ValueError("Your trial eligibility changed. Refresh before subscribing.")
         cur["subscription"] = {"binding": binding, "provider": provider, "plan": key,
                                "amount": CATALOG[key]["amount"],
-                               "status": "creating", "created": now, "until": 0,
+                               "status": "creating", "created": now, "until": 0, "site": site,
                                "trial": not bool(cur.get("basic_trial_used"))}
         return cur
     record = store.store.transaction(_user(uid), reserve)

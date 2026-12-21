@@ -1260,7 +1260,7 @@ def _register_routes(app: Flask) -> None:
                 return responses.ok(paypal.pass_checkout(user["sub"], plan_id))
             offer = plans.PASSES[plan_id]
             order = razorpay.create_order(offer["razorpay"], "pass_" + uuid.uuid4().hex,
-                                          {"uid": user["sub"], "plan": plan_id})
+                                          {"uid": user["sub"], "plan": plan_id, "site": paypal.site_host()})
             return responses.ok({"order_id": order["id"], "key_id": config.RAZORPAY_KEY_ID,
                                  "amount": offer["razorpay"], "currency": "INR"})
         except ValueError as exc:

@@ -524,6 +524,20 @@ def test_checkout_records_its_terms_and_uses_the_current_plan(monkeypatch):
     assert intent["trial_days"] == 3 and intent["amount"] == 399
 
 
+@pytest.mark.parametrize("origin,site", [("https://www.myosintapp.com", "myosintapp.com"),
+                                         ("https://www.myrecon.xyz", "myrecon.xyz"),
+                                         ("https://evil.example", "unknown")])
+def test_checkout_remembers_which_site_it_started_on(monkeypatch, origin, site):
+    monkeypatch.setattr(sub, "_plan", lambda *a: "P-MONTHLY-TRIAL")
+    monkeypatch.setattr(paypal, "_call", lambda *a, **k: {"id": SID, "links": [
+        {"rel": "approve", "href": "https://www.sandbox.paypal.com/approve"}]})
+    with app_module.create_app().test_request_context(headers={"Origin": origin}):
+        sub.checkout(UID, "monthly")
+    record = store.store.get(sub._user(UID))["subscription"]
+    assert record["site"] == site == store.store.get(sub._path("paypal", SID))["site"]
+    assert "site" not in sub.public({"subscription": record})
+
+
 def test_plans_stored_for_older_prices_are_never_reused(monkeypatch):
     monkeypatch.setattr(config, "BILLING_PLAN_IDS", {})
     monkeypatch.setattr(sub, "_namespace", lambda provider: "paypal_d7fbb5238d8421f1")

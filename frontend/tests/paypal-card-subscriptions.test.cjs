@@ -88,6 +88,7 @@ async function checkout(t, site, { mode = 'card', signedIn = true, country = 'US
     if (url.origin === 'https://www.paypal.com' && url.pathname === '/sdk/js') {
       state.scripts.push(url.searchParams);
       if (mode === 'blocked') return route.abort();
+      if (mode === 'slow') return; // never answers
       return route.fulfill({ contentType: 'application/javascript', body: '(' + mockSDK + ')()' });
     }
     if (url.href === approval) return route.fulfill({ contentType: 'text/html', body: 'Mock PayPal approval' });
@@ -134,13 +135,18 @@ async function checkout(t, site, { mode = 'card', signedIn = true, country = 'US
 }
 
 for (const [site, plan] of [['MyRecon', 'monthly'], ['MyOSINT', 'yearly']]) {
-  test(site + ' offers only the eligible card button and verifies ' + plan + ' approval on the server', async t => {
+  test(site + ' offers the card button beside PayPal and verifies ' + plan + ' approval on the server', async t => {
     const { page, state, get, consent, card, start } = await checkout(t, site, { plan });
     assert.equal(await consent.isChecked(), false);
     await card.waitFor();
     assert.ok(await card.evaluate(el => el.disabled || Boolean(el.closest('[inert]'))));
+    assert.ok(await start.isDisabled());
+    assert.equal(await get('#consentHint').innerText(), 'Tick the box above to continue.');
     await consent.check();
-    assert.ok(await start.isHidden());
+    assert.ok(await get('#consentHint').isHidden());
+    assert.equal(await start.innerText(), 'Continue to PayPal');
+    assert.ok(await start.isEnabled(), 'The card button must never replace PayPal');
+    assert.ok(await start.evaluate((el, id) => el.getBoundingClientRect().bottom <= document.querySelector(id).getBoundingClientRect().top, '#paypalCardButton'));
     assert.equal(state.scripts.length, 1);
     const [params] = state.scripts;
     assert.equal(params.get('client-id'), 'mock-client-id');
@@ -177,6 +183,17 @@ for (const [site, plan] of [['MyRecon', 'monthly'], ['MyOSINT', 'yearly']]) {
     await get('#subscriptionDetails').filter({ hasText: 'active' }).waitFor();
     assert.deepEqual(await page.evaluate(() => conversions), [[plan, 'trial']]);
     assert.equal(state.creates.length, 1);
+  });
+}
+
+for (const [site, mode] of [['MyRecon', 'card'], ['MyOSINT', 'card'], ['MyRecon', 'slow'], ['MyOSINT', 'slow']]) {
+  test(site + ' continues to PayPal when the card button is ' + (mode === 'slow' ? 'still loading' : 'ready'), async t => {
+    const { page, state, consent, card, start } = await checkout(t, site, { mode });
+    if (mode === 'card') await card.waitFor();
+    await consent.check();
+    await start.filter({ hasText: 'Continue to PayPal' }).click();
+    await page.waitForURL(approval);
+    assert.deepEqual(state.creates, [{ plan: 'monthly', consent: true }]);
   });
 }
 
@@ -220,7 +237,7 @@ test('An account that already used a trial must accept the changed price after s
   assert.ok(await card.isHidden() || await card.evaluate(el => el.disabled || Boolean(el.closest('[inert]'))));
   await consent.check();
   await card.waitFor();
-  assert.ok(await start.isHidden());
+  assert.ok(await start.isEnabled());
   assert.deepEqual(state.creates, []);
   await card.click();
   await page.waitForFunction(() => window.createdID);
@@ -228,12 +245,13 @@ test('An account that already used a trial must accept the changed price after s
   assert.equal(state.subscription.trial_eligible, false);
 });
 
-test('A new Google sign-in waits for the buyer to choose the card button', async t => {
+test('A new Google sign-in waits for the buyer to choose how to pay', async t => {
   const { page, state, consent, card, start } = await checkout(t, 'MyRecon', { signedIn: false });
   await consent.check();
   await start.click();
   await card.waitFor();
-  assert.ok(await start.isHidden());
+  await start.filter({ hasText: 'Continue to PayPal' }).waitFor();
+  assert.ok(await start.isEnabled());
   assert.equal(state.creates.length, 0);
   await card.click();
   await page.waitForFunction(() => window.createdID);
@@ -292,7 +310,7 @@ for (const callback of ['onCancel', 'onError']) {
     if (!await consent.isChecked()) await consent.check();
     if (callback === 'onCancel') {
       await card.click({ trial: true });
-      assert.ok(await start.isHidden());
+      await start.filter({ hasText: 'Continue to PayPal' }).click({ trial: true });
     } else {
       await start.filter({ hasText: 'Continue to PayPal' }).click({ trial: true });
       assert.ok(await card.isHidden());

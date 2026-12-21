@@ -38,6 +38,20 @@ def site():
     return _SITES["https://www.myrecon.xyz"]
 
 
+def site_host():
+    """The site a checkout started on, kept with it so sales can be told apart.
+
+    Only our own hosts are ever stored. `site()` falls back to the original site
+    for its return links; here an unrecognised caller stays "unknown".
+    """
+    from flask import has_request_context, request
+    if not has_request_context():
+        return "unknown"
+    origin = (request.headers.get("Origin") or "").strip().rstrip("/").lower()
+    known = _SITES.get(origin)
+    return urlsplit(known[0]).hostname.removeprefix("www.") if known else "unknown"
+
+
 class PayPalError(Exception):
     pass
 
@@ -129,7 +143,7 @@ def pass_checkout(uid, plan_id):
         raise PayPalError("PayPal checkout link is unavailable.")
     # Persist ownership before sending the buyer to PayPal.
     store.store.set(_path(order_id), {"uid": uid, "binding": binding, "applied": False, "plan": plan_id,
-                                      "currency": "USD", "amount": amount})
+                                      "currency": "USD", "amount": amount, "site": site_host()})
     return {"order_id": order_id, "url": url}
 
 

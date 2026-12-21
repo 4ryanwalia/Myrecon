@@ -163,6 +163,10 @@
     if ($(".subscription-consent")) $(".subscription-consent").hidden = active;
     $("#startBasic").disabled = busy || checkoutConflict() || !A?.enabled || !offer?.enabled || !$("#basicConsent").checked;
     $("#startBasic").textContent = busy ? "Please wait…" : trial ? `Start ${TRIAL_DAYS}-day free trial` : "Subscribe to Pro";
+    // A greyed-out button must say why. Only shown when the tick is all that is missing.
+    if ($("#consentHint")) {
+      $("#consentHint").hidden = active || busy || $("#basicConsent").checked || checkoutConflict() || !A?.enabled || !offer?.enabled;
+    }
     $("#basicConsent").disabled = busy;
     $("#basicPlan").disabled = busy;
     if ($("#checkoutManage")) {
@@ -527,7 +531,9 @@
     });
   }
 
-  // Use PayPal's own card button. Eligibility is specific to this buyer and
+  // PayPal's own card button, offered below the PayPal button and never instead
+  // of it: hiding "Continue to PayPal" on 14 Dec 2026 left buyers who have a
+  // PayPal account with no way to use it. Eligibility is specific to this buyer and
   // subscription flow. No order, card data or subscription is created on render.
   function loadCardSDK(clientId) {
     if (sdkPromise) {
@@ -570,7 +576,7 @@
       if (card && (!canOffer || card.uid !== uid || card.key !== selected() || card.clientId !== paypalClientId)) {
         removeCard();
       }
-      if (!canOffer && international && !subscription?.active) {
+      if (international && !subscription?.active) {
         startButton.textContent = uid ? "Continue to PayPal" : "Sign in with Google";
       }
       if (canOffer && !card) {
@@ -588,8 +594,6 @@
     slot.inert = !ready || (startButton.disabled && !card.attempt);
     slot.dataset.loading = String(loading);
     if (ready) {
-      startButton.hidden = true;
-      startButton.disabled = true;
       const trial = subscription?.trial_eligible !== false;
       $("#checkoutHeading").textContent = trial ? `Your ${TRIAL_DAYS}-day Pro trial` : "Subscribe to Pro";
       $("#checkoutProvider").textContent = trial ? `US$0 today, then ${labels[card.key]}` : `${labels[card.key]} starting today`;
@@ -597,11 +601,6 @@
         $("#basicTerms").textContent = "Your plan renews automatically. Cancel before the trial ends to avoid the first charge. PayPal shows the first billing date. One trial per account.";
       }
       if ($("#authorizationNote")) $("#authorizationNote").textContent = "";
-    } else if (loading) {
-      startButton.textContent = "Checking card availability…";
-      startButton.disabled = true;
-    } else if (card?.phase === "fallback" && !busy) {
-      startButton.textContent = "Continue to PayPal";
     }
   }
 
@@ -642,7 +641,7 @@
           busy = true;
           render();
           try {
-            const result = await prepareCheckout(session.uid, session.key, trial, session);
+            const result = await prepareCheckout(session.uid, session.key, trial, { session });
             if (attempt !== session.attempt || attempt.finishing || !result || !$("#subscriptionDialog").open) {
               throw new Error("Check Manage Pro before trying again.");
             }
@@ -715,7 +714,7 @@
 
   // Both checkout paths reuse the server's plan, trial, binding and pending
   // subscription. The SDK receives only the subscription ID, never a plan ID.
-  async function prepareCheckout(uid, key, offeredTrial, session) {
+  async function prepareCheckout(uid, key, offeredTrial, { session = null, newSignIn = false } = {}) {
     say("Checking your account and existing checkout…");
     await refresh(false);
     if (A.state().user?.uid !== uid || selected() !== key) return;
@@ -730,9 +729,9 @@
     if (!isRazorpay(key) && $("#paypalCardButton")) {
       if (!$("#subscriptionDialog").open) return;
       if (session && (session !== card || !session.attempt || session.attempt.finishing || paypalClientId !== session.clientId)) return;
-      // A Google popup must finish before a separate, user-initiated card click.
-      if (!session && paypalClientId && card?.phase !== "fallback") {
-        say("");
+      // Someone who has just signed in has not yet seen both ways to pay.
+      if (newSignIn && paypalClientId) {
+        say("Signed in. Choose how to continue.");
         return;
       }
     }
@@ -757,13 +756,14 @@
     busy = true; render();
     say("Checking your account and existing checkout…");
     try {
-      if (!A.state().user) {
+      const newSignIn = !A.state().user;
+      if (newSignIn) {
         try { await A.signIn("pricing"); }
         catch (e) { say(A.friendly(e)); return; }
       }
       const uid = A.state().user?.uid;
       if (!uid) return;
-      const result = await prepareCheckout(uid, key, offeredTrial);
+      const result = await prepareCheckout(uid, key, offeredTrial, { newSignIn });
       if (!result) return;
       if (result.provider === "paypal") {
         const url = new URL(result.url);
