@@ -24,6 +24,7 @@ const { workspacePage, copyAssets } = require('./site-variants/myosint/workspace
 const { breachEntry } = require('./site-variants/myosint/breach-entry.cjs');
 const { reportsPage } = require('./site-variants/myosint/reports.cjs');
 const { measurePage } = require('./site-variants/myosint/measurement.cjs');
+const { playLinks } = require('./site-variants/myosint/play-links.cjs');
 
 // Keep published research evidence byte-for-byte reproducible across brands.
 const historicalData = new Set(['/data/benchmarks.json', '/data/username-benchmark.json',
@@ -217,6 +218,7 @@ function main() {
         text = measurePage(text, f);
         // Keep the original opt-in treatment even for reports with no lookup coverage.
         if (f.startsWith('/breaches/')) text = breachEntry(text, f);
+        text = playLinks(text, f);
         // The delight layer goes last, so its states win over the page styles.
         if (text.includes('<body data-ms-site')) {
           // A browser settles the page transition at its first frame, so the opt-in has to be read before the stylesheets.
