@@ -10,7 +10,7 @@
 
 **Author:** Aryan Walia (CEH, Founder, MyRecon)
 **Published:** 1 November 2026 (Methodology review updated 28 November 2026)
-**Canonical URL:** `https://www.myrecon.xyz/blog/username-search-controlled-study-2026.html`
+**Canonical URL:** `https://www.myosintapp.com/blog/username-search-controlled-study-2026.html`
 **Observation Window:** `2026-11-01T16:39:28Z` to `2026-11-01T16:41:33Z` (UTC)
 **Publisher Disclosure:** MyRecon conducted and published this evaluation of its own local web engine (`9491be66`) alongside Sherlock (`0.16.2`) and Maigret (`0.6.6`). No customer search history or personal social-media accounts were used.
 

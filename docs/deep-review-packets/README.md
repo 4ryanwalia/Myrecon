@@ -19,9 +19,9 @@ Submitting MyRecon's four original empirical studies to Google Deep Review stren
 
 | Week | Packet File | Live URL | Review Focus |
 |---|---|---|---|
-| Week 1 | [01-controlled-study-35-controls-2026-11-01.md](./01-controlled-study-35-controls-2026-11-01.md) | `https://www.myrecon.xyz/blog/username-search-controlled-study-2026.html` | Pre-registered 35-control evaluation (MyRecon, Sherlock, Maigret), Clopper-Pearson bounds, shared-API coupling |
-| Week 1 | [02-whatsmyname-690-rule-replay-2026-11-27.md](./02-whatsmyname-690-rule-replay-2026-11-27.md) | `https://www.myrecon.xyz/whatsmyname-alternatives.html` | 27 Nov 2026 live replay of all 690 archived WhatsMyName rules (42.2% working floor), single-network & redirect validity |
-| Week 2 | [03-username-benchmark-and-http-status-2026-11.md](./03-username-benchmark-and-http-status-2026-11.md) | `https://www.myrecon.xyz/blog/username-search-benchmark-research.html` | 30 Sep single-handle case study, 210 shared-address intersection, 20-run HTTP 200 dataset (600 obs), 22-run repeatability (660 obs) |
+| Week 1 | [01-controlled-study-35-controls-2026-11-01.md](./01-controlled-study-35-controls-2026-11-01.md) | `https://www.myosintapp.com/blog/username-search-controlled-study-2026.html` | Pre-registered 35-control evaluation (MyRecon, Sherlock, Maigret), Clopper-Pearson bounds, shared-API coupling |
+| Week 1 | [02-whatsmyname-690-rule-replay-2026-11-27.md](./02-whatsmyname-690-rule-replay-2026-11-27.md) | `https://www.myosintapp.com/whatsmyname-alternatives.html` | 27 Nov 2026 live replay of all 690 archived WhatsMyName rules (42.2% working floor), single-network & redirect validity |
+| Week 2 | [03-username-benchmark-and-http-status-2026-11.md](./03-username-benchmark-and-http-status-2026-11.md) | `https://www.myosintapp.com/blog/username-search-benchmark-research.html` | 30 Sep single-handle case study, 210 shared-address intersection, 20-run HTTP 200 dataset (600 obs), 22-run repeatability (660 obs) |
 | Week 2 | [04-false-positive-24-platform-measurement-2026-09-06.md](./04-false-positive-24-platform-measurement-2026-09-06.md) | `https://www.myrecon.xyz/guides/why-username-checkers-report-fake-accounts.html` | 6 Sep 2026 24-platform paired-request byte measurement & scoring tautology proof |
 
 ## How to Submit Each Packet

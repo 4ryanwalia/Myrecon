@@ -10,8 +10,8 @@
 
 **Author:** Aryan Walia (CEH, Founder, MyRecon)
 **Measurement Window:** 27 November 2026, `23:29` to `23:31` UTC (18 days after repository archival on 9 November 2026)
-**Canonical URL:** `https://www.myrecon.xyz/whatsmyname-alternatives.html#how-many-whatsmyname-checks-still-work`
-**Public Dataset:** `https://www.myrecon.xyz/downloads/whatsmyname-rule-replay-2026-11-27.csv` (CC BY-SA 4.0, derived from WhatsMyName Copyright (C) 2015-2026 Micah Hoffman)
+**Canonical URL:** `https://www.myosintapp.com/whatsmyname-alternatives.html#how-many-whatsmyname-checks-still-work`
+**Public Dataset:** `https://www.myosintapp.com/downloads/whatsmyname-rule-replay-2026-11-27.csv` (CC BY-SA 4.0, derived from WhatsMyName Copyright (C) 2015-2026 Micah Hoffman)
 **Publisher Disclosure:** MyRecon is one of the maintained alternatives discussed alongside Sherlock and Maigret, and conducted this replay.
 
 ## 1. Motivation & Context

@@ -32,7 +32,7 @@ The demo uses synthetic data and needs no dependencies. See the [README](README.
 - Preserve `found`, `not_found`, and `unknown`. A timeout, block, challenge, or login wall is unresolved, not a missing account. HTTP 200 alone is insufficient positive evidence.
 - For a provider change, describe the evidence rule and include sanitized or synthetic fixtures for relevant success, missing, and uncertain cases. Test parsing without contacting real accounts in CI.
 - Shared handles are leads, not proof that accounts belong to one person. Use handles you own or are authorized to research for any necessary manual checks.
-- Keep keys, cookies, private data, and identifiable lookup results out of issues, screenshots, fixtures, and commits. Report suspected vulnerabilities through [GitHub's private reporting option](https://github.com/4ryanwalia/Myrecon/security/advisories/new) if available; otherwise contact the maintainer through the [contact page](https://myrecon.xyz/contact.html) to arrange private disclosure before sharing details.
+- Keep keys, cookies, private data, and identifiable lookup results out of issues, screenshots, fixtures, and commits. Report suspected vulnerabilities through [GitHub's private reporting option](https://github.com/4ryanwalia/Myrecon/security/advisories/new) if available; otherwise contact the maintainer through the [contact page](https://www.myosintapp.com/contact.html) to arrange private disclosure before sharing details.
 
 ## Submit a reviewable change
 

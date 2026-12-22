@@ -322,7 +322,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     parser = _BrandedParser(
         prog="myrecon",
-        description="MyRecon — OSINT lookups from the terminal, same engine as myrecon.xyz.",
+        description="MyRecon — OSINT lookups from the terminal, same engine as www.myosintapp.com.",
         epilog=EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

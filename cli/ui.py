@@ -177,7 +177,7 @@ def banner(subtitle: str = "") -> None:
             _out("  " + paint(row, "bold", "bright_red"))
         _out()
         _out("  " + paint("OSINT from the terminal", "grey") +
-             paint("   myrecon.xyz", "grey"))
+             paint("   www.myosintapp.com", "grey"))
     else:
         _out("  " + paint("MyRecon", "bold", "bright_red") +
              paint("   OSINT from the terminal", "grey"))

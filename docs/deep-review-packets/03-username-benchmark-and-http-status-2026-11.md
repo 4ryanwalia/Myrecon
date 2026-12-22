@@ -10,7 +10,7 @@
 
 **Author:** Aryan Walia (CEH, Founder, MyRecon)
 **Published:** 1 November 2026 (Updated 28 November 2026)
-**Canonical URL:** `https://www.myrecon.xyz/blog/username-search-benchmark-research.html`
+**Canonical URL:** `https://www.myosintapp.com/blog/username-search-benchmark-research.html`
 **Publisher Disclosure:** Publisher-run study by MyRecon of its own engine alongside Sherlock `0.16.2`, Maigret `0.6.6`, and a separately captured public OSINTsearch preview.
 
 ## 1. Study Component A: Full-Catalogue Case Study & 210 Shared-Address Intersection (30 September 2026)

@@ -1,6 +1,6 @@
 # MyRecon CLI
 
-**Open-source OSINT lookups from your terminal: public username search, email breach exposure, domain, DNS, WHOIS and IP.** It's the same engine that runs [myrecon.xyz](https://www.myrecon.xyz/), MIT-licensed, for digital-footprint self-audits and authorized security research.
+**Open-source OSINT lookups from your terminal: public username search, email breach exposure, domain, DNS, WHOIS and IP.** It's the same engine that runs [MyOSINT](https://www.myosintapp.com/), the website that grew out of MyRecon, MIT-licensed, for digital-footprint self-audits and authorized security research.
 
 ```bash
 pip install myrecon
@@ -19,7 +19,7 @@ Every username check returns one of three verdicts:
 - **not_found**: negative evidence, such as a 404 or 410, or the site's own "no such user" page.
 - **unknown**: everything else, including rate limits, bot challenges, login walls and timeouts.
 
-A login wall is never read as "no account", because several large platforms redirect logged-out visitors to a sign-in page even for real profiles. When a page is ambiguous, MyRecon requests the same URL for a random impossible handle and compares the two. That catches sites that return one page for everyone. [Why this matters, with measurements](https://www.myrecon.xyz/guides/why-username-checkers-report-fake-accounts.html).
+A login wall is never read as "no account", because several large platforms redirect logged-out visitors to a sign-in page even for real profiles. When a page is ambiguous, MyRecon requests the same URL for a random impossible handle and compares the two. That catches sites that return one page for everyone. [Why this matters, with measurements](https://www.myosintapp.com/research/#http-status).
 
 ## Commands
 
@@ -45,9 +45,9 @@ Every source is free and keyless except `name` and `image`, which need a Google 
 
 ## More
 
-- Web app (no install): [myrecon.xyz](https://www.myrecon.xyz/)
+- Web app (no install): [myosintapp.com](https://www.myosintapp.com/)
 - Source, issues and contributing: [github.com/4ryanwalia/Myrecon](https://github.com/4ryanwalia/Myrecon)
 - Android app: [Google Play](https://play.google.com/store/apps/details?id=com.Myrecon.osint)
-- Breach archive and free data feed: [myrecon.xyz/breaches](https://www.myrecon.xyz/breaches/)
+- Breach archive and free data feed: [myosintapp.com/breaches](https://www.myosintapp.com/breaches/)
 
 Results describe what public sources returned at the time of the check. A matching handle is not proof of identity, so verify at the source before you rely on a finding.

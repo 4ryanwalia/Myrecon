@@ -15,8 +15,8 @@ offers no compensation and requests no positive review, backlink or endorsement.
 The MIT-licensed repository includes a Python CLI, Flask API and web frontend.
 Hosted web access has guest, signed-in and paid limits. Android is maintained
 separately; its source is not included here. Coverage and access differ between
-interfaces. Check [current web plans](https://www.myrecon.xyz/pricing) and
-[Android details](https://www.myrecon.xyz/app.html) before describing access.
+interfaces. Check [current web plans](https://www.myosintapp.com/pricing) and
+[Android details](https://www.myosintapp.com/app.html) before describing access.
 
 ## Version to reproduce
 
@@ -89,7 +89,7 @@ Sherlock and Maigret runs. It is separate from the three-platform snapshot above
 the unavailable comparator results in that earlier snapshot remain unavailable.
 
 Use the immutable [evidence bundle and reproduction instructions](https://github.com/4ryanwalia/Myrecon/tree/1da82d7b8541cff254a44d7b63bae4fb6ca5b1d0/frontend/assets/downloads/username-controls-2026-11-01)
-or the [readable study](https://www.myrecon.xyz/blog/username-search-controlled-study-2026.html).
+or the [readable study](https://www.myosintapp.com/blog/username-search-controlled-study-2026.html).
 The ZIP includes the harness, predeclared manifest, 105-row CSV, raw JSON,
 upstream license notices and checksums. It records the same MyRecon engine
 revision as above, with a separate Python 3.12 environment and observation window.
@@ -136,8 +136,8 @@ CLI lookups contact upstream providers from your network; running locally does
 not provide anonymity. Hosted lookups transmit inputs to MyRecon and configured
 providers. The frontend includes Google Analytics and optional Firebase sign-in.
 Examine browser storage and cookies. See the
-[privacy policy](https://www.myrecon.xyz/privacy.html) and
-[cookie information](https://www.myrecon.xyz/cookies.html); this kit does not
+[privacy policy](https://www.myosintapp.com/privacy.html) and
+[cookie information](https://www.myosintapp.com/cookies.html); this kit does not
 certify their implementation. No privacy audit or Android device test is claimed.
 
 Matching handles are leads. They establish neither a person's identity nor that
