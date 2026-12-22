@@ -59,7 +59,6 @@ const pages = {
     intro: 'Start with one question. For public profiles, use a username you own. For a breach notice, check your email. To review a photo before sharing it, <a href="/exif-viewer.html">inspect its metadata</a>.',
     edit: html => html
       .replace('<h2 id="core-osint-investigation-modules">', '<p>Forgot which accounts you created? Start with the <a href="/blog/find-forgotten-accounts-you-own.html">account recovery checklist</a>. For a suspicious message, use the <a href="/link-checker.html">link checker</a> for the URL or the <a href="/email-header-analyzer.html">email header analyzer</a> for the sender details.</p><h2 id="core-osint-investigation-modules">')
-      .replace('Reverse username search &amp; lookup across 560+ platforms', 'Reverse username lookup from a saved profile link')
       .replace('href="/vs/sherlock">MyRecon and Sherlock', 'href="/blog/sherlock-vs-maigret-vs-myrecon.html">MyOSINT, Sherlock and Maigret')
       .replace('href="/blog/find-your-own-old-accounts.html"', 'href="/blog/find-forgotten-accounts-you-own.html"'),
   },
@@ -69,10 +68,9 @@ const pages = {
     heading: 'Free digital footprint checker',
     intro: 'Start with your own email to check for reported breaches, or <a href="/username-checker.html">review a username you use</a> for public profiles. Add a result to your cleanup list only after you confirm it belongs to you.',
     edit: html => html
-      .replace('<h2 id="choose-a-question-you-can-act-on">', `<h2 id="repeat-audit">How do I track changes to my digital footprint?</h2>
-      <p>This is a one-time check. To compare results later, keep a private copy of the <a href="/templates/digital-footprint-audit-template.html">audit worksheet</a>. Enter the date, the public page you confirmed and one change you want to make. Leave passwords and recovery codes out.</p>
-      <p>For example, if you remove an old phone number from a profile, revisit the public page while signed out. Record whether the number is still visible there. Check the search preview separately and record its date. The two can change at different times.</p>
-      <h2 id="choose-a-question-you-can-act-on">`)
+      .replace('<section id="access-limits">', `<section id="repeat-audit"><h2>How do I track changes to my digital footprint?</h2>
+      <p>This is a one-time check. Keep a private copy of the <a href="/templates/digital-footprint-audit-template.html">audit worksheet</a> with the date, the public page and the change you made. Revisit the page while signed out, then check the search preview separately. The two can change at different times.</p></section>
+      <section id="access-limits">`)
       .replaceAll('/guides/digital-footprint-audit-checklist', '/templates/digital-footprint-audit-template.html')
       .replace('follow the full audit checklist', 'get the audit spreadsheet and worked example')
       .replace(/<p>Follow the <a href="\/blog\/find-your-own-old-accounts.html">[\s\S]*?<\/p>/, '<p>If a service looks familiar, <a href="/blog/find-forgotten-accounts-you-own.html">look for the original signup record</a>. If you already made a change, <a href="/blog/digital-footprint-checker.html">verify the removal at the source and in search results</a>. Read the <a href="/privacy.html">privacy policy</a> and <a href="/osint-glossary.html">OSINT glossary</a> before you start.</p>'),
@@ -84,33 +82,29 @@ const pages = {
     intro: 'Looking for an old account? This social media username checker searches 100 sites for free. Someone else may use the same name. Check your saved logins or signup emails before claiming a match.',
     edit: html => html
       .replace('<section id="browser-walkthrough">', `<section id="find-my-username"><h2>How do I find a username I forgot?</h2>
-        <p>Check an old welcome email or a profile URL you saved. If the profile says “Sam Rivers” and the address ends in <code>/sam_lens</code>, try <code>sam_lens</code> first. The display name may have changed independently.</p>
-        <p>If you have only an email, use the <a href="/blog/find-forgotten-accounts-you-own.html">old account finder checklist</a>. If you still have a public profile link, try a <a href="/reverse-username-lookup.html">reverse username search</a>. To decide which results belong to you, see the <a href="/blog/social-media-username-search.html">social media handle audit</a>.</p>
+        <p>Check an old welcome email or a saved profile URL. If the address ends in <code>/sam_lens</code>, search for <code>sam_lens</code>, not the display name. If you have only an email, use the <a href="/blog/find-forgotten-accounts-you-own.html">old account finder checklist</a>. If you still have a public profile link, try a <a href="/reverse-username-lookup.html">reverse username search</a>. To decide which results belong to you, see the <a href="/blog/social-media-username-search.html">social media handle audit</a>.</p>
       </section><section id="browser-walkthrough">`)
       .replace('A free account unlocks Standard searches across 560+ platforms.', '<a href="/#free-account">Sign in with Google</a> for 5 free Standard scans a day across 560+ sites. No payment card required.')
+      .replace(' or read <a href="/vs/namechk">MyRecon vs Namechk</a>', '')
       .replace('As a guest, select Quick and press Investigate.', 'The form above starts a guest Quick scan when you select Search public platforms.')
       .replace(/<p>For a single known service,[\s\S]*?<\/p>/, '<p>Choosing a new handle? Read <a href="/blog/username-looks-free-but-says-taken.html">why a name can look free but still be taken</a>. If you use a handle on several sites, <a href="/blog/username-reuse-privacy.html">review what connects your accounts</a>.</p>')
-      .replace('The historical benchmark describes its own sample and methods.', 'See <a href="/blog/username-search-controlled-study-2026.html#results">how many checks could be scored</a> in the separate eight-platform study.')
-      .replace('Updated 23 November 2026.', 'Updated 15 December 2026.'),
+      .replace('The historical benchmark describes its own sample and methods.', 'See <a href="/blog/username-search-controlled-study-2026.html#results">how many checks could be scored</a> in the separate eight-platform study.'),
   },
   '/reverse-username-lookup.html': {
     title: 'Reverse Username Search | Free Profile URL Lookup | MyOSINT',
     description: 'Search 100 sites as a guest and see up to five full results. Check your username or public profile URL for free and verify which accounts belong to you.',
     heading: 'Reverse username search',
     intro: 'Enter a username you use or paste your public profile link. A guest search checks 100 sites and shows up to five full result cards. With a free account you can check 560+ sites. Neither option requires a payment card or a Pro trial. Confirm each match against your own records.',
-    edit: html => html.replace('<section id="sample-result">', '<section id="sample-result"><h2 id="review-your-own-results">Which profiles belong on my cleanup list?</h2><p>Imagine the same handle appears twice. An old photo account matches a signup receipt you saved, while a forum page lists a different author. Put the photo account on your list once you confirm access. Leave the forum page out. A third site that could not be checked belongs in a separate recheck list.</p><p>Use the <a href="/templates/digital-footprint-audit-template.html">free audit worksheet</a> to record the profile URL, evidence and next step. If the account is yours, <a href="/field/privacy.html">check which old links and shared items are still public</a>.</p>').replace(/<p><a href="\/videos\/reverse-username-search.html">[^<]+<\/a>\.<\/p>/,
+    edit: html => html.replace('<section id="sample-result">', '<section id="sample-result"><h2 id="review-your-own-results">Which profiles belong on my cleanup list?</h2><p>Only the accounts you can confirm. A profile that matches a signup receipt you saved goes on the list once you can sign in. A page with a different author stays out. A site that could not be checked goes on a separate recheck list. Use the <a href="/templates/digital-footprint-audit-template.html">free audit worksheet</a> to record the profile URL, evidence and next step. If the account is yours, <a href="/field/privacy.html">check which old links and shared items are still public</a>.</p>').replace(/<p><a href="\/videos\/reverse-username-search.html">[^<]+<\/a>\.<\/p>/,
       '<p>Changed your handle? <a href="#old-profile-link-after-rename">Check what happened to the old address</a> before treating a result as yours.</p>')
       .replace('<h2 id="review-your-own-results">', `<h2 id="handle-or-link">Should I use my username or my profile URL?</h2>
-        <p>Use a saved public profile link if you want to preserve the source of an old handle. Use the handle alone if you only remember the spelling. Either way, the lookup checks a username. It cannot recover the email behind a profile.</p>
-        <p>For example, a bookmark ending in <code>/sam_lens</code> and a signup receipt for <code>sam.lens</code> give you two different spellings. Keep them on separate lines in your audit. A match for one does not confirm the other.</p>
-        <p>Only have a signup email? <a href="/reverse-email-lookup.html#recover-handle">Recover your username from your own records</a>.</p>
+        <p>Either works, because the lookup reads the username from the link. Search different spellings separately: a match for <code>sam_lens</code> does not confirm <code>sam.lens</code>. Only have a signup email? <a href="/reverse-email-lookup.html#recover-handle">Recover your username from your own records</a>.</p>
         <h2 id="review-your-own-results">`),
   },
   '/reverse-email-lookup.html': {
     description: 'Check your email for reported breaches and learn how to find a forgotten username in your own signup records. Linked-account checks are optional.',
     edit: html => html.replace('<h2 id="breach-results">', `<h2 id="recover-handle">Can I find my username by email?</h2>
-      <p>Start with the welcome message from the service. Look for a line such as “Your username is sam_lens” or a public profile link. A receipt addressed to “Sam” might only show your display name.</p>
-      <p>A breach result cannot recover a missing login or list every username attached to an email. If you find the handle, <a href="/username-checker.html">check your public username</a>. If you remember only the service, use its own account recovery page.</p>
+      <p>Not from a breach result. Look in the service's welcome message for a line such as “Your username is sam_lens” or a public profile link. If you find the handle, <a href="/username-checker.html">check your public username</a>. If you remember only the service, use its own account recovery page.</p>
       <h2 id="breach-results">`),
   },
   '/discord-id-lookup.html': {

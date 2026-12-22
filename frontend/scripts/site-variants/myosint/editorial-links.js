@@ -13,18 +13,18 @@ const editorialDates = {
   '/blog/username-search-controlled-study-2026.html': '2026-12-12',
   '/blog/social-media-username-search.html': '2026-12-15',
   '/blog/find-forgotten-accounts-you-own.html': '2026-12-15',
-  '/digital-footprint-checker.html': '2026-12-15',
+  '/digital-footprint-checker.html': '2026-12-22',
   '/discord-id-lookup.html': '2026-12-15',
-  '/reverse-email-lookup.html': '2026-12-15',
+  '/reverse-email-lookup.html': '2026-12-22',
   '/guides/dns-records-explained.html': '2026-12-15',
   '/guides/spf-dkim-dmarc-explained.html': '2026-12-15',
   '/footprint': '2026-12-12',
-  '/free-osint-tool.html': '2026-12-15',
+  '/free-osint-tool.html': '2026-12-22',
   '/guides/username-osint-search.html': '2026-12-12',
   '/link-checker.html': '2026-12-15',
   '/research/': '2026-12-12',
-  '/reverse-username-lookup.html': '2026-12-15',
-  '/username-checker.html': '2026-12-15',
+  '/reverse-username-lookup.html': '2026-12-22',
+  '/username-checker.html': '2026-12-22',
   '/username-sweep-vs-deep-search.html': '2026-12-12',
 };
 
@@ -109,7 +109,8 @@ function addEditorialLinks(html, file) {
   const route = file === '/assets/footprint/index.html' ? '/footprint' : file;
   if (editorialDates[route]) html = improveLanding(html, route, editorialDates[route]);
   if (file === '/index.html') {
-    return html.replaceAll('href="/blog/find-your-own-old-accounts.html"', 'href="/blog/find-forgotten-accounts-you-own.html"');
+    return html.replaceAll('href="/blog/find-your-own-old-accounts.html"', 'href="/blog/find-forgotten-accounts-you-own.html"')
+      .replace(' <a href="/vs/sherlock">Sherlock vs MyRecon</a>', '');
   }
   if (styled.has(file)) {
     const script = interactive.has(file) ? '<script defer src="/assets/js/guide-tools.js"></script>' : '';

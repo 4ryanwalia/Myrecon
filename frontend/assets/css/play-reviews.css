@@ -22,3 +22,8 @@
 @media(max-width:650px){.play-reviews{padding:20px;margin:28px auto;width:calc(100% - 32px)}}
 /* Inside an article column the column already has gutters. */
 .prose .play-reviews{width:100%}
+/* On a phone the reviews swipe sideways instead of stacking four screens deep. */
+@media (max-width: 620px) {
+  .home-page .play-reviews .play-reviews__list { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; grid-template-columns: none; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 8px; }
+  .home-page .play-reviews .play-reviews__list > * { scroll-snap-align: start; }
+}

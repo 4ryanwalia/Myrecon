@@ -171,9 +171,12 @@ function dailyBenchmarkSection() {
     }).join('');
   const m = run.tools.myrecon;
   return `<section id="daily-benchmark"><h2>How often does a username checker get it wrong?</h2>
-    <p>On ${when}, ${m.scored} of ${m.total} MyRecon checks had both a definitive tool result and a definitive API result. Of those scored checks, ${m.FP} were false positives and ${m.FN} were misses. The sample covers ${run.username_count} fixed usernames, 5 longstanding public handles and 5 synthetic controls, on ${run.platforms.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Coverage and error rates for the full platform catalogue can differ.</p>
+    <p>In our daily test on ${when}, ${m.scored} of ${m.total} MyRecon checks could be scored against an official API. False positives: ${m.FP}. Misses: ${m.FN}. The test covers ${run.username_count} fixed usernames on ${run.platforms.join(', ').replace(/, ([^,]*)$/, ' and $1')}, so results across the full catalogue can differ.</p>
+    <details class="fold"><summary>See the full table, with Sherlock and Maigret</summary>
     <div class="discovery-table-wrap"><table><caption>Public-controls benchmark, run ${when} (${run.network_environment}); fixed handles checked against official API answers</caption><thead><tr><th scope="col">Engine</th><th scope="col">Found as expected</th><th scope="col">Absent as expected</th><th scope="col">False positives</th><th scope="col">Misses</th><th scope="col">Tool unknown</th><th scope="col">API unknown</th><th scope="col">Scored coverage</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p>The benchmark is scheduled daily. When the API reference is unknown, the row counts under API unknown and cannot be scored. Tool unknown counts undecided checks with a usable API reference. The reference shares some API evidence with MyRecon’s engine. Use the table to check how these controls behaved in this run. <a href="/data/benchmarks.json">Raw results for every run</a> · <a href="/blog/username-search-benchmark-research.html">method and history</a></p>
+    <p>The sample is 5 longstanding public handles and 5 synthetic controls. API unknown means the reference gave no answer, so the check cannot be scored. The reference shares some API evidence with MyRecon’s engine.</p>
+    </details>
+    <p><a href="/data/benchmarks.json">Raw results for every run</a> · <a href="/blog/username-search-benchmark-research.html">method and history</a></p>
   </section>`;
 }
 
@@ -190,7 +193,7 @@ buildDiscoveryPage({
   crumbLabel: 'Username checker',
   questions: usernameQuestions,
   bodyHtml: usernameBody,
-  modifiedAt: '2026-12-03',
+  modifiedAt: '2026-12-22',
 });
 
 // 2. Free OSINT tool discovery page
@@ -216,80 +219,53 @@ const osintBody = `<main id="main" class="container prose discovery-page">
   </nav>
   <username-search-input id="username-check" sample="octocat"></username-search-input>
   <p class="discovery-note">Guest username checks cover 100 supported platforms and show up to five full result cards plus Instagram when available. A free account includes five Standard username searches a day across 560+ supported platforms. <a href="/pricing">See current plans and limits.</a></p>
+  <section class="page-summary" id="summary" aria-label="Summary">
+    <p><strong>In short:</strong> an OSINT tool helps you find and check information that is already public. MyRecon runs in your browser with nothing to install. You can search a username on 100 sites, check an email for known breaches, test a password privately and read domain, DNS or IP records for free. Treat every result as a lead and confirm it at the source.</p>
+  </section>
   <section>
     <h2 id="core-osint-investigation-modules">Choose a free OSINT tool</h2>
-    <h3 id="email-only">I have only my email address. What can I check for free?</h3>
-    <p>Run the <a href="/#tool=email">free email breach check</a> without signing in. Results can list the breach, when it occurred, and the types of data reported by the source. If your goal is to find your old accounts, look through your saved logins and signup messages alongside the results. The <a href="/blog/find-your-own-old-accounts.html">old-account recovery guide</a> explains how to confirm ownership before you remove an account.</p>
-    <h3 id="username-only">I remember the username. How can I check where I used it?</h3>
-    <p>Enter the exact handle in the <a href="#username-check">username check above</a>. Open each matching public profile at its source and compare it with records you control. A matching handle can belong to someone else. If you saved a profile link, use the <a href="/reverse-username-lookup.html">reverse username lookup</a> to start from that address.</p>
-    <h3 id="password-check">How can I check a password without sharing the full password?</h3>
-    <p><a href="/#tool">Open the toolbox</a> and select Password. Your browser hashes your entry and sends a short prefix of the hash to request possible matches. A match can describe older exposure. If you've already changed the password, read <a href="/blog/password-still-breached-after-change.html">why a breach warning can remain after a reset</a>.</p>
-    <h3 id="domain-records">I manage a domain. Where should I start?</h3>
-    <p>Use the <a href="/whois-lookup.html">WHOIS and RDAP lookup</a> for public registration records. If you need to check mail settings such as MX, SPF or DMARC, start with the <a href="/dns-lookup.html">DNS lookup</a>. For an IP you manage, the <a href="/#tool=ip">IP lookup</a> shows the reported network owner, approximate location and reverse DNS.</p>
-    <h3 id="suspicious-email">I got a suspicious email. How can I tell who really sent it?</h3>
-    <p>Copy the full headers from your mail app and paste them into the <a href="/email-header-analyzer.html">email header analyzer</a>. It reads the SPF, DKIM and DMARC results your provider recorded and lays out the delivery path, all in your browser.</p>
-    <h3 id="photo-metadata">Does a photo I shared reveal where I live?</h3>
-    <p>Use the <a href="/exif-viewer.html">photo metadata viewer and remover</a> to check a JPEG, PNG or WebP for details such as GPS coordinates, dates and device information. Create a new copy in your browser and check it for supported private metadata before sharing it. The photo file stays on your device.</p>
-    <h3 id="suspicious-link">Someone sent me a link. Is it safe to open?</h3>
-    <p>Paste it into the <a href="/link-checker.html">suspicious link checker</a> before you tap it. It shows which domain really opens, flags lookalike brand names, shorteners and hidden redirects, and reads how recently the domain was registered. It never opens the link, and it gives you one-click reputation checks on VirusTotal and Google Safe Browsing.</p>
+    <ul>
+      <li id="username-only"><strong>I remember the username.</strong> Use the <a href="#username-check">username check above</a>, or paste a saved profile link into the <a href="/reverse-username-lookup.html">reverse username lookup</a>.</li>
+      <li id="email-only"><strong>I have only my email address.</strong> Run the <a href="/#tool=email">free email breach check</a>, then use the <a href="/blog/find-your-own-old-accounts.html">old-account recovery guide</a> to find sign-ups in your inbox.</li>
+      <li id="password-check"><strong>Was my password leaked?</strong> <a href="/#tool">Open the toolbox</a> and select Password. Your browser hashes it and sends only a short prefix of the hash. If you already changed it, read <a href="/blog/password-still-breached-after-change.html">why a warning can remain</a>.</li>
+      <li id="suspicious-link"><strong>Is this link safe to open?</strong> Paste it into the <a href="/link-checker.html">suspicious link checker</a>. It reads the address without opening it.</li>
+      <li id="suspicious-email"><strong>Who really sent this email?</strong> Paste the full headers into the <a href="/email-header-analyzer.html">email header analyzer</a>.</li>
+      <li id="photo-metadata"><strong>Does my photo reveal where I live?</strong> Check and remove GPS and device details with the <a href="/exif-viewer.html">photo metadata viewer</a>. The file stays on your device.</li>
+      <li id="domain-records"><strong>I manage a domain or IP.</strong> Use the <a href="/whois-lookup.html">WHOIS and RDAP lookup</a>, the <a href="/dns-lookup.html">DNS lookup</a> or the <a href="/#tool=ip">IP lookup</a>.</li>
+    </ul>
   </section>
   <section>
     <h2>What is an OSINT tool and how does it work?</h2>
-    <p>Open-source intelligence (OSINT) uses publicly available information. A browser OSINT tool can help you check profile links, search reported breaches or read public domain records. Check what each source actually reported before relying on the result.</p>
-    <p>Username checks can return evidence for a profile, report that a checked source did not find it, or stay unresolved. The verdict describes the response observed at that source.</p>
-    <dl>
-      <dt><strong>Found</strong></dt>
-      <dd>The source provided evidence for a public profile. Check the exact handle and confirm any ownership claim independently.</dd>
-      <dt><strong>Not found</strong></dt>
-      <dd>The check reported absence at the address it tested. Availability for registration is a separate question.</dd>
-      <dt><strong>Unknown</strong></dt>
-      <dd>The response was unavailable or inconclusive. Treat it as unresolved when reviewing your results.</dd>
-    </dl>
-  </section>
-  <section>
-    <h2>How to conduct a free OSINT investigation</h2>
-    <ol>
-      <li>Choose the tool that matches your question, then enter an account or asset you own or are authorized to review.</li>
-      <li>For a username check, choose Quick as a guest or Standard with a free account. Email, domain, DNS and IP checks have their own inputs.</li>
-      <li>Record what the result actually shows. Check important claims at the linked source and note inaccessible sources separately. <a href="/guides/what-is-osint.html">Read the OSINT workflow guide.</a></li>
-    </ol>
+    <p>Open-source intelligence (OSINT) means using publicly available information to answer a question. Pick one question, run the tool that fits it, then check what the source actually says. A username check returns <strong>found</strong>, <strong>not found</strong> or <strong>unknown</strong>. Unknown means the site did not give a usable answer. The <a href="/guides/what-is-osint.html">OSINT workflow guide</a> shows the full process.</p>
   </section>
   <section>
     <h2>Comparing free OSINT tools: Web scanner vs CLI scripts</h2>
-    <p>Choose a browser tool for a quick check or a terminal tool if you want to inspect its settings and run it locally. Both can return inconclusive results. In <a href="/blog/username-search-benchmark-research.html#http-200-username-evidence">MyRecon's recorded study</a>, one GitLab fixture returned HTTP 200 on 20 attempts even though the official API found no account for it.</p>
-    <p>Compare <a href="/vs/sherlock">MyRecon and Sherlock</a> or read the <a href="/blog/best-free-osint-tools-for-investigators.html">free OSINT tools guide</a> for options by task.</p>
+    <p>Choose a browser tool for a quick check, or a terminal tool if you want to inspect its settings and run it locally. Both can be wrong: in <a href="/blog/username-search-benchmark-research.html#http-200-username-evidence">MyRecon's recorded study</a>, one GitLab address loaded normally on 20 attempts although the official API found no account. Compare <a href="/vs/sherlock">MyRecon and Sherlock</a>, or see the <a href="/blog/best-free-osint-tools-for-investigators.html">best free OSINT tools by task</a>.</p>
   </section>
   <section>
     <h2>A beginner-friendly list of free OSINT websites</h2>
-    <p>Start with a tool that answers your question, then open the original source when a result needs verification. These websites run in a browser.</p>
     <ul>
-      <li><strong>Username and OSINT platform search:</strong> <a href="/username-checker.html">MyRecon</a> (browser sweeps across 100 guest or 560+ signed-in platforms with explicit unknown verdicts) and <a href="/whatsmyname-alternatives.html">WhatsMyName migration alternatives</a>.</li>
-      <li><strong>Email breach and password checks:</strong> <a href="/reverse-email-lookup.html">MyRecon reverse email lookup</a> and <a href="/vs/have-i-been-pwned.html">Have I Been Pwned</a> for historical breach datasets and <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer">Pwned Passwords k-anonymity checks</a>.</li>
-      <li><strong>Domain, DNS and IP context:</strong> MyRecon's <a href="/#tool=domain">RDAP domain lookup</a> (see <a href="https://www.rfc-editor.org/info/rfc7480/" target="_blank" rel="noopener noreferrer">RFC 7480</a>), <a href="/#tool=dns">DNS records</a>, and <a href="/#tool=ip">IP lookup</a>, alongside <a href="https://lookup.icann.org/" target="_blank" rel="noopener noreferrer">ICANN Lookup</a> and <a href="https://crt.sh/" target="_blank" rel="noopener noreferrer">crt.sh</a> for certificate transparency logs.</li>
-      <li><strong>Directory and beginner workflows:</strong> Read our <a href="/blog/free-osint-tools-for-beginners.html">beginner OSINT workflow</a> or <a href="/blog/best-free-osint-tools-for-investigators.html">compare free tools by task</a>.</li>
+      <li><strong>Usernames:</strong> <a href="/username-checker.html">MyRecon username checker</a> and <a href="/whatsmyname-alternatives.html">WhatsMyName alternatives</a>.</li>
+      <li><strong>Email breaches and passwords:</strong> <a href="/reverse-email-lookup.html">MyRecon reverse email lookup</a>, <a href="/vs/have-i-been-pwned.html">Have I Been Pwned</a> and <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer">Pwned Passwords</a>.</li>
+      <li><strong>Domains, DNS and IP:</strong> <a href="/#tool=domain">MyRecon RDAP lookup</a> and <a href="https://lookup.icann.org/" target="_blank" rel="noopener noreferrer">ICANN Lookup</a>.</li>
+      <li><strong>Learning the basics:</strong> <a href="/blog/free-osint-tools-for-beginners.html">beginner OSINT workflow</a>.</li>
     </ul>
-    <p>Primary standards and tools above checked <time datetime="2026-11-28">28 November 2026</time>. Read our <a href="/about.html#editorial-method">editorial method</a>.</p>
   </section>
   <section>
-    <h2>Featured OSINT resources and tools</h2>
-    <p>Explore our research library, cheat sheets, and specialized investigation workflows:</p>
-    <ul>
-      <li><a href="/digital-footprint-checker.html">Digital footprint checker &amp; exposure audit</a></li>
-      <li><a href="/reverse-username-lookup.html">Reverse username search &amp; lookup across 560+ platforms</a></li>
-      <li><a href="/username-checker.html">Username checker and public profile search</a></li>
-      <li><a href="/osint-cheat-sheet.html">OSINT cheat sheet &amp; Google dork generator</a></li>
+    <h2>More OSINT guides and tools</h2>
+    <ul class="link-columns">
+      <li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li>
       <li><a href="/deep-search.html">Deep Search: public activity &amp; mentions</a></li>
-      <li><a href="/blog/best-free-osint-tools-for-investigators.html">Best free OSINT tools for investigators</a></li>
-      <li><a href="/guides/questions-answered.html">OSINT and privacy questions answered</a></li>
+      <li><a href="/osint-cheat-sheet.html">OSINT cheat sheet &amp; Google dorks</a></li>
       <li><a href="/osint-glossary.html">OSINT glossary</a></li>
-      <li><a href="/blog/best-username-search-tools.html">Best OSINT username search tools compared</a></li>
-      <li><a href="/find/github-profile">GitHub user search and profile lookup guide</a></li>
+      <li><a href="/guides/questions-answered.html">OSINT and privacy questions</a></li>
+      <li><a href="/blog/best-username-search-tools.html">Username search tools compared</a></li>
+      <li><a href="/find/github-profile">GitHub user search guide</a></li>
       <li><a href="/blog/instagram-username-search.html">Instagram username search guide</a></li>
-      <li><a href="/guides/build-a-breach-monitor.html">How to build a personal data breach monitor</a></li>
-      <li><a href="/guides/photo-metadata-exif.html">EXIF and photo metadata investigation guide</a></li>
-      <li><a href="/guides/read-an-email-header.html">How to read and analyze email headers for spoofing</a></li>
-      <li><a href="/services.html">Personal digital footprint removal service</a></li>
-      <li><a href="/pricing.html">Plans and scan limits</a></li>
+      <li><a href="/guides/build-a-breach-monitor.html">Build a breach monitor</a></li>
+      <li><a href="/guides/photo-metadata-exif.html">EXIF and photo metadata guide</a></li>
+      <li><a href="/guides/read-an-email-header.html">How to read an email header</a></li>
+      <li><a href="/services.html">Footprint removal service</a></li>
     </ul>
   </section>
   <section>
@@ -298,8 +274,7 @@ const osintBody = `<main id="main" class="container prose discovery-page">
   </section>
   <section>
     <h2>Ethical OSINT research and guidelines</h2>
-    <p>Open-source intelligence is a defensive discipline for security auditing, brand protection, and personal privacy. MyRecon only inspects publicly available web endpoints. Never use intelligence tools for harassment, unauthorized stalking, or illegal access. Read our <a href="/terms.html">terms of use</a> and <a href="/privacy.html">privacy policy</a>.</p>
-    <p>Access reviewed <time datetime="2026-11-27">27 November 2026</time>.</p>
+    <p>MyRecon only reads publicly available pages and records. Never use these tools for harassment, stalking or illegal access. Read our <a href="/terms.html">terms of use</a>, <a href="/privacy.html">privacy policy</a> and <a href="/about.html#editorial-method">editorial method</a>. Updated <time datetime="2026-12-22">22 December 2026</time>.</p>
   </section>
 </main>`;
 
@@ -308,7 +283,7 @@ buildDiscoveryPage({
   description: 'Use free OSINT tools in your browser with no install: search usernames across 560+ sites, check email breaches, and inspect DNS, WHOIS and IPs.',
   url: `${site}/free-osint-tool.html`,
   outFileName: 'free-osint-tool.html',
-  modifiedAt: '2026-11-29',
+  modifiedAt: '2026-12-22',
   crumbLabel: 'Free OSINT tool',
   questions: osintQuestions,
   bodyHtml: osintBody,
@@ -337,7 +312,7 @@ buildDiscoveryPage({
   crumbLabel: 'Digital footprint checker',
   questions: footprintQuestions,
   bodyHtml: footprintBody,
-    modifiedAt: '2026-11-29',
+    modifiedAt: '2026-12-22',
 });
 
 // 4. Reverse username lookup discovery page
@@ -364,9 +339,11 @@ function octocatSampleSection() {
   if (found.length) verdicts.push(`The official APIs confirmed public profiles on ${new Intl.ListFormat('en').format(found)}.`);
   if (absent.length) verdicts.push(`The reference check found no matching profile on ${new Intl.ListFormat('en').format(absent)}.`);
   return `  <section id="sample-result"><h2>What does a reverse username result look like?</h2>
-    <p>On ${when}, MyRecon checked the public handle <code>octocat</code> on ${checks.length} platforms. ${verdicts.join(' ')}</p>
+    <p>On ${when}, MyRecon checked the public handle <code>octocat</code> on ${checks.length} platforms. ${verdicts.join(' ')} The test measured whether a profile existed, not who controls it.</p>
+    <details class="fold"><summary>See the recorded checks</summary>
     <div class="discovery-table-wrap" tabindex="0" role="region" aria-label="Recorded reverse lookup and API results"><table><caption>Reverse lookup for octocat, ${when}, compared with each platform's official API</caption><thead><tr><th scope="col">Platform</th><th scope="col">MyRecon verdict</th><th scope="col">Official API verdict</th><th scope="col">Reference source</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p>The checks measured whether a profile existed at each source. The test did not check who controlled any profile, so the results leave account ownership and links between profiles unresolved. <a href="/data/benchmarks.json">Download the dated checks</a> or see the <a href="/username-checker.html#daily-benchmark">full daily benchmark</a>.</p>
+    <p><a href="/data/benchmarks.json">Download the dated checks</a> or see the <a href="/username-checker.html#daily-benchmark">full daily benchmark</a>.</p>
+    </details>
   </section>`;
 }
 
@@ -378,65 +355,51 @@ const lookupBody = `<main id="main" class="container prose discovery-page">
   <username-search-input sample="octocat"></username-search-input>
   <p class="discovery-note">Guest Quick covers 100 supported platforms and shows up to five full result cards plus Instagram when available. A free account includes five Standard searches a day across 560+ supported platforms. <a href="/pricing">See current plans.</a></p>
   <p><a href="/videos/reverse-username-search.html">Watch the 32-second walkthrough</a>.</p>
+  <section class="page-summary" id="summary" aria-label="Summary">
+    <p><strong>In short:</strong> a reverse username search starts with a handle or profile link and finds other public profiles that use the same name. MyRecon checks 100 sites as a guest and 560+ with a free account. It is useful for finding your own old accounts. The same name can belong to different people, so confirm each match before acting on it.</p>
+  </section>
 ${octocatSampleSection()}
   <section>
-    <h2>What is reverse username lookup and how does it work?</h2>
-    <p>A reverse username lookup starts with a handle and returns public profile candidates from supported social networks, developer sites and forums. It can help you find old accounts that still use a name you remember. Check ownership through each platform before you change an account or include it in a report.</p>
-    <p>MyRecon marks a blocked source as unknown. If all you have is a numeric Discord user ID, use the <a href="/discord-id-lookup.html">Discord ID lookup</a> to check that identifier.</p>
-  </section>
-  <section>
-    <h2>How to perform an effective reverse username search</h2>
+    <h2>How to do a reverse username search</h2>
     <ol>
-      <li><strong>Enter a known username or profile link.</strong> Use a handle you own or have permission to review in the <a href="/#tool=username">reverse username tool</a>.</li>
-      <li><strong>Choose your scan scope:</strong> Start with a Quick scan (100 top platforms) or sign in for a Standard scan covering 560+ platforms.</li>
-      <li><strong>Read each result label.</strong> Open candidate links and keep blocked, unavailable or ambiguous sources unresolved.</li>
-      <li><strong>Verify leads at the source.</strong> Open each public profile and check the links and dates against independent evidence. See <a href="/guides/verify-osint-account-matches">how to verify an account match</a>.</li>
+      <li><strong>Enter a username or profile link.</strong> Use a handle you own or have permission to review.</li>
+      <li><strong>Choose a scan.</strong> Quick covers 100 platforms. Sign in for Standard, which covers 560+.</li>
+      <li><strong>Read each label.</strong> A blocked site is marked unknown, which is not the same as no account.</li>
+      <li><strong>Verify at the source.</strong> Look for a link the owner published, such as two profiles that point to the same website. A copied photo or similar display name is only a clue. See <a href="/guides/verify-osint-account-matches">how to verify an account match</a>.</li>
     </ol>
+    <p>If all you have is a numeric Discord user ID, use the <a href="/discord-id-lookup.html">Discord ID lookup</a>.</p>
   </section>
   <section>
     <h2 id="can-you-paste-a-profile-link-instead-of">Can you paste a profile link instead of a username?</h2>
-    <p>The tool reads the handle from full profile URLs on Instagram, TikTok and GitHub. It removes share parameters from the source preview. For example, <code>instagram.com/example.name/?utm_source=share</code> becomes <code>example.name</code>. Formats like <code>tiktok.com/@example.name</code> and <code>github.com/example-name</code> also work.</p>
-    <p>Use the address of the profile itself. Posts, videos, repositories and short links don’t identify a profile for this input. For other sites, type the handle shown on the profile. The preview shows the address you supplied and the handle the tool read from it. Review the result cards and verify candidates at their sources.</p>
+    <p>Yes, for Instagram, TikTok and GitHub. Paste the full profile address, such as <code>instagram.com/example.name</code>, <code>tiktok.com/@example.name</code> or <code>github.com/example-name</code>. Share parameters are ignored. Links to posts, videos and repositories do not work. For other sites, type the handle shown on the profile.</p>
   </section>
   <section>
     <h2 id="overcoming-false-positives-the-synthetic-control-advantage">Why a username result can be unconfirmed</h2>
-    <p>A page can respond successfully while showing a generic page, a sign-in screen or an account-missing message. Under <a href="https://www.rfc-editor.org/info/rfc9110/" target="_blank" rel="noopener noreferrer">RFC 9110 (HTTP Semantics)</a>, a 200 OK status only confirms that the server returned a representation, not that a profile exists.</p>
-    <p>In <a href="/blog/username-search-benchmark-research.html#http-200-username-evidence">MyRecon's recorded checks</a>, one GitLab fixture returned HTTP 200 in 20 repeated observations where the official API found no account. Official APIs such as the <a href="https://docs.github.com/en/rest/users/users" target="_blank" rel="noopener noreferrer">GitHub Users REST API</a> (checked <time datetime="2026-11-28">28 November 2026</time>) provide explicit status semantics, whereas login-walled social platforms frequently return ambiguous shells. Use the exact username and profile evidence at the source when reviewing a candidate.</p>
-  </section>
-  <section>
-    <h2>How do you corroborate a username match?</h2>
-    <p>Confirm your own account by signing in through its official site or app. For authorized review, look for links the owner published. Use multiple independent sources before assigning ownership.</p>
-    <ul>
-      <li><strong>Cross-linked bios:</strong> one profile links to the other, or both link to the same personal site or verified handle.</li>
-      <li><strong>Copied images and similar display names:</strong> record these as clues and look for a source that verifies the connection.</li>
-    </ul>
-    <p>See <a href="/guides/verify-osint-account-matches">how to verify OSINT account matches</a> for the full review checklist.</p>
+    <p>A page can load normally and still show a sign-in screen or a "not found" message. Under <a href="https://www.rfc-editor.org/info/rfc9110/" target="_blank" rel="noopener noreferrer">RFC 9110</a>, a 200 OK status only confirms that the server answered. In <a href="/blog/username-search-benchmark-research.html#http-200-username-evidence">MyRecon's recorded checks</a>, one GitLab address returned 200 in 20 observations although the official API found no account.</p>
   </section>
   <section>
     <h2 id="old-profile-link-after-rename">What happens to my old profile link after I change my username?</h2>
-    <p>An old address can stop working or later show a different account. Open your current profile from account settings and copy its address for the lookup. Check the old address separately to find links you still need to update.</p>
+    <p>It can stop working or later show a different account, so copy your current address from account settings and update old links.</p>
     <ul>
-      <li><strong>GitHub.</strong> GitHub says the old profile address can return 404 after a rename, while links to repositories usually redirect. Update links to your profile and check any saved repository redirects. <a href="https://docs.github.com/en/account-and-profile/concepts/username-changes">GitHub's username change rules</a></li>
-      <li><strong>X.</strong> Under its standard rename flow, X says someone else can claim the previous handle immediately. Verify the current address from your own account and replace the old link in your bios and listings. <a href="https://help.x.com/en/managing-your-account/change-x-handle">X's username change rules</a></li>
+      <li><strong>GitHub:</strong> the old profile address can return 404, while repository links usually redirect. <a href="https://docs.github.com/en/account-and-profile/concepts/username-changes">GitHub's username change rules</a></li>
+      <li><strong>X:</strong> under its standard rename flow, someone else can claim the old handle immediately. <a href="https://help.x.com/en/managing-your-account/change-x-handle">X's username change rules</a></li>
     </ul>
-    <p>If the old address now shows another account, leave that profile out of your cleanup list. If it still appears in search under your name, <a href="/blog/account-deletion-vs-deactivation.html#deleted-account-still-in-search">check where the search result gets its information</a>.</p>
+    <p>If the old address still appears in search under your name, <a href="/blog/account-deletion-vs-deactivation.html#deleted-account-still-in-search">check where the search result gets its information</a>.</p>
   </section>
   <section>
-    <h2>Related OSINT investigation tools</h2>
-    <ul>
-      <li><a href="/free-osint-tool.html">Free OSINT tool and online investigation platform</a></li>
-      <li><a href="/digital-footprint-checker.html">Free digital footprint checker and online audit</a></li>
-      <li><a href="/username-checker.html">Username checker and public profile search</a></li>
-      <li><a href="/deep-search.html">Deep Search: public comments and mentions</a></li>
-      <li><a href="/username-sweep-vs-deep-search.html">Username Sweep vs Deep Search workflow comparison</a></li>
-      <li><a href="/blog/best-username-search-tools.html">Best username search tools: evidence and workflow</a></li>
-      <li><a href="/guides/verify-osint-account-matches">How to verify OSINT account matches</a></li>
-      <li><a href="/vs/sherlock">MyRecon vs Sherlock comparison</a></li>
-      <li><a href="/blog/best-data-breach-checkers.html">Data breach checkers compared</a></li>
-      <li><a href="/guides/people-search-apps-what-they-find.html">What people-search apps actually find</a></li>
-      <li><a href="/guides/reverse-gamertag-lookup.html">Reverse gamertag lookup for Xbox, PSN and Steam names</a></li>
-      <li><a href="/guides/reddit-username-lookup.html">Reddit username lookup and account age</a></li>
-      <li><a href="/guides/telegram-username-search.html">Telegram username search and collectible usernames</a></li>
+    <h2>Related tools and guides</h2>
+    <ul class="link-columns">
+      <li><a href="/username-checker.html">Username checker</a></li>
+      <li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li>
+      <li><a href="/free-osint-tool.html">Free OSINT tools</a></li>
+      <li><a href="/deep-search.html">Deep Search: comments and mentions</a></li>
+      <li><a href="/username-sweep-vs-deep-search.html">Username Sweep vs Deep Search</a></li>
+      <li><a href="/blog/best-username-search-tools.html">Best username search tools</a></li>
+      <li><a href="/vs/sherlock">MyRecon vs Sherlock</a></li>
+      <li><a href="/guides/people-search-apps-what-they-find.html">What people-search apps find</a></li>
+      <li><a href="/guides/reverse-gamertag-lookup.html">Reverse gamertag lookup</a></li>
+      <li><a href="/guides/reddit-username-lookup.html">Reddit username lookup</a></li>
+      <li><a href="/guides/telegram-username-search.html">Telegram username search</a></li>
     </ul>
   </section>
   <section>
@@ -445,8 +408,7 @@ ${octocatSampleSection()}
   </section>
   <section>
     <h2>Ethical investigation guidelines</h2>
-    <p>Reverse username lookups must be conducted responsibly. MyRecon queries publicly accessible endpoints and does not bypass private account settings or access restricted data. Use this tool for personal privacy audits, self-reconnaissance, and authorized security assessments. See our <a href="/terms.html">terms of use</a> and <a href="/privacy.html">privacy policy</a>.</p>
-    <p>Access and source notes reviewed <time datetime="2026-11-29">29 November 2026</time>.</p>
+    <p>Use this tool for your own privacy checks and authorized security work. MyRecon reads public pages only and does not bypass private account settings. See our <a href="/terms.html">terms of use</a> and <a href="/privacy.html">privacy policy</a>. Updated <time datetime="2026-12-22">22 December 2026</time>.</p>
   </section>
 </main>`;
 
@@ -455,7 +417,7 @@ buildDiscoveryPage({
   description: 'Run a free reverse username search and lookup across 100 sites as a guest or 560+ signed in. Paste a handle or profile URL and verify each lead.',
   url: `${site}/reverse-username-lookup.html`,
   outFileName: 'reverse-username-lookup.html',
-  modifiedAt: '2026-11-29',
+  modifiedAt: '2026-12-22',
   crumbLabel: 'Reverse username lookup',
   questions: lookupQuestions,
   bodyHtml: lookupBody,
@@ -479,6 +441,9 @@ const emailBody = `<main id="main" class="container prose discovery-page">
   <p class="sub">Check an email address you own for reported data breaches and linked accounts across 60+ tested services. The free lookup shows exposed data categories, matched platforms and which sources completed the check. Uncheck linked-account checks for a breach-only lookup. No sign-in required.</p>
   <username-search-input tool="email"></username-search-input>
   <p class="discovery-note">The lookup opens in the MyRecon tool. Linked-account checks are on by default; uncheck the option for a breach-only lookup. MyRecon sends the address to the sources needed for the selected checks and keeps it out of account history.</p>
+  <section class="page-summary" id="summary" aria-label="Summary">
+    <p><strong>In short:</strong> a reverse email lookup starts with an address and shows the known data breaches it appears in, the kinds of data exposed and the services where it may have an account. MyRecon's lookup is free and needs no sign-in. It does not reveal who owns an address, and a source that could not be checked is listed as unresolved.</p>
+  </section>
   <section>
     <h2 id="breach-results">What does my email breach check result mean?</h2>
     <div class="discovery-table-wrap" tabindex="0" role="region" aria-label="Email breach result labels and what to do">
@@ -486,89 +451,58 @@ const emailBody = `<main id="main" class="container prose discovery-page">
         <caption>Read the breach verdict and source coverage together</caption>
         <thead><tr><th scope="col">What the result says</th><th scope="col">What to check next</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Breach exposure detected</th><td>Review the named incident, reporting source and exposed data categories. If passwords were exposed, change any password you still use from that service and wherever you reused it. Review incomplete sources separately.</td></tr>
-          <tr><th scope="row">No match in checked sources</th><td>The responding sources returned no report for this exact address. If you use aliases for sign-ups, check the address you actually gave each service.</td></tr>
-          <tr><th scope="row">Breach check incomplete</th><td>Some sources responded and others did not. Read the individual source statuses and retry the unavailable checks later.</td></tr>
-          <tr><th scope="row">Breach check unavailable</th><td>None of the attempted sources completed. Retry later or check your address with a breach provider directly.</td></tr>
+          <tr><th scope="row">Breach exposure detected</th><td>Review the named incident and the exposed data. If passwords were exposed, change that password everywhere you reused it.</td></tr>
+          <tr><th scope="row">No match in checked sources</th><td>The sources that answered had no report for this exact address. Check any aliases you use separately.</td></tr>
+          <tr><th scope="row">Breach check incomplete</th><td>Some sources did not answer. Retry those later.</td></tr>
+          <tr><th scope="row">Breach check unavailable</th><td>No source completed. Retry later or check with a breach provider directly.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>On <time datetime="2026-11-01">1 November 2026</time>, a guest test with a reserved example address returned zero named breaches with only one of three attempted checks completed. See the <a href="/guides/check-email-data-breach.html#observed-demo">recorded result and source statuses</a>.</p>
+    <p>After a match, turn on two-factor sign-in and close accounts you no longer use. The <a href="/guides/check-email-data-breach.html">email breach guide</a> walks through each step and includes a <a href="/guides/check-email-data-breach.html#observed-demo">recorded result</a>.</p>
   </section>
   <section>
     <h2 id="what-the-lookup-checks">What the email lookup checks</h2>
     <dl>
       <dt><strong>Reported breaches</strong></dt>
-      <dd>The address is checked against two free breach sources, <a href="https://leakcheck.io/" target="_blank" rel="noopener noreferrer">LeakCheck</a> and <a href="https://xposedornot.com/" target="_blank" rel="noopener noreferrer">XposedOrNot</a>. You see each named breach, its date where the source gives one, and the types of data it exposed, such as passwords, phone numbers or physical addresses. Large combined lists of old credentials are counted separately, so they do not inflate the number of distinct breaches.</dd>
+      <dd>The address is checked against <a href="https://leakcheck.io/" target="_blank" rel="noopener noreferrer">LeakCheck</a> and <a href="https://xposedornot.com/" target="_blank" rel="noopener noreferrer">XposedOrNot</a>. You see each named breach, its date where given, and the types of data exposed. Combined lists of old credentials are counted separately.</dd>
       <dt><strong>Public profiles for the exact address</strong></dt>
-      <dd>With linked-account checks enabled, results can include a public <a href="https://docs.gravatar.com/json/" target="_blank" rel="noopener noreferrer">Gravatar JSON profile</a> and the accounts it lists, public GitHub commits published with the address via the <a href="https://docs.github.com/en/rest/users/users" target="_blank" rel="noopener noreferrer">GitHub REST API</a>, and <a href="https://keys.openpgp.org/about/" target="_blank" rel="noopener noreferrer">keys.openpgp.org</a>, which only lists an address after its owner verifies control of it. These are records the owner of the address chose to publish.</dd>
+      <dd>With linked-account checks enabled, results can include a public <a href="https://docs.gravatar.com/json/" target="_blank" rel="noopener noreferrer">Gravatar profile</a>, public GitHub commits found through the <a href="https://docs.github.com/en/rest/users/users" target="_blank" rel="noopener noreferrer">GitHub REST API</a>, and verified keys on <a href="https://keys.openpgp.org/about/" target="_blank" rel="noopener noreferrer">keys.openpgp.org</a>. The owner of the address chose to publish these.</dd>
       <dt><strong>Linked-account checks (on by default, opt-out available)</strong></dt>
-      <dd>With "Check linked accounts" enabled (on by default), the lookup checks 60+ tested services, among them Spotify, X, Microsoft, Adobe, Canva, Pinterest, GitHub and Gravatar, for registration and profile signals. This combines a hardened <a href="https://github.com/megadose/holehe" target="_blank" rel="noopener noreferrer">Holehe</a> subprocess with native silent checks MyRecon maintains. It sends the address to every service it tests, so uncheck it if you only want breach results.</dd>
+      <dd>With "Check linked accounts" enabled (on by default), the lookup checks 60+ tested services, among them Spotify, X, Microsoft, Adobe, Canva, Pinterest and GitHub. It sends the address to every service it tests, so uncheck it if you only want breach results.</dd>
     </dl>
-    <p>Sensitive breaches, such as dating or adult sites that <a href="https://haveibeenpwned.com/API/v3" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a> marks as sensitive, are never listed against an address, and every result carries a note explaining that rule.</p>
+    <p>Breaches that <a href="https://haveibeenpwned.com/API/v3" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a> marks as sensitive, such as dating or adult sites, are never listed against an address.</p>
   </section>
   <section>
     <h2 id="holehe-online">Holehe online, without installing Python</h2>
-    <p><a href="https://github.com/megadose/holehe" target="_blank" rel="noopener noreferrer">Holehe</a> is an open-source command-line tool that checks whether an email address is registered on a service by reading how that service's sign-up or password-reset screen answers. Running it yourself means installing Python and the package, then reading raw output in a terminal.</p>
-    <p>The linked-account option in this lookup runs a hardened pinned copy of Holehe on MyRecon's server alongside native silent HTTP/API checks MyRecon maintains, and shows the answers as a list: registered, no signal, or could not check. Rate limits and blocks are counted as "could not check", never as "not registered". As with Holehe itself, each service it tests receives the address.</p>
-  </section>
-  <section>
-    <h2 id="holehe-services-skipped">Which Holehe checks does MyRecon skip, and why?</h2>
-    <p>Most of them. MyRecon pins Holehe at <a href="https://github.com/megadose/holehe/tree/14da70f" target="_blank" rel="noopener noreferrer">commit 14da70f</a>, which has 123 service modules, and on 8 December 2026 tested every one against addresses registered almost everywhere and against random addresses that cannot exist. A check stays on only if it can answer at all and never says "registered" for a random address. 19 Holehe modules passed and run beside MyRecon's own checks, 60 checks in total. The rest are skipped, and the result page says why for each one.</p>
+    <p><a href="https://github.com/megadose/holehe" target="_blank" rel="noopener noreferrer">Holehe</a> is an open-source Python tool that checks whether an email address is registered on a service by reading how its sign-up or password-reset screen answers. The linked-account option runs a pinned copy on MyRecon's server beside MyRecon's own checks, 60 in total. Answers are shown as registered, no signal or could not check. Each tested service receives the address.</p>
+    <details class="fold" id="holehe-services-skipped"><summary>Which Holehe checks does MyRecon skip, and why?</summary>
+    <p>Most of them. MyRecon pins Holehe at <a href="https://github.com/megadose/holehe/tree/14da70f" target="_blank" rel="noopener noreferrer">commit 14da70f</a>, which has 123 service modules, and tested every one on 8 December 2026. A check stays on only if it can answer and never says "registered" for a random address. 19 passed.</p>
     <div class="discovery-table-wrap"><table><caption>Holehe modules in MyRecon's pinned catalogue, by outcome (tested 8 December 2026)</caption><thead><tr><th scope="col">Outcome</th><th scope="col">Modules</th></tr></thead><tbody><tr><th scope="row">Run: answered correctly in testing</th><td>19</td></tr><tr><th scope="row">Replaced by a MyRecon check for the same service</th><td>10</td></tr><tr><th scope="row">Skipped for safety: the check starts a password reset or sign-up, or MyRecon's guard stops it on every run</th><td>17</td></tr><tr><th scope="row">Skipped: adult site, never reported (anyone can type an address)</th><td>5</td></tr><tr><th scope="row">Skipped: the service blocks automated checks or no longer answers</th><td>64</td></tr><tr><th scope="row">Skipped: answered "no account" even for widely registered addresses</th><td>8</td></tr><tr><th scope="row">Total</th><td>123</td></tr></tbody></table></div>
-    <p>The safety skips include Discord, Mail.ru, Samsung, Tumblr, Xing and Yahoo, because their checks can send the address owner an email or create a pending account. Adobe is still checked, by a MyRecon lookup that only asks which sign-in options an address has. A "no signal" on this page never covers a skipped service. Running Holehe yourself checks them, at the cost of possibly alerting the address owner.</p>
-  </section>
-  <section>
-    <h2 id="email-verification-and-limitations">Verification workflow and known limitations</h2>
-    <p>Every reverse email signal should be corroborated against a second independent source before you act on it. Breach entries, public profiles and sign-up responses answer three different questions and fail in different ways.</p>
-    <ul>
-      <li><strong>Distinguish named breaches from stealer logs and combolists:</strong> Named incidents point to one service that lost records; stealer-log collections come from malware on a user's device and often include active passwords and session cookies. Rotate affected credentials and revoke active sessions when passwords or tokens are listed.</li>
-      <li><strong>Check a password separately.</strong> <a href="/#tool">Open the toolbox</a> and select Password. Your browser hashes the password locally and sends five characters from the hash to the <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer">Pwned Passwords</a> range service to check for matches.</li>
-      <li><strong>Check domain mail authentication separately:</strong> For a custom domain address you manage, follow up with <a href="/#tool=dns">DNS inspection</a> to review published SPF (<a href="https://www.rfc-editor.org/info/rfc7208/" target="_blank" rel="noopener noreferrer">RFC 7208</a>), DKIM (<a href="https://www.rfc-editor.org/info/rfc6376/" target="_blank" rel="noopener noreferrer">RFC 6376</a>) and DMARC (<a href="https://www.rfc-editor.org/info/rfc7489/" target="_blank" rel="noopener noreferrer">RFC 7489</a>) policies.</li>
-      <li><strong>Read unresolved counts carefully:</strong> Third-party breach APIs and Holehe target endpoints experience rate limits and anti-bot challenges. MyRecon reports timed-out or blocked checks as unresolved rather than marking the email clean.</li>
-    </ul>
-    <p>Primary source URLs and pinned module counts checked <time datetime="2026-11-28">28 November 2026</time>. Read our <a href="/about.html#editorial-method">editorial method</a>.</p>
+    <p>The safety skips include Discord, Mail.ru, Samsung, Tumblr, Xing and Yahoo, because their checks can send the address owner an email or create a pending account. A "no signal" never covers a skipped service.</p>
+    </details>
   </section>
   <section>
     <h2 id="what-this-lookup-does-not-do">What does this email lookup not do?</h2>
-    <p>It does not tell you who owns an address, find a phone number or home address, read anyone's mail, or confirm that an account belongs to a particular person. It reports breach records and registration signals for one address you enter, and each signal is a lead to check, not an identity.</p>
     <ul>
-      <li><strong>No owner name.</strong> A breach record or a registered account says the address was used somewhere, not by whom.</li>
-      <li><strong>Opt-out mode for breach-only checks.</strong> With "Check linked accounts" on, each tested service receives the address. Uncheck it to limit the lookup to breach sources.</li>
-      <li><strong>No guarantee of absence.</strong> "No signal" and "could not check" are reported separately, and a clean breach result covers only the sources that answered.</li>
+      <li><strong>It does not name the owner.</strong> A breach record or registration signal says the address was used somewhere, not by whom. It cannot find a phone number, home address or private mail.</li>
+      <li><strong>It cannot prove absence.</strong> Services block or limit automated checks. Those are counted as unresolved, never as "no account".</li>
+      <li><strong>It does not check passwords or mail settings.</strong> For those, <a href="/#tool">open the toolbox</a> and select Password, or use <a href="/#tool=dns">DNS inspection</a> for a domain you manage.</li>
     </ul>
+    <p>Got a verification email you did not request? Follow the <a href="/blog/someone-used-my-email-to-create-an-account.html">guide to unexpected sign-up emails</a>.</p>
   </section>
   <section>
     <h2 id="google-reviews-by-email">Find Google reviews by email</h2>
-    <p>Some people leave public Google Maps reviews under a contributor profile tied to their email address. <a href="/deep-search.html">Deep Search</a> takes an exact email, asks a public Google source for a contributor profile, and then collects the public Maps reviews for it: the place, rating, date, text and any owner reply that comes back.</p>
-    <p>Guests can preview one finding; an eligible paid account unlocks the full results. Coverage can be partial or capped, and no profile or reviews does not prove that the address has no Google account or activity.</p>
+    <p><a href="/deep-search.html">Deep Search</a> takes an exact email and asks a public Google source for a Google Maps contributor profile, then collects any public reviews that come back. Guests can preview one finding; an eligible paid account unlocks the full results. No result does not prove that the address has no Google account.</p>
   </section>
   <section>
-    <h2 id="how-to-run-a-reverse-email-lookup">How to run a reverse email lookup</h2>
-    <ol>
-      <li><strong>Enter the address.</strong> Use one you own or have permission to review. Paste it exactly; the lookup checks that address only, not variations of it.</li>
-      <li><strong>Review the linked-accounts toggle.</strong> Linked-account checks are on by default to check public profiles and registration signals across 60+ tested services; uncheck the box for a breach-only lookup. Each tested service receives the address.</li>
-      <li><strong>Read the result in three parts.</strong> Breaches tell you what was exposed and when. Public profiles tell you what the owner published. Registration signals tell you where the address appears to have an account.</li>
-      <li><strong>Act on it.</strong> Change any password that was reused on a breached service, turn on two-factor sign-in, and close accounts you no longer use. The <a href="/guides/check-email-data-breach.html">email breach guide</a> walks through each step.</li>
-    </ol>
-  </section>
-  <section>
-    <h2 id="reading-registration-signals">How to read a registration signal</h2>
-    <p>A registration check looks at how a service answers when asked about an address, usually on its sign-up or password-reset screen. If the answer differs for a registered address, that difference is the signal. It is good evidence that an account exists. It is not proof of who controls the account today.</p>
-    <p>Services change these screens without notice, and many rate-limit or block automated requests. MyRecon reports those as unresolved and counts them, so a partial run never reads as "no accounts". A service that is missing from the results means the lookup found no evidence there, not that no account exists.</p>
-    <p>If this started with a verification email you didn't request, follow the <a href="/blog/someone-used-my-email-to-create-an-account.html">guide to unexpected sign-up emails</a> to check the message and contact the service safely.</p>
-  </section>
-  <section>
-    <h2 id="email-lookup-compared">How this compares with other email lookup tools</h2>
-    <p>Holehe is the open-source command-line tool behind the linked-account checks; running it yourself needs Python and gives you the raw answers. Have I Been Pwned is the reference for breach notifications and offers its own alerts. MyRecon puts breach data, public profiles and registration signals in one browser lookup and labels what it could not check. See the <a href="/blog/best-email-osint-tools.html">email OSINT tools comparison</a> and the <a href="/blog/best-data-breach-checkers.html">breach checker comparison</a> for more options.</p>
-  </section>
-  <section>
-    <h2 id="related-tools">Related tools</h2>
-    <ul>
-      <li><a href="/reverse-username-lookup.html">Reverse username lookup</a> for a handle that appears in your results</li>
-      <li><a href="/digital-footprint-checker.html">Digital footprint checker</a> for a combined email and username audit</li>
-      <li><a href="/blog/password-still-breached-after-change.html">Why an old password still appears in breach results after a reset</a></li>
-      <li><a href="/guides/spf-dkim-dmarc-explained.html">SPF, DKIM and DMARC explained</a> if the address is on a domain you run</li>
+    <h2 id="related-tools">Related tools and comparisons</h2>
+    <ul class="link-columns">
+      <li><a href="/blog/best-email-osint-tools.html">Email OSINT tools compared</a></li>
+      <li><a href="/blog/best-data-breach-checkers.html">Breach checkers compared</a></li>
+      <li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li>
+      <li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li>
+      <li><a href="/blog/password-still-breached-after-change.html">Why an old password still shows as breached</a></li>
+      <li><a href="/guides/spf-dkim-dmarc-explained.html">SPF, DKIM and DMARC explained</a></li>
     </ul>
   </section>
   <section>
@@ -577,8 +511,7 @@ const emailBody = `<main id="main" class="container prose discovery-page">
   </section>
   <section>
     <h2>Using email lookups responsibly</h2>
-    <p>Look up your own addresses, or addresses you are authorized to review for security work. Do not use the results to harass, track or impersonate anyone. Read the <a href="/terms.html">terms of use</a> and the <a href="/privacy.html">privacy policy</a>.</p>
-    <p>Sources and behaviour reviewed <time datetime="2026-11-27">27 November 2026</time>.</p>
+    <p>Look up your own addresses, or addresses you are authorized to review. Do not use the results to harass, track or impersonate anyone. Read the <a href="/terms.html">terms of use</a>, <a href="/privacy.html">privacy policy</a> and <a href="/about.html#editorial-method">editorial method</a>. Updated <time datetime="2026-12-22">22 December 2026</time>.</p>
   </section>
 </main>`;
 
@@ -587,7 +520,7 @@ buildDiscoveryPage({
   description: 'Check your email for breaches with no sign-up. See exposed data categories, source coverage and optional public profile and linked-account results.',
   url: `${site}/reverse-email-lookup.html`,
   outFileName: 'reverse-email-lookup.html',
-  modifiedAt: '2026-11-29',
+  modifiedAt: '2026-12-22',
   crumbLabel: 'Reverse email lookup',
   questions: emailQuestions,
   bodyHtml: emailBody,

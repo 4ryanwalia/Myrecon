@@ -5,72 +5,69 @@
   <username-search-input sample="octocat"></username-search-input>
   <p class="discovery-note">Guest Quick covers 100 platforms and shows up to five full result cards plus Instagram when available. A free account unlocks Standard searches across 560+ platforms. <a href="#access-limits">See daily limits and paid options</a>.</p>
 
-  <section id="browser-walkthrough"><h2>Try a browser username search step by step</h2>
-    <p>Enter one exact handle to run a free username lookup tool sweep across public social, developer, and forum profiles in a single browser session.</p>
+  <section class="page-summary" id="summary" aria-label="Summary">
+    <p><strong>In short:</strong> a username checker looks for one exact handle on many public sites and lists the profiles it finds. MyRecon checks 100 sites free without an account and 560+ with a free one, and marks each site found, not found or unknown. A match shows that the name is in use there, not who owns the account.</p>
+  </section>
+
+  <section id="browser-walkthrough"><h2>How to check if a username is used on other sites</h2>
     <ol>
-      <li><strong>Choose one known handle.</strong> Enter a username you own or are authorized to research. Use an old spelling separately if you remember changing it.</li>
-      <li><strong>Choose an available scope.</strong> As a guest, select Quick and press Investigate. Sign in before choosing Standard for the larger catalogue and complete result cards.</li>
-      <li><strong>Inspect the labels.</strong> Open visible profile links and compare the exact handle with the source page. Keep a found profile separate from confirmed ownership.</li>
-      <li><strong>Resolve your own accounts.</strong> Check saved logins or signup records and sign in through the provider. Record an account action only after confirming control.</li>
+      <li><strong>Enter one exact handle.</strong> Use a name you own or are authorized to research. Search old spellings separately.</li>
+      <li><strong>Choose a scope.</strong> As a guest, select Quick and press Investigate. Sign in first for Standard, the larger catalogue.</li>
+      <li><strong>Open the matches.</strong> Compare the handle and profile with the source page.</li>
+      <li><strong>Confirm your own accounts.</strong> Check saved logins or signup emails, then sign in through the provider.</li>
     </ol>
-    <p>For a single known service, try the <a href="/find/github-profile">GitHub user search guide</a> or our <a href="/blog/instagram-username-search.html">Instagram username search guide</a>. If you are choosing a new handle, <a href="#username-availability">check the service’s registration rules</a> or read <a href="/vs/namechk">MyRecon vs Namechk</a>. A <a href="/vs/sherlock">local Sherlock workflow</a> may fit better when you need repeatable terminal commands.</p>
+    <p>For a single known service, try the <a href="/find/github-profile">GitHub user search guide</a> or our <a href="/blog/instagram-username-search.html">Instagram username search guide</a>. If you prefer repeatable terminal commands, compare a <a href="/vs/sherlock">local Sherlock workflow</a>.</p>
+    <p>Only have a profile link? <a href="/reverse-username-lookup.html#can-you-paste-a-profile-link-instead-of">Look up the handle from that link</a>.</p>
   </section>
 
-  <section id="check-other-sites"><h2>How to check if a username is used on other sites</h2>
-    <p>Enter one handle to check supported social networks, developer sites and forums. Open the results you recognize and check the exact spelling on each source. For a handle you used in the past, repeat the search with that spelling.</p>
-    <p>If you plan to clean up an account, confirm access using the provider's sign-in flow or recovery method. Keep blocked checks unresolved. If you start from a saved profile address, see how to <a href="/reverse-username-lookup.html#can-you-paste-a-profile-link-instead-of">look up the handle from that link</a>.</p>
-  </section>
-
-  <section id="observed-demo"><h2>Real demonstration: a guest Quick scan</h2>
-    <p>On 1 November 2026 we entered the publisher's public handle, <code>4ryanwalia</code>, in the live browser tool without signing in. Quick checked 100 platforms and the report displayed 22 findings, with only the Twitter / X and TikTok cards visible. The other cards were locked. The report showed <strong>0 accounts confirmed by you</strong>; we made no ownership selections.</p>
-    <p>The X card said “Account found · ownership unverified”; the TikTok card said “Unconfirmed.” These are the tool's observations, not independent verification of either account. This example demonstrates the guest interface and its limit. It does not measure accuracy or promise that a new run will return the same cards or count.</p>
-    <p><a href="/downloads/username-quick-demo-2026-11-01.json" download>Download the recorded guest report (JSON)</a>. It contains the public demo query and returned preview, with no hidden-card details.</p>
-  </section>
-
-  <section id="source-review"><h2>Real source-review example: found, absent and unknown</h2>
-    <p>A separate <a href="/#benchmarks">recorded Standard case from 30 September 2026</a> used the same handle. These rows come from the <a href="/data/username-benchmark.json">published measurement data</a>, not today's Quick scan.</p>
-    <div class="discovery-table-wrap" tabindex="0" role="region" aria-label="Recorded username check examples"><table>
-      <caption>Historical check observations for 4ryanwalia; source access can change.</caption>
-      <thead><tr><th scope="col">Source</th><th scope="col">Recorded evidence</th><th scope="col">Interpretation</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">GitHub</th><td>Found; <code>api_user</code></td><td>An account object supported profile existence. It did not establish ownership.</td></tr>
-        <tr><th scope="row">Clubhouse</th><td>Not found; HTTP 404</td><td>The requested profile path was absent in that check. Registration availability was not tested.</td></tr>
-        <tr><th scope="row">Gab</th><td>Unknown; HTTP 403, blocked</td><td>Access was blocked. No account-existence conclusion followed.</td></tr>
-        <tr><th scope="row">Reddit</th><td>Unknown; challenge response</td><td>The challenge prevented a reliable check.</td></tr>
-      </tbody>
-    </table></div>
+  <section id="source-review"><h2>What do found, not found and unknown mean?</h2>
+    <p><strong>Found</strong> means the site returned evidence of a public profile. <strong>Not found</strong> means the profile address was empty when checked. <strong>Unknown</strong> means the site blocked the check or gave no clear answer, so it is not a "no".</p>
+    <details class="fold"><summary>See four recorded examples</summary>
+      <p>These rows come from a <a href="/#benchmarks">recorded Standard case from 30 September 2026</a> for the publisher's own handle, <code>4ryanwalia</code>. <a href="/data/username-benchmark.json">Published measurement data</a>.</p>
+      <div class="discovery-table-wrap" tabindex="0" role="region" aria-label="Recorded username check examples"><table>
+        <caption>Historical check observations for 4ryanwalia; source access can change.</caption>
+        <thead><tr><th scope="col">Source</th><th scope="col">Recorded evidence</th><th scope="col">Interpretation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GitHub</th><td>Found; <code>api_user</code></td><td>An account object supported profile existence. It did not establish ownership.</td></tr>
+          <tr><th scope="row">Clubhouse</th><td>Not found; HTTP 404</td><td>The requested profile path was absent in that check. Registration availability was not tested.</td></tr>
+          <tr><th scope="row">Gab</th><td>Unknown; HTTP 403, blocked</td><td>Access was blocked. No account-existence conclusion followed.</td></tr>
+          <tr><th scope="row">Reddit</th><td>Unknown; challenge response</td><td>The challenge prevented a reliable check.</td></tr>
+        </tbody>
+      </table></div>
+      <p>You can also <a href="/downloads/username-quick-demo-2026-11-01.json" download>download a recorded guest report (JSON)</a> from 1 November 2026. Guest limits have changed since that run.</p>
+    </details>
   </section>
 
   <section id="access-limits"><h2>Current browser access and scan limits</h2>
     <ul>
-      <li><strong>Guest:</strong> 5 Quick scans per day without signup, across 100 platforms. The web preview shows up to five full result cards, plus Instagram when available.</li>
-      <li><strong>Signed-in free account:</strong> 5 Standard scans per day across 560+ platforms with complete results. Quick and Standard share that account allowance.</li>
-      <li><strong>Pro subscription:</strong> Adds unlimited Standard searches, Deep Search and a recurring Extended scan allowance. The subscription renews until cancelled.</li>
+      <li><strong>Guest:</strong> 5 Quick scans a day across 100 platforms, with up to five full result cards plus Instagram when available.</li>
+      <li><strong>Free account:</strong> 5 Standard scans a day across 560+ platforms with complete results. Quick and Standard share that allowance.</li>
+      <li><strong>Pro:</strong> unlimited Standard, Extended and Deep Search. The subscription renews until cancelled. <a href="/pricing">See pricing</a>.</li>
     </ul>
-    <p>Daily allowances reset at midnight UTC, which is 05:30 in India. Catalogue sizes describe supported checks, not confirmed accounts or successful responses. Website limits are described here; Android access is shown in the app. Check <a href="/pricing">pricing</a> before choosing a paid scope.</p>
+    <p>Daily allowances reset at midnight UTC (05:30 in India).</p>
   </section>
 
   <section id="username-availability"><h2>How to check if a username is available</h2>
-    <p>Start by opening the exact public profile URL. A profile displaying that exact handle supports that the name is in use. An empty page, redirect to another handle or blocked response leaves availability unresolved. Enter the candidate in the platform’s official signup or change-username form to check whether it can be registered there.</p>
-    <div class="discovery-table-wrap" tabindex="0" role="region" aria-label="Username rules by platform"><table>
-      <caption>Why the same public-profile result can mean different things</caption>
-      <thead><tr><th scope="col">Platform</th><th scope="col">What the provider says</th><th scope="col">What to check</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">GitHub</th><td>A renamed account’s former username becomes available for others to claim.</td><td>Use your account’s rename form to verify the name you want. <a href="https://docs.github.com/en/account-and-profile/concepts/username-changes">GitHub username changes</a></td></tr>
-        <tr><th scope="row">Reddit</th><td>A finalized username stays reserved after account deletion.</td><td>Use Reddit signup to confirm another candidate. <a href="https://support.reddithelp.com/hc/en-us/articles/204579479-Can-I-change-my-username">Reddit username rules</a></td></tr>
-        <tr><th scope="row">X</th><td>Suspended and deactivated accounts can keep a handle unavailable. The format also rules out dashes.</td><td>Check the exact handle and spelling in the official username setting. <a href="https://help.x.com/en/managing-your-account/x-username-rules">X username registration rules</a></td></tr>
-      </tbody>
-    </table></div>
-    <p>In MyRecon’s <a href="/blog/username-search-benchmark-research.html#november-controls">600-observation benchmark</a>, a check based on HTTP status alone gave no verdict in 326 observations. It also disagreed with the official API reference in 20 GitLab observations from one repeated fixture. Both checks measured public account existence. Registration availability requires the platform’s own form.</p>
-    <p>If you have a shortlist, <a href="/footprint#handles">compare up to three handles</a> and then check your preferred name on each service.</p>
+    <p>Try the name in the platform's own signup or change-username form. That is the most reliable test. An empty profile page does not mean the name is free, because a platform can reserve names from deleted, suspended or renamed accounts.</p>
+    <details class="fold"><summary>Compare the rules on GitHub, Reddit and X</summary>
+      <div class="discovery-table-wrap" tabindex="0" role="region" aria-label="Username rules by platform"><table>
+        <caption>Why the same public-profile result can mean different things</caption>
+        <thead><tr><th scope="col">Platform</th><th scope="col">What the provider says</th><th scope="col">What to check</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GitHub</th><td>A renamed account's former username becomes available for others to claim.</td><td>Use your account's rename form to verify the name you want. <a href="https://docs.github.com/en/account-and-profile/concepts/username-changes">GitHub username changes</a></td></tr>
+          <tr><th scope="row">Reddit</th><td>A finalized username stays reserved after account deletion.</td><td>Use Reddit signup to confirm another candidate. <a href="https://support.reddithelp.com/hc/en-us/articles/204579479-Can-I-change-my-username">Reddit username rules</a></td></tr>
+          <tr><th scope="row">X</th><td>Suspended and deactivated accounts can keep a handle unavailable. The format also rules out dashes.</td><td>Check the exact handle and spelling in the official username setting. <a href="https://help.x.com/en/managing-your-account/x-username-rules">X username registration rules</a></td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <p>Have a shortlist? <a href="/footprint#handles">Compare up to three handles</a> or read <a href="/vs/namechk">MyRecon vs Namechk</a>.</p>
   </section>
 
   <!-- daily-benchmark -->
   <section><h2>What a username search can leave unresolved</h2>
-    <p>Private pages, login requirements, challenges, rate limits, renamed handles and unsupported services can leave gaps. An unknown check is not a negative result. A missing public profile does not guarantee that a name is available to register; confirm availability in the platform's own signup or settings flow.</p>
-    <p>Matching handles, photos and display names can belong to unrelated people or be copied. Use the <a href="/guides/verify-osint-account-matches">account-match verification guide</a>. For your own cleanup, continue with <a href="/blog/find-your-own-old-accounts.html">forgotten-account discovery</a>, a <a href="/digital-footprint-checker.html">digital-footprint review</a> or a separate <a href="/guides/check-email-data-breach.html">email-breach check</a>.</p>
+    <p>Private pages, login walls, rate limits and renamed handles all leave gaps. The same handle, photo or display name can also belong to different people. Use the <a href="/guides/verify-osint-account-matches">account-match verification guide</a> before relying on a result. For your own cleanup, continue with <a href="/blog/find-your-own-old-accounts.html">forgotten-account discovery</a>, a <a href="/digital-footprint-checker.html">digital-footprint review</a> or an <a href="/guides/check-email-data-breach.html">email-breach check</a>.</p>
   </section>
 
   <section><h2>Username checker questions</h2><div class="faq"><!-- faq --></div></section>
-  <section><h2>Sources and review</h2><p>MyRecon publishes this page. The recorded guest report demonstrates the interface on 1 November 2026. The historical benchmark describes its own sample and methods. Use the <a href="/privacy.html">privacy policy</a> and <a href="/terms.html">terms</a> to review data handling and authorized use. Updated 23 November 2026.</p></section>
+  <p class="discovery-note">The historical benchmark describes its own sample and methods. Read the <a href="/privacy.html">privacy policy</a> and <a href="/terms.html">terms</a>. Updated 22 December 2026.</p>
 </main>

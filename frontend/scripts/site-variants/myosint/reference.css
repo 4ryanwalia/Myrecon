@@ -14,7 +14,7 @@
     color: var(--ms-text);
   }
   body.home-page main > section.ms-related,
-  body.home-page .ms-related ~ :is(#watch,#features,#benchmarks,#changelog,#username-search-guide,#compare-username-tools,#faq) > .container,
+  body.home-page .ms-related ~ :is(#watch,#features,#benchmarks,#compare-username-tools,#faq) > .container,
   body.home-page .ms-related ~ .play-reviews,
   body.home-page > .site-footer .site-footer__panel {
     width: 100%; max-width: 1152px; padding-inline: var(--ref-pad); margin-inline: auto;
@@ -113,22 +113,18 @@
   body.home-page .ms-related ~ section .prose > :not(h2),
   body.home-page #benchmarks .container > :not(.trust-heading) { grid-column: -2 }
   body.home-page #benchmarks .trust-heading { display: block; grid-row: span 2; margin: 0 }
-  body.home-page :is(#benchmarks,#changelog) .trust-intro { margin-top: 16px }
+  body.home-page #benchmarks .trust-intro { margin-top: 16px }
   body.home-page #benchmarks .container > .username-case {
     grid-column: 1 / -1; margin: 12px 0 0; padding: 28px 0 0; min-width: 0;
   }
   body.home-page #benchmarks .username-case > p { margin-top: 12px; font-size: .91rem }
-  body.home-page :is(#benchmarks,#changelog) h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.44 }
+  body.home-page #benchmarks h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.44 }
   body.home-page #benchmarks .case-graph-row { grid-template-columns: minmax(110px, .6fr) minmax(0, 2fr) 64px; gap: 16px }
   body.home-page #benchmarks .case-graph-track { height: 14px; border-radius: 4px; background: var(--ms-raised) }
   body.home-page #benchmarks .case-falsePositives { background: var(--ms-pro) }
   body.home-page #benchmarks .case-supported { background: var(--ms-accent) }
   body.home-page #benchmarks .case-graph-total strong { font-size: 1.2rem }
   body.home-page #benchmarks select { font-size: 1rem; min-height: 44px }
-  body.home-page #changelog .changelog-entry { background: none; padding: 0; border: 0 }
-  body.home-page #changelog .changelog-entry time { font-size: .8rem }
-  body.home-page #changelog .changelog-entry ul { font: var(--ref-body) }
-  body.home-page #changelog .changelog-source { display:inline-flex; min-height:32px; align-items:center }
   body.home-page #compare-username-tools .prose ul { padding-inline-start: 20px }
   body.home-page #compare-username-tools .prose li + li { margin-top: 12px }
   body.home-page #compare-username-tools .prose strong { color: var(--ms-text); font-weight: 600 }
@@ -197,8 +193,8 @@
   body.home-page #ms-ideas .lookup-intent { padding-block: 12px }
 }
 @media screen and (max-width: 700px) {
-  body.home-page #features .home-resource-list { grid-template-columns: minmax(0, 1fr); gap: 20px }
-  body.home-page #features .home-resource-list > a { padding-top: 20px; gap: 6px }
+  body.home-page #features .home-resource-list { grid-template-columns: minmax(0, 1fr); gap: 8px }
+  body.home-page #features .home-resource-list > a { padding-top: 12px; gap: 4px }
   body.home-page #benchmarks .case-graph-row { grid-template-columns: minmax(0, 1fr) 70px; gap: 10px }
   body.home-page .site-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   body.home-page .site-footer__group ul { gap: 0 }

@@ -141,19 +141,14 @@
       <div class="deep-search-preview-footer"><div><strong>Unlock Deep Search with the Pro plan.</strong><p>Get unlimited Deep Search, Standard scans and Extended scans with Pro. Start with a 3-day free trial; automatic renewal until cancelled.</p></div><a class="btn" href="/pricing">Try Pro free for 3 days <span aria-hidden="true">↗</span></a></div>
       <p class="deep-search-preview-limit">What appears depends on public-source availability. Instagram comments, likes and private content are unavailable. Matches are leads to review, not confirmed identities.</p>
     </section>
-    <p class="ds-foot">Use public sources for your own accounts or authorized research. <a href="#dsHelp">See a worked example</a> or <a href="/#tool">run a free username scan</a>.</p>
+    <p class="ds-foot">Use public sources for your own accounts or authorized research. <a href="#example-report">See a worked example</a> or <a href="/#tool">run a free username scan</a>.</p>
     <section class="ds-panel ds-help" aria-labelledby="dsHelp">
       <h2 id="dsHelp">What can Deep Search find?</h2>
+      <p><strong>In short:</strong> Deep Search looks for public posts, comments and web pages that mention a username, full name or email, and links each finding to its source. It does not open private accounts. Guests can preview one finding, and a full report needs Pro.</p>
       <p>A result can show a post by an account, a mention by someone else or a link in a public profile. For posts, select <strong>View source</strong> to check the author and date. For an indexed mention, open the page and read the words around the name.</p>
-      <p><strong>Worked example.</strong> Which accounts represent the Python project? Compare two possible results for the handle <code>python</code>. The GitHub links are public and the second profile is fictional.</p>
-      <ol>
-        <li><strong>Plausible match.</strong> The <a href="https://github.com/python">Python organization on GitHub</a> lists CPython. In the <a href="https://devguide.python.org/#key-resources">Python Developer’s Guide</a>, choose “Browse online” under “Source code.” It leads to <a href="https://github.com/python/cpython">python/cpython</a>, confirming that the project links to this organization’s repository.</li>
-        <li><strong>Unresolved match.</strong> Imagine a video channel called <code>@python</code> that reposts release announcements. Anyone could copy those posts. Without a link from the project to that channel, leave the account unverified.</li>
-      </ol>
-      <p>Follow the <a href="/guides/verify-osint-account-matches">step-by-step guide to verifying a Deep Search result</a> to see what would confirm or rule out each match.</p>
       <p>Check <strong>Sources &amp; limits</strong> before drawing a conclusion. <strong>Unavailable</strong> means the source could not be checked. <strong>No account returned</strong> means the source responded without a match. In our <a href="/research/#http-status-demo">recorded GitLab comparison</a>, two pages loaded successfully and only one had an account.</p>
-      <p><a href="/username-sweep-vs-deep-search.html">Compare Username Sweep and Deep Search</a> to choose the right tool for your question.</p>
-      <div style="overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:14px 0 18px">
+      <p>Next: <a href="/guides/verify-osint-account-matches">verify a Deep Search result step by step</a> or <a href="/username-sweep-vs-deep-search.html">compare Username Sweep and Deep Search</a>.</p>
+      <details><summary>Compare Username Sweep, Deep Search and the email breach check</summary><div style="overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:14px 0 18px">
         <table style="width:100%;min-width:520px;border-collapse:collapse;font-size:.92rem">
           <caption style="text-align:left;padding:10px 12px;font-size:.84rem;color:var(--text-dim);border-bottom:1px solid var(--border)">MyRecon search modes compared (reviewed 6 December 2026)</caption>
           <thead><tr><th scope="col" style="padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--surface)">Mode</th><th scope="col" style="padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--surface)">Best input</th><th scope="col" style="padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--surface)">What it returns</th><th scope="col" style="padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--surface)">Access</th></tr></thead>
@@ -163,7 +158,7 @@
             <tr><th scope="row" style="padding:10px 12px;text-align:left">Email Breach Check</th><td style="padding:10px 12px">Email address</td><td style="padding:10px 12px">Public breach exposure, provider &amp; MX/deliverability signals</td><td style="padding:10px 12px">Free on <a href="/reverse-email-lookup.html">Reverse Email Lookup</a></td></tr>
           </tbody>
         </table>
-      </div>
+      </div></details>
       <details><summary>Which sources can Deep Search check?</summary><p>Handle searches ask GitHub, Hacker News, Reddit, Bluesky, mastodon.social and DEV for public accounts and recent activity, and Keybase for published account proofs. Name searches ask Wikidata, GitHub's full-name index and ORCID for candidates. Indexed-web queries cover professional pages, social profiles, public discussions, news, research, records and documents.</p></details>
       <details><summary>Instagram and other source limits</summary><p>Instagram results are indexed profiles, captions, tagged or mentioned pages and external links. Instagram comment bodies, likes and private content are unavailable. Search engines and platforms may block or rate-limit this server; unavailable sources never count as absent.</p></details>
       <details><summary>Google contributor profiles and reviews</summary><p>Email searches use the exact email to ask the configured public Google source for a Google Maps contributor profile. When one is found, the card shows the name, photo and review count, with a button that opens that contributor's reviews on Google Maps. Google no longer lets other sites load the review list itself, so review text is shown here only when a source returns it. Profile edits do not establish online activity, and no returned profile or reviews does not prove that a Google account or activity does not exist.</p></details>

@@ -104,10 +104,7 @@ function workspacePage(html, page) {
       .replace('Linked-account checks are on by default; uncheck the option for a breach-only lookup.', 'Before checking linked accounts, confirm sharing in the search tool.')
       .replace('(on by default, opt-out available)', '(optional)')
       .replace('enabled (on by default)', 'enabled')
-      .replace('so uncheck it if you only want breach results', 'so leave it off if you only want breach results')
-      .replace('Opt-out mode for breach-only checks.', 'Choose what to share.')
-      .replace('Uncheck it to limit the lookup to breach sources.', 'It stays off for a breach-only check.')
-      .replace('Linked-account checks are on by default to check public profiles and registration signals across 60+ tested services; uncheck the box for a breach-only lookup.', 'Linked-account checks are off by default. Only confirm additional checks if you agree to share the address.');
+      .replace('so uncheck it if you only want breach results', 'so leave it off if you only want breach results');
   }
   const shared = html.includes('id="navLinks"') && html.includes('id="navToggle"') && /<header class="nav(?: editorial-nav)?">/.test(html);
   if (shared || home || pricing || deep) {
@@ -125,7 +122,7 @@ function workspacePage(html, page) {
       'Eligible accounts can start a 3-day trial with payment authorization. Subscriptions renew automatically until cancelled.')
     .replaceAll('href="/pricing">Try Pro free for 3 days <span', 'href="/pricing">Compare Pro plans <span');
   if (deep) {
-    html = html.replace(/(<h2 id="dsHelp">[^<]+<\/h2>)/, '$1<p>For a username you own, choose a <a href="/reverse-username-lookup.html">reverse username search</a> to check profile pages. Choose Deep Search to review indexed mentions such as an old public byline. Guests can preview up to one finding. Full reports require an eligible paid account. A mention alone cannot establish who owns an account.</p>');
+    html = html.replace(/(<h2 id="dsHelp">[^<]+<\/h2>)/, '$1<p>To check profile pages for a username you own, use a <a href="/reverse-username-lookup.html">reverse username search</a>.</p>');
     const guide = html.match(/<p>Reviewing an AI answer\? [\s\S]*?<\/p>/)?.[0];
     if (guide && html.includes('id="dsHelp"')) {
       html = html.replace(guide,'').replace(/<h2 id="dsHelp">[^<]+<\/h2>/, '$&' + guide);
