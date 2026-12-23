@@ -12,6 +12,20 @@ INR 1,999 yearly) keep renewing at their own price. Each subscription record
 stores the amount it was sold at; records without one use LEGACY_AMOUNTS. Never
 deactivate or reprice an old provider plan: live subscriptions reference it.
 
+### Failed payments
+
+PayPal charges a failed payment again after 5 and 10 days and then counts one
+failure. New monthly subscriptions allow two failures, so PayPal also tries the
+following month before suspending; yearly ones allow one. This is set for each
+subscription at checkout (`PAYPAL_FAILED_PAYMENTS`), because the live plans were
+created with one. Subscriptions sold before 23 December 2026 keep one failure.
+The missed month is never added to a later charge. Pro is off until a payment
+succeeds. Cancelling, or buying a pass, ends the retries.
+
+If you collect an unpaid balance from the PayPal dashboard, that payment gives
+the customer its month even while PayPal still shows the subscription as paused.
+Razorpay runs its own retries and has no setting for them.
+
 ### One-time passes
 
 `POST /api/billing/pass` sells 30 days or 365 days at the same two prices, paid

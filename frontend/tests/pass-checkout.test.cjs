@@ -159,7 +159,7 @@ for (const variant of [false, true]) {
     await get('#pricingHeading').filter({ hasText: 'did not go through' }).waitFor();
     assert.equal(await get('[data-subscribe]:visible').count(), 0, 'No second subscription beside an unpaid one');
     assert.equal(await get('#passLead').innerText(), 'Pay once to get back in');
-    assert.match(await get('#subscriptionDetails').innerText(), /did not go through, so Pro is paused/);
+    assert.match(await get('#subscriptionDetails').innerText(), /did not go through, so Pro is paused\. PayPal tries again automatically/);
     assert.ok(await get('#cancelSubscription').isVisible());
     assert.ok(!/free for 3 days|free trial/i.test(await get('[data-plan-card="basic"]').innerText()), 'The used trial is not offered again');
     await get('#buyPass').click();
@@ -170,6 +170,16 @@ for (const variant of [false, true]) {
     assert.deepEqual(state.errors, []);
   });
 }
+
+test('a paused PayPal subscription is never described as renewing or being retried', async t => {
+  const paused = { id: 'I-PAUSED', provider: 'paypal', plan: 'monthly', amount: 399, status: 'suspended', trial_eligible: false };
+  const unpaid = await open(t, { subscription: { ...paused, active: false, overdue: true, period: 'trial', until: Date.now() - 12 * DAY } });
+  await unpaid.get('#subscriptionDetails').filter({ hasText: 'PayPal has stopped trying to charge it' }).waitFor();
+  const paid = await open(t, { subscription: { ...paused, active: true, overdue: false, period: 'paid:1', until: Date.now() + 20 * DAY } });
+  await paid.get('#subscriptionDetails').filter({ hasText: 'PayPal has paused renewals' }).waitFor();
+  assert.ok(!/Next charge/.test(await paid.get('#subscriptionDetails').innerText()));
+  assert.ok(await paid.get('#cancelSubscription').isVisible());
+});
 
 test('a renewing subscriber sees their own price and is not offered a second payment', async t => {
   const { get } = await open(t, { subscription: { id: 'I-OLD', provider: 'paypal', plan: 'yearly', amount: 1999, status: 'active',

@@ -21,6 +21,11 @@ from core import notifications, paypal, plans, razorpay, store, trial_tracking
 # (stored on its checkout intent; intents from before this field are 3 days).
 TRIAL_DAYS = 3
 LEGACY_TRIAL_DAYS = 3
+# PayPal charges a failed payment again after 5 and 10 days, and only then counts
+# one failure. Two lets a monthly subscription try the following month as well
+# before PayPal suspends it. A year is too long to wait, so yearly plans allow one.
+# The missed month itself is never billed: the customer had no access to it.
+PAYPAL_FAILED_PAYMENTS = {"MONTH": 2, "YEAR": 1}
 TRIAL_SCANS = 3
 # Prices for NEW checkouts. Extended scans are unlimited while a subscription
 # is active (plans.entitlements). "scans" only fills the old counter, so a
@@ -306,6 +311,8 @@ def checkout(uid, key, email=""):
         pricing = site_base + "/pricing"
         result = paypal._call("POST", "/v1/billing/subscriptions", request_id=binding, json={
             "plan_id": plan_id, "custom_id": binding,
+            "plan": {"payment_preferences": {"auto_bill_outstanding": False,
+                                             "payment_failure_threshold": PAYPAL_FAILED_PAYMENTS[CATALOG[key]["interval"]]}},
             "application_context": {"brand_name": brand, "shipping_preference": "NO_SHIPPING",
                                     "user_action": "SUBSCRIBE_NOW", "return_url": pricing + "?subscription=return",
                                     "cancel_url": pricing + "?subscription=cancel"}})
@@ -437,7 +444,10 @@ def sync(provider, sid, uid=None):
         if sub.get("status") in TERMINAL and status not in TERMINAL:
             return cur
         sub.update(status=status, observed=observed, checked_at=now)
-        if period and until > now and status not in ("suspended", "halted", "expired"):
+        # PayPal can hold a suspended subscription that has been paid, for example when
+        # its unpaid balance is collected from the dashboard. That payment buys its period.
+        paid_while_suspended = status == "suspended" and str(period).startswith("paid:") and until > now
+        if period and until > now and (paid_while_suspended or status not in ("suspended", "halted", "expired")):
             if period == "trial" and cur.get("basic_trial_used") not in (None, sid):
                 return cur
             if sub.get("period") != period and until > sub.get("until", 0):
@@ -446,7 +456,7 @@ def sync(provider, sid, uid=None):
                 cur["basic_trial_used"] = sid
             if period == "trial":
                 sub["trial_until"] = trial_until
-        if status in ("suspended", "halted", "expired"):
+        if status in ("suspended", "halted", "expired") and not paid_while_suspended:
             sub["until"] = min(sub.get("until", 0), now)
         cur["subscription"] = sub
         return cur

@@ -278,7 +278,10 @@
       + (subscription.active ? `Unlimited scans and Deep Search. Access until ${date(subscription.until)}. ` : "")
       + (subscription.status === "cancelled" ? "Automatic billing is cancelled."
         : subscription.status === "expired" && !subscription.active ? "This subscription has ended or its checkout was never completed. Nothing more will be charged. Choose a plan above to subscribe."
-        : overdue() ? `Your last payment did not go through, so Pro is paused. ${subscription.provider === "razorpay" ? "Razorpay" : "PayPal"} may try it again. Choose a one-time pass above and we close this subscription first, or cancel it here.`
+        : overdue() ? `Your last payment did not go through, so Pro is paused. ${subscription.provider === "razorpay" ? "Razorpay may try it again."
+          : subscription.status === "suspended" ? "PayPal has stopped trying to charge it."
+          : "PayPal tries again automatically, so check the card or balance in your PayPal account."} To get back in now, choose a one-time pass above and we close this subscription first. You can also cancel it here.`
+        : subscription.active && subscription.status === "suspended" ? "PayPal has paused renewals, so nothing more is due on this subscription. You can cancel it here."
         : subscription.active ? `Next charge: ${date(subscription.until)}. Cancel before then to stop renewal.`
         : replaceable() ? "Unfinished Razorpay checkout: never authorized, nothing charged. Resume it, or choose another plan above and it will be closed for you."
         : unapproved() ? (awaitingApproval ? "PayPal has not confirmed your approval yet. Check the status again in a minute."

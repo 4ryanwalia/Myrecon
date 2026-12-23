@@ -711,3 +711,78 @@ def test_a_charge_still_being_collected_is_not_called_declined(monkeypatch):
     # Never approved, or already ended: there is no unpaid bill.
     assert not plans.overdue({"id": SID, "status": "approval_pending", "until": 0})
     assert not plans.overdue({"id": SID, "period": "trial", "status": "cancelled", "until": (NOW - 9 * 86400) * 1000})
+
+# ── Failed payments are tried again, and only a payment gives access ──
+
+@pytest.mark.parametrize("key,failures", [("monthly", 2), ("yearly", 1)])
+def test_new_paypal_subscriptions_allow_another_try_and_never_bill_the_missed_period(monkeypatch, key, failures):
+    sent = []
+
+    def call(method, path, **kwargs):
+        sent.append((method, path, kwargs.get("json")))
+        return {"id": SID, "links": [{"rel": "approve", "href": "https://www.sandbox.paypal.com/webapps/billing/subscriptions?ba_token=BA-1"}]}
+    monkeypatch.setattr(paypal, "_call", call)
+    monkeypatch.setattr(sub, "_plan", lambda *a: "server-plan")
+    sub.checkout(UID, key)
+    [(method, path, body)] = sent
+    assert (method, path) == ("POST", "/v1/billing/subscriptions")
+    assert body["plan"] == {"payment_preferences": {"auto_bill_outstanding": False, "payment_failure_threshold": failures}}
+
+
+def _after_trial(monkeypatch, days):
+    """The trial ran, then its first charge failed; `days` have passed since it started."""
+    seed()
+    monkeypatch.setattr(paypal, "_call", lambda *a, **k: remote())
+    assert sub.sync("paypal", SID, UID)["active"]
+    later = NOW + days * 86400
+    monkeypatch.setattr(sub.time, "time", lambda: later)
+    monkeypatch.setattr(plans, "_now_ms", lambda: later * 1000)
+    return later
+
+
+def _paypal_says(monkeypatch, status, next_billing, paid_at=None):
+    info = {"next_billing_time": iso(next_billing), "outstanding_balance": {"currency_code": "USD", "value": "3.99"}}
+    if paid_at:
+        info["last_payment"] = {"time": iso(paid_at), "amount": {"currency_code": "USD", "value": "3.99"}}
+    monkeypatch.setattr(paypal, "_call", lambda *a, **k: {**remote(status), "billing_info": info})
+
+
+def test_an_unpaid_month_gives_no_access_until_the_next_try_succeeds(monkeypatch):
+    now = _after_trial(monkeypatch, 13)
+    second_month = NOW + 33 * 86400
+    # Three tries failed. PayPal keeps the subscription active for the next month.
+    _paypal_says(monkeypatch, "ACTIVE", second_month)
+    waiting = sub.sync("paypal", SID, UID)
+    assert not waiting["active"] and waiting["overdue"]
+    assert not plans.get_account(UID)["standard_scans_unlimited"]
+    # The next month's charge goes through.
+    now = second_month + 3600
+    monkeypatch.setattr(sub.time, "time", lambda: now)
+    monkeypatch.setattr(plans, "_now_ms", lambda: now * 1000)
+    _paypal_says(monkeypatch, "ACTIVE", second_month + 30 * 86400, paid_at=second_month)
+    paid = sub.sync("paypal", SID, UID)
+    assert paid["active"] and not paid["overdue"]
+    assert plans.get_account(UID)["standard_scans_unlimited"]
+
+
+def test_a_failed_renewal_does_not_extend_the_last_paid_month(monkeypatch):
+    now = _after_trial(monkeypatch, 36)
+    _paypal_says(monkeypatch, "ACTIVE", NOW + 63 * 86400, paid_at=NOW + 3 * 86400)
+    late = sub.sync("paypal", SID, UID)
+    assert not late["active"]
+    assert not plans.get_account(UID)["standard_scans_unlimited"]
+
+
+def test_a_balance_collected_while_paypal_still_shows_it_paused_gives_its_month(monkeypatch):
+    now = _after_trial(monkeypatch, 13)
+    _paypal_says(monkeypatch, "SUSPENDED", NOW + 33 * 86400)
+    assert not sub.sync("paypal", SID, UID)["active"]
+    _paypal_says(monkeypatch, "SUSPENDED", NOW + 33 * 86400, paid_at=now)
+    paid = sub.sync("paypal", SID, UID)
+    assert paid["active"] and not paid["overdue"] and paid["status"] == "suspended"
+    assert plans.get_account(UID)["standard_scans_unlimited"]
+    # It ends on its own, and a refund ends it at once.
+    monkeypatch.setattr(paypal, "_call", lambda *a, **k: {**remote("SUSPENDED"), "billing_info": {
+        "last_payment": {"time": iso(now), "amount": {"currency_code": "USD", "value": "3.99"}}}})
+    sub.webhook("paypal", {"event_type": "PAYMENT.SALE.REFUNDED", "resource": {"billing_agreement_id": SID}})
+    assert not sub.sync("paypal", SID, UID)["active"]
