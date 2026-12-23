@@ -7,7 +7,7 @@ const Turndown = require('turndown');
 const { tables } = require('turndown-plugin-gfm');
 const { updateGoogleTag } = require('../../../install-google-tag');
 const { measurePage } = require('../measurement.cjs');
-const { origin, date, atlas, searchable, esc, slug, link, links, groupUrl, labels } = require('./shared');
+const { origin, date, listedOn, atlas, searchable, esc, slug, link, links, groupUrl, labels } = require('./shared');
 const { researchPages, dataFiles, dataset } = require('./research');
 const { fieldPages } = require('./field');
 const { sample, inventory, review, study } = require('./outbound');
@@ -205,7 +205,7 @@ function publish(root) {
   let index = read('/sitemap-index.xml');
   for (const [name,items] of Object.entries(sections)) {
     write(name,`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${asUrls(items)}\n</urlset>\n`);
-    if (!index.includes('/'+name+'</loc>')) index = index.replace('</sitemapindex>',`  <sitemap><loc>${origin}/${name}</loc><lastmod>${date}</lastmod></sitemap>\n</sitemapindex>`);
+    if (!index.includes('/'+name+'</loc>')) index = index.replace('</sitemapindex>',`  <sitemap><loc>${origin}/${name}</loc><lastmod>${listedOn}</lastmod></sitemap>\n</sitemapindex>`);
   }
   for (const name of ['sitemap-index.xml','sitemap_index.xml']) write(name,index);
   write('sitemap.xml',xml.replace('</urlset>',asUrls(listed.filter(p=>!routes.includes(p.path)))+'\n</urlset>'));

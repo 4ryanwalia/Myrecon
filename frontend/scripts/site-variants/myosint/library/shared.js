@@ -1,9 +1,36 @@
 const origin = 'https://www.myosintapp.com';
 const date = '2026-12-12';
+// Day the list of searchable pages last changed. Only the sitemap index uses it.
+const listedOn = '2026-12-23';
 const atlas = '/research/us-internet-crime.html';
 // The state and crime-type tables share most of their text, so search engines
 // get the national overview only. Visitors can still open every table.
-const searchable = route => route === atlas || !/^\/research\/[a-z-]+-(?:internet-crime|by-state)\.html$/.test(route);
+// The shortest guides that Google showed fewer than five times each between 11 and
+// 21 December 2026. Guides Google had not fetched yet are not listed here. Remove a
+// slug to put its guide back in search and the sitemap.
+const unlisted = new Set([
+  'bank-fraud-alert-call',
+  'check-if-survey-represents-americans',
+  'combine-percentages-different-sample-sizes',
+  'fact-check-percent-increase',
+  'family-emergency-call',
+  'geek-squad-renewal-email',
+  'google-snippet-different-from-page',
+  'irs-5071c-notice',
+  'refund-recovery-fee',
+  'rental-listing-deposit',
+  'reproduce-ai-deep-research-report',
+  'spot-circular-reporting-ai-search',
+  'task-scam-withdrawal',
+  'unemployment-claim-in-my-name',
+  'unfamiliar-health-insurance-claim',
+  'unpaid-toll-text',
+  'usps-address-text',
+  'verify-ai-research-citations',
+  'verify-archived-web-page-date',
+].map(name => '/field/' + name + '.html'));
+const searchable = route => route === atlas ||
+  !unlisted.has(route) && !/^\/research\/[a-z-]+-(?:internet-crime|by-state)\.html$/.test(route);
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -38,4 +65,4 @@ function table(caption, headers, rows, kind = '') {
   </table></div>`;
 }
 
-module.exports = { origin, date, atlas, searchable, slug, esc, paras, link, links, groupUrl, articleUrl, groups, labels, tool, directory, table };
+module.exports = { origin, date, listedOn, atlas, searchable, unlisted, slug, esc, paras, link, links, groupUrl, articleUrl, groups, labels, tool, directory, table };

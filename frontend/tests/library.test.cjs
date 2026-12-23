@@ -4,7 +4,7 @@ const { createDocument } = require('@mixmark-io/domino');
 const library = '../scripts/site-variants/myosint/library/';
 const { render } = require(library+'build');
 const { researchPages, counts, reports, dataFiles, categories, states, dataset } = require(library+'research');
-const { groups, origin, atlas, searchable } = require(library+'shared');
+const { groups, origin, atlas, searchable, unlisted } = require(library+'shared');
 const { fieldPages } = require(library+'field');
 const items = Object.values(groups).flat();
 const titles = new Map(items.flatMap(i=>i.related.map(url=>[url,url])));
@@ -146,9 +146,10 @@ test('each paired IC3 row joins the same category and location in both years', (
   assert.ok(lines.some(s=>s.startsWith('California,Identity Theft,2717,4805,33959038,30520530,')));
 });
 
-test('state and crime-type tables stay out of search while the overview and guides stay in', () => {
+test('near-identical tables and short unread guides stay out of search while the rest stay in', () => {
   const hidden = pages.filter(p=>!searchable(p.path));
-  assert.equal(hidden.length,states.length+categories.length);
+  assert.equal(hidden.length,states.length+categories.length+unlisted.size);
+  for (const route of unlisted) assert.ok(pages.some(p=>p.path===route),route);
   assert.ok(searchable(atlas) && searchable(study) && searchable(review));
   for (const page of pages) {
     const robots = createDocument(render(page).html).querySelector('meta[name=robots]');
@@ -194,5 +195,18 @@ test('the MyOSINT edition renders distinct HTML, matching schema and standalone 
     for (const source of page.sources || []) assert.ok(markdown.includes(new URL(source.url).hostname),page.path);
     if (html.includes('<table')) assert.match(markdown,/\| --- \| --- \|/);
     assert.ok(doc.querySelector('main article').textContent.trim().length>900,page.path);
+  }
+});
+
+test('retired guide addresses lead MyOSINT visitors straight to a live page', () => {
+  const { redirects } = require('../vercel.json');
+  const own = redirects.filter(r=>r.has?.length===1 && r.has[0].value==='(?:www\\.)?myosintapp\\.com');
+  assert.equal(own.length,24);
+  const published = new Set(require('../scripts/site-variants/myosint/published-pages.json'));
+  for (const {source,destination} of own) {
+    assert.ok(!own.some(r=>new RegExp('^'+r.source+'$').test(destination)),source);
+    assert.ok(!new RegExp('^'+source+'$').test(destination),source);
+    assert.ok(!published.has(source.replace(/\((.+\.html)\|.*\)$/,'$1').replace('\\','')),source);
+    assert.ok(!redirects.some(r=>!r.has && r.source===destination),destination);
   }
 });
