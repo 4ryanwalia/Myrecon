@@ -7,7 +7,7 @@ const Turndown = require('turndown');
 const { tables } = require('turndown-plugin-gfm');
 const { updateGoogleTag } = require('../../../install-google-tag');
 const { measurePage } = require('../measurement.cjs');
-const { origin, date, atlas, esc, slug, link, links, groupUrl, labels } = require('./shared');
+const { origin, date, atlas, searchable, esc, slug, link, links, groupUrl, labels } = require('./shared');
 const { researchPages, dataFiles, dataset } = require('./research');
 const { fieldPages } = require('./field');
 const { sample, inventory, review, study } = require('./outbound');
@@ -65,7 +65,7 @@ function render(page) {
 <meta name="theme-color" content="#101111">
 <title>${esc(title)} | MyOSINT</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${url}">
+${searchable(page.path) ? '' : '<meta name="robots" content="noindex, follow">\n'}<link rel="canonical" href="${url}">
 <link rel="alternate" type="text/markdown" href="${md}">
 <link rel="describedby" href="/llms.txt">
 <link rel="icon" href="/favicon.ico">
@@ -196,9 +196,10 @@ function publish(root) {
     write(md,markdown);
   }
 
+  const listed = pages.filter(p=>searchable(p.path));
   const sections = {
-    'sitemap-field.xml':pages.filter(p=>p.path.startsWith('/field/')),
-    'sitemap-us-research.xml':pages.filter(p=>p.path.startsWith('/research/')),
+    'sitemap-field.xml':listed.filter(p=>p.path.startsWith('/field/')),
+    'sitemap-us-research.xml':listed.filter(p=>p.path.startsWith('/research/')),
   };
   const asUrls = list=>list.map(p=>`  <url><loc>${origin}${p.path}</loc><lastmod>${date}</lastmod></url>`).join('\n');
   let index = read('/sitemap-index.xml');
@@ -207,7 +208,7 @@ function publish(root) {
     if (!index.includes('/'+name+'</loc>')) index = index.replace('</sitemapindex>',`  <sitemap><loc>${origin}/${name}</loc><lastmod>${date}</lastmod></sitemap>\n</sitemapindex>`);
   }
   for (const name of ['sitemap-index.xml','sitemap_index.xml']) write(name,index);
-  write('sitemap.xml',xml.replace('</urlset>',asUrls(pages.filter(p=>!routes.includes(p.path)))+'\n</urlset>'));
+  write('sitemap.xml',xml.replace('</urlset>',asUrls(listed.filter(p=>!routes.includes(p.path)))+'\n</urlset>'));
   const entries = pages.map(p=>`- [${p.title}](${origin}${p.path}) · [Markdown](${origin}${p.path.replace(/\.html$/,'.md')})`).join('\n');
   const nav = `## US data and field guides\n\n[2024–2025 IC3 comparison CSV](${origin}${dataset}.csv) · [JSON](${origin}${dataset}.json)\n\n${entries}\n`;
   const discovery = read('llms.txt').split('## US data and field guides')[0].trimEnd()+'\n\n'+nav;

@@ -1,6 +1,9 @@
 const origin = 'https://www.myosintapp.com';
 const date = '2026-12-12';
 const atlas = '/research/us-internet-crime.html';
+// The state and crime-type tables share most of their text, so search engines
+// get the national overview only. Visitors can still open every table.
+const searchable = route => route === atlas || !/^\/research\/[a-z-]+-(?:internet-crime|by-state)\.html$/.test(route);
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -35,4 +38,4 @@ function table(caption, headers, rows, kind = '') {
   </table></div>`;
 }
 
-module.exports = { origin, date, atlas, slug, esc, paras, link, links, groupUrl, articleUrl, groups, labels, tool, directory, table };
+module.exports = { origin, date, atlas, searchable, slug, esc, paras, link, links, groupUrl, articleUrl, groups, labels, tool, directory, table };

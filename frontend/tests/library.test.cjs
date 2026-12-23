@@ -4,7 +4,7 @@ const { createDocument } = require('@mixmark-io/domino');
 const library = '../scripts/site-variants/myosint/library/';
 const { render } = require(library+'build');
 const { researchPages, counts, reports, dataFiles, categories, states, dataset } = require(library+'research');
-const { groups, origin, atlas } = require(library+'shared');
+const { groups, origin, atlas, searchable } = require(library+'shared');
 const { fieldPages } = require(library+'field');
 const items = Object.values(groups).flat();
 const titles = new Map(items.flatMap(i=>i.related.map(url=>[url,url])));
@@ -144,6 +144,16 @@ test('each paired IC3 row joins the same category and location in both years', (
   assert.match(lines[0],/^state,category,c0,c,l0,l,source2024,source2025$/);
   assert.ok(lines.some(s=>s.startsWith('Texas,Real Estate,1078,1084,11920253,26668041,')));
   assert.ok(lines.some(s=>s.startsWith('California,Identity Theft,2717,4805,33959038,30520530,')));
+});
+
+test('state and crime-type tables stay out of search while the overview and guides stay in', () => {
+  const hidden = pages.filter(p=>!searchable(p.path));
+  assert.equal(hidden.length,states.length+categories.length);
+  assert.ok(searchable(atlas) && searchable(study) && searchable(review));
+  for (const page of pages) {
+    const robots = createDocument(render(page).html).querySelector('meta[name=robots]');
+    assert.equal(robots?.getAttribute('content') || '',hidden.includes(page) ? 'noindex, follow' : '',page.path);
+  }
 });
 
 test('field guides give each task its own example, evidence and decision table', () => {
