@@ -15,7 +15,7 @@ async function open(t, { variant = false, query = '?region=intl', signedIn = tru
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   page.setDefaultTimeout(15000);
-  const state = { orders: [], confirms: [], errors: [], subscription, passUntil: null };
+  const state = { orders: [], confirms: [], errors: [], outcomes: [], subscription, passUntil: null };
   page.on('pageerror', error => state.errors.push(error.message));
   const source = fs.readFileSync(path.join(root, 'pricing.html'), 'utf8');
   const html = (variant ? workspacePage(pricingPage(source), '/pricing.html') : source)
@@ -46,6 +46,10 @@ async function open(t, { variant = false, query = '?region=intl', signedIn = tru
       return route.fulfill({ json: body.provider === 'paypal'
         ? { order_id: '5O190127TN364715T', url: 'https://www.paypal.com/checkoutnow?token=5O190127TN364715T' }
         : { order_id: 'order_1', key_id: 'rzp_test_x', amount: 39900, currency: 'INR' } });
+    }
+    if (url.pathname === '/api/billing/checkout-outcome') {
+      state.outcomes.push(request.postDataJSON());
+      return route.fulfill({ status: 204 });
     }
     if (url.pathname === '/api/billing/paypal/capture' || url.pathname === '/api/billing/verify') {
       state.confirms.push([url.pathname, request.postDataJSON()]);
@@ -111,6 +115,25 @@ test('a cancelled PayPal checkout says nothing was charged', async t => {
   await get('#subscriptionStatus').filter({ hasText: 'Nothing was charged' }).waitFor();
   assert.deepEqual(state.confirms, []);
 });
+
+for (const variant of [false, true]) {
+  test(`${variant ? 'MyOSINT never reports' : 'MyRecon reports'} a pass payment window that was closed`, async t => {
+    const { page, state, get } = await open(t, { variant, query: '?region=in' });
+    await get('#buyPass:enabled').click();
+    await get('#payPass').click();
+    await page.waitForFunction(() => window.opened);
+    assert.deepEqual(state.outcomes, []);
+    await page.evaluate(() => options.modal.ondismiss());
+    // Coming back from PayPal without paying, in the same browser.
+    await page.evaluate(() => localStorage.setItem('mr_pending_pass', 'pass_week'));
+    await page.goto('https://billing.test/pricing?region=intl&pass=cancel&token=5O190127TN364715T');
+    await get('#subscriptionStatus').filter({ hasText: 'Nothing was charged' }).waitFor();
+    await page.waitForTimeout(300);
+    assert.deepEqual(state.outcomes, variant ? [] : [
+      { plan: 'pass_month', method: 'razorpay', outcome: 'dismissed' },
+      { plan: 'pass_week', method: 'paypal', outcome: 'dismissed' }]);
+  });
+}
 
 test('signing in returns to the review before any payment opens', async t => {
   const { state, get } = await open(t, { signedIn: false });

@@ -15,7 +15,7 @@ from decimal import Decimal
 from urllib.parse import urlsplit
 
 import config
-from core import notifications, paypal, plans, razorpay, store, trial_tracking
+from core import checkout_log, notifications, paypal, plans, razorpay, store, trial_tracking
 
 # New trials only. A trial already running keeps the length it was sold with
 # (stored on its checkout intent; intents from before this field are 3 days).
@@ -255,7 +255,7 @@ def checkout(uid, key, email=""):
             # An unauthorized Razorpay checkout at an old price is closed below
             # and replaced. PayPal cannot close one, so it keeps its own terms.
             if provider == "paypal" or refreshed["status"] != "created" or amount_for(intent) == CATALOG[key]["amount"]:
-                return _handoff(pending["id"], provider, intent)
+                return {**_handoff(pending["id"], provider, intent), "resumed": True}
     existing = store.store.get(_user(uid)) or {}
     pending = existing.get("subscription") or {}
     # A PayPal checkout for another plan may have been abandoned and deleted at
@@ -435,7 +435,10 @@ def sync(provider, sid, uid=None):
             if now < trial_until:
                 until, period, count = trial_until, "trial", TRIAL_SCANS
 
+    first = {"period": False}
+
     def apply(cur):
+        first["period"] = False  # a conflicting write runs this again
         cur = cur or {}
         sub = cur.get("subscription") or {}
         if sub.get("id") != sid or sub.get("provider") != provider or sub.get("observed", 0) > observed:
@@ -451,6 +454,7 @@ def sync(provider, sid, uid=None):
             if period == "trial" and cur.get("basic_trial_used") not in (None, sid):
                 return cur
             if sub.get("period") != period and until > sub.get("until", 0):
+                first["period"] = not sub.get("period")
                 sub.update(period=period, scans_left=count, until=until)
             if intent["trial"]:
                 cur["basic_trial_used"] = sid
@@ -461,6 +465,9 @@ def sync(provider, sid, uid=None):
         cur["subscription"] = sub
         return cur
     record = store.store.transaction(_user(intent["uid"]), apply)
+    if first["period"]:
+        checkout_log.record(intent["uid"], "approved", plan=intent["plan"], provider=provider,
+                            reference=sid, once=sid, site=intent.get("site"))
 
     # Track free trial lifecycle and dispatch notifications
     user_email = intent.get("email")
@@ -622,6 +629,14 @@ def register(app, require_user):
         email = user.get("email", "")
         if not store.persistent():
             return responses.error("Accounts are unavailable.", status=503)
+        starting = request.method == "POST" and not request.path.endswith("/cancel")
+        attempt = {}
+
+        def failed(outcome, exc):
+            if starting:
+                checkout_log.record(uid, outcome, error=exc, **attempt)
+            elif request.method == "GET":
+                checkout_log.record(uid, "status_error", error=exc, once="status")
         try:
             if request.path.endswith("/cancel"):
                 body = request.get_json(silent=True)
@@ -629,21 +644,34 @@ def register(app, require_user):
                 result = {"subscription": cancel(uid, expected_id)}
             elif request.method == "GET":
                 result = {"subscription": current(uid)}
+                checkout_log.returned(uid, result["subscription"])
                 if enabled("paypal"):
                     # The SDK needs the public app ID for the same account as the plans.
                     result["paypal_client_id"] = config.PAYPAL_CLIENT_ID
             else:
                 body = request.get_json(silent=True) or {}
+                if isinstance(body, dict) and checkout_log.known_plan(body.get("plan")):
+                    provider = provider_for(body["plan"])
+                    # Which button was used. Pages cached from before this field omit it.
+                    attempt = {"plan": body["plan"], "provider": provider,
+                               "method": provider if provider == "razorpay" else body.get("method")}
                 if not isinstance(body, dict) or body.get("consent") is not True:
                     raise ValueError("Please accept the recurring billing terms before continuing.")
                 result = checkout(uid, body.get("plan"), email=email)
+                checkout_log.record(uid, "resumed" if result.pop("resumed", False) else "created",
+                                    reference=result.get("id"), **attempt)
             response, status = responses.ok(result)
             response.headers["Cache-Control"] = "no-store"
             return response, status
         except ValueError as exc:
+            failed("rejected", exc)
             return responses.error(str(exc), status=400)
-        except (paypal.PayPalError, razorpay.RazorpayError):
+        except (paypal.PayPalError, razorpay.RazorpayError) as exc:
+            failed("provider_error", exc)
             return responses.error("The payment provider is unavailable. Check subscription status before retrying; contact support if checkout remains pending.", status=502)
+        except Exception as exc:
+            failed("server_error", exc)
+            raise
 
     @app.route("/api/billing/analytics/trials", methods=["GET", "OPTIONS"])
     def trial_analytics_api():

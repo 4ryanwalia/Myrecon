@@ -117,7 +117,7 @@ test('pricing switches periods and providers, requires fresh consent, and fits r
     await page.locator('#basicConsent').check();
     await page.locator('#startBasic').click();
     await page.locator('#checkoutStatus').getByText('Test checkout stopped before provider approval.').waitFor();
-    assert.deepEqual(creations,[{plan:'yearly',consent:true}]);
+    assert.deepEqual(creations,[{plan:'yearly',consent:true,method:'paypal'}]);
     await page.keyboard.press('Escape');
     await page.locator('[data-billing="monthly"]').click();
     await useRegion('in');

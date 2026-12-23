@@ -189,7 +189,8 @@ test('regional loading, yearly totals, eligibility changes and mock authorizatio
   await get('#subscriptionDialog').waitFor({ state: 'hidden' });
   await page.evaluate(() => window.dismissCheckout());
   assert.match(await get('#subscriptionStatus').innerText(), /Razorpay closed/);
-  assert.deepEqual(creates, [{ plan: 'yearly', consent: true }, { plan: 'inr_yearly', consent: true }, { plan: 'inr_yearly', consent: true }]);
+  assert.deepEqual(creates, [{ plan: 'yearly', consent: true, method: 'paypal' },
+    { plan: 'inr_yearly', consent: true, method: 'razorpay' }, { plan: 'inr_yearly', consent: true, method: 'razorpay' }]);
   assert.deepEqual(await page.evaluate(() => window.events), [
     ['error', 'yearly'], ['opened', 'inr_yearly'], ['failed', 'inr_yearly'],
     ['opened', 'inr_yearly'], ['dismissed', 'inr_yearly']

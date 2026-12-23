@@ -53,7 +53,12 @@ def site_host():
 
 
 class PayPalError(Exception):
-    pass
+    """PayPal refused a request or did not answer.
+
+    `status`, `reason` and `debug_id` say why, for our own records. The message
+    is what a buyer may see, so it never carries them.
+    """
+    status = reason = debug_id = None
 
 
 class PayPalNotFound(PayPalError):
@@ -76,21 +81,39 @@ def _base():
     return "https://api-m.paypal.com" if config.PAYPAL_ENV == "live" else "https://api-m.sandbox.paypal.com"
 
 
+def _explain(error, response):
+    """Keep PayPal's error code and support id, never its response text."""
+    error.status = response.status_code
+    try:
+        body = response.json()
+        issue = next((item.get("issue") for item in body.get("details") or [] if item.get("issue")), None)
+        reason, debug_id = issue or body.get("name") or body.get("error"), body.get("debug_id")
+    except (AttributeError, TypeError, ValueError):
+        return error
+    if isinstance(reason, str) and re.fullmatch(r"[A-Za-z_]{1,64}", reason):
+        error.reason = reason
+    if isinstance(debug_id, str) and re.fullmatch(r"[A-Za-z0-9-]{1,40}", debug_id):
+        error.debug_id = debug_id
+    return error
+
+
 def _request(method, path, **kwargs):
     try:
         response = requests.request(method, _base() + path, timeout=15, **kwargs)
         if response.status_code == 404:
-            raise PayPalNotFound("PayPal could not find that record.")
+            raise _explain(PayPalNotFound("PayPal could not find that record."), response)
         if response.status_code >= 400:
-            raise PayPalError("PayPal request failed. Please try again.")
+            raise _explain(PayPalError("PayPal request failed. Please try again."), response)
         if response.status_code == 204:
             return {}
         result = response.json()
         if not isinstance(result, dict):
             raise PayPalError("Invalid PayPal response.")
         return result
-    except (requests.RequestException, ValueError):
-        raise PayPalError("PayPal is unavailable. Please try again.") from None
+    except (requests.RequestException, ValueError) as exc:
+        error = PayPalError("PayPal is unavailable. Please try again.")
+        error.reason = type(exc).__name__
+        raise error from None
 
 
 def _call(method, path, request_id=None, **kwargs):
@@ -208,7 +231,10 @@ def settle(order_id, uid=None, capture=False):
     if not _completed(order, order_id, intent):
         return {"applied": False, "pending": True}
     # Orders from before one-time passes carry no plan and bought a scan pack.
-    plans.grant_pass(intent["uid"], intent.get("plan", "extended"), "paypal:" + config.PAYPAL_ENV + ":" + order_id)
+    if plans.grant_pass(intent["uid"], intent.get("plan", "extended"), "paypal:" + config.PAYPAL_ENV + ":" + order_id):
+        from core import checkout_log
+        checkout_log.record(intent["uid"], "approved", plan=intent.get("plan"), provider="paypal", method="paypal",
+                            reference=order_id, once=order_id, site=intent.get("site"))
     store.store.transaction(path, lambda current: {**current, "applied": True})
     return {"applied": True, "pending": False}
 

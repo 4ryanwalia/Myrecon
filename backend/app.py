@@ -193,7 +193,8 @@ def _register_hooks(app: Flask) -> None:
         if not request.path.startswith("/api/"):
             return None
         # Optional measurement must never exhaust a buyer's checkout quota.
-        limiter = _trial_event_limiter if request.path == "/api/trial-steps" else _limiter
+        limiter = (_trial_event_limiter if request.path in ("/api/trial-steps", "/api/billing/checkout-outcome")
+                   else _limiter)
         allowed, retry_after = limiter.check(_client_ip())
         if not allowed:
             resp = responses.error(
@@ -1239,36 +1240,64 @@ def _register_routes(app: Flask) -> None:
         store.store.set(f"web/analytics/myosint_steps/{user['sub']}/{body['step']}", int(time.time() * 1000))
         return ("", 204)
 
+    @app.route("/api/billing/checkout-outcome", methods=["POST", "OPTIONS"])
+    def api_checkout_outcome():
+        """What only the browser sees: the payment window closed or failed.
+
+        MyOSINT asks before measuring checkout (/api/trial-steps), so reports
+        from any site other than myrecon.xyz are refused here.
+        """
+        if request.method == "OPTIONS":
+            return ("", 204)
+        from core import checkout_log, paypal, store
+        if paypal.site_host() != "myrecon.xyz":
+            return ("", 403)
+        user = _require_user()
+        if not store.persistent():
+            raise AccountsUnavailable()
+        return ("", 204 if checkout_log.from_browser(user["sub"], _json_body()) else 400)
+
     @app.route("/api/billing/pass", methods=["POST", "OPTIONS"])
     def api_billing_pass():
         """Start a one-time Pro pass. The price and the buyer come from here."""
         if request.method == "OPTIONS":
             return ("", 204)
-        from core import paypal, plans, razorpay, subscriptions
+        from core import checkout_log, paypal, plans, razorpay, subscriptions
         user = _require_user()
         body = _json_body()
         plan_id, provider = body.get("plan"), body.get("provider")
         if plan_id not in plans.PASSES or provider not in ("paypal", "razorpay"):
             raise validation.ValidationError("Unknown Pro pass.")
+        record = functools.partial(checkout_log.record, user["sub"], plan=plan_id,
+                                   provider=provider, method=provider)
         if not subscriptions.enabled(provider):
+            record("rejected", error=ValueError("This checkout is temporarily unavailable."))
             return responses.error("This checkout is temporarily unavailable.", status=503,
                                    code="payments_unavailable")
         try:
             subscriptions.close_overdue(user["sub"], body.get("replace_overdue") is True)
             plans.check_pass_purchase(user["sub"])
             if provider == "paypal":
-                return responses.ok(paypal.pass_checkout(user["sub"], plan_id))
+                order = paypal.pass_checkout(user["sub"], plan_id)
+                record("created", reference=order["order_id"])
+                return responses.ok(order)
             offer = plans.PASSES[plan_id]
             order = razorpay.create_order(offer["razorpay"], "pass_" + uuid.uuid4().hex,
                                           {"uid": user["sub"], "plan": plan_id, "site": paypal.site_host()})
+            record("created", reference=order["id"])
             return responses.ok({"order_id": order["id"], "key_id": config.RAZORPAY_KEY_ID,
                                  "amount": offer["razorpay"], "currency": "INR"})
         except ValueError as exc:
+            record("rejected", error=exc)
             raise validation.ValidationError(str(exc)) from exc
         except (paypal.PayPalError, razorpay.RazorpayError) as exc:
+            record("provider_error", error=exc)
             log.error("One-time pass checkout failed: %s", exc)
             return responses.error("The payment provider is unavailable. Nothing was charged. Please try again.",
                                    status=502, code="provider_unavailable")
+        except Exception as exc:
+            record("server_error", error=exc)
+            raise
 
     @app.route("/api/billing/order", methods=["POST", "OPTIONS"])
     def api_billing_order():
@@ -1301,7 +1330,9 @@ def _register_routes(app: Flask) -> None:
             return responses.ok({**result, "account": plans.get_account(user["sub"])})
         except ValueError as exc:
             raise validation.ValidationError(str(exc)) from exc
-        except paypal.PayPalError:
+        except paypal.PayPalError as exc:
+            from core import checkout_log
+            checkout_log.record(user["sub"], "confirm_error", provider="paypal", error=exc, once="confirm")
             return responses.error("Could not confirm PayPal payment. Try again; do not pay twice.",
                                    status=502, code="paypal_unavailable")
 
@@ -1363,7 +1394,7 @@ def _register_routes(app: Flask) -> None:
         from the order's notes, which only this server writes, never from
         anything the browser sent.
         """
-        from core import plans, razorpay
+        from core import checkout_log, plans, razorpay
         if not order_id.startswith("order_") or len(order_id) > 40:
             return False
         order = razorpay.fetch_order(order_id)
@@ -1377,7 +1408,9 @@ def _register_routes(app: Flask) -> None:
             return False
         if int(order.get("amount_paid", 0)) < price[plan_id]:
             return False
-        plans.grant_pass(uid, plan_id, order_id)
+        if plans.grant_pass(uid, plan_id, order_id):
+            checkout_log.record(uid, "approved", plan=plan_id, provider="razorpay", method="razorpay",
+                                reference=order_id, once=order_id, site=notes.get("site"))
         return True
 
     @app.route("/api/billing/verify", methods=["POST", "OPTIONS"])

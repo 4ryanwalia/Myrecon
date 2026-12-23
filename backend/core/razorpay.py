@@ -19,6 +19,7 @@ key secret and webhook secret never leave the server.
 
 import hashlib
 import hmac
+import re
 
 import requests
 
@@ -28,7 +29,8 @@ _API = "https://api.razorpay.com/v1"
 
 
 class RazorpayError(Exception):
-    """Razorpay failed or was unreachable."""
+    """Razorpay failed or was unreachable. `status` and `reason` are for our records."""
+    status = reason = None
 
 
 class RazorpayAuthError(RazorpayError):
@@ -47,15 +49,24 @@ def _call(method: str, path: str, **kwargs) -> dict:
     try:
         resp = requests.request(method, f"{_API}{path}", auth=_auth(), timeout=15, **kwargs)
     except requests.RequestException as exc:
-        raise RazorpayError(f"unreachable: {exc.__class__.__name__}") from None
+        error = RazorpayError(f"unreachable: {exc.__class__.__name__}")
+        error.reason = exc.__class__.__name__
+        raise error from None
     if resp.status_code == 401:
-        raise RazorpayAuthError("authentication failed")
+        error = RazorpayAuthError("authentication failed")
+        error.status = 401
+        raise error
     if resp.status_code >= 400:
         try:
-            detail = resp.json().get("error", {}).get("description", "")
+            body = resp.json().get("error", {})
+            detail, code = body.get("description", ""), body.get("code")
         except ValueError:
-            detail = ""
-        raise RazorpayError(f"HTTP {resp.status_code} {detail}".strip())
+            detail, code = "", None
+        error = RazorpayError(f"HTTP {resp.status_code} {detail}".strip())
+        error.status = resp.status_code
+        if isinstance(code, str) and re.fullmatch(r"[A-Za-z_]{1,64}", code):
+            error.reason = code
+        raise error
     return resp.json()
 
 

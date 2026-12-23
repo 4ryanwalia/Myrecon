@@ -2,7 +2,7 @@
 import logging
 import threading
 import time
-from core import store as storage
+from core import checkout_log, store as storage
 
 MARKER = "web/metadata/no_scan_storage_v1"
 SCAN_PATHS = ("web/history", "web/scans", "web/scan_dispatch", "web/scan_job_data",
@@ -49,6 +49,7 @@ def ensure_started():
         _started = True
     def work():
         global _state
+        checkout_log.prune()
         for attempt in range(3):
             try:
                 run()

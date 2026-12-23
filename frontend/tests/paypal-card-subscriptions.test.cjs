@@ -55,13 +55,21 @@ function mockSDK() {
   };
 }
 
+// Reports are sent without waiting, so allow the request a moment to arrive.
+async function expectOutcomes(state, expected) {
+  for (let i = 0; i < 50 && state.outcomes.length < expected.length; i++) await new Promise(done => setTimeout(done, 20));
+  await new Promise(done => setTimeout(done, 100));
+  assert.deepEqual(state.outcomes, expected);
+}
+
 async function checkout(t, site, { mode = 'card', signedIn = true, country = 'US', plan = 'monthly' } = {}) {
   const page = await browser.newPage({ reducedMotion: 'reduce', timezoneId: 'America/New_York' });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   t.after(async () => { await page.close(); assert.deepEqual(errors, []); });
   page.setDefaultTimeout(10000);
-  const state = { creates: [], reads: 0, subscription: null, scripts: [] };
+  const state = { creates: [], reads: 0, subscription: null, scripts: [], outcomes: [] };
+  if (site === 'MyOSINT') t.after(() => assert.deepEqual(state.outcomes, [], 'MyOSINT asks before measuring checkout'));
   const html = pages[site].replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
     .replace('</body>', '<script src="/assets/js/subscriptions.js"></script></body>');
   await page.addInitScript(({ mode, signedIn }) => {
@@ -78,7 +86,9 @@ async function checkout(t, site, { mode = 'card', signedIn = true, country = 'US
     };
     window.MyReconAnalytics = { subscriptionConversion: (...args) => conversions.push(args) };
     window.Razorpay = function (options) {
-      this.on = () => {};
+      window.razorpayEvents = {};
+      window.razorpayClosed = options.modal.ondismiss;
+      this.on = (name, fn) => { razorpayEvents[name] = fn; };
       this.open = () => { window.razorpayID = options.subscription_id; };
     };
   }, { mode, signedIn });
@@ -113,6 +123,11 @@ async function checkout(t, site, { mode = 'card', signedIn = true, country = 'US
       state.subscription = { id, plan: body.plan, provider: 'paypal', active: false,
         trial_eligible: trial, status: 'approval_pending', approval_url: approval };
       return route.fulfill({ json: { id, provider: 'paypal', trial, url: approval } });
+    }
+    if (pathname === '/api/billing/checkout-outcome') {
+      if (request.headers().authorization !== 'Bearer fixture') return route.fulfill({ status: 401 });
+      state.outcomes.push(request.postDataJSON());
+      return route.fulfill({ status: 204 });
     }
     if (pathname.startsWith('/assets/')) {
       const file = pathname.startsWith('/assets/css/myosint-')
@@ -166,7 +181,7 @@ for (const [site, plan] of [['MyRecon', 'monthly'], ['MyOSINT', 'yearly']]) {
     await card.click();
     await page.waitForFunction(() => window.createdID);
     assert.equal(await page.evaluate(() => window.createdID), id);
-    assert.deepEqual(state.creates, [{ plan, consent: true }]);
+    assert.deepEqual(state.creates, [{ plan, consent: true, method: 'card' }]);
     const reads = state.reads;
     const active = { ...state.subscription, status: 'active', active: true, period: 'trial',
       until: Date.now() + 604800000, trial_eligible: false, scans_left: 3 };
@@ -193,7 +208,7 @@ for (const [site, mode] of [['MyRecon', 'card'], ['MyOSINT', 'card'], ['MyRecon'
     await consent.check();
     await start.filter({ hasText: 'Continue to PayPal' }).click();
     await page.waitForURL(approval);
-    assert.deepEqual(state.creates, [{ plan: 'monthly', consent: true }]);
+    assert.deepEqual(state.creates, [{ plan: 'monthly', consent: true, method: 'paypal' }]);
   });
 }
 
@@ -209,7 +224,7 @@ for (const mode of ['ineligible', 'blocked', 'render-error', 'popup-blocked']) {
     assert.deepEqual(state.creates, []);
     await start.click();
     await page.waitForURL(approval);
-    assert.deepEqual(state.creates, [{ plan: 'monthly', consent: true }]);
+    assert.deepEqual(state.creates, [{ plan: 'monthly', consent: true, method: 'paypal' }]);
   });
 }
 
@@ -219,7 +234,12 @@ test('India keeps Razorpay without requesting the PayPal SDK', async t => {
   await consent.check();
   await start.click();
   await page.waitForFunction(() => window.razorpayID === 'sub_Test123456');
-  assert.deepEqual(state.creates, [{ plan: 'inr_monthly', consent: true }]);
+  assert.deepEqual(state.creates, [{ plan: 'inr_monthly', consent: true, method: 'razorpay' }]);
+  assert.deepEqual(state.outcomes, []);
+  await page.evaluate(() => { razorpayEvents['payment.failed']({ error: { description: 'Card 4111 declined' } }); });
+  await page.locator('#subscriptionStatus').filter({ hasText: 'Authorization failed' }).waitFor();
+  await page.evaluate(() => razorpayClosed());
+  await expectOutcomes(state, [{ plan: 'inr_monthly', method: 'razorpay', outcome: 'failed' }]);
   assert.equal(state.scripts.length, 0);
 });
 
@@ -241,7 +261,7 @@ test('An account that already used a trial must accept the changed price after s
   assert.deepEqual(state.creates, []);
   await card.click();
   await page.waitForFunction(() => window.createdID);
-  assert.deepEqual(state.creates, [{ plan: 'monthly', consent: true }]);
+  assert.deepEqual(state.creates, [{ plan: 'monthly', consent: true, method: 'card' }]);
   assert.equal(state.subscription.trial_eligible, false);
 });
 
@@ -318,5 +338,41 @@ for (const callback of ['onCancel', 'onError']) {
     assert.equal(page.url(), 'https://billing.test/pricing');
     assert.deepEqual(await page.evaluate(() => conversions), []);
     assert.equal(state.creates.length, 1);
+    await expectOutcomes(state, [{ plan: 'monthly', method: 'card', outcome: callback === 'onCancel' ? 'dismissed' : 'error' }]);
   });
 }
+
+test('A blocked card window is reported, and a refusal the server already recorded is not', async t => {
+  const blocked = await checkout(t, 'MyRecon', { mode: 'popup-blocked' });
+  await blocked.consent.check();
+  await blocked.card.click();
+  await expectOutcomes(blocked.state, [{ plan: 'monthly', method: 'card', outcome: 'error' }]);
+
+  const refused = await checkout(t, 'MyRecon');
+  await refused.card.waitFor();
+  await refused.page.route('**/api/billing/subscriptions', route => route.request().method() === 'POST'
+    ? route.fulfill({ status: 502, json: { error: 'The payment provider is unavailable.' } }) : route.fallback());
+  await refused.consent.check();
+  await refused.start.click();
+  await refused.get('#checkoutStatus').filter({ hasText: 'provider is unavailable' }).waitFor();
+  await refused.card.click();
+  await refused.get('#checkoutStatus').filter({ hasText: 'provider is unavailable' }).waitFor();
+  await expectOutcomes(refused.state, []);
+
+  // The connection failing on the way is something only the browser knows.
+  await refused.page.route('**/api/billing/subscriptions', route => route.request().method() === 'POST'
+    ? route.abort() : route.fallback());
+  await refused.start.click();
+  await expectOutcomes(refused.state, [{ plan: 'monthly', method: 'paypal', outcome: 'error' }]);
+});
+
+test('A report that cannot be delivered never reaches the buyer', async t => {
+  const { page, state, consent, card, get } = await checkout(t, 'MyRecon');
+  await page.route('**/api/billing/checkout-outcome', route => route.abort());
+  await consent.check();
+  await card.click();
+  await page.waitForFunction(() => window.createdID);
+  await page.evaluate(() => options.onCancel());
+  await get('#checkoutStatus').filter({ hasText: 'Card checkout closed' }).waitFor();
+  assert.deepEqual(state.outcomes, []);
+});

@@ -71,6 +71,22 @@
     if (!pricingReview) return;
     try { window.MyOsintMeasure?.provider?.(step, key); } catch {}
   }
+  // The server records its own part of a checkout. This adds what only the
+  // browser sees: the payment window closed, failed or could not open.
+  // MyOSINT asks before measuring checkout (measureProvider), so this never
+  // runs there, and the server refuses it from that site too.
+  async function reportOutcome(outcome, plan, method) {
+    const uid = A?.state().user?.uid;
+    if (pricingReview || !uid || !plan) return;
+    try {
+      const headers = await A.authHeaders();
+      if (A.state().user?.uid !== uid) return;
+      await fetch(base + "/api/billing/checkout-outcome", {
+        method: "POST", keepalive: true, headers: { "Content-Type": "application/json", ...headers },
+        body: JSON.stringify({ plan, method, outcome }),
+      });
+    } catch { /* A lost report must never affect a payment. */ }
+  }
 
   async function detectRegion() {
     try {
@@ -145,7 +161,8 @@
           signal: controller.signal,
         });
         const result = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(result.error || "Could not reach checkout. Check subscription status before retrying.");
+        if (!response.ok) throw Object.assign(new Error(result.error || "Could not reach checkout. Check subscription status before retrying."),
+          { status: response.status });
         return result;
       })()]);
     } finally { clearTimeout(timer); }
@@ -442,11 +459,18 @@
         key: order.key_id, order_id: order.order_id, amount: order.amount, currency: order.currency,
         name: "MyRecon Pro", description: `${passLength()}, one-time payment`, theme: { color: "#6d001a" },
         handler: (payment) => confirmPass("/api/billing/verify", payment).catch((e) => sayPass(e.message)),
-        modal: { ondismiss: () => sayPass("Checkout closed. Pro turns on only after a confirmed payment.") },
+        modal: { ondismiss: () => {
+          reportOutcome("dismissed", passId(), "razorpay");
+          sayPass("Checkout closed. Pro turns on only after a confirmed payment.");
+        } },
       });
       $("#passDialog").close(); // release the dialog layer so Razorpay can take focus
       checkout.open();
-    } catch (e) { sayPass(A.friendly(e)); }
+    } catch (e) {
+      // The server has already recorded anything it refused.
+      if (!e.status) reportOutcome("error", passId(), provider());
+      sayPass(A.friendly(e));
+    }
     finally { busy = false; render(); }
   }
 
@@ -455,7 +479,10 @@
     const query = new URLSearchParams(location.search);
     const outcome = query.get("pass"), orderId = query.get("token");
     if (!outcome) return;
-    if (outcome === "cancel") sayPass("Checkout closed. Nothing was charged.");
+    if (outcome === "cancel") {
+      reportOutcome("dismissed", String(readStore(PENDING_PASS_KEY) || "").replace("inr_", ""), "paypal");
+      sayPass("Checkout closed. Nothing was charged.");
+    }
     else if (!/^[A-Z0-9]{10,32}$/.test(orderId || "")) return;
     else if (!A.state().user) return sayPass("Sign in to the same account, then reload this page to confirm your payment.");
     else {
@@ -671,7 +698,10 @@
           if (session.attempt) return finishCard(session, "error");
           // A popup can be blocked before createSubscription is called.
           // A server or terms rejection must stay on the review, however.
-          if (!session.rejected) fallback(session);
+          if (!session.rejected) {
+            reportOutcome("error", session.key, "card");
+            fallback(session);
+          }
         },
       });
       if (!button.isEligible()) return fallback(session);
@@ -690,7 +720,10 @@
     const sameUser = () => A.state().user?.uid === session.uid;
     try {
       if (!sameUser()) return;
-      if (outcome !== "approved") measureProvider(outcome, session.key);
+      if (outcome !== "approved") {
+        measureProvider(outcome, session.key);
+        reportOutcome(outcome, session.key, "card");
+      }
       // Only the authenticated server lookup can confirm the bound contract.
       await refresh();
       if (!sameUser()) return;
@@ -743,7 +776,8 @@
     say(replaceable() && subscription.plan !== key ? "Closing your unfinished Razorpay checkout and preparing this plan…" : "Preparing your subscription approval…");
     const timer = setTimeout(() => say("Still waiting for the payment provider. Please keep this page open. Approval can take up to 30 seconds."), 8000);
     try {
-      const result = await api("", { plan: key, consent: true });
+      const method = session ? "card" : isRazorpay(key) ? "razorpay" : "paypal";
+      const result = await api("", { plan: key, consent: true, method });
       if (A.state().user?.uid !== uid) return;
       if (result?.id) writeStore(PENDING_SUB_KEY, result.id);
       window.MyReconAnalytics?.subscriptionStep?.("provider_handoff", key);
@@ -791,6 +825,7 @@
         modal: { ondismiss: () => {
           if (!providerResponded) {
             measureProvider("dismissed", key);
+            reportOutcome("dismissed", key, "razorpay");
             if (pricingReview) say("Razorpay closed. Check Manage Pro for the latest status before trying again.");
           }
           refresh().catch((e) => say(e.message));
@@ -799,13 +834,19 @@
       checkout.on("payment.failed", () => {
         providerResponded = true;
         measureProvider("failed", key);
+        reportOutcome("failed", key, "razorpay");
         say("Authorization failed. Check subscription status before trying again.");
       });
       // Release the native dialog top layer so Razorpay can receive focus.
       $("#subscriptionDialog")?.close();
       checkout.open();
       measureProvider("opened", key);
-    } catch (e) { measureProvider("error", selected()); say(A.friendly(e)); }
+    } catch (e) {
+      measureProvider("error", selected());
+      // The server has already recorded anything it refused.
+      if (!e.status) reportOutcome("error", key, isRazorpay(key) ? "razorpay" : "paypal");
+      say(A.friendly(e));
+    }
     finally { busy = false; render(); }
   }
 
