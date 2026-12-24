@@ -15,7 +15,11 @@ function normalizeDiscoveryHtml(html) {
   // local `npm run build`, but the daily CI build does not. It is the same
   // image either way, so it must not count as a page change; it was bumping
   // sitemap lastmod and IndexNow for dozens of untouched pages.
-  ).replace(/\s(?:srcset|sizes)="[^"]*"/g, '');
+  ).replace(/\s(?:srcset|sizes)="[^"]*"/g, '')
+  // add-sister-link.js puts this footer link in the deployed pages. MyOSINT's
+  // IndexNow step compares two finished builds, so without this the first
+  // release would submit every page as changed.
+    .replace(/<li><a href="https:\/\/bugsnaps\.in\/free-website-security-check\?[^"]*utm_campaign=footer"[^>]*>[^<]*<\/a><\/li>/g, '');
 }
 
 module.exports = { normalizeDiscoveryHtml };

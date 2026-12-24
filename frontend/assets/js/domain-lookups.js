@@ -117,6 +117,18 @@
     return actions;
   }
 
+  // For people who looked up their own site. The address is fixed: never add
+  // the domain or anything else a visitor typed.
+  function siteCheckNote() {
+    const note = node('p', 'Own a website? ', 'site-check-note');
+    const link = node('a', 'Check its security free');
+    link.href = 'https://bugsnaps.in/free-website-security-check?utm_source=myrecon&utm_medium=referral&utm_campaign=domain_lookup_result';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    note.append(link, ' with BugSnaps, a tool from the maker of MyRecon. No account needed.');
+    return note;
+  }
+
   function renderWhois(domain, record) {
     results.append(resultHeading('Registration record', domain));
     if (record.error) {
@@ -140,7 +152,7 @@
     const summary = [domain, ...definitions.map(([label, value]) => label + ': ' + value)];
     if (record.nameservers?.length) summary.push('Nameservers: ' + record.nameservers.join(', '));
     if (record.statuses?.length) summary.push('Registration statuses: ' + record.statuses.join(', '));
-    results.append(definitionList(definitions), grid, copyAction('Copy summary', summary.join('\n')));
+    results.append(definitionList(definitions), grid, copyAction('Copy summary', summary.join('\n')), siteCheckNote());
     return { state: 'success', message: 'Registration details loaded.' };
   }
 
@@ -221,6 +233,7 @@
       results.append(copyAction('Copy all records', [domain, 'Type\tValue\tTTL (seconds)', ...lines].join('\n')));
     }
     if (mail && (rows.length || mail.spf?.record || mail.dmarc?.record)) results.append(mailRecords(mail));
+    if (rows.length) results.append(siteCheckNote());
     const message = rows.length ? rows.length + (rows.length === 1 ? ' DNS record returned.' : ' DNS records returned.') : 'No DNS records returned.';
     return { state: 'success', message };
   }

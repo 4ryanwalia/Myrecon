@@ -420,13 +420,28 @@
     window.MyReconBreachesCue?.setScanning(false);
   }
 
+  // One line for people who looked up their own site, after everything else in
+  // a finished Domain or DNS result. The address is fixed: never add the domain
+  // or anything else a visitor typed.
+  const SITE_CHECK_URL = "https://bugsnaps.in/free-website-security-check?utm_source=myrecon&utm_medium=referral&utm_campaign=domain_lookup_result";
+  function addSiteCheckNote(renderer, data) {
+    if (renderer !== RENDERERS.domain && renderer !== RENDERERS.dns) return;
+    const records = (data.dns || data).records || {};
+    const found = data.guest_access ? data.guest_access.total_cards > 0
+      : !!data.whois?.found || Object.values(records).some((rows) => rows?.length);
+    if (!found) return;
+    resultsEl().insertAdjacentHTML("beforeend", `<p class="site-check-note">Own a website? <a href="${esc(SITE_CHECK_URL)}" target="_blank" rel="noopener">Check its security free</a> with BugSnaps, a tool from the maker of MyRecon. No account needed.</p>`);
+  }
+
   // A result-view error must still leave a usable response and recovery path.
   function renderSafely(renderer, data) {
     try { data?.guest_access ? renderGuestResults(data) : renderer(data); }
     catch {
       lastExposure = null;
       resultsEl().innerHTML = `<div class="error-box" role="alert">Results arrived, but this view could not be displayed. Download the response or try the search again.<p><button class="btn btn-ghost" data-export="json">Download JSON</button></p></div>`;
+      return;
     }
+    try { addSiteCheckNote(renderer, data); } catch { /* never costs a visitor their result */ }
   }
 
   // The cheapest way in, worded the same wherever it is offered.

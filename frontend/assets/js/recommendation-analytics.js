@@ -37,6 +37,8 @@
   // load answers "did this visitor ever see the offer", not how often.
   const TRIAL_SURFACES = new Set(['gate_standard_limit', 'gate_extended', 'extended_nudge', 'guest_results', 'quick_results', 'scope_link', 'extended_preview', 'pricing_page']);
   const trialViews = new Set();
+  // Where the link to the BugSnaps website check was shown.
+  const SITE_CHECK_PLACES = new Set(['domain_lookup_result', 'footer']);
   const page = new URL(location.href);
   // Never report a request path from a 404, a live search URL or a title
   // that briefly includes a search while the user prints their report.
@@ -236,6 +238,11 @@
         && dest.searchParams.get('id') === 'com.Myrecon.osint') {
       // The floating Play card already sends app_nudge_click.
       if (!link.classList.contains('app-nudge-cta')) send('android_app_click', { destination: 'play' });
+      return;
+    }
+    if (dest.origin === 'https://bugsnaps.in' && dest.pathname === '/free-website-security-check') {
+      const place = dest.searchParams.get('utm_campaign');
+      if (SITE_CHECK_PLACES.has(place)) send('site_check_click', { link_place: place });
       return;
     }
     if (dest.origin !== page.origin) return;

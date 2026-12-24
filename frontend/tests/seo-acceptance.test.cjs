@@ -410,6 +410,11 @@ test('R1: MyRecon brand signals are primary with zero sitewide BugSnaps footer o
     if (/aryan@bugsnaps\.in/i.test(footer)) {
       footerOffenders.push(`${rel}: aryan@bugsnaps.in in footer`);
     }
+    // One nofollow link to the sister site's free check is allowed, nothing more.
+    const sisterLinks = footer.match(/<a\b[^>]*href="https:\/\/(?:www\.)?bugsnaps\.in[^>]*>/gi) || [];
+    if (sisterLinks.length > 1 || sisterLinks.some(link => !link.includes('/free-website-security-check?') || !/\bnofollow\b/.test(link))) {
+      footerOffenders.push(`${rel}: unexpected BugSnaps link in footer`);
+    }
     if (/upcoming-osint-tools-2027\.html/i.test(footer)) {
       footerOffenders.push(`${rel}: noindex upcoming-osint-tools-2027.html in footer`);
     }

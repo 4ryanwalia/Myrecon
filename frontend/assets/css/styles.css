@@ -257,6 +257,11 @@ a.btn-ghost, .btn-ghost { background: var(--surface-2); color: var(--text); }
 .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.85rem; color: var(--text-dim); }
 .switch input { accent-color: var(--accent); width: 16px; height: 16px; }
 .hint { font-size: 0.8rem; color: var(--text-mute); }
+.site-check-note { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; }
+/* Vertical padding on inline text widens the tap area without moving the lines. */
+.site-check-note a { padding-block: 14px; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+/* The sign-in card can be taller than the section holding it; stay clear of it. */
+.guest-locked-results + .site-check-note { margin-top: 72px; padding-top: 0; border-top: 0; }
 
 /* ============================ Results ============================ */
 .results { margin-top: 26px; }
@@ -880,7 +885,7 @@ main :is(p, li, td, address) a:not(:where(.btn, .chip, .pivot, .ex-chip)) {
   body { background: #fff; color: #111; }
   .nav, .footer, .hero, .tool-tabs, .panel, .examples, .results-actions,
   #saved-section, #history-section, #features, #how, #use-cases, #faq,
-  .toasts, .skip-link, .pivot-row, .pivot { display: none !important; }
+  .toasts, .skip-link, .pivot-row, .pivot, .site-check-note { display: none !important; }
   .print-only { display: block !important; }
   .print-header { padding-bottom: 12px; margin-bottom: 18px; border-bottom: 2px solid #111; font-size: 1.15rem; }
   .print-meta { font-size: 0.82rem; color: #555; font-weight: 400; margin-top: 4px; }

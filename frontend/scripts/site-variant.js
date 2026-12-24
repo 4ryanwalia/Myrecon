@@ -238,6 +238,8 @@ function main() {
       }
     }
     text = text.replaceAll('/assets/img/og-image-2026-12.png', '/assets/img/myosint-social-2026-12.png');
+    // Visitors sent to our sister site are counted under the site they came from.
+    text = text.replaceAll('/free-website-security-check?utm_source=myrecon&', '/free-website-security-check?utm_source=myosint&');
     if (text !== before) { fs.writeFileSync(full, text, 'utf8'); stats.files++; }
   }
 

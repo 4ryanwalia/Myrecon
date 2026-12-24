@@ -339,3 +339,21 @@ test('US research and guide clicks use fixed labels with consent', () => {
   assert.doesNotMatch(JSON.stringify(study.events), /private/);
   assert.doesNotMatch(JSON.stringify(guide.events), /private/);
 });
+
+test('website check clicks report only the place, and only with consent', () => {
+  const check = 'https://bugsnaps.in/free-website-security-check?utm_source=myrecon&utm_medium=referral&utm_campaign=';
+  const a = load('https://www.myosintapp.com/whois-lookup.html?q=private');
+  a.click(check + 'footer');
+  assert.equal(a.events.length, 0);
+  a.consent('granted');
+  a.click(check + 'domain_lookup_result');
+  a.click(check + 'footer');
+  a.click(check + 'private.example');
+  a.click('https://bugsnaps.in/');
+  a.click('https://bugsnaps.in.evil.test/free-website-security-check?utm_campaign=footer');
+  a.consent('denied');
+  a.click(check + 'footer');
+  assert.deepEqual(a.events.map(e => [e[1], e[2].link_place]),
+    [['site_check_click', 'domain_lookup_result'], ['site_check_click', 'footer']]);
+  assert.doesNotMatch(JSON.stringify(a.events), /private|bugsnaps|evil/);
+});

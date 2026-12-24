@@ -132,7 +132,9 @@
     group.append(node('h3', 'Save, share or export'),
       node('p', 'Search links include your input. Copies and downloads may contain personal details. Review before sharing.', 'ms-share-note'),
       actions);
-    root.append(group);
+    // The link to our sister site stays last, below the report's own actions.
+    const sister = root.querySelector(':scope > .site-check-note');
+    if (sister) sister.before(group); else root.append(group);
     const jump = node('button', 'Report actions ↓', 'ms-action-jump');
     jump.type = 'button';
     jump.addEventListener('click', () => {
