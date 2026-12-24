@@ -1,9 +1,90 @@
 {
-  "generated": "2026-12-23T07:19:43.978Z",
+  "generated": "2026-12-24T07:29:17.148Z",
   "source": "Have I Been Pwned",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
-  "total_accounts": 6350802780,
+  "total_accounts": 6355373983,
   "breaches": [
+    {
+      "name": "StanleyBlackAndDecker",
+      "title": "Stanley Black & Decker",
+      "slug": "stanleyblackanddecker",
+      "url": "https://www.myrecon.xyz/breaches/stanleyblackanddecker.html",
+      "domain": "stanleyblackanddecker.com",
+      "breach_date": "2026-12-17",
+      "added_date": "2026-12-23T18:38:13Z",
+      "accounts": 4571203,
+      "data_classes": [
+        "Email addresses",
+        "Names",
+        "Phone numbers",
+        "Physical addresses",
+        "Support tickets",
+        "Warranty claims"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/StanleyBlackAndDecker.png",
+      "severity": 64,
+      "band": "Severe",
+      "data_provider": null,
+      "summary": "In December 2026, the Redwire extortion group claimed to have breached tool manufacturer Stanley Black & Decker, the parent company of brands including DeWalt, Craftsman and Black+Decker. Redwire subsequently published over 7M support tickets and 9M customer records allegedly sourced from the company's global Zendesk support platform. The data contained 4.6M unique email addresses along with…",
+      "story": {
+        "background": [
+          "In December 2026, the Redwire extortion group claimed to have breached tool manufacturer Stanley Black & Decker , the parent company of brands including DeWalt, Craftsman and Black+Decker. Redwire subsequently published over 7M support tickets and 9M customer records allegedly sourced from the company's global Zendesk support platform. The data contained 4.6M unique email addresses along with names, phone numbers and physical addresses.",
+          "The support tickets also contained product, purchase and warranty information. Victims later reported receiving emails purporting to be from Redwire containing an \"SBD Data Breach Notice\" and a link to the leaked data which which were allegedly sent with \"United Healthcare Group\" email headers."
+        ],
+        "how": [
+          "The published account does not explain the exact way the data was obtained."
+        ],
+        "motive": [
+          "In December 2026, the Redwire extortion group claimed to have breached tool manufacturer Stanley Black & Decker , the parent company of brands including DeWalt, Craftsman and Black+Decker."
+        ],
+        "outcome": [
+          "Have I Been Pwned lists 4,571,203 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Email addresses, Names, Phone numbers, Physical addresses, Support tickets, Warranty claims."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "StanleyBlackAndDecker",
+          "breach_date": "2026-12-17"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Physical addresses",
+          "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
+        },
+        {
+          "name": "Phone numbers",
+          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+        },
+        {
+          "name": "Names",
+          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        },
+        {
+          "name": "Support tickets",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Warranty claims",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        }
+      ],
+      "actions": [
+        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+        "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": "The address count is about 17% of the population of Australia."
+    },
     {
       "name": "Fnatic",
       "title": "Fnatic",
@@ -5448,14 +5529,8 @@
           "The reported exposed data includes Browser user agent details, Email addresses, IP addresses, Survey results."
         ],
         "editorial": [
-          "In May 2022, online survey and research platform QuestionPro became the center of a major data breach and extortion dispute after more than 100 GB of data allegedly extracted from its systems surfaced online. On August 5, 2022, Have I Been Pwned (HIBP) indexed 22,229,637 unique email addresses with an incident date of May 21, 2022.",
-          "Exposed data classes included email addresses, IP addresses, browser user-agent details, and actual survey responses, turning ostensibly confidential academic, corporate, and consumer feedback into linkable records.",
-          "HIBP noted that some email addresses appeared to be platform-generated placeholders, and initially flagged the breach as unverified because QuestionPro declined to confirm a compromise; HIBP later removed the unverified flag after affected subscribers verified their own authentic records in the dump. Technical transparency from the vendor was minimal.",
-          "QuestionPro never published a post-mortem explaining how more than 100 GB of data left its environment, and institutions such as Queen's University in Canada informed affected campus members in August 2022 that QuestionPro had shared no details regarding root cause.",
-          "According to BleepingComputer, notorious threat actor pompompurin claimed to have discovered an unsecured QuestionPro database exposed online and downloaded the data on May 21, 2022, asserting they reported the exposure two days later. When pompompurin provided a copy to HIBP creator Troy Hunt, Hunt confirmed the presence of hundreds of thousands of @questionpro.com addresses alongside real respondent data. The incident involved two distinct threat-actor motivations.",
-          "While pompompurin stated they did not demand payment from QuestionPro, BleepingComputer reported in August 2022 that a second, unnamed actor obtained the archive and attempted to extort QuestionPro for bitcoin in exchange for suppressing public release. QuestionPro confirmed the extortion attempt to BleepingComputer and N2K CyberWire, stated it refused to pay, and said it contacted law enforcement.",
-          "University customers acted proactively despite QuestionPro's reluctance to confirm the breach. On August 13, 2022, Queen's University expired campus passwords for accounts appearing in the dump that had not been changed since May, and the University of Maryland, Baltimore County (UMBC) notified roughly 150 users on August 17 after matching accounts via HIBP.",
-          "Have I Been Pwned catalogs the breach under CC BY 4.0 attribution (https://haveibeenpwned.com/Breach/QuestionPro). Although passwords were not included in the HIBP data classes, security teams advised respondents to follow institutional password resets, ignore \"survey reward\" gift-card phishing lures, and recognize that IP addresses and browser user agents paired with candid survey responses can weaken promised respondent anonymity."
+          "The label \"unverified\" did its job here. The company would neither confirm nor deny the breach, so HIBP said openly that it was not sure, and dropped the label only when people in the file recognised their own details. That is a better standard than believing a hacker, or believing a company's silence.",
+          "The people with the least say were the ones who answered the surveys. They rarely choose the survey company, and often never learn its name. Anyone who promises anonymous answers should think about what the software records next to them."
         ]
       },
       "check_targets": [
