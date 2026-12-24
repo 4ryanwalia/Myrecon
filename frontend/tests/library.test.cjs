@@ -201,7 +201,7 @@ test('the MyOSINT edition renders distinct HTML, matching schema and standalone 
 test('retired guide addresses lead MyOSINT visitors straight to a live page', () => {
   const { redirects } = require('../vercel.json');
   const own = redirects.filter(r=>r.has?.length===1 && r.has[0].value==='(?:www\\.)?myosintapp\\.com');
-  assert.equal(own.length,24);
+  assert.equal(own.length,25);
   const published = new Set(require('../scripts/site-variants/myosint/published-pages.json'));
   for (const {source,destination} of own) {
     assert.ok(!own.some(r=>new RegExp('^'+r.source+'$').test(destination)),source);
