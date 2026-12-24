@@ -27,7 +27,7 @@ test('the Facebook case keeps its check anchor and analytics consent without ask
 });
 
 test('published incidents offer a single follow link and retain every working check or sensitive notice', () => {
-  for (const page of pages.filter(p => p.startsWith('/breaches/') && !p.endsWith('/index.html'))) {
+  for (const page of pages.filter(p => p.startsWith('/breaches/') && p.endsWith('.html'))) {
     const original = source(page);
     const html = breachEntry(original, page);
     const doc = createDocument(html);
