@@ -75,6 +75,7 @@ function overview() {
     <h2>Why a second measure changes the story</h2>
     <p>Look at ${link(stateUrl('Texas'),'Texas')}. IC3 recorded 1,078 real estate complaints in 2024 and 1,084 in 2025. An editor looking only at the six extra complaints might describe a quiet year. The loss column went from $11,920,253 to $26,668,041. Both measures rose, so even this striking difference in scale falls outside our opposite-direction tally.</p>
     <p>Now look at ${link(stateUrl('California'),'California')}. Identity theft complaints rose from ${num(data.California[2024]['Identity Theft'][0])} to 4,805 while reported losses fell from $33,959,038 to $30,520,530. This row counts once. We cannot tell from those two columns whether the mix of complaints changed.</p>
+    <p>These are totals, so a large state will usually report more than a small one. To work out a rate per resident you also need population figures, and ${link('/field/check-census-estimate-comparisons.html','Census estimates need care when you compare them')}.</p>
     <h2 id="methods">How to reproduce the comparison</h2>
     <ol>
       <li>Use the victim count and victim loss tables in the 2024 and 2025 IC3 reports for each state and DC. Exclude subject tables, descriptors and territories. Follow the two links in each row to audit the original values.</li>
@@ -82,7 +83,7 @@ function overview() {
       <li>The CSV uses <code>c0</code> and <code>c</code> for 2024 and 2025 complaints, and <code>l0</code> and <code>l</code> for reported dollars. In a spreadsheet, enter <code>=(D2-C2)*(F2-E2)&lt;0</code> in row 2. Fill down to row 613 and count the TRUE results. A tie on either measure fails the test.</li>
       <li>Each pair has equal weight. For percentage change we divide the difference by the prior value and show one decimal. A zero baseline has no percentage change estimate. Loss per report is rounded to the nearest dollar. The dollar amounts are nominal.</li>
     </ol>
-    <p>Run the linked Python extractor to rebuild the source tables. Compare the resulting JSON by state, year and label with this snapshot. IC3 may revise reports. The 102 state reports reflect information reported to the FBI, with incomplete geographic coverage, possible duplicates and changes in classification. The comparisons here describe reporting patterns and cannot establish causes, prevalence or unique victim counts.</p>
+    <p>Run the linked Python extractor to rebuild the source tables. Compare the resulting JSON by state, year and label with this snapshot. IC3 may revise reports, so follow our guide to ${link('/field/cite-changing-dashboard-data.html','citing figures that can change')} if you quote them. The 102 state reports reflect information reported to the FBI, with incomplete geographic coverage, possible duplicates and changes in classification. The comparisons here describe reporting patterns and cannot establish causes, prevalence or unique victim counts.</p>
     <p>For a practical example of checking the calculation, see ${link('/field/fact-check-percent-increase.html','percentage change versus percentage points')}. For help with a message you received, see ${link(groupUrl('fraud'),'US scam verification guides')}.</p>
     ${citation(title,atlas)}`;
   return {

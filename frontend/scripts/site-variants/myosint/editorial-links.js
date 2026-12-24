@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { improveLanding } = require('./landing-pages');
+const { addInlineLinks } = require('./inline-links');
 const fragment = name => fs.readFileSync(path.join(__dirname, name + '.html'), 'utf8');
 const tutorial = '/guides/verify-osint-account-matches';
 const interactive = new Set(['/blog/find-forgotten-accounts-you-own.html', '/blog/what-to-do-after-data-breach.html']);
@@ -91,11 +92,12 @@ const fieldLinks = {
   '/blog/remove-old-personal-info-from-search.html': 'In California, <a href="/field/california-drop-request-status.html">check what your DROP request status means</a>. For a Street View image, <a href="/field/blur-your-home-google-street-view.html">review home blurring before you request it</a>.',
   '/blog/what-to-do-after-data-breach.html': 'If a message claims your data was used, <a href="/field/fraud.html">check the message independently</a>. For research, <a href="/research/personal-data-breach-by-state.html">compare personal data breach reports by state</a>.',
   '/deep-search.html': 'Reviewing an AI answer? <a href="/field/score-ai-answer-citation-coverage.html">Measure how many claims its citations support</a> or <a href="/field/reproduce-ai-deep-research-report.html">compare two runs of the same prompt</a>.',
-  '/guides/verify-osint-account-matches.html': 'For research claims, <a href="/field/verify-ai-research-citations.html">check whether a citation is real</a> and <a href="/field/spot-circular-reporting-ai-search.html">test whether multiple sources repeat one story</a>.',
+  '/guides/verify-osint-account-matches.html': 'For research claims, <a href="/field/verify-ai-research-citations.html">check whether a citation is real</a> and <a href="/field/spot-circular-reporting-ai-search.html">test whether multiple sources repeat one story</a>. If the source is a paper, <a href="/field/check-article-retraction-or-correction.html">look for a correction or retraction</a>.',
   '/guides/how-to-spot-phishing.html': 'Check an <a href="/field/unpaid-toll-text.html">unpaid toll text</a>, a <a href="/field/usps-address-text.html">USPS address message</a> or a <a href="/field/bank-fraud-alert-call.html">bank fraud alert</a> through an independent channel.',
 };
 
 function addEditorialLinks(html, file) {
+  html = addInlineLinks(html, file);
   if (fieldLinks[file]) {
     const anchor = file.endsWith('/index.html') || file === '/directory.html' ? /<\/h1>/ : /<\/h2>/;
     html = html.replace(anchor, tag => tag + '<p>' + fieldLinks[file] + '</p>');

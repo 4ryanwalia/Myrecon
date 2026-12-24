@@ -227,3 +227,45 @@ test('the case files list and the field guide address resolve on MyOSINT', () =>
   assert.equal(onMyosint('/breaches/case-files/').length, 0);
   for (const source of ['/field', '/field/']) assert.equal(onMyosint(source)[0].destination, '/guides/#field-guides');
 });
+
+test('guides that few articles point to keep their links from related articles', () => {
+  const { inlineLinks, addInlineLinks } = require('../scripts/site-variants/myosint/inline-links');
+  const { addEditorialLinks } = require('../scripts/site-variants/myosint/editorial-links');
+  const { atlas, searchable, groups, articleUrl } = require('../scripts/site-variants/myosint/library/shared');
+  const root = path.join(__dirname, '..');
+  const published = new Set([...require('../scripts/site-variants/myosint/published-pages.json'), atlas,
+    ...Object.values(groups).flat().map(articleUrl).filter(searchable)]);
+  const sources = {};
+  for (const [file, entries] of Object.entries(inlineLinks)) {
+    // The published list covers the sections. Pages at the top level are always kept.
+    if (file.split('/').length > 2) assert.ok(published.has(file) || published.has(file.replace(/\.html$/, '')), file);
+    // Blog pages are rebuilt from content/blog on every deploy, so read the current text there.
+    const html = file.startsWith('/blog/')
+      ? '<main>' + fs.readFileSync(path.join(root, 'content', file), 'utf8').replace(/^\s*<!--[\s\S]*?-->/, '') + '</main>'
+      : fs.readFileSync(path.join(root, file), 'utf8');
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const page = addEditorialLinks(html, file);
+    assert.ok(entries.length <= 2, file);
+    for (const { at, add } of entries) {
+      assert.equal(main.split(at).length, 2, file + ': "' + at + '" must appear once. Update inline-links.js if the paragraph changed.');
+      assert.equal(page.split(add).length, 2, file + ': ' + add);
+      assert.match(page.slice(page.indexOf(add) + add.length), /^<\/(?:p|li)>/, file + ': ' + at);
+      assert.ok(!add.includes('\u2014'), add);
+      const targets = [...add.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+      assert.equal(targets.length, 1, add);
+      assert.ok(published.has(targets[0]), targets[0]);
+      assert.ok(!main.includes('href="' + targets[0] + '"'), file + ' already links to ' + targets[0]);
+      (sources[targets[0]] ||= new Set()).add(file);
+    }
+  }
+  for (const guide of ['/blog/how-to-find-hidden-social-media-profiles.html', '/field/boss-gift-card-request.html',
+    '/field/marketplace-payment-screenshot.html', '/field/remote-job-equipment-check.html', '/field/verify-quote-from-ai-search.html',
+    '/field/credit-card-opened-in-my-name.html', atlas, '/find/instagram-account', '/guides/build-a-breach-monitor.html',
+    '/guides/passkeys-explained.html']) assert.ok(sources[guide]?.size >= 2, guide);
+  // Changed copy skips the link without stopping the build.
+  const warn = console.warn;
+  try {
+    console.warn = () => {};
+    assert.equal(addInlineLinks('<main><p>New copy.</p></main>', '/developers.html'), '<main><p>New copy.</p></main>');
+  } finally { console.warn = warn; }
+});
