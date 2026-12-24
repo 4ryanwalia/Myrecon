@@ -41,7 +41,7 @@ const inlineLinks = {
   ],
   '/guides/public-profile-evidence-logging.html': [
     { at: 'Outside court, the same standard applies informally.',
-      add: 'It holds for everyday claims as well: <a href="/field/marketplace-payment-screenshot.html">a screenshot of a payment</a> does not show that the money reached you.' },
+      add: 'The same caution applies to everyday claims: <a href="/field/marketplace-payment-screenshot.html">a screenshot of a payment</a> does not show that the money reached you.' },
     { at: 'If the URL later redirects, create E-004',
       add: 'For a live chart, log its filters and release date as well, so you can <a href="/field/cite-changing-dashboard-data.html">cite a dashboard whose numbers change</a>.' },
   ],
@@ -51,7 +51,7 @@ const inlineLinks = {
   ],
   '/blog/osint-tools-for-journalists.html': [
     { at: 'When a breaking claim surfaces online',
-      add: 'A claim built on population figures needs a different check: <a href="/field/check-census-estimate-comparisons.html">compare the Census estimates and their margins of error</a>.' },
+      add: 'A claim built on Census survey figures needs a different check: <a href="/field/check-census-estimate-comparisons.html">compare the estimates and their margins of error</a>.' },
     { at: 'Optical Character Recognition (OCR) on screenshots',
       add: 'When the screenshot is a quotation, <a href="/field/verify-quote-from-ai-search.html">trace the words to a recording or transcript</a> before you publish them.' },
   ],
@@ -65,7 +65,7 @@ const inlineLinks = {
   ],
   '/blog/instagram-username-search.html': [
     { at: 'The absence of results in a',
-      add: 'To check one handle directly, use the <a href="/find/instagram-account">Instagram username lookup</a>.' },
+      add: 'To see what a signed-out visitor gets for one handle, follow the steps in our <a href="/find/instagram-account">Instagram username lookup</a>.' },
   ],
   '/blog/instagram-osint-public-profile-guide.html': [
     { at: 'Open your profile in a logged-out browser window',

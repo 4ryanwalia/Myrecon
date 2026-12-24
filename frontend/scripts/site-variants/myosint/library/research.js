@@ -75,7 +75,7 @@ function overview() {
     <h2>Why a second measure changes the story</h2>
     <p>Look at ${link(stateUrl('Texas'),'Texas')}. IC3 recorded 1,078 real estate complaints in 2024 and 1,084 in 2025. An editor looking only at the six extra complaints might describe a quiet year. The loss column went from $11,920,253 to $26,668,041. Both measures rose, so even this striking difference in scale falls outside our opposite-direction tally.</p>
     <p>Now look at ${link(stateUrl('California'),'California')}. Identity theft complaints rose from ${num(data.California[2024]['Identity Theft'][0])} to 4,805 while reported losses fell from $33,959,038 to $30,520,530. This row counts once. We cannot tell from those two columns whether the mix of complaints changed.</p>
-    <p>These are totals, so a large state will usually report more than a small one. To work out a rate per resident you also need population figures, and ${link('/field/check-census-estimate-comparisons.html','Census estimates need care when you compare them')}.</p>
+    <p>These are totals, so a large state will usually report more than a small one. If you set them against American Community Survey figures, such as household internet access, ${link('/field/check-census-estimate-comparisons.html','check the years covered and the margins of error')} first.</p>
     <h2 id="methods">How to reproduce the comparison</h2>
     <ol>
       <li>Use the victim count and victim loss tables in the 2024 and 2025 IC3 reports for each state and DC. Exclude subject tables, descriptors and territories. Follow the two links in each row to audit the original values.</li>
