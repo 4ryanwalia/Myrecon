@@ -1,6 +1,6 @@
 // The field guides are added after the guide index and the directory have been
 // built, so both pages get their entries here. Only searchable pages are passed in.
-const { origin, esc, link, groupUrl, articleUrl, groups, labels } = require('./shared');
+const { origin, esc, groupUrl, articleUrl, groups, labels } = require('./shared');
 
 function insert(html, marker, addition, page) {
   if (html.split(marker).length !== 2) throw new Error(page + ' no longer matches the field guide listing');
@@ -37,7 +37,7 @@ function listOnGuides(html, pages) {
     `      <a href="${esc(p.path)}"><strong>${esc(p.title)}</strong><br><span>${esc(p.description)}</span></a>`).join('\n');
   const markup = `<h2 id="field-guides">Step-by-step field guides</h2>
 <p>Short answers to one question each, with the official source to check.</p>
-${sections.map(({ key, items }) => `<h3>${link(groupUrl(key), labels[key])}</h3>
+${sections.map(({ key, items }) => `<h3 style="margin:28px 0 12px"><a href="${groupUrl(key)}">${esc(labels[key])} <span aria-hidden="true">→</span></a></h3>
 <div class="seo-link-grid">
 ${cards(items)}
 </div>`).join('\n')}
