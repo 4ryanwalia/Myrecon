@@ -12,6 +12,7 @@ const { researchPages, dataFiles, dataset } = require('./research');
 const { fieldPages } = require('./field');
 const { sample, inventory, review, study } = require('./outbound');
 const { records, enrichStudy, citationLinks, updateCatalog } = require('./catalog');
+const { listOnGuides, listInDirectory } = require('./listings');
 
 const logo = '/assets/img/brand-logo-192.png';
 const cover = origin + '/assets/img/myosint-social-2026-12.png';
@@ -197,6 +198,8 @@ function publish(root) {
   }
 
   const listed = pages.filter(p=>searchable(p.path));
+  write('/guides/index.html',listOnGuides(read('/guides/index.html'),listed));
+  write('/directory.html',listInDirectory(read('/directory.html'),listed));
   const sections = {
     'sitemap-field.xml':listed.filter(p=>p.path.startsWith('/field/')),
     'sitemap-us-research.xml':listed.filter(p=>p.path.startsWith('/research/')),

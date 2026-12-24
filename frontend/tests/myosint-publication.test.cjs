@@ -193,3 +193,37 @@ test('privacy pages keep working inputs and send readers to the relevant next st
   assert.match(nav.next, /check-email-data-breach/);
   assert.match(articleNavigation({ category: 'Research' }, []).next, /href="\/research\//);
 });
+
+test('removed pages leave no dead pointer text and no entry in structured data', () => {
+  const { pruneHtmlLinks, pruneStructuredData } = require('../scripts/site-variant');
+  const site = 'https://www.myrecon.xyz';
+  const gone = href => /\/removed(?:-\d)?(?:$|[#?])/.test(href || '');
+  const stats = { links: 0 };
+  assert.equal(pruneHtmlLinks('<p>Before</p>\n<p class="x"><a href="/removed" style="c">Read next: more →</a></p>\n<p>See <a href="/removed">this</a> too.</p>', gone, stats),
+    '<p>Before</p>\n<p>See this too.</p>');
+  assert.match(pruneHtmlLinks('<p><a href="/kept">Read next →</a></p>', gone, stats), /href="\/kept"/);
+
+  const script = data => '<script type="application/ld+json">' + JSON.stringify(data) + '</script>';
+  const read = html => JSON.parse(html.match(/<script[^>]*>([\s\S]*)<\/script>/)[1]);
+  const list = { '@type': 'ItemList', numberOfItems: 3, itemListElement: ['/a', '/removed', '/b']
+    .map((path, i) => ({ '@type': 'ListItem', position: i + 1, name: path, url: site + path })) };
+  const hub = read(pruneStructuredData(script({ '@type': 'CollectionPage', mainEntity: list }), '/guides/index.html', gone, stats)).mainEntity;
+  assert.deepEqual(hub.itemListElement.map(e => [e.position, e.name]), [[1, '/a'], [2, '/b']]);
+  assert.equal(hub.numberOfItems, 2);
+  const graph = read(pruneStructuredData(script({ '@graph': [{ '@type': 'CollectionPage', hasPart: [{ url: site + '/removed' }, { url: site + '/a' }] }] }), '/directory.html', gone, stats));
+  assert.deepEqual(graph['@graph'][0].hasPart, [{ url: site + '/a' }]);
+  // A comparison lists tools, so the tool stays named after its page goes.
+  const tools = read(pruneStructuredData(script(list), '/upcoming-osint-tools-2027.html', gone, stats)).itemListElement;
+  assert.deepEqual(tools[1], { '@type': 'ListItem', position: 2, name: '/removed' });
+  const kept = script({ '@type': 'ItemList', itemListElement: [{ url: site + '/a' }] });
+  assert.equal(pruneStructuredData(kept, '/vs/index.html', gone, stats), kept);
+});
+
+test('the case files list and the field guide address resolve on MyOSINT', () => {
+  const { redirects } = require('../vercel.json');
+  const pages = require('../scripts/site-variants/myosint/published-pages.json');
+  assert.ok(pages.includes('/breaches/case-files/'));
+  const onMyosint = source => redirects.filter(r => r.source === source && r.has?.[0].value.includes('myosintapp'));
+  assert.equal(onMyosint('/breaches/case-files/').length, 0);
+  for (const source of ['/field', '/field/']) assert.equal(onMyosint(source)[0].destination, '/guides/#field-guides');
+});

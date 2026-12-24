@@ -146,7 +146,8 @@ function main() {
       // Secret inputs deliberately reject tool hashes. Point to the actual tab.
       text = text.replaceAll('href="/#tool=password"', 'href="/#tab-password"');
       text = pruneHtmlLinks(text, isRemovedUrl, stats);
-      if (f === '/blog/index.html') text = pruneBlogIndex(text, isRemovedUrl);
+      text = pruneStructuredData(text, f, isRemovedUrl, stats);
+      if (f === '/blog/index.html') text = pruneBlogIndex(text);
       // Reserve the above-the-fold form while the custom element upgrades.
       if (text.includes('<username-search-input ')) {
         text = text.replace('</head>', '<style>username-search-input:not(:defined){display:block;min-height:11rem}' +
@@ -448,6 +449,12 @@ function pruneHtmlLinks(html, isRemovedUrl, stats) {
     stats.links++;
     return '';
   });
+  // A paragraph that is only the link ("Read next: ... →"). Unwrapping it would leave a pointer to nowhere.
+  html = html.replace(new RegExp(String.raw`[ \t]*<p\b[^>]*>\s*` + A + String.raw`\s*<\/p>[ \t]*\n?`, 'g'), (m, q, href) => {
+    if (!isRemovedUrl(href)) return m;
+    stats.links++;
+    return '';
+  });
   // Card-style links (block content inside, or a title with a description),
   // removed with the anchor; inline links unwrapped.
   html = html.replace(new RegExp(A, 'g'), (m, q, href, inner) => {
@@ -473,15 +480,39 @@ function pruneXml(xml, isRemovedUrl) {
   return xml;
 }
 
-function pruneBlogIndex(html, isRemovedUrl) {
-  html = html.replace(/(<script type="application\/ld\+json">)(\{"@context":"https:\/\/schema\.org","@type":"ItemList",[^\n]+)(<\/script>)/g,
-    (match, open, data, close) => {
-      const list = JSON.parse(data);
-      list.itemListElement = list.itemListElement
-        .filter(item => !isRemovedUrl(item.url))
-        .map((item, index) => ({ ...item, position: index + 1 }));
-      return open + JSON.stringify(list).replace(/</g, '\\u003c') + close;
-    });
+/** Drop removed pages from the page lists search engines read (ItemList, hasPart), at any depth. */
+function pruneStructuredData(html, file, isRemovedUrl, stats) {
+  // Section hubs and the directory list our own pages. Lists elsewhere name
+  // things (tools in a comparison), so an entry stays and only loses its URL.
+  const listsPages = file.endsWith('/index.html') || file === '/directory.html';
+  return html.replace(/(<script\b[^>]*\btype="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (full, open, json, close) => {
+    const data = JSON.parse(json);
+    const before = stats.links;
+    const gone = entry => isRemovedUrl(typeof entry === 'string' ? entry : entry?.url) && Boolean(++stats.links);
+    const clean = node => {
+      if (Array.isArray(node)) return node.forEach(clean);
+      if (!node || typeof node !== 'object') return;
+      if (Array.isArray(node.hasPart)) node.hasPart = node.hasPart.filter(entry => !gone(entry));
+      if (node['@type'] === 'ItemList' && Array.isArray(node.itemListElement)) {
+        const removed = stats.links;
+        if (listsPages) {
+          node.itemListElement = node.itemListElement.filter(entry => !gone(entry));
+          if (stats.links > removed) {
+            node.itemListElement.forEach((entry, i) => { entry.position = i + 1; });
+            if ('numberOfItems' in node) node.numberOfItems = node.itemListElement.length;
+          }
+        } else {
+          for (const entry of node.itemListElement) if (gone(entry)) delete entry.url;
+        }
+      }
+      Object.values(node).forEach(clean);
+    };
+    clean(data);
+    return stats.links === before ? full : open + JSON.stringify(data).replaceAll('<', '\\u003c') + close;
+  });
+}
+
+function pruneBlogIndex(html) {
   const emptyTopics = new Set();
   html = html.replace(/<section class="blog-category" aria-labelledby="([^"]+)"><h2[^>]*>[^<]*<\/h2><div class="guide-grid">\s*<\/div><\/section>/g, (match, id) => {
     emptyTopics.add(id);
@@ -513,4 +544,6 @@ function swapBrand(text, v) {
     .replace(new RegExp(`${v.brand} OSINT: home`, 'g'), `${v.brand}: home`);
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { pruneHtmlLinks, pruneStructuredData };

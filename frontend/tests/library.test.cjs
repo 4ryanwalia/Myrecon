@@ -210,3 +210,22 @@ test('retired guide addresses lead MyOSINT visitors straight to a live page', ()
     assert.ok(!redirects.some(r=>!r.has && r.source===destination),destination);
   }
 });
+
+test('the guide index and directory list every searchable field guide once', () => {
+  const { listOnGuides, listInDirectory } = require(library+'listings');
+  const read = file => require('node:fs').readFileSync(require.resolve('../'+file),'utf8');
+  const listed = pages.filter(p=>searchable(p.path));
+  const guides = listed.filter(p=>p.path.startsWith('/field/'));
+  for (const [file,list,expected] of [['guides/index.html',listOnGuides,guides],['directory.html',listInDirectory,listed]]) {
+    const html = list(read(file),listed);
+    assert.equal(list(html,listed),html,file);
+    const doc = createDocument(html);
+    const hrefs = Array.from(doc.querySelectorAll('main a')).map(a=>a.getAttribute('href'));
+    const schema = Array.from(doc.querySelectorAll('script[type="application/ld+json"]')).map(s=>s.textContent).join('');
+    for (const p of expected) {
+      assert.equal(hrefs.filter(href=>href===p.path).length,1,file+' '+p.path);
+      if (!Object.keys(groups).some(key=>p.path==='/field/'+key+'.html')) assert.equal(schema.split(origin+p.path+'"').length,2,file+' '+p.path);
+    }
+    assert.ok(!hrefs.some(href=>unlisted.has(href)));
+  }
+});
