@@ -1208,10 +1208,11 @@ def _register_routes(app: Flask) -> None:
 
     @app.route("/api/me")
     def api_me():
-        from core import plans, store
+        from core import plans, signin_log, store
         user = _require_user()
         if not store.persistent():
             raise AccountsUnavailable()
+        signin_log.record(user)
         return responses.ok({"account": plans.get_account(
             user["sub"], user.get("email", ""), user.get("name", ""))})
 

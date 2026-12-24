@@ -4,7 +4,7 @@ const tag = /<script\s+async\s+src="https:\/\/www\.googletagmanager\.com\/gtag\/
 const settings = `<details class="ms-measure" hidden>
   <summary>Tool analytics settings</summary>
   <label><input type="checkbox" id="ms-measure-choice" autocomplete="off" aria-describedby="ms-measure-help"> Allow Google Analytics and MyOSINT checkout measurement</label>
-  <p id="ms-measure-help">Optional cookies help measure tool use and sign-ups. For signed-in users, MyOSINT also links trial button views, clicks and checkout steps to the account. We report plan conversions to Google Ads with ad storage denied. Search text, findings and payment credentials are excluded. Opening a checkout always creates a basic payment record, as our <a href="/privacy.html">privacy policy</a> explains. This choice stays in this browser. <a href="/cookies.html#consent">Cookie policy</a></p>
+  <p id="ms-measure-help">Optional cookies help measure tool use and sign-ups. For signed-in users, MyOSINT also links trial button views, clicks and checkout steps to the account. We report plan conversions to Google Ads with ad storage denied. Search text, findings and payment credentials are excluded. Signing in or opening a checkout always creates a basic record, as our <a href="/privacy.html">privacy policy</a> explains. This choice stays in this browser. <a href="/cookies.html#consent">Cookie policy</a></p>
   <p role="status"></p>
 </details>`;
 const style = `<style>

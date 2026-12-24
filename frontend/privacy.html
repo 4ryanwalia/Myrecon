@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
   <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
   <link rel="stylesheet" href="/assets/css/android-promo.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy: Guest Scans and Optional Accounts","description":"How MyRecon processes searches without server scan storage, with minimal subscription, referral and usage metadata.","url":"https://www.myrecon.xyz/privacy.html","dateModified":"2026-12-23","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"publisher":{"@id":"https://www.myrecon.xyz/#organization"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Privacy policy","item":"https://www.myrecon.xyz/privacy.html"}]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy: Guest Scans and Optional Accounts","description":"How MyRecon processes searches without server scan storage, with minimal subscription, referral and usage metadata.","url":"https://www.myrecon.xyz/privacy.html","dateModified":"2026-12-24","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"publisher":{"@id":"https://www.myrecon.xyz/#organization"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Privacy policy","item":"https://www.myrecon.xyz/privacy.html"}]}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -78,7 +78,7 @@
   <!-- app-promo-layout:start --><div class="promo-layout"><main class="container legal" id="main">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Privacy policy</span></nav>
     <h1>Privacy Policy</h1>
-    <p class="legal-meta">Last updated: <time datetime="2026-12-23">23 December 2026</time> · Applies to myrecon.xyz and the MyRecon Android app</p>
+    <p class="legal-meta">Last updated: <time datetime="2026-12-24">24 December 2026</time> · Applies to myrecon.xyz and the MyRecon Android app</p>
 
     <div class="legal-summary">
       <h2 id="the-short-version">The short version</h2>
@@ -190,6 +190,12 @@
               <td>As long as Indian tax and accounting law requires, currently up to 8 years</td>
             </tr>
             <tr>
+              <td><strong>Each time you sign in</strong>: the time, your account ID and which of our websites you used. This record holds no name, email, IP address, browser details or searches</td>
+              <td>To see which of our websites people sign in from</td>
+              <td>Our server-managed Firebase database</td>
+              <td>90 days</td>
+            </tr>
+            <tr>
               <td><strong>If you open a checkout</strong>: the time, your account ID, the site, the plan, which payment button you used, the provider&rsquo;s checkout reference, and whether checkout was opened, completed, refused, left unfinished or failed (with an error code). This record holds no name, email, IP address, payment details or searches</td>
               <td>To find and fix payment problems</td>
               <td>Our server-managed Firebase database</td>
@@ -259,7 +265,7 @@
       <p>For anyone covered by the UK or EU GDPR, these are the bases we rely on:</p>
       <ul>
         <li><strong>Performance of a contract / taking steps at your request</strong> (Art. 6(1)(b)), running the lookup you asked for and returning the answer; and, if you sign in or buy a pass, keeping your account and applying the allowance you paid for.</li>
-        <li><strong>Legitimate interests</strong> (Art. 6(1)(f)), keeping the service available and free from abuse, through rate limiting, the daily guest scan counter, server logs and short-lived caching. Our interest is in a service that stays up and is not used to attack anyone; the data involved is minimal and is not used to profile you.</li>
+        <li><strong>Legitimate interests</strong> (Art. 6(1)(f)), keeping the service available and free from abuse, through rate limiting, the daily guest scan counter, server logs and short-lived caching; and knowing which of our websites an account signed in from. Our interest is in a service that stays up and is not used to attack anyone; the data involved is minimal and is not used to profile you.</li>
         <li><strong>Consent</strong> (Art. 6(1)(a)), analytics and advertising cookies where consent is required. The site&rsquo;s current consent message covers advertising; it does not manage Google Analytics consent.</li>
         <li><strong>Legal obligation</strong> (Art. 6(1)(c)), where we have to keep or produce something by law, including payment records for tax purposes.</li>
       </ul>
@@ -283,7 +289,7 @@
             <tr><td><strong>Google</strong> (ML Kit, Android QR scanner)</td><td>Usage analytics, diagnostics and maintaining the scanning SDK</td><td>Per-installation identifiers, device and app metadata, scan feature events, configuration, performance metrics and error codes. The input image and decoded QR content are processed on-device and are not sent to Google by ML Kit</td></tr>
             <tr><td><strong>Google</strong> (Firebase and Play Integrity, Android invites)</td><td>Stores and verifies invite eligibility, prevents duplicate rewards and abuse</td><td>Firebase in Singapore stores invite codes, a one-way hash derived from the app-specific Android ID and the claim time, without the scanned username. MyRecon receives the invite request and IP address; Google Play Integrity verifies the app, licence and device. The app reads its invite status while the invite card is visible</td></tr>
             <tr><td><strong>Cloudflare</strong> (Community, Android app)</td><td>Hosts the Community posts, polls and voting records</td><td>Your IP address when the page loads. If you vote, your choice and an anonymous ID, kept apart as described in <a href="#app-community">section 16</a></td></tr>
-            <tr><td><strong>Google</strong> (Firebase, website accounts)</td><td>Google sign-in and the store of account allowances</td><td>Google Authentication handles sign-in. Realtime Database holds your user ID and scan counts, with profile details only for purchasers. For visitors who are not signed in: a daily-rotating keyed hash used for the guest scan limit</td></tr>
+            <tr><td><strong>Google</strong> (Firebase, website accounts)</td><td>Google sign-in and the store of account allowances</td><td>Google Authentication handles sign-in. Realtime Database holds your user ID, scan counts and, for 90 days, when and on which of our websites you signed in, with profile details only for purchasers. For visitors who are not signed in: a daily-rotating keyed hash used for the guest scan limit</td></tr>
             <tr><td><strong>Razorpay</strong></td><td>Processes Pro subscription payments</td><td>Whatever you enter in Razorpay&rsquo;s payment window, plus the email address and name from your sign-in to pre-fill it. Handled under Razorpay&rsquo;s own privacy policy</td></tr>
             <tr><td><strong>Buy Me a Coffee</strong></td><td>Confirms previous international pack purchases</td><td>Information submitted during your previous purchase, including the MyRecon activation code used to link the purchase to your account. Its signed purchase notification is processed by our server; we retain purchase references and account links, without copying its customer names or emails into our account database. Handled under Buy Me a Coffee's own privacy policy</td></tr>
             <tr><td><strong>PayPal</strong></td><td>Processes international Pro subscriptions and confirms previous purchases</td><td>Whatever you enter in PayPal checkout. We send the selected plan, currency and quoted price, and a random order binding; we retain order references and account links. We verify payment through PayPal and do not copy PayPal customer names or emails into our account database. Handled under PayPal's own privacy policy</td></tr>            <tr><td><strong>Have I Been Pwned</strong></td><td>The breach catalogue, breach logos, and the Pwned Passwords API</td><td>Your IP address, and a five-character hash prefix when you check a password. The address itself only where a breach lookup is configured to use HIBP directly</td></tr>
@@ -322,6 +328,7 @@
         <li><strong>Google SDK data in the app:</strong> retention and deletion are governed by Google&rsquo;s policies and account or advertising controls. Clearing MyRecon&rsquo;s local storage does not itself delete information already received by Google.</li>
         <li><strong>Accounts:</strong> until you ask us to delete yours. Deletion removes the account and its usage counts; payment records we are required to keep are retained for the legal period.</li>
         <li><strong>Payment records:</strong> as long as Indian tax and accounting law requires, currently up to 8 years.</li>
+        <li><strong>Sign-in records:</strong> 90 days.</li>
         <li><strong>Checkout records:</strong> 90 days.</li>
         <li><strong>Guest scan counters:</strong> two days.</li>
         <li><strong>Browser storage:</strong> until you clear it. We cannot clear it for you, and we cannot read it.</li>

@@ -37,11 +37,12 @@ from datetime import datetime, timedelta, timezone
 from core import paypal, plans, store
 
 PREFIX = "web/checkout_log"
+SIGNIN_PREFIX = "web/signin_log"  # written by signin_log.py, same key dates and retention
 RETENTION_DAYS = 90  # stated in the privacy policy; change both together
 METHODS = ("paypal", "card", "razorpay")
 BROWSER_OUTCOMES = ("dismissed", "failed", "error")
 
-_INDIA = timezone(timedelta(hours=5, minutes=30))
+INDIA = timezone(timedelta(hours=5, minutes=30))
 _lock = threading.Lock()
 _pruned_on = None
 _seen = set()
@@ -64,13 +65,13 @@ def _reason(error):
     return {key: value for key, value in details.items() if value}
 
 
-def _run(target, work):
+def run(target, work, name="checkout-log"):
     # Checkout must not wait for this. Memory is only used by tests and local
     # development, where finishing first keeps the result predictable.
     if target.backend == "memory":
         work()
     else:
-        threading.Thread(target=work, name="checkout-log", daemon=True).start()
+        threading.Thread(target=work, name=name, daemon=True).start()
 
 
 def record(uid, outcome, *, plan=None, provider=None, method=None, reference=None,
@@ -83,7 +84,7 @@ def record(uid, outcome, *, plan=None, provider=None, method=None, reference=Non
     """
     try:
         now = time.time()
-        stamp = datetime.fromtimestamp(now, _INDIA)
+        stamp = datetime.fromtimestamp(now, INDIA)
         plan = plan if known_plan(plan) else "unknown"
         event = {"at": int(now * 1000), "uid": uid, "site": site or paypal.site_host(), "plan": plan,
                  "provider": provider or "unknown",
@@ -119,7 +120,7 @@ def record(uid, outcome, *, plan=None, provider=None, method=None, reference=Non
             log.warning("Checkout record not saved (%s)", type(exc).__name__)
         prune(target, now)
     try:
-        _run(target, work)
+        run(target, work)
     except Exception as exc:  # noqa: BLE001 - for example, no thread available
         log.warning("Checkout record not saved (%s)", type(exc).__name__)
 
@@ -147,19 +148,20 @@ def from_browser(uid, body):
 
 
 def prune(target=None, now=None):
-    """Delete records past the retention period, at most once a day per process."""
+    """Delete checkout and sign-in records past the retention period, at most once a day per process."""
     global _pruned_on
     try:
         target = target or store.store
-        today = datetime.fromtimestamp(now or time.time(), _INDIA)
+        today = datetime.fromtimestamp(now or time.time(), INDIA)
         marker = (id(target), f"{today:%Y%m%d}")
         with _lock:
             if _pruned_on == marker:
                 return
             _pruned_on = marker
         oldest = f"{today - timedelta(days=RETENTION_DAYS):%Y%m%d}"
-        for key in target.keys(PREFIX):
-            if re.match(r"\d{8}[T_]", key) and key[:8] < oldest:
-                target.delete(f"{PREFIX}/{key}")
+        for prefix in (PREFIX, SIGNIN_PREFIX):
+            for key in target.keys(prefix):
+                if re.match(r"\d{8}[T_]", key) and key[:8] < oldest:
+                    target.delete(f"{prefix}/{key}")
     except Exception as exc:  # noqa: BLE001
-        log.warning("Checkout record cleanup failed (%s)", type(exc).__name__)
+        log.warning("Checkout and sign-in record cleanup failed (%s)", type(exc).__name__)
