@@ -467,6 +467,16 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     await q('#results .ms-report-note').waitFor();
     assert.equal(calls.length,beforeLate+1);
     assert.equal(calls.at(-1).body.scope,'extended');
+    // Adding time to Pro keeps the finished report and starts nothing.
+    await q('#navToggle').click();await q('#navLinks a[href="/pricing"]').click();
+    await q('#ms-back-results').waitFor();
+    await p.goto(base+'/pricing?pass=return&token=ORDER123456');
+    await p.getByText('Payment confirmed. Pro is active until').first().waitFor();
+    assert.equal(await p.getByText('Taking you back').count(),0);
+    await p.waitForTimeout(3000);
+    assert.equal(new URL(p.url()).pathname,'/pricing');
+    await q('#ms-back-results').click();await q('#results .ms-return-note').waitFor();
+    assert.equal(calls.length,beforeLate+1);
     await p.goto(base+'/pricing?subscription=return');
     await p.getByText('Pro is ready. Manage or cancel').first().waitFor();
     await p.waitForTimeout(3000);

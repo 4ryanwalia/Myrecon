@@ -3639,8 +3639,11 @@
             $("#runBtn").disabled || !resultsEl().querySelector(".results-bar")) return;
         return lastResult;
       }, restoreCheckoutReport, {
-        // Only a username report has a fuller scan to run after payment.
-        can: (report) => report.tool === "username",
+        // Asked when they leave for pricing: is there a fuller username scan
+        // that this account cannot run yet? Adding time to Pro starts nothing.
+        can: (report) => report.tool === "username"
+          && !window.MyReconAccount?.state().account?.extended_scans_unlimited
+          && (report.data?.query?.scope !== "extended" || !!report.data.extended_preview),
         run: (report) => {
           if (!window.MyReconAccount?.state().account?.extended_scans_unlimited) return false;
           $('input[name="scope"][value="extended"]').checked = true;
