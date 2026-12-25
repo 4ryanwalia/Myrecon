@@ -714,8 +714,8 @@ def test_a_charge_still_being_collected_is_not_called_declined(monkeypatch):
 
 # ── Failed payments are tried again, and only a payment gives access ──
 
-@pytest.mark.parametrize("key,failures", [("monthly", 2), ("yearly", 1)])
-def test_new_paypal_subscriptions_allow_another_try_and_never_bill_the_missed_period(monkeypatch, key, failures):
+@pytest.mark.parametrize("key", ["monthly", "yearly"])
+def test_new_paypal_subscriptions_use_the_plan_without_changing_it(monkeypatch, key):
     sent = []
 
     def call(method, path, **kwargs):
@@ -726,7 +726,8 @@ def test_new_paypal_subscriptions_allow_another_try_and_never_bill_the_missed_pe
     sub.checkout(UID, key)
     [(method, path, body)] = sent
     assert (method, path) == ("POST", "/v1/billing/subscriptions")
-    assert body["plan"] == {"payment_preferences": {"auto_bill_outstanding": False, "payment_failure_threshold": failures}}
+    assert body["plan_id"] == "server-plan"
+    assert "plan" not in body
 
 
 def _after_trial(monkeypatch, days):

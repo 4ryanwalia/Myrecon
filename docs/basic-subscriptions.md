@@ -14,13 +14,15 @@ deactivate or reprice an old provider plan: live subscriptions reference it.
 
 ### Failed payments
 
-PayPal charges a failed payment again after 5 and 10 days and then counts one
-failure. New monthly subscriptions allow two failures, so PayPal also tries the
-following month before suspending; yearly ones allow one. This is set for each
-subscription at checkout (`PAYPAL_FAILED_PAYMENTS`), because the live plans were
-created with one. Subscriptions sold before 23 December 2026 keep one failure.
+PayPal charges a failed payment again after 5 and 10 days, then counts one
+failure and suspends the subscription. That limit comes from the live plans.
 The missed month is never added to a later charge. Pro is off until a payment
 succeeds. Cancelling, or buying a pass, ends the retries.
+
+Checkouts opened from 23 to 26 December 2026 overrode the plan to allow two
+failures on monthly subscriptions. No buyer approved one in that time, so the
+override was removed. Do not add a `plan` object to the checkout again without
+testing it with a PayPal account that is not the seller's.
 
 If you collect an unpaid balance from the PayPal dashboard, that payment gives
 the customer its month even while PayPal still shows the subscription as paused.

@@ -21,11 +21,6 @@ from core import checkout_log, notifications, paypal, plans, razorpay, store, tr
 # (stored on its checkout intent; intents from before this field are 3 days).
 TRIAL_DAYS = 3
 LEGACY_TRIAL_DAYS = 3
-# PayPal charges a failed payment again after 5 and 10 days, and only then counts
-# one failure. Two lets a monthly subscription try the following month as well
-# before PayPal suspends it. A year is too long to wait, so yearly plans allow one.
-# The missed month itself is never billed: the customer had no access to it.
-PAYPAL_FAILED_PAYMENTS = {"MONTH": 2, "YEAR": 1}
 TRIAL_SCANS = 3
 # Prices for NEW checkouts. Extended scans are unlimited while a subscription
 # is active (plans.entitlements). "scans" only fills the old counter, so a
@@ -310,9 +305,9 @@ def checkout(uid, key, email=""):
         site_base, brand = paypal.site()
         pricing = site_base + "/pricing"
         result = paypal._call("POST", "/v1/billing/subscriptions", request_id=binding, json={
+            # Send the plan as it is. From 23 to 26 December 2026 each checkout also
+            # overrode the plan's failure threshold, and no buyer approved one.
             "plan_id": plan_id, "custom_id": binding,
-            "plan": {"payment_preferences": {"auto_bill_outstanding": False,
-                                             "payment_failure_threshold": PAYPAL_FAILED_PAYMENTS[CATALOG[key]["interval"]]}},
             "application_context": {"brand_name": brand, "shipping_preference": "NO_SHIPPING",
                                     "user_action": "SUBSCRIBE_NOW", "return_url": pricing + "?subscription=return",
                                     "cancel_url": pricing + "?subscription=cancel"}})
