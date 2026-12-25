@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -12,9 +12,103 @@
     "licence": "https://creativecommons.org/licenses/by/4.0/",
     "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
   },
-  "count": 78,
-  "total_accounts": 6355373983,
+  "count": 79,
+  "total_accounts": 6355458927,
   "breaches": [
+    {
+      "name": "CCIJP",
+      "title": "CCIJP",
+      "slug": "ccijp",
+      "url": "https://www.myrecon.xyz/breaches/ccijp.html",
+      "domain": "ccijp.fr",
+      "breach_date": "2026-12-21",
+      "added_date": "2026-12-24T16:26:38Z",
+      "accounts": 84944,
+      "data_classes": [
+        "Dates of birth",
+        "Email addresses",
+        "Genders",
+        "Names",
+        "Nationalities",
+        "Phone numbers",
+        "Photos",
+        "Physical addresses",
+        "Places of birth"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/CCIJP.png",
+      "severity": 51,
+      "band": "Serious",
+      "data_provider": null,
+      "summary": "In December 2026, data from the Commission de la carte d'identité des journalistes professionnels (CCIJP) was published to a hacking forum. Responsible for issuing press cards to professional journalists in France, the CCIJP confirmed that a compromised account had been used to access other users' data. The breach exposed over 156k records of current, former and retired journalists, including 85k…",
+      "story": {
+        "background": [
+          "In December 2026, data from the Commission de la carte d'identité des journalistes professionnels (CCIJP) was published to a hacking forum . Responsible for issuing press cards to professional journalists in France, the CCIJP confirmed that a compromised account had been used to access other users' data .",
+          "The breach exposed over 156k records of current, former and retired journalists, including 85k unique email addresses along with names, genders, dates and places of birth, nationalities, physical addresses, phone numbers, press card numbers and photos."
+        ],
+        "how": [
+          "Responsible for issuing press cards to professional journalists in France, the CCIJP confirmed that a compromised account had been used to access other users' data ."
+        ],
+        "motive": [],
+        "outcome": [
+          "Have I Been Pwned lists 84,944 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Dates of birth, Email addresses, Genders, Names, Nationalities, Phone numbers, Photos, Physical addresses, Places of birth."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "CCIJP",
+          "breach_date": "2026-12-21"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Physical addresses",
+          "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
+        },
+        {
+          "name": "Phone numbers",
+          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+        },
+        {
+          "name": "Dates of birth",
+          "why": "One of the three things call centres ask to verify identity, and it never changes."
+        },
+        {
+          "name": "Names",
+          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        },
+        {
+          "name": "Nationalities",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Photos",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Places of birth",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Genders",
+          "why": "Small on its own; useful to anyone assembling a fuller profile."
+        }
+      ],
+      "actions": [
+        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+        "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": null
+    },
     {
       "name": "StanleyBlackAndDecker",
       "title": "Stanley Black & Decker",

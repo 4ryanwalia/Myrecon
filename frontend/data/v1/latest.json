@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -14,6 +14,100 @@
   },
   "count": 10,
   "breaches": [
+    {
+      "name": "CCIJP",
+      "title": "CCIJP",
+      "slug": "ccijp",
+      "url": "https://www.myrecon.xyz/breaches/ccijp.html",
+      "domain": "ccijp.fr",
+      "breach_date": "2026-12-21",
+      "added_date": "2026-12-24T16:26:38Z",
+      "accounts": 84944,
+      "data_classes": [
+        "Dates of birth",
+        "Email addresses",
+        "Genders",
+        "Names",
+        "Nationalities",
+        "Phone numbers",
+        "Photos",
+        "Physical addresses",
+        "Places of birth"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/CCIJP.png",
+      "severity": 51,
+      "band": "Serious",
+      "data_provider": null,
+      "summary": "In December 2026, data from the Commission de la carte d'identité des journalistes professionnels (CCIJP) was published to a hacking forum. Responsible for issuing press cards to professional journalists in France, the CCIJP confirmed that a compromised account had been used to access other users' data. The breach exposed over 156k records of current, former and retired journalists, including 85k…",
+      "story": {
+        "background": [
+          "In December 2026, data from the Commission de la carte d'identité des journalistes professionnels (CCIJP) was published to a hacking forum . Responsible for issuing press cards to professional journalists in France, the CCIJP confirmed that a compromised account had been used to access other users' data .",
+          "The breach exposed over 156k records of current, former and retired journalists, including 85k unique email addresses along with names, genders, dates and places of birth, nationalities, physical addresses, phone numbers, press card numbers and photos."
+        ],
+        "how": [
+          "Responsible for issuing press cards to professional journalists in France, the CCIJP confirmed that a compromised account had been used to access other users' data ."
+        ],
+        "motive": [],
+        "outcome": [
+          "Have I Been Pwned lists 84,944 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Dates of birth, Email addresses, Genders, Names, Nationalities, Phone numbers, Photos, Physical addresses, Places of birth."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "CCIJP",
+          "breach_date": "2026-12-21"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Physical addresses",
+          "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
+        },
+        {
+          "name": "Phone numbers",
+          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+        },
+        {
+          "name": "Dates of birth",
+          "why": "One of the three things call centres ask to verify identity, and it never changes."
+        },
+        {
+          "name": "Names",
+          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        },
+        {
+          "name": "Nationalities",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Photos",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Places of birth",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Genders",
+          "why": "Small on its own; useful to anyone assembling a fuller profile."
+        }
+      ],
+      "actions": [
+        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+        "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": null
+    },
     {
       "name": "StanleyBlackAndDecker",
       "title": "Stanley Black & Decker",
@@ -743,67 +837,6 @@
       "actions": [
         "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
         "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
-        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
-      ],
-      "scale_line": null
-    },
-    {
-      "name": "Bromcom",
-      "title": "Bromcom",
-      "slug": "bromcom",
-      "url": "https://www.myrecon.xyz/breaches/bromcom.html",
-      "domain": "bromcom.com",
-      "breach_date": "2026-09-06",
-      "added_date": "2026-11-23T06:36:04Z",
-      "accounts": 355051,
-      "data_classes": [
-        "Email addresses"
-      ],
-      "verified": true,
-      "sensitive": false,
-      "stealer_log": false,
-      "logo": "https://logos.haveibeenpwned.com/Bromcom.png",
-      "severity": 27,
-      "band": "Moderate",
-      "data_provider": null,
-      "summary": "In September 2026, UK education software provider Bromcom suffered a data breach involving a legacy single sign-on (SSO) registration system. The incident exposed 355k unique email addresses belonging to staff and pupils at UK schools, alongside SSO registration reference numbers. Bromcom confirmed that no passwords or authentication tokens were exposed, and that the incident did not enable…",
-      "story": {
-        "background": [
-          "In September 2026, UK education software provider Bromcom suffered a data breach involving a legacy single sign-on (SSO) registration system . The incident exposed 355k unique email addresses belonging to staff and pupils at UK schools, alongside SSO registration reference numbers.",
-          "Bromcom confirmed that no passwords or authentication tokens were exposed, and that the incident did not enable access to Microsoft or Google accounts or its school management system."
-        ],
-        "how": [
-          "The published account does not explain the exact way the data was obtained."
-        ],
-        "motive": [],
-        "outcome": [
-          "Have I Been Pwned lists 355,051 email addresses in this breach record. An address total measures the source record's coverage.",
-          "The reported exposed data includes Email addresses."
-        ],
-        "editorial": [
-          "What happened: On 6 September 2026, UK education software provider Bromcom (bromcom.com) detected a data breach after school customers reported technical issues accessing its Single Sign-On (SSO) service. The incident exposed 355,051 unique email addresses belonging to staff and pupils across UK schools, alongside SSO registration reference numbers, SSO provider identifiers (such as Microsoft or Google), and registration or last sign-in timestamps.",
-          "Bromcom's official FAQ confirmed that no passwords, authentication tokens, grades, attendance logs, or core Management Information System (MIS) student records were compromised, and the breach did not grant access to Microsoft or Google accounts. How it happened (technical root cause): According to Bromcom's FAQ and reporting by The Register, attackers exploited a legacy SSO registration component inside Bromcom's Communications Server environment.",
-          "Although that older component had been superseded, it remained active because another internal system still depended on it. Because the legacy component handled only SSO registration links rather than storing passwords or live session tokens, the technical blast radius was confined to account metadata rather than core school databases.",
-          "Why it happened (motive and threat actor context): No named cybercrime group claimed responsibility and the attacker's identity remains unknown.",
-          "Security analysts at TechRadar warned that even without passwords, knowing a UK teacher or pupil's school email address, SSO provider (Microsoft or Google), registration timestamp, and real SSO registration reference number equips scammers for highly targeted school-portal credential phishing and fake IT help-desk lures during term time.",
-          "What happened next (timeline and remediation): Bromcom disabled and removed the legacy SSO component, enforced stricter school and account authorization checks, restricted self-service removal functions, and expanded security audit logging. Acting as a data processor under UK GDPR, Bromcom deferred statutory individual notification decisions to the affected schools and multi-academy trusts.",
-          "On 23 November 2026, Have I Been Pwned (HIBP) indexed all 355,051 unique email addresses.",
-          "Because no passwords or authentication tokens leaked, immediate mass password resets were unnecessary for this breach alone; however, UK schools, teachers, and students were advised to verify multi-factor authentication on Microsoft and Google school accounts, navigate directly to school portals rather than email links, and treat unexpected password-expiry or re-verification emails citing SSO reference numbers or registration dates as phishing."
-        ]
-      },
-      "check_targets": [
-        {
-          "name": "Bromcom",
-          "breach_date": "2026-09-06"
-        }
-      ],
-      "fields": [
-        {
-          "name": "Email addresses",
-          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
-        }
-      ],
-      "actions": [
         "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
       ],
       "scale_line": null
