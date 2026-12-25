@@ -94,7 +94,7 @@ function workspacePage(html, page) {
   }
   if (page === '/privacy.html') {
     html = html.replace('<li><strong>Automatic recent lookup history is disabled.', '<li><strong>Optional checkout measurement.</strong> If you enable it in Tool analytics settings, we record the latest time your account reached each trial step. This excludes your searches, results and payment details.</li><li><strong>Automatic recent lookup history is disabled.');
-    html = html.replace('Results remain in the current page.', 'If you open pricing from a completed report, this tab keeps one encrypted copy for up to 30 minutes so you can return without another scan. The key stays with the original browser history entry. The copy is cleared on return or sign-out. Password checks are excluded.');
+    html = html.replace('Results remain in the current page.', 'If you open pricing from a completed report, this tab keeps one encrypted copy for up to 30 minutes so you can return without another scan. If your payment is confirmed, this tab uses that copy to start the full scan of the same search. The key stays with the original browser history entry. The copy is cleared on return or sign-out. Password checks are excluded.');
   }
   // Keep both the visible FAQ and its JSON-LD consistent with the opt-in form.
   if (page === '/reverse-email-lookup.html') {

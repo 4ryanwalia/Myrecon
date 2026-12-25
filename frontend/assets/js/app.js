@@ -713,7 +713,11 @@
     const extendedPreview = !guest && data.extended_preview || null;
     const proOffer = !guest && !preview && !extendedPreview && (quick || data.query.scope === "full")
       && $("#free-account") && window.MyReconAccount?.canTryPro?.();
-    const extendedCard = !guest && !preview && !proOffer ? extendedOfferCard(data) : "";
+    // The free Extended check comes first: it shows this person what is missing
+    // for their own search, before anything is sold.
+    const freePreview = !guest && !preview && !extendedPreview && (quick || data.query.scope === "full")
+      && window.MyReconAccount?.state?.().account?.extended_preview_available === true;
+    const extendedCard = !guest && !preview && !proOffer && !freePreview ? extendedOfferCard(data) : "";
     let html = resultsHeader(`Results for “${data.query.username}”`, `${s.total || 0} ${preview || extendedPreview?.hidden ? "visible findings" : "findings"}`);
     html += window.MyReconPartial?.notice(data) || "";
     if (data.supplied_profile) html += `<p class="hint">User-supplied profile (not verification): ${esc(data.supplied_profile)}</p>`;
@@ -734,6 +738,7 @@
     </div>`;
 
     if (proOffer) html += proReportOffer(quick);
+    else if (freePreview) html += freePreviewPanel(quick);
     if (extendedPreview && $("#free-account")) html += extendedPreviewPanel(data);
 
     const relDomains = guest ? [] : usernameRelatedDomains(data);
@@ -949,7 +954,7 @@
         gate("signin-full", `Sign in and scan ${FULL_LABEL}`, "btn-primary")));
     } else if (!guest) {
       rows.push(row("Standard scan", `${FULL_LABEL} platforms. ${pro ? "Unlimited with your plan." : "Uses one of your 5 free scans a day."}`,
-        gate("full", "Run Standard scan", "btn-primary")));
+        gate("full", "Run Standard scan", acct?.extended_preview_available ? "btn-ghost" : "btn-primary")));
     }
     const mentions = "Go deeper: look for public mentions of this name across the web.";
     rows.push(guest ? row("Deep Search", `${mentions} Free preview, full report with Pro.`, gate("deepsearch", "Try Deep Search"))
@@ -959,9 +964,10 @@
     if (unlimited || credits > 0) {
       rows.push(row("Extended scan", `${wider} ${unlimited ? "Unlimited with your plan." : `Uses 1 of your ${credits} Extended ${credits === 1 ? "scan" : "scans"}.`}`,
         gate("extended", "Run Extended scan")));
-    } else if (acct?.extended_preview_available) {
-      rows.push(row("Extended scan", `${wider} One free preview: ${PREVIEW_TERMS}`, gate("extended", "Run free preview")));
-    } else if (enabled) rows.push(row("Extended scan", `${wider} Included with Pro.`, offer));
+    } else if (enabled && !acct?.extended_preview_available) {
+      // The free check is already the main button above the results.
+      rows.push(row("Extended scan", `${wider} Included with Pro.`, offer));
+    }
     const html = rows.join("");
     // The caller always inserts what this returns, so an offer is on the page.
     if (enabled && html.includes("data-trial-offer")) window.MyReconAnalytics?.trialOfferView?.(surface, !guest, acct?.trial_eligible);
@@ -975,16 +981,38 @@
 
   const PREVIEW_TERMS = "every Standard match, the best 3 extra matches, and how many more were found.";
 
+  // What the free Extended check offers after a Quick or Standard scan.
+  const freeCheck = (quick) => ({
+    title: `This scan covers ${quick ? "100" : FULL_LABEL} of ${EXTENDED_LABEL} sites`,
+    text: `Check the rest free. You see ${PREVIEW_TERMS}`,
+    button: `<button type="button" class="btn btn-primary" data-gate="extended">Check ${EXTENDED_LABEL} sites free</button>`,
+    terms: "No payment details needed. One free check per account, about 5 minutes.",
+  });
+
+  function freePreviewPanel(quick) {
+    const check = freeCheck(quick);
+    return `<section class="panel gate slim free-check" aria-labelledby="freeCheck">
+      <h3 id="freeCheck">${check.title}</h3><p>${check.text}</p>
+      <div class="gate-actions">${check.button}</div><p class="hint">${check.terms}</p></section>`;
+  }
+
   function proReportOffer(quick, locked = "") {
     const acct = window.MyReconAccount.state().account;
     const surface = locked ? "extended_preview" : quick ? "quick_results" : "extended_nudge";
+    if (!locked && acct.extended_preview_available) {
+      const check = freeCheck(quick);
+      return `<aside class="ms-upgrade" aria-labelledby="ms-offer-heading">
+        <div><h3 id="ms-offer-heading">${check.title}</h3><p>${check.text}</p>
+          <p class="ms-terms">${check.terms}</p></div>
+        <div class="ms-offer-actions">${check.button}<a class="ms-alternative" href="/pricing#trial" data-trial-offer="${surface}">Or try Pro free for 3 days</a>
+          <p class="ms-terms">Pro trial: payment authorization required. Auto-renews until cancelled.</p></div>
+      </aside>`;
+    }
     let next = "";
     if (locked) {
       next = '<a class="ms-alternative" href="/pricing#week-pass">7-day pass · Pay once</a>';
     } else if (quick && acct.standard_scans_left > 0) {
       next = '<button type="button" class="ms-alternative" data-gate="full">Run Standard free · 560+ sites</button>';
-    } else if (acct.extended_preview_available) {
-      next = '<button type="button" class="ms-alternative" data-gate="extended">One free preview · Up to 3 extra matches</button>';
     }
     return `<aside class="ms-upgrade${locked ? " extended-preview" : ""}" aria-labelledby="ms-offer-heading">
       <div>${locked || `<h3 id="ms-offer-heading">Beyond the ${quick ? "Quick" : "Standard"} scan</h3>
@@ -1048,20 +1076,19 @@
     if (paid && !unlimited && left <= 0) return "";
     const included = unlimited || left > 0;
     const trial = acct.trial_eligible === true;
-    const free = !included && acct.extended_preview_available === true;
     const size = known ? total.toLocaleString("en-US") : FULL_LABEL;
     return scanOfferCard({
       username: query.username, kind: "extended-offer-card", mark: "compass",
       title: known && !partial && !coverage.unchecked ? `${size} sites not enough?` : "Still looking?",
       from: { label: "Standard", size }, to: { label: "Extended", size: EXTENDED_LABEL },
       percent: Math.min(100, 100 * (known ? total : parseInt(FULL_LABEL, 10)) / EXTENDED_SIZE),
-      action: included || free
-        ? `<button type="button" class="card-open" data-gate="extended">${free ? "Run one Extended scan free" : "Run Extended scan"}</button>`
+      action: included
+        ? `<button type="button" class="card-open" data-gate="extended">Run Extended scan</button>`
         : `<a class="card-open" href="/pricing#plans" data-trial-offer="extended_nudge">${trial ? "Try Pro free for 3 days" : "See Pro plans"}</a>`,
       symbol: "search",
       benefit: included ? (unlimited ? "Unlimited with your plan" : `Uses 1 of your ${left} Extended ${left === 1 ? "scan" : "scans"}`)
-        : free ? "One free preview, no card needed" : "Unlimited Extended scans",
-      detail: free ? `Checks ${EXTENDED_LABEL} platforms for this username in about 5 minutes. You see ${PREVIEW_TERMS}` : "Explore niche forums. Review profile details and any public emails found."
+        : "Unlimited Extended scans",
+      detail: "Explore niche forums. Review profile details and any public emails found."
         + (included ? " Takes about 5 minutes." : trial
           ? '<span class="offer-terms">Payment authorization required. Renews automatically until cancelled.</span>' : ""),
     });
@@ -3591,7 +3618,7 @@
           if (radio) radio.checked = true;
         }
         // Each offer names the handle in the report, even if the input was edited.
-        if (el.closest(".scan-offer, .ms-upgrade") && lastResult?.tool === "username") $("#queryInput").value = lastResult.query;
+        if (el.closest(".scan-offer, .ms-upgrade, .free-check") && lastResult?.tool === "username") $("#queryInput").value = lastResult.query;
         refreshScopeNote(false);
         if ($("#queryInput").value.trim()) run();
       });
@@ -3611,7 +3638,18 @@
         if (lastResult?.tool !== activeTool || !Object.hasOwn(RENDERERS, activeTool) ||
             $("#runBtn").disabled || !resultsEl().querySelector(".results-bar")) return;
         return lastResult;
-      }, restoreCheckoutReport);
+      }, restoreCheckoutReport, {
+        // Only a username report has a fuller scan to run after payment.
+        can: (report) => report.tool === "username",
+        run: (report) => {
+          if (!window.MyReconAccount?.state().account?.extended_scans_unlimited) return false;
+          $('input[name="scope"][value="extended"]').checked = true;
+          refreshScopeNote(false);
+          toast(`Pro is active. Running the full scan for ${report.query}.`);
+          run();
+          return true;
+        },
+      });
       $("#revealBtn")?.addEventListener("click", () => {
         setReveal($("#queryInput").type === "password");
         $("#queryInput").focus();

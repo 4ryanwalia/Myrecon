@@ -42,7 +42,7 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     p.on('pageerror',e=>errors.push(e.message));
     p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|net::ERR_FAILED/.test(m.text())) errors.push(m.text().slice(0,160))});
     let plan='free', outcome='success', release, slowGoogle;
-    let eligible=false, country='US', subscription=null;
+    let eligible=false, previewUsed=false, country='US', subscription=null;
     let analyticsRequests=0;
     const q=s=>p.locator(s);
     const enter=async text=>{await q('#queryInput').fill(text);await q('#queryInput').press('Enter')};
@@ -71,7 +71,7 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
       if(url.origin!==base)return route.fulfill({status:204});
       if(loc==='/api/me')return json({account:{plan:plan==='free'?'free':'basic',standard_scans_unlimited:plan!=='free',
         standard_scans_left:4,standard_resets_at:Date.now()+3600000,extended_scans_left:plan==='trial'?3:plan==='paid'?10:0,trial_eligible:eligible,
-        extended_preview_available:eligible,extended_scans_unlimited:plan==='upgraded',deep_search_enabled:plan!=='free'}});
+        extended_preview_available:eligible&&!previewUsed,pass_until:plan==='upgraded'?Date.now()+6048e5:0,extended_scans_unlimited:plan==='upgraded',deep_search_enabled:plan!=='free'}});
       if(loc==='/api/geo')return json({country});
       if(loc==='/api/plans')return json({subscriptions:['monthly','yearly','inr_monthly','inr_yearly'].map(id=>({id,enabled:true})),
         passes:['paypal','razorpay'].map(provider=>({id:'pass_week',provider,enabled:true})),
@@ -82,6 +82,7 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
       }
       if(loc.startsWith('/api/')&&req.method()==='POST'){
         const body=req.postDataJSON();
+        if(loc==='/api/billing/paypal/capture')return json({applied:true});
         calls.push({loc,body});
         if(outcome==='hold')await new Promise(res=>{release=res});
         if(outcome==='offline')return route.abort('failed');
@@ -89,7 +90,7 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
         if(loc==='/api/username/stream')return route.fulfill(stream(outcome==='empty'
           ? {...result,summary:{total:0,profiles:0,checked:4},results:{profiles:[],mentions:[],documents:[]},platform_checks:[]}
           : {...result,query:body,partial:outcome==='partial',
-             ...(body.scope==='extended' && eligible ? {extended_preview:{shown:3,hidden:outcome==='locked'?5:0}} : {}),
+             ...(body.scope==='extended' && eligible && plan==='free' ? {extended_preview:{shown:3,hidden:outcome==='locked'?5:0}} : {}),
              ...(body.scope==='standard'?{}:{coverage:{total:body.scope==='extended'?3100:561,found:1}})}));
         if(loc==='/api/investigate/stream')return route.fulfill(stream({mode:'handle',subject:'sam_lens',status:'ok',
           ...(outcome==='deep-preview'?{guest_access:{locked:true,sections:[{label:'Mentions',count:2}],preview:{section:'Mentions',data:{title:'Public example'}}}}:{}),
@@ -348,7 +349,10 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     assert.equal(calls.at(-1).body.scope,'full');
     assert.equal(await q('.extended-offer-card').count(),0);
     assert((await trial.boundingBox()).y < (await q('.card-grid').first().boundingBox()).y);
-    assert.match(await q('.ms-upgrade').innerText(), /3,000\+.*Deep Search/);
+    assert.match(await q('.ms-upgrade').innerText(), /covers 560\+ of 3,000\+ sites/);
+    assert.equal(await q('.ms-upgrade .btn').innerText(), 'Check 3,000+ sites free');
+    assert.equal(await q('.ms-upgrade .btn').getAttribute('data-gate'), 'extended');
+    assert.match(await q('.ms-offer-actions').innerText(), /payment authorization required\. Auto-renews until cancelled/i);
     await shot('free-offer');
     await q('#queryInput').fill('later_edit');
     outcome='locked';
@@ -361,12 +365,13 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     await shot('free-locked');
     const beforeReviews=calls.length;
     const checkReview=async plan=>{
+      const reviewCalls=calls.length;
       await q('#subscriptionDialog[open]').waitFor();
       assert.equal(await q('#basicPlan').inputValue(),plan);
       assert(!await q('#basicConsent').isChecked());
       assert(await q('#startBasic').isDisabled());
       assert.match(await q('#checkoutHeading').innerText(),/3-day Pro trial/);
-      assert.equal(calls.length,beforeReviews);
+      assert.equal(calls.length,reviewCalls);
       await q('#closeSubscription').click();
     };
     await trial.click(); await checkReview('monthly');
@@ -405,6 +410,71 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     assert.equal(await q('#results .ms-return-note').count(),0);
     plan='free';
     console.log('PASS browser Back and one-time pass return preserve the original preview without replaying the scan');
+    // A confirmed payment goes back by itself and runs the full scan, once.
+    for(const way of ['trial','pass']){
+      plan='free';subscription=null;outcome='success';
+      await p.goto(base+'/');await q('.nav-tier').waitFor({state:'attached'});
+      await q('input[value=full]').check();await enter('sam_lens');
+      await trial.click();await q('#subscriptionDialog[open]').waitFor();
+      const beforePaid=calls.length;
+      await p.goto('https://provider.test/approval');
+      plan='upgraded';
+      if(way==='trial')subscription={status:'active',active:true,provider:'paypal',plan:'monthly',id:'fixture'};
+      await p.goto(base+(way==='trial'?'/pricing?subscription=return':'/pricing?pass=return&token=ORDER123456'));
+      await p.getByText('Taking you back to run your full scan').first().waitFor();
+      await p.waitForFunction(()=>{const r=document.querySelector('#subscriptionStatus').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight});
+      await shot('paid-'+way);
+      assert(!p.url().includes('sam_lens'));
+      await p.waitForURL(base+'/');
+      await q('#results .ms-report-note').waitFor();
+      assert.equal(calls.length,beforePaid+1,way);
+      assert.equal(calls.at(-1).body.scope,'extended');
+      assert.equal(calls.at(-1).body.username,'sam_lens');
+      assert.equal(await checkoutCopy(),null);
+      assert.equal(await q('#results .ms-return-note').count(),0);
+      assert.equal(await q('#results .ms-upgrade').count(),0,'nothing left to sell');
+      await shot('paid-scan-'+way);
+      await p.reload();await q('.nav-tier').waitFor({state:'attached'});
+      await p.waitForTimeout(300);
+      assert.equal(calls.length,beforePaid+1,'never twice');
+    }
+    // Deep Search has its own locked report, and nothing runs without one.
+    plan='free';subscription=null;outcome='deep-preview';
+    await p.goto(base+'/');await tab('deepsearch');
+    await p.evaluate(()=>window.MyReconAccount.signOut());
+    await enter('sam_lens');await q('#dsOut .ds-summary').waitFor();
+    const beforeDeep=calls.length;
+    await q('.ms-header .ms-pro').click();await q('#ms-back-results').waitFor();
+    plan='upgraded';outcome='success';
+    subscription={status:'active',active:true,provider:'paypal',plan:'monthly',id:'fixture'};
+    await p.evaluate(()=>localStorage.setItem('mr_signed_in','1'));
+    await p.goto(base+'/pricing?subscription=return');
+    await p.getByText('Taking you back to run your full scan').first().waitFor();
+    await p.waitForURL(url=>url.pathname==='/');
+    await q('#dsExport').waitFor();
+    assert.equal(calls.length,beforeDeep+1);
+    assert.equal(calls.at(-1).loc,'/api/investigate/stream');
+    // PayPal can confirm late. The status button then starts the scan too.
+    plan='free';subscription={status:'approval_pending',active:false,provider:'paypal',plan:'monthly',id:'fixture'};
+    outcome='success';await p.goto(base+'/');await q('.nav-tier').waitFor({state:'attached'});
+    await q('input[value=full]').check();await enter('sam_lens');await q('#results .ms-report-note').waitFor();
+    const beforeLate=calls.length;
+    await q('.ms-header .ms-pro').click();await q('#ms-back-results').waitFor();
+    await p.waitForLoadState('networkidle'); // the page has read the unfinished checkout
+    plan='upgraded';subscription={...subscription,status:'active',active:true};
+    await q('#refreshSubscription').click();
+    await p.waitForURL(url=>url.pathname==='/');
+    await q('#results .ms-report-note').waitFor();
+    assert.equal(calls.length,beforeLate+1);
+    assert.equal(calls.at(-1).body.scope,'extended');
+    await p.goto(base+'/pricing?subscription=return');
+    await p.getByText('Pro is ready. Manage or cancel').first().waitFor();
+    await p.waitForTimeout(3000);
+    assert.equal(new URL(p.url()).pathname,'/pricing');
+    assert.equal(calls.length,beforeLate+1);
+    plan='free';subscription=null;outcome='locked';
+    const beforeRegion=calls.length;
+    console.log('PASS confirmed trial, pass and Deep Search payments run the full scan once, and only from a report');
     country='IN';
     await p.goto(base+'/');
     await tab('deepsearch');
@@ -414,7 +484,7 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     await p.goto(base+'/');await p.goto(base+'/pricing#week-pass');
     await q('#passDialog[open]').waitFor();
     assert.match(await q('#passTerms').innerText(),/₹149/);
-    assert.equal(calls.length,beforeReviews);
+    assert.equal(calls.length,beforeRegion);
     subscription={status:'created',provider:'razorpay',plan:'inr_monthly',id:'fixture',active:false};
     await p.goto(base+'/');await p.goto(base+'/pricing#trial');
     await p.waitForURL('**/pricing#plans');
@@ -424,7 +494,20 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     await p.goto(base+'/');await q('.nav-tier').waitFor({state:'attached'});
     await enter('sam_lens');await trial.waitFor();
     assert.equal(calls.at(-1).body.scope,'standard');
+    assert.match(await q('.ms-upgrade').innerText(), /covers 100 of 3,000\+ sites/);
+    assert.equal(await q('.ms-upgrade .btn').getAttribute('data-gate'), 'extended');
+    assert.equal(await q('.ms-upgrade [data-gate=full]').count(), 0);
+    await shot('free-quick');
+    // Once the free check is spent, the trial is the main button again.
+    previewUsed=true;
+    await p.reload();await q('.nav-tier').waitFor({state:'attached'});
+    await enter('sam_lens');await trial.waitFor();
+    assert.equal(await q('.ms-upgrade .btn').innerText(), 'Try Pro free for 3 days');
     assert(await q('.ms-upgrade [data-gate=full]').isVisible());
+    assert.equal(await q('.ms-upgrade [data-gate=extended]').count(), 0);
+    previewUsed=false;
+    await p.reload();await q('.nav-tier').waitFor({state:'attached'});
+    await enter('sam_lens');await trial.waitFor();
     outcome='success';
     await q('input[value=extended]').check();await enter('sam_lens');
     await q('.extended-preview').waitFor();

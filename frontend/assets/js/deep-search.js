@@ -751,6 +751,14 @@
       $("#dsOut").removeAttribute("aria-busy");
       renderAccess(accountState());
       return $("#dsOut");
+    }, {
+      // A locked guest or free report becomes the full one after payment.
+      can: isLocked,
+      run: () => {
+        if (!hasAccess()) return false;
+        run();
+        return true;
+      },
     });
     modeHint();
     try {

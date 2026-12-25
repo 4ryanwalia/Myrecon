@@ -168,6 +168,21 @@
     } finally { clearTimeout(timer); }
   }
 
+  // MyOSINT keeps the report someone paid from in this tab, so it can go back
+  // and run the full scan. Everywhere else this adds nothing to the message.
+  function startPaidScan() {
+    try {
+      if (!window.MyOsintCheckout?.paid?.()) return "";
+      // The page is about to change, so put the reason on the screen first.
+      setTimeout(() => $("#subscriptionStatus").scrollIntoView({ block: "center" }));
+      return " Taking you back to run your full scan…";
+    } catch { return ""; }
+  }
+  const sayReady = () => {
+    const next = startPaidScan();
+    say(next ? `Pro is ready.${next}` : "Pro is ready. Manage or cancel your subscription below.");
+  };
+
   function render() {
     const offer = offers.find((o) => o.id === selected());
     const active = Boolean(subscription?.active);
@@ -347,7 +362,8 @@
         await refresh().catch(() => {});
       }
     }
-    if (subscription?.active) say("Pro is ready. Manage or cancel your subscription below.");
+    if (subscription?.active && outcome === "return") sayReady();
+    else if (subscription?.active) say("Pro is ready. Manage or cancel your subscription below.");
     else if (outcome === "return") say("PayPal has not confirmed your approval yet. Wait a minute, then choose Check subscription status below. Please do not subscribe again.");
     else say(unapproved() || !subscription ? "You left PayPal before approving. Nothing was charged." : "Check your subscription status below.");
     history.replaceState(history.state, "", location.pathname + location.hash);
@@ -419,7 +435,7 @@
         const bought = readStore(PENDING_PASS_KEY);
         writeStore(PENDING_PASS_KEY, null);
         window.MyReconAnalytics?.passStep?.("confirmed", bought);
-        sayPass(`Payment confirmed. Pro is active until ${date(passUntil())}. It does not renew.`);
+        sayPass(`Payment confirmed. Pro is active until ${date(passUntil())}. It does not renew.${startPaidScan()}`);
         return;
       }
     }
@@ -730,7 +746,7 @@
       if (subscription?.active && subscription.id === attempt.id && subscription.plan === session.key
           && subscription.provider === "paypal" && (outcome !== "approved" || id === attempt.id)) {
         $("#subscriptionDialog").close();
-        say("Pro is ready. Manage or cancel your subscription below.");
+        sayReady();
       } else if (outcome === "approved") {
         say("Authorization is being confirmed. Check Manage Pro before trying again.");
       } else if (outcome === "dismissed") {
@@ -819,7 +835,11 @@
         theme: { color: "#6d001a" },
         handler: async () => {
           providerResponded = true;
-          try { await refresh(); say(subscription?.active ? "Pro is ready. Manage or cancel your subscription below." : "Authorization is being confirmed. Check status shortly; do not subscribe again."); }
+          try {
+            await refresh();
+            if (subscription?.active) sayReady();
+            else say("Authorization is being confirmed. Check status shortly; do not subscribe again.");
+          }
           catch (e) { say(e.message); }
         },
         modal: { ondismiss: () => {
@@ -931,7 +951,13 @@
     $("#startBasic").addEventListener("click", start);
     $("#refreshSubscription").addEventListener("click", async () => {
       busy = true; awaitingApproval = false; render();
-      try { await refresh(); say("Subscription status updated."); }
+      try {
+        const before = subscription?.active;
+        await refresh();
+        // The provider confirmed late: this is the moment Pro starts.
+        if (!before && subscription?.active) sayReady();
+        else say("Subscription status updated.");
+      }
       catch (e) { say(e.message); }
       finally { busy = false; render(); }
     });

@@ -7,7 +7,8 @@
   const handlers = new Map();
   const owner = () => window.MyReconAccount?.state().user?.uid || null;
   window.MyOsintCheckout = {
-    register(kind, read, restore) { handlers.set(kind, { read, restore }); }
+    // `full` starts the scan that payment unlocks: { can(report), run(report) }.
+    register(kind, read, restore, full) { handlers.set(kind, { read, restore, full }); }
   };
 
   function clear() {
@@ -75,6 +76,19 @@
       } else history.back();
     }
     button.addEventListener("click", goBack);
+    // Called once Pro is confirmed. Goes back to the report this person paid
+    // from, where the full scan starts. False when there is nothing to run.
+    let returning = false;
+    window.MyOsintCheckout.paid = () => {
+      if (returning) return true;
+      const saved = pending();
+      if (!saved?.full) return false;
+      saved.paid = true;
+      try { sessionStorage.setItem(slot, JSON.stringify(saved)); } catch { return false; }
+      returning = true;
+      setTimeout(goBack, 2500); // long enough to read the confirmation
+      return true;
+    };
     document.querySelector(".ms-header .brand")?.addEventListener("click", event => {
       if (button.hidden || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !pending()) return;
       event.preventDefault();
@@ -123,7 +137,7 @@
         const cipher = await crypto.subtle.encrypt({ name:"AES-GCM", iv }, key, new TextEncoder().encode(json));
         if (owner() !== uid || handler.read() !== report) { leaving = false; return; }
         sessionStorage.setItem(slot, JSON.stringify({
-          id, expires, signedIn:!!uid, entry:window.navigation?.currentEntry?.key, iv:encode(iv), payload:encode(cipher)
+          id, expires, signedIn:!!uid, full:!!handler.full?.can(report), entry:window.navigation?.currentEntry?.key, iv:encode(iv), payload:encode(cipher)
         }));
         history.replaceState({ ...history.state, msCheckout:{ key, id, expires } }, "");
         location.assign(url);
@@ -158,8 +172,13 @@
       // A guest can sign in at checkout. Never restore a member's report
       // under a different identity, even when the new account has Pro.
       if (interacted || (uid && uid !== owner()) || Date.now() >= msCheckout.expires) return;
-      const output = handlers.get(kind)?.restore(report);
+      const handler = handlers.get(kind);
+      const output = handler?.restore(report);
       if (!output) return;
+      if (saved.paid && owner() && handler.full?.run(report)) {
+        requestAnimationFrame(() => output.scrollIntoView({ block:"start", behavior:"instant" }));
+        return;
+      }
       const notice = document.createElement("p");
       notice.className = "ms-return-note";
       notice.setAttribute("role", "status");
@@ -167,7 +186,8 @@
       output.prepend(notice);
       requestAnimationFrame(() => notice.scrollIntoView({ block:"start", behavior:"instant" }));
     } catch {
-      // A corrupt or unavailable copy must never trigger a new scan.
+      // A corrupt or unavailable copy must never trigger a new scan. Only a
+      // confirmed payment does, once, because the saved copy is cleared first.
     }
   });
 })();
