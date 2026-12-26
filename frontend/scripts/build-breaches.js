@@ -705,7 +705,7 @@ function article(b, editorial, siblings, tale = readStory(b.Name)) {
     headline: own ? `${phrase}: ${countText(b)}` : `${phrase}: ${num(b.PwnCount)} email addresses listed`,
     description: lead,
     // Use the dated MyRecon revision. HIBP dates belong to the source record.
-    dateModified: archiveUpdate?.date,
+    dateModified: own ? own.checked : archiveUpdate?.date,
     citation: own ? Object.values(own.sources).map(s => ({ "@type": "CreativeWork", name: `${s.publisher}: ${s.title}`, url: s.url })) : { "@type": "CreativeWork", name: `${b.Title} entry in Have I Been Pwned`, url: recordUrl },
     author: { "@type": "Organization", name: "MyRecon", url: `${SITE}/about.html` },
     editor: { "@type": "Person", "@id": `${SITE}/founder.html#person`, name: "Aryan Walia", url: `${SITE}/founder.html` },
@@ -764,7 +764,7 @@ function article(b, editorial, siblings, tale = readStory(b.Name)) {
         <div>
           <span class="kicker">${esc(year)} · ${b.IsStealerLog ? "Stealer log collection" : isProfileScrape ? "Public data scrape" : "Data breach"}</span>
           <h1>${esc(b.Title)}</h1>
-          ${archiveUpdate ? `<p class="meta">MyRecon source notes updated <time datetime="${archiveUpdate.date}">${prettyDate(archiveUpdate.date)}</time> · <a href="https://github.com/4ryanwalia/Myrecon/commit/${archiveUpdate.revision}">View the update</a></p>` : ""}
+          ${own ? `<p class="meta">Sources last checked <time datetime="${own.checked}">${prettyDate(own.checked)}</time></p>` : archiveUpdate ? `<p class="meta">MyRecon source notes updated <time datetime="${archiveUpdate.date}">${prettyDate(archiveUpdate.date)}</time> · <a href="https://github.com/4ryanwalia/Myrecon/commit/${archiveUpdate.revision}">View the update</a></p>` : ""}
           ${timeline ? `<p class="meta">${timeline}</p>` : ""}
         </div>
       </header>
@@ -863,8 +863,10 @@ function ownRecord(own) {
     [own.public.label, prettyDate(own.public.date), own.public.source],
     ["Company response", own.status.text, own.status.source],
     own.count && ["Number reported", `${own.count.approximate ? "About " : ""}${num(own.count.value)} ${own.count.unit}, counted by ${own.count.by}`, own.count.source],
-    ...own.exposed.map(item => [`Exposed: ${item.data.toLowerCase().replace(/^ip /, "IP ")}`, item.note || "Reported in the leaked data", item.source]),
-    ...(own.disputed || []).map(item => ["Not proven", item.text, item.source]),
+    // One row per source, not one per data type: five identical rows say nothing.
+    ...[...new Set(own.exposed.map(item => item.source))].map(id => ["Data reported in the leak",
+      own.exposed.filter(item => item.source === id).map(item => item.data + (item.note ? ` (${item.note.replace(/^./, c => c.toLowerCase())})` : "")).join("; "), id]),
+    ...(own.disputed || []).map(item => ["Disputed or unproven", item.text, item.source]),
   ].filter(Boolean);
   return `      <h2 id="record">What we checked, and where</h2>
       <div class="bx-record-wrap"><table class="data-table bx-record">
