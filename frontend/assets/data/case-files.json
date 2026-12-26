@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-25T07:43:27.856Z",
+  "generated": "2026-12-26T07:21:07.649Z",
   "source": "MyRecon Case Files",
   "index": "https://www.myrecon.xyz/breaches/case-files/",
   "count": 66,
-  "words": 193162,
+  "words": 190619,
   "cases": [
     {
       "slug": "irhythm-2026",
@@ -10661,130 +10661,72 @@
       "headline": "PlayStation Network, 2011: 77 million accounts and 23 days offline",
       "kicker": "2011 · Gaming",
       "subject": "PlayStation Network outage and data breach",
-      "blurb": "Sony said the passwords were not stored in plain text. It took a week to say what they were stored as, and by then the damage to trust was done.",
-      "description": "Sony took PlayStation Network down for 23 days after attackers took 77 million account records. The ICO later found the attack could have been prevented.",
+      "blurb": "Sony warned players that their details were gone six days after it switched the network off. The UK regulator later said up-to-date software could have stopped the attack.",
+      "description": "Sony took PlayStation Network down for 23 days after attackers took details from about 77 million accounts. The UK regulator later said it could have been prevented.",
       "story": {
         "background": [
-          "Between April 17 and April 19, 2011, intruders breached Sony’s PlayStation Network (PSN) and Qriocity infrastructure, exposing personal records tied to approximately 77 million registered accounts worldwide. The PlayStation Network hack 2011 forced Sony to pull the entire service offline on April 20, triggering an unprecedented PSN 23 days outage that cut off millions of console owners from online multiplayer, digital storefronts, and media services.",
-          "Days later, on May 2, Sony disclosed a second intrusion at its San Diego data center that compromised another 24.6 million Sony Online Entertainment (SOE) accounts, alongside roughly 12,700 non-U.S. payment card numbers and 10,700 European direct-debit records stored in an outdated 2007 database.",
-          "At the heart of the Sony PSN breach 77 million crisis was a breakdown in basic perimeter hygiene and credential protection, compounded by a slow, opaque disclosure timeline.",
-          "Following a wave of distributed denial-of-service (DDoS) attacks, the intruders exploited vulnerabilities in application servers, operated inside the network for days without detection, and exfiltrated names, physical addresses, dates of birth, email addresses, login credentials, and purchase histories.",
-          "Sony waited seven days after shutting down the network to warn users that their personal data had been stolen, an interval that drew sharp scrutiny from U.S. lawmakers.",
-          "In January 2013, the UK’s data protection watchdog issued the Sony ICO £250000 fine, its maximum penalty against a private company, ruling that the breach was preventable because Sony failed to keep its software patched and did not protect user passwords to a standard expected of a major technology firm."
+          "On 20 April 2011 PlayStation Network stopped working. Two days later Sony said someone had broken in. Only on 26 April did it tell players that their names, addresses, dates of birth and passwords had been taken. About 77 million accounts were affected.",
+          "A separate Sony business, which ran PC games such as EverQuest, then found that details from another 24.6 million accounts might have been taken too. The network stayed off for 23 days while Sony investigated and tightened its security."
         ],
         "how": [
-          "Intrusion into application servers running outdated, unpatched software behind an inadequately protected network boundary",
-          "Technical Vector and the SQL Injection Question Pinpointing the exact entry vector requires separating verified findings from overlapping 2011 incidents. In the case of the PlayStation Network, the UK Information Commissioner’s Office (ICO) determined that attackers exploited a known \"vulnerability\" in Sony’s network immediately following the DDoS attacks that flooded its systems with traffic requests.",
-          "Congressional questioning and regulatory reviews focused on unpatched application servers, specifically Apache web servers, sitting behind an inadequately defended perimeter. In public commentary and retrospective searches, the PlayStation Network SQL injection phrase is frequently used to describe Sony’s 2011 security failures."
+          "Not established. Sony and the UK regulator gave different accounts.",
+          "The UK's data protection regulator, the Information Commissioner's Office (ICO), said the attack could have been prevented if Sony's software had been up to date. Sony had told a US House hearing that its web servers were fully patched and behind firewalls. Many articles say it was an SQL injection attack, a trick that sends commands to a database through a web form.",
+          "We could not confirm that for PlayStation Network. That method is documented for a different attack, on the Sony Pictures website a few weeks later. A member of the group LulzSec went to prison for that one."
         ],
         "motive": [
-          "Financial and opportunistic network intrusion targeting gaming accounts and payment records; Sony's broader corporate network was subsequently hit by LulzSec."
+          "Nobody knows. The attackers were never identified and we found no confirmed ransom demand. Sony found a file named \"Anonymous\" on one of its game servers, containing the words \"We are Legion\". Anonymous denied taking part, and anyone could have left the file."
         ],
         "outcome": [
-          "Sony estimated around $171 million; the UK ICO fined it £250,000 in 2013",
-          "Congressional Hearings, Law Enforcement, and Criminal Sentences Sony alerted the FBI on April 22, 2011, two days after shutting down PSN, and retained three external forensic firms to trace the intrusion.",
-          "On Capitol Hill, the House Subcommittee on Commerce, Manufacturing, and Trade held two hearings examining the crisis: a May 4 session featuring written answers from Sony Computer Entertainment America Chairman Kazuo Hirai, and a June 2 hearing where Schaaff testified alongside Epsilon general counsel Jeanette Fitzgerald. Lawmakers used both breaches to press for federal data-security legislation that would replace the patchwork of state notification rules.",
-          "While the perpetrators of the April PSN intrusion were never publicly charged, federal investigators dismantled the LulzSec crew behind the follow-on Sony Pictures attack. Following an investigation by the Los Angeles Electronic Crimes Task Force, comprising the FBI, the U.S.",
+          "About $171 million by Sony's own estimate in May 2011 (14 billion yen), plus a £250,000 fine in the UK.",
+          "The UK fine came in January 2013. The ICO said passwords had not been handled securely, and the amount was the largest it had given a private company at that point. Sony appealed, then dropped the appeal in July 2013, saying it still disagreed but did not want to reveal details of its network security. In the US, users brought a class action.",
+          "A judge gave the settlement first approval in July 2014, with about $15 million in games, refunds and other benefits. Sony denied doing anything wrong. Claims closed on 31 August 2015, so there is nothing left to claim now. Sony also set up a new, more secure data centre and appointed a chief information security officer.",
           "Reported scale: 77 million PSN accounts, plus 24.6 million Sony Online Entertainment accounts."
         ],
         "details": [
           {
-            "title": "Timeline of Intrusion, Shutdown, and Disclosure",
+            "title": "Day by day",
             "paragraphs": [
-              "The intrusion unfolded against a backdrop of escalating hostility between Sony and online hacktivists. According to congressional testimony from Tim Schaaff, president of Sony Network Entertainment International, the underground collective Anonymous had called for and launched massive DDoS attacks against Sony websites in retaliation for Sony’s federal court lawsuit seeking to protect its PlayStation 3 intellectual property.",
-              "During or shortly after those DDoS floods overwhelmed network traffic, one or more attackers gained a foothold inside the PSN and Qriocity server environment between April 17 and April 19.",
-              "Lawmakers later noted that it took Sony engineers several days to realize an intrusion was underway, giving the attackers window-wide access to internal servers. On Tuesday, April 19, Sony detected the first concrete indicators of unauthorized activity and took four servers offline, machines Schaaff later described as the attackers’ likely initial entry point.",
-              "However, UK regulators subsequently concluded that Sony failed to remediate the underlying vulnerability even after spotting the unauthorized access on April 19.",
-              "By Wednesday, April 20, Sony’s incident-response team realized the compromise extended beyond the initial four machines and pulled the plug on all 130 PSN servers to halt further exfiltration. That shutdown marked day one of a 23-day blackout. Sony retained two external forensic firms to investigate the breach, followed by a third forensic firm as the complexity of the intrusion became clear.",
-              "On Friday, April 22, two days after the shutdown, Sony alerted the FBI and posted an initial notice on the official PlayStation Blog acknowledging an external intrusion, though it did not yet specify that customer data had been stolen.",
-              "When pressed by members of Congress on why Sony waited two days to contact federal law enforcement, Schaaff testified that the company notified the FBI as soon as it had clear evidence of an unauthorized, illegal intrusion.",
-              "It was not until Monday, April 25, that forensic investigators confirmed the scope of the compromised personal data and determined they could not rule out potential access to credit card tables.",
-              "On Tuesday, April 26, seven days after first spotting the breach, Sony issued a public notice confirming that customer personal information had been stolen and began emailing individual account holders directly. The seven-day gap between the April 20 shutdown and the April 26 breach disclosure became a central point of contention before the U.S. House Subcommittee on Commerce, Manufacturing and Trade.",
-              "Schaaff defended the delay, arguing that issuing vague or speculative warnings before forensic verification would have been irresponsible.",
-              "The crisis widened on May 1 when Sony discovered that a separate intrusion had hit Sony Online Entertainment’s San Diego infrastructure, prompting an SOE shutdown and user notification on May 2. Rather than patching the legacy PSN environment and rushing it back online, Sony’s engineering leadership concluded the compromised infrastructure could not be trusted.",
-              "The company instead rebuilt PSN inside a new, undisclosed data center, bringing services back online in phases starting May 14, 2011, 23 days after the shutdown began."
+              "17 to 19 April 2011: attackers are inside the network. On 19 April Sony's staff notice servers behaving oddly and take four of them offline.",
+              "20 April: Sony shuts down all 130 servers to stop any more unauthorised activity.",
+              "22 April: Sony tells the FBI, and tells players there has been an intrusion.",
+              "25 April: investigators confirm how much personal data was involved.",
+              "26 April: Sony tells the public that personal data was taken.",
+              "2 May: Sony Online Entertainment, the PC games business, goes offline after finding its own break-in.",
+              "14 May, US time (15 May in Tokyo): service starts to return, country by country."
             ]
           },
           {
-            "title": "How the Breach Happened",
+            "title": "How the attackers got in",
             "paragraphs": [
-              "Pinpointing the exact entry vector requires separating verified findings from overlapping 2011 incidents. In the case of the PlayStation Network, the UK Information Commissioner’s Office (ICO) determined that attackers exploited a known \"vulnerability\" in Sony’s network immediately following the DDoS attacks that flooded its systems with traffic requests.",
-              "Congressional questioning and regulatory reviews focused on unpatched application servers, specifically Apache web servers, sitting behind an inadequately defended perimeter.",
-              "In public commentary and retrospective searches, the PlayStation Network SQL injection phrase is frequently used to describe Sony’s 2011 security failures.",
-              "Strictly speaking, however, the verified record ties SQL injection to a separate wave of attacks weeks later: between late May and early June 2011, the hacktivist group LulzSec used an SQL injection attack against Sony Pictures Entertainment’s website to extract names, addresses, phone numbers, and email addresses, leading to the 2013 federal sentencing of LulzSec member Cody Andrew Kretsinger.",
-              "While unpatched web and application servers enabled the April PSN intrusion, neither Sony’s congressional testimony nor the ICO’s published findings confirmed SQL injection as the specific exploit used to breach PSN itself.",
-              "Whether through unpatched software or lateral movement, the breach exposed structural weaknesses in how Sony segmented and governed its network. Once inside the initial four entry-point servers, the attackers explored the environment over multiple days and reached databases holding 77 million user profiles.",
-              "Before April 2011, Sony Network Entertainment did not have a Chief Information Security Officer (CISO) in place, an omission that Subcommittee Chair Mary Bono Mack questioned directly during congressional hearings.",
-              "Sony’s handling of stored credentials also drew sharp regulatory criticism. Under questioning from lawmakers, Schaaff confirmed that PSN user passwords were protected using cryptographic hash functions rather than encryption, describing hashing as \"irreversible encryption\" and standard industry practice. Sony’s initial public communications had stated vaguely that passwords were \"not stored in plain text\" before clarifying that they were hashed.",
-              "The UK ICO rejected Sony’s defense, concluding in January 2013 that passwords were not handled securely and that a technology company of Sony’s resources \"should have known better\".",
-              "Several core facts of the 2011 breach remain formally disputed between Sony, regulators, and outside investigators:",
-              "Patching and Firewalls: In congressional testimony, Schaaff called media reports of unpatched software \"patently false,\" asserting that Sony’s Apache servers were \"fully up to date, fully patched\" and protected by \"several layers of firewalls\". The UK ICO directly contradicted that assessment in 2013, concluding that the breach could have been prevented if Sony’s software had been up to date.",
-              "Sony \"strongly disagreed\" with the ICO’s £250,000 penalty and stated it planned to appeal.",
-              "Credit Card Exposure: Sony maintained that PSN credit card tables were encrypted, that database logs showed no evidence of card access, and that major card issuers reported no resulting fraud.",
-              "While the ICO likewise noted there was no evidence encrypted payment card details were accessed and personal data was unlikely to have been used for fraud, both Sony and lawmakers acknowledged they could not prove a negative or rule out card access with absolute certainty.",
-              "Attribution: Sony’s written response to the House of Representatives noted that intruders planted a file named \"Anonymous\" reading \"We are Legion\" on an SOE server. Yet Anonymous formally denied responsibility for the PSN hack in May 2011, and the ICO stated in 2013 that it remained unknown who carried out the attack.",
-              "Despite those disputes, Sony’s post-breach overhaul effectively conceded the architectural gaps: the company appointed its first CISO, deployed enhanced intrusion detection and additional firewalls, and estimated its direct breach response, forensics, legal, and outage costs at roughly $171 million in FY2011 filings, alongside a $15 million U.S. class-action settlement in 2014."
+              "The UK's data protection regulator, the Information Commissioner's Office (ICO), said the attack could have been prevented if Sony's software had been up to date. Sony had told a US House hearing that its web servers were fully patched and behind firewalls.",
+              "Many articles say it was an SQL injection attack, a trick that sends commands to a database through a web form. We could not confirm that for PlayStation Network. That method is documented for a different attack, on the Sony Pictures website a few weeks later. A member of the group LulzSec went to prison for that one."
             ]
           },
           {
-            "title": "Why it happened and attacker motive",
+            "title": "What was taken",
             "paragraphs": [
-              "The PlayStation Network hack 2011 unfolded during a public confrontation between Sony and online hacktivists. In congressional testimony, Tim Schaaff, president of Sony Network Entertainment International, stated that the underground collective Anonymous had called for and carried out massive distributed denial-of-service (DDoS) attacks against Sony websites in retaliation for Sony filing a federal court lawsuit to protect its PlayStation 3 intellectual property.",
-              "During or shortly after those DDoS floods overwhelmed Sony’s traffic defenses, skilled intruders slipped into the PlayStation Network (PSN) and Sony Online Entertainment (SOE) environments.",
-              "In written testimony to the U.S. House of Representatives on May 4, 2011, Sony reported that investigators found a file named \"Anonymous\" containing the phrase \"We are Legion\" planted on an SOE server. Even so, formal attribution for the Sony PSN breach 77 million incident remains unresolved.",
-              "Anonymous publicly denied responsibility for the PSN intrusion in May 2011, and the UK Information Commissioner’s Office (ICO) concluded in January 2013 that it was still not known who carried out the attack.",
-              "Unlike profit-driven intrusions aimed at immediate payment-card theft or extortion, the April 2011 breach left no verified trail of financial monetization. Major credit card companies reported no fraudulent transactions directly tied to the PSN intrusion.",
-              "In its 2013 enforcement ruling, the UK ICO likewise noted there was no evidence that encrypted payment card details were accessed and concluded that the stolen personal data was \"unlikely to have been used for fraudulent purposes\".",
-              "That outcome did not eliminate consumer risk. Regulators warned that exposing names, physical addresses, dates of birth, email addresses, and account passwords left millions of gamers vulnerable to identity theft and credential-stuffing attacks. Weeks later, between late May and early June 2011, a separate hacktivist group affiliated with Anonymous, known as LulzSec, targeted Sony Pictures Entertainment to embarrass the company and dump customer data online.",
-              "Although retrospective searches for PlayStation Network SQL injection often blur Sony’s 2011 incidents together, the verified record ties SQL injection specifically to LulzSec’s attack on the Sony Pictures website, which exposed names, addresses, phone numbers, and email addresses for tens of thousands of customers.",
-              "Beyond external attackers, U.S. lawmakers and UK regulators pointed to structural incentives that left consumer data exposed. At a June 2, 2011 congressional hearing examining both the Sony and Epsilon breaches, House members noted that while 46 states had breach notification laws, no federal statute required companies holding personally identifiable information to maintain baseline security safeguards or follow a uniform national disclosure timeline.",
-              "Inside Sony, rapid growth outpaced security governance. Schaaff described the network as a \"very fast-growing business\" and confirmed under questioning that Sony Network Entertainment did not have a Chief Information Security Officer (CISO) in place before the April breaches.",
-              "The UK ICO was far blunter, ruling that a technology company with Sony’s technical expertise and financial resources \"should have known better\" and failed to make data security a priority."
+              "Taken, according to Sony: name, address, country, email address, date of birth, PlayStation username and password.",
+              "Possibly taken: purchase history, billing address and the answers to security questions.",
+              "Could not be ruled out: card numbers and expiry dates. Sony said the card data was encrypted.",
+              "From Sony Online Entertainment: an old database from 2007 with about 12,700 card numbers from outside the US, and 10,700 direct debit records from Austria, Germany, the Netherlands and Spain.",
+              "Sony first said only that the passwords had not been encrypted, which sounded as if they were readable. On 2 May it explained that they had been hashed, a kind of scrambling meant to work in one direction only."
             ]
           },
           {
-            "title": "What happened next: investigation, regulatory response, and aftermath",
+            "title": "What happened next",
             "paragraphs": [
-              "Sony alerted the FBI on April 22, 2011, two days after shutting down PSN, and retained three external forensic firms to trace the intrusion.",
-              "On Capitol Hill, the House Subcommittee on Commerce, Manufacturing, and Trade held two hearings examining the crisis: a May 4 session featuring written answers from Sony Computer Entertainment America Chairman Kazuo Hirai, and a June 2 hearing where Schaaff testified alongside Epsilon general counsel Jeanette Fitzgerald. Lawmakers used both breaches to press for federal data-security legislation that would replace the patchwork of state notification rules.",
-              "While the perpetrators of the April PSN intrusion were never publicly charged, federal investigators dismantled the LulzSec crew behind the follow-on Sony Pictures attack. Following an investigation by the Los Angeles Electronic Crimes Task Force, comprising the FBI, the U.S.",
-              "Secret Service, and local law enforcement, LulzSec member Cody Andrew Kretsinger (\"recursion\") was sentenced in April 2013 to one year and one day in federal prison, one year of home detention, 1,000 hours of community service, and $605,663 in restitution. A second LulzSec member, Raynaldo Rivera (\"neuron\"), pleaded guilty to conspiracy charges in October 2012.",
-              "The sharpest regulatory rebuke came in January 2013, when the UK ICO issued the Sony ICO £250000 fine under the Data Protection Act, the maximum penalty the watchdog could impose on a private company and the third-largest fine in its history.",
-              "Following an investigation opened in April 2011, the ICO ruled that the PlayStation Network hack 2011 could have been prevented if Sony’s software had been kept up to date and if user passwords had been handled securely.",
-              "Regulators also found that Sony failed to fix the underlying vulnerability even after spotting unauthorized access on April 19, 2011. Sony \"strongly disagreed\" with the ruling and announced plans to appeal, pointing to the ICO’s own finding that card details were not shown to be compromised and personal data was unlikely to have been misused for fraud.",
-              "The PSN 23 days outage and its fallout carried heavy financial and reputational costs. Sony’s share price fell as investors weighed the damage, and then-CEO Sir Howard Stringer issued a public apology. In its FY2011 financial filings, Sony estimated direct breach response, forensics, legal, and outage costs at roughly $171 million.",
-              "To retain customers, the company offered complimentary identity theft protection and a global \"Welcome Back\" package featuring free game downloads, 30 days of free PlayStation Plus and Music Unlimited access, and subscription extensions covering the downtime. In 2014, Sony also agreed to a roughly $15 million U.S. consumer class-action settlement covering games, store credits, and loss reimbursements.",
-              "Operationally, Sony treated the legacy environment as untrustworthy and rebuilt PSN inside a new data center at an undisclosed location. The company appointed its first CISO, added firewalls, upgraded intrusion detection and unusual-activity monitoring, strengthened encryption, and enforced mandatory password resets across accounts.",
-              "As forensic work progressed, several early public claims were revised or clarified:",
-              "Account Scope: The initial April 26 estimate of 77 million PSN and Qriocity accounts expanded on May 2 when Sony disclosed the separate SOE intrusion affecting 24.6 million accounts, plus roughly 12,700 non-U.S. payment card numbers and 10,700 European direct-debit records from an outdated 2007 database.",
-              "Password Protection: Sony initially told users that passwords were \"not stored in plain text\" before clarifying in congressional testimony that they were protected using cryptographic hash functions rather than reversible encryption.",
-              "Credit Card Exposure: On April 25 and 26, Sony warned that it could not rule out credit card theft; by June 2, Schaaff testified that six weeks of database log analysis showed no evidence of card access and substantial evidence suggesting card tables were untouched."
+              "The UK fine came in January 2013. The ICO said passwords had not been handled securely, and the amount was the largest it had given a private company at that point. Sony appealed, then dropped the appeal in July 2013, saying it still disagreed but did not want to reveal details of its network security.",
+              "In the US, users brought a class action. A judge gave the settlement first approval in July 2014, with about $15 million in games, refunds and other benefits. Sony denied doing anything wrong. Claims closed on 31 August 2015, so there is nothing left to claim now.",
+              "Sony also set up a new, more secure data centre and appointed a chief information security officer."
             ]
           },
           {
-            "title": "Practical Lessons for Security Teams and Individuals",
+            "title": "If you had an account then",
             "paragraphs": [
-              "During the PlayStation Network hack 2011, attackers exploited a vulnerability in Sony’s network immediately after distributed denial-of-service (DDoS) attacks flooded its systems with traffic requests. Even after spotting unauthorized access on April 19, 2011, Sony failed to fix the underlying vulnerability.",
-              "Security teams cannot treat DDoS mitigation as a standalone exercise; high-volume traffic spikes require parallel monitoring for application-layer intrusions and rapid patching of known software flaws.",
-              "As the Sony ICO £250000 fine made clear, regulators expect organizations with technical expertise and resources to keep software up to date and handle passwords securely rather than letting rapid business growth outpace basic defenses.",
-              "The follow-on PlayStation Network SQL injection wave, technically LulzSec’s May and June 2011 SQL injection attacks against Sony Pictures Entertainment, also showed how public-facing web flaws invite repeat targeting once an organization’s defenses are in question.",
-              "Sony Network Entertainment did not have a Chief Information Security Officer (CISO) in place before April 2011, an omission that drew pointed questioning from Congress. Following the Sony PSN breach 77 million incident, Sony concluded its legacy environment could not be trusted and rebuilt the network inside a new data center with additional firewalls, stronger encryption, mandatory password resets, and automated intrusion detection.",
-              "That decision helped push multi-week full infrastructure rebuilds into mainstream incident-response practice whenever attackers gain deep persistence. For security teams, clear executive ownership, network segmentation, and continuous monitoring must exist before an intrusion forces a PSN 23 days outage.",
-              "Lawmakers criticized Sony for waiting seven days, from shutting down the network on April 20 to warning users of data theft on April 26, and for initially posting intrusion news on the PlayStation Blog rather than emailing customers directly right away.",
-              "While Sony argued it needed time to verify facts before issuing warnings, Representative Marsha Blackburn warned that lagging notifications leave consumers exposed to identity theft and phishing schemes.",
-              "For individuals, the lesson is equally direct: treat exposed profile details, names, birth dates, physical addresses, and email addresses, as lasting identity-theft risks, since those same data points are routinely used to verify accounts online."
-            ]
-          },
-          {
-            "title": "Concrete Remediation Steps for Exposed Users",
-            "paragraphs": [
-              "Because the PlayStation Network hack 2011 exposed login credentials protected by cryptographic hashes rather than encryption, a practice UK regulators faulted as insecure, anyone whose account was active in April 2011 should change their PlayStation Network password immediately. Users should also replace any identical or similar passwords used on email, banking, or shopping accounts.",
-              "Maintaining unique passwords per service prevents attackers from turning one leaked database into access across unrelated accounts.",
-              "Although Sony and major card issuers reported no verified wave of PSN-linked card fraud, Sony could not initially rule out payment-card access and later disclosed a separate May 2011 Sony Online Entertainment breach involving roughly 12,700 non-U.S. payment card numbers and 10,700 European direct-debit records from an outdated 2007 database. Affected users should take the following steps:",
-              "Enroll in identity protection: Activate complimentary identity theft protection programs when offered by the breached company.",
-              "Audit financial accounts and credit reports: Request credit reports, place fraud alerts on credit files, and check bank and card statements regularly for unauthorized charges.",
-              "Guard against follow-on phishing: Treat unsolicited emails or phone calls requesting credit card numbers or login details as potential scams tied to the leaked contact lists.",
-              "Limit stored payment methods: As some PlayStation users noted during the outage, funding digital wallets with prepaid PSN cards rather than storing payment cards on gaming accounts reduces future financial exposure."
+              "If you still use your 2011 PlayStation password anywhere, change it there.",
+              "Change old security answers too. \"First school\" and \"mother's maiden name\" do not expire, and many sites ask the same questions.",
+              "Turn on two-step verification or a passkey for your PlayStation account.",
+              "Ignore any message offering compensation for the 2011 hack."
             ]
           }
         ]
@@ -10792,48 +10734,88 @@
       "check_targets": [],
       "source_links": [
         {
-          "label": "PlayStation Blog: Sony's Response to the U.S. House of Representatives, May 2011",
+          "label": "PlayStation Blog: Update on PlayStation Network and Qriocity, 26 April 2011",
+          "url": "https://blog.playstation.com/2011/04/26/update-on-playstation-network-and-qriocity/",
+          "note": "supports the first public notice and the list of data taken. Read 24 December 2026."
+        },
+        {
+          "label": "PlayStation Blog: PlayStation Network security update, 2 May 2011",
+          "url": "https://blog.playstation.com/2011/05/02/playstation-network-security-update/",
+          "note": "supports the passwords being hashed, not encrypted. Read 24 December 2026."
+        },
+        {
+          "label": "PlayStation Blog: Sony's response to the US House of Representatives, 4 May 2011",
           "url": "https://blog.playstation.com/2011/05/04/sonys-response-to-the-u-s-house-of-representatives/",
-          "note": "Primary or investigative reporting on the incident."
+          "note": "supports the day-by-day account and the planted file. Read 24 December 2026."
         },
         {
-          "label": "U.S. House Hearing Serial No. 112-55: Sony and Epsilon, June 2011",
+          "label": "US House hearing 112-55: Sony and Epsilon, 2 June 2011",
           "url": "https://www.govinfo.gov/content/pkg/CHRG-112hhrg71258/html/CHRG-112hhrg71258.htm",
-          "note": "Primary or investigative reporting on the incident."
+          "note": "supports Sony's testimony on patched servers and the later security changes. Read 24 December 2026."
         },
         {
-          "label": "The Guardian, \"Sony fined over PlayStation hack\", 24 January 2013",
+          "label": "Sony Online Entertainment press release, 3 May 2011 (archived copy)",
+          "url": "https://web.archive.org/web/2011/http://www.soe.com/securityupdate/pressrelease.vm",
+          "note": "supports the 24.6 million accounts and the 2007 database. Read 24 December 2026."
+        },
+        {
+          "label": "Sony press release on restoring service, 15 May 2011 (archived copy)",
+          "url": "https://web.archive.org/web/20160303234350/http://www.sony.net/SonyInfo/News/Press/201105/11-0515E/index.html",
+          "note": "supports the shutdown and restoration dates. Read 24 December 2026."
+        },
+        {
+          "label": "The Guardian: Sony fined over PlayStation hack, 24 January 2013",
           "url": "https://www.theguardian.com/technology/2013/jan/24/sony-fined-over-playstation-hack",
-          "note": "Primary or investigative reporting on the incident."
+          "note": "supports the UK fine, the regulator's findings and the denial by Anonymous. Read 24 December 2026."
         },
         {
-          "label": "U.S. DOJ, LulzSec member sentencing over 2011 Sony Pictures intrusion, 2013",
-          "url": "https://www.justice.gov/usao-cdca/pr/member-lulzsec-hacking-group-sentenced-over-year-federal-prison-2011-intrusion-sony",
-          "note": "Primary or investigative reporting on the incident."
+          "label": "SecurityWeek: Sony agrees to pay UK data breach fine, July 2013",
+          "url": "https://www.securityweek.com/sony-agrees-pay-uk-data-breach-fine/",
+          "note": "supports the withdrawn appeal. Read 24 December 2026."
+        },
+        {
+          "label": "PCMag: Sony's cost estimate for the PlayStation Network hack, 23 May 2011 (archived copy)",
+          "url": "https://web.archive.org/web/20180106/https://www.pcmag.com/article2/0,2817,2385790,00.asp",
+          "note": "supports the 14 billion yen estimate. Read 24 December 2026."
+        },
+        {
+          "label": "Game Informer: Court approves Sony settlement, 24 July 2014",
+          "url": "https://gameinformer.com/b/news/archive/2014/07/24/court-approves-sony-settlement-in-2011-data-breach-case",
+          "note": "supports the US settlement and its value. Read 24 December 2026."
+        },
+        {
+          "label": "Game Informer: Sony to compensate PlayStation Network account holders, 21 January 2015",
+          "url": "https://gameinformer.com/b/news/archive/2015/01/21/sony-to-compensate-playstation-network-account-holders-affected-by-2011-security-breach",
+          "note": "supports the 31 August 2015 claim deadline. Read 24 December 2026."
+        },
+        {
+          "label": "US Department of Justice: LulzSec member sentenced over Sony Pictures attack, 2013 (archived copy)",
+          "url": "https://web.archive.org/web/20191006130910/https://www.justice.gov/usao-cdca/pr/member-lulzsec-hacking-group-sentenced-over-year-federal-prison-2011-intrusion-sony",
+          "note": "supports the separate Sony Pictures attack. Read 24 December 2026."
         }
       ],
       "records": "77 million PSN accounts, plus 24.6 million Sony Online Entertainment accounts",
       "people_count": 77000000,
-      "occurred": "17 – 19 April 2011",
+      "occurred": "17 to 19 April 2011",
       "disclosed": "26 April 2011",
-      "vector": "Intrusion into application servers running outdated, unpatched software behind an inadequately protected network boundary",
-      "actor": "Never definitively attributed; several groups were speculated about at the time and none established",
-      "cost": "Sony estimated around $171 million; the UK ICO fined it £250,000 in 2013",
+      "vector": "Not established. Sony and the UK regulator gave different accounts.",
+      "actor": "Never identified. Anonymous denied taking part",
+      "cost": "About $171 million by Sony's own estimate in May 2011 (14 billion yen), plus a £250,000 fine in the UK.",
       "exposed": [
         "Names",
         "Addresses",
         "Email addresses",
         "Dates of birth",
-        "PSN login credentials",
-        "Purchase history",
-        "Some card details on file"
+        "PSN usernames and hashed passwords",
+        "Possibly purchase history and security answers",
+        "Card numbers and expiry dates could not be ruled out"
       ],
       "sort_date": "2011-04-26",
       "published": "2026-09-14",
-      "updated": "2026-12-16",
-      "reading_minutes": 14,
-      "word_count": 3136,
-      "sources": 4
+      "updated": "2026-12-26",
+      "reading_minutes": 3,
+      "word_count": 593,
+      "sources": 12
     },
     {
       "slug": "rockyou-2009",
