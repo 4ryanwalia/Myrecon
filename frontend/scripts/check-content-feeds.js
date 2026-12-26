@@ -4,22 +4,28 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 function checkFeeds(read, now = Date.now()) {
   const breaches = read('assets/data/breaches.json');
+  const archive = read('assets/data/breach-archive.json');
   const cases = read('assets/data/case-files.json');
   const apiBreaches = read('data/v1/breaches.json');
   const apiCases = read('data/v1/case-files.json');
-  for (const feed of [breaches, cases]) {
+  for (const feed of [breaches, archive, cases]) {
     const age = now - Date.parse(feed.generated);
     assert.ok(Number.isFinite(age) && age >= -300000 && age < 36 * 3600000, 'Feed is stale or has an invalid generation date');
   }
   assert.ok(breaches.breaches.length && cases.cases.length, 'Refusing empty feeds');
-  assert.deepEqual(apiBreaches.breaches, breaches.breaches, 'Android and public breach API differ');
+  assert.deepEqual(apiBreaches.breaches, archive.breaches, 'Website and public breach API differ');
+  // Installed apps credit every entry to Have I Been Pwned, so only its entries go there.
+  assert.ok(breaches.breaches.every(item => item.source !== 'MyRecon'), 'A MyRecon record would be credited to HIBP in the app');
+  const shared = feed => new Map(feed.breaches.filter(item => item.source !== 'MyRecon').map(item => [item.name, item]));
+  const website = shared(archive), app = shared(breaches);
+  for (const [name, item] of website) assert.deepEqual(app.get(name), item, `Android feed differs for ${name}`);
   assert.equal(apiCases.case_files.length, cases.cases.length, 'Case counts differ');
   for (const published of apiCases.case_files) {
     const source = cases.cases.find(item => item.slug === published.slug);
     assert.ok(source, 'Public case missing from Android feed');
     for (const [field, value] of Object.entries(published)) assert.deepEqual(value, source[field], `Case ${published.slug}: ${field} differs`);
   }
-  for (const [items, key] of [[breaches.breaches, 'name'], [cases.cases, 'slug']]) {
+  for (const [items, key] of [[breaches.breaches, 'name'], [archive.breaches, 'name'], [cases.cases, 'slug']]) {
     assert.equal(new Set(items.map(item => item[key])).size, items.length, 'Duplicate feed entries');
     for (const item of items) {
       assert.ok(item.story && item.url.startsWith('https://www.myrecon.xyz/'), 'Missing story or canonical source URL');
@@ -31,7 +37,7 @@ async function main() {
   let read;
   const base = process.argv[2];
   if (base) {
-    const files = ['assets/data/breaches.json', 'assets/data/case-files.json', 'data/v1/breaches.json', 'data/v1/case-files.json'];
+    const files = ['assets/data/breaches.json', 'assets/data/breach-archive.json', 'assets/data/case-files.json', 'data/v1/breaches.json', 'data/v1/case-files.json'];
     const data = {};
     for (const file of files) {
       const response = await fetch(new URL(file, base.endsWith('/') ? base : base + '/'), {signal: AbortSignal.timeout(20000)});

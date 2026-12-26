@@ -19,7 +19,9 @@ try{({writeIfChangedSafe}=require('./safe-fs'));}catch{
 }
 const root=path.resolve(__dirname,'..');
 const photos=require('../content/editorial-photography.json').photos;
-const breaches=JSON.parse(fs.readFileSync(path.join(root,'assets/data/breaches.json'),'utf8')).breaches;
+// The archive feed holds our own records; older checkouts only have breaches.json.
+const archiveFeed=['breach-archive.json','breaches.json'].map(name=>path.join(root,'assets/data',name)).find(file=>fs.existsSync(file));
+const breaches=JSON.parse(fs.readFileSync(archiveFeed,'utf8')).breaches;
 const cases=JSON.parse(fs.readFileSync(path.join(root,'assets/data/case-files.json'),'utf8')).cases;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>String(s||'').replace(/<[^>]*>/g,'').trim();

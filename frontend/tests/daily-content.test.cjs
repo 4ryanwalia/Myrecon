@@ -33,10 +33,19 @@ test('public API discovery points to the OpenAPI description for every feed', ()
 });
 test('feed validation rejects stale and divergent API payloads',()=>{
  const item = {name:'Example',slug:'example',story:{},url:'https://www.myrecon.xyz/breaches/example.html'};
- const data = {'assets/data/breaches.json':{generated:'2026-10-25T00:00:00Z',breaches:[item]},'assets/data/case-files.json':{generated:'2026-10-25T00:00:00Z',cases:[item]},'data/v1/breaches.json':{breaches:[item]},'data/v1/case-files.json':{case_files:[item]}};
+ const data = {'assets/data/breaches.json':{generated:'2026-10-25T00:00:00Z',breaches:[item]},'assets/data/breach-archive.json':{generated:'2026-10-25T00:00:00Z',breaches:[item]},'assets/data/case-files.json':{generated:'2026-10-25T00:00:00Z',cases:[item]},'data/v1/breaches.json':{breaches:[item]},'data/v1/case-files.json':{case_files:[item]}};
  const read = p=>data[p];
  assert.deepEqual(checkFeeds(read,Date.parse('2026-10-25T01:00:00Z')),{breaches:1,cases:1});
  assert.throws(()=>checkFeeds(read,Date.parse('2026-10-28T01:00:00Z')),/stale/);
  data['data/v1/breaches.json'].breaches=[];
  assert.throws(()=>checkFeeds(read,Date.parse('2026-10-25T01:00:00Z')),/differ/);
+});
+test('our own records never reach the app feed, which credits every entry to HIBP',()=>{
+ const item = {name:'Example',slug:'example',story:{},url:'https://www.myrecon.xyz/breaches/example.html'};
+ const own = {...item,source:'MyRecon'}, now = Date.parse('2026-10-25T01:00:00Z'), generated = '2026-10-25T00:00:00Z';
+ const feeds = (app,archive)=>({'assets/data/breaches.json':{generated,breaches:app},'assets/data/breach-archive.json':{generated,breaches:archive},'assets/data/case-files.json':{generated,cases:[item]},'data/v1/breaches.json':{breaches:archive},'data/v1/case-files.json':{case_files:[item]}});
+ const check = data=>checkFeeds(p=>data[p],now);
+ assert.deepEqual(check(feeds([item],[own])),{breaches:1,cases:1});
+ assert.throws(()=>check(feeds([own],[own])),/credited to HIBP/);
+ assert.throws(()=>check(feeds([{...item,name:'Other'}],[item])),/Android feed differs/);
 });

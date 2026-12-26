@@ -1123,50 +1123,10 @@ function readEditorial(name) {
   return body || null;
 }
 
-async function main() {
-  let res;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      res = await fetch(SOURCE, {
-        signal: AbortSignal.timeout(30000),
-        headers: {"User-Agent": "MyRecon-BreachFiles/1.0 (+https://www.myrecon.xyz)", Accept: "application/json"},
-      });
-      if (!res.ok) throw new Error(`HIBP returned HTTP ${res.status}`);
-      break;
-    } catch (error) {
-      if (attempt === 2) throw error;
-      await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
-    }
-  }
-  const all = await res.json();
-
-  if (!Array.isArray(all) || !all.length || all.some(b => !b.Name || !b.BreachDate || !Array.isArray(b.DataClasses))) throw new Error("invalid breach catalogue");
-  const items = select(applyRecords(all, loadRecords()));
-  if (!items.length) throw new Error("no breaches selected, refusing to publish an empty archive");
-
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  fs.mkdirSync(EDITORIAL_DIR, { recursive: true });
-
-  let edited = 0;
-  const unwritten = [];
-  items.forEach((b) => {
-    const editorial = readEditorial(b.Name);
-    if (editorial) edited += 1;
-    const tale = readStory(b.Name);
-    if (!tale && takeWords(editorial) < MIN_TAKE_WORDS) unwritten.push(b.Name);
-    fs.writeFileSync(
-      path.join(OUT_DIR, `${slug(b.Name)}.html`),
-      article(b, editorial, items, tale),
-      "utf8",
-    );
-  });
-  fs.writeFileSync(path.join(OUT_DIR, "index.html"), index(items), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "feed.xml"), rssFeed(items), "utf8");
-
-  // The feed the Android app reads. Everything the article shows, so a client
-  // never has to reproduce the scoring or re-fetch from HIBP.
-  const feed = {
+/** The JSON feed. Everything the article shows, so a client never has to
+ *  reproduce the scoring or re-fetch from HIBP. */
+function feedFor(items) {
+  return {
     generated: new Date().toISOString(),
     source: items.some(b => b.Own) ? `Have I Been Pwned and ${OWN_SOURCE}` : "Have I Been Pwned",
     licence: LICENCE,
@@ -1218,7 +1178,60 @@ async function main() {
       };
     }),
   };
-  fs.writeFileSync(path.join(DATA_DIR, "breaches.json"), JSON.stringify(feed, null, 2), "utf8");
+}
+
+async function main() {
+  let res;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      res = await fetch(SOURCE, {
+        signal: AbortSignal.timeout(30000),
+        headers: {"User-Agent": "MyRecon-BreachFiles/1.0 (+https://www.myrecon.xyz)", Accept: "application/json"},
+      });
+      if (!res.ok) throw new Error(`HIBP returned HTTP ${res.status}`);
+      break;
+    } catch (error) {
+      if (attempt === 2) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+    }
+  }
+  const all = await res.json();
+
+  if (!Array.isArray(all) || !all.length || all.some(b => !b.Name || !b.BreachDate || !Array.isArray(b.DataClasses))) throw new Error("invalid breach catalogue");
+  const items = select(applyRecords(all, loadRecords()));
+  if (!items.length) throw new Error("no breaches selected, refusing to publish an empty archive");
+
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.mkdirSync(EDITORIAL_DIR, { recursive: true });
+
+  let edited = 0;
+  const unwritten = [];
+  items.forEach((b) => {
+    const editorial = readEditorial(b.Name);
+    if (editorial) edited += 1;
+    const tale = readStory(b.Name);
+    if (!tale && takeWords(editorial) < MIN_TAKE_WORDS) unwritten.push(b.Name);
+    fs.writeFileSync(
+      path.join(OUT_DIR, `${slug(b.Name)}.html`),
+      article(b, editorial, items, tale),
+      "utf8",
+    );
+  });
+  fs.writeFileSync(path.join(OUT_DIR, "index.html"), index(items), "utf8");
+  fs.writeFileSync(path.join(OUT_DIR, "feed.xml"), rssFeed(items), "utf8");
+
+  // breach-archive.json feeds the website and the public API and carries our own
+  // records. breaches.json is what installed Android apps read, and they print
+  // "Have I Been Pwned" as the source of every entry, so it keeps HIBP's entries
+  // only: our numbers must not appear under HIBP's name. Move the app to the
+  // archive file once a release that reads "source" is out.
+  const upstream = new Map(all.map(b => [b.Name, b]));
+  const appItems = items.map(b => b.Own ? upstream.get(b.Name) : b).filter(b => b && !b.IsFabricated && !b.IsRetired)
+    .sort((a, b) => (b.BreachDate || "").localeCompare(a.BreachDate || ""));
+  const feed = feedFor(items);
+  fs.writeFileSync(path.join(DATA_DIR, "breach-archive.json"), JSON.stringify(feed, null, 2), "utf8");
+  fs.writeFileSync(path.join(DATA_DIR, "breaches.json"), JSON.stringify(feedFor(appItems), null, 2), "utf8");
 
   // sitemap.xml is owned by scripts/build-sitemap.js, which walks the output
   // directory after this script has written the articles. Maintaining a block

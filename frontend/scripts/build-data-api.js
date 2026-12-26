@@ -110,7 +110,7 @@ function envelope(extra) {
 }
 
 function main() {
-  const breachSrc = readJson("breaches.json");
+  const breachSrc = readJson("breach-archive.json");
   const caseSrc = readJson("case-files.json");
   const breaches = breachSrc.breaches || [];
   const cases = caseSrc.cases || [];
