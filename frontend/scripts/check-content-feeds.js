@@ -2,6 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
+// The site variant renames MyRecon, so own records are "anything not HIBP's".
+const isOwn = item => Boolean(item.source) && item.source !== 'Have I Been Pwned';
 function checkFeeds(read, now = Date.now()) {
   const breaches = read('assets/data/breaches.json');
   const archive = read('assets/data/breach-archive.json');
@@ -15,8 +17,8 @@ function checkFeeds(read, now = Date.now()) {
   assert.ok(breaches.breaches.length && cases.cases.length, 'Refusing empty feeds');
   assert.deepEqual(apiBreaches.breaches, archive.breaches, 'Website and public breach API differ');
   // Installed apps credit every entry to Have I Been Pwned, so only its entries go there.
-  assert.ok(breaches.breaches.every(item => item.source !== 'MyRecon'), 'A MyRecon record would be credited to HIBP in the app');
-  const shared = feed => new Map(feed.breaches.filter(item => item.source !== 'MyRecon').map(item => [item.name, item]));
+  assert.ok(breaches.breaches.every(item => !isOwn(item)), 'A MyRecon record would be credited to HIBP in the app');
+  const shared = feed => new Map(feed.breaches.filter(item => !isOwn(item)).map(item => [item.name, item]));
   const website = shared(archive), app = shared(breaches);
   for (const [name, item] of website) assert.deepEqual(app.get(name), item, `Android feed differs for ${name}`);
   assert.equal(apiCases.case_files.length, cases.cases.length, 'Case counts differ');
