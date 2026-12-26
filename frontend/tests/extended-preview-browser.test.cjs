@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..');
 const card = (platform, confidence = 'high') => ({ platform, url: `https://${platform.toLowerCase()}.example/sam`,
   category: 'profile', confidence, exists: true, verdict: 'found', username: 'sam' });
 
-async function open(t, { preview, width = 1280, scope = 'full' }) {
+async function open(t, { preview, width = 1280, scope = 'full', trial = true }) {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width, height: 900 } });
@@ -23,8 +23,8 @@ async function open(t, { preview, width = 1280, scope = 'full' }) {
     if (url.pathname.endsWith('/js/account.js')) {
       return route.fulfill({ contentType: 'application/javascript', body: `(() => {
         const state = { user: { uid: 'u' }, account: { standard_scans_left: 4, standard_scans_unlimited: false,
-          extended_scans_left: 0, trial_eligible: true, extended_preview_available: true } };
-        window.MyReconAccount = { enabled: true, ready: Promise.resolve(), state: () => state, onChange() {},
+          extended_scans_left: 0, trial_eligible: ${trial}, extended_preview_available: true } };
+        window.MyReconAccount = { enabled: true, ready: Promise.resolve(), state: () => state, canTryPro: () => ${trial}, onChange() {},
           refreshAccount: async () => {}, load: async () => {}, authHeaders: async () => ({ Authorization: 'Bearer x' }),
           signIn: async () => {}, friendly: e => e.message, avatarHtml: () => '', wireAvatar() {} };
       })();` });
@@ -65,7 +65,15 @@ for (const width of [1280, 360]) {
   test(`a free account runs one Extended scan and sees how many matches stay locked (${width}px)`, async t => {
     const { page, state, offer, get } = await open(t, { preview: { shown: 3, hidden: 5, unconfirmed: 2 }, width });
     assert.equal(await offer.innerText(), 'Check 3,000+ sites free');
-    assert.match(await get('.free-check').innerText(), /covers 560\+ of 3,000\+ sites[\s\S]*No payment details needed\. One free check per account/);
+    const text0 = await get('.free-check').innerText();
+    assert.match(text0, /covers 560\+ of 3,000\+ sites[\s\S]*Trial: payment authorization required\. Auto-renews until cancelled/);
+    assert.match(text0, /Free check: no payment details needed, one per account/);
+    const trial = get('.free-check .btn-primary');
+    assert.equal(await trial.innerText(), 'Try Pro free for 3 days');
+    assert.equal(await trial.getAttribute('href'), '/pricing#plans');
+    assert.equal(await trial.getAttribute('data-trial-offer'), 'extended_nudge');
+    const [first, second] = [await trial.boundingBox(), await offer.boundingBox()];
+    assert.ok(first.y < second.y || (first.y === second.y && first.x < second.x), 'the trial comes first');
     assert.ok((await offer.boundingBox()).y < (await get('#results .card-grid').boundingBox()).y, 'offered before the cards');
     assert.equal(await get('#results .btn-primary:visible').count(), 1, 'one main button');
     assert.equal(await get('.extended-offer-card').count(), 0, 'offered once');
@@ -90,9 +98,10 @@ for (const width of [1280, 360]) {
   });
 }
 
-test('the free check is the one main button after a Quick scan too', async t => {
+test('the trial is the one main button after a Quick scan too', async t => {
   const { state, offer, get } = await open(t, { preview: { shown: 3, hidden: 5, unconfirmed: 0 }, scope: 'standard' });
   assert.match(await get('.free-check').innerText(), /covers 100 of 3,000\+ sites/);
+  assert.equal(await get('#results .btn-primary:visible').innerText(), 'Try Pro free for 3 days');
   assert.equal(await get('#results .btn-primary:visible').count(), 1);
   assert.equal(await get('#results [data-gate="extended"]').count(), 1, 'offered once');
   assert.equal(await get('#results [data-gate="full"]').count(), 1, 'Standard stays available');
@@ -100,6 +109,13 @@ test('the free check is the one main button after a Quick scan too', async t => 
   await get('section.extended-preview').waitFor();
   assert.deepEqual(state.scans, ['standard', 'extended']);
   assert.deepEqual(state.errors, []);
+});
+
+test('someone who cannot start a trial gets the free check as the main button', async t => {
+  const { offer, get } = await open(t, { preview: { shown: 3, hidden: 5, unconfirmed: 0 }, trial: false });
+  assert.match(await offer.getAttribute('class'), /btn-primary/);
+  assert.equal(await get('.free-check a').count(), 0, 'no trial is offered');
+  assert.doesNotMatch(await get('.free-check').innerText(), /Trial:|Auto-renews/);
 });
 
 test('nothing is offered for sale when nothing was locked', async t => {

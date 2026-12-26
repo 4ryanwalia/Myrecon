@@ -713,8 +713,8 @@
     const extendedPreview = !guest && data.extended_preview || null;
     const proOffer = !guest && !preview && !extendedPreview && (quick || data.query.scope === "full")
       && $("#free-account") && window.MyReconAccount?.canTryPro?.();
-    // The free Extended check comes first: it shows this person what is missing
-    // for their own search, before anything is sold.
+    // One free Extended check per account. The trial leads and this comes second,
+    // except for someone who cannot start a trial.
     const freePreview = !guest && !preview && !extendedPreview && (quick || data.query.scope === "full")
       && window.MyReconAccount?.state?.().account?.extended_preview_available === true;
     const extendedCard = !guest && !preview && !proOffer && !freePreview ? extendedOfferCard(data) : "";
@@ -965,7 +965,7 @@
       rows.push(row("Extended scan", `${wider} ${unlimited ? "Unlimited with your plan." : `Uses 1 of your ${credits} Extended ${credits === 1 ? "scan" : "scans"}.`}`,
         gate("extended", "Run Extended scan")));
     } else if (enabled && !acct?.extended_preview_available) {
-      // The free check is already the main button above the results.
+      // The free check is already offered above the results.
       rows.push(row("Extended scan", `${wider} Included with Pro.`, offer));
     }
     const html = rows.join("");
@@ -981,36 +981,28 @@
 
   const PREVIEW_TERMS = "every Standard match, the best 3 extra matches, and how many more were found.";
 
-  // What the free Extended check offers after a Quick or Standard scan.
-  const freeCheck = (quick) => ({
-    title: `This scan covers ${quick ? "100" : FULL_LABEL} of ${EXTENDED_LABEL} sites`,
-    text: `Check the rest free. You see ${PREVIEW_TERMS}`,
-    button: `<button type="button" class="btn btn-primary" data-gate="extended">Check ${EXTENDED_LABEL} sites free</button>`,
-    terms: "No payment details needed. One free check per account, about 5 minutes.",
-  });
-
+  // Shown after a Quick or Standard scan while the free Extended check is unused.
+  // The free check becomes the main button only when there is no trial to offer.
   function freePreviewPanel(quick) {
-    const check = freeCheck(quick);
+    const surface = quick ? "quick_results" : "extended_nudge";
+    const trial = !!window.MyReconAccount?.canTryPro?.();
+    const check = `<button type="button" class="btn ${trial ? "btn-ghost" : "btn-primary"}" data-gate="extended">Check ${EXTENDED_LABEL} sites free</button>`;
+    const free = `no payment details needed, one per account, about 5 minutes. You see ${PREVIEW_TERMS}`;
     return `<section class="panel gate slim free-check" aria-labelledby="freeCheck">
-      <h3 id="freeCheck">${check.title}</h3><p>${check.text}</p>
-      <div class="gate-actions">${check.button}</div><p class="hint">${check.terms}</p></section>`;
+      <h3 id="freeCheck">This scan covers ${quick ? "100" : FULL_LABEL} of ${EXTENDED_LABEL} sites</h3>
+      <p>${trial ? "Pro checks the rest and adds Deep Search, which looks for public mentions of this name across the web." : "Check the rest free, once."}</p>
+      <div class="gate-actions">${trial ? `<a class="btn btn-primary" href="/pricing#plans" data-trial-offer="${surface}">Try Pro free for 3 days</a>` : ""}${check}</div>
+      ${trial ? '<p class="hint">Trial: payment authorization required. Auto-renews until cancelled.</p>' : ""}<p class="hint">Free check: ${free}</p></section>`;
   }
 
   function proReportOffer(quick, locked = "") {
     const acct = window.MyReconAccount.state().account;
     const surface = locked ? "extended_preview" : quick ? "quick_results" : "extended_nudge";
-    if (!locked && acct.extended_preview_available) {
-      const check = freeCheck(quick);
-      return `<aside class="ms-upgrade" aria-labelledby="ms-offer-heading">
-        <div><h3 id="ms-offer-heading">${check.title}</h3><p>${check.text}</p>
-          <p class="ms-terms">${check.terms}</p></div>
-        <div class="ms-offer-actions">${check.button}<a class="ms-alternative" href="/pricing#trial" data-trial-offer="${surface}">Or try Pro free for 3 days</a>
-          <p class="ms-terms">Pro trial: payment authorization required. Auto-renews until cancelled.</p></div>
-      </aside>`;
-    }
     let next = "";
     if (locked) {
       next = '<a class="ms-alternative" href="/pricing#week-pass">7-day pass · Pay once</a>';
+    } else if (acct.extended_preview_available) {
+      next = '<button type="button" class="ms-alternative" data-gate="extended">One free preview · Up to 3 extra matches</button>';
     } else if (quick && acct.standard_scans_left > 0) {
       next = '<button type="button" class="ms-alternative" data-gate="full">Run Standard free · 560+ sites</button>';
     }

@@ -349,10 +349,11 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     assert.equal(calls.at(-1).body.scope,'full');
     assert.equal(await q('.extended-offer-card').count(),0);
     assert((await trial.boundingBox()).y < (await q('.card-grid').first().boundingBox()).y);
-    assert.match(await q('.ms-upgrade').innerText(), /covers 560\+ of 3,000\+ sites/);
-    assert.equal(await q('.ms-upgrade .btn').innerText(), 'Check 3,000+ sites free');
-    assert.equal(await q('.ms-upgrade .btn').getAttribute('data-gate'), 'extended');
-    assert.match(await q('.ms-offer-actions').innerText(), /payment authorization required\. Auto-renews until cancelled/i);
+    // The trial leads. The free check stays, as the second choice.
+    assert.match(await q('.ms-upgrade').innerText(), /3,000\+[\s\S]*Deep Search[\s\S]*payment authorization required\. Auto-renews until cancelled/i);
+    assert.equal(await q('.ms-upgrade .btn').innerText(), 'Try Pro free for 3 days');
+    assert.equal(await q('.ms-upgrade .btn').getAttribute('href'), '/pricing#trial');
+    assert((await trial.boundingBox()).y < (await q('.ms-upgrade [data-gate=extended]').boundingBox()).y);
     await shot('free-offer');
     await q('#queryInput').fill('later_edit');
     outcome='locked';
@@ -504,11 +505,12 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     await p.goto(base+'/');await q('.nav-tier').waitFor({state:'attached'});
     await enter('sam_lens');await trial.waitFor();
     assert.equal(calls.at(-1).body.scope,'standard');
-    assert.match(await q('.ms-upgrade').innerText(), /covers 100 of 3,000\+ sites/);
-    assert.equal(await q('.ms-upgrade .btn').getAttribute('data-gate'), 'extended');
+    assert.match(await q('.ms-upgrade').innerText(), /Beyond the Quick scan/);
+    assert.equal(await q('.ms-upgrade .btn').innerText(), 'Try Pro free for 3 days');
+    assert(await q('.ms-upgrade [data-gate=extended]').isVisible());
     assert.equal(await q('.ms-upgrade [data-gate=full]').count(), 0);
     await shot('free-quick');
-    // Once the free check is spent, the trial is the main button again.
+    // Once the free check is spent, Standard takes its place as the second choice.
     previewUsed=true;
     await p.reload();await q('.nav-tier').waitFor({state:'attached'});
     await enter('sam_lens');await trial.waitFor();
