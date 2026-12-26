@@ -19,7 +19,7 @@ function designArticle(html, route) {
     const title = doubleCounter ? 'A server safeguard. An exposed analytics tool.' : emailCollection ? 'Behind the collected records' : 'Behind the reported breach';
     const intro = doubleCounter ? 'Double Counter helps protect Discord servers. Its breach account points to a vulnerability in Metabase, an analytics tool. The published data connected email addresses with Discord usernames.' : opening;
     const feature = `<section class="story-feature" aria-label="Breach briefing"><div class="story-opening"><span class="story-eyebrow">THE HUMAN IMPACT</span><h2>${title}</h2><p>${intro}</p><a class="story-jump" href="#story">Follow the story <span aria-hidden="true">↓</span></a></div>${image}</section>`;
-    html = html.replace(/(<header class="bx-head">[\s\S]*?<\/header>)/, `$1${feature}`);
+    html = html.replace(/(<header class="bx-head">[\s\S]*?<\/header>)/, (header) => header + feature); // a function, so "$10,000" in the opening stays text
     html = html.replace(/<ul class="bx-classes">([\s\S]*?)<\/ul>/, (_, items) => `<div class="story-exposure">${items.replace(/<li><b>([\s\S]*?)<\/b><span>([\s\S]*?)<\/span><\/li>/g, '<details><summary>$1<span aria-hidden="true">+</span></summary><p>$2</p></details>')}</div>`);
     html = html.replace(/<ol class="bx-actions">([\s\S]*?)<\/ol>/, (_, items) => `<fieldset class="story-checklist"><legend>Your next steps</legend><p>Tick off the actions you have taken. Progress lasts while this page is open.</p>${items.replace(/<li>([\s\S]*?)<\/li>/g, '<label><input type="checkbox"><span>$1</span></label>')}<output aria-live="polite">0 actions completed</output></fieldset>`);
     if (doubleCounter) {

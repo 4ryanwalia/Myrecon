@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { applyRecords, countText, loadRecords, toEntry, validate } = require('../scripts/breach-records');
 const { article, index, select } = require('../scripts/build-breaches');
+const { designArticle } = require('../scripts/article-story-design');
 const records = loadRecords();
 const copy = name => structuredClone(records.get(name));
 
@@ -51,4 +52,15 @@ test('an unknown number is shown as unknown, not as zero', () => {
   assert.equal(countText(entry), 'number not known');
   assert.match(article(entry, '', [entry]), /<b>Not known<\/b><span>Number affected<\/span>/);
   assert.match(index([entry], []), /Number not known/);
+});
+
+test('a dollar amount in the opening sentence does not duplicate the page header', () => {
+  const entry = toEntry(records.get('Hathway'));
+  const html = designArticle(article(entry, '', [entry]), 'breaches/hathway.html');
+  assert.equal(html.split('<h1>').length - 1, 1);
+  assert.match(html.match(/<div class="story-opening">[\s\S]*?<\/div>/)[0], /for sale at \$10,000\./);
+});
+
+test('every lead fits a search result without being cut', () => {
+  for (const record of records.values()) assert.ok(record.lead.length <= 160, `${record.name}: ${record.lead.length}`);
 });
