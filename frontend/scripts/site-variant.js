@@ -29,7 +29,17 @@ const { playLinks } = require('./site-variants/myosint/play-links.cjs');
 // Keep published research evidence byte-for-byte reproducible across brands.
 const historicalData = new Set(['/data/benchmarks.json', '/data/username-benchmark.json',
   '/data/benchmark-evidence/recorded-inputs.json']);
-const revisions = { '/': '2026-12-22', '/pricing': '2026-12-15', '/deep-search.html': '2026-12-22', ...editorialDates };
+// The day a page came back after its address had been missing on this site. Crawlers that
+// saw the gap only return for a newer date. Put a page here only when it really was missing.
+const returnedDates = {
+  '/breaches/case-files/': '2026-12-25',
+  '/guides/can-you-see-who-viewed-your-instagram.html': '2026-12-12',
+  '/guides/questions-answered.html': '2026-12-12',
+  '/guides/remove-personal-info-from-search.html': '2026-12-12',
+  '/guides/see-devices-signed-in-to-your-account.html': '2026-12-12',
+  '/templates/digital-footprint-audit-template.html': '2026-12-12',
+};
+const revisions = { ...returnedDates, '/': '2026-12-22', '/pricing': '2026-12-15', '/deep-search.html': '2026-12-22', ...editorialDates };
 
 const ROOT = path.resolve(__dirname, '..');
 const VARIANT = (process.env.SITE_VARIANT || '').trim().toLowerCase();
@@ -546,4 +556,4 @@ function swapBrand(text, v) {
 
 if (require.main === module) main();
 
-module.exports = { pruneHtmlLinks, pruneStructuredData };
+module.exports = { pruneHtmlLinks, pruneStructuredData, returnedDates };

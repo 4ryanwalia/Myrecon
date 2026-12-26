@@ -269,3 +269,26 @@ test('guides that few articles point to keep their links from related articles',
     assert.equal(addInlineLinks('<main><p>New copy.</p></main>', '/developers.html'), '<main><p>New copy.</p></main>');
   } finally { console.warn = warn; }
 });
+
+test('pages that came back after being missing are published and keep their return date', () => {
+  const { returnedDates } = require('../scripts/site-variant');
+  const { editorialDates } = require('../scripts/site-variants/myosint/editorial-links');
+  const { validDate } = require('../scripts/build-sitemap');
+  const published = new Set(require('../scripts/site-variants/myosint/published-pages.json'));
+  for (const [route, date] of Object.entries(returnedDates)) {
+    assert.ok(published.has(route), route);
+    assert.equal(validDate(date), date, route);
+    assert.ok(!editorialDates[route] || editorialDates[route] >= date, route + ' would lose its later date');
+  }
+});
+
+test('breach revision records name real breach pages', () => {
+  const revisions = require('../content/breach-archive-revisions.json');
+  for (const [date, { records }] of Object.entries(revisions)) {
+    assert.equal(new Set(records).size, records.length, date);
+    for (const name of records) {
+      assert.ok(['breach-stories', 'breaches'].some(dir =>
+        fs.existsSync(path.join(__dirname, '../content', dir, name + '.html'))), date + ' ' + name);
+    }
+  }
+});
