@@ -11,7 +11,12 @@
  * engines, which for a page whose whole purpose is to be found and read is
  * the wrong trade. Generating real pages costs one build and earns indexing.
  *
- * WHAT IS OURS AND WHAT IS NOT
+ * OUR OWN RECORDS COME FIRST
+ * A file in content/breach-records/<Name>.json replaces the HIBP entry for that
+ * breach everywhere: page, Android feed and API. Its facts come from company
+ * statements, regulators, courts and news reports. See breach-records.js.
+ *
+ * WHAT IS OURS AND WHAT IS NOT (entries without a record of our own)
  * HIBP's breach data is licensed CC BY 4.0, so its description may be
  * republished with attribution, and every page does attribute it, in the
  * article body rather than buried in a footer. Everything around that
@@ -35,6 +40,7 @@ const path = require("path");
 const { PAGE_LOCATION } = require('./install-google-tag');
 const breachPageFooter = require('./breach-page-footer');
 const { breachStory, unknownMotive } = require('./breach-story');
+const { OWN_SOURCE, applyRecords, attribution, countText, loadRecords } = require('./breach-records');
 const { attribute, toUrlPath, fileForUrl, validDate } = require('./build-sitemap');
 const archiveRevisions = require('../content/breach-archive-revisions.json');
 
@@ -341,7 +347,7 @@ function select(all) {
   const fresh = all.filter(b => !b.IsFabricated && !b.IsRetired).filter((b) => (b.AddedDate || "").slice(0, 10) >= TRACK_ADDED_SINCE);
 
   const byName = new Map();
-  const withEditorial = all.filter(b => !b.IsFabricated && !b.IsRetired && readEditorial(b.Name));
+  const withEditorial = all.filter(b => !b.IsFabricated && !b.IsRetired && (b.Own || readEditorial(b.Name)));
   [...named, ...aggregate, ...fresh, ...withEditorial].forEach((b) => byName.set(b.Name, b));
   return [...byName.values()].sort((a, b) => (b.BreachDate || "").localeCompare(a.BreachDate || ""));
 }
@@ -629,6 +635,10 @@ function storyTimeline(points) {
   return `<figure class="bx-tl"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline: ${esc(caption)}" xmlns="http://www.w3.org/2000/svg"><line x1="${pad}" y1="${y}" x2="${W - pad}" y2="${y}" class="bx-tl-line"/>${marks}</svg><ol class="bx-tl-list">${points.map(([date, label]) => `<li><b>${esc(prettyDate(date))}</b> ${esc(label)}</li>`).join("")}</ol><figcaption>Timeline in date order; the spacing is not to scale. Dates come from the sources listed below.</figcaption></figure>`;
 }
 
+// The email check matches our date against another provider's catalogue. Our
+// dates can differ from theirs by weeks, so our records match on the year.
+const checkTarget = b => ({ name: b.Name, breach_date: b.BreachDate, ...(b.Own ? { match_year: true } : {}) });
+
 function article(b, editorial, siblings, tale = readStory(b.Name)) {
   const story = breachStory(b, editorial);
   const archiveUpdate = archiveUpdates.get(b.Name);
@@ -651,15 +661,21 @@ function article(b, editorial, siblings, tale = readStory(b.Name)) {
   const year = (b.BreachDate || "").slice(0, 4);
   const isProfileScrape = b.Name === "LinkedInScrape";
   const isPostMillennial = b.Name === "ThePostMillennial";
+  const own = b.Own;
+  if (own && !tale) throw new Error(`${b.Name}: our own record needs a story in content/breach-stories/`);
   const emailCollection = isProfileScrape || isPostMillennial || b.IsStealerLog;
-  const timeline = [
+  const timeline = own ? [
+    sourceDate(`${own.incident.label}:`, own.incident.date),
+    sourceDate(`${own.public.label}:`, own.public.date),
+    esc(b.Domain),
+  ].filter(Boolean).join(" · ") : [
     sourceDate(b.IsStealerLog ? "HIBP record date" : "Incident date in HIBP", b.BreachDate),
     sourceDate("Added to HIBP", b.AddedDate),
     b.ModifiedDate?.slice(0, 10) !== b.AddedDate?.slice(0, 10) && sourceDate("HIBP record updated", b.ModifiedDate),
     b.Domain && esc(b.Domain),
   ].filter(Boolean).join(" · ");
 
-  const lead = isProfileScrape
+  const lead = own ? own.lead : isProfileScrape
     ? `In 2021, public LinkedIn profile data was scraped and circulated. HIBP lists ${num(b.PwnCount)} unique email addresses in the collection.`
     : isPostMillennial
     ? `In May 2024, The Post Millennial was defaced and several datasets circulated. HIBP lists ${num(b.PwnCount)} email addresses across the collection, including mailing lists.`
@@ -669,6 +685,9 @@ function article(b, editorial, siblings, tale = readStory(b.Name)) {
       (classes.length ? ` Reported data includes ${classes.slice(0, 3).map((c) => c.name.toLowerCase()).join(", ")}.` : "");
 
   const phrase = isProfileScrape ? "LinkedIn Scraped Data (2021)" : b.IsStealerLog ? b.Title : breachPhrase(b.Title);
+
+  // "22M Email Addresses" or "4M Customer Accounts": the unit is part of the claim.
+  const ownCount = own?.count && `${numCompact(b.PwnCount)} ${own.count.unit.replace(/\b[a-z]/g, letter => letter.toUpperCase())}`;
 
   const crumbs = JSON.stringify({
     "@context": "https://schema.org",
@@ -683,11 +702,11 @@ function article(b, editorial, siblings, tale = readStory(b.Name)) {
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: `${phrase}: ${num(b.PwnCount)} email addresses listed`,
+    headline: own ? `${phrase}: ${countText(b)}` : `${phrase}: ${num(b.PwnCount)} email addresses listed`,
     description: lead,
     // Use the dated MyRecon revision. HIBP dates belong to the source record.
     dateModified: archiveUpdate?.date,
-    citation: { "@type": "CreativeWork", name: `${b.Title} entry in Have I Been Pwned`, url: recordUrl },
+    citation: own ? Object.values(own.sources).map(s => ({ "@type": "CreativeWork", name: `${s.publisher}: ${s.title}`, url: s.url })) : { "@type": "CreativeWork", name: `${b.Title} entry in Have I Been Pwned`, url: recordUrl },
     author: { "@type": "Organization", name: "MyRecon", url: `${SITE}/about.html` },
     editor: { "@type": "Person", "@id": `${SITE}/founder.html#person`, name: "Aryan Walia", url: `${SITE}/founder.html` },
     publisher: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "MyRecon", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/img/og-image-2026-12.png`, width: 1200, height: 630 } },
@@ -706,13 +725,13 @@ function article(b, editorial, siblings, tale = readStory(b.Name)) {
   const related = Array.from({ length: Math.min(3, pool.length) }, (_, i) => pool[(start + i) % pool.length])
     .map(
       (s) =>
-        `<li><a href="/breaches/${slug(s.Name)}.html">${esc(s.Title)}</a>: ${num(s.PwnCount)} email addresses listed</li>`,
+        `<li><a href="/breaches/${slug(s.Name)}.html">${esc(s.Title)}</a>: ${s.Own ? esc(countText(s)) : `${num(s.PwnCount)} email addresses listed`}</li>`,
     )
     .join("");
 
   return (
     HEAD({
-      title: b.IsStealerLog ? fitTitle([`${b.Title}: ${numCompact(b.PwnCount)} Email Addresses Explained`, `${b.Title}: Reading the Email Count`]) : isProfileScrape ? "LinkedIn Public Profile Scrape (2021) | MyRecon" : isPostMillennial ? "The Post Millennial Breach and Mailing Lists | MyRecon" : fitTitle([
+      title: own ? fitTitle([ownCount && `${phrase}: ${ownCount} | MyRecon`, ownCount && `${phrase}: ${ownCount}`, `${phrase}, What Was Exposed | MyRecon`, `${phrase} | MyRecon`, phrase].filter(Boolean)) : b.IsStealerLog ? fitTitle([`${b.Title}: ${numCompact(b.PwnCount)} Email Addresses Explained`, `${b.Title}: Reading the Email Count`]) : isProfileScrape ? "LinkedIn Public Profile Scrape (2021) | MyRecon" : isPostMillennial ? "The Post Millennial Breach and Mailing Lists | MyRecon" : fitTitle([
         `${phrase}: ${numCompact(b.PwnCount)} Email Addresses Listed | MyRecon`,
         `${phrase}: ${numCompact(b.PwnCount)} Email Addresses Listed`,
         `${phrase}: ${numCompact(b.PwnCount)} Email Addresses | MyRecon`,
@@ -751,10 +770,10 @@ function article(b, editorial, siblings, tale = readStory(b.Name)) {
       </header>
 
       <div class="bx-stats">
-        <div class="bx-stat"><b>${num(b.PwnCount)}</b><span>${emailCollection ? "Email addresses listed" : "Email addresses in HIBP"}</span></div>
+        <div class="bx-stat"><b>${own ? (own.count ? `${own.count.approximate ? "About " : ""}${num(b.PwnCount)}` : "Not known") : num(b.PwnCount)}</b><span>${own ? esc(own.count ? own.count.unit.replace(/^./, c => c.toUpperCase()) : "Number affected") : emailCollection ? "Email addresses listed" : "Email addresses in HIBP"}</span></div>
         <div class="bx-stat ${bandClass(sev.band)}"><b>${sev.score}/100</b><span>${esc(sev.band)} severity</span></div>
         <div class="bx-stat"><b>${classes.length}</b><span>Types of data</span></div>
-        <div class="bx-stat"><b>${b.IsVerified ? "Verified" : "Unverified"}</b><span>By HIBP</span></div>
+        <div class="bx-stat"><b>${own ? (b.IsVerified ? "Confirmed" : "Not confirmed") : b.IsVerified ? "Verified" : "Unverified"}</b><span>${own ? "By the company" : "By HIBP"}</span></div>
       </div>
 
       <p class="lead">${esc(lead)}</p>
@@ -770,7 +789,7 @@ ${b.IsSensitive ? `      <aside class="bx-check" id="bxSensitive">
         <h2>Why there is no email check on this page</h2>
         <p>Have I Been Pwned flags this breach as sensitive, because appearing in it can reveal something private about a person. It shows sensitive breaches only to someone who has verified they own the address, and MyRecon follows the same rule: this page does not answer for an address typed into it. To check your own address, use <a href="https://haveibeenpwned.com/NotifyMe" target="_blank" rel="noopener">Have I Been Pwned's notification service</a>, which verifies ownership by email first.</p>
       </aside>
-` : `      <form class="bx-check" data-breach-check data-targets="${esc(JSON.stringify([{name: b.Name, breach_date: b.BreachDate}]))}">
+` : `      <form class="bx-check" data-breach-check data-targets="${esc(JSON.stringify([checkTarget(b)]))}">
         <h2>Was your email in this ${isProfileScrape ? "collection" : "breach"}?</h2>
         <label for="bxEmail">Check your email for ${esc(b.Title)}</label>
         <div class="bx-check-row">
@@ -791,11 +810,11 @@ ${tale.html.replace(/<h2 id="how">/, heading => storyTimeline(tale.timeline) + h
         <span class="bx-byline">MyRecon's take</span>
 ${editorial}
       </section>\n` : ""}
-      <h2 id="${tale ? "record" : "story"}">${tale ? "The record in Have I Been Pwned" : `The story behind the ${isProfileScrape ? "scrape" : "breach"}`}</h2>
+${own ? ownRecord(own) : `      <h2 id="${tale ? "record" : "story"}">${tale ? "The record in Have I Been Pwned" : `The story behind the ${isProfileScrape ? "scrape" : "breach"}`}</h2>
       <div class="bx-source">
         ${storyParagraphs(story.background)}
         <p class="bx-credit">Breach description from the <a href="${esc(recordUrl)}" target="_blank" rel="noopener">Have I Been Pwned record for ${esc(b.Title)}</a>, used under a <a href="${LICENCE}" target="_blank" rel="noopener">CC BY 4.0 licence</a>.${b.Attribution ? ` Data provided to HIBP by ${esc(b.Attribution)}.` : ""}</p>
-      </div>
+      </div>`}
 ${b.DisclosureUrl ? `      <p><a class="btn btn-ghost btn-sm" href="${esc(b.DisclosureUrl)}" target="_blank" rel="noopener nofollow">Read the original disclosure ↗</a></p>\n` : ""}
 ${tale ? "" : `      <section class="bx-story-section"><h2 id="how">How did it happen?</h2>${storyParagraphs(story.how)}</section>
       <section class="bx-story-section"><h2 id="motive">What was the motive?</h2>${storyParagraphs(story.motive.length ? story.motive : [unknownMotive])}<p class="bx-check-note">Reported demands or attempts to sell data describe what happened, rather than prove every attacker's intention.</p></section>
@@ -827,13 +846,33 @@ ${guideLinks(b).map((g) => `        <li><a href="${g[1]}">${esc(g[2].charAt(0).t
 ${related ? `      <h2>Also in the archive</h2>\n      <ul class="bx-related">${related}</ul>\n` : ""}      <p class="bx-crumb" style="margin-top:18px"><a href="/breaches/case-files/">Case Files: how the landmark breaches actually happened →</a></p>
 
 
-      <p class="bx-method">Description quoted from Have I Been Pwned (CC BY 4.0). Severity and advice are computed from the record; "MyRecon's take" is editorial opinion. The HIBP catalogue date does not establish when the data first became public. <a href="/breaches/#method">How these pages are made</a>.</p>
+      <p class="bx-method">${own ? `This record was compiled by MyRecon from the sources above, last checked ${prettyDate(own.checked)}. We do not hold the leaked data.` : "Description quoted from Have I Been Pwned (CC BY 4.0)."} Severity and advice are computed from the record; "MyRecon's take" is editorial opinion.${own ? "" : " The HIBP catalogue date does not establish when the data first became public."} <a href="/breaches/#method">How these pages are made</a>.</p>
 
       <p style="margin-top:28px"><a class="btn btn-ghost" href="/breaches/">← All breaches</a></p>
     </article>
   </main>` +
     breachPageFooter(!b.IsSensitive)
   );
+}
+
+/** Our record as a table: what we found, and the page each line came from. */
+function ownRecord(own) {
+  const source = id => `<a href="${esc(own.sources[id].url)}" target="_blank" rel="noopener">${esc(own.sources[id].publisher)}</a>`;
+  const rows = [
+    [own.incident.label, prettyDate(own.incident.date), own.incident.source],
+    [own.public.label, prettyDate(own.public.date), own.public.source],
+    ["Company response", own.status.text, own.status.source],
+    own.count && ["Number reported", `${own.count.approximate ? "About " : ""}${num(own.count.value)} ${own.count.unit}, counted by ${own.count.by}`, own.count.source],
+    ...own.exposed.map(item => [`Exposed: ${item.data.toLowerCase().replace(/^ip /, "IP ")}`, item.note || "Reported in the leaked data", item.source]),
+    ...(own.disputed || []).map(item => ["Not proven", item.text, item.source]),
+  ].filter(Boolean);
+  return `      <h2 id="record">What we checked, and where</h2>
+      <div class="bx-record-wrap"><table class="data-table bx-record">
+        <thead><tr><th scope="col">Fact</th><th scope="col">What we found</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+${rows.map(([fact, found, id]) => `          <tr><td>${esc(fact)}</td><td>${esc(found)}</td><td>${source(id)}</td></tr>`).join("\n")}
+        </tbody>
+      </table></div>`;
 }
 
 function earlierArchiveEntries(items, directory = OUT_DIR, root = ROOT) {
@@ -873,6 +912,10 @@ function index(items, earlier = earlierArchiveEntries(items)) {
     cur.accounts += b.PwnCount || 0;
     byYear.set(y, cur);
   });
+  const ownRecords = items.filter(b => b.Own).length;
+  const compiled = ownRecords
+    ? `MyRecon compiled ${ownRecords} of these ${items.length} records from company statements, official notices and news reports. The others use the public Have I Been Pwned breach catalogue under CC BY 4.0. Each page says which. MyRecon adds a severity score, a breakdown of the exposed data and next steps.`
+    : "Each archive record cites the public Have I Been Pwned breach catalogue under CC BY 4.0 and pairs it with MyRecon's computed severity score, exposed-field breakdown, and remediation steps.";
   const years = [...byYear.entries()].sort((a, b) => b[0].localeCompare(a[0]));
   const peak = Math.max(1, ...years.map(([, v]) => v.accounts));
 
@@ -912,7 +955,7 @@ function index(items, earlier = earlierArchiveEntries(items)) {
             "@type": "FAQPage",
             "@id": `${url}#faq`,
             mainEntity: [
-              { "@type": "Question", name: "How is The Breach Files compiled?", acceptedAnswer: { "@type": "Answer", text: "Each archive record cites the public Have I Been Pwned breach catalogue under CC BY 4.0 and pairs it with MyRecon's computed severity score, exposed-field breakdown, and remediation steps." } },
+              { "@type": "Question", name: "How is The Breach Files compiled?", acceptedAnswer: { "@type": "Answer", text: compiled } },
               { "@type": "Question", name: "What does the MyRecon severity score measure?", acceptedAnswer: { "@type": "Answer", text: "The 0 to 100 severity score weighs exposed data classes (such as plaintext passwords, financial records, or government IDs) alongside affected account scale so every rating traces back to fields in the public record." } },
               { "@type": "Question", name: "Does appearing in a stealer log mean the website itself was breached?", acceptedAnswer: { "@type": "Answer", text: "No. Infostealer log collections contain credentials harvested from malware-infected personal devices rather than a server-side compromise of the listed website, though affected users should still change passwords and enable MFA." } },
             ],
@@ -925,14 +968,14 @@ function index(items, earlier = earlierArchiveEntries(items)) {
       <nav class="breadcrumb bx-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">The Breach Files</span></nav>
       <span class="kicker">The Breach Files</span>
       <h1 class="bx-title">Every breach worth understanding</h1>
-      <p class="sub">See when breaches were reported, what data was exposed and what you can do next. The archive uses public records from Have I Been Pwned.</p>
+      <p class="sub">See when breaches were reported, what data was exposed and what you can do next. ${ownRecords ? "Some records are compiled by MyRecon; the rest come from Have I Been Pwned." : "The archive uses public records from Have I Been Pwned."}</p>
 
       <div class="bx-summary">
-        <div class="bx-stat"><b>${num(total)}</b><span>Address entries across records</span></div>
+        <div class="bx-stat"><b>${num(total)}</b><span>${ownRecords ? "Addresses and accounts" : "Address entries"} across records</span></div>
         <div class="bx-stat"><b>${items.length}</b><span>Breaches in the current feed</span></div>
         <div class="bx-stat"><b>${years.length}</b><span>Years covered</span></div>
       </div>
-      <p class="bx-check-note">The total adds address counts across records. One address can appear in more than one record.</p>
+      <p class="bx-check-note">The total adds ${ownRecords ? "the counts, some of them approximate," : "address counts"} across records. One address can appear in more than one record.</p>
 
       <!-- The archive answers "what was taken". The case files answer "how",
            which is the question people actually arrive with. Promoted here
@@ -952,7 +995,7 @@ function index(items, earlier = earlierArchiveEntries(items)) {
            scrolls straight past an aside. -->
       <aside class="bx-offer">
         <h2>Building something? Take this data</h2>
-        <p>The whole archive is published as versioned JSON, no account, no API key, no rate limit, CORS enabled and rebuilt daily. There is a drop-in embed widget too, if you want a live breach list on your own page without writing the rendering. Free under CC BY 4.0, with credit to Have I Been Pwned.</p>
+        <p>The whole archive is published as versioned JSON, no account, no API key, no rate limit, CORS enabled and rebuilt daily. There is a drop-in embed widget too, if you want a live breach list on your own page without writing the rendering. Free under CC BY 4.0. ${ownRecords ? "Each record names the source to credit." : "Credit Have I Been Pwned."}</p>
         <p><a class="btn btn-sm" href="/developers.html">Read the API documentation →</a></p>
       </aside>
 
@@ -982,7 +1025,7 @@ ${items
               <span>${esc(prettyDate(b.BreachDate))}</span>
             </div>
           </div>
-          <p class="bx-card-count">${num(b.PwnCount)} <span>email addresses</span></p>
+          <p class="bx-card-count">${b.Own && !b.Own.count ? "Number not known" : `${num(b.PwnCount)} <span>${b.Own ? `${esc(b.Own.count.unit)}${b.Own.count.approximate ? " (approx.)" : ""}` : "email addresses"}</span>`}</p>
           <p class="bx-card-classes">${esc((b.DataClasses || []).slice(0, 4).join(" · "))}</p>
           <span class="bx-badge ${bandClass(sev.band)}">${esc(sev.band)} · ${sev.score}</span>
         </a>`;
@@ -1001,12 +1044,12 @@ ${earlier.map(entry => `          <li><a href="${esc(entry.url)}">${esc(entry.ti
 ` : ''}
       <section aria-labelledby="breachFaqHeading" style="margin:28px 0">
         <h2 class="bx-h2" id="breachFaqHeading">Frequently asked questions</h2>
-        <details style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)"><summary style="cursor:pointer;font-weight:600">How is The Breach Files compiled?</summary><p style="color:var(--text-dim);margin-top:8px">Each archive record cites the public Have I Been Pwned breach catalogue under CC BY 4.0 and pairs it with MyRecon's computed severity score, exposed-field breakdown, and remediation steps.</p></details>
+        <details style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)"><summary style="cursor:pointer;font-weight:600">How is The Breach Files compiled?</summary><p style="color:var(--text-dim);margin-top:8px">${esc(compiled)}</p></details>
         <details style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)"><summary style="cursor:pointer;font-weight:600">What does the MyRecon severity score measure?</summary><p style="color:var(--text-dim);margin-top:8px">The 0 to 100 severity score weighs exposed data classes (such as plaintext passwords, financial records, or government IDs) alongside affected account scale so every rating traces back to fields in the public record.</p></details>
         <details style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)"><summary style="cursor:pointer;font-weight:600">Does appearing in a stealer log mean the website itself was breached?</summary><p style="color:var(--text-dim);margin-top:8px">No. Infostealer log collections contain credentials harvested from malware-infected personal devices rather than a server-side compromise of the listed website, though affected users should still change passwords and enable MFA.</p></details>
       </section>
 
-      <p class="bx-method" id="method">Breach records come from <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned</a> and are used under a <a href="${LICENCE}" target="_blank" rel="noopener">CC BY 4.0 licence</a>. Severity scoring and the analysis of what each exposed field means are MyRecon's own, computed from the record so that every claim traces back to a value in it. Editorial commentary is marked as such on each article, and the long-form reporting lives in the <a href="/breaches/case-files/">case files</a>, where every page cites its sources.</p>
+      <p class="bx-method" id="method">${ownRecords ? `MyRecon compiled ${ownRecords} of these records itself; each fact on those pages links to its source. The other breach records` : "Breach records"} come from <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned</a> and are used under a <a href="${LICENCE}" target="_blank" rel="noopener">CC BY 4.0 licence</a>. Severity scoring and the analysis of what each exposed field means are MyRecon's own, computed from the record so that every claim traces back to a value in it. Editorial commentary is marked as such on each article, and the long-form reporting lives in the <a href="/breaches/case-files/">case files</a>, where every page cites its sources.</p>
     </div>
   </main>` +
     breachPageFooter()
@@ -1030,10 +1073,10 @@ function rssFeed(items) {
       const link = `${SITE}/breaches/${slug(b.Name)}.html`;
       const countLabel = "email addresses listed";
       const summary =
-        `${num(b.PwnCount)} ${countLabel}. Severity ${sev.score}/100 (${sev.band}). ` +
+        `${b.Own ? countText(b).replace(/^./, c => c.toUpperCase()) : `${num(b.PwnCount)} ${countLabel}`}. Severity ${sev.score}/100 (${sev.band}). ` +
         `Data exposed: ${(b.DataClasses || []).join(", ") || "not published"}.`;
       return `    <item>
-      <title>${esc(b.Title)}${b.IsStealerLog ? "" : " data breach"}: ${num(b.PwnCount)} ${countLabel}</title>
+      <title>${esc(b.Title)}${b.IsStealerLog ? "" : " data breach"}: ${b.Own ? esc(countText(b)) : `${num(b.PwnCount)} ${countLabel}`}</title>
       <link>${link}</link>
       <guid isPermaLink="true">${link}</guid>
       <pubDate>${new Date(b.AddedDate || b.BreachDate || Date.now()).toUTCString()}</pubDate>
@@ -1098,7 +1141,7 @@ async function main() {
   const all = await res.json();
 
   if (!Array.isArray(all) || !all.length || all.some(b => !b.Name || !b.BreachDate || !Array.isArray(b.DataClasses))) throw new Error("invalid breach catalogue");
-  const items = select(all);
+  const items = select(applyRecords(all, loadRecords()));
   if (!items.length) throw new Error("no breaches selected, refusing to publish an empty archive");
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -1125,7 +1168,7 @@ async function main() {
   // never has to reproduce the scoring or re-fetch from HIBP.
   const feed = {
     generated: new Date().toISOString(),
-    source: "Have I Been Pwned",
+    source: items.some(b => b.Own) ? `Have I Been Pwned and ${OWN_SOURCE}` : "Have I Been Pwned",
     licence: LICENCE,
     total_accounts: items.reduce((s, b) => s + (b.PwnCount || 0), 0),
     breaches: items.map((b) => {
@@ -1133,6 +1176,8 @@ async function main() {
       return {
         name: b.Name,
         title: b.Title,
+        // Who compiled this record, so whoever republishes it credits the right source.
+        source: b.Own ? OWN_SOURCE : "Have I Been Pwned",
         slug: slug(b.Name),
         url: `${SITE}/breaches/${slug(b.Name)}.html`,
         domain: b.Domain || null,
@@ -1144,6 +1189,14 @@ async function main() {
         sensitive: !!b.IsSensitive,
         stealer_log: !!b.IsStealerLog,
         ...(b.IsStealerLog ? { count_unit: "unique_email_addresses" } : {}),
+        ...(b.Own ? {
+          count_unit: b.Own.count ? b.Own.count.unit.replace(/ /g, "_") : "not_known",
+          count_approximate: !!b.Own.count?.approximate,
+          counted_by: b.Own.count?.by || null,
+          attribution: attribution(b.Own, SITE),
+          sources: Object.values(b.Own.sources),
+          checked: b.Own.checked,
+        } : {}),
         logo: logoFor(b),
         severity: sev.score,
         band: sev.band,
@@ -1151,7 +1204,7 @@ async function main() {
         data_provider: b.Attribution || null,
         summary: excerpt(sanitise(b.Description).replace(/<[^>]*>/g, ""), 400),
         story: breachStory(b, readEditorial(b.Name)),
-        check_targets: [{ name: b.Name, breach_date: b.BreachDate }],
+        check_targets: [checkTarget(b)],
         // The article's analysis, so the app can show it without keeping its
         // own copy of DATA_CLASSES and actions() that would drift from this
         // one. Fields are ordered most damaging first, the order a reader on

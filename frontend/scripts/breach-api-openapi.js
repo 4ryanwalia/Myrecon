@@ -40,7 +40,7 @@ function buildOpenApi(site, apiVersion) {
   const breach = {
     slug, name: text, title: text, domain: { type: ["string", "null"] },
     breach_date: date,
-    added_date: { type: "string", format: "date-time", description: "When the upstream source added the incident." },
+    added_date: { type: "string", format: "date-time", description: "When the upstream source added the incident. For records compiled by MyRecon, when it became public." },
     accounts: { ...count, description: "Upstream count for this incident. Check count_unit when present." },
     severity: { type: "integer", minimum: 0, maximum: 100, description: "MyRecon’s score based on the published data categories." },
     band: text, verified: flag, sensitive: flag, stealer_log: flag, data_classes: names,
@@ -49,6 +49,12 @@ function buildOpenApi(site, apiVersion) {
   const breachDetails = {
     count_unit: { type: "string", examples: ["unique_email_addresses"] },
     data_provider: { type: ["string", "null"] },
+    source: { type: "string", description: "Who compiled this record: Have I Been Pwned or MyRecon. Credit this source." },
+    count_approximate: { type: "boolean", description: "True when the reported count is rounded." },
+    counted_by: { type: ["string", "null"], description: "Who counted the accounts or addresses." },
+    attribution: { type: "object", description: "Present on records compiled by MyRecon. Replaces the feed-level attribution." },
+    sources: array(object({ publisher: text, title: text, url })),
+    checked: { ...date, description: "When MyRecon last checked the sources." },
     scale_line: { type: ["string", "null"] },
     actions: names,
     fields: array(object({ name: text, why: text })),

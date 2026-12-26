@@ -63,7 +63,8 @@ const BREACH_ATTRIBUTION = {
   licence: CC_BY,
   notice:
     "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. " +
-    "If you publish it you must credit Have I Been Pwned. A link to " +
+    "If you publish it you must credit Have I Been Pwned. Records whose source " +
+    "is MyRecon carry their own attribution block instead. A link to " +
     SITE +
     "/breaches/ is appreciated but not required by the licence.",
 };
@@ -125,7 +126,8 @@ function main() {
       path.join("breaches", `${b.slug}.json`),
       envelope({
         licence: CC_BY,
-        attribution: BREACH_ATTRIBUTION,
+        // A record MyRecon compiled carries its own credit; the rest owe HIBP.
+        attribution: b.attribution || BREACH_ATTRIBUTION,
         breach: b,
       })
     );

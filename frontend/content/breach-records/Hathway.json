@@ -1,0 +1,35 @@
+{
+  "name": "Hathway",
+  "title": "Hathway",
+  "domain": "hathway.com",
+  "checked": "2026-12-26",
+  "sensitive": false,
+  "lead": "In December 2023 a hacker put data from the Indian internet provider Hathway up for sale, then gave it away. Hackread counted almost 4 million customer accounts in it.",
+  "summary": [
+    "A hacker offered Hathway customer data for $10,000 on 22 December 2023 and made it public on 2 January 2024.",
+    "Three news sites asked Hathway for comment and none had an answer when they published."
+  ],
+  "how": "The hacker said they used a vulnerability in Laravel, a toolkit for building websites. Nobody independent has confirmed that.",
+  "motive": ["The data was offered for sale at $10,000 before it was released for free."],
+  "incident": { "date": "2023-12-22", "label": "Data offered for sale", "source": "cyberinsider" },
+  "public": { "date": "2024-01-02", "label": "Data made public", "source": "cyberinsider" },
+  "status": { "confirmed": false, "text": "Not confirmed by the company", "source": "cyberexpress" },
+  "count": { "value": 4000000, "approximate": true, "unit": "customer accounts", "by": "Hackread, after removing duplicates", "source": "hackread" },
+  "exposed": [
+    { "data": "Email addresses", "source": "cyberinsider" },
+    { "data": "IP addresses", "source": "cyberinsider" },
+    { "data": "Names", "source": "cyberinsider" },
+    { "data": "Passwords", "note": "Stored as hashes, a scrambled form", "source": "cyberinsider" },
+    { "data": "Phone numbers", "source": "cyberinsider" },
+    { "data": "Physical addresses", "source": "cyberinsider" }
+  ],
+  "disputed": [
+    { "text": "The hacker claimed 41.5 million customers. Hackread's count was about a tenth of that.", "source": "hackread" },
+    { "text": "The hacker claimed 4 million identity documents, including Aadhaar details. CyberInsider saw a sample but could not confirm it.", "source": "cyberinsider" }
+  ],
+  "sources": {
+    "hackread": { "publisher": "Hackread", "title": "Indian ISP Hathway data breach", "url": "https://www.hackread.com/indian-isp-hathway-data-breach-user-data-kyc-leak/" },
+    "cyberinsider": { "publisher": "CyberInsider", "title": "Hacker allegedly holds data of 41 million Hathway customers", "url": "https://cyberinsider.com/hacker-allegedly-holds-data-of-41-million-hathway-customers/" },
+    "cyberexpress": { "publisher": "The Cyber Express", "title": "Alleged Hathway data leak", "url": "https://thecyberexpress.com/alleged-hathway-data-leak/" }
+  }
+}

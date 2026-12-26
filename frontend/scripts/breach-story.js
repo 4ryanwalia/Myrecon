@@ -21,6 +21,19 @@ const motiveEvidence = s => motivePattern.test(s) && !/\b(?:could|may|might|invi
 // section; a company being sold after a breach is not an attacker's motive.
 const caseMotiveEvidence = s => motiveEvidence(s) && /ransom demand|demanded.{0,100}(?:ransom|payment|shut|close)|demand.{0,100}(?:shut down|closure)|(?:stolen|breach|dataset|records|accounts|user data).{0,100}(?:offered|posted|put|advertised).{0,80}sale|financially motivated|politically motivated|motive|motivation/i.test(s);
 function breachStory(b, editorial) {
+  // Our own record says how, why and how many itself; nothing is guessed from
+  // the wording, and nothing is credited to a catalogue we did not use.
+  if (b.Own) return {
+    background: b.Own.summary.map(plain),
+    how: [plain(b.Own.how)],
+    motive: (b.Own.motive || []).map(plain),
+    outcome: [b.Own.count
+      ? `The reported number is ${b.Own.count.approximate ? 'about ' : ''}${Number(b.PwnCount).toLocaleString('en-GB')} ${b.Own.count.unit}, counted by ${b.Own.count.by}.`
+      : 'The number of people affected is not known.',
+      `${b.Own.status.text}.`,
+      `The reported exposed data includes ${b.DataClasses.join(', ')}.`],
+    editorial: editorial ? paragraphs(editorial) : [],
+  };
   const text = plain(b.Description);
   const mechanism = sentences(text).filter(s => /SQL injection|unsecured|unprotected|misconfigur|without authentication|unauthenticated|vulnerab|phishing|social engineering|credential stuffing|stolen credentials|information.steal|malware|scrap(?:ed|ing)|unauthori[sz]ed access|exposed (?:API|database)|compromised (?:credentials|account)/i.test(s));
   const emailCollection = b.IsStealerLog || b.Name === 'LinkedInScrape' || b.Name === 'ThePostMillennial';

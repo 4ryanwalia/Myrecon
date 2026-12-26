@@ -31,3 +31,14 @@
 .bx-tl-list li:last-child::after { display: none; }
 .bx-tl-list b { display: block; }
 @media (max-width: 620px) { .bx-tale { font-size: 1rem; } .bx-tl svg { display: none; } .bx-tl .bx-tl-list { display: block; } }
+/* Our own records (content/breach-records/): one row per fact, each with its source. */
+.bx-record-wrap { margin: 14px 0 28px; overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+.bx-record td:first-child { color: var(--text); font-weight: 600; }
+.bx-record td { vertical-align: top; line-height: 1.55; }
+@media (max-width: 620px) {
+  .article .bx-record { min-width: 0; }
+  .bx-record thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bx-record tr { display: block; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .bx-record tr:last-child { border-bottom: 0; }
+  .article .bx-record td { display: block; padding: 2px 0; border: 0; }
+}
