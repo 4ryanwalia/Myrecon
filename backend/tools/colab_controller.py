@@ -22,6 +22,13 @@ import uuid
 # email check behind them timed out. The parent stops a session at
 # MAX_SESSION_AGE (11 h), so 12 h is never reached in practice.
 EXECUTE_TIMEOUT_SECONDS = 12 * 3600
+# Every deploy starts all workers within seconds of each other. Different
+# session lengths keep them from all restarting together ten hours later.
+SESSION_MINUTES = {1: 600, 2: 560, 3: 520}
+# Jobs one worker runs at once. They mostly wait on other websites, so a
+# two-core Colab machine has room for more than one.
+SCAN_SLOTS = 2
+TASK_SLOTS = 2
 
 
 def notebook_id(token, slot=1):
@@ -33,7 +40,7 @@ def notebook_id(token, slot=1):
     return uuid.UUID(bytes=digest[:16])
 
 
-def bootstrap(archive, origin, token, worker_label="Auto CPU worker"):
+def bootstrap(archive, origin, token, worker_label="Auto CPU worker", minutes=600):
     payload = base64.b64encode(archive).decode("ascii")
     digest = hashlib.sha256(archive).hexdigest()
     return f'''
@@ -61,9 +68,11 @@ class Activity:
             print('MYRECON_WORKER_PULSE', flush=True)
 
 worker = Worker({origin!r}, {token!r}, concurrency=16,
-                worker_label={worker_label!r}, on_activity=Activity())
+                worker_label={worker_label!r}, on_activity=Activity(),
+                scan_slots={SCAN_SLOTS}, task_slots={TASK_SLOTS})
 try:
-    worker.run(duration_minutes=600)
+    worker.enable_email_checks()
+    worker.run(duration_minutes={minutes})
 except WorkerConfigurationError:
     print('MYRECON_WORKER_CONFIGURATION_ERROR', flush=True)
 finally:
@@ -144,7 +153,7 @@ def run():
                         print("render-unavailable", flush=True)
         print("bootstrapping", flush=True)
         # No CLI history logger or file containing remote code/worker credentials.
-        outputs = runtime.execute_code(bootstrap(archive, origin, token, worker_label),
+        outputs = runtime.execute_code(bootstrap(archive, origin, token, worker_label, SESSION_MINUTES[slot]),
                                        timeout=EXECUTE_TIMEOUT_SECONDS, output_hook=observe)
         if configuration_error:
             return 78

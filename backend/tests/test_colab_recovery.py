@@ -82,6 +82,9 @@ def test_remote_bootstrap_runs_matching_bundle_without_google_credentials(tmp_pa
     code = controller.bootstrap(archive, "https://myrecon.onrender.com", "test-token-" * 5)
     ast.parse(code)
     assert "duration_minutes=600" in code
+    assert "scan_slots=2, task_slots=2" in code
+    assert len(set(controller.SESSION_MINUTES.values())) == 3
+    assert max(controller.SESSION_MINUTES.values()) == 600
     assert "Auto CPU worker" in code
     assert "COLAB_GOOGLE_CREDENTIALS_JSON" not in code
     assert "FIREBASE" not in code
@@ -155,7 +158,7 @@ def test_recovery_backoff_resets_after_live_worker():
     healthy = threading.Event()
     recovery.read_stages(SimpleNamespace(stdout=io.StringIO("worker-live\n")), healthy, threading.Event())
     assert healthy.is_set()
-    assert recovery.retry_delay(900, 1, True) == 30
+    assert recovery.retry_delay(900, 1, True) == 5
     assert recovery.retry_delay(60, 1) == 120
     assert recovery.retry_delay(900, 1) == 900
     assert recovery.retry_delay(60, 0) == 120

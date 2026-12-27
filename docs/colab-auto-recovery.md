@@ -53,6 +53,44 @@ schedules can be delayed or disabled, and Render can suspend free services at
 its usage limit. The coordinator falls back to Render while the worker
 recovers, as long as Render is available.
 
+## Several jobs per worker (27 Dec 2026)
+
+Each worker keeps one poll loop and hands work to job threads: up to two scans
+and two email account checks at once (`SCAN_SLOTS`, `TASK_SLOTS` in
+`tools/colab_controller.py`). Colab bills connected time, so this does not
+change the compute units used.
+
+- **Room.** A poll reports free slots. Render keeps the latest report in
+  memory (`core/worker_tasks.py`) and leaves a new scan to a worker with a free
+  slot for up to 20 seconds. If every worker is full it waits 10 seconds for a
+  Quick scan, 30 for Standard and 180 for Extended, then runs the scan itself.
+  With no live worker it starts at once.
+- **Extended scans** leave a worker's last slot to shorter scans for the first
+  minute, and Render leaves them for 180 seconds while any worker is alive.
+- **Lost workers.** A Colab worker that is silent for 45 seconds loses its scan
+  to another worker or to Render. The user keeps the platforms already checked
+  and is charged once.
+- **Email account checks** run in their own process on the worker
+  (`tools/email_task.py`). The address travels only in the authenticated
+  request and response bodies and is never logged or stored. If no worker picks
+  the check up in 3 seconds, answers in 25, or gets an answer from at least
+  70% of the services, Render runs the checks itself. If a worker had already
+  begun, Flipkart is reported as unavailable instead of being asked again,
+  because it sends the person a code, and Render keeps the next ten minutes of
+  email checks for itself. The response says
+  `"ran_on": "worker"` when a worker's answer was used. Set
+  `SCAN_WORKER_EMAIL_CHECKS=false` on Render to switch this off.
+- **Accuracy.** Some services answer differently per network. After changing
+  where checks run, compare `/api/email/accounts` for reserved `example.com`
+  addresses and for random ones: random addresses must never show `found`.
+- **Restarts.** Session lengths are 600, 560 and 520 minutes, so workers started
+  together by a deploy do not all restart together. A session that ends
+  normally is replaced after 5 seconds.
+- **Still on Render:** sign-in, allowances, payments, lookups that need a
+  secret key, short DNS, WHOIS and IP lookups, Deep Search and preparing the
+  final report. `scan-finalize` log lines show how long finished scans wait for
+  that last step.
+
 ## Activation
 
 1. Deploy this code using the existing `bash tools/build-render.sh` build command
@@ -72,11 +110,11 @@ recovers, as long as Render is available.
    `COLAB_AUTO_RECOVERY_ENABLED=true` and `COLAB_AUTO_RECOVERY_WORKERS=2`.
    Optionally set `COLAB_API_ORIGIN` to the HTTPS API origin (defaults to
    `https://myrecon.onrender.com`). Redeploy.
-5. Verify `Auto CPU worker`, `Auto CPU worker 2` and `Auto CPU worker 3 twin`
-   appear live in the private Worker Console. Slot 3 is the always-on Spotify
-   Audio Twin worker: it claims only scans started from that page (lane
-   `twin`), and every worker runs twin scans first. It is on by default; set
-   `COLAB_TWIN_WORKER=false` to drop it. Run an
+5. Verify `Auto CPU worker`, `Auto CPU worker 2` and `Auto CPU worker 3`
+   appear live in the private Worker Console. All three take general work.
+   Google may refuse the third: the log then shows `code 69` for one slot,
+   which retries every 15 minutes and takes over whenever another session
+   ends. Set `COLAB_TWIN_WORKER=false` (the old name) to drop slot 3. Run an
    authorized test scan. Terminate only the managed runtime and verify a new
    runtime appears and checks in without browser interaction. Verify one scan
    allowance, checkpoint recovery, Render memory and fallback behavior.

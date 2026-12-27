@@ -4,7 +4,9 @@ No email is placed in argv, stored or logged. The separately installed GPL
 runtime is pinned and runs in an isolated subprocess; its implementation is not
 copied into this repository.
 """
+import hashlib
 import json
+from functools import lru_cache
 from pathlib import Path
 import subprocess
 import sys
@@ -30,6 +32,35 @@ CATALOG["services"] = (
 
 _STATES = {"found", "no_signal", "unavailable", "rate_limited", "skipped", "timeout"}
 WORKER_TIMEOUT_SECONDS = 52
+# Every file whose contents decide an answer. A Colab worker holding any other
+# revision is never asked.
+_REVISION_FILES = ("modules/registered_accounts.py", "modules/email_native_checks.py",
+                   "modules/selected_email_checks.py", "modules/holehe_worker.py",
+                   "data/email-account-services.json")
+# Set by the API process when Colab workers are enabled. The command line tool
+# and the workers themselves leave it empty and always check in place.
+_remote = None
+# These send the person a code. If a worker began a check and never answered,
+# the code may be on its way, so the fallback here must not send another.
+_SENDS_A_CODE = frozenset({"flipkart"})
+# After a worker began a check and gave nothing usable, check here for a while.
+# One visitor waits longer, not everyone who follows.
+_REMOTE_PAUSE_SECONDS = 600
+_remote_paused_until = 0.0
+
+
+def set_remote(runner):
+    global _remote
+    _remote = runner
+
+
+@lru_cache(maxsize=1)
+def fingerprint():
+    root = Path(__file__).resolve().parents[1]
+    digest = hashlib.sha256()
+    for name in _REVISION_FILES:
+        digest.update((root / name).read_bytes().replace(b"\r\n", b"\n"))
+    return digest.hexdigest()
 
 
 def result(rows, status="ok"):
@@ -115,13 +146,61 @@ def _log_diag(start, t_native, t_total, native_by_id, worker_by_id, worker_timed
 
 
 def scan_registered_accounts(email: str) -> dict:
+    global _remote_paused_until
+    began = False
+    if _remote is not None and time.monotonic() >= _remote_paused_until:
+        answer = None
+        try:
+            raw, began = _remote(email)
+            answer = accept_remote(raw)
+        except Exception:
+            began = True  # Unknown, so assume the worker got as far as asking.
+        if answer is not None:
+            return answer
+        if began:
+            _remote_paused_until = time.monotonic() + _REMOTE_PAUSE_SECONDS
     with optional_work() as admitted:
         if not admitted:
             return result(baseline(), "busy")
-        return _run_checks(email)
+        return _run_checks(email, skip=_SENDS_A_CODE) if began else _run_checks(email)
 
 
-def _run_checks(email):
+def for_wire(answer):
+    """The part of an answer a worker may send: no address, no provider text."""
+    return {"status": answer["status"], "services": [
+        {"id": row["id"], "status": row["status"], "reason": row["reason"]}
+        for row in answer["services"]]}
+
+
+def accept_remote(answer):
+    """Rebuild a worker's answer against this server's catalogue, or None.
+
+    None when it is malformed, or when so few services answered that the
+    worker's network is probably being refused; the caller then checks here.
+    """
+    if not isinstance(answer, dict) or answer.get("status") not in ("ok", "partial"):
+        return None
+    rows = answer.get("services")
+    if not isinstance(rows, list) or len(rows) != len(CATALOG["services"]):
+        return None
+    by_id = _validated_rows(rows)
+    if by_id is None:
+        return None
+    clean = []
+    for expected in CATALOG["services"]:
+        row = by_id[expected["id"]]
+        row["reason"] = row["reason"][:200]
+        if not expected["enabled"]:
+            row.update(status="skipped", reason=expected["skip_reason"])
+        clean.append(row)
+    built = result(clean, answer["status"])
+    if built["checked"] < built["attempted"] * 0.7:  # normally close to 0.9
+        return None
+    return {**built, "ran_on": "worker"}
+
+
+def _run_checks(email, diagnostics=True, skip=frozenset(), limit_seconds=None):
+    """`limit_seconds` returns what was answered by then instead of running on."""
     try:
         interrupted = False
         timed_out = False
@@ -138,16 +217,23 @@ def _run_checks(email):
         except Exception:
             diag_start = {}
         try:
-            native_by_id = _validated_native(scan_native_checks(email))
+            options = {"skip": skip} if skip else {}
+            if limit_seconds:
+                # Leave the Holehe worker the ten seconds it can need when busy.
+                options["budget_seconds"] = max(5.0, limit_seconds - 10)
+            native_by_id = _validated_native(scan_native_checks(email, **options))
         except Exception:
             native_failed = True
             native_by_id = {}
         t_native = time.monotonic() - t0
+        holehe_seconds = WORKER_TIMEOUT_SECONDS
+        if limit_seconds:
+            holehe_seconds = max(2, min(holehe_seconds, limit_seconds - t_native))
         try:
             proc = subprocess.run([sys.executable, str(Path(__file__).with_name("holehe_worker.py"))],
                                   input=json.dumps({"email": email}), text=True,
                                   stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                                  timeout=WORKER_TIMEOUT_SECONDS, check=False)
+                                  timeout=holehe_seconds, check=False)
             output = proc.stdout
             interrupted = proc.returncode != 0
         except subprocess.TimeoutExpired as exc:
@@ -171,7 +257,8 @@ def _run_checks(email):
 
         worker_by_id = _validated_rows(data.get("services")) if isinstance(data, dict) else None
         if worker_by_id is None and not native_by_id:
-            _log_diag(diag_start, t_native, time.monotonic() - t0, native_by_id, worker_by_id, timed_out)
+            if diagnostics:
+                _log_diag(diag_start, t_native, time.monotonic() - t0, native_by_id, worker_by_id, timed_out)
             return result(baseline("timeout" if timed_out else "unavailable"), "unavailable")
 
         fallback_status = "timeout" if timed_out else "unavailable"
@@ -196,7 +283,8 @@ def _run_checks(email):
         worker_clean = worker_by_id is not None and data.get("status", "ok") == "ok" and not interrupted
         any_answered = any(r["status"] in ("found", "no_signal") for r in clean)
         final_status = "ok" if (worker_clean and not native_failed) else ("partial" if any_answered else "unavailable")
-        _log_diag(diag_start, t_native, time.monotonic() - t0, native_by_id, worker_by_id, timed_out)
+        if diagnostics:
+            _log_diag(diag_start, t_native, time.monotonic() - t0, native_by_id, worker_by_id, timed_out)
         return result(clean, final_status)
     except (subprocess.TimeoutExpired, OSError, ValueError, TypeError):
         return result(baseline("timeout"), "unavailable")

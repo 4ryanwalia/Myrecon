@@ -163,6 +163,9 @@ FULL_SCAN_SLOTS = _get_int("FULL_SCAN_SLOTS", 1)
 # External workers are opt-in. Production requires RTDB and a dedicated token.
 SCAN_OFFLOAD_ENABLED = _get_bool("SCAN_OFFLOAD_ENABLED", False)
 SCAN_WORKER_TOKEN = os.environ.get("SCAN_WORKER_TOKEN", "")
+# Email account checks also run on a live Colab worker, with Render as the
+# fallback. Set to false to keep them on Render without a code change.
+SCAN_WORKER_EMAIL_CHECKS = _get_bool("SCAN_WORKER_EMAIL_CHECKS", True)
 # This token is deliberately separate from the token that can claim scan jobs.
 # It only reads a redacted worker-presence snapshot for the owner-run alert
 # script.  Never put either token in frontend JavaScript or a notebook file.

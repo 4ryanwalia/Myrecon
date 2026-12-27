@@ -11,7 +11,7 @@ import time
 from functools import lru_cache
 
 import config
-from core import store as storage
+from core import store as storage, worker_tasks
 from core.store import Abort, _MemoryStore
 
 _job_store = _MemoryStore()
@@ -27,6 +27,15 @@ _ACTIVE = {"admitting", "queued", "scanning", "raw_done", "finalizing"}
 # stop everyone else's scans. Two, so a scan left in a closed tab never locks
 # its owner out.
 EXTENDED_AT_ONCE = 2
+# When every live worker is full, how long Render leaves a scan for the next
+# free slot before running it itself. Render has a fraction of a CPU and one
+# heavy slot, so a long scan started there also holds up finished reports.
+_FULL_WORKER_WAIT = {"standard": 10, "full": 30, "extended": 180}
+# Long scans leave a worker's last slot to short ones, for this long at most.
+_LONG_SCAN_PATIENCE = 60
+# Colab workers renew every 10 seconds. One that has said nothing for this long
+# has almost certainly lost its machine, so its scan goes to someone else.
+_WORKER_LEASE_SECONDS = 45
 _wake_hook = None
 
 
@@ -35,7 +44,15 @@ def set_wake_hook(hook):
     _wake_hook = hook
 
 
+def _lease_expiry(executor, now=None):
+    seconds = config.SCAN_LEASE_SECONDS
+    if str(executor or "").startswith("colab:"):
+        seconds = min(seconds, _WORKER_LEASE_SECONDS)
+    return (time.time() if now is None else now) + seconds
+
+
 def _notify_wake():
+    worker_tasks.notify()
     if _wake_hook is not None:
         try:
             _wake_hook()
@@ -250,8 +267,19 @@ def _lease(job, token):
         raise LostLease()
 
 
-def claim(executor, versions=None):
-    """Colab gets first chance; Render alone also performs finalization."""
+def running(executor):
+    """How many scans this executor holds a live lease on."""
+    now = time.time()
+    return sum(isinstance(job, dict) and job.get("executor") == executor
+               and job.get("status") == "scanning" and job.get("expires", 0) > now
+               for job in (_job_store.get(ROOT) or {}).values())
+
+
+def claim(executor, versions=None, capacity=1):
+    """Colab gets first chance; Render alone also performs finalization.
+
+    `capacity` is how many scans one external worker may hold at once.
+    """
     now = time.time()
     token = secrets.token_hex(24)
     selected = {}
@@ -265,6 +293,16 @@ def claim(executor, versions=None):
         # the atomic job lease still decides which executor owns the scan.
         nonlocal presence
         window = min(30, config.SCAN_WORKER_WAIT_SECONDS)
+        if not window:
+            return 0
+        key, fingerprint = current_fingerprint(job)
+        free, live = worker_tasks.scan_state(key, fingerprint)
+        # A free slot may be the one kept for shorter scans, so it does not
+        # promise anything to an Extended scan.
+        if free and job["scope"] != "extended":
+            return window
+        if live:
+            return _FULL_WORKER_WAIT[job["scope"]]
         if now - job["updated"] >= window:
             return 0
         if presence is None:
@@ -274,7 +312,6 @@ def claim(executor, versions=None):
                 presence = list(records.values()) if isinstance(records, dict) else []
             except Exception:
                 presence = []
-        key, fingerprint = current_fingerprint(job)
         for record in presence:
             if not isinstance(record, dict) or record.get("state") != "idle":
                 continue
@@ -326,10 +363,11 @@ def claim(executor, versions=None):
             if refreshed:
                 return current
             raise Abort()
-        # Each external notebook runs at most one job at a time.
-        if not is_render and any(j.get("executor") == executor and
-                j.get("status") == "scanning" and j.get("expires", 0) > now
-                for j in entries):
+        # Each external worker runs at most `capacity` jobs at a time.
+        held = [] if is_render else [j for j in entries if j.get("executor") == executor
+                and j.get("status") == "scanning" and j.get("expires", 0) > now]
+        long_held = sum(j["scope"] == "extended" for j in held)
+        if not is_render and len(held) >= capacity:
             if refreshed:
                 return current
             raise Abort()
@@ -360,8 +398,11 @@ def claim(executor, versions=None):
                 if (not versions or versions.get(key) != fingerprint
                         or job["fingerprint"] != fingerprint):
                     continue
+                if (job["scope"] == "extended" and capacity > 1 and long_held >= capacity - 1
+                        and now - job["updated"] < _LONG_SCAN_PATIENCE):
+                    continue
             job.update(status="finalizing" if finalize else "scanning", executor=executor,
-                       token=token, expires=now + config.SCAN_LEASE_SECONDS, updated=now,
+                       token=token, expires=_lease_expiry(executor, now), updated=now,
                        attempts=job.get("attempts", 0) + 1)
             selected.update(job)
             return current
@@ -387,7 +428,7 @@ def heartbeat(job_id, token):
     def change(current):
         job = (current or {}).get(job_id)
         _lease(job, token)
-        job.update(expires=time.time() + config.SCAN_LEASE_SECONDS, updated=time.time())
+        job.update(expires=_lease_expiry(job.get("executor")), updated=time.time())
         return current
     job = _job_store.transaction(ROOT, change)[job_id]
     _bump_signal(active=True, maint=True)
@@ -431,7 +472,7 @@ def checkpoint(job_id, token, sequence, rows):
         entry.setdefault("refs", []).append({"path": ref, "digest": digest})
         entry.setdefault("names", []).extend(names)
         entry.update(checked=len(entry["names"]), updated=time.time(),
-                     expires=time.time() + config.SCAN_LEASE_SECONDS)
+                     expires=_lease_expiry(entry.get("executor")))
         return current
     try:
         job = _job_store.transaction(ROOT, change)[job_id]
@@ -449,7 +490,7 @@ def raw_done(job_id, token):
         expected = {p["name"] for p in scan_engine.catalogue(job["scope"], job["deep"])}
         if set(job.get("names", [])) != expected:
             raise ValueError("The worker has not checkpointed the complete catalogue")
-        job.update(status="raw_done", updated=time.time(), expires=0)
+        job.update(status="raw_done", updated=time.time(), raw_done_at=time.time(), expires=0)
         return current
     job = _job_store.transaction(ROOT, change)[job_id]
     _bump_signal(active=True, maint=True)
@@ -492,6 +533,7 @@ def finish(job_id, token, data, history_id=None):
         _job_store.delete(f"{DATA}/{job_id}/results/{token}")
         raise
     _sync_signal(summary, seq_before)
+    _notify_wake()
     # A disconnected caller must not leave completed results resident indefinitely.
     import threading
     cleanup = threading.Timer(60, _expire_delivery, args=(_job_store, job_id, token))
@@ -518,6 +560,7 @@ def fail(job_id, token=None, cancelled=False):
         job = _job_store.transaction(ROOT, change)[job_id]
         _job_store.delete(f"{DATA}/{job_id}")
         _sync_signal(summary, seq_before)
+        _notify_wake()
         return job
     except Abort:
         return get(job_id)

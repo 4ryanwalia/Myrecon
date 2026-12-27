@@ -16,3 +16,12 @@ def avoid_unrequested_registration_network(monkeypatch, request):
     if request.node.path.name != "test_registered_accounts.py":
         monkeypatch.setattr("modules.registered_accounts.scan_registered_accounts",
                             lambda email: {"status": "skipped", "services": [], "checked": 0, "attempted": 0})
+
+
+@pytest.fixture(autouse=True)
+def forget_live_workers(monkeypatch):
+    # Live workers and their tasks are process memory; one test's worker must
+    # not look alive to the next.
+    monkeypatch.setattr("core.worker_tasks._workers", {})
+    monkeypatch.setattr("core.worker_tasks._tasks", {})
+    monkeypatch.setattr("modules.registered_accounts._remote_paused_until", 0.0)
