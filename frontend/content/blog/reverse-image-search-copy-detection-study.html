@@ -1,0 +1,180 @@
+<!--
+{
+  "title": "When Does an Edited Photo Stop Matching? 420-Copy Study | MyRecon",
+  "headline": "When does an edited photo stop matching? A 420-copy test",
+  "description": "We edited 20 photos 21 ways and checked 420 copies. Resizing never broke a match. A square profile crop broke every photo fingerprint. Data and code included.",
+  "category": "Research",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "keywords": [
+    "reverse image search study",
+    "image copy detection",
+    "perceptual hash crop",
+    "pHash dHash SIFT comparison",
+    "does cropping defeat reverse image search",
+    "exact match photo search accuracy"
+  ],
+  "siteVariant": "myosint",
+  "dataset": {
+    "name": "Photo copy matching: 21 edits, 20 photos, three methods, December 2026",
+    "section": "data",
+    "catalog": true,
+    "description": "8,400 comparisons between 420 edited photo files and 20 originals. Each row gives the pHash distance, the dHash distance and the number of SIFT feature points that agree, and says whether both files come from the same photo.",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "temporalCoverage": "2026-12-27",
+    "measurementTechnique": "20 licensed stock photos, 1200 pixels wide, were each edited 21 ways with a fixed script. Every edited file was compared with all 20 originals using a 64-bit DCT hash, a 64-bit gradient hash, and SIFT features checked with RANSAC. No search engine was used.",
+    "keywords": ["reverse image search", "perceptual hashing", "image copy detection", "pHash", "dHash", "SIFT"],
+    "variableMeasured": ["Photo", "Edit", "Edit group", "Compared photo", "Same photo", "pHash distance", "dHash distance", "SIFT points in agreement"],
+    "distribution": [
+      { "url": "/assets/downloads/photo-copy-matching-december-2026.csv", "format": "text/csv" }
+    ]
+  },
+  "faq": [
+    {
+      "question": "Does cropping a photo defeat reverse image search?",
+      "answer": "It defeats a simple photo fingerprint. In our test, a square profile crop broke the pHash and dHash match for all 20 photos. A method that compares many small details still matched all 20. Search engines do not publish which method they use, so a cropped photo can work on one engine and fail on another."
+    },
+    {
+      "question": "Does resizing or compressing a photo stop it from being found?",
+      "answer": "Not in our test. All 20 photos still matched after resizing to 100 pixels wide, saving at JPEG quality 20, and three rounds of reposting, with both fingerprint methods."
+    },
+    {
+      "question": "Can a photo search be 100% accurate?",
+      "answer": "No. A search can only return pages its index holds, and every matching method misses some edits. A result can be the same picture and still say nothing about who runs the account that posted it."
+    }
+  ]
+}
+-->
+<p class="lead">People rarely repost a photo untouched. They crop it for a profile, screenshot it, add a caption or flip it. We made 420 edited copies of 20 photos and measured which ones a computer still recognizes as the same picture.</p>
+<div class="page-summary"><p><strong>In short:</strong> Making a photo smaller, compressing it or turning it black and white never broke a match. Changing the frame did. A square profile crop broke the photo fingerprint for 20 of 20 photos. A slower method that compares small details matched 399 of all 420 copies, and most of its misses were mirrored photos.</p></div>
+
+<h2 id="findings">What we found</h2>
+<ul>
+  <li><strong>Size and quality hardly matter.</strong> Resizing to 100 pixels, heavy compression, three rounds of reposting, black and white, and a warm filter gave 160 of 160 matches with both fingerprint methods.</li>
+  <li><strong>The frame matters most.</strong> Across five crops, one fingerprint matched 13 of 100 copies and the other matched 10 of 100.</li>
+  <li><strong>Comparing details survives crops.</strong> The feature method matched all 100 cropped copies, all 20 screenshots and all 20 photos of a screen.</li>
+  <li><strong>Mirroring beat everything.</strong> Neither fingerprint matched a single flipped photo. The feature method matched 1 of 20.</li>
+  <li><strong>No false matches at the limits we report.</strong> None of the 7,980 comparisons between different photos crossed them.</li>
+</ul>
+
+<figure class="blog-photo">
+  <img src="/assets/img/blog/photo-copy-edits.webp" width="1240" height="830" style="aspect-ratio:auto;max-height:none;object-fit:contain" loading="lazy" alt="One photo shown eight ways. The small copy and the black and white copy are still recognized. The square crop, screenshot, caption, white bars and mirrored copy are not.">
+  <figcaption>One of the 20 test photos with its pHash result. A copy counts as recognized when 10 or fewer of the 64 bits differ. Photo: Logan Jeffrey / Unsplash.</figcaption>
+</figure>
+
+<h2 id="method">How we tested</h2>
+<p>We used the 20 licensed stock photos that already appear on this site, each 1200 pixels wide. They show shops, vehicles, food, screens, people at work and similar everyday scenes. One script applied the same 21 edits to every photo. Then it compared each of the 420 edited files with all 20 originals, which gives 8,400 comparisons: 420 with the right photo and 7,980 with a different one.</p>
+<p>We compared the files in three ways:</p>
+<ul>
+  <li><strong>pHash.</strong> Shrinks the picture, keeps its broad light and dark pattern, and stores that as 64 bits.</li>
+  <li><strong>dHash.</strong> Stores 64 bits that say whether each small area is brighter than the one beside it.</li>
+  <li><strong>SIFT.</strong> Finds hundreds of distinctive corners and textures, then counts how many line up between two files.</li>
+</ul>
+<p>For both fingerprints we set the limit before the run: a match means 10 or fewer of the 64 bits differ. For SIFT we first planned to ask for 25 agreeing points. The results showed 15 comparisons of <em>different</em> photos reaching 25, so we raised the limit to 45, just above the highest score any wrong pair got. That choice was made after seeing the data, and you should read the SIFT column with that in mind.</p>
+
+<h2 id="results">Results for all 21 edits</h2>
+<p>Each number is how many of the 20 photos were still matched to their original.</p>
+<table id="photo-edits">
+  <caption>Copies matched to the right photo, out of 20</caption>
+  <thead><tr><th scope="col">Edit</th><th scope="col">pHash</th><th scope="col">dHash</th><th scope="col">SIFT</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Resized to 400 px wide</th><td>20</td><td>20</td><td>20</td></tr>
+    <tr><th scope="row">Resized to 200 px wide</th><td>20</td><td>20</td><td>20</td></tr>
+    <tr><th scope="row">Resized to 100 px wide</th><td>20</td><td>20</td><td>18</td></tr>
+    <tr><th scope="row">JPEG quality 50</th><td>20</td><td>20</td><td>20</td></tr>
+    <tr><th scope="row">JPEG quality 20</th><td>20</td><td>20</td><td>20</td></tr>
+    <tr><th scope="row">Reposted three times</th><td>20</td><td>20</td><td>20</td></tr>
+    <tr><th scope="row">Black and white</th><td>20</td><td>20</td><td>20</td></tr>
+    <tr><th scope="row">Warm filter</th><td>20</td><td>20</td><td>20</td></tr>
+    <tr><th scope="row">Faint watermark</th><td>19</td><td>20</td><td>20</td></tr>
+    <tr><th scope="row">Cropped to 90%</th><td>13</td><td>9</td><td>20</td></tr>
+    <tr><th scope="row">Cropped to 80%</th><td>0</td><td>1</td><td>20</td></tr>
+    <tr><th scope="row">Cropped to 65%</th><td>0</td><td>0</td><td>20</td></tr>
+    <tr><th scope="row">Cropped to 50%</th><td>0</td><td>0</td><td>20</td></tr>
+    <tr><th scope="row">Square profile crop</th><td>0</td><td>0</td><td>20</td></tr>
+    <tr><th scope="row">Thin black border</th><td>2</td><td>5</td><td>20</td></tr>
+    <tr><th scope="row">White bars to make a square</th><td>1</td><td>0</td><td>20</td></tr>
+    <tr><th scope="row">Caption added on top</th><td>0</td><td>2</td><td>20</td></tr>
+    <tr><th scope="row">Screenshot of a post</th><td>0</td><td>0</td><td>20</td></tr>
+    <tr><th scope="row">Turned 3 degrees</th><td>11</td><td>13</td><td>20</td></tr>
+    <tr><th scope="row">Photo of a screen</th><td>5</td><td>16</td><td>20</td></tr>
+    <tr><th scope="row">Mirrored</th><td>0</td><td>0</td><td>1</td></tr>
+    <tr><th scope="row">All 420 copies</th><td>211</td><td>226</td><td>399</td></tr>
+  </tbody>
+</table>
+
+<figure class="study-chart">
+  <figcaption>How much crop a pHash fingerprint survives (photos matched, out of 20)</figcaption>
+  <div><span>No crop, resized</span><meter min="0" max="20" value="20">20 of 20</meter><strong>20 of 20</strong></div>
+  <div><span>Keep 90%</span><meter min="0" max="20" value="13">13 of 20</meter><strong>13 of 20</strong></div>
+  <div><span>Keep 80%</span><meter min="0" max="20" value="0">0 of 20</meter><strong>0 of 20</strong></div>
+  <div><span>Square crop</span><meter min="0" max="20" value="0">0 of 20</meter><strong>0 of 20</strong></div>
+</figure>
+
+<h2 id="why-crops">Why a crop breaks a fingerprint</h2>
+<p>A fingerprint describes the whole frame at once. Shrink the photo and the pattern stays where it was, so the 64 bits stay the same. Trim the edges and every shape moves and grows inside the frame. The bits now describe a different layout, even though a person sees the same picture.</p>
+<p>Feature matching does not care where the frame ends. It looks for the same corner, button or leaf in both files and checks that they line up. That is why it kept working on the screenshot, where the photo fills only part of the image. It costs far more computing, which matters when an index holds billions of files.</p>
+<p>Mirroring is a special case. The small details are still there but every one of them is reversed, and standard SIFT treats a reversed corner as a different corner.</p>
+
+<h2 id="earlier-research">How this compares with earlier research</h2>
+<p>McKeown and Buchanan tested six fingerprint algorithms on a far larger set, applying seven changes to 250,000 images. They found that mirroring generally caused the most disturbance. One of the algorithms, PDQ, gave no exact fingerprint matches at all after a 5% crop, a border or a mirror (<a href="https://arxiv.org/abs/2212.08035" rel="noopener noreferrer">Hamming distributions of popular perceptual hashing techniques</a>). Our small test points the same way.</p>
+<p>The DISC21 benchmark draws a line we follow throughout this article. An <em>edited copy</em> comes from the same source image. A different photo of the same object is something else, even when the two look alike (<a href="https://arxiv.org/abs/2106.09672" rel="noopener noreferrer">The 2021 Image Similarity Dataset and Challenge</a>).</p>
+<p>Search engines can do better than our simple fingerprints. TinEye says it also uses a fingerprint and still finds images that were cropped, edited or resized, but not different pictures of the same person (<a href="https://tineye.com/faq" rel="noopener noreferrer">TinEye FAQ</a>).</p>
+
+<h2 id="live-check">A small check with a real search engine</h2>
+<p>The test above never touched a search engine. On the same day we ran a separate, much smaller check on Google Lens exact matches, using public profile photos of seven well-known people. We do not name them, and we saved only the result lists.</p>
+<ul>
+  <li>All seven searches returned LinkedIn pages, which is where the photos came from. For the four we checked further, the person's own profile page appeared between places 4 and 10.</li>
+  <li>Those four searches returned 49, 71, 117 and 144 pages.</li>
+  <li>Two photos cropped to 65% were still found. The same two photos placed inside a wider scene were not found at all.</li>
+</ul>
+<p>These seven photos were picked from Google's own image results, so Google already knew them. <strong>This is not a success rate for ordinary people's photos.</strong> The last point is the useful one. If your profile shows a cropped photo and you search with the wide original, you may get nothing.</p>
+
+<h2 id="similar-results">Exact copies and similar pictures are different results</h2>
+<p>Google separates "exact matches" from "visual matches", which it describes as visually similar images (<a href="https://support.google.com/websearch/answer/13687889?hl=en" rel="noopener noreferrer">Google Search Help</a>). To see how much that matters, we took the visual matches for four of the same photos and compared each result's preview with the photo we searched.</p>
+<p>Of 240 results, 74 were the same picture by our measure, or 31%. The other 166 were different images. Four photos is a tiny sample and previews are small, so treat 31% as an illustration. It shows why a list of similar pictures needs checking one by one, and why it should never be presented as a list of places a photo was posted.</p>
+
+<h2 id="what-to-do">What to do with this when you search</h2>
+<ol>
+  <li><strong>Search the version people would see.</strong> For a profile picture, crop to the same square first.</li>
+  <li><strong>Trim what was added.</strong> Cut away the status bar, caption or white bars from a screenshot before searching.</li>
+  <li><strong>Flip it back.</strong> If text in the photo reads backwards, mirror it and search again.</li>
+  <li><strong>Do not worry about quality.</strong> A small or heavily compressed copy is usually enough.</li>
+  <li><strong>Try a second engine.</strong> Each one uses its own index and its own method.</li>
+</ol>
+<p>Our own tool, <a href="/photo-search.html">Photo Search</a>, follows the same advice. It lets you search the whole photo or a square part of it, shows only pages that Google Lens lists as exact matches, and leaves the similar pictures out. It is part of MyRecon Pro. We make this tool, so weigh our description accordingly.</p>
+
+<h2 id="limits">Limits of this study</h2>
+<ul>
+  <li>Twenty photos is a small sample. A score of 20 out of 20 fits a true rate anywhere from about 84% up, and 0 out of 20 fits anything up to about 16%.</li>
+  <li>They are professional stock photos, not selfies. Plain or blurry pictures have fewer details to match.</li>
+  <li>Our screenshot, caption and photo of a screen were drawn by a script. Real ones vary more.</li>
+  <li>We tested one edit at a time. A cropped, captioned and mirrored copy is harder.</li>
+  <li>pHash, dHash and SIFT are public methods. Google, Bing and TinEye do not publish exactly what they run, so none of these scores belong to them.</li>
+</ul>
+
+<h2 id="data">Download the data and code</h2>
+<p>The CSV holds all 8,400 comparisons. The code is one Python file. It lists the photos, applies the edits and rebuilds those comparisons.</p>
+<ul>
+  <li><a href="/assets/downloads/photo-copy-matching-december-2026.csv" download>All comparisons (CSV, 366 KB)</a></li>
+  <li><a href="/assets/downloads/photo-copy-matching-december-2026-code.txt">Python code (text file)</a></li>
+</ul>
+<p>To cite this study: MyRecon (2026). <cite>When does an edited photo stop matching? A 420-copy test</cite>. Data collected December 27, 2026.</p>
+
+<h2 id="questions">Common questions</h2>
+<h3>Does cropping a photo defeat reverse image search?</h3>
+<p>It defeats a simple photo fingerprint. In our test, a square profile crop broke the pHash and dHash match for all 20 photos. A method that compares many small details still matched all 20. Search engines do not publish which method they use, so a cropped photo can work on one engine and fail on another.</p>
+<h3>Does resizing or compressing a photo stop it from being found?</h3>
+<p>Not in our test. All 20 photos still matched after resizing to 100 pixels wide, saving at JPEG quality 20, and three rounds of reposting, with both fingerprint methods.</p>
+<h3>Can a photo search be 100% accurate?</h3>
+<p>No. A search can only return pages its index holds, and every matching method misses some edits. A result can be the same picture and still say nothing about who runs the account that posted it.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://arxiv.org/abs/2212.08035" rel="noopener noreferrer">McKeown and Buchanan: Hamming distributions of popular perceptual hashing techniques, DFRWS EU 2023</a></li>
+  <li><a href="https://arxiv.org/abs/2106.09672" rel="noopener noreferrer">Douze and others: The 2021 Image Similarity Dataset and Challenge</a></li>
+  <li><a href="https://support.google.com/websearch/answer/13687889?hl=en" rel="noopener noreferrer">Google Search Help: Find exact matches and visual matches of your images</a></li>
+  <li><a href="https://tineye.com/faq" rel="noopener noreferrer">TinEye: Frequently asked questions</a></li>
+</ul>
+<p>Next: <a href="/blog/photo-search-found-nothing.html">what it means when a photo search finds nothing</a>, or <a href="/blog/find-where-your-photo-appears-online.html">how to find and remove copies of your own photo</a>.</p>

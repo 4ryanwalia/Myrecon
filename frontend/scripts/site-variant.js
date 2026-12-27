@@ -146,6 +146,8 @@ function main() {
     if (OLD_HOST.test(p)) p = p.replace(OLD_HOST, '') || '/';
     else if (/^[a-z][a-z0-9+.-]*:/i.test(p) || p.startsWith('//')) return false;
     if (!p.startsWith('/')) return false; // relative links are rare in generated pages; leave them
+    // Articles link to Photo Search. With the tool switched off they keep the words and lose the link.
+    if (VARIANT === 'myosint' && !photoCheck.enabled() && p.split(/[?#]/)[0] === photoCheck.PAGE) return true;
     const f = fileForPath(p.replace(/\.md(?=[?#]|$)/, '.html'), exists);
     return Boolean(f && removed.has(f));
   };
@@ -162,7 +164,11 @@ function main() {
     const before = text;
 
     if (ext === '.html') {
-      if (VARIANT === 'myosint') text = addEditorialLinks(text, f);
+      if (VARIANT === 'myosint') {
+        text = addEditorialLinks(text, f);
+        if (f === '/guides/reverse-image-search.html') text = photoCheck.guideNote(text);
+        if (f === '/research/index.html') text = photoCheck.researchPage(text);
+      }
       // Secret inputs deliberately reject tool hashes. Point to the actual tab.
       text = text.replaceAll('href="/#tool=password"', 'href="/#tab-password"');
       text = pruneHtmlLinks(text, isRemovedUrl, stats);
@@ -208,7 +214,10 @@ function main() {
       text = JSON.stringify(data, null, indent ? indent[1] : undefined) + (text.endsWith('\n') ? '\n' : '');
     }
     if (ext === '.txt' || ext === '.md') {
-      if (f === '/llm.txt' || f === '/llms.txt') text = fixResearchDiscoveryLinks(text, researchLinks);
+      if (f === '/llm.txt' || f === '/llms.txt') {
+        text = fixResearchDiscoveryLinks(text, researchLinks);
+        if (VARIANT === 'myosint') text = photoCheck.assistantText(text);
+      }
       if (f === '/research/index.md') text = linkToResearchSections(text, researchLinks);
       text = text.split('\n').filter(line => {
         const urls = line.match(/https?:\/\/(?:www\.)?myrecon\.xyz[^\s)<>"']*/gi) || [];

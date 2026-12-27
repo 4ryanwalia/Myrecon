@@ -1,0 +1,108 @@
+"""Which everyday edits still look like the same photo to a computer?
+
+Run:  python photo-copy-matching.py <folder with 1200px JPEG photos> <output folder>
+Needs: numpy, Pillow, opencv-python. Uses no network and no search engine.
+Every photo is edited 21 ways. Each edited file is compared with all originals by
+  pHash  64-bit DCT fingerprint, distance 0 to 64
+  dHash  64-bit gradient fingerprint, distance 0 to 64
+  SIFT   local feature points that agree on one position (RANSAC inliers)
+
+The published CSV used these 20 Unsplash photos, 1200 px wide:
+  P01  photo-1441986300917-64674bd600d8
+  P02  photo-1474487548417-781cb71495f3
+  P03  photo-1492144534655-ae79c964c9d7
+  P04  photo-1504711434969-e33886168f5c
+  P05  photo-1511671782779-c97d3d27a1d4
+  P06  photo-1512678080530-7760d81faba6
+  P07  photo-1512820790803-83ca734da794
+  P08  photo-1513104890138-7c749659a591
+  P09  photo-1517836357463-d25dfeac3438
+  P10  photo-1526374965328-7f61d4dc18c5
+  P11  photo-1529699211952-734e80c4d42b
+  P12  photo-1541339907198-e08756dedf3f
+  P13  photo-1542751371-adc38448a05e
+  P14  photo-1551288049-bebda4e38f71
+  P15  photo-1556742049-0cfed4f6a45d
+  P16  photo-1563013544-824ae1b704d3
+  P17  photo-1564697259644-03cd5e7363fa
+  P18  photo-1566576912321-d58ddd7a6088
+  P19  photo-1579869847557-1f67382cc158
+  P20  photo-1695668548342-c0c1ad479aee
+"""
+import csv, io, pathlib, sys
+import cv2, numpy as np
+from PIL import Image, ImageDraw, ImageEnhance, ImageOps
+
+def jpeg(im, q):
+    f = io.BytesIO(); im.save(f, "JPEG", quality=q); f.seek(0); return Image.open(f).convert("RGB")
+def width(im, w): return im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+def middle(im, share):
+    w, h = im.size; x, y = w * (1 - share) / 2, h * (1 - share) / 2
+    return im.crop((round(x), round(y), round(w - x), round(h - y)))
+def square(im):
+    s = min(im.size); x, y = (im.width - s) // 2, (im.height - s) // 2; return im.crop((x, y, x + s, y + s))
+def bars(im):
+    s = max(im.size); out = Image.new("RGB", (s, s), "white"); out.paste(im, ((s - im.width) // 2, (s - im.height) // 2)); return out
+def border(im):
+    return ImageOps.expand(im, round(im.width * .05), "black")
+def caption(im):
+    h = round(im.height * .18); out = Image.new("RGB", (im.width, im.height + h), "white"); out.paste(im, (0, h))
+    d = ImageDraw.Draw(out); d.rectangle((im.width * .06, h * .3, im.width * .82, h * .46), fill="black"); d.rectangle((im.width * .06, h * .6, im.width * .6, h * .76), fill="black"); return out
+def watermark(im):
+    out = im.copy(); layer = Image.new("RGBA", im.size); d = ImageDraw.Draw(layer)
+    for y in range(0, im.height, max(1, im.height // 5)): d.rectangle((im.width * .1, y, im.width * .9, y + im.height * .035), fill=(255, 255, 255, 120))
+    out.paste(layer, (0, 0), layer); return out
+def screenshot(im):
+    out = Image.new("RGB", (1080, 2200), (250, 250, 250)); d = ImageDraw.Draw(out); p = width(im, 1080); y = 420
+    d.rectangle((0, 0, 1080, 90), fill=(20, 20, 20)); d.ellipse((40, 180, 160, 300), fill=(120, 140, 180)); d.rectangle((200, 210, 620, 240), fill=(40, 40, 40)); d.rectangle((200, 260, 480, 282), fill=(150, 150, 150))
+    out.paste(p, (0, y)); y += p.height + 60
+    for k in range(5): d.rectangle((40, y + k * 60, 1000 - k * 90, y + k * 60 + 24), fill=(90, 90, 90))
+    return out
+def of_screen(im):
+    a = np.asarray(im)[:, :, ::-1]; h, w = a.shape[:2]
+    m = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), np.float32([[w * .06, h * .05], [w * .95, 0], [w, h * .96], [0, h]]))
+    b = cv2.GaussianBlur(cv2.warpPerspective(a, m, (w, h), borderValue=(35, 35, 35)), (0, 0), 1.6)
+    n = np.random.default_rng(7).normal(0, 7, b.shape); return Image.fromarray(np.clip(b * .92 + 8 + n, 0, 255).astype("uint8")[:, :, ::-1])
+def chain(im):
+    for _ in range(3): im = jpeg(width(im, 1080), 75)
+    return im
+def warm(im):
+    a = np.asarray(ImageEnhance.Contrast(ImageEnhance.Brightness(im).enhance(1.18)).enhance(1.12)).astype(float) * [1.06, 1, .86]
+    return Image.fromarray(np.clip(a, 0, 255).astype("uint8"))
+
+EDITS = [
+    ("Resized to 400 px", "size", lambda i: width(i, 400)), ("Resized to 200 px", "size", lambda i: width(i, 200)), ("Resized to 100 px", "size", lambda i: width(i, 100)),
+    ("JPEG quality 50", "compression", lambda i: jpeg(i, 50)), ("JPEG quality 20", "compression", lambda i: jpeg(i, 20)), ("Reposted three times", "compression", chain),
+    ("Black and white", "color", lambda i: i.convert("L").convert("RGB")), ("Warm filter", "color", warm),
+    ("Cropped to 90%", "crop", lambda i: middle(i, .9)), ("Cropped to 80%", "crop", lambda i: middle(i, .8)), ("Cropped to 65%", "crop", lambda i: middle(i, .65)), ("Cropped to 50%", "crop", lambda i: middle(i, .5)), ("Square profile crop", "crop", square),
+    ("Thin black border", "added", border), ("White bars to make a square", "added", bars), ("Caption added on top", "added", caption), ("Faint text watermark", "added", watermark), ("Screenshot of a post", "added", screenshot),
+    ("Turned 3 degrees", "geometry", lambda i: middle(i.rotate(3, Image.BICUBIC), .92)), ("Mirrored", "geometry", ImageOps.mirror), ("Photo of a screen", "geometry", of_screen)]
+
+def phash(im):
+    a = np.float32(im.convert("L").resize((32, 32), Image.LANCZOS)); d = cv2.dct(a)[:8, :8].ravel(); return d > np.median(d[1:])
+def dhash(im):
+    a = np.asarray(im.convert("L").resize((9, 8), Image.LANCZOS), int); return (a[:, 1:] > a[:, :-1]).ravel()
+sift = cv2.SIFT_create(800)
+def points(im):
+    g = np.asarray(im.convert("L")); s = 640 / max(g.shape); g = cv2.resize(g, None, fx=s, fy=s, interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); return sift.detectAndCompute(g, None)
+def agree(a, b):
+    if a[1] is None or b[1] is None or len(a[1]) < 8 or len(b[1]) < 8: return 0
+    good = [m[0] for m in cv2.BFMatcher().knnMatch(a[1], b[1], k=2) if len(m) == 2 and m[0].distance < .7 * m[1].distance]
+    if len(good) < 8: return 0
+    cv2.setRNGSeed(1); _, mask = cv2.findHomography(np.float32([a[0][m.queryIdx].pt for m in good]), np.float32([b[0][m.trainIdx].pt for m in good]), cv2.RANSAC, 5.0)
+    return 0 if mask is None else int(mask.sum())
+
+if __name__ == "__main__":
+    # Optional: "part of" splits the work, for example 0 5, 1 5 ... 4 5, one run each.
+    files = sorted(pathlib.Path(sys.argv[1]).glob("*-1200.jpg")); out = pathlib.Path(sys.argv[2]); out.mkdir(exist_ok=True)
+    part, of = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1); cv2.setNumThreads(1); rows = []
+    base = [(phash(i), dhash(i), points(i)) for i in (Image.open(f).convert("RGB") for f in files)]
+    for n in range(part, len(files), of):
+        im = Image.open(files[n]).convert("RGB")
+        for name, group, edit in EDITS:
+            e = edit(im); h, d, p = phash(e), dhash(e), points(e)
+            for k, (h0, d0, p0) in enumerate(base):
+                rows.append([f"P{n+1:02d}", name, group, f"P{k+1:02d}", int(n == k), int((h != h0).sum()), int((d != d0).sum()), agree(p, p0)])
+    with open(out / f"pairs-{part}.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["photo", "edit", "group", "compared_with", "same_photo", "phash_distance", "dhash_distance", "sift_points"]); w.writerows(rows)
+    print(len(files), "photos,", len(rows), "comparisons")

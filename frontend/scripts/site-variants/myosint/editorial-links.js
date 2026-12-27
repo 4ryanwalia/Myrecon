@@ -52,7 +52,7 @@ const contextualLinks = {
   },
   '/blog/report-social-media-impersonation.html': {
     heading: 'know-what-a-report-can-and-cannot-establish',
-    paragraph: 'If a match shared a profile and you want to check it before meeting, use the <a href="/blog/verify-a-dating-profile-safely.html">dating profile verification guide</a>.',
+    paragraph: 'If a match shared a profile and you want to check it before meeting, use the <a href="/blog/verify-a-dating-profile-safely.html">dating profile verification guide</a>. If someone copied your picture, <a href="/blog/find-where-your-photo-appears-online.html">search for other pages that use your photo</a> as well.',
   },
   '/breaches/index.html': {
     heading: 'breachFaqHeading',
@@ -139,6 +139,7 @@ const paths = [
   [['Online safety', 'Instagram safety'], '/guides/verify-osint-account-matches', 'Check what a profile match can establish'],
   [['Account cleanup', 'Self-audit'], '/footprint', 'Review accounts tied to an old username'],
   [['Digital footprint', 'Privacy Audit', 'Privacy', 'Personal Security', 'Account privacy'], '/digital-footprint-checker.html', 'Review your own digital footprint'],
+  [['Photo search'], '/photo-search.html', 'Search for copies of your photo'],
   [['Media & Geo OSINT', 'Photo privacy'], '/exif-viewer.html', 'Check a photo before sharing it'],
   [['Domain checks', 'DNS lookup', 'Infrastructure OSINT'], '/dns-lookup.html', 'Review the DNS records for your domain'],
   [['Research'], '/research/', 'Find dataset citations and pinned downloads'],
