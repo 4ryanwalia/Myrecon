@@ -56,7 +56,7 @@
 <h2 id="what-we-measured">What we measured ourselves</h2>
 <p>We ran two checks in December 2026 and published how we did them.</p>
 <ul>
-  <li><strong>Edited copies.</strong> We edited 20 photos 21 ways. A method that compares small details matched 399 of 420 copies to the right photo. A simple fingerprint matched 211. None of 7,980 comparisons between different photos passed the limits we report.</li>
+  <li><strong>Edited copies.</strong> We edited 20 photos 21 ways. A method that compares small details matched 399 of 420 copies to the right photo. A simple fingerprint matched 211, and it never matched a wrong photo in 7,980 comparisons.</li>
   <li><strong>Similar results.</strong> For four profile photos, we looked at 240 "visual matches". Only 74, about 31%, were the same picture.</li>
 </ul>
 <p>Neither check scores Google, TinEye or our own tool. They show why the <em>type</em> of search matters more than the brand. Read <a href="/blog/reverse-image-search-copy-detection-study.html">the full study, with the data and code</a>.</p>
@@ -68,7 +68,7 @@
   <li><strong>Sorted by what they are.</strong> Social profiles come first, then social posts, then other web pages.</li>
   <li><strong>A link for every result.</strong> You open the page and see the photo for yourself.</li>
   <li><strong>A next step.</strong> When a profile address contains a username, you can search that username across public platforms.</li>
-  <li><strong>Less shared.</strong> Hidden location and camera details are removed before the photo is sent, and we store neither the photo nor the results.</li>
+  <li><strong>Less shared.</strong> Hidden location and camera details are removed before the photo is sent, and we store neither the photo nor the results. The search runs through SerpApi, which keeps its own search records.</li>
 </ul>
 <p>It has clear limits. It does not recognize faces. It does not find accounts that use a different picture, and it cannot see private pages. It also depends on Google's index, so a public page Google has not indexed will be missing.</p>
 

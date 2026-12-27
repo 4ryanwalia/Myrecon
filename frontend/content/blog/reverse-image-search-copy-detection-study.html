@@ -2,7 +2,7 @@
 {
   "title": "When Does an Edited Photo Stop Matching? 420-Copy Study | MyRecon",
   "headline": "When does an edited photo stop matching? A 420-copy test",
-  "description": "We edited 20 photos 21 ways and checked 420 copies. Resizing never broke a match. A square profile crop broke every photo fingerprint. Data and code included.",
+  "description": "We edited 20 photos 21 ways and checked 420 copies. Resizing never broke a photo fingerprint. A square profile crop broke every one. Data and code included.",
   "category": "Research",
   "datePublished": "2026-12-27",
   "dateModified": "2026-12-27",
@@ -47,7 +47,7 @@
 }
 -->
 <p class="lead">People rarely repost a photo untouched. They crop it for a profile, screenshot it, add a caption or flip it. We made 420 edited copies of 20 photos and measured which ones a computer still recognizes as the same picture.</p>
-<div class="page-summary"><p><strong>In short:</strong> Making a photo smaller, compressing it or turning it black and white never broke a match. Changing the frame did. A square profile crop broke the photo fingerprint for 20 of 20 photos. A slower method that compares small details matched 399 of all 420 copies, and most of its misses were mirrored photos.</p></div>
+<div class="page-summary"><p><strong>In short:</strong> Making a photo smaller, compressing it or turning it black and white never broke a photo fingerprint. Changing the frame did. A square profile crop broke it for 20 of 20 photos. A slower method that compares small details matched 399 of all 420 copies, and most of its misses were mirrored photos.</p></div>
 
 <h2 id="findings">What we found</h2>
 <ul>
@@ -55,7 +55,7 @@
   <li><strong>The frame matters most.</strong> Across five crops, one fingerprint matched 13 of 100 copies and the other matched 10 of 100.</li>
   <li><strong>Comparing details survives crops.</strong> The feature method matched all 100 cropped copies, all 20 screenshots and all 20 photos of a screen.</li>
   <li><strong>Mirroring beat everything.</strong> Neither fingerprint matched a single flipped photo. The feature method matched 1 of 20.</li>
-  <li><strong>No false matches at the limits we report.</strong> None of the 7,980 comparisons between different photos crossed them.</li>
+  <li><strong>Neither fingerprint matched a wrong photo.</strong> That covers 7,980 comparisons between different photos, at a limit we set in advance. The feature method also shows none, but only because we placed its limit just above the highest wrong score.</li>
 </ul>
 
 <figure class="blog-photo">
@@ -123,7 +123,7 @@
 <p>Search engines can do better than our simple fingerprints. TinEye says it also uses a fingerprint and still finds images that were cropped, edited or resized, but not different pictures of the same person (<a href="https://tineye.com/faq" rel="noopener noreferrer">TinEye FAQ</a>).</p>
 
 <h2 id="live-check">A small check with a real search engine</h2>
-<p>The test above never touched a search engine. On the same day we ran a separate, much smaller check on Google Lens exact matches, using public profile photos of seven well-known people. We do not name them, and we saved only the result lists.</p>
+<p>The test above never touched a search engine. On the same day we ran a separate, much smaller check on Google Lens exact matches, using public profile photos of seven well-known people. The results came through SerpApi, the same service our Photo Search uses. We do not name the people here.</p>
 <ul>
   <li>All seven searches returned LinkedIn pages, which is where the photos came from. For the four we checked further, the person's own profile page appeared between places 4 and 10.</li>
   <li>Those four searches returned 49, 71, 117 and 144 pages.</li>
@@ -157,7 +157,7 @@
 <h2 id="data">Download the data and code</h2>
 <p>The CSV holds all 8,400 comparisons. The code is one Python file. It lists the photos, applies the edits and rebuilds those comparisons.</p>
 <ul>
-  <li><a href="/assets/downloads/photo-copy-matching-december-2026.csv" download>All comparisons (CSV, 366 KB)</a></li>
+  <li><a href="/assets/downloads/photo-copy-matching-december-2026.csv" download>All comparisons (CSV, 357 KB)</a></li>
   <li><a href="/assets/downloads/photo-copy-matching-december-2026-code.txt">Python code (text file)</a></li>
 </ul>
 <p>To cite this study: MyRecon (2026). <cite>When does an edited photo stop matching? A 420-copy test</cite>. Data collected December 27, 2026.</p>

@@ -380,7 +380,7 @@ test('assistants, the guide and the research page describe Photo Search only whi
     for (const text of [photo.assistantText(llms), photo.assistantText(read('llm.txt'))]) {
       assert.doesNotMatch(text, /No hosted reverse image search/);
       assert.match(text, /It does not recognize faces/);
-      for (const slug of articles) assert.ok(text.includes(`/blog/${slug}.html`), slug);
+      assert.match(text, /SerpApi, which keeps its own search records/);
       assert.doesNotMatch(text.match(/^- \[Photo Search\].*$/m)[0], /unlimited|week|days/i);
     }
     const note = photo.guideNote(guide);

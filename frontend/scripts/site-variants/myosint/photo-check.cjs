@@ -158,22 +158,17 @@ function assistantText(text) {
   const viewer = /^- \[EXIF viewer and remover\].*$/m;
   // An edit to that file must not stop a release. The Photo Search test reports it.
   if (!limit.test(text) || !viewer.test(text)) console.warn('[photo-search] Lines not found in llms.txt');
-  const at = slug => `https://www.myrecon.xyz/blog/${slug}.html`;
   return text
     .replace(limit, () => '- **No face recognition or OCR.** Photo Search finds copies of the same picture. It does not recognize faces, suggest people who look alike, or find accounts that use a different photo.')
     .replace(viewer, line => `${line}
-- [Photo Search](https://www.myrecon.xyz${PAGE}): Upload a photo to find public social profiles, posts and web pages that show the same picture. It uses Google Lens exact matches only, leaves out similar pictures and lookalikes, sorts profiles first, and removes hidden location and camera details before sending. The photo and results are not stored. Included with MyRecon Pro. It is not face search and cannot see private or unindexed pages, so an empty result does not prove a photo is not online.
-- [Find where your photo appears online](${at('find-where-your-photo-appears-online')}): Search for copies of your own photo, save proof, and ask the right place to remove them.
-- [Photo search accuracy](${at('photo-search-accuracy-exact-match-vs-face-search')}): What exact match, similar image and face search can each show, and why none is 100% accurate.
-- [Photo search found nothing](${at('photo-search-found-nothing')}): Six reasons a reverse image search comes back empty.
-- [Photo copy matching study](${at('reverse-image-search-copy-detection-study')}): 420 edited copies of 20 photos, 8,400 comparisons, with CSV and code. Resizing never broke a match. A square profile crop broke both fingerprint methods for all 20 photos.`);
+- [Photo Search](https://www.myrecon.xyz${PAGE}): Upload a photo to find public social profiles, posts and web pages that show the same picture. It uses Google Lens exact matches only, leaves out similar pictures and lookalikes, sorts profiles first, and removes hidden location and camera details before sending. MyRecon does not store the photo or the results. The photo goes to Google Lens through SerpApi, which keeps its own search records. Included with MyRecon Pro. It is not face search and cannot see private or unindexed pages, so an empty result does not prove a photo is not online.`);
 }
 
 /** The matching test belongs in the research catalog with the other datasets. */
 const study = '/blog/reverse-image-search-copy-detection-study.html';
 function researchPage(html) {
   html = put(html, '<h2 id="http-status">', `<h2 id="photo-copies">Photo copy matching test</h2>
-<p>We edited 20 photos 21 ways and compared all 420 copies with the originals. Resizing and compression never broke a match. A square profile crop broke both photo fingerprints for every photo, while a method that compares small details still matched all 20.</p>
+<p>We edited 20 photos 21 ways and compared all 420 copies with the originals. Resizing and compression never broke a photo fingerprint. A square profile crop broke both fingerprints for every photo, while a method that compares small details still matched all 20.</p>
 <p><a href="${study}">Read the photo matching study</a> · <a href="/assets/downloads/photo-copy-matching-december-2026.csv" download>Download the 8,400 comparisons (CSV)</a></p>
 </section>
 <section>
