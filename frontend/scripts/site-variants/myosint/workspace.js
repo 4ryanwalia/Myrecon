@@ -43,12 +43,12 @@
   const field = document.querySelector('#queryInput');
   const more = document.querySelector('.ms-more');
   const tabs = document.querySelector('#toolTabs');
-  const compact = ['username', 'email', 'deepsearch'];
+  const compact = ['username', 'email', 'deepsearch', 'photo'];
   function choose(mode) {
     const tab = document.getElementById('tab-' + mode);
     if (!field || !tab || !more) return;
     tab.click();
-    field.focus();
+    (mode === 'photo' ? tab : field).focus();
   }
   nav.addEventListener('click', e => {
     const link = e.target.closest('a');

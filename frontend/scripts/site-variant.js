@@ -25,6 +25,7 @@ const { breachEntry } = require('./site-variants/myosint/breach-entry.cjs');
 const { reportsPage } = require('./site-variants/myosint/reports.cjs');
 const { measurePage } = require('./site-variants/myosint/measurement.cjs');
 const { playLinks } = require('./site-variants/myosint/play-links.cjs');
+const photoCheck = require('./site-variants/myosint/photo-check.cjs');
 
 // Keep published research evidence byte-for-byte reproducible across brands.
 const historicalData = new Set(['/data/benchmarks.json', '/data/username-benchmark.json',
@@ -98,6 +99,15 @@ function main() {
   const v = VARIANTS[VARIANT];
   if (!v) throw new Error(`Unknown SITE_VARIANT "${VARIANT}"`);
 
+  // Before the walk, so the new page gets the same branding, menu and consent treatment as the rest.
+  if (VARIANT === 'myosint' && photoCheck.enabled()) {
+    fs.writeFileSync(path.join(ROOT, photoCheck.PAGE.slice(1)),
+      photoCheck.photoCheckPage(fs.readFileSync(path.join(ROOT, 'exif-viewer.html'), 'utf8').replace(/\r\n/g, '\n')), 'utf8');
+    for (const name of ['sitemap.xml', 'sitemap-core.xml']) {
+      const file = path.join(ROOT, name);
+      fs.writeFileSync(file, photoCheck.sitemap(fs.readFileSync(file, 'utf8')), 'utf8');
+    }
+  }
   const files = walk(ROOT);
   const all = new Set(files.map(rel));
   const exists = p => all.has(p);
@@ -224,7 +234,7 @@ function main() {
         if (f === '/index.html') text = text.replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-reference.css">\n</head>');
         if (f === '/pricing.html') {
           const { pricingPage } = require('./site-variants/myosint/pricing.cjs');
-          text = pricingPage(text).replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-pricing.css">\n</head>');
+          text = photoCheck.pricingText(pricingPage(text)).replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-pricing.css">\n</head>');
         }
         text = measurePage(text, f);
         // Keep the original opt-in treatment even for reports with no lookup coverage.
@@ -257,8 +267,9 @@ function main() {
   for (const filename of ['myosint-social-2026-12.png', 'og-image-2026-12.png']) {
     fs.copyFileSync(path.join(variantAssets, 'social.png'), path.join(ROOT, 'assets/img', filename));
   }
-  fs.copyFileSync(path.join(variantAssets, 'home.css'), path.join(ROOT, 'assets/css/myosint-home.css'));
-  copyAssets(variantAssets, ROOT, ['shared.css', 'workspace.js', 'checkout-return.js', 'orbit.js', 'pricing.css', 'reports.css', 'reference.css', 'reports.js', 'measurement.js', 'delight.css', 'delight.js']);
+  fs.writeFileSync(path.join(ROOT, 'assets/css/myosint-home.css'), photoCheck.homeStyles(fs.readFileSync(path.join(variantAssets, 'home.css'), 'utf8')), 'utf8');
+  copyAssets(variantAssets, ROOT, ['shared.css', 'workspace.js', 'checkout-return.js', 'orbit.js', 'pricing.css', 'reports.css', 'reference.css', 'reports.js', 'measurement.js', 'delight.css', 'delight.js',
+    ...(photoCheck.enabled() ? ['photo-check.css', 'photo-check.js'] : [])]);
   fs.copyFileSync(path.join(variantAssets, 'mobile.css'), path.join(ROOT, 'assets/css/myosint-mobile.css'));
   fs.copyFileSync(path.join(variantAssets, 'favicon.ico'), path.join(ROOT, 'favicon.ico'));
 

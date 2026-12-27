@@ -22,7 +22,7 @@
     || window['ga-disable-' + id] || initial.send_page_view !== true
     || window.MyReconAnalytics?.isBenchmark?.();
   const plans = ['monthly', 'yearly', 'inr_monthly', 'inr_yearly'];
-  const tools = ['username', 'email', 'deepsearch', 'ip', 'domain', 'dns', 'password'];
+  const tools = ['username', 'email', 'deepsearch', 'photo', 'ip', 'domain', 'dns', 'password'];
   const fields = plan => ({
     payment_provider: plan.startsWith('inr_') ? 'razorpay' : 'paypal',
     billing_interval: plan.endsWith('yearly') ? 'annual' : 'monthly'

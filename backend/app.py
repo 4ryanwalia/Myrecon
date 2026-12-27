@@ -1114,6 +1114,46 @@ def _register_routes(app: Flask) -> None:
 
     # ── Accounts & billing ───────────────────────────────────────
 
+    @app.route("/api/photo-check", methods=["GET", "POST", "OPTIONS"])
+    def api_photo_check():
+        """MyOSINT Pro: pages that show a copy of one uploaded photo.
+
+        GET says what this account may do. POST takes the image bytes with an
+        image content type, which a plain cross-site form cannot send, so the
+        browser still has to ask permission first, as it does for JSON.
+        """
+        from services import photo_check
+        if not config.PHOTO_CHECK_ENABLED:
+            return responses.error("Not found.", status=404, code="not_found")
+        if request.method == "OPTIONS":
+            return ("", 204)
+        from core import plans, store
+        if request.method == "POST":
+            if not photo_check.origin_allowed(request.headers.get("Origin")):
+                return responses.error("This tool is only available on MyOSINT.", status=403, code="wrong_site")
+            if request.mimetype not in photo_check.IMAGE_TYPES:
+                return responses.error("Use a JPEG, PNG or WebP photo.", status=415, code="photo_type")
+        user = _signed_in_user()
+        if user is None:
+            if request.method == "POST":
+                raise SignInRequired()
+            return responses.ok(photo_check.allowance(None, None))
+        if not store.persistent():
+            raise AccountsUnavailable()
+        account = plans.get_account(user["sub"], user.get("email", ""), user.get("name", ""))
+        if request.method == "GET":
+            return responses.ok(photo_check.allowance(user, account))
+        if account["tier"] != "pro" and not photo_check.is_tester(user):
+            raise NoAllowance(account, "photo_check")
+        # Only this route accepts more than the global body limit, and only now
+        # that the account is known to be allowed.
+        request.max_content_length = photo_check.MAX_IMAGE_BYTES
+        try:
+            result = photo_check.run(user, request.get_data(cache=False))
+        except photo_check.PhotoCheckError as exc:
+            return responses.error(str(exc), status=exc.status, code=exc.code)
+        return responses.ok({**result, "allowance": photo_check.allowance(user, account)})
+
     @app.route("/api/plans")
     def api_plans():
         """Public: tiers, limits, and whether sign-in and payments are live."""
@@ -1505,6 +1545,8 @@ def _register_errors(app: Flask) -> None:
     def on_no_allowance(err):
         if err.scope == "deep_search":
             message = "Deep Search is included with Pro. Sign in with your Pro account, or see the pricing page for plans and one-time passes."
+        elif err.scope == "photo_check":
+            message = "Photo Search is included with Pro. See the pricing page for plans and one-time passes."
         elif err.scope == "extended":
             message = "Extended scans across 3,000+ platforms are included with Pro. See the pricing page for plans and one-time passes."
         else:

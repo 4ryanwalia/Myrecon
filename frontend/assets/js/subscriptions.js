@@ -396,8 +396,8 @@
     $("#passLead").hidden = $("#passNote").hidden = $("#buyWeek").hidden && $("#buyPass").hidden;
     $("#passLead").textContent = until ? "Add more time" : unpaid ? "Pay once to get back in" : "Or pay once. No renewal.";
     $("#passNote").textContent = until ? `Your pass is active until ${date(until)}. It does not renew.`
-      : inIndia ? "Unlimited Pro, charged today. UPI, cards or netbanking."
-      : "Unlimited Pro, charged today. Pay by card without a PayPal account where PayPal offers it.";
+      : inIndia ? "Full Pro access, charged today. UPI, cards or netbanking."
+      : "Full Pro access, charged today. Pay by card without a PayPal account where PayPal offers it.";
     const trialNote = $(".provider-buttons .provider-note");
     if (trialNote) trialNote.hidden = Boolean(until || unpaid);
     if (unpaid) {

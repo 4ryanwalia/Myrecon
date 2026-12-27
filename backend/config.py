@@ -107,6 +107,16 @@ if CORS_ALLOW_ANY and IS_PRODUCTION:
 # The app degrades gracefully when a key is missing.
 GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY", "")
 GOOGLE_CX_ID = os.environ.get("GOOGLE_CX_ID", "")
+# Photo Search (MyOSINT, Pro accounts). Off unless switched on AND given a key.
+# The key has its own name on purpose: SERPAPI_API_KEY also feeds free email
+# lookups, which would spend the few hundred monthly searches kept for this.
+PHOTO_CHECK_SERPAPI_KEY = os.environ.get("PHOTO_CHECK_SERPAPI_KEY", "").strip()
+PHOTO_CHECK_ENABLED = _get_bool("PHOTO_CHECK_ENABLED", False) and bool(PHOTO_CHECK_SERPAPI_KEY)
+# Days between two searches by one account, whether it is on a trial, a plan or a pass.
+PHOTO_CHECK_WAIT_DAYS = max(1, _get_int("PHOTO_CHECK_WAIT_DAYS", 7))
+# Google accounts that may use it without a plan and without waiting.
+PHOTO_CHECK_TESTER_EMAILS = frozenset(
+    email.lower() for email in _get_list("PHOTO_CHECK_TESTER_EMAILS", ""))
 # HIBP_API_KEY was here and has been removed. Have I Been Pwned is the only
 # breach source that needs a paid subscription, and XposedOrNot's check-email
 # endpoint answers the same question for free, see EmailLookup in

@@ -1,9 +1,10 @@
 // Presentation-only changes for the MyOSINT publication, after link and brand normalization.
 const fs = require('node:fs');
 const path = require('node:path');
-const tools = [
+const photoCheck = require('./photo-check.cjs');
+const tools = () => [
   ['Username search', '/#tool', 'username'], ['Email exposure', '/#tool=email', 'email'],
-  ['Deep Search', '/deep-search.html'], ['Domain lookup', '/#tool=domain', 'domain'],
+  ['Deep Search', '/deep-search.html'], ...photoCheck.menuEntry(), ['Domain lookup', '/#tool=domain', 'domain'],
   ['DNS lookup', '/#tool=dns', 'dns'], ['IP lookup', '/#tool=ip', 'ip'],
   ['Password exposure', '/#tab-password', 'password'], ['Footprint tools', '/footprint'],
   ['Remove photo metadata', '/exif-viewer.html'], ['Check a link', '/link-checker.html'],
@@ -28,7 +29,7 @@ function header(html, page) {
   return html.replace(/<header class="nav(?: editorial-nav)?">[\s\S]*?<\/header>/, block => block
     .replace(/<header class="nav( editorial-nav)?">/, '<header class="nav$1 ms-header">')
     .replace(/<nav class="nav-links" id="navLinks"[^>]*>[\s\S]*?<\/nav>/, `<nav class="nav-links" id="navLinks" aria-label="Primary">
-        ${menu('Tools', tools)}${menu('Resources', resources)}
+        ${menu('Tools', tools())}${menu('Resources', resources)}
         <a href="/pricing"${page === '/pricing.html' ? ' aria-current="page"' : ''}>Pricing</a>
       </nav>`)
     .replace('id="navToggle"', 'id="navToggle" data-nav-bound="1" aria-expanded="false" aria-controls="navLinks"')
@@ -36,6 +37,7 @@ function header(html, page) {
 }
 
 function homepage(html) {
+  html = photoCheck.homeTab(html);
   const sample = `<a class="ms-sample" href="#example-investigation"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h5"/></svg>See a sample report <span aria-hidden="true">↗</span></a>`;
   let related = '';
   html = html.replace(/<nav class="tool-support"[\s\S]*?<\/nav>/, block => { related = block; return ''; });
@@ -92,7 +94,9 @@ function workspacePage(html, page) {
   if (home || deep || pricing) {
     html = html.replace('</head>', '<script src="/assets/js/myosint-checkout-return.js" defer></script>\n</head>');
   }
+  if (page === '/exif-viewer.html') html = photoCheck.photoToolLink(html);
   if (page === '/privacy.html') {
+    html = photoCheck.privacyText(html);
     html = html.replace('<li><strong>Automatic recent lookup history is disabled.', '<li><strong>Optional checkout measurement.</strong> If you enable it in Tool analytics settings, we record the latest time your account reached each trial step. This excludes your searches, results and payment details.</li><li><strong>Automatic recent lookup history is disabled.');
     html = html.replace('Results remain in the current page.', 'If you open pricing from a completed report, this tab keeps one encrypted copy for up to 30 minutes so you can return without another scan. If your payment is confirmed, this tab uses that copy to start the full scan of the same search. The key stays with the original browser history entry. The copy is cleared on return or sign-out. Password checks are excluded.');
   }

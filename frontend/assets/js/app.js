@@ -58,6 +58,7 @@
     globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg>',
     compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5.2-5.2 3.3 3.3 2.7-2.7L20 18"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15a4 4 0 0 0 5.66 0l3-3A4 4 0 1 0 12 6.34l-1 1"/><path d="M15 9a4 4 0 0 0-5.66 0l-3 3A4 4 0 1 0 12 17.66l1-1"/></svg>',
     external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M19 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>',
@@ -226,6 +227,11 @@
       sub: "Investigate public profiles, indexed mentions and Google reviews. Guests can run an investigation; sign in with an eligible plan to view findings.",
       examples: [], route: "/deep-search.html",
     },
+    // Offered only where the page carries the photo form, which has its own script.
+    ...($("#toolPhoto") ? { photo: {
+      label: "Photo Search", icon: "photo", placeholder: "", form: true,
+      sub: "Find public profiles, posts and pages that show a copy of your photo.", examples: [],
+    } } : {}),
     domain: {
       label: "Domain", icon: "globe", placeholder: "e.g. example.com",
       endpoint: CFG.endpoints.domain, field: "domain",
@@ -2246,6 +2252,7 @@
     clearTimeout(profileTimer); pendingProfileUrl = null;
     if ($("#runBtn").disabled) return;
     const startedTool = activeTool;
+    if (TOOLS[startedTool].form) return;
     const requestId = ++activeRequestId;
     if (startedTool !== "email") await window.MyReconAccount?.ready;
     if (requestId !== activeRequestId) return;
@@ -3365,6 +3372,8 @@
     }
     resultsEl().innerHTML = defaultEmpty();
     window.MyReconDeepSearch?.select(name === "deepsearch");
+    $("#toolPhoto")?.toggleAttribute("hidden", name !== "photo");
+    window.MyOsintPhoto?.select(name === "photo");
     updateDetectHint();
   }
 
