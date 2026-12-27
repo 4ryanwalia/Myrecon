@@ -2,6 +2,7 @@
 import logging
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import config
 from core import history, plans, scan_jobs as jobs, scan_workers, store as storage
@@ -13,6 +14,10 @@ _thread = None
 _maintenance_thread = None
 _wake = threading.Event()
 _refund_settled = set()
+# Job id to a running or finished GitHub lookup. Used once by that job's report
+# and dropped with the job; never a cache.
+_code_checks = {}
+_code_pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="code-check")
 
 
 def wake():
@@ -26,6 +31,25 @@ def _remember_refund_settled(job_id):
     if len(_refund_settled) >= 512:
         _refund_settled.clear()
     _refund_settled.add((id(storage.store), job_id))
+
+
+def start_code_check(job):
+    """Begin the public commit lookup while a worker is still scanning.
+
+    It takes seconds and needs the server's GitHub token, so it cannot run on
+    the worker. Without it the report simply does the lookup itself.
+    """
+    from services import search
+    with _lock:
+        if job["id"] not in _code_checks and len(_code_checks) < 8:
+            _code_checks[job["id"]] = _code_pool.submit(search.github_commit_emails, job["username"])
+
+
+def drop_finished_code_checks():
+    for job_id in list(_code_checks):
+        job = jobs.get(job_id)
+        if not job or job.get("status") in jobs.TERMINAL:
+            _code_checks.pop(job_id, None)
 
 
 def refund(job):
@@ -100,12 +124,15 @@ def execute(job):
             return
 
         from services.search import _run_full, _run_username
-        rows = jobs.rows(job)
+        rows, details = jobs.rows(job), jobs.details(job)
+        early = _code_checks.pop(job_id, None)
+        code_check = (lambda: early.result(timeout=20)) if early else None
         expected = {platform["name"] for platform in scan_engine.catalogue(job["scope"], job["deep"])}
         recorded = {row["platform"] for row in rows}
         missing = expected - recorded
         if job["scope"] == "standard":
-            data = _run_username(job["username"], job["deep"], platform_results=rows)
+            data = _run_username(job["username"], job["deep"], platform_results=rows, details=details,
+                                 code_check=code_check)
         else:
             # A fully collected report from the prior release remains useful.
             # Account for current platforms it never checked and historical
@@ -113,7 +140,7 @@ def execute(job):
             cov = scan_engine.coverage(rows, len(expected | recorded))
             cov["unchecked"] += len(missing)
             data = _run_full(job["username"], extended=job["scope"] == "extended",
-                             sweep_results=(rows, cov))
+                             sweep_results=(rows, cov), details=details, code_check=code_check)
         if missing:
             data["partial"] = True
             data.setdefault("errors", []).append({
@@ -130,7 +157,8 @@ def execute(job):
         jobs.finish(job_id, token, data)
         # How long finished scans queue for Render's one report slot. If the
         # wait grows, report preparation is the next thing to move.
-        log.info("scan-finalize scope=%s waited=%.1f prepared=%.1f", job["scope"],
+        log.info("scan-finalize scope=%s details=%d/%d waited=%.1f prepared=%.1f", job["scope"],
+                 sum(bool(got["fields"]) for got in details.values()), len(details),
                  max(0, job["updated"] - job.get("raw_done_at", job["updated"])),
                  max(0, time.time() - job["updated"]))
     except jobs.LostLease:
@@ -236,6 +264,7 @@ def ensure_started():
                 idle = False
                 _wake.clear()
                 try:
+                    drop_finished_code_checks()
                     if not jobs.pending_dispatch():
                         idle = True
                     else:

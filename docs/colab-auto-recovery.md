@@ -86,10 +86,17 @@ change the compute units used.
 - **Restarts.** Session lengths are 600, 560 and 520 minutes, so workers started
   together by a deploy do not all restart together. A session that ends
   normally is replaced after 5 seconds.
+- **Profile details.** The worker fetches bios, pictures and counts for the 18
+  strongest matches while it scans and sends them with the finished scan
+  (`modules/profile_details.py`). Render checks them against a fixed list of
+  fields and fetches only what is missing. The public commit lookup needs
+  Render's GitHub token, so Render starts it during the scan. Both live and die
+  with their scan; nothing is cached.
 - **Still on Render:** sign-in, allowances, payments, lookups that need a
-  secret key, short DNS, WHOIS and IP lookups, Deep Search and preparing the
-  final report. `scan-finalize` log lines show how long finished scans wait for
-  that last step.
+  secret key, short DNS, WHOIS and IP lookups, Deep Search and putting the
+  final report together. `scan-finalize` log lines show `details=` (profiles
+  with something new / profiles the worker looked at), the wait before that
+  step and how long it took.
 
 ## Activation
 

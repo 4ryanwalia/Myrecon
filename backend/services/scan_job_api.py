@@ -453,11 +453,13 @@ def register(app, api):
                     presence_recorded = _note_job(worker_id)
             elif action == "checkpoint":
                 job = jobs.checkpoint(job_id, token, body.get("sequence"), body.get("rows"))
+                if any(row.get("platform") == "GitHub" and row.get("exists") for row in body["rows"]):
+                    scan_job_runner.start_code_check(job)
                 worker_id = workers.worker_id_for(job)
                 if worker_id:
                     presence_recorded = _note_job(worker_id)
             elif action == "complete":
-                job = jobs.raw_done(job_id, token)
+                job = jobs.raw_done(job_id, token, body.get("profiles"))
                 worker_id = workers.worker_id_for(job)
                 if worker_id:
                     presence_recorded = _note_job(worker_id, finished=True)

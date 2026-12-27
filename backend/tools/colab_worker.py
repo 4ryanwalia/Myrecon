@@ -18,6 +18,8 @@ from urllib.parse import urlsplit
 import requests
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from modules.enrichment import ProfileEnricher  # noqa: E402
+from modules.profile_details import Collector  # noqa: E402
 from services import scan_engine  # noqa: E402
 
 
@@ -137,6 +139,7 @@ class Worker:
         monitor = threading.Thread(target=renew, daemon=True)
         monitor.start()
         batch, sequence, flushed = [], 0, time.monotonic()
+        found, collector = [], Collector(job["scope"], ProfileEnricher(delay=0))
         deadline = {"standard": 120, "full": 300, "extended": 1800}[job["scope"]]
         try:
             for rows in scan_engine.enumerate_batches(job["username"], job["scope"], job["deep"],
@@ -145,6 +148,12 @@ class Worker:
                 # No binary metadata or arbitrary nested data crosses the wire.
                 for row in rows:
                     row.pop("profile_pic_data", None)
+                    if row.get("exists"):
+                        # The server's own reading of the row, so both sides
+                        # rank and enrich exactly the same thing.
+                        [seen] = scan_engine.normalise([row], job["username"], job["scope"], job["deep"])
+                        found.append(seen)
+                        collector.offer(seen)
                 batch.extend(rows)
                 while len(batch) >= 32:
                     self.call("checkpoint", {**lease, "sequence": sequence, "rows": batch[:32]})
@@ -160,9 +169,10 @@ class Worker:
                 raise RuntimeError("Worker is stopping")
             if batch:
                 self.call("checkpoint", {**lease, "sequence": sequence, "rows": batch})
+            profiles = collector.finish(found)
             if lost.is_set():
                 raise LeaseLost()
-            self.call("complete", lease)
+            self.call("complete", {**lease, "profiles": profiles})
             print("Platform checks uploaded. Render will finish the report.")
         except KeyboardInterrupt:
             try:
@@ -181,6 +191,7 @@ class Worker:
                 pass
             raise
         finally:
+            collector.close()
             stop.set()
             monitor.join(timeout=1)
 

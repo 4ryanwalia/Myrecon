@@ -15,6 +15,7 @@ from core import store as storage, worker_tasks
 from core.store import Abort, _MemoryStore
 
 _job_store = _MemoryStore()
+from modules import profile_details
 from services import scan_engine
 
 ROOT = "web/scan_dispatch"
@@ -483,7 +484,14 @@ def checkpoint(job_id, token, sequence, rows):
     return job
 
 
-def raw_done(job_id, token):
+def raw_done(job_id, token, profiles=None):
+    """All platforms are checked. `profiles` is what the worker fetched about
+    the strongest matches; the report step fetches the rest."""
+    details = profile_details.clean(profiles)
+    if details:
+        _lease(get(job_id), token)
+        _job_store.set(f"{DATA}/{job_id}/profiles", details)
+
     def change(current):
         job = (current or {}).get(job_id)
         _lease(job, token)
@@ -495,6 +503,10 @@ def raw_done(job_id, token):
     job = _job_store.transaction(ROOT, change)[job_id]
     _bump_signal(active=True, maint=True)
     return job
+
+
+def details(job):
+    return _job_store.get(f"{DATA}/{job['id']}/profiles") or {}
 
 
 def chunk(job_id, ref):

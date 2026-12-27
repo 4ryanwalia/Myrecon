@@ -758,20 +758,24 @@ class ProfileEnricher:
     def stop(self):
         self._stop = True
 
-    def enrich(self, result: dict, callback=None) -> dict:
-        """Enrich a single result with additional profile data."""
-        if self._stop:
-            return result
-
-        platform = result.get("platform", "")
+    @staticmethod
+    def fill_username(result: dict) -> str:
         username = result.get("username", "")
-
         if not username:
             url = result.get("url", "")
             parts = url.rstrip("/").split("/")
             username = parts[-1] if parts else ""
             username = username.lstrip("@")
             result["username"] = username
+        return username
+
+    def enrich(self, result: dict, callback=None) -> dict:
+        """Enrich a single result with additional profile data."""
+        if self._stop:
+            return result
+
+        platform = result.get("platform", "")
+        username = self.fill_username(result)
 
         # Try platform-specific enricher first
         enricher = PLATFORM_ENRICHERS.get(platform)

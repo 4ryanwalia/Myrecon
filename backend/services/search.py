@@ -28,13 +28,13 @@ from modules.username_checker import (
 )
 from modules.google_dork import GoogleDorkEngine
 from modules.correlator import IdentityCorrelator
+from modules import profile_details
 from modules.enrichment import ProfileEnricher
 from modules.code_exposure import github_commit_emails
 from data.profile_urls import profile_handle
 from utils.parser import categorise_result
 from modules.user_scanner import scan_selected
 
-_ENRICH_LIMIT = 18  # cap enrichment fan-out to keep latency predictable
 _VERIFY_LIMIT = 24  # cap dork-hit verification fan-out for the same reason
 
 
@@ -71,7 +71,23 @@ def _noop(_event: dict) -> None:
     pass
 
 
-def _enrich_profiles(found: list[dict], emit=_noop) -> None:
+def _apply_details(result, got) -> bool:
+    """Use a worker's answer for one profile. False means fetch it here."""
+    if got is None:
+        return False
+    if (result["platform"] in profile_details.ASK_AGAIN and not got["fields"]
+            and not result.get("bio") and not result.get("profile_pic_url")):
+        return False
+    ProfileEnricher.fill_username(result)
+    result.update(got["fields"])
+    if got["picture"] and result.get("profile_pic_url"):
+        # The correlator only asks whether a picture loaded. Stripped with the
+        # rest before anything is returned.
+        result["profile_pic_data"] = b"1"
+    return True
+
+
+def _enrich_profiles(found: list[dict], emit=_noop, details=None) -> None:
     """
     Enrich the strongest matches in parallel, emitting progress.
 
@@ -79,10 +95,13 @@ def _enrich_profiles(found: list[dict], emit=_noop) -> None:
     thread-completion order, so slicing it raw meant the avatar and bio a user
     actually came for could be dropped on a busy scan purely because Instagram
     answered nineteenth.
+
+    `details` holds what a Colab worker already fetched. Only the rest is
+    fetched here.
     """
-    targets = sorted(
-        (r for r in found if r.get("exists") and not r.get("metadata_complete")), key=_profile_rank
-    )[:_ENRICH_LIMIT]
+    targets = profile_details.targets(found)
+    if details:
+        targets = [r for r in targets if not _apply_details(r, details.get(r["platform"]))]
     if not targets:
         return
     enricher = ProfileEnricher(delay=0)
@@ -246,7 +265,7 @@ def _full_platform_checks(hits: list[dict]) -> list[dict]:
     return sorted(checks, key=lambda r: r["platform"].lower())
 
 
-def _code_exposure(profiles: list[dict], username: str, emit=_noop) -> list[dict]:
+def _code_exposure(profiles: list[dict], username: str, emit=_noop, code_check=None) -> list[dict]:
     """
     Findings about what the handle leaks, as opposed to where it exists.
 
@@ -265,7 +284,8 @@ def _code_exposure(profiles: list[dict], username: str, emit=_noop) -> list[dict
     emit({"type": "progress", "phase": "Checking exposure", "percent": 96,
           "detail": "Reading public commit metadata…"})
     try:
-        found = github_commit_emails(username)
+        # Started during the scan when a Colab worker ran it.
+        found = code_check() if code_check else github_commit_emails(username)
     except Exception:  # noqa: BLE001 - an exposure check must not fail a scan
         return []
 
@@ -280,25 +300,10 @@ def _code_exposure(profiles: list[dict], username: str, emit=_noop) -> list[dict
 # only the first account per category until the reward gate is unlocked, so the
 # head of this list is the entire result for most people.
 #
-# Kept in step with PINNED in app/.../data/UsernameSweep.kt.
-_PINNED_PLATFORMS = ("Instagram", "Pinterest", "YouTube")
-
-
-def _profile_rank(result: dict) -> tuple:
-    """
-    Sort key: pinned platforms first, then confirmed before probable, then by
-    name so the order is stable between scans.
-
-    Without this, profiles came back in thread-completion order, whichever
-    platform happened to answer first, so the same search could rank its
-    results differently twice in a row.
-    """
-    platform = result.get("platform", "")
-    try:
-        pinned = _PINNED_PLATFORMS.index(platform)
-    except ValueError:
-        pinned = len(_PINNED_PLATFORMS)
-    return (pinned, 0 if result.get("confidence") == "high" else 1, platform.lower())
+# The list itself is modules/profile_details.PINNED, kept in step with PINNED in
+# app/.../data/UsernameSweep.kt.
+_PINNED_PLATFORMS = profile_details.PINNED
+_profile_rank = profile_details.rank
 
 
 def _bucket(results: list[dict]) -> tuple:
@@ -340,7 +345,8 @@ def _live_view(result: dict, username: str) -> dict:
     return view
 
 
-def _run_username(username: str, deep: bool, emit=_noop, platform_results=None) -> dict:
+def _run_username(username: str, deep: bool, emit=_noop, platform_results=None, details=None,
+                  code_check=None) -> dict:
     """Core username pipeline. `emit(event)` receives progress events."""
     all_results: list[dict] = []
     errors: list[dict] = []
@@ -387,7 +393,7 @@ def _run_username(username: str, deep: bool, emit=_noop, platform_results=None) 
     # ── Phase 2: enrichment (avatars, bios, follower counts) ─────
     emit({"type": "progress", "phase": "Enriching profiles", "percent": 70,
           "detail": "Fetching profile details…"})
-    _enrich_profiles(all_results, emit)
+    _enrich_profiles(all_results, emit, details)
     for r in all_results:
         _dress_for_card(r)
 
@@ -408,7 +414,7 @@ def _run_username(username: str, deep: bool, emit=_noop, platform_results=None) 
                            "message": "Google web search is currently unreachable. Displaying other results."})
 
     # ── Phase 4: what the handle leaks, not just where it exists ─
-    exposures = _code_exposure(all_results, username, emit)
+    exposures = _code_exposure(all_results, username, emit, code_check)
 
     # ── Phase 5: identity correlation ────────────────────────────
     emit({"type": "progress", "phase": "Correlating identities", "percent": 97,
@@ -450,7 +456,8 @@ def _run_username(username: str, deep: bool, emit=_noop, platform_results=None) 
     }
 
 
-def _run_full(username: str, emit=_noop, extended: bool = False, sweep_results=None, stop_event=None) -> dict:
+def _run_full(username: str, emit=_noop, extended: bool = False, sweep_results=None, stop_event=None,
+              details=None, code_check=None) -> dict:
     """
     The Android app's platform sweep (561 on the web), run here for signed-in accounts.
     Guests use the separate Quick pipeline; this builds the complete Standard report.
@@ -505,10 +512,10 @@ def _run_full(username: str, emit=_noop, extended: bool = False, sweep_results=N
 
     emit({"type": "progress", "phase": "Enriching profiles", "percent": 70,
           "detail": "Fetching profile details…"})
-    _enrich_profiles(found, emit)
+    _enrich_profiles(found, emit, details)
     for r in found:
         _dress_for_card(r)
-    exposures = _code_exposure(found, username, emit)
+    exposures = _code_exposure(found, username, emit, code_check)
 
     emit({"type": "progress", "phase": "Correlating identities", "percent": 97,
           "detail": "Linking profiles across platforms…"})
