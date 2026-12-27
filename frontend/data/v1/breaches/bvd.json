@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -10,11 +10,12 @@
     "distributor": "MyRecon",
     "distributor_url": "https://www.myrecon.xyz",
     "licence": "https://creativecommons.org/licenses/by/4.0/",
-    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. Records whose source is MyRecon carry their own attribution block instead. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
   },
   "breach": {
     "name": "BVD",
     "title": "Public Business Data",
+    "source": "Have I Been Pwned",
     "slug": "bvd",
     "url": "https://www.myrecon.xyz/breaches/bvd.html",
     "domain": "bvdinfo.com",
@@ -51,16 +52,8 @@
         "The reported exposed data includes Dates of birth, Email addresses, Job titles, Names, Phone numbers, Physical addresses."
       ],
       "editorial": [
-        "What happened: Around August 2021, hundreds of gigabytes of corporate and executive intelligence data compiled from public registries escaped into the wild and later surfaced on a popular hacking forum.",
-        "Cataloged on Have I Been Pwned (HIBP) under the title Public Business Data (BVD, bvdinfo.com) on 9 October 2023 with a breach date of 19 August 2021, the leaked dataset contained hundreds of millions of lines about global corporations and individuals, including 27,917,714 unique email addresses.",
-        "HIBP verified six data classes: dates of birth, email addresses, job titles, names, phone numbers, and physical addresses (predominantly corporate office locations). Passwords were not included.",
-        "Because Bureau van Dijk's Orbis platform aggregates public company filings, national registries, and annual reports on hundreds of millions of entities, company directors, shareholders, founders, and managers appeared in the file without ever having created an account with BvD or parent company Moody's.",
-        "How it happened (technical root cause): Crucially, HIBP confirmed there was no unauthorized access to Bureau van Dijk's own servers or Moody's systems, nor were BvD's own clients exposed by an internal breach. Instead, the leaked dataset originated from an unnamed customer or licensee of BvD's Orbis product that lost control of a licensed export.",
-        "Because neither BvD nor Moody's published a post-mortem naming the customer, the exact mechanism by which the customer's hundreds of gigabytes were accessed or leaked remains unconfirmed. Why it happened (motive and threat actor context): No ransomware group or named hacker claimed responsibility, and no extortion demand against BvD was reported.",
-        "However, aggregated B2B executive dossiers combining verified corporate titles, office addresses, work emails, phone numbers, and dates of birth are high-value ammunition for Business Email Compromise (BEC), fake registry/compliance billing scams, and executive spear-phishing.",
-        "What happened next (timeline and remediation): Forum analysis by threat monitors such as Kaduu documented the multi-hundred-gigabyte leak in early 2022, and more than two years after the August 2021 incident date, HIBP indexed the 27.92 million unique email addresses on 9 October 2023.",
-        "No public regulatory sanctions or major litigation followed, largely because the underlying fields came from public corporate registries leaked downstream by an unidentified third-party licensee.",
-        "Because no accounts, passwords, or direct user relationships with Bureau van Dijk exist for most listed officers and directors, remediation centers on awareness: verifying registry, banking, or invoice-change requests via out-of-band channels, avoiding dates of birth as security verification answers, and submitting privacy or correction inquiries to Moody's Orbis privacy contact where appropriate (noting that live database updates cannot erase leaked forum copies)."
+        "We would not panic about this one, but we would not ignore it either. \"It was public anyway\" is only half an answer. Looking up one director in a company register takes effort. Holding millions of them in one file takes none, and that is what makes a scam cheap to run. It also shows a limit of buying and selling data.",
+        "The company that built the database was not broken into, and the records still got away, because every customer with a copy is one more place it can leak from."
       ]
     },
     "check_targets": [
