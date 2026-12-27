@@ -1,0 +1,29 @@
+/* Shady. Same colors as the look in the Android app. Loaded last, over light and dark. */
+:root[data-look="shady"] {
+  color-scheme:dark;
+  --ms-bg:#050806; --ms-surface:#0b130e; --ms-raised:#142019; --ms-hover:#1a2a20;
+  --ms-line:#22332a; --ms-text:#e8f4ea; --ms-sub:#b4cbbb; --ms-muted:#8ca897;
+  --ms-accent:#bdff5e; --ms-action:#bdff5e; --ms-on-action:#0c1604;
+  --ms-good:#45e0a0; --ms-warning:#ffc24d; --ms-error:#ff7388;
+  --burgundy:#22332a; --burgundy-hover:#2b4035;
+}
+/* The field guides and research pages have their own, smaller set of names. */
+:root[data-look="shady"]:not(:has(body[data-ms-site])) {
+  --bg:#050806; --surface:#0b130e; --ink:#e8f4ea; --body:#cfe0d4; --dim:#8ca897;
+  --line:#22332a; --accent:#bdff5e; --button:#bdff5e; --on-button:#0c1604;
+}
+@media screen {
+  :root[data-look="shady"] body { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='264' height='352'%3E%3Cg fill='%23bdff5e' fill-opacity='.075' font-family='monospace' font-size='12'%3E%3Ctext x='14' opacity='0.9'%3E%3Ctspan x='14' y='48'%3E0%3C/tspan%3E%3Ctspan x='14' y='65'%3E1%3C/tspan%3E%3Ctspan x='14' y='82'%3E1%3C/tspan%3E%3Ctspan x='14' y='99'%3E0%3C/tspan%3E%3Ctspan x='14' y='116'%3E0%3C/tspan%3E%3Ctspan x='14' y='133'%3E0%3C/tspan%3E%3Ctspan x='14' y='150'%3E0%3C/tspan%3E%3Ctspan x='14' y='167'%3E1%3C/tspan%3E%3Ctspan x='14' y='184'%3E1%3C/tspan%3E%3Ctspan x='14' y='201'%3E0%3C/tspan%3E%3C/text%3E%3Ctext x='62' opacity='0.5'%3E%3Ctspan x='62' y='76'%3E1%3C/tspan%3E%3Ctspan x='62' y='93'%3E1%3C/tspan%3E%3Ctspan x='62' y='110'%3E0%3C/tspan%3E%3Ctspan x='62' y='127'%3E0%3C/tspan%3E%3Ctspan x='62' y='144'%3E1%3C/tspan%3E%3Ctspan x='62' y='161'%3E0%3C/tspan%3E%3Ctspan x='62' y='178'%3E0%3C/tspan%3E%3Ctspan x='62' y='195'%3E1%3C/tspan%3E%3Ctspan x='62' y='212'%3E1%3C/tspan%3E%3Ctspan x='62' y='229'%3E0%3C/tspan%3E%3C/text%3E%3Ctext x='121' opacity='0.75'%3E%3Ctspan x='121' y='49'%3E1%3C/tspan%3E%3Ctspan x='121' y='66'%3E1%3C/tspan%3E%3Ctspan x='121' y='83'%3E0%3C/tspan%3E%3Ctspan x='121' y='100'%3E1%3C/tspan%3E%3Ctspan x='121' y='117'%3E1%3C/tspan%3E%3Ctspan x='121' y='134'%3E0%3C/tspan%3E%3Ctspan x='121' y='151'%3E0%3C/tspan%3E%3Ctspan x='121' y='168'%3E0%3C/tspan%3E%3Ctspan x='121' y='185'%3E1%3C/tspan%3E%3Ctspan x='121' y='202'%3E1%3C/tspan%3E%3C/text%3E%3Ctext x='170' opacity='0.4'%3E%3Ctspan x='170' y='80'%3E1%3C/tspan%3E%3Ctspan x='170' y='97'%3E0%3C/tspan%3E%3Ctspan x='170' y='114'%3E1%3C/tspan%3E%3Ctspan x='170' y='131'%3E1%3C/tspan%3E%3Ctspan x='170' y='148'%3E0%3C/tspan%3E%3Ctspan x='170' y='165'%3E1%3C/tspan%3E%3Ctspan x='170' y='182'%3E1%3C/tspan%3E%3Ctspan x='170' y='199'%3E1%3C/tspan%3E%3Ctspan x='170' y='216'%3E1%3C/tspan%3E%3C/text%3E%3Ctext x='227' opacity='0.65'%3E%3Ctspan x='227' y='30'%3E0%3C/tspan%3E%3Ctspan x='227' y='47'%3E1%3C/tspan%3E%3Ctspan x='227' y='64'%3E1%3C/tspan%3E%3Ctspan x='227' y='81'%3E0%3C/tspan%3E%3Ctspan x='227' y='98'%3E0%3C/tspan%3E%3Ctspan x='227' y='115'%3E0%3C/tspan%3E%3Ctspan x='227' y='132'%3E1%3C/tspan%3E%3Ctspan x='227' y='149'%3E1%3C/tspan%3E%3Ctspan x='227' y='166'%3E1%3C/tspan%3E%3Ctspan x='227' y='183'%3E1%3C/tspan%3E%3Ctspan x='227' y='200'%3E0%3C/tspan%3E%3Ctspan x='227' y='217'%3E0%3C/tspan%3E%3C/text%3E%3C/g%3E%3C/svg%3E") }
+  :root[data-look="shady"] body :is(h1,h2,h3) { font-family:"JetBrains Mono",Consolas,monospace; letter-spacing:-.045em }
+  :root[data-look="shady"] ::selection { background:#bdff5e; color:#0c1604 }
+}
+:root[data-look="shady"] #themeToggle svg { display:none }
+:root[data-look="shady"] #themeToggle::before {
+  content:""; width:22px; height:22px; background:#bdff5e;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 7h22v2h-1v2.5a4.5 4.5 0 0 1-9 0V9h-2v2.5a4.5 4.5 0 0 1-9 0V9H1z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.ms-look {
+  position:fixed; z-index:200; transform:translateX(-50%); padding:4px 10px; border-radius:8px; pointer-events:none;
+  font:600 .8rem/1.4 "JetBrains Mono",Consolas,monospace; color:var(--bg); background:var(--text,var(--ink));
+}
+.ms-look:empty { visibility:hidden; padding:0 }

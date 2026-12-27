@@ -12,6 +12,7 @@ const { researchPages, dataFiles, dataset } = require('./research');
 const { fieldPages } = require('./field');
 const { sample, inventory, review, study } = require('./outbound');
 const { records, enrichStudy, citationLinks, updateCatalog } = require('./catalog');
+const { shadyLook } = require('../shady.cjs');
 const { listOnGuides, listInDirectory } = require('./listings');
 
 const logo = '/assets/img/brand-logo-192.png';
@@ -123,7 +124,7 @@ ${searchable(page.path) ? '' : '<meta name="robots" content="noindex, follow">\n
   for (const e of article.querySelectorAll('.credit,[hidden],[aria-hidden],small,noscript')) e.remove();
   for (const e of Array.from(article.querySelectorAll('a'))) e.setAttribute('href', new URL(e.getAttribute('href'),url).href);
   const markdown = `[Original page](${url}) · MyOSINT · ${date}\n\n${markdownBody(doc,article)}`;
-  const html = updateGoogleTag(markup, page.path).replace('<meta charset="utf-8">','').replace('<head>','<head>\n<meta charset="utf-8">');
+  const html = shadyLook(updateGoogleTag(markup, page.path).replace('<meta charset="utf-8">','').replace('<head>','<head>\n<meta charset="utf-8">'));
   return {html: measurePage(html, page.path), markdown};
 }
 
