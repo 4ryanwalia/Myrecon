@@ -142,8 +142,9 @@ server use the same fingerprint despite Windows/Linux line-ending differences.
 6. Enter the dedicated worker token in the hidden prompt. The token is held in
    runtime memory and is not inserted into the notebook source or outputs.
 7. Leave the worker cell executing during this manually started session. It
-   runs one scan at a time and defaults to 16 concurrent platform probes. Its
-   `Live status confirmed` line means Render recorded the health check-in.
+   runs one scan at a time unless started with more `scan_slots`, and defaults
+   to 16 concurrent platform probes per scan. Its `Live status confirmed` line
+   means Render recorded the health check-in.
 8. Stop the cell to disconnect; interrupted work is released when possible and
    otherwise recovered after lease expiry. Restart manually for another session.
 

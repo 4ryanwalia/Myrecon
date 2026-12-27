@@ -12,13 +12,16 @@ import time
 from flask import Response, request, stream_with_context
 
 import config
-from core import plans, responses, scan_jobs as jobs, scan_workers as workers, validation, store as storage
+from core import plans, responses, scan_jobs as jobs, scan_workers as workers, validation, worker_tasks, store as storage
 from services import scan_engine, scan_job_runner
 
 _ID = re.compile(r"^[a-f0-9]{32}$")
 _REQUEST_ID = re.compile(r"^[A-Za-z0-9_-]{16,80}$")
 _wait_slots = threading.BoundedSemaphore(8)
 _worker_wait_slots = threading.BoundedSemaphore(4)
+# The server's own ceiling on scans per worker, whatever a notebook asks for.
+MAX_WORKER_SCANS = 4
+MAX_WORKER_TASKS = 4
 log = logging.getLogger("myrecon.scan_workers")
 
 
@@ -59,6 +62,43 @@ def _note_worker(callback, *args):
     except Exception as exc:
         log.warning("Could not record scan-worker presence (%s)", type(exc).__name__)
         return False
+
+
+def _worker_room(body):
+    """(scan slots, free task slots, wants a scan now, wants a task now, task kinds).
+
+    Notebooks from before 27 Dec 2026 send none of this: one scan, no tasks.
+    """
+    slots = body.get("slots", 1)
+    task_free = body.get("task_free", 0)
+    accept = body.get("accept", ["scan"])
+    if (type(slots) is not int or not 1 <= slots <= MAX_WORKER_SCANS
+            or type(task_free) is not int or not 0 <= task_free <= MAX_WORKER_TASKS
+            or not isinstance(accept, list) or not all(isinstance(item, str) for item in accept)):
+        raise ValueError("Invalid worker capacity")
+    kinds = worker_tasks.clean_kinds(body.get("tasks"))
+    return slots, task_free, "scan" in accept, bool(kinds and task_free), kinds
+
+
+def _note_job(worker_id, finished=False):
+    worker_tasks.touch(worker_id)
+    if finished and not jobs.running("colab:" + worker_id):
+        return _note_worker(workers.seen_recovering, worker_id)
+    return _note_worker(workers.seen_busy, worker_id)
+
+
+def email_checks_on_worker(email):
+    """Email account checks from a live worker: (answer or None, a worker began)."""
+    if not (config.SCAN_WORKER_EMAIL_CHECKS and jobs.available()):
+        return None, False
+    from modules import registered_accounts
+    started = time.monotonic()
+    answer, began = worker_tasks.run(worker_tasks.EMAIL_ACCOUNTS, registered_accounts.fingerprint(),
+                                     {"email": email})
+    # Outcome and duration only. Never the address or anything found.
+    log.info("email-checks-worker began=%s answered=%s seconds=%.1f",
+             began, answer is not None, time.monotonic() - started)
+    return answer, began
 
 
 def _operator_snapshot():
@@ -227,7 +267,10 @@ def events(api, job_id):
     yield json.dumps({"type": "job", "job_id": job_id, "resumable": True}) + "\n"
     seen = set()
     guest_seen, guest_visible, preview_locked = set(), [], set()
+    last_progress, progress_at = None, 0.0
     while True:
+        # Read before the job, so a change made while this pass runs is not missed.
+        change = worker_tasks.seq()
         job = jobs.get(job_id)
         if not job:
             yield json.dumps({"type": "error", "error": "This saved scan job has expired."}) + "\n"
@@ -254,7 +297,9 @@ def events(api, job_id):
         event = {"type": "progress", "phase": phase,
                  "percent": 70 if phase == "Preparing results" else max(1, int(job["checked"] / total * 68)),
                  "detail": f"Checked {job['checked']} of {total} platforms."}
-        yield json.dumps(event) + "\n"
+        if event != last_progress or time.monotonic() - progress_at >= 3:
+            last_progress, progress_at = event, time.monotonic()
+            yield json.dumps(event) + "\n"
         from services.search import _live_view
         for ref in job.get("refs", []):
             if ref["path"] in seen:
@@ -270,7 +315,9 @@ def events(api, job_id):
                         event = api._extended_preview_event(event, preview_locked)
                     if event is not None:
                         yield json.dumps(event) + "\n"
-        time.sleep(3)
+        # At most one pass a second, and never more than three seconds apart.
+        time.sleep(1)
+        worker_tasks.wait(change, 2)
 
 
 def register(app, api):
@@ -340,32 +387,59 @@ def register(app, api):
                 wait_seconds = body.get("wait_seconds", 0)
                 if type(wait_seconds) not in (int, float) or not math.isfinite(wait_seconds) or not 0 <= wait_seconds <= 10:
                     raise ValueError("Invalid worker wait")
+                slots, task_free, wants_scan, wants_task, kinds = _worker_room(body)
+                executor = "colab:" + worker_id
+
+                def note_room(taken=0):
+                    # The signal is one tiny read; idle polls stop there.
+                    held = jobs.running(executor) if jobs.pending_dispatch() else 0
+                    worker_tasks.note_worker(worker_id, versions, slots - held if wants_scan else 0,
+                                             kinds, task_free - taken)
+                    return held
+
                 # Notebooks started before 11 Dec 2026 may still send lane "twin" (the
                 # retired Audio Twin worker). Every worker now takes general work.
-                job = jobs.claim("colab:" + worker_id, versions) if jobs.pending_dispatch() else None
+                def take():
+                    return (jobs.claim(executor, versions, slots)
+                            if wants_scan and jobs.pending_dispatch() else None,
+                            worker_tasks.claim(worker_id, kinds) if wants_task else None)
+
+                note_room()
+                change = worker_tasks.seq()
+                job, task = take()
                 # Optional bounded long poll. Keep HTTP threads for users and
                 # heartbeats; older notebooks retain immediate responses.
-                if not job and wait_seconds and _worker_wait_slots.acquire(blocking=False):
+                if not job and not task and wait_seconds and _worker_wait_slots.acquire(blocking=False):
                     try:
                         until = time.monotonic() + wait_seconds
-                        while not job and time.monotonic() < until:
-                            time.sleep(min(0.5, max(0, until - time.monotonic())))
-                            if jobs.pending_dispatch():
-                                job = jobs.claim("colab:" + worker_id, versions)
+                        while not job and not task and time.monotonic() < until:
+                            # Woken by new work. The one-second ceiling also
+                            # notices a lease that ran out with nobody to say so.
+                            change = worker_tasks.wait(change, min(1, until - time.monotonic()))
+                            job, task = take()
                     finally:
                         _worker_wait_slots.release()
-                presence_recorded = _note_worker(workers.seen_claim, worker_id, worker_label, job, versions)
+                held = note_room(1 if task else 0)
+                presence_recorded = _note_worker(workers.seen_claim, worker_id, worker_label,
+                                                 job or held, versions)
+                extra = {"task": task} if task else {}
                 if not job:
-                    return responses.ok({"job": None, "presence_recorded": presence_recorded})
+                    return responses.ok({"job": None, "presence_recorded": presence_recorded, **extra})
                 # Deliberately excludes uid, owner, billing receipts and RTDB paths.
                 payload = {key: job[key] for key in ("id", "username", "scope", "deep",
                            "token", "fingerprint")}
                 # Firebase removes empty lists from stored objects.
                 payload["names"] = job.get("names", [])
-                payload["lease_seconds"] = config.SCAN_LEASE_SECONDS
-                return responses.ok({"job": payload, "presence_recorded": presence_recorded})
+                payload["lease_seconds"] = max(1, round(job["expires"] - time.time()))
+                return responses.ok({"job": payload, "presence_recorded": presence_recorded, **extra})
+            if action == "task-done":
+                # A refused answer is normal: the visitor's request already
+                # gave up waiting and ran the checks on this server.
+                return responses.ok({"accepted": worker_tasks.finish(
+                    body.get("task_id"), body.get("lease_token"), body.get("result"))})
             if action == "stopped":
                 worker_id = workers.validate_worker_id(body.get("worker_id", ""))
+                worker_tasks.drop(worker_id)
                 return responses.ok({"accepted": True,
                                      "presence_recorded": _note_worker(workers.stopped, worker_id)})
             job_id, token = body.get("job_id", ""), body.get("lease_token", "")
@@ -376,22 +450,22 @@ def register(app, api):
                 job = jobs.heartbeat(job_id, token)
                 worker_id = workers.worker_id_for(job)
                 if worker_id:
-                    presence_recorded = _note_worker(workers.seen_busy, worker_id)
+                    presence_recorded = _note_job(worker_id)
             elif action == "checkpoint":
                 job = jobs.checkpoint(job_id, token, body.get("sequence"), body.get("rows"))
                 worker_id = workers.worker_id_for(job)
                 if worker_id:
-                    presence_recorded = _note_worker(workers.seen_busy, worker_id)
+                    presence_recorded = _note_job(worker_id)
             elif action == "complete":
                 job = jobs.raw_done(job_id, token)
                 worker_id = workers.worker_id_for(job)
                 if worker_id:
-                    presence_recorded = _note_worker(workers.seen_recovering, worker_id)
+                    presence_recorded = _note_job(worker_id, finished=True)
             elif action == "release":
                 job = jobs.release(job_id, token)
                 worker_id = workers.worker_id_for(job)
                 if worker_id:
-                    presence_recorded = _note_worker(workers.seen_recovering, worker_id)
+                    presence_recorded = _note_job(worker_id, finished=True)
             else:
                 return responses.error("Worker endpoint not found.", 404)
             return responses.ok({"accepted": True, "presence_recorded": presence_recorded})

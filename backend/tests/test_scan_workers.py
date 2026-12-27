@@ -269,11 +269,12 @@ def test_long_poll_wakes_for_new_scan_and_releases_slot(setup, monkeypatch):
     jobs.claim("render")  # Clear the initially unknown dispatch signal.
     clock = [0.0]
     monkeypatch.setattr(scan_job_api.time, "monotonic", lambda: clock[0])
-    def tick(seconds):
-        clock[0] += seconds
-        if clock[0] == 0.5:
-            _queue()
-    monkeypatch.setattr(scan_job_api.time, "sleep", tick)
+    def tick(seen, seconds):
+        assert 0 < seconds <= 1
+        clock[0] += 0.5
+        _queue()
+        return seen + 1
+    monkeypatch.setattr(scan_job_api.worker_tasks, "wait", tick)
     payload = {"worker_id": "worker-longpoll-123456", "worker_label": "Worker 01",
                "catalogues": {"full": "a" * 64}, "protocol": scan_engine.PROTOCOL,
                "wait_seconds": 10}

@@ -39,7 +39,8 @@ services:
         value: "true"
       - key: COLAB_AUTO_RECOVERY_WORKERS
         value: "2"
-      # Slot 3: always-on Colab worker that claims only Spotify Audio Twin scans.
+      # Slot 3: a third general worker. Google decides whether it may run; when it
+      # refuses, the slot retries every 15 minutes and uses no compute units.
       - key: COLAB_TWIN_WORKER
         value: "true"
       # Exact-email Google identity with bounded anonymous public Maps reviews.

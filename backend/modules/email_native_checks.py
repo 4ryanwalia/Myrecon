@@ -1179,7 +1179,8 @@ def _normalize(raw, row):
     }
 
 
-async def run_native_checks(email: str, *, budget_seconds: float = MAX_BUDGET_SECONDS) -> list:
+async def run_native_checks(email: str, *, budget_seconds: float = MAX_BUDGET_SECONDS,
+                            skip=frozenset()) -> list:
     rows = [{
         "service": r["name"], "id": r["id"], "domain": r["domain"],
         "method": r["method"], "engine": r["engine"],
@@ -1192,6 +1193,9 @@ async def run_native_checks(email: str, *, budget_seconds: float = MAX_BUDGET_SE
     async def run_one(index: int, row: dict, gate=limiter, per_service=PER_SERVICE_TIMEOUT):
         if not row.get("enabled", True):
             rows[index].update(status="skipped", reason=row.get("skip_reason") or "Check disabled")
+            return
+        if row["id"] in skip:
+            rows[index].update(status="unavailable", reason="Not repeated after an interrupted check")
             return
         runner = _RUNNERS.get(row["id"])
         if runner is None:
@@ -1233,5 +1237,6 @@ async def run_native_checks(email: str, *, budget_seconds: float = MAX_BUDGET_SE
     return rows
 
 
-def scan_native_checks(email: str, *, budget_seconds: float = MAX_BUDGET_SECONDS) -> list:
-    return trio.run(lambda: run_native_checks(email, budget_seconds=budget_seconds))
+def scan_native_checks(email: str, *, budget_seconds: float = MAX_BUDGET_SECONDS,
+                       skip=frozenset()) -> list:
+    return trio.run(lambda: run_native_checks(email, budget_seconds=budget_seconds, skip=skip))

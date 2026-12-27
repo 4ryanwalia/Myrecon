@@ -43,6 +43,7 @@ def validate_label(label):
 
 
 _idle_cache = {}
+_busy_cache = {}
 
 
 def _touch(worker_id, state, label=None, versions=None):
@@ -67,6 +68,15 @@ def _touch(worker_id, state, label=None, versions=None):
             return
     elif state != "idle":
         _idle_cache.pop(cache_key, None)
+    if storage.store.backend == "rtdb":
+        # A worker now runs several jobs, each with its own heartbeat, and keeps
+        # polling for more. One write every few seconds says the same thing.
+        busy_at, busy_details = _busy_cache.get(cache_key, (0, None))
+        details = busy_details if label is None else (validate_label(label), clean_versions)
+        if (state == "busy" and details == busy_details
+                and 0 <= now - busy_at < min(10, config.SCAN_WORKER_FRESH_SECONDS / 3)):
+            return
+        _busy_cache.pop(cache_key, None)
 
     def change(current):
         current = current or {}
@@ -109,6 +119,10 @@ def _touch(worker_id, state, label=None, versions=None):
         if len(_idle_cache) >= 256:
             _idle_cache.clear()
         _idle_cache[cache_key] = (validate_label(label), clean_versions, now, now)
+    if state == "busy" and storage.store.backend == "rtdb":
+        if len(_busy_cache) >= 256:
+            _busy_cache.clear()
+        _busy_cache[cache_key] = (now, details)
 
 
 def seen_claim(worker_id, label, job, versions=None):

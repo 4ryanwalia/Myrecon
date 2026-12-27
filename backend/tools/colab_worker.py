@@ -1,12 +1,15 @@
-"""Manually started Colab worker. No server, tunnel, keepalive UI or cloud keys.
+"""Colab CPU worker. No server, tunnel, keepalive UI or cloud keys.
 
-This process uses only a dedicated Render worker token, never Firebase,
+One poll loop hands work to a few job threads, so a long scan never holds up a
+short one or an email check. Work is only ever pulled from Render. This process uses only a dedicated Render worker token, never Firebase,
 Google search or payment credentials. Stop the notebook cell to shut it down.
 """
 import getpass
+import json
 import os
 import re
 import secrets
+import subprocess
 import sys
 import threading
 import time
@@ -16,6 +19,17 @@ import requests
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from services import scan_engine  # noqa: E402
+
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EMAIL_TASK = os.path.join(ROOT, "tools", "email_task.py")
+# The same reviewed revision Render installs (see backend/requirements.txt).
+EMAIL_REQUIREMENT = ("holehe @ git+https://github.com/megadose/holehe.git"
+                     "@14da70f588538936b20d238783c5e28a0772a2b3")
+# Below the 25 seconds the website waits, so a late answer is never computed.
+EMAIL_TASK_SECONDS = 24
+# Jobs already running when the session's time is up may still finish.
+DRAIN_SECONDS = 25 * 60
 
 
 class LeaseLost(Exception):
@@ -30,7 +44,7 @@ class Worker:
     _LABEL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$")
 
     def __init__(self, api_url, token, concurrency=16, worker_label="Colab worker",
-                 http=None, on_activity=None):
+                 http=None, on_activity=None, scan_slots=1, task_slots=0):
         parts = urlsplit(api_url)
         if (parts.scheme != "https" or not parts.hostname or parts.username or parts.password
                 or parts.query or parts.fragment or parts.path not in ("", "/")):
@@ -49,6 +63,14 @@ class Worker:
         self.catalogues["standard:deep"] = scan_engine.fingerprint("standard", True)
         self._presence_recorded = None
         self._on_activity = on_activity
+        self.scan_slots = max(1, min(4, scan_slots))
+        self.task_slots = max(0, min(4, task_slots))
+        self.task_versions = {}
+        self._active = {"scan": 0, "task": 0}
+        self._lock = threading.Lock()
+        self._freed = threading.Event()
+        self._stopping = threading.Event()
+        self._failure = None
 
     def note_presence(self, response):
         """Tell the notebook whether Render recorded the operator health check-in."""
@@ -118,7 +140,8 @@ class Worker:
         deadline = {"standard": 120, "full": 300, "extended": 1800}[job["scope"]]
         try:
             for rows in scan_engine.enumerate_batches(job["username"], job["scope"], job["deep"],
-                    job.get("names", []), self.concurrency, deadline, lost.is_set):
+                    job.get("names", []), self.concurrency, deadline,
+                    lambda: lost.is_set() or self._stopping.is_set()):
                 # No binary metadata or arbitrary nested data crosses the wire.
                 for row in rows:
                     row.pop("profile_pic_data", None)
@@ -133,6 +156,8 @@ class Worker:
                     batch, sequence, flushed = [], sequence + 1, time.monotonic()
                 if lost.is_set():
                     raise LeaseLost()
+            if self._stopping.is_set():
+                raise RuntimeError("Worker is stopping")
             if batch:
                 self.call("checkpoint", {**lease, "sequence": sequence, "rows": batch})
             if lost.is_set():
@@ -159,6 +184,76 @@ class Worker:
             stop.set()
             monitor.join(timeout=1)
 
+    def enable_email_checks(self):
+        """Install the pinned checker in the background, then offer email checks.
+
+        Scans are taken meanwhile. If anything here fails, this session never
+        offers email checks and Render keeps running them.
+        """
+        def prepare():
+            quiet = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+            try:
+                subprocess.run([sys.executable, "-m", "pip", "install", "-q", EMAIL_REQUIREMENT],
+                               check=True, timeout=300, **quiet)
+                ready = subprocess.run([sys.executable, EMAIL_TASK, "--ready"], check=True, timeout=60,
+                                       stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+                version = ready.stdout.strip()
+                if not re.fullmatch(r"[a-f0-9]{64}", version):
+                    raise ValueError("Unreadable revision")
+                self.task_versions = {"email_accounts": version}
+                self._freed.set()
+                print("Email account checks are ready on this worker.")
+            except Exception:
+                print("Email account checks stay on Render for this session.")
+
+        thread = threading.Thread(target=prepare, daemon=True, name="email-checks-setup")
+        thread.start()
+        return thread
+
+    def run_task(self, task):
+        """Answer one short task. Its input is never printed, logged or saved."""
+        result = None
+        try:
+            if task.get("kind") == "email_accounts":
+                done = subprocess.run([sys.executable, EMAIL_TASK],
+                                      input=json.dumps({"email": task["payload"]["email"]}),
+                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                      text=True, timeout=EMAIL_TASK_SECONDS, check=True)
+                result = json.loads(done.stdout)
+        except Exception:
+            # An empty answer tells Render to run the checks itself, now.
+            result = None
+        self.call("task-done", {"task_id": task["id"], "lease_token": task["token"], "result": result})
+
+    def _start(self, kind, work, item):
+        def body():
+            try:
+                work(item)
+            except (LeaseLost, RuntimeError):
+                print("A job was handed back to Render.")
+            except BaseException as error:  # surfaced by the poll loop
+                self._failure = self._failure or error
+            finally:
+                with self._lock:
+                    self._active[kind] -= 1
+                self._freed.set()
+
+        with self._lock:
+            self._active[kind] += 1
+        threading.Thread(target=body, daemon=True, name="worker-" + kind).start()
+
+    def _room(self):
+        with self._lock:
+            return (self.scan_slots - self._active["scan"],
+                    self.task_slots - self._active["task"] if self.task_versions else 0)
+
+    def _wait_for_jobs(self, seconds):
+        until = time.monotonic() + seconds
+        while any(self._active.values()) and self._failure is None and time.monotonic() < until:
+            self._freed.clear()
+            if any(self._active.values()):
+                self._freed.wait(1)
+
     def run(self, duration_minutes=600):
         duration = max(1, min(600, duration_minutes))
         end = time.monotonic() + duration * 60
@@ -167,18 +262,37 @@ class Worker:
         retry_in = 10
         try:
             while time.monotonic() < end:
+                if self._failure is not None:
+                    raise self._failure
+                self._freed.clear()
+                scan_room, task_room = self._room()
+                if not scan_room and not task_room:
+                    self._freed.wait(5)
+                    continue
+                # A poll cannot learn that a slot freed up after it was sent,
+                # so keep polls short while anything is full.
+                everything = scan_room and (task_room or not self.task_versions)
                 try:
+                    polled = time.monotonic()
                     request = {"worker_id": self.worker_id,
                         "worker_label": self.worker_label, "catalogues": self.catalogues,
                         "protocol": scan_engine.PROTOCOL,
-                        "wait_seconds": min(10, max(0, end - time.monotonic()))}
+                        "slots": self.scan_slots, "accept": ["scan"] if scan_room else [],
+                        "task_free": task_room, "tasks": self.task_versions,
+                        "wait_seconds": min(10 if everything else 2, max(0, end - time.monotonic()))}
                     response = self.call("claim", request)
                     self.note_presence(response)
                     job = response.get("job")
+                    task = response.get("task")
                     if job:
                         print("Running a " + job["scope"] + " scan.")
-                        self.execute(job)
-                    else:
+                        self._start("scan", self.execute, job)
+                    if task:
+                        print("Running an email account check.")
+                        self._start("task", self.run_task, task)
+                    # Render already waited for work during a long poll. Pause
+                    # only when it answered at once with nothing to do.
+                    if not job and not task and time.monotonic() - polled < 1:
                         time.sleep(min(2, max(0, end - time.monotonic())))
                 except RuntimeError:
                     self._presence_recorded = None
@@ -187,7 +301,22 @@ class Worker:
                     retry_in = min(90, retry_in * 2)
                 else:
                     retry_in = 10
+            if any(self._active.values()):
+                # Still finishing jobs, but taking no more. Say so now, or
+                # Render would keep leaving new work for this worker.
+                try:
+                    self.call("stopped", {"worker_id": self.worker_id})
+                except Exception:
+                    pass
+                self._wait_for_jobs(DRAIN_SECONDS)
+            if self._failure is not None:
+                raise self._failure
         finally:
+            # Whatever is still running goes back to Render, not to waste.
+            self._stopping.set()
+            failure, self._failure = self._failure, None
+            self._wait_for_jobs(15)
+            self._failure = failure
             try:
                 self.call("stopped", {"worker_id": self.worker_id})
             except Exception:

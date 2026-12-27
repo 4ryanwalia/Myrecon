@@ -124,7 +124,7 @@ def retry_delay(previous, code, healthy=False):
     if code == 69:
         return min(900, max(300, previous * 2))
     if healthy:
-        return 30
+        return 5  # A finished session, not a fault: replace it straight away.
     return min(900, max(60, previous * 2))
 
 

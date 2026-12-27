@@ -9,6 +9,10 @@ import zipfile
 FILES = (
     "services/scan_engine.py", "tools/colab_worker.py", "modules/sweep.py",
     "modules/username_checker.py", "modules/profile_identity.py", "modules/username_integrations.py", "core/netguard.py",
+    # Email account checks, run by tools/email_task.py in its own process.
+    "tools/email_task.py", "modules/registered_accounts.py", "modules/email_native_checks.py",
+    "modules/selected_email_checks.py", "modules/holehe_worker.py", "modules/runtime_diag.py",
+    "core/worker_memory.py", "data/email-account-services.json",
     "data/platforms_full.json", "data/platforms_extra.json",
 )
 

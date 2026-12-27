@@ -128,6 +128,11 @@ def execute(job):
         except Exception as exc:
             log.warning("Could not update scan count (%s)", type(exc).__name__)
         jobs.finish(job_id, token, data)
+        # How long finished scans queue for Render's one report slot. If the
+        # wait grows, report preparation is the next thing to move.
+        log.info("scan-finalize scope=%s waited=%.1f prepared=%.1f", job["scope"],
+                 max(0, job["updated"] - job.get("raw_done_at", job["updated"])),
+                 max(0, time.time() - job["updated"]))
     except jobs.LostLease:
         pass
     except Exception as exc:

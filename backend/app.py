@@ -36,7 +36,9 @@ log = logging.getLogger("myrecon")
 _cache = TTLCache(ttl=config.CACHE_TTL)
 _limiter = RateLimiter(config.RATE_LIMIT_REQUESTS, config.RATE_LIMIT_WINDOW)
 _trial_event_limiter = RateLimiter(45, 60)
-_worker_limiter = RateLimiter(120, 60)
+# Token-authenticated workers only. Each runs several jobs, and every job sends
+# its own heartbeats and checkpoints; a refused one abandons a running scan.
+_worker_limiter = RateLimiter(600, 60)
 _public_enrich_limiter = RateLimiter(10, 60)
 PUBLIC_ENRICH_PLATFORMS = frozenset({"Instagram", "Pinterest", "TikTok", "Threads"})
 
@@ -603,6 +605,8 @@ def _register_routes(app: Flask) -> None:
     spotify_lookup.register(app, _json_body)
     from services import scan_job_api
     scan_job_api.register(app, sys.modules[__name__])
+    from modules import registered_accounts
+    registered_accounts.set_remote(scan_job_api.email_checks_on_worker)
     from core.android_referrals import register_routes as register_android_referrals
     register_android_referrals(app, _json_body, responses)
     from core.android_billing import register_routes as register_android_billing
