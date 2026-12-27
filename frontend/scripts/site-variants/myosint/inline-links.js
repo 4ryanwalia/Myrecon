@@ -3,6 +3,16 @@
 // a <p> or <li>. The sentence goes at the end of that block. Leave out FAQ answers,
 // because their text is repeated in the page's structured data.
 const inlineLinks = {
+  '/guides/reverse-image-search.html': [
+    { at: 'is a result, and it needs interpreting.',
+      add: 'See <a href="/blog/photo-search-found-nothing.html">six reasons a photo search comes back empty</a> and how to test each one.' },
+    { at: 'Mirroring is a trivial and common evasion',
+      add: 'In <a href="/blog/reverse-image-search-copy-detection-study.html">our test of 420 edited copies</a>, neither photo fingerprint matched a single mirrored photo.' },
+  ],
+  '/guides/photo-metadata-exif.html': [
+    { at: 'covers how to search these elements independently of the photograph as a whole.',
+      add: 'For a photo of yourself, follow the steps to <a href="/blog/find-where-your-photo-appears-online.html">find where your photo appears online</a>.' },
+  ],
   '/blog/username-reuse-privacy.html': [
     { at: 'what is the probability that both accounts belong to the same physical person?',
       add: 'If you cite a paper you found on arXiv, <a href="/field/find-published-version-of-preprint.html">check whether a published version exists</a>.' },
@@ -24,6 +34,8 @@ const inlineLinks = {
       add: 'You can <a href="/research/us-internet-crime.html">compare IC3 complaints and losses by state</a> for 2024 and 2025.' },
   ],
   '/blog/verify-a-dating-profile-safely.html': [
+    { at: 'you can often uncover stolen stock photography',
+      add: 'Choose an exact-match search for this, because <a href="/blog/photo-search-accuracy-exact-match-vs-face-search.html">similar image results often show a different person</a>.' },
     { at: 'Run by the FBI as the central hub for reporting cyber-enabled crime',
       add: 'To look up what was reported in one state, open <a href="/research/us-internet-crime.html">our IC3 comparison by state</a>.' },
   ],

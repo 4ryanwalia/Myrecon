@@ -338,3 +338,54 @@ test('Photo check in the browser', async t => {
     await tab.close();
   });
 });
+
+const articles = ['find-where-your-photo-appears-online', 'photo-search-found-nothing',
+  'photo-search-accuracy-exact-match-vs-face-search', 'reverse-image-search-copy-detection-study'];
+
+test('every number in the photo matching study comes from its data file', () => {
+  const rows = read('assets/downloads/photo-copy-matching-december-2026.csv').trim().split('\n').slice(1).map(line => line.split(','));
+  const study = read('content/blog/reverse-image-search-copy-detection-study.html');
+  const same = rows.filter(row => row[4] === '1'), other = rows.filter(row => row[4] === '0');
+  assert.deepEqual([rows.length, same.length, other.length], [8400, 420, 7980]);
+  const count = list => [list.filter(r => +r[5] <= 10).length, list.filter(r => +r[6] <= 10).length, list.filter(r => +r[7] >= 45).length];
+  assert.deepEqual(count(other), [0, 0, 0], 'no false match at the published limits');
+  assert.equal(other.filter(r => +r[7] >= 25).length, 15);
+  const table = [...study.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>(\d+)<\/td><td>(\d+)<\/td><td>(\d+)<\/td><\/tr>/g)];
+  assert.equal(table.length, 22);
+  for (const [, label, ...cells] of table) {
+    const name = label.replace(' wide', '').replace('Faint watermark', 'Faint text watermark');
+    const mine = label === 'All 420 copies' ? same : same.filter(row => row[1] === name);
+    assert.equal(mine.length, label === 'All 420 copies' ? 420 : 20, label);
+    assert.deepEqual(count(mine), cells.map(Number), label);
+  }
+});
+
+test('the photo articles make no false promise and name no search limit', () => {
+  for (const slug of articles) {
+    const text = read(`content/blog/${slug}.html`);
+    assert.match(text, /"siteVariant": "myosint"/, slug);
+    assert.doesNotMatch(text, /[\u2013\u2014]/, slug);
+    assert.doesNotMatch(text, /unlimited|per week|once a week|every 7 days|seven days|weekly/i, slug);
+    for (const [sentence] of text.matchAll(/[^.?!>]*100% accura[^.?!<]*/g)) assert.match(sentence, /\b(?:No|not|none|Is any|Can a)\b/i, sentence);
+  }
+});
+
+test('assistants, the guide and the research page describe Photo Search only while it is on', () => {
+  const llms = read('llms.txt'), guide = read('guides/reverse-image-search.html');
+  switched('false', () => {
+    assert.equal(photo.assistantText(llms), llms);
+    assert.equal(photo.guideNote(guide), guide);
+  });
+  switched('true', () => {
+    for (const text of [photo.assistantText(llms), photo.assistantText(read('llm.txt'))]) {
+      assert.doesNotMatch(text, /No hosted reverse image search/);
+      assert.match(text, /It does not recognize faces/);
+      assert.match(text, /SerpApi, which keeps its own search records/);
+      assert.doesNotMatch(text.match(/^- \[Photo Search\].*$/m)[0], /unlimited|week|days/i);
+    }
+    const note = photo.guideNote(guide);
+    assert.doesNotMatch(note, /does not run reverse image search/);
+    assert.match(note, /href="\/photo-search\.html">Photo Search/);
+  });
+  assert.match(photo.researchPage(read('research/index.html')), /reverse-image-search-copy-detection-study\.html#dataset/);
+});

@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "Photo Search Accuracy: Exact Match vs Face Search | MyRecon",
+  "headline": "How accurate is photo search? Exact match, similar image and face search compared",
+  "description": "No photo search is 100% accurate. Learn what exact match, similar image and face search each prove, what each one misses, and how to check a result.",
+  "category": "Photo search",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "keywords": [
+    "photo search accuracy",
+    "most accurate reverse image search",
+    "exact match vs visual match",
+    "reverse image search vs face search",
+    "find social media by photo"
+  ],
+  "siteVariant": "myosint",
+  "faq": [
+    {
+      "question": "Which photo search is the most accurate?",
+      "answer": "It depends on the question. To find copies of one picture, use exact match, because every result should contain that picture. To find other pictures of a person you would need face search, which compares faces and can return a different person. No tool covers the whole web."
+    },
+    {
+      "question": "Is any reverse image search 100% accurate?",
+      "answer": "No. An exact match can be right about the picture and still miss copies on private or unindexed pages. Treat any 100% claim as advertising unless it says what was measured, on which photos, and how errors were counted."
+    },
+    {
+      "question": "Can I find someone's social media from a photo?",
+      "answer": "Sometimes. An exact-match search can show a public profile that uses the same picture. It cannot find accounts that use a different photo, and a copied picture does not prove who runs the account."
+    }
+  ]
+}
+-->
+<p class="lead">"Photo search" covers three different jobs: finding the same picture, finding pictures that look alike, and finding the same face. Each can be right in its own way and wrong in another. Knowing which one you are using tells you how far to trust the answer.</p>
+<div class="page-summary"><p><strong>In short:</strong> Exact match answers "where else is this picture?" and gives the results that are easiest to check. Similar image search answers "what looks like this?". Face search answers "whose face is close to this one?" and can name the wrong person. None of them is 100% accurate, because none sees every page.</p></div>
+
+<h2 id="three-kinds">Three searches that share one name</h2>
+<table>
+  <caption>What each kind of photo search can tell you</caption>
+  <thead><tr><th scope="col">Type</th><th scope="col">Question it answers</th><th scope="col">Typical mistake</th><th scope="col">Good for</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Exact match</th><td>Where else does this same picture appear?</td><td>Misses copies on pages it never indexed, and some heavy edits</td><td>Stolen photos, reposts, the source of an image</td></tr>
+    <tr><th scope="row">Similar image</th><td>What looks like this?</td><td>Shows different people, places or products that share a style</td><td>Shopping, objects, landmarks, ideas</td></tr>
+    <tr><th scope="row">Face search</th><td>Which faces are close to this one?</td><td>Returns a different person who looks alike</td><td>Finding other pictures of yourself, where the law allows it</td></tr>
+  </tbody>
+</table>
+<p>Google Lens offers the first two. Its help page describes exact matches of your image across the web, and visual matches that are visually similar to it (<a href="https://support.google.com/websearch/answer/13687889?hl=en" rel="noopener noreferrer">Google Search Help</a>). TinEye does only the first. It says it finds cropped, edited and resized copies, but not different images with the same people in them (<a href="https://tineye.com/faq" rel="noopener noreferrer">TinEye FAQ</a>). PimEyes describes itself as a face search engine. It says it covers the open web and leaves out social media and video platforms (<a href="https://pimeyes.com/en" rel="noopener noreferrer">PimEyes</a>).</p>
+
+<h2 id="hundred-percent">Why nobody can promise 100%</h2>
+<p>An accuracy number needs two parts. The first is how many of the results are right. The second is how many real copies were missed. Advertising often gives one figure and does not say which part it covers.</p>
+<ul>
+  <li><strong>Right results.</strong> Exact match does well here, because you can open the page and see your picture.</li>
+  <li><strong>Missed copies.</strong> Nobody can count these for the whole web. Private accounts, closed apps and unindexed pages are invisible to every engine.</li>
+</ul>
+<p>When a tool says "99% accurate", ask three things. Which photos were tested? How many copies were missed? Who checked? If the page does not say, the number cannot help you choose.</p>
+
+<h2 id="what-we-measured">What we measured ourselves</h2>
+<p>We ran two checks in December 2026 and published how we did them.</p>
+<ul>
+  <li><strong>Edited copies.</strong> We edited 20 photos 21 ways. A method that compares small details matched 399 of 420 copies to the right photo. A simple fingerprint matched 211, and it never matched a wrong photo in 7,980 comparisons.</li>
+  <li><strong>Similar results.</strong> For four profile photos, we looked at 240 "visual matches". Only 74, about 31%, were the same picture.</li>
+</ul>
+<p>Neither check scores Google, TinEye or our own tool. They show why the <em>type</em> of search matters more than the brand. Read <a href="/blog/reverse-image-search-copy-detection-study.html">the full study, with the data and code</a>.</p>
+
+<h2 id="photo-search">Why our Photo Search shows only exact matches</h2>
+<p>We make <a href="/photo-search.html">Photo Search</a>, a tool inside MyRecon Pro. We had to choose what to show, and we picked the results a person can check in one click:</p>
+<ul>
+  <li><strong>Exact matches only.</strong> It lists pages where Google Lens reports the same picture. Similar pictures and lookalike faces are left out.</li>
+  <li><strong>Sorted by what they are.</strong> Social profiles come first, then social posts, then other web pages.</li>
+  <li><strong>A link for every result.</strong> You open the page and see the photo for yourself.</li>
+  <li><strong>A next step.</strong> When a profile address contains a username, you can search that username across public platforms.</li>
+  <li><strong>Less shared.</strong> Hidden location and camera details are removed before the photo is sent, and we store neither the photo nor the results. The search runs through SerpApi, which keeps its own search records.</li>
+</ul>
+<p>It has clear limits. It does not recognize faces. It does not find accounts that use a different picture, and it cannot see private pages. It also depends on Google's index, so a public page Google has not indexed will be missing.</p>
+
+<h2 id="verify">How to verify a match in five steps</h2>
+<ol>
+  <li><strong>Open the page.</strong> Check that the picture is really there. Pages change after they are indexed.</li>
+  <li><strong>Compare details.</strong> Look at the background, clothing folds and lighting. A copy matches in all of them. A different photo of the same person will not.</li>
+  <li><strong>Look for the earliest copy.</strong> Check the date on each page. A date in a search tool usually shows when it found the page.</li>
+  <li><strong>Read the account, not just the photo.</strong> Compare the name, links and history. See <a href="/guides/verify-osint-account-matches.html">how to verify that two accounts belong together</a>.</li>
+  <li><strong>Write down what you know.</strong> "This picture appears on these three pages" is a finding. "This is the same person" is a conclusion that needs more proof.</li>
+</ol>
+
+<h2 id="face-search">Before you use face search</h2>
+<p>Face search is the only type that can link two different photos of one person. That is also what makes it risky. A close score is not an identity, and a wrong match lands on a real stranger. Rules on using face data also differ by country and US state.</p>
+<p>Use it for your own face, and only on a service whose terms you have read. Do not use it to identify someone who has not agreed. If you want to know whether a profile stole its picture, an exact match gives a cleaner answer without scanning anyone's face.</p>
+
+<h2 id="choose">Which one should you use?</h2>
+<ul>
+  <li>"Is this profile using someone else's photo?" Use exact match.</li>
+  <li>"Where has my photo been copied?" Use exact match, then follow <a href="/blog/find-where-your-photo-appears-online.html">the steps to get copies removed</a>.</li>
+  <li>"What is this object or place?" Use similar image search.</li>
+  <li>"The search was empty. Now what?" Read <a href="/blog/photo-search-found-nothing.html">what no results means</a>.</li>
+</ul>
+
+<h2 id="questions">Common questions</h2>
+<h3>Which photo search is the most accurate?</h3>
+<p>It depends on the question. To find copies of one picture, use exact match, because every result should contain that picture. To find other pictures of a person you would need face search, which compares faces and can return a different person. No tool covers the whole web.</p>
+<h3>Is any reverse image search 100% accurate?</h3>
+<p>No. An exact match can be right about the picture and still miss copies on private or unindexed pages. Treat any 100% claim as advertising unless it says what was measured, on which photos, and how errors were counted.</p>
+<h3>Can I find someone's social media from a photo?</h3>
+<p>Sometimes. An exact-match search can show a public profile that uses the same picture. It cannot find accounts that use a different photo, and a copied picture does not prove who runs the account.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+  <li><a href="https://support.google.com/websearch/answer/13687889?hl=en" rel="noopener noreferrer">Google Search Help: Exact matches and visual matches</a></li>
+  <li><a href="https://tineye.com/faq" rel="noopener noreferrer">TinEye: Frequently asked questions</a></li>
+  <li><a href="https://pimeyes.com/en" rel="noopener noreferrer">PimEyes: Service description</a></li>
+  <li><a href="https://arxiv.org/abs/2106.09672" rel="noopener noreferrer">Douze and others: The 2021 Image Similarity Dataset and Challenge</a></li>
+</ul>

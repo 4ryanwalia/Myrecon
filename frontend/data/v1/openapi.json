@@ -237,7 +237,7 @@
           "added_date": {
             "type": "string",
             "format": "date-time",
-            "description": "When the upstream source added the incident."
+            "description": "When the upstream source added the incident. For records compiled by MyRecon, when it became public."
           },
           "accounts": {
             "type": "integer",
@@ -294,6 +294,53 @@
               "string",
               "null"
             ]
+          },
+          "source": {
+            "type": "string",
+            "description": "Who compiled this record: Have I Been Pwned or MyRecon. Credit this source."
+          },
+          "count_approximate": {
+            "type": "boolean",
+            "description": "True when the reported count is rounded."
+          },
+          "counted_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who counted the accounts or addresses."
+          },
+          "attribution": {
+            "type": "object",
+            "description": "Present on records compiled by MyRecon. Replaces the feed-level attribution."
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publisher": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "publisher",
+                "title",
+                "url"
+              ]
+            }
+          },
+          "checked": {
+            "type": "string",
+            "format": "date",
+            "description": "When MyRecon last checked the sources."
           },
           "scale_line": {
             "type": [

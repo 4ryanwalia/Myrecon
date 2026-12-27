@@ -1,56 +1,88 @@
 {
   "api_version": 1,
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
     "required": true,
-    "source": "Have I Been Pwned",
-    "source_url": "https://haveibeenpwned.com/",
+    "source": "MyRecon",
+    "source_url": "https://www.myrecon.xyz/breaches/",
     "distributor": "MyRecon",
     "distributor_url": "https://www.myrecon.xyz",
     "licence": "https://creativecommons.org/licenses/by/4.0/",
-    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+    "notice": "This record was compiled by MyRecon from the sources it lists. If you publish it you must credit MyRecon with a link to https://www.myrecon.xyz/breaches/. The number affected was counted by Hackread, after removing duplicates."
   },
   "breach": {
     "name": "Hathway",
     "title": "Hathway",
+    "source": "MyRecon",
     "slug": "hathway",
     "url": "https://www.myrecon.xyz/breaches/hathway.html",
     "domain": "hathway.com",
-    "breach_date": "2023-12-17",
-    "added_date": "2024-01-12T09:34:25Z",
-    "accounts": 4670080,
+    "breach_date": "2023-12-22",
+    "added_date": "2024-01-02T00:00:00Z",
+    "accounts": 4000000,
     "data_classes": [
-      "Device information",
       "Email addresses",
       "IP addresses",
       "Names",
       "Passwords",
       "Phone numbers",
-      "Physical addresses",
-      "Salutations",
-      "Support tickets"
+      "Physical addresses"
     ],
-    "verified": true,
+    "verified": false,
     "sensitive": false,
     "stealer_log": false,
-    "logo": "https://logos.haveibeenpwned.com/Hathway.png",
-    "severity": 69,
+    "count_unit": "customer_accounts",
+    "count_approximate": true,
+    "counted_by": "Hackread, after removing duplicates",
+    "attribution": {
+      "required": true,
+      "source": "MyRecon",
+      "source_url": "https://www.myrecon.xyz/breaches/",
+      "distributor": "MyRecon",
+      "distributor_url": "https://www.myrecon.xyz",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "notice": "This record was compiled by MyRecon from the sources it lists. If you publish it you must credit MyRecon with a link to https://www.myrecon.xyz/breaches/. The number affected was counted by Hackread, after removing duplicates."
+    },
+    "sources": [
+      {
+        "publisher": "Hackread",
+        "title": "Indian ISP Hathway data breach",
+        "url": "https://www.hackread.com/indian-isp-hathway-data-breach-user-data-kyc-leak/"
+      },
+      {
+        "publisher": "CyberInsider",
+        "title": "Hacker allegedly holds data of 41 million Hathway customers",
+        "url": "https://cyberinsider.com/hacker-allegedly-holds-data-of-41-million-hathway-customers/"
+      },
+      {
+        "publisher": "The Cyber Express",
+        "title": "Alleged Hathway data leak",
+        "url": "https://thecyberexpress.com/alleged-hathway-data-leak/"
+      }
+    ],
+    "checked": "2026-12-26",
+    "logo": null,
+    "severity": 63,
     "band": "Severe",
     "data_provider": null,
-    "summary": "In December 2023, hundreds of gigabytes of data allegedly taken from Indian ISP and digital TV provider Hathway appeared on a popular hacking website. The incident exposed extensive personal information including 4.7M unique email addresses along with names, physical and IP addresses, phone numbers, password hashes and support ticket logs.",
+    "summary": "A hacker offered Hathway customer data for $10,000 on 22 December 2023 and made it public on 2 January 2024. Three news sites asked Hathway for comment and none had an answer when they published.",
     "story": {
       "background": [
-        "In December 2023, hundreds of gigabytes of data allegedly taken from Indian ISP and digital TV provider Hathway appeared on a popular hacking website . The incident exposed extensive personal information including 4.7M unique email addresses along with names, physical and IP addresses, phone numbers, password hashes and support ticket logs."
+        "A hacker offered Hathway customer data for $10,000 on 22 December 2023 and made it public on 2 January 2024.",
+        "Three news sites asked Hathway for comment and none had an answer when they published."
       ],
       "how": [
-        "The published account does not explain the exact way the data was obtained."
+        "The hacker said they used a vulnerability in Laravel, a toolkit for building websites. Nobody independent has confirmed that."
       ],
-      "motive": [],
+      "motive": [
+        "The data was offered for sale at $10,000 before it was released for free."
+      ],
       "outcome": [
-        "Have I Been Pwned lists 4,670,080 email addresses in this breach record. An address total measures the source record's coverage.",
-        "The reported exposed data includes Device information, Email addresses, IP addresses, Names, Passwords, Phone numbers, Physical addresses, Salutations, Support tickets."
+        "The reported number is about 4,000,000 customer accounts, counted by Hackread, after removing duplicates.",
+        "Not confirmed by the company.",
+        "The reported exposed data includes Email addresses, IP addresses, Names, Passwords, Phone numbers, Physical addresses."
       ],
       "editorial": [
         "Be careful with the biggest number in any leak. Here the seller had a reason to quote 41.5 million, because the data was for sale. Once the repeats were taken out, the counts landed at about a tenth of that. It is still millions of homes, and the smaller number is the one worth remembering. The silence matters more to us than the number.",
@@ -60,7 +92,8 @@
     "check_targets": [
       {
         "name": "Hathway",
-        "breach_date": "2023-12-17"
+        "breach_date": "2023-12-22",
+        "match_year": true
       }
     ],
     "fields": [
@@ -85,20 +118,8 @@
         "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
       },
       {
-        "name": "Device information",
-        "why": "Fingerprints a device across services and helps an attacker imitate a trusted login."
-      },
-      {
         "name": "Email addresses",
         "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
-      },
-      {
-        "name": "Salutations",
-        "why": "Adds detail to a profile that can be assembled from several breaches at once."
-      },
-      {
-        "name": "Support tickets",
-        "why": "Adds detail to a profile that can be assembled from several breaches at once."
       }
     ],
     "actions": [
@@ -107,6 +128,6 @@
       "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
       "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
     ],
-    "scale_line": "The address count is about 17% of the population of Australia."
+    "scale_line": "The address count is about 15% of the population of Australia."
   }
 }

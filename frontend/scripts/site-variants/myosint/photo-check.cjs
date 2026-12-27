@@ -59,6 +59,13 @@ const main = `<main id="main" class="container pc">
       <details><summary>What it does not do</summary><p>It does not recognize faces. A different photo of the same person will not show up, and it never suggests people who look alike. It cannot see private accounts, pages Google has not visited, or profile photos that a site shows only to signed-in members.</p></details>
       <details><summary>What a match means</summary><p>A match means the page showed this picture. It does not tell you who runs the account, because photos get copied. Open the page and check it before you decide anything.</p></details>
       <details><summary>What happens to my photo</summary><p>Your browser makes a smaller copy without the hidden details, and our server passes that copy to SerpApi, which searches Google Lens. We do not store the photo or the results. Your account keeps only the time of its last photo search.</p></details>
+      <h2 id="pcRead">Guides and tests</h2>
+      <ul>
+        <li><a href="/blog/find-where-your-photo-appears-online.html">Find where your photo appears, and get copies removed</a></li>
+        <li><a href="/blog/photo-search-found-nothing.html">What it means when a photo search finds nothing</a></li>
+        <li><a href="/blog/photo-search-accuracy-exact-match-vs-face-search.html">Exact match, similar image and face search compared</a></li>
+        <li><a href="/blog/reverse-image-search-copy-detection-study.html">Our test: which edits stop a photo from matching</a></li>
+      </ul>
     </section>
   </main>`;
 
@@ -137,8 +144,46 @@ function pricingText(html) {
 const photoToolLink = html => !enabled() ? html : put(html, '<form id="exif-form"',
   `<p class="sub">Already posted it? <a href="${PAGE}">Photo Search</a> finds public pages that show your photo.</p>\n  `);
 
+/** Pages shared with the original site say there is no photo search. Here there is one. */
+function guideNote(html) {
+  if (!enabled()) return html;
+  const note = /<p><strong>A note on what this site does\.<\/strong>[\s\S]*?<\/p>/;
+  if (!note.test(html)) throw new Error('Photo Search: the note in the reverse image search guide moved');
+  return html.replace(note, () => `<p><strong>A note on what this site does.</strong> We run <a href="${PAGE}">Photo Search</a>, a Pro tool that lists the pages where Google Lens reports the same picture and leaves lookalikes out. It is one engine out of several, so use it next to the free ones above, not in place of them.</p>`);
+}
+
+function assistantText(text) {
+  if (!enabled()) return text;
+  const limit = /^- \*\*No hosted reverse image search, face recognition or OCR\.\*\*.*$/m;
+  const viewer = /^- \[EXIF viewer and remover\].*$/m;
+  // An edit to that file must not stop a release. The Photo Search test reports it.
+  if (!limit.test(text) || !viewer.test(text)) console.warn('[photo-search] Lines not found in llms.txt');
+  return text
+    .replace(limit, () => '- **No face recognition or OCR.** Photo Search finds copies of the same picture. It does not recognize faces, suggest people who look alike, or find accounts that use a different photo.')
+    .replace(viewer, line => `${line}
+- [Photo Search](https://www.myrecon.xyz${PAGE}): Upload a photo to find public social profiles, posts and web pages that show the same picture. It uses Google Lens exact matches only, leaves out similar pictures and lookalikes, sorts profiles first, and removes hidden location and camera details before sending. MyRecon does not store the photo or the results. The photo goes to Google Lens through SerpApi, which keeps its own search records. Included with MyRecon Pro. It is not face search and cannot see private or unindexed pages, so an empty result does not prove a photo is not online.`);
+}
+
+/** The matching test belongs in the research catalog with the other datasets. */
+const study = '/blog/reverse-image-search-copy-detection-study.html';
+function researchPage(html) {
+  html = put(html, '<h2 id="http-status">', `<h2 id="photo-copies">Photo copy matching test</h2>
+<p>We edited 20 photos 21 ways and compared all 420 copies with the originals. Resizing and compression never broke a photo fingerprint. A square profile crop broke both fingerprints for every photo, while a method that compares small details still matched all 20.</p>
+<p><a href="${study}">Read the photo matching study</a> · <a href="/assets/downloads/photo-copy-matching-december-2026.csv" download>Download the 8,400 comparisons (CSV)</a></p>
+</section>
+<section>
+`);
+  return html.replace(/(<script[^>]+type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (full, open, json, close) => {
+    const graph = JSON.parse(json);
+    const data = graph['@graph']?.find(node => node['@type'] === 'DataCatalog');
+    if (!data) return full;
+    data.dataset.unshift({ '@id': `https://www.myrecon.xyz${study}#dataset` });
+    return open + JSON.stringify(graph).replaceAll('<', '\\u003c') + close;
+  });
+}
+
 /** Runs before the build swaps the original domain for this one. */
 const sitemap = xml => xml.replace('</urlset>', () =>
   `  <url><loc>https://www.myrecon.xyz${PAGE}</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n</urlset>`);
 
-module.exports = { PAGE, main, enabled, photoCheckPage, menuEntry, privacyText, homeTab, homeStyles, pricingText, photoToolLink, sitemap };
+module.exports = { PAGE, main, enabled, photoCheckPage, menuEntry, privacyText, homeTab, homeStyles, pricingText, photoToolLink, guideNote, assistantText, researchPage, sitemap };

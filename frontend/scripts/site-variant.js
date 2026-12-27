@@ -26,6 +26,7 @@ const { reportsPage } = require('./site-variants/myosint/reports.cjs');
 const { measurePage } = require('./site-variants/myosint/measurement.cjs');
 const { playLinks } = require('./site-variants/myosint/play-links.cjs');
 const photoCheck = require('./site-variants/myosint/photo-check.cjs');
+const { shadyLook, cookieRow } = require('./site-variants/myosint/shady.cjs');
 
 // Keep published research evidence byte-for-byte reproducible across brands.
 const historicalData = new Set(['/data/benchmarks.json', '/data/username-benchmark.json',
@@ -146,6 +147,8 @@ function main() {
     if (OLD_HOST.test(p)) p = p.replace(OLD_HOST, '') || '/';
     else if (/^[a-z][a-z0-9+.-]*:/i.test(p) || p.startsWith('//')) return false;
     if (!p.startsWith('/')) return false; // relative links are rare in generated pages; leave them
+    // Articles link to Photo Search. With the tool switched off they keep the words and lose the link.
+    if (VARIANT === 'myosint' && !photoCheck.enabled() && p.split(/[?#]/)[0] === photoCheck.PAGE) return true;
     const f = fileForPath(p.replace(/\.md(?=[?#]|$)/, '.html'), exists);
     return Boolean(f && removed.has(f));
   };
@@ -162,7 +165,12 @@ function main() {
     const before = text;
 
     if (ext === '.html') {
-      if (VARIANT === 'myosint') text = addEditorialLinks(text, f);
+      if (VARIANT === 'myosint') {
+        text = addEditorialLinks(text, f);
+        if (f === '/guides/reverse-image-search.html') text = photoCheck.guideNote(text);
+        if (f === '/research/index.html') text = photoCheck.researchPage(text);
+        if (f === '/cookies.html') text = cookieRow(text);
+      }
       // Secret inputs deliberately reject tool hashes. Point to the actual tab.
       text = text.replaceAll('href="/#tool=password"', 'href="/#tab-password"');
       text = pruneHtmlLinks(text, isRemovedUrl, stats);
@@ -208,7 +216,10 @@ function main() {
       text = JSON.stringify(data, null, indent ? indent[1] : undefined) + (text.endsWith('\n') ? '\n' : '');
     }
     if (ext === '.txt' || ext === '.md') {
-      if (f === '/llm.txt' || f === '/llms.txt') text = fixResearchDiscoveryLinks(text, researchLinks);
+      if (f === '/llm.txt' || f === '/llms.txt') {
+        text = fixResearchDiscoveryLinks(text, researchLinks);
+        if (VARIANT === 'myosint') text = photoCheck.assistantText(text);
+      }
       if (f === '/research/index.md') text = linkToResearchSections(text, researchLinks);
       text = text.split('\n').filter(line => {
         const urls = line.match(/https?:\/\/(?:www\.)?myrecon\.xyz[^\s)<>"']*/gi) || [];
@@ -247,6 +258,7 @@ function main() {
             '\n<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>' +
             '\n<script>getComputedStyle(document.documentElement).color;addEventListener("pagereveal",function(e){if(e.viewTransition)e.viewTransition.ready.catch(function(){})})</script>');
           text = text.replace('</head>', '<link rel="stylesheet" href="/assets/css/myosint-delight.css">\n<script src="/assets/js/myosint-delight.js" defer></script>\n</head>');
+          text = shadyLook(text);
         }
       }
       if (f === '/site.webmanifest') {
@@ -268,7 +280,7 @@ function main() {
     fs.copyFileSync(path.join(variantAssets, 'social.png'), path.join(ROOT, 'assets/img', filename));
   }
   fs.writeFileSync(path.join(ROOT, 'assets/css/myosint-home.css'), photoCheck.homeStyles(fs.readFileSync(path.join(variantAssets, 'home.css'), 'utf8')), 'utf8');
-  copyAssets(variantAssets, ROOT, ['shared.css', 'workspace.js', 'checkout-return.js', 'orbit.js', 'pricing.css', 'reports.css', 'reference.css', 'reports.js', 'measurement.js', 'delight.css', 'delight.js',
+  copyAssets(variantAssets, ROOT, ['shared.css', 'workspace.js', 'checkout-return.js', 'orbit.js', 'pricing.css', 'reports.css', 'reference.css', 'reports.js', 'measurement.js', 'delight.css', 'delight.js', 'shady.css', 'shady.js',
     ...(photoCheck.enabled() ? ['photo-check.css', 'photo-check.js'] : [])]);
   fs.copyFileSync(path.join(variantAssets, 'mobile.css'), path.join(ROOT, 'assets/css/myosint-mobile.css'));
   fs.copyFileSync(path.join(variantAssets, 'favicon.ico'), path.join(ROOT, 'favicon.ico'));

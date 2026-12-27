@@ -101,7 +101,10 @@ body[data-ms-site] #ds .ds-access.is-paid { border-left:3px solid var(--ms-good)
   .ms-header .nav-tier { font-size:min(.8rem,3.6vw) }
 }
 .ms-deep-note a, .ms-deep .ds-access a:not(.btn) { color:var(--ms-accent); text-underline-offset:3px }
-body[data-ms-site] .ms-deep .search-breadcrumbs { color:var(--ms-muted) }
+body[data-ms-site] .search-breadcrumbs { color:var(--ms-muted) }
+/* Table headings keep whole words on phones. Short tables fit without scrolling. */
+body[data-ms-site] .blog-table-wrap th { overflow-wrap:normal }
+.blog-table-wrap table:is(#photo-edits,#photo-wording) { min-width:0 }
 @keyframes ms-appear { from { opacity:.45; transform:translateY(4px) } }
 @media (max-width:960px) {
   body[data-ms-site] .ms-header .nav-inner { gap:6px; padding-inline:20px }
