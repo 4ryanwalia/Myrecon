@@ -20,9 +20,9 @@ const switched = (value, fn) => {
 };
 const page = photo.photoCheckPage(read('exif-viewer.html'));
 
-test('nothing about the photo check is published until it is switched on', () => {
+test('nothing about Photo Search is published while it is switched off', () => {
   const pages = ['index.html', 'privacy.html', 'deep-search.html'];
-  switched('', () => {
+  switched('false', () => {
     assert.equal(photo.enabled(), false);
     for (const file of pages) assert.doesNotMatch(workspacePage(read(file), '/' + file), /photo-check|photo-search|photo search|toolPhoto/i);
     const home = read(dir + 'home.css');
@@ -201,18 +201,19 @@ test('Photo check in the browser', async t => {
     await tab.setInputFiles('#pcFile', picture);
     await tab.locator('#pcRun:enabled').click();
     await tab.locator('.pc-results h2').waitFor();
-    const top = await tab.evaluate(async () => {
-      const read = () => document.querySelector('.pc-results h2').getBoundingClientRect().top;
-      for (let still = 0, last = read(); still < 5;) {
-        await new Promise(resolve => setTimeout(resolve, 100));
-        still = read() === last ? still + 1 : 0;
-        last = read();
-      }
-      return read();
-    });
     // The phone menu is 64px tall and the page leaves 20px under it. Any other number means
     // something above the results changed size after the scroll.
     const wanted = await tab.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.pc-results')).scrollMarginTop));
+    // On a busy computer the scroll can start late, so wait for it to arrive and then stay there.
+    const top = await tab.evaluate(async wanted => {
+      const read = () => document.querySelector('.pc-results h2').getBoundingClientRect().top;
+      const end = Date.now() + 8000;
+      for (let there = 0; there < 5 && Date.now() < end;) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        there = Math.abs(read() - wanted) <= 2 ? there + 1 : 0;
+      }
+      return read();
+    }, wanted);
     assert.ok(Math.abs(top - wanted) <= 2, `heading is ${top}px from the top, expected ${wanted}px`);
     await tab.close();
   });

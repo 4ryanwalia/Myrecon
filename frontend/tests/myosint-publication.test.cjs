@@ -35,6 +35,8 @@ test('MyOSINT publishes its own articles and curated pages without a Search Cons
   const archive = '/assets/downloads/username-controls-2026-11-01/';
   fs.cpSync(path.join(__dirname, '..', archive), file(archive), { recursive: true });
   write('/assets/css/blog.css', '');
+  // Photo Search is built from this page's shell.
+  write('/exif-viewer.html', fs.readFileSync(path.resolve(__dirname, '../exif-viewer.html'), 'utf8'));
   write('/content/blog-media.json', '{}');
   write('/llms.txt', '<!-- BEGIN GENERATED BLOG LINKS -->\n<!-- END GENERATED BLOG LINKS -->\n');
   write(emailCheck, '<!doctype html><html><head><title>Check my email</title>' +

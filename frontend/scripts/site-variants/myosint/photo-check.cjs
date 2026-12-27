@@ -2,8 +2,9 @@
 // Photo Search (MyOSINT Pro). A build includes its page, home page tab, menu entry,
 // promotion and privacy text only when PHOTO_CHECK_PAGE=true, or once LIVE
 // is set to true here. The API has its own switch, PHOTO_CHECK_ENABLED.
-const LIVE = false;
-const enabled = () => LIVE || process.env.PHOTO_CHECK_PAGE === 'true';
+const LIVE = true;
+// PHOTO_CHECK_PAGE=false takes it off the site again without a code change.
+const enabled = () => process.env.PHOTO_CHECK_PAGE === 'true' || (LIVE && process.env.PHOTO_CHECK_PAGE !== 'false');
 const PAGE = '/photo-search.html';
 const title = 'Photo Search: Find Where Your Photo Appears Online | MyOSINT';
 const description = 'Upload a photo to find public profiles, posts and web pages that show the same picture. Included with MyOSINT Pro.';
