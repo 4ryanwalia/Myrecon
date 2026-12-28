@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T07:20:35.559Z",
+  "generated": "2026-12-28T08:16:17.782Z",
   "source": "Have I Been Pwned and MyRecon",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "total_accounts": 6351865398,
@@ -3450,7 +3450,13 @@
           "Synthient's motive in collecting and sharing the normalized data with Troy Hunt was purely defensive: removing asymmetric visibility so defenders and individuals could check whether their logins were actively circulating in attack scripts.",
           "Following publication on November 6, 2025 under HIBP's CC BY 4.0 catalog (https://haveibeenpwned.com/Breach/SynthientCredentialStuffingThreatData), media outlets such as CyberInsider highlighted the milestone while clarifying that the 1.96-billion figure counts unique email strings across underground lists (including old, disposable, and bot-generated addresses) rather than a new corporate breach.",
           "All 1.3 billion unique passwords were ingested into Pwned Passwords, enabling privacy-preserving k-anonymity range checks across password managers and login forms without transmitting plaintext passwords.",
-          "For individuals whose email appears in this threat-data collection, the practical remedy is structural: replace reused passwords across email, banking, and cloud accounts using a password manager, enable app-based MFA or passkeys, test suspected passwords via Pwned Passwords range queries, and run endpoint antivirus scans if any recently created unique password could have originated from stealer malware."
+          "For individuals whose email appears in this threat-data collection, the practical remedy is structural: replace reused passwords across email, banking, and cloud accounts using a password manager, enable app-based MFA or passkeys, test suspected passwords via Pwned Passwords range queries, and run endpoint antivirus scans if any recently created unique password could have originated from stealer malware.",
+          "What Synthient Credential Stuffing Threat Data is and how to stop credential stuffing Seeing Synthient Credential Stuffing Threat Data in a breach alert does not mean Synthient suffered a hack, nor does it point to one specific breached merchant.",
+          "Synthient is a threat-intelligence firm that aggregated roughly 3.5 terabytes of public and underground credential-stuffing lists (combolists) gathered from prior data breaches and infostealer malware logs, then contributed 1.96 billion unique email addresses and 1.3 billion unique passwords to Have I Been Pwned so defenders and account holders can check their exposure.",
+          "Credential stuffing works because automated scripts take exposed email-and-password pairs from one leak and test them at high speed against banking, email, shopping, and social logins. Follow four concrete steps to break that attack chain: Eliminate password reuse everywhere: Replace any password shared across two or more accounts, starting with your primary email inbox, financial accounts, and cloud storage.",
+          "Store unique, randomly generated passwords in a password manager. Turn on phishing-resistant two-factor authentication: Enable an authenticator app or passkey on every account that supports it so an automated login bot cannot enter even with a valid email-and-password pair.",
+          "Check your email and suspect passwords safely: Use MyRecon reverse email lookup to see which named breaches also list your address, and use the privacy-preserving k-anonymity password exposure check in the MyRecon OSINT toolkit to test whether an old go-to password appears in Pwned Passwords without sending the plaintext password.",
+          "Scan your device if a unique password leaked: Because part of the Synthient corpus came from infostealer logs, run a full antivirus scan and review active sessions if a recently created, non-reused password was compromised. If a takeover resulted in unauthorised financial accounts, follow our identity theft and fraudulent credit card checklist ."
         ]
       },
       "check_targets": [
@@ -5729,7 +5735,12 @@
         ],
         "editorial": [
           "The label \"unverified\" did its job here. The company would neither confirm nor deny the breach, so HIBP said openly that it was not sure, and dropped the label only when people in the file recognised their own details. That is a better standard than believing a hacker, or believing a company's silence.",
-          "The people with the least say were the ones who answered the surveys. They rarely choose the survey company, and often never learn its name. Anyone who promises anonymous answers should think about what the software records next to them."
+          "The people with the least say were the ones who answered the surveys. They rarely choose the survey company, and often never learn its name. Anyone who promises anonymous answers should think about what the software records next to them.",
+          "QuestionPro hack details, phishing defence, and reporting identity theft People searching for the QuestionPro hack often run into conflicting reports because QuestionPro confirmed an extortion attempt in August 2022 without publishing a technical incident report. Have I Been Pwned loaded the 22.2 million email record in August 2022 as unverified and later upgraded it to verified after affected individuals confirmed their own survey submissions.",
+          "Universities including Queen's University and UMBC subsequently notified campus users who appeared in the dataset. The HIBP record for QuestionPro lists email addresses, IP addresses, browser user agent details, and survey results; it does not list account passwords, payment card numbers, or government identifiers.",
+          "Even so, exposed survey responses paired with an email address give attackers credible context for targeted phishing, fake survey-reward gift cards, and workplace or university pretexting. Verify unexpected follow-ups independently: Ignore emails promising gift cards, honorariums, or account verification tied to a survey you completed. Contact the university, employer, or research team through its official directory instead.",
+          "Check whether your email appears in password or PII breaches too: Attackers routinely combine a survey leak with older credential dumps. Run a free check with MyRecon reverse email lookup to see what other exposures share your address.",
+          "Report identity theft if personal details were misused: If you entered sensitive personal information inside a free-text survey field and later spot fraudulent accounts or credit inquiries, place credit freezes with Equifax, Experian, and TransUnion, file a report with FTC IdentityTheft.gov (US), Action Fraud (UK), or your national cybercrime authority, and follow our identity theft and fraudulent credit card checklist ."
         ]
       },
       "check_targets": [
@@ -6264,7 +6275,14 @@
         ],
         "editorial": [
           "Both sides can be right here. Luxottica's own systems may never have been touched, and its customers' details were still lost. A shopper hands an address to a shop, not to the shop's supplier, so \"it was a third party\" explains the leak without making it anyone else's problem. The six quiet months are harder to defend.",
-          "By its own account the company knew in November 2022, and it spoke publicly only after a journalist asked. People cannot watch out for a leak that nobody has told them about."
+          "By its own account the company knew in November 2022, and it spoke publicly only after a journalist asked. People cannot watch out for a leak that nobody has told them about.",
+          "How to report identity theft after the Luxottica data breach Although Luxottica stated that passwords, payment cards, and Social Security numbers were not part of this incident, the combination of full name, date of birth, physical address, and phone number is regularly paired with other public leaks to open credit lines, hijack phone numbers, or file fraudulent insurance claims.",
+          "If you suspect your exposed Luxottica details have been misused, act in this order: File an official identity theft report in the United States: Submit a report at IdentityTheft.gov (run by the Federal Trade Commission). The FTC generates an official Identity Theft Report and a personal recovery plan that creditors and credit bureaus recognise when blocking fraudulent accounts.",
+          "Freeze your credit at all three US bureaus: Place free security freezes directly with Equifax, Experian, and TransUnion so lenders cannot pull your file to approve new credit cards or loans. You can also add a one-year initial fraud alert (contacting one bureau requires it to notify the other two) or a seven-year extended fraud alert once you have an FTC Identity Theft Report.",
+          "Use your national authority outside the United States: In the United Kingdom, report fraud to Action Fraud (or Police Scotland on 101) and consider CIFAS Protective Registration alongside checking Experian UK, Equifax UK, and TransUnion UK.",
+          "In the European Union, file a report with your national police cybercrime portal and exercise GDPR rectification rights through your national Data Protection Authority if a lender mishandles fraudulent records. In Canada, notify the Canadian Anti-Fraud Centre (CAFC) and place alerts with Equifax Canada and TransUnion Canada; in Australia, contact IDCARE; in India, report financial fraud at cybercrime.gov.in or helpline 1930.",
+          "Guard against optical-brand phishing and impersonation: Treat unexpected calls, texts, or emails citing Ray-Ban, Oakley, LensCrafters, Sunglass Hut, Pearle Vision, Target Optical, or vision-care rebates as unverified even if the sender repeats your birthday and home address. Call back using the number printed on your receipt or official brand website.",
+          "Audit broader exposure and dispute unauthorised accounts: If someone opened a credit card or loan in your name, follow our step-by-step identity theft and fraudulent credit card checklist . You can also check whether your email appears in other data breaches using MyRecon reverse email lookup ."
         ]
       },
       "check_targets": [
