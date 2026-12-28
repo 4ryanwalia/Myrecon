@@ -153,8 +153,9 @@ function plan(root = ROOT) {
   const keywords = JSON.parse(read(path.join(root, 'content/keyword-map.json'))).pages;
   const pages = entries.map(({ url }) => pageInfo(url, fileForUrl(url, root) || rewrites.get(url)));
   vectors(pages);
-  const sources = pages.filter(p => indexed.has(norm(p.urlPath)) && !NOT_SOURCES.has(p.urlPath));
-  const targets = pages.filter(p => !indexed.has(norm(p.urlPath)) && !NOT_TARGETS.has(p.urlPath));
+  const isIntl = (u) => /^\/(?:ar|de|es|fr|nl|ru)\//.test(u);
+  const sources = pages.filter(p => !isIntl(p.urlPath) && indexed.has(norm(p.urlPath)) && !NOT_SOURCES.has(p.urlPath));
+  const targets = pages.filter(p => !isIntl(p.urlPath) && !indexed.has(norm(p.urlPath)) && !NOT_TARGETS.has(p.urlPath));
   // Deterministic order: pages with a mapped query first, then by path.
   targets.sort((a, b) => (keywords[b.urlPath] ? 1 : 0) - (keywords[a.urlPath] ? 1 : 0) || a.urlPath.localeCompare(b.urlPath));
   const load = new Map(sources.map(s => [s.urlPath, []]));

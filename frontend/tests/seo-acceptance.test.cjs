@@ -17,6 +17,7 @@ const CHILD_SITEMAPS = [
   'sitemap-privacy.xml',
   'sitemap-videos.xml',
   'sitemap-vs.xml',
+  'sitemap-intl.xml',
 ];
 
 function read(rel) {

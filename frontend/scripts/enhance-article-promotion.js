@@ -46,7 +46,7 @@ const ARTICLE_PREFIXES = ['blog/', 'guides/', 'breaches/'];
 let pages = 0;
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith('.') || ['node_modules', 'content', 'scripts', 'tests', 'data', 'worker-console', 'assets'].includes(entry.name)) continue;
+    if (entry.name.startsWith('.') || ['node_modules', 'content', 'scripts', 'tests', 'data', 'worker-console', 'assets', 'de', 'fr', 'ru', 'nl', 'ar', 'es'].includes(entry.name)) continue;
     const file = path.join(dir, entry.name);
     if (entry.isDirectory()) { walk(file); continue; }
     if (!entry.name.endsWith('.html')) continue;

@@ -56,6 +56,7 @@ const scripts = [
   'enhance-content-pages.js',
   'build-discovery-pages.js',
   'build-watch-pages.js',
+  'build-i18n.js',
   'build-html-sitemap.js',
   'enhance-site-footer.js',
   'finalize-editorial.js',
@@ -92,6 +93,7 @@ require('./canonicalize-links').canonicalizeLinks(ROOT);
 require('./anchor-headings').run();
 require('./build-public-markdown').buildPublicMarkdown(ROOT);
 require('./build-llms').buildLlms(ROOT);
+require('./inject-hreflang').injectHreflang({ root: ROOT });
 
 const changed = changedHtmlPaths(before, publicHtmlHashes());
 // The MyOSINT collection always differs from the tracked, unbranded HTML.

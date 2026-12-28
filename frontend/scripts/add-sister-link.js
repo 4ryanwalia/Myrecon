@@ -13,7 +13,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SKIP = new Set(['.git', '.vercel', 'assets', 'content', 'data', 'node_modules', 'scripts', 'tests']);
+const SKIP = new Set(['.git', '.vercel', 'assets', 'content', 'data', 'node_modules', 'scripts', 'tests', 'ar', 'de', 'es', 'fr', 'nl', 'ru']);
 const LINK = '<li><a href="https://bugsnaps.in/free-website-security-check?utm_source=myrecon&amp;utm_medium=referral&amp;utm_campaign=footer"'
   + ' target="_blank" rel="noopener nofollow">Website security check (BugSnaps)</a></li>';
 const AFTER = '<li><a href="/contact.html">Contact</a></li>';

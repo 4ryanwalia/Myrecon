@@ -639,6 +639,47 @@ function storyTimeline(points) {
 // dates can differ from theirs by weeks, so our records match on the year.
 const checkTarget = b => ({ name: b.Name, breach_date: b.BreachDate, ...(b.Own ? { match_year: true } : {}) });
 
+function buildMetaDescription(b, own, isProfileScrape, isPostMillennial) {
+  const year = (b.BreachDate || "").slice(0, 4);
+  const compact = numCompact(b.PwnCount);
+  const classes = (b.DataClasses || []).map((c) => c.toLowerCase());
+  const top3 = classes.slice(0, 3).join(", ");
+  const hasPii = (b.DataClasses || []).some((c) =>
+    /date of birth|physical address|phone number|social security|government|credit card|bank account|financial|passport|driver/i.test(c)
+  );
+  const trimSafe = (text) => {
+    const s = String(text || "").replace(/\s+/g, " ").trim();
+    if (s.length <= 158) return s;
+    const cut = s.slice(0, 155);
+    const sp = cut.lastIndexOf(" ");
+    return (sp > 100 ? cut.slice(0, sp) : cut).replace(/[,;:\-\s]+$/, "") + ".";
+  };
+  if (own && own.lead) {
+    const leadClean = trimSafe(own.lead);
+    if (leadClean.length >= 115) return leadClean;
+  }
+  const suffix = hasPii
+    ? "Check if your email leaked and how to report identity theft."
+    : "Check your email free and see what steps to take now.";
+  const candidates = [];
+  if (isProfileScrape) {
+    candidates.push(`LinkedIn scraped data (${year || "2021"}): ${compact} email addresses listed (${top3}). Check if your email appears and lock down public profiles.`);
+  } else if (isPostMillennial) {
+    candidates.push(`The Post Millennial breach (${year || "2024"}): ${compact} emails exposed (${top3}). Check if your address was listed and see next steps.`);
+  } else if (b.IsStealerLog) {
+    candidates.push(`${b.Title} (${year}): ${compact} email addresses in stealer logs (${top3}). ${suffix}`);
+    candidates.push(`${b.Title} (${year}): ${compact} emails in stealer logs. ${suffix}`);
+  } else {
+    if (top3) candidates.push(`${b.Title} data breach (${year}): ${compact} accounts exposed (${top3}). ${suffix}`);
+    if (classes.length >= 2) candidates.push(`${b.Title} data breach (${year}): ${compact} accounts exposed (${classes.slice(0, 2).join(", ")}). ${suffix}`);
+    candidates.push(`${b.Title} data breach (${year}): ${compact} accounts exposed. ${suffix}`);
+  }
+  for (const c of candidates) {
+    if (c.length >= 115 && c.length <= 158) return c;
+  }
+  return trimSafe(candidates.at(-1));
+}
+
 function article(b, editorial, siblings, tale = readStory(b.Name)) {
   const story = breachStory(b, editorial);
   const archiveUpdate = archiveUpdates.get(b.Name);
@@ -741,7 +782,7 @@ function article(b, editorial, siblings, tale = readStory(b.Name)) {
         `${phrase} | MyRecon`,
         phrase,
       ]),
-      description: fitDescription(lead),
+      description: buildMetaDescription(b, own, isProfileScrape, isPostMillennial),
       url,
       ogType: "article",
       // Social cards want 1200x630. The HIBP logo is a small square, so it
@@ -1066,7 +1107,7 @@ ${earlier.map(entry => `          <li><a href="${esc(entry.url)}">${esc(entry.ti
  * being pulled in by every reader and aggregator that already follows this
  * subject.
  */
-function rssFeed(items) {
+function rssFeed(items, feedPath = "/breaches/feed.xml") {
   const now = new Date().toUTCString();
   const entries = items
     .slice(0, 40)
@@ -1092,7 +1133,7 @@ function rssFeed(items) {
   <channel>
     <title>MyRecon: The Breach Files</title>
     <link>${SITE}/breaches/</link>
-    <atom:link href="${SITE}/breaches/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="${SITE}${feedPath}" rel="self" type="application/rss+xml"/>
     <description>Data breach coverage: who was hit, what was taken, how many people it reached and what to do about it.</description>
     <language>en-GB</language>
     <lastBuildDate>${now}</lastBuildDate>
@@ -1183,21 +1224,59 @@ function feedFor(items) {
 }
 
 async function main() {
-  let res;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      res = await fetch(SOURCE, {
-        signal: AbortSignal.timeout(30000),
-        headers: {"User-Agent": "MyRecon-BreachFiles/1.0 (+https://www.myrecon.xyz)", Accept: "application/json"},
-      });
-      if (!res.ok) throw new Error(`HIBP returned HTTP ${res.status}`);
-      break;
-    } catch (error) {
-      if (attempt === 2) throw error;
-      await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+  let all;
+  let fromLocal = false;
+  const loadLocalBreaches = () => {
+    const localPath = path.join(DATA_DIR, "breaches.json");
+    if (!fs.existsSync(localPath)) throw new Error("Local assets/data/breaches.json not found");
+    const raw = JSON.parse(fs.readFileSync(localPath, "utf8"));
+    return (raw.breaches || []).map((b) => ({
+      Name: b.name,
+      Title: b.title,
+      Domain: b.domain || "",
+      BreachDate: b.breach_date,
+      AddedDate: b.added_date || b.breach_date,
+      ModifiedDate: b.added_date || b.breach_date,
+      PwnCount: b.accounts || 0,
+      DataClasses: Array.isArray(b.data_classes) ? b.data_classes : [],
+      IsVerified: !!b.verified,
+      IsSensitive: !!b.sensitive,
+      IsStealerLog: !!b.stealer_log,
+      IsFabricated: false,
+      IsRetired: false,
+      IsSpamList: false,
+      IsMalware: false,
+      LogoPath: b.logo || "",
+      Attribution: b.data_provider || null,
+      Description: b.summary || "",
+    }));
+  };
+  if (process.env.MYRECON_USE_LOCAL_BREACHES === "1") {
+    all = loadLocalBreaches();
+    fromLocal = true;
+  } else {
+    let res;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        res = await fetch(SOURCE, {
+          signal: AbortSignal.timeout(30000),
+          headers: {"User-Agent": "MyRecon-BreachFiles/1.0 (+https://www.myrecon.xyz)", Accept: "application/json"},
+        });
+        if (!res.ok) throw new Error(`HIBP returned HTTP ${res.status}`);
+        break;
+      } catch (error) {
+        if (attempt === 2) {
+          if (process.env.MYRECON_REQUIRE_FRESH_BREACHES === "1") throw error;
+          console.warn(`[breaches] HIBP fetch failed (${error.message}); falling back to local assets/data/breaches.json`);
+          all = loadLocalBreaches();
+          fromLocal = true;
+          break;
+        }
+        await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+      }
     }
+    if (!fromLocal) all = await res.json();
   }
-  const all = await res.json();
 
   if (!Array.isArray(all) || !all.length || all.some(b => !b.Name || !b.BreachDate || !Array.isArray(b.DataClasses))) throw new Error("invalid breach catalogue");
   const items = select(applyRecords(all, loadRecords()));
@@ -1221,7 +1300,9 @@ async function main() {
     );
   });
   fs.writeFileSync(path.join(OUT_DIR, "index.html"), index(items), "utf8");
-  fs.writeFileSync(path.join(OUT_DIR, "feed.xml"), rssFeed(items), "utf8");
+  fs.writeFileSync(path.join(OUT_DIR, "feed.xml"), rssFeed(items, "/breaches/feed.xml"), "utf8");
+  fs.writeFileSync(path.join(ROOT, "feed.xml"), rssFeed(items, "/feed.xml"), "utf8");
+  fs.writeFileSync(path.join(ROOT, "rss.xml"), rssFeed(items, "/rss.xml"), "utf8");
 
   // breach-archive.json feeds the website and the public API and carries our own
   // records. breaches.json is what installed Android apps read, and they print
@@ -1232,8 +1313,10 @@ async function main() {
   const appItems = items.map(b => b.Own ? upstream.get(b.Name) : b).filter(b => b && !b.IsFabricated && !b.IsRetired)
     .sort((a, b) => (b.BreachDate || "").localeCompare(a.BreachDate || ""));
   const feed = feedFor(items);
-  fs.writeFileSync(path.join(DATA_DIR, "breach-archive.json"), JSON.stringify(feed, null, 2), "utf8");
-  fs.writeFileSync(path.join(DATA_DIR, "breaches.json"), JSON.stringify(feedFor(appItems), null, 2), "utf8");
+  if (!fromLocal) {
+    fs.writeFileSync(path.join(DATA_DIR, "breach-archive.json"), JSON.stringify(feed, null, 2), "utf8");
+    fs.writeFileSync(path.join(DATA_DIR, "breaches.json"), JSON.stringify(feedFor(appItems), null, 2), "utf8");
+  }
 
   // sitemap.xml is owned by scripts/build-sitemap.js, which walks the output
   // directory after this script has written the articles. Maintaining a block

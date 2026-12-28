@@ -1,13 +1,59 @@
 <!doctype html>
 <html lang="en"><head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (kept) { analyticsPage.searchParams.forEach(function (value, key) { if (/^(utm_(source|medium|campaign|content|term)|gclid)$/.test(key) && /^[A-Za-z0-9_.-]{1,100}$/.test(value) && !kept.has(key)) kept.set(key, value); }); kept = kept.toString(); return kept ? '?' + kept : ''; })(new URLSearchParams()),
+      page_referrer: analyticsReferrer,
+      send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com https://dev.to https://hacker-news.firebaseio.com https://hn.algolia.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://api.github.com https://dev.to https://hacker-news.firebaseio.com https://hn.algolia.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Find Old Accounts and Compare Usernames | MyRecon</title>
   <meta name="description" content="Find public projects under an old username, review links between your accounts, or compare up to three new handles across the platforms you choose.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#faf8f4">
   <link rel="canonical" href="https://www.myrecon.xyz/footprint">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Find Old Accounts and Compare Usernames | MyRecon">
+  <meta property="og:description" content="Find public projects under an old username, review links between your accounts, or compare up to three new handles across the platforms you choose.">
+  <meta property="og:url" content="https://www.myrecon.xyz/footprint">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: investigate any digital footprint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Find Old Accounts and Compare Usernames | MyRecon">
+  <meta name="twitter:description" content="Find public projects under an old username, review links between your accounts, or compare up to three new handles across the platforms you choose.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: investigate any digital footprint">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
   <link rel="stylesheet" href="/assets/footprint/desk.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Find Old Accounts and Compare Usernames","url":"https://www.myrecon.xyz/footprint","dateModified":"2026-11-28","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"publisher":{"@id":"https://www.myrecon.xyz/#organization"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Find Old Accounts and Compare Usernames","url":"https://www.myrecon.xyz/footprint","dateModified":"2026-12-27","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"publisher":{"@id":"https://www.myrecon.xyz/#organization"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Footprint tools","item":"https://www.myrecon.xyz/footprint"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MyRecon Footprint tools","url":"https://www.myrecon.xyz/footprint","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Find public projects under an old username, review links between your accounts, or compare up to three new handles across the platforms you choose.","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","url":"https://www.myrecon.xyz/"}}</script>
 </head><body>
   <header><a class="brand" href="https://www.myrecon.xyz/">MyRecon</a><h1 class="site-title">Footprint tools</h1><a href="https://www.myrecon.xyz/#tool" class="main-tool-link">Username search</a><a href="#scrapbook" class="saved-link">My scrapbook <b id="count">0</b></a></header>
@@ -17,6 +63,7 @@
       <a href="#unlink">Account links</a><a href="#handles">Handle tryout</a><a href="#mystery">Weekly mystery</a>
     </nav>
     <main id="workspace">
+      <nav class="muted" aria-label="Breadcrumb" style="margin-bottom:14px"><a href="/">MyRecon</a> / <span aria-current="page">Footprint tools</span></nav>
       <section id="timeline"><p class="kicker">Personal archive</p><h2 class="tab-title">Find my forgotten internet</h2>
         <p class="intro">Start with a handle you used years ago. Open dated traces and save the ones you recognize.</p>
       </section>

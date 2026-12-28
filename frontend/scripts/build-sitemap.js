@@ -41,6 +41,8 @@ const EXCLUDE_DIRS = new Set(["node_modules", ".git", ".vercel", "content", "dat
 
 /** Individual files that are real pages but must not be indexed. */
 const EXCLUDE_FILES = new Set(["404.html"]);
+const INTL_LOCALES = ["ar", "de", "es", "fr", "nl", "ru"];
+const isIntlUrl = (u) => INTL_LOCALES.some((loc) => u === `/${loc}/` || u.startsWith(`/${loc}/`));
 
 /**
  * Section hints are retained for compatibility. Google ignores both;
@@ -48,6 +50,8 @@ const EXCLUDE_FILES = new Set(["404.html"]);
  */
 const SECTIONS = [
   { test: (u) => u === "/", changefreq: "weekly", priority: "1.0" },
+  { test: (u) => INTL_LOCALES.some((loc) => u === `/${loc}/`), changefreq: "weekly", priority: "0.9" },
+  { test: (u) => isIntlUrl(u), changefreq: "monthly", priority: "0.8" },
   { test: (u) => u === "/breaches/", changefreq: "daily", priority: "0.8" },
   { test: (u) => u.startsWith("/breaches/"), changefreq: "monthly", priority: "0.6" },
   { test: (u) => u === "/guides/", changefreq: "weekly", priority: "0.9" },
@@ -57,9 +61,9 @@ const SECTIONS = [
   { test: (u) => u === "/videos/", changefreq: "weekly", priority: "0.8" },
   { test: (u) => u.startsWith("/videos/"), changefreq: "monthly", priority: "0.7" },
   { test: (u) => u === "/research/" || u.startsWith("/research/"), changefreq: "monthly", priority: "0.8" },
-  { test: (u) => u === "/services.html" || u === "/app.html" || u === "/deep-search.html" || u === "/osint-cheat-sheet.html" || u === "/badge.html", changefreq: "monthly", priority: "0.9" },
+  { test: (u) => u === "/link-checker.html" || u === "/services.html" || u === "/app.html" || u === "/deep-search.html" || u === "/osint-cheat-sheet.html" || u === "/badge.html", changefreq: "monthly", priority: "0.9" },
   { test: (u) => u === "/pricing" || u === "/features" || u === "/privacy-audit" || u === "/enterprise-osint-api", changefreq: "monthly", priority: "0.9" },
-  { test: (u) => ["/username-checker.html", "/footprint", "/digital-footprint-checker.html", "/reverse-username-lookup.html", "/free-osint-tool.html", "/watch.html", "/discord-id-lookup.html", "/email-header-analyzer.html", "/exif-viewer.html", "/link-checker.html"].includes(u), changefreq: "monthly", priority: "0.8" },
+  { test: (u) => ["/username-checker.html", "/footprint", "/digital-footprint-checker.html", "/reverse-username-lookup.html", "/reverse-email-lookup.html", "/free-osint-tool.html", "/watch.html", "/discord-id-lookup.html", "/dns-lookup.html", "/whois-lookup.html", "/email-header-analyzer.html", "/exif-viewer.html"].includes(u), changefreq: "monthly", priority: "0.8" },
   // The three explainer pages. High-intent search targets ("is X legit",
   // "X vs Y"), so they sit above About and below the tool pages. Without an
   // entry here they would fall through to the 0.3 catch-all, which is where
@@ -167,11 +171,12 @@ function renderedChangeDates(environment = process.env, today) {
 
 function lastmod(file, html, changedDates, { root = ROOT, today, gitDateFor = gitDate } = {}) {
   const relative = path.relative(root, file).split(path.sep).join('/');
-  const dates = [changedDates.get(relative), gitDateFor(file, root)];
+  const changed = validDate(changedDates.get(relative), today);
+  const schemaDates = [];
   function collect(value) {
     if (!value || typeof value !== 'object') return;
     for (const [key, child] of Object.entries(value)) {
-      if (key === 'dateModified' || key === 'datePublished') dates.push(child);
+      if (key === 'dateModified' || key === 'datePublished') schemaDates.push(child);
       else if (typeof child === 'object') collect(child);
     }
   }
@@ -179,7 +184,35 @@ function lastmod(file, html, changedDates, { root = ROOT, today, gitDateFor = gi
     if ((attribute(`<script ${attrs}>`, 'type') || '').toLowerCase() !== 'application/ld+json') continue;
     try { collect(JSON.parse(content)); } catch { /* Invalid JSON-LD is not a freshness source. */ }
   }
-  return dates.map(date => validDate(date, today)).filter(Boolean).sort().at(-1) || '';
+  const validSchemaDates = schemaDates.map(date => validDate(date, today)).filter(Boolean);
+  if (validSchemaDates.length) {
+    return [...validSchemaDates, changed].filter(Boolean).sort().at(-1) || '';
+  }
+  const fallback = [changed, validDate(gitDateFor(file, root), today)].filter(Boolean);
+  return fallback.sort().at(-1) || '';
+}
+
+function hreflangAlternates(html) {
+  const alternates = [];
+  const seen = new Set();
+  for (const [tag] of html.matchAll(/<link\b[^>]*>/gi)) {
+    const rel = (attribute(tag, 'rel') || '').split(/\s+/).map(t => t.toLowerCase());
+    if (!rel.includes('alternate')) continue;
+    const hreflang = (attribute(tag, 'hreflang') || '').trim();
+    const rawHref = (attribute(tag, 'href') || '').trim();
+    if (!hreflang || !rawHref) continue;
+    let href;
+    try {
+      const parsed = new URL(decodeHtml(rawHref), SITE);
+      if (parsed.protocol !== 'https:' || parsed.search || parsed.hash) continue;
+      href = parsed.href;
+    } catch { continue; }
+    const key = `${hreflang.toLowerCase()}|${href}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    alternates.push({ hreflang, href });
+  }
+  return alternates;
 }
 
 function fileForUrl(url, root = ROOT) {
@@ -232,7 +265,8 @@ function collectEntries({ root = ROOT, environment = process.env, today, gitDate
     }
 
     const section = SECTIONS.find((s) => s.test(url));
-    entries.push({ url, lastmod: lastmod(file, html, changedDates, { root, today, gitDateFor }), ...section, ...articleMedia(html, root) });
+    const alternates = hreflangAlternates(html);
+    entries.push({ url, lastmod: lastmod(file, html, changedDates, { root, today, gitDateFor }), ...section, ...articleMedia(html, root), ...(alternates.length ? { alternates } : {}) });
   }
 
   // Homepage first, then alphabetically, deterministic output, so a rebuild
@@ -282,12 +316,13 @@ function articleMedia(html, root) {
 function renderSitemap(entries) {
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n` +
     entries
       .map(
         (e) =>
           `  <url><loc>${xmlEscape(SITE + e.url)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}` +
           `<changefreq>${e.changefreq}</changefreq><priority>${e.priority}</priority>` +
+          (e.alternates ? e.alternates.map((alt) => `<xhtml:link rel="alternate" hreflang="${xmlEscape(alt.hreflang)}" href="${xmlEscape(alt.href)}"/>`).join('') : '') +
           (e.image ? `<image:image><image:loc>${xmlEscape(e.image)}</image:loc></image:image>` : '') +
           (e.video ? `<video:video><video:thumbnail_loc>${xmlEscape(e.video.thumbnailUrl)}</video:thumbnail_loc><video:title>${xmlEscape(e.video.name)}</video:title><video:description>${xmlEscape(e.video.description)}</video:description><video:content_loc>${xmlEscape(e.video.contentUrl)}</video:content_loc>${/^PT\d+S$/.test(e.video.duration || '') ? `<video:duration>${Number(e.video.duration.slice(2, -1))}</video:duration>` : ''}<video:publication_date>${xmlEscape(e.video.uploadDate)}</video:publication_date></video:video>` : '') + '</url>',
       )
@@ -331,10 +366,11 @@ function buildSitemap(options = {}) {
   // existing submissions and let crawlers fetch each section independently.
   const sections = ['blog', 'breaches', 'find', 'guides', 'privacy', 'videos', 'vs'];
   const children = [
-    ['sitemap-core.xml', entries.filter(entry => !sections.some(section => entry.url.startsWith(`/${section}/`)))],
+    ['sitemap-core.xml', entries.filter(entry => !isIntlUrl(entry.url) && !sections.some(section => entry.url.startsWith(`/${section}/`)))],
     ...sections.map(section => [
       `sitemap-${section}.xml`, entries.filter(entry => entry.url.startsWith(`/${section}/`)),
     ]),
+    ['sitemap-intl.xml', entries.filter(entry => isIntlUrl(entry.url))],
   ];
   for (const [filename, urls] of children) {
     writeIfChanged(filename, renderSitemap(urls));
@@ -366,4 +402,4 @@ function isNoindex(html) {
 }
 
 if (require.main === module) buildSitemap();
-module.exports = { isNoindex, xmlEscape, attribute, decodeHtml, toUrlPath, validDate, lastmod, fileForUrl, htmlRewrites, collectEntries, renderSitemap, buildSitemap };
+module.exports = { isNoindex, xmlEscape, attribute, decodeHtml, toUrlPath, validDate, lastmod, hreflangAlternates, fileForUrl, htmlRewrites, collectEntries, renderSitemap, buildSitemap };

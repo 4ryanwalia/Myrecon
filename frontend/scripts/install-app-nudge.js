@@ -12,7 +12,7 @@ const crypto = require('node:crypto');
 
 const ROOT = path.resolve(__dirname, '..');
 const SCRIPT = '/assets/js/app-nudge.js';
-const SKIP_DIRS = new Set(['assets', 'content', 'data', 'scripts', 'node_modules', '.vercel', 'tests', 'worker-console', 'api', 'downloads']);
+const SKIP_DIRS = new Set(['assets', 'content', 'data', 'scripts', 'node_modules', '.vercel', 'tests', 'worker-console', 'api', 'downloads', 'de', 'fr', 'ru', 'nl', 'ar', 'es']);
 // Pages where a promo would be noise or would sit inside someone else's page:
 // the app page itself, checkout, and the embeddable badge.
 const EXCLUDED = new Set(['app.html', 'pricing.html', 'badge.html']);

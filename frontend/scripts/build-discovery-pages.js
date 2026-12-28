@@ -185,8 +185,8 @@ const usernameBody = fs.readFileSync(path.join(root, 'content/discovery/username
   .replace('<!-- faq -->', usernameQuestions.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join(''));
 
 buildDiscoveryPage({
-  title: 'Free Social Media Username Checker | MyRecon',
-  description: 'Check a username across 100 public sites for free without signing in. Open matching profiles at their source. A free account unlocks searches across 560+ sites.',
+  title: 'Free Username Search & Social Media Checker | MyRecon',
+  description: 'Free username search across 100+ sites with no sign-up, or 560+ with a free account. Find social media profiles linked to any handle in seconds.',
   keywords: 'username checker, free username checker, username lookup tool, social media username search, check username across platforms, find accounts by username, public profile search, osint username search',
   url: `${site}/username-checker.html`,
   outFileName: 'username-checker.html',
@@ -279,8 +279,8 @@ const osintBody = `<main id="main" class="container prose discovery-page">
 </main>`;
 
 buildDiscoveryPage({
-  title: 'Free OSINT Tools Online: Browser Suite | MyRecon',
-  description: 'Use free OSINT tools in your browser with no install: search usernames across 560+ sites, check email breaches, and inspect DNS, WHOIS and IPs.',
+  title: 'Free OSINT Tools Online: No Install Required | MyRecon',
+  description: 'Free OSINT tools online with no install: search usernames across 560+ sites, check email breaches, inspect suspicious links, and run DNS or WHOIS lookups.',
   url: `${site}/free-osint-tool.html`,
   outFileName: 'free-osint-tool.html',
   modifiedAt: '2026-12-22',
@@ -304,8 +304,8 @@ const footprintBody = fs.readFileSync(path.join(root, 'content/discovery/digital
   .replace('<!-- faq -->', footprintQuestions.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join(''));
 
 buildDiscoveryPage({
-  title: 'Digital Footprint Checker & Exposure Audit | MyRecon',
-    description: 'Check your digital footprint by email or username. Review public contact details, breach records and old accounts, then choose the right cleanup step.',
+  title: 'Free Digital Footprint Checker & Online Scan | MyRecon',
+  description: 'Free digital footprint checker and online presence scan. Check usernames, email breaches, and dox exposure in seconds, then prioritize cleanup steps.',
   keywords: 'digital footprint checker, free digital footprint checker, digital footprint audit, online presence checker, check digital footprint free, personal privacy audit, footprint cleanup checklist',
   url: `${site}/digital-footprint-checker.html`,
   outFileName: 'digital-footprint-checker.html',
@@ -516,8 +516,8 @@ const emailBody = `<main id="main" class="container prose discovery-page">
 </main>`;
 
 buildDiscoveryPage({
-  title: 'Free Reverse Email Lookup: Accounts & Breaches | MyRecon',
-  description: 'Check your email for breaches with no sign-up. See exposed data categories, source coverage and optional public profile and linked-account results.',
+  title: 'Free Reverse Email Lookup & OSINT Search | MyRecon',
+  description: 'Free reverse email lookup and email OSINT search with no sign-up. Check data breaches, find old email accounts, and review public linked-account signals.',
   url: `${site}/reverse-email-lookup.html`,
   outFileName: 'reverse-email-lookup.html',
   modifiedAt: '2026-12-22',
@@ -648,8 +648,8 @@ const discordBody = `<main id="main" class="container prose discovery-page">
 </main>`;
 
 buildDiscoveryPage({
-  title: 'Discord ID Lookup: Profile, Avatar & Account Age | MyRecon',
-  description: 'Free Discord ID lookup. Paste a user, server or message ID to see the public profile, avatar and badges, the creation date and the account age.',
+  title: 'Discord Account Age Checker & ID Lookup (Free) | MyRecon',
+  description: 'Free Discord account age checker and ID lookup. Paste a numeric user, server, or message ID to decode its exact creation date, avatar, and public badges.',
   url: `${site}/discord-id-lookup.html`,
   outFileName: 'discord-id-lookup.html',
   modifiedAt: '2026-11-28',
@@ -861,8 +861,8 @@ const exifBody = `<main id="main" class="container prose discovery-page">
 </main>`;
 
 buildDiscoveryPage({
-  title: 'EXIF Viewer & Remover: Check Photo Metadata | MyRecon',
-  description: 'Free EXIF viewer. See the GPS location, date, camera and serial numbers hidden in a photo, then download a clean copy. Nothing is uploaded.',
+  title: 'Free EXIF Data Viewer & Photo Metadata Reader | MyRecon',
+  description: 'Free EXIF data viewer and photo metadata reader. Inspect hidden GPS coordinates, camera model, and timestamps locally in your browser and strip metadata.',
   url: `${site}/exif-viewer.html`,
   outFileName: 'exif-viewer.html',
   modifiedAt: '2026-12-02',

@@ -12,11 +12,12 @@ const footerHash = crypto.createHash("sha256").update(fs.readFileSync(path.join(
 // from the pages that need them instead.
 const GROUPS = [
   ["Tools", [
-    ["Username search", "/#tool"], ["Reverse email lookup", "/reverse-email-lookup.html"],
-    ["Reverse username lookup", "/reverse-username-lookup.html"], ["Username checker", "/username-checker.html"], ["Discord ID lookup", "/discord-id-lookup.html"], ["Link checker", "/link-checker.html"],
+    ["Username search", "/#tool"], ["Link checker", "/link-checker.html"], ["Reverse email lookup", "/reverse-email-lookup.html"],
+    ["Reverse username lookup", "/reverse-username-lookup.html"], ["Username checker", "/username-checker.html"], ["Discord ID lookup", "/discord-id-lookup.html"],
+    ["DNS lookup", "/dns-lookup.html"], ["WHOIS lookup", "/whois-lookup.html"], ["Email header analyzer", "/email-header-analyzer.html"], ["EXIF viewer", "/exif-viewer.html"],
     ["Digital footprint checker", "/digital-footprint-checker.html"], ["Free OSINT tools", "/free-osint-tool.html"],
-    ["Deep Search", "/deep-search.html"], ["Footprint tools", "/footprint"], ["All features", "/features.html"], ["Android app", "/app.html"],
-    ["Python CLI", "/cli.html"], ["Desktop app", "/desktop-app.html"], ["Plans", "/pricing.html"], ["API", "/developers.html"],
+    ["Deep Search", "/deep-search.html"], ["Footprint tools", "/footprint"], ["All features", "/features"], ["Android app", "/app.html"],
+    ["Python CLI", "/cli.html"], ["Desktop app", "/desktop-app.html"], ["Plans", "/pricing"], ["API", "/developers.html"],
   ]],
   ["Explore", [
     ["OSINT guides", "/guides/"], ["Questions answered", "/guides/questions-answered.html"], ["OSINT glossary", "/osint-glossary.html"], ["Blog", "/blog/"], ["Breach archive", "/breaches/"], ["Breach case files", "/breaches/case-files/"],
@@ -57,6 +58,15 @@ function renderFooter() {
       </div>
       ${groups}
     </div>
+    <nav class="site-footer__langs" aria-label="Languages" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px;padding-top:18px;border-top:1px solid var(--border,#334239);font-size:.86rem;color:var(--text-dim)">
+      <span style="color:var(--text-mute);font-family:var(--mono,monospace);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase">Languages</span>
+      <a href="/de/" hreflang="de" style="color:inherit;text-decoration:none">Deutsch</a>
+      <a href="/fr/" hreflang="fr" style="color:inherit;text-decoration:none">Français</a>
+      <a href="/es/" hreflang="es" style="color:inherit;text-decoration:none">Español</a>
+      <a href="/nl/" hreflang="nl" style="color:inherit;text-decoration:none">Nederlands</a>
+      <a href="/ru/" hreflang="ru" style="color:inherit;text-decoration:none">Русский</a>
+      <a href="/ar/" hreflang="ar" dir="rtl" style="color:inherit;text-decoration:none">العربية</a>
+    </nav>
     <div class="site-footer__bottom">
       <span>© ${new Date().getFullYear()} MyRecon. Built by Aryan Walia.</span>
       <span class="site-footer__note">Public sources. Careful review.</span>
@@ -123,7 +133,7 @@ let count = 0;
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
-      if (["assets", "content", "data", "scripts", "node_modules", ".vercel"].includes(entry.name)) continue;
+      if (["assets", "content", "data", "scripts", "node_modules", ".vercel", "de", "fr", "ru", "nl", "ar", "es"].includes(entry.name)) continue;
       walk(path.join(dir, entry.name));
     } else if (entry.isFile() && entry.name.endsWith(".html") && enhance(path.join(dir, entry.name))) count++;
   }

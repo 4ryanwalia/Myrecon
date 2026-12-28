@@ -89,6 +89,36 @@
       "permanent": true
     },
     {
+      "source": "/url-checker",
+      "destination": "/link-checker.html",
+      "permanent": true
+    },
+    {
+      "source": "/url-checker/",
+      "destination": "/link-checker.html",
+      "permanent": true
+    },
+    {
+      "source": "/safe-link-checker",
+      "destination": "/link-checker.html",
+      "permanent": true
+    },
+    {
+      "source": "/safe-link-checker/",
+      "destination": "/link-checker.html",
+      "permanent": true
+    },
+    {
+      "source": "/badge",
+      "destination": "/badge.html",
+      "permanent": true
+    },
+    {
+      "source": "/badge/",
+      "destination": "/badge.html",
+      "permanent": true
+    },
+    {
       "source": "/email-header-analyzer",
       "destination": "/email-header-analyzer.html",
       "permanent": true
@@ -307,12 +337,12 @@
       "permanent": true
     },
     {
-      "source": "/:hub(blog|breaches(?:/case-files)?|field-guide|find|guides|privacy|research|templates|videos|vs)/index.html/",
+      "source": "/:hub(ar|blog|breaches(?:/case-files)?|de|es|field-guide|find|fr|guides|nl|privacy|research|ru|templates|videos|vs)/index.html/",
       "destination": "/:hub/",
       "permanent": true
     },
     {
-      "source": "/:page((?:(?:blog|breaches(?:/case-files)?|field-guide|guides|templates|videos|vs)/)?[a-zA-Z0-9-]+\\.html)/",
+      "source": "/:page((?:(?:ar|blog|breaches(?:/case-files)?|de|es|field-guide|fr|guides|nl|ru|templates|videos|vs)/)?[a-zA-Z0-9-]+\\.html)/",
       "destination": "/:page",
       "permanent": true
     },
@@ -866,7 +896,7 @@
       "permanent": true
     },
     {
-      "source": "/:hub(blog|breaches(?:/case-files)?|field-guide|find|guides|privacy|research|templates|videos|vs)/",
+      "source": "/:hub(ar|blog|breaches(?:/case-files)?|de|es|field-guide|find|fr|guides|nl|privacy|research|ru|templates|videos|vs)/",
       "has": [{ "type": "host", "value": "myrecon.xyz" }],
       "destination": "https://www.myrecon.xyz/:hub/",
       "permanent": true
@@ -1709,6 +1739,66 @@
     {
       "source": "/vs",
       "destination": "/vs/",
+      "permanent": true
+    },
+    {
+      "source": "/ar",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/index.html",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/de",
+      "destination": "/de/",
+      "permanent": true
+    },
+    {
+      "source": "/de/index.html",
+      "destination": "/de/",
+      "permanent": true
+    },
+    {
+      "source": "/es",
+      "destination": "/es/",
+      "permanent": true
+    },
+    {
+      "source": "/es/index.html",
+      "destination": "/es/",
+      "permanent": true
+    },
+    {
+      "source": "/fr",
+      "destination": "/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/index.html",
+      "destination": "/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/nl",
+      "destination": "/nl/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/index.html",
+      "destination": "/nl/",
+      "permanent": true
+    },
+    {
+      "source": "/ru",
+      "destination": "/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/index.html",
+      "destination": "/ru/",
       "permanent": true
     },
     {
@@ -3188,15 +3278,6 @@
       ]
     },
     {
-      "source": "/worker-console/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
       "source": "/(.*)",
       "headers": [
         {
@@ -3238,6 +3319,15 @@
       ]
     },
     {
+      "source": "/worker-console/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
       "source": "/pricing(.html)?",
       "headers": [
         {
@@ -3251,7 +3341,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; connect-src 'self' https://api.github.com https://dev.to https://hacker-news.firebaseio.com https://hn.algolia.com; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://api.github.com https://dev.to https://hacker-news.firebaseio.com https://hn.algolia.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'"
         }
       ]
     },
@@ -3269,7 +3359,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; connect-src 'self' https://api.github.com https://dev.to https://hacker-news.firebaseio.com https://hn.algolia.com; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://api.github.com https://dev.to https://hacker-news.firebaseio.com https://hn.algolia.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'"
         }
       ]
     },
@@ -3299,20 +3389,20 @@
       ]
     },
     {
-      "source": "/assets/img/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=2592000"
-        }
-      ]
-    },
-    {
       "source": "/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
         }
       ]
     },
@@ -3386,6 +3476,33 @@
     },
     {
       "source": "/package-lock.json",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/vercel.json",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/.seo-pages-manifest.json",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/.asset-optimization.json",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -3510,14 +3627,6 @@
       "destination": "/features.html"
     },
     {
-      "source": "/enterprise-osint-api",
-      "destination": "/enterprise-osint-api.html"
-    },
-    {
-      "source": "/privacy-audit",
-      "destination": "/privacy-audit.html"
-    },
-    {
       "source": "/find/:slug",
       "destination": "/find/:slug.html"
     },
@@ -3532,14 +3641,6 @@
     {
       "source": "/vs/:slug",
       "destination": "/vs/:slug.html"
-    },
-    {
-      "source": "/badge",
-      "destination": "/badge.html"
-    },
-    {
-      "source": "/username-checker",
-      "destination": "/username-checker.html"
     },
     {
       "source": "/compare",

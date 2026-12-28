@@ -27,20 +27,33 @@
 </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DNS Lookup and DNS Record Checker | MyRecon</title>
-  <meta name="description" content="Look up public A, AAAA, MX, NS, TXT, CNAME, SOA and CAA DNS records. Check record values, TTL, and published SPF and DMARC settings.">
+  <title>Free DNS Record Checker: A, TXT, SPF &amp; DMARC | MyRecon</title>
+  <meta name="description" content="Free DNS record checker and A record lookup tool. Inspect public A, AAAA, MX, NS, TXT, CNAME, SOA, CAA, SPF, and DMARC records with TTL values online.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#f7f7f4">
   <link rel="canonical" href="https://www.myrecon.xyz/dns-lookup.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MyRecon">
-  <meta property="og:title" content="DNS Lookup and DNS Record Checker | MyRecon">
-  <meta property="og:description" content="Check public DNS records by domain, including MX, TXT, A, AAAA and nameservers, plus published SPF and DMARC settings.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Free DNS Record Checker: A, TXT, SPF &amp; DMARC | MyRecon">
+  <meta property="og:description" content="Free DNS record checker and A record lookup tool. Inspect public A, AAAA, MX, NS, TXT, CNAME, SOA, CAA, SPF, and DMARC records with TTL values online.">
   <meta property="og:url" content="https://www.myrecon.xyz/dns-lookup.html">
   <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon DNS record checker for A, MX, TXT, SPF, and DMARC lookups">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free DNS Record Checker: A, TXT, SPF &amp; DMARC | MyRecon">
+  <meta name="twitter:description" content="Free DNS record checker and A record lookup tool. Inspect public A, AAAA, MX, NS, TXT, CNAME, SOA, CAA, SPF, and DMARC records with TTL values online.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon DNS record checker for A, MX, TXT, SPF, and DMARC lookups">
   <link rel="icon" href="/assets/img/favicon.svg?v=ca5a312ec9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
   <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/styles.css?v=0514eeee5a">
   <link rel="stylesheet" href="/assets/css/domain-lookups.css">
   <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
@@ -82,6 +95,7 @@
   <script src="/assets/js/env.js" defer></script>
   <script src="/assets/js/config.js?v=78156bad7a" defer></script>
   <script src="/assets/js/domain-lookups.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I run an A record lookup for a domain?","acceptedAnswer":{"@type":"Answer","text":"Enter the domain or subdomain in the box above and select Check DNS records. The tool queries public DNS-over-HTTPS resolvers and displays every published IPv4 A record alongside its TTL in seconds."}},{"@type":"Question","name":"What is the standard DNS TXT record format for SPF and DMARC?","acceptedAnswer":{"@type":"Answer","text":"An SPF TXT record sits at the domain apex and starts with v=spf1 followed by authorized mechanisms such as include: or ip4: and an all qualifier like -all or ~all. A DMARC TXT record sits at _dmarc.yourdomain.com and starts with v=DMARC1; followed by a policy tag such as p=none, p=quarantine, or p=reject."}},{"@type":"Question","name":"How do SPF, DKIM, and DMARC work together in DNS?","acceptedAnswer":{"@type":"Answer","text":"SPF lists which IP addresses may send mail for a domain, DKIM publishes a public cryptographic key under a selector subdomain to verify message signatures, and DMARC tells receiving servers how to handle mail that fails aligned SPF or DKIM checks."}},{"@type":"Question","name":"What does TTL mean in a DNS lookup?","acceptedAnswer":{"@type":"Answer","text":"Time to live is the cache duration in seconds. A resolver may keep a previous answer until its cached copy expires, so recently changed records may differ between resolvers until the previous TTL elapses."}},{"@type":"Question","name":"Does sharing a DNS A record IP prove two websites share an owner?","acceptedAnswer":{"@type":"Answer","text":"No. Shared hosting platforms, reverse proxies, and anycast CDNs serve thousands of unrelated domains from identical IPv4 and IPv6 addresses. Use official disclosures and verified domain evidence rather than IP overlap alone."}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -135,7 +149,33 @@
         <article class="lookup-card">
           <h3>Nameservers, zone data and certificates</h3>
           <p><strong>NS</strong> identifies the assigned nameservers, <strong>SOA</strong> contains zone administration values, and <strong>CAA</strong> identifies which certificate authorities may issue TLS certificates for the domain.</p>
-        </article>
+
+      <section id="faq" class="faq-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq">
+        <details>
+          <summary>How do I run an A record lookup for a domain?</summary>
+          <p>Enter the domain or subdomain in the box above and select Check DNS records. The tool queries public DNS-over-HTTPS resolvers and displays every published IPv4 A record alongside its TTL in seconds.</p>
+        </details>
+        <details>
+          <summary>What is the standard DNS TXT record format for SPF and DMARC?</summary>
+          <p>An SPF TXT record sits at the domain apex and starts with v=spf1 followed by authorized mechanisms such as include: or ip4: and an all qualifier like -all or ~all. A DMARC TXT record sits at _dmarc.yourdomain.com and starts with v=DMARC1; followed by a policy tag such as p=none, p=quarantine, or p=reject.</p>
+        </details>
+        <details>
+          <summary>How do SPF, DKIM, and DMARC work together in DNS?</summary>
+          <p>SPF lists which IP addresses may send mail for a domain, DKIM publishes a public cryptographic key under a selector subdomain to verify message signatures, and DMARC tells receiving servers how to handle mail that fails aligned SPF or DKIM checks.</p>
+        </details>
+        <details>
+          <summary>What does TTL mean in a DNS lookup?</summary>
+          <p>Time to live is the cache duration in seconds. A resolver may keep a previous answer until its cached copy expires, so recently changed records may differ between resolvers until the previous TTL elapses.</p>
+        </details>
+        <details>
+          <summary>Does sharing a DNS A record IP prove two websites share an owner?</summary>
+          <p>No. Shared hosting platforms, reverse proxies, and anycast CDNs serve thousands of unrelated domains from identical IPv4 and IPv6 addresses. Use official disclosures and verified domain evidence rather than IP overlap alone.</p>
+        </details>
+        </div>
+      </section>
+</article>
       </div>
       <div class="lookup-table-wrap" style="margin-top:18px" tabindex="0" role="region" aria-label="Common DNS record types reference">
         <table class="lookup-table">
@@ -228,7 +268,7 @@
       </div>
       <nav class="site-footer__group" aria-label="Tools">
   <p class="site-footer__heading">Tools</p>
-  <ul><li><a href="/#tool">Username search</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
+  <ul><li><a href="/#tool">Username search</a></li><li><a href="/link-checker.html">Link checker</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/reverse-username-lookup.html">Reverse username lookup</a></li><li><a href="/username-checker.html">Username checker</a></li><li><a href="/discord-id-lookup.html">Discord ID lookup</a></li><li><a href="/dns-lookup.html">DNS lookup</a></li><li><a href="/whois-lookup.html">WHOIS lookup</a></li><li><a href="/email-header-analyzer.html">Email header analyzer</a></li><li><a href="/exif-viewer.html">EXIF viewer</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/free-osint-tool.html">Free OSINT tools</a></li><li><a href="/deep-search.html">Deep Search</a></li><li><a href="/footprint">Footprint tools</a></li><li><a href="/features">All features</a></li><li><a href="/app.html">Android app</a></li><li><a href="/cli.html">Python CLI</a></li><li><a href="/desktop-app.html">Desktop app</a></li><li><a href="/pricing">Plans</a></li><li><a href="/developers.html">API</a></li></ul>
 </nav>
 <nav class="site-footer__group" aria-label="Explore">
   <p class="site-footer__heading">Explore</p>
@@ -247,6 +287,15 @@
   <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refund policy</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie settings</a></li></ul>
 </nav>
     </div>
+    <nav class="site-footer__langs" aria-label="Languages" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px;padding-top:18px;border-top:1px solid var(--border,#334239);font-size:.86rem;color:var(--text-dim)">
+      <span style="color:var(--text-mute);font-family:var(--mono,monospace);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase">Languages</span>
+      <a href="/de/" hreflang="de" style="color:inherit;text-decoration:none">Deutsch</a>
+      <a href="/fr/" hreflang="fr" style="color:inherit;text-decoration:none">Français</a>
+      <a href="/es/" hreflang="es" style="color:inherit;text-decoration:none">Español</a>
+      <a href="/nl/" hreflang="nl" style="color:inherit;text-decoration:none">Nederlands</a>
+      <a href="/ru/" hreflang="ru" style="color:inherit;text-decoration:none">Русский</a>
+      <a href="/ar/" hreflang="ar" dir="rtl" style="color:inherit;text-decoration:none">العربية</a>
+    </nav>
     <div class="site-footer__bottom">
       <span>© 2026 MyRecon. Built by Aryan Walia.</span>
       <span class="site-footer__note">Public sources. Careful review.</span>

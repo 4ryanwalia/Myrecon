@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <script src="/assets/js/recommendation-analytics.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+      send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vérificateur de lien gratuit en ligne (URL sûre) | MyRecon</title>
+  <meta name="description" content="Site pour vérifier un lien gratuitement sans l'ouvrir : analysez une URL (phishing, punycode, âge du domaine, DNS et liens spam) sans inscription.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/fr/verificateur-de-lien.html">
+  <link rel="alternate" hreflang="en" href="https://www.myrecon.xyz/link-checker.html">
+  <link rel="alternate" hreflang="de" href="https://www.myrecon.xyz/de/link-checker.html">
+  <link rel="alternate" hreflang="fr" href="https://www.myrecon.xyz/fr/verificateur-de-lien.html">
+  <link rel="alternate" hreflang="ru" href="https://www.myrecon.xyz/ru/proverka-ssylok.html">
+  <link rel="alternate" hreflang="nl" href="https://www.myrecon.xyz/nl/links-checken.html">
+  <link rel="alternate" hreflang="ar" href="https://www.myrecon.xyz/ar/link-checker.html">
+  <link rel="alternate" hreflang="es" href="https://www.myrecon.xyz/es/verificador-de-enlaces.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.myrecon.xyz/link-checker.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="Vérificateur de lien gratuit en ligne (URL sûre) | MyRecon">
+  <meta property="og:description" content="Site pour vérifier un lien gratuitement sans l'ouvrir : analysez une URL (phishing, punycode, âge du domaine, DNS et liens spam) sans inscription.">
+  <meta property="og:url" content="https://www.myrecon.xyz/fr/verificateur-de-lien.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Vérificateur de lien gratuit en ligne (URL sûre) | MyRecon">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vérificateur de lien gratuit en ligne (URL sûre) | MyRecon">
+  <meta name="twitter:description" content="Site pour vérifier un lien gratuitement sans l'ouvrir : analysez une URL (phishing, punycode, âge du domaine, DNS et liens spam) sans inscription.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="Vérificateur de lien gratuit en ligne (URL sûre) | MyRecon">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=0514eeee5a">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/discovery.css?v=8797d159bb">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+  <style>
+.lang-switcher{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 22px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:.88rem}
+.lang-switcher__label{font-weight:700;color:var(--text-dim);margin-inline-end:4px}
+.lang-switcher a{padding:4px 10px;border-radius:999px;border:1px solid var(--border);text-decoration:none;color:var(--text);transition:border-color .15s ease}
+.lang-switcher a:hover,.lang-switcher a[aria-current="page"]{border-color:var(--accent-2);background:var(--accent-2);color:var(--on-accent);font-weight:600}
+.i18n-tool-panel{margin:24px 0 28px;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.i18n-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:12px}
+.i18n-tab{padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);font-weight:600;cursor:pointer}
+.i18n-tab.is-active,.i18n-tab[aria-selected="true"]{background:var(--accent-2);border-color:var(--accent-2);color:var(--on-accent)}
+.i18n-form{display:grid;gap:12px}
+.i18n-form label{font-weight:600}
+.i18n-form-row{display:flex;gap:10px;flex-wrap:wrap}
+.i18n-form input[type="text"],.i18n-form input[type="url"],.i18n-form input[type="email"],.i18n-form textarea{flex:1 1 260px;min-width:0;width:100%;padding:12px 14px;border:1px solid var(--border-control,var(--border));border-radius:8px;background:var(--bg-soft,var(--surface-2));color:var(--text);font:inherit}
+.i18n-form textarea{min-height:130px;font-family:var(--mono);font-size:.88rem;resize:vertical}
+.i18n-form button[type="submit"]{padding:12px 18px;border:0;border-radius:8px;background:var(--accent-2);color:var(--on-accent);font-weight:700;cursor:pointer}
+.i18n-form button[type="submit"]:hover{background:var(--burgundy-hover,#850022)}
+.i18n-samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.i18n-sample-btn{padding:6px 11px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--text-dim);font-size:.84rem;cursor:pointer}
+.i18n-sample-btn:hover{border-color:var(--text);color:var(--text)}
+.i18n-opt{display:flex;gap:8px;align-items:flex-start;font-weight:400 !important;font-size:.92rem;line-height:1.5;color:var(--text-dim)}
+.i18n-opt input{margin-top:4px;flex:none}
+.i18n-status{min-height:1.4em;margin-top:10px;font-size:.92rem;color:var(--text-dim)}
+.i18n-status[data-state="error"]{color:var(--danger);font-weight:600}
+.i18n-verdict{margin:16px 0;padding:14px 16px;border-radius:10px;border:1px solid var(--border);border-inline-start:4px solid var(--border)}
+.i18n-verdict--ok{border-inline-start-color:var(--ok)}
+.i18n-verdict--warn{border-inline-start-color:var(--warn)}
+.i18n-verdict--danger{border-inline-start-color:var(--danger)}
+.i18n-verdict p{margin:6px 0 0;font-size:.9rem;color:var(--text-dim)}
+.i18n-card{margin:14px 0;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--bg-soft,var(--surface-2))}
+.i18n-card h3{margin:0 0 10px;font-size:1.02rem}
+.i18n-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;margin:0}
+.i18n-kv dt{font-size:.82rem;color:var(--text-dim);font-weight:600}
+.i18n-kv dd{margin:2px 0 0;font-size:.92rem;color:var(--text);overflow-wrap:anywhere}
+.i18n-signal-list{list-style:none;padding:0 !important;margin:0;display:grid;gap:8px}
+.i18n-sig{padding:9px 12px;border-radius:8px;border:1px solid var(--border);border-inline-start:3px solid var(--border);font-size:.92rem}
+.i18n-sig--ok{border-inline-start-color:var(--ok)}
+.i18n-sig--warn{border-inline-start-color:var(--warn)}
+.i18n-sig--danger{border-inline-start-color:var(--danger)}
+.i18n-sig--info{border-inline-start-color:var(--info)}
+.i18n-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.i18n-copy-note{font-size:.86rem;color:var(--text-dim)}
+.i18n-muted{color:var(--text-dim);font-size:.92rem}
+.i18n-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.82rem;font-weight:700;border:1px solid var(--border)}
+.i18n-badge--ok{border-color:var(--ok);color:var(--ok)}
+.i18n-badge--warn{border-color:var(--warn);color:var(--warn)}
+.i18n-badge--danger{border-color:var(--danger);color:var(--danger)}
+.i18n-next-links{margin:0;padding-inline-start:20px}
+.i18n-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0 28px}
+.i18n-hub-card{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.i18n-hub-card h3{margin:0;font-size:1.08rem}
+.i18n-hub-card p{margin:0;font-size:.92rem;color:var(--text-dim);flex:1}
+.i18n-hub-card a.i18n-card-cta{align-self:flex-start;margin-top:6px;padding:8px 14px;border-radius:8px;background:var(--accent-2);color:var(--on-accent);font-weight:600;font-size:.9rem;text-decoration:none}
+.i18n-hub-card a.i18n-card-cta:hover{background:var(--burgundy-hover,#850022)}
+[dir="rtl"] body{text-align:right}
+[dir="rtl"] .discovery-page ul,[dir="rtl"] .discovery-page ol{padding-left:0;padding-right:24px}
+[dir="rtl"] .discovery-table-wrap th,[dir="rtl"] .discovery-table-wrap td,[dir="rtl"] .discovery-table-wrap caption{text-align:right}
+[dir="rtl"] .nav-inner,[dir="rtl"] .site-footer__top,[dir="rtl"] .site-footer__bottom{direction:rtl}
+[dir="rtl"] .i18n-form input[type="url"],[dir="rtl"] .i18n-form input[type="email"],[dir="rtl"] .i18n-form textarea,[dir="rtl"] code{direction:ltr;unicode-bidi:embed;text-align:left}
+@media(max-width:540px){.i18n-form-row{display:grid}.i18n-form button[type="submit"]{width:100%}}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.myrecon.xyz/fr/verificateur-de-lien.html#page","url":"https://www.myrecon.xyz/fr/verificateur-de-lien.html","name":"Vérificateur de lien gratuit en ligne (URL sûre) | MyRecon","description":"Site pour vérifier un lien gratuitement sans l'ouvrir : analysez une URL (phishing, punycode, âge du domaine, DNS et liens spam) sans inscription.","inLanguage":"fr","dateModified":"2026-12-27","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@id":"https://www.myrecon.xyz/#organization"}},{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","alternateName":["My Recon","MyRecon OSINT"],"url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},{"@type":"WebApplication","@id":"https://www.myrecon.xyz/fr/verificateur-de-lien.html#app","name":"Vérificateur de lien MyRecon","url":"https://www.myrecon.xyz/fr/verificateur-de-lien.html","inLanguage":"fr","applicationCategory":"SecurityApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://www.myrecon.xyz/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Français","item":"https://www.myrecon.xyz/fr/"},{"@type":"ListItem","position":3,"name":"Vérificateur de lien","item":"https://www.myrecon.xyz/fr/verificateur-de-lien.html"}]},{"@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Comment vérifier un lien sans cliquer dessus ?","acceptedAnswer":{"@type":"Answer","text":"Copiez l'adresse du lien (clic droit ou appui long) sans l'ouvrir, puis collez-la dans le vérificateur de lien MyRecon. L'outil inspecte la structure de l'URL, l'âge du domaine et le DNS sans jamais charger la page suspecte."}},{"@type":"Question","name":"Ce vérificateur de lien est-il gratuit et sans inscription ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Vous pouvez vérifier autant d'URL unitaires et de lots de 25 liens que nécessaire gratuitement, sans créer de compte."}},{"@type":"Question","name":"Puis-je vérifier un lien raccourci comme bit.ly ou tinyurl ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le vérificateur identifie immédiatement les principaux raccourcisseurs d'URL et vous avertit que la destination finale est masquée. Évitez d'ouvrir un lien raccourci provenant d'un expéditeur inconnu."}},{"@type":"Question","name":"Un résultat vert garantit-il qu'un site ne contient aucun virus ?","acceptedAnswer":{"@type":"Answer","text":"Non. Un résultat vert indique l'absence de signaux structurels suspects dans l'URL et les données publiques RDAP/DNS, mais ne scanne pas le code HTML ou les fichiers téléchargés. Complétez toujours avec Google Safe Browsing ou VirusTotal en cas de doute."}},{"@type":"Question","name":"Que faire si le domaine a été créé il y a quelques jours seulement ?","acceptedAnswer":{"@type":"Answer","text":"Considérez le lien avec une grande prudence, surtout s'il prétend représenter une banque, un service public ou un transporteur. Ne saisissez jamais de mot de passe ni de numéro de carte bancaire sur un domaine nouvellement créé."}}]}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/fr/" aria-label="MyRecon Français"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale"><a href="/fr/">Accueil FR</a><a href="/fr/verificateur-de-lien.html">Vérificateur de lien</a><a href="/fr/recherche-pseudo.html">Recherche pseudo</a><a href="/#tool=email">Vérif e-mail</a><a href="/guides/">Guides</a><a href="/pricing">Tarifs</a><a href="/about.html">À propos</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Changer le thème"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Ouvrir le menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main" class="container prose discovery-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <a href="/fr/">Français</a> / <span aria-current="page">Vérificateur de lien</span></nav>
+    <nav class="lang-switcher" aria-label="Langue"><span class="lang-switcher__label">Langue:</span><a href="/link-checker.html" hreflang="en">English</a><a href="/de/link-checker.html" hreflang="de">Deutsch</a><a href="/fr/verificateur-de-lien.html" hreflang="fr" aria-current="page">Français</a><a href="/ru/proverka-ssylok.html" hreflang="ru">Русский</a><a href="/nl/links-checken.html" hreflang="nl">Nederlands</a><a href="/ar/link-checker.html" hreflang="ar">العربية</a><a href="/es/verificador-de-enlaces.html" hreflang="es">Español</a></nav>
+    <h1>Vérificateur de lien gratuit en ligne : vérifier si une URL est sûre sans l'ouvrir</h1>
+    <p class="sub">Collez un lien suspect ou jusqu'à 25 URL à la fois. Notre site pour vérifier un lien inspecte sans contact la syntaxe de l'adresse, l'usurpation de marque, le punycode, l'âge du domaine (RDAP) et les enregistrements DNS.</p>
+    <section class="i18n-tool-panel" data-i18n-link-checker data-locale="fr" aria-label="Vérificateur de lien interactif">
+    <div class="i18n-tabs" role="tablist" aria-label="Choisir le mode d'analyse">
+      <button type="button" class="i18n-tab is-active" role="tab" aria-selected="true" data-lc-tab="single">Vérifier une URL</button>
+      <button type="button" class="i18n-tab" role="tab" aria-selected="false" data-lc-tab="bulk">Analyse groupée (jusqu'à 25 liens)</button>
+    </div>
+    <div data-lc-panel="single">
+      <form class="i18n-form" data-lc-single-form novalidate>
+        <label for="i18n-url-input">Collez l'URL ou le lien à vérifier</label>
+        <div class="i18n-form-row">
+          <input id="i18n-url-input" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com ou collez un lien suspect" required>
+          <button type="submit">Vérifier ce lien</button>
+        </div>
+        <div class="i18n-samples">
+          <span class="i18n-muted">Tester un exemple :</span>
+          <button type="button" class="i18n-sample-btn" data-lc-sample="https://example.com">Domaine classique</button>
+          <button type="button" class="i18n-sample-btn" data-lc-sample="http://paypal.com.verify-login.top/account?redirect=https://example.org">Piège phishing</button>
+          <button type="button" class="i18n-sample-btn" data-lc-sample="https://bit.ly/3example?utm_source=email&amp;fbclid=test123">Lien raccourci + suivi</button>
+        </div>
+        <p class="discovery-note">Analyse sans contact : la page cible n'est jamais chargée dans votre navigateur. MyRecon inspecte la structure de l'URL, l'âge RDAP du domaine et les enregistrements DNS.</p>
+      </form>
+      <p class="i18n-status" data-lc-single-status role="status" aria-live="polite"></p>
+      <div data-lc-single-output hidden></div>
+    </div>
+    <div data-lc-panel="bulk" hidden>
+      <form class="i18n-form" data-lc-bulk-form novalidate>
+        <label for="i18n-bulk-input">Collez jusqu'à 25 liens (une URL par ligne, par exemple depuis vos e-mails ou Google Search Console)</label>
+        <textarea id="i18n-bulk-input" name="urls" spellcheck="false" placeholder="https://example.com&#10;https://bit.ly/example&#10;http://login.bank-alert.top/verify"></textarea>
+        <div class="i18n-samples">
+          <button type="submit">Analyser tous les liens</button>
+          <button type="button" class="i18n-sample-btn" data-lc-bulk-sample>Charger un lot d'exemple</button>
+        </div>
+        <p class="discovery-note">Pratique pour filtrer des liens entrants, des backlinks suspects ou une liste d'URL avant d'ouvrir quoi que ce soit.</p>
+      </form>
+      <p class="i18n-status" data-lc-bulk-status role="status" aria-live="polite"></p>
+      <div data-lc-bulk-output hidden></div>
+    </div>
+  </section>
+    <section id="comment-verifier-un-lien">
+  <h2 id="comment-verifier-un-lien-heading">Comment fonctionne notre vérificateur de lien sans contact ?</h2>
+  <p>Lorsque vous recevez un message inattendu contenant un lien (alerte de livraison Chronopost, renouvellement de carte Vitale Ameli, facture bancaire ou offre promotionnelle), cliquer pour voir suffit parfois à confirmer votre adresse à un spammeur ou à déclencher une page d'hameçonnage. Avec le vérificateur de lien MyRecon, votre navigateur n'établit aucune connexion vers le site suspect.</p>
+  <p>L'analyse combine deux niveaux complémentaires. D'abord, un contrôle syntaxique instantané exécuté localement dans votre navigateur examine le protocole (HTTP contre HTTPS ou schémas dangereux), la présence d'identifiants cachés avec le caractère @, l'utilisation d'une adresse IP brute, les caractères Punycode (xn--) utilisés dans les attaques homographes, les sous-domaines imitant une marque connue, les raccourcisseurs de lien (bit.ly, tinyurl.com, t.co) et les paramètres de redirection ouverte.</p>
+  <p>Ensuite, MyRecon interroge les registres publics RDAP et le système DNS pour la cible : bureau d'enregistrement, date de création et âge exact du domaine, date d'expiration, enregistrements A/AAAA, serveurs mail MX et présence des politiques SPF et DMARC. Un domaine enregistré depuis moins de 90 jours est automatiquement mis en évidence, car la majorité des campagnes de phishing reposent sur des domaines jetables très récents.</p>
+  </section>
+  <section id="indices-lien-dangereux">
+  <h2 id="indices-lien-dangereux-heading">Les principaux signes d'un lien frauduleux ou de phishing</h2>
+  <p>Pour faire une verif lien efficace par vous-même, lisez toujours le nom d'hôte de droite à gauche, juste avant le premier slash simple. C'est uniquement ce domaine racine qui identifie l'entité propriétaire du serveur.</p>
+  <div class="discovery-table-wrap" tabindex="0" role="region" aria-label="Signaux structurels vérifiés automatiquement par MyRecon">
+      <table>
+        <caption>Signaux structurels vérifiés automatiquement par MyRecon</caption>
+        <thead><tr><th scope="col">Signal détecté</th><th scope="col">Exemple typique</th><th scope="col">Pourquoi rester vigilant</th></tr></thead>
+        <tbody><tr><th scope="row">Marque dans un sous-domaine</th><td>ameli.fr.espace-remboursement.top</td><td>Le vrai domaine est espace-remboursement.top et non ameli.fr.</td></tr><tr><th scope="row">Homographe IDN / Punycode</th><td>xn--pple-43d.com</td><td>Des caractères cyrilliques ou grecs imitent visuellement un nom officiel.</td></tr><tr><th scope="row">Domaine très récent</th><td>Créé il y a 5 jours selon RDAP</td><td>Les sites d'arnaque sont souvent créés juste avant l'envoi massif de SMS.</td></tr><tr><th scope="row">Lien raccourci</th><td>bit.ly/3exemple</td><td>Masque l'adresse réelle de destination tant que vous ne l'avez pas dépliée.</td></tr><tr><th scope="row">Redirection ouverte</th><td>site.fr/go?redirect=https://...</td><td>Exploite un domaine de confiance pour renvoyer vers une page malveillante.</td></tr><tr><th scope="row">Extension à fort abus</th><td>verification-compte.zip ou .click</td><td>Certaines extensions bon marché sont surreprésentées dans le spam et le phishing.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="verif-lien-lot-spam">
+  <h2 id="verif-lien-lot-spam-heading">Vérifier plusieurs liens et détecter les liens spam sur un site</h2>
+  <p>Si vous gérez un site web, un blog ou une boîte de réception professionnelle, vous avez souvent besoin d'examiner plusieurs URL à la fois, par exemple des liens entrants exportés depuis Google Search Console ou des liens laissés dans des commentaires. L'onglet Analyse groupée permet de coller jusqu'à 25 liens d'un coup pour obtenir un tableau synthétique classé par niveau de risque et signaux relevés.</p>
+  <p>Le bouton de copie au format TSV facilite l'importation du rapport dans un tableur pour documenter un nettoyage de liens ou un signalement interne. De plus, en mode individuel, si une URL légitime comporte simplement des traceurs marketing (utm_source, fbclid, gclid), MyRecon génère une version propre prête à être copiée.</p>
+  </section>
+  <section id="limites-verificateur-fr">
+  <h2 id="limites-verificateur-fr-heading">Limites honnêtes et vérifications complémentaires</h2>
+  <p>Aucun site pour vérifier un lien ne peut promettre une détection de malware à 100 pour cent à partir de la seule adresse web. Un domaine ancien et bien configuré peut être piraté temporairement pour héberger un formulaire frauduleux. Un verdict sans alerte structurelle signifie uniquement qu'aucun motif suspect n'a été observé dans l'URL, le RDAP et le DNS.</p>
+  <p>C'est pourquoi chaque résultat inclut des liens directs vers nos outils complets <a href="/whois-lookup.html">WHOIS</a> et <a href="/dns-lookup.html">DNS</a> ainsi que vers des services de réputation tiers reconnus comme Google Safe Browsing et VirusTotal. Pour apprendre à analyser également l'expéditeur d'un message douteux, essayez notre <a href="/email-header-analyzer.html">analyseur d'en-têtes e-mail</a>.</p>
+  </section>
+    <section id="faq">
+    <h2 id="faq-heading">Questions fréquentes sur la vérification de lien</h2>
+    <div class="faq"><details><summary>Comment vérifier un lien sans cliquer dessus ?</summary><p>Copiez l'adresse du lien (clic droit ou appui long) sans l'ouvrir, puis collez-la dans le vérificateur de lien MyRecon. L'outil inspecte la structure de l'URL, l'âge du domaine et le DNS sans jamais charger la page suspecte.</p></details><details><summary>Ce vérificateur de lien est-il gratuit et sans inscription ?</summary><p>Oui. Vous pouvez vérifier autant d'URL unitaires et de lots de 25 liens que nécessaire gratuitement, sans créer de compte.</p></details><details><summary>Puis-je vérifier un lien raccourci comme bit.ly ou tinyurl ?</summary><p>Oui. Le vérificateur identifie immédiatement les principaux raccourcisseurs d'URL et vous avertit que la destination finale est masquée. Évitez d'ouvrir un lien raccourci provenant d'un expéditeur inconnu.</p></details><details><summary>Un résultat vert garantit-il qu'un site ne contient aucun virus ?</summary><p>Non. Un résultat vert indique l'absence de signaux structurels suspects dans l'URL et les données publiques RDAP/DNS, mais ne scanne pas le code HTML ou les fichiers téléchargés. Complétez toujours avec Google Safe Browsing ou VirusTotal en cas de doute.</p></details><details><summary>Que faire si le domaine a été créé il y a quelques jours seulement ?</summary><p>Considérez le lien avec une grande prudence, surtout s'il prétend représenter une banque, un service public ou un transporteur. Ne saisissez jamais de mot de passe ni de numéro de carte bancaire sur un domaine nouvellement créé.</p></details></div>
+  </section>
+    <section id="international-hubs">
+    <h2 id="international-hubs-heading">MyRecon dans d'autres langues</h2>
+    <p>Accédez aux portails internationaux et outils gratuits de MyRecon :</p>
+    <ul>
+      <li><a href="/" hreflang="en">English</a></li><li><a href="/de/" hreflang="de">Deutsch</a></li><li><a href="/fr/" hreflang="fr">Français</a></li><li><a href="/ru/" hreflang="ru">Русский</a></li><li><a href="/nl/" hreflang="nl">Nederlands</a></li><li><a href="/ar/" hreflang="ar">العربية</a></li><li><a href="/es/" hreflang="es">Español</a></li>
+    </ul>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__panel">
+      <div class="site-footer__top">
+        <div class="site-footer__identity">
+          <a class="site-footer__brand" href="/fr/" aria-label="MyRecon"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+          <p>Outils OSINT basés sur des sources publiques pour vos audits personnels et vérifications autorisées.</p>
+          <a class="site-footer__email" href="/contact.html">Contact</a>
+        </div>
+        <nav class="site-footer__group" aria-label="Outils en français">
+          <p class="site-footer__heading">Outils en français</p>
+          <ul><li><a href="/fr/">Portail MyRecon France</a></li><li><a href="/fr/verificateur-de-lien.html">Vérificateur de lien gratuit</a></li><li><a href="/fr/recherche-pseudo.html">Recherche pseudo OSINT</a></li><li><a href="/#tool=email">Vérification fuites e-mail</a></li></ul>
+        </nav>
+        <nav class="site-footer__group" aria-label="Autres outils">
+          <p class="site-footer__heading">Autres outils</p>
+          <ul><li><a href="/username-checker.html">Username checker</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/whois-lookup.html">WHOIS lookup</a></li><li><a href="/dns-lookup.html">DNS lookup</a></li><li><a href="/exif-viewer.html">EXIF viewer</a></li></ul>
+        </nav>
+        <nav class="site-footer__group" aria-label="Langues">
+          <p class="site-footer__heading">Langues</p>
+          <ul><li><a href="/">English</a></li><li><a href="/de/">Deutsch</a></li><li><a href="/fr/">Français</a></li><li><a href="/ru/">Русский</a></li><li><a href="/nl/">Nederlands</a></li><li><a href="/ar/">العربية</a></li><li><a href="/es/">Español</a></li></ul>
+        </nav>
+        <nav class="site-footer__group" aria-label="Informations">
+          <p class="site-footer__heading">Informations</p>
+          <ul><li><a href="/about.html">À propos de MyRecon</a></li><li><a href="/privacy.html">Confidentialité</a></li><li><a href="/terms.html">Conditions d'utilisation</a></li><li><a href="/pricing">Tarifs</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Paramètres cookies</a></li></ul>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 MyRecon. Conçu par Aryan Walia.</span>
+        <span class="site-footer__note">Sources publiques. Vérification rigoureuse.</span>
+        <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html">Contact</a></div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/env.js"></script>
+  <script src="/assets/js/config.js?v=78156bad7a"></script>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/i18n-link-checker.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

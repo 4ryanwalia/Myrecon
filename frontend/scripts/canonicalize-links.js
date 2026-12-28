@@ -2,9 +2,10 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
+const SITE = 'https://www.myrecon.xyz';
 function canonicalHref(href, redirects) {
   if (!href.startsWith('/') || href.startsWith('//')) return href;
-  const url = new URL(href, 'https://www.myrecon.xyz');
+  const url = new URL(href, SITE);
   const visited = new Set();
   while (redirects.has(url.pathname)) {
     if (visited.has(url.pathname)) throw new Error(`Redirect cycle: ${href}`);
@@ -15,7 +16,14 @@ function canonicalHref(href, redirects) {
 }
 function canonicalizeLinks(root = ROOT) {
   const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json')));
-  const redirects = new Map(config.redirects.filter(r => !r.source.includes(':') && !r.has && !r.missing && r.destination.startsWith('/')).map(r => [r.source, r.destination]));
+  const redirects = new Map();
+  for (const r of config.redirects || []) {
+    if (r.source.includes(':') || r.has || r.missing) continue;
+    try {
+      const dest = new URL(r.destination, SITE);
+      if (dest.origin === SITE) redirects.set(r.source, dest.pathname);
+    } catch { /* Ignore invalid redirect targets. */ }
+  }
   let count = 0;
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

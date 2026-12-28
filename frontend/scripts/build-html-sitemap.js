@@ -133,11 +133,19 @@ function main() {
       description: 'Short captioned video walkthroughs covering public username checks, profile verification, and digital footprint cleanup.',
       pages: [],
     },
+    international: {
+      name: 'International OSINT Hubs & Localized Tools',
+      jump: 'Languages',
+      description: 'Native localized OSINT hubs, link safety checkers, and username or email lookup tools in German, French, Spanish, Dutch, Russian, and Arabic.',
+      pages: [],
+    },
   };
 
   for (const page of allPages) {
     const u = page.url;
-    if (u.startsWith('/breaches/case-files/')) {
+    if (/^\/(?:de|fr|ru|nl|ar|es)\//.test(u)) {
+      categories.international.pages.push(page);
+    } else if (u.startsWith('/breaches/case-files/')) {
       categories.caseFiles.pages.push(page);
     } else if (u.startsWith('/breaches/')) {
       categories.breaches.pages.push(page);

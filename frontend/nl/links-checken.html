@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="light">
+<head>
+  <script src="/assets/js/recommendation-analytics.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+      send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links checken &amp; inkomende links controleren | MyRecon</title>
+  <meta name="description" content="Links checken zonder ze te openen: controleer elke URL gratis op phishing, homografen, domeinleeftijd, DNS en inkomende spamlinks zonder account.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/nl/links-checken.html">
+  <link rel="alternate" hreflang="en" href="https://www.myrecon.xyz/link-checker.html">
+  <link rel="alternate" hreflang="de" href="https://www.myrecon.xyz/de/link-checker.html">
+  <link rel="alternate" hreflang="fr" href="https://www.myrecon.xyz/fr/verificateur-de-lien.html">
+  <link rel="alternate" hreflang="ru" href="https://www.myrecon.xyz/ru/proverka-ssylok.html">
+  <link rel="alternate" hreflang="nl" href="https://www.myrecon.xyz/nl/links-checken.html">
+  <link rel="alternate" hreflang="ar" href="https://www.myrecon.xyz/ar/link-checker.html">
+  <link rel="alternate" hreflang="es" href="https://www.myrecon.xyz/es/verificador-de-enlaces.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.myrecon.xyz/link-checker.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="Links checken &amp; inkomende links controleren | MyRecon">
+  <meta property="og:description" content="Links checken zonder ze te openen: controleer elke URL gratis op phishing, homografen, domeinleeftijd, DNS en inkomende spamlinks zonder account.">
+  <meta property="og:url" content="https://www.myrecon.xyz/nl/links-checken.html">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Links checken &amp; inkomende links controleren | MyRecon">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Links checken &amp; inkomende links controleren | MyRecon">
+  <meta name="twitter:description" content="Links checken zonder ze te openen: controleer elke URL gratis op phishing, homografen, domeinleeftijd, DNS en inkomende spamlinks zonder account.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="Links checken &amp; inkomende links controleren | MyRecon">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=0514eeee5a">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/discovery.css?v=8797d159bb">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+  <style>
+.lang-switcher{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 22px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:.88rem}
+.lang-switcher__label{font-weight:700;color:var(--text-dim);margin-inline-end:4px}
+.lang-switcher a{padding:4px 10px;border-radius:999px;border:1px solid var(--border);text-decoration:none;color:var(--text);transition:border-color .15s ease}
+.lang-switcher a:hover,.lang-switcher a[aria-current="page"]{border-color:var(--accent-2);background:var(--accent-2);color:var(--on-accent);font-weight:600}
+.i18n-tool-panel{margin:24px 0 28px;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.i18n-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:12px}
+.i18n-tab{padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);font-weight:600;cursor:pointer}
+.i18n-tab.is-active,.i18n-tab[aria-selected="true"]{background:var(--accent-2);border-color:var(--accent-2);color:var(--on-accent)}
+.i18n-form{display:grid;gap:12px}
+.i18n-form label{font-weight:600}
+.i18n-form-row{display:flex;gap:10px;flex-wrap:wrap}
+.i18n-form input[type="text"],.i18n-form input[type="url"],.i18n-form input[type="email"],.i18n-form textarea{flex:1 1 260px;min-width:0;width:100%;padding:12px 14px;border:1px solid var(--border-control,var(--border));border-radius:8px;background:var(--bg-soft,var(--surface-2));color:var(--text);font:inherit}
+.i18n-form textarea{min-height:130px;font-family:var(--mono);font-size:.88rem;resize:vertical}
+.i18n-form button[type="submit"]{padding:12px 18px;border:0;border-radius:8px;background:var(--accent-2);color:var(--on-accent);font-weight:700;cursor:pointer}
+.i18n-form button[type="submit"]:hover{background:var(--burgundy-hover,#850022)}
+.i18n-samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.i18n-sample-btn{padding:6px 11px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--text-dim);font-size:.84rem;cursor:pointer}
+.i18n-sample-btn:hover{border-color:var(--text);color:var(--text)}
+.i18n-opt{display:flex;gap:8px;align-items:flex-start;font-weight:400 !important;font-size:.92rem;line-height:1.5;color:var(--text-dim)}
+.i18n-opt input{margin-top:4px;flex:none}
+.i18n-status{min-height:1.4em;margin-top:10px;font-size:.92rem;color:var(--text-dim)}
+.i18n-status[data-state="error"]{color:var(--danger);font-weight:600}
+.i18n-verdict{margin:16px 0;padding:14px 16px;border-radius:10px;border:1px solid var(--border);border-inline-start:4px solid var(--border)}
+.i18n-verdict--ok{border-inline-start-color:var(--ok)}
+.i18n-verdict--warn{border-inline-start-color:var(--warn)}
+.i18n-verdict--danger{border-inline-start-color:var(--danger)}
+.i18n-verdict p{margin:6px 0 0;font-size:.9rem;color:var(--text-dim)}
+.i18n-card{margin:14px 0;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--bg-soft,var(--surface-2))}
+.i18n-card h3{margin:0 0 10px;font-size:1.02rem}
+.i18n-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;margin:0}
+.i18n-kv dt{font-size:.82rem;color:var(--text-dim);font-weight:600}
+.i18n-kv dd{margin:2px 0 0;font-size:.92rem;color:var(--text);overflow-wrap:anywhere}
+.i18n-signal-list{list-style:none;padding:0 !important;margin:0;display:grid;gap:8px}
+.i18n-sig{padding:9px 12px;border-radius:8px;border:1px solid var(--border);border-inline-start:3px solid var(--border);font-size:.92rem}
+.i18n-sig--ok{border-inline-start-color:var(--ok)}
+.i18n-sig--warn{border-inline-start-color:var(--warn)}
+.i18n-sig--danger{border-inline-start-color:var(--danger)}
+.i18n-sig--info{border-inline-start-color:var(--info)}
+.i18n-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.i18n-copy-note{font-size:.86rem;color:var(--text-dim)}
+.i18n-muted{color:var(--text-dim);font-size:.92rem}
+.i18n-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.82rem;font-weight:700;border:1px solid var(--border)}
+.i18n-badge--ok{border-color:var(--ok);color:var(--ok)}
+.i18n-badge--warn{border-color:var(--warn);color:var(--warn)}
+.i18n-badge--danger{border-color:var(--danger);color:var(--danger)}
+.i18n-next-links{margin:0;padding-inline-start:20px}
+.i18n-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0 28px}
+.i18n-hub-card{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.i18n-hub-card h3{margin:0;font-size:1.08rem}
+.i18n-hub-card p{margin:0;font-size:.92rem;color:var(--text-dim);flex:1}
+.i18n-hub-card a.i18n-card-cta{align-self:flex-start;margin-top:6px;padding:8px 14px;border-radius:8px;background:var(--accent-2);color:var(--on-accent);font-weight:600;font-size:.9rem;text-decoration:none}
+.i18n-hub-card a.i18n-card-cta:hover{background:var(--burgundy-hover,#850022)}
+[dir="rtl"] body{text-align:right}
+[dir="rtl"] .discovery-page ul,[dir="rtl"] .discovery-page ol{padding-left:0;padding-right:24px}
+[dir="rtl"] .discovery-table-wrap th,[dir="rtl"] .discovery-table-wrap td,[dir="rtl"] .discovery-table-wrap caption{text-align:right}
+[dir="rtl"] .nav-inner,[dir="rtl"] .site-footer__top,[dir="rtl"] .site-footer__bottom{direction:rtl}
+[dir="rtl"] .i18n-form input[type="url"],[dir="rtl"] .i18n-form input[type="email"],[dir="rtl"] .i18n-form textarea,[dir="rtl"] code{direction:ltr;unicode-bidi:embed;text-align:left}
+@media(max-width:540px){.i18n-form-row{display:grid}.i18n-form button[type="submit"]{width:100%}}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.myrecon.xyz/nl/links-checken.html#page","url":"https://www.myrecon.xyz/nl/links-checken.html","name":"Links checken & inkomende links controleren | MyRecon","description":"Links checken zonder ze te openen: controleer elke URL gratis op phishing, homografen, domeinleeftijd, DNS en inkomende spamlinks zonder account.","inLanguage":"nl","dateModified":"2026-12-27","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@id":"https://www.myrecon.xyz/#organization"}},{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","alternateName":["My Recon","MyRecon OSINT"],"url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},{"@type":"WebApplication","@id":"https://www.myrecon.xyz/nl/links-checken.html#app","name":"MyRecon Links Checken Tool","url":"https://www.myrecon.xyz/nl/links-checken.html","inLanguage":"nl","applicationCategory":"SecurityApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://www.myrecon.xyz/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"Nederlands","item":"https://www.myrecon.xyz/nl/"},{"@type":"ListItem","position":3,"name":"Links checken","item":"https://www.myrecon.xyz/nl/links-checken.html"}]},{"@type":"FAQPage","inLanguage":"nl","mainEntity":[{"@type":"Question","name":"Opent MyRecon de verdachte website wanneer ik een link check?","acceptedAnswer":{"@type":"Answer","text":"Nee. De controle is volledig contactloos. Alleen de tekst van de URL en openbare RDAP- en DNS-records worden onderzocht; de doelpagina wordt nooit geladen."}},{"@type":"Question","name":"Hoe kan ik inkomende links naar mijn eigen site controleren?","acceptedAnswer":{"@type":"Answer","text":"Exporteer je verwijzende URL's uit Google Search Console en plak er tot 25 tegelijk in het tabblad Bulk. Je krijgt direct een overzicht van risiconiveau en opvallende structuursignalen."}},{"@type":"Question","name":"Werkt de linkchecker ook met verkorte links zoals bit.ly?","acceptedAnswer":{"@type":"Answer","text":"Ja. Bekende linkverkorters worden direct herkend en gemarkeerd zodat je weet dat de eindbestemming verborgen is. Klik nooit zomaar op een onverwachte korte link."}},{"@type":"Question","name":"Betekent een groene uitslag dat een website gegarandeerd veilig is?","acceptedAnswer":{"@type":"Answer","text":"Nee. Het betekent alleen dat er geen duidelijke structurele waarschuwingen zijn gevonden in de URL, RDAP-leeftijd en DNS. Gebruik voor een inhoudelijke reputatiecheck ook Google Safe Browsing of VirusTotal."}},{"@type":"Question","name":"Is links checken op MyRecon gratis en zonder registratie?","acceptedAnswer":{"@type":"Answer","text":"Ja. Zowel het checken van losse URL's als de bulkcontrole tot 25 links is volledig gratis en zonder account te gebruiken."}}]}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ga naar hoofdinhoud</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/nl/" aria-label="MyRecon Nederlands"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Hoofdnavigatie"><a href="/nl/">Overzicht</a><a href="/nl/links-checken.html">Links checken</a><a href="/username-checker.html">Gebruikersnaam</a><a href="/#tool=email">E-mailcheck</a><a href="/guides/">Gidsen</a><a href="/pricing">Tarieven</a><a href="/about.html">Over ons</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Thema wisselen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Menu openen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main" class="container prose discovery-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <a href="/nl/">Nederlands</a> / <span aria-current="page">Links checken</span></nav>
+    <nav class="lang-switcher" aria-label="Taal"><span class="lang-switcher__label">Taal:</span><a href="/link-checker.html" hreflang="en">English</a><a href="/de/link-checker.html" hreflang="de">Deutsch</a><a href="/fr/verificateur-de-lien.html" hreflang="fr">Français</a><a href="/ru/proverka-ssylok.html" hreflang="ru">Русский</a><a href="/nl/links-checken.html" hreflang="nl" aria-current="page">Nederlands</a><a href="/ar/link-checker.html" hreflang="ar">العربية</a><a href="/es/verificador-de-enlaces.html" hreflang="es">Español</a></nav>
+    <h1>Links checken en inkomende links gratis controleren zonder te klikken</h1>
+    <p class="sub">Plak één verdachte URL of tot 25 inkomende links tegelijk. MyRecon analyseert zonder contact de URL-structuur, punycode, merknamen in subdomeinen, domeinleeftijd (RDAP) en DNS-records.</p>
+    <section class="i18n-tool-panel" data-i18n-link-checker data-locale="nl" aria-label="Interactieve linkchecker">
+    <div class="i18n-tabs" role="tablist" aria-label="Kies controlemodus">
+      <button type="button" class="i18n-tab is-active" role="tab" aria-selected="true" data-lc-tab="single">Enkele URL checken</button>
+      <button type="button" class="i18n-tab" role="tab" aria-selected="false" data-lc-tab="bulk">Bulk &amp; inkomende links (tot 25)</button>
+    </div>
+    <div data-lc-panel="single">
+      <form class="i18n-form" data-lc-single-form novalidate>
+        <label for="i18n-url-input">Plak een verdachte URL of domeinnaam</label>
+        <div class="i18n-form-row">
+          <input id="i18n-url-input" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com of plak een verdachte link" required>
+          <button type="submit">Link nu checken</button>
+        </div>
+        <div class="i18n-samples">
+          <span class="i18n-muted">Probeer een voorbeeld:</span>
+          <button type="button" class="i18n-sample-btn" data-lc-sample="https://example.com">Standaarddomein</button>
+          <button type="button" class="i18n-sample-btn" data-lc-sample="http://paypal.com.verify-login.top/account?redirect=https://example.org">Phishingpatroon</button>
+          <button type="button" class="i18n-sample-btn" data-lc-sample="https://bit.ly/3example?utm_source=email&amp;fbclid=test123">Verkorte link + tracking</button>
+        </div>
+        <p class="discovery-note">Contactloze controle: de doelpagina wordt nooit geladen in je browser. MyRecon controleert URL-structuur, openbare RDAP-domeinleeftijd en DNS-records.</p>
+      </form>
+      <p class="i18n-status" data-lc-single-status role="status" aria-live="polite"></p>
+      <div data-lc-single-output hidden></div>
+    </div>
+    <div data-lc-panel="bulk" hidden>
+      <form class="i18n-form" data-lc-bulk-form novalidate>
+        <label for="i18n-bulk-input">Plak tot 25 links (één URL per regel, bijv. geëxporteerde inkomende links uit Google Search Console)</label>
+        <textarea id="i18n-bulk-input" name="urls" spellcheck="false" placeholder="https://example.com&#10;https://bit.ly/example&#10;http://login.bank-alert.top/verify"></textarea>
+        <div class="i18n-samples">
+          <button type="submit">Alle links checken</button>
+          <button type="button" class="i18n-sample-btn" data-lc-bulk-sample>Voorbeeldlijst laden</button>
+        </div>
+        <p class="discovery-note">Ideaal om inkomende links, backlinks en uitgaande website-URL's snel te screenen op spamextensies, punycode en omleidingen.</p>
+      </form>
+      <p class="i18n-status" data-lc-bulk-status role="status" aria-live="polite"></p>
+      <div data-lc-bulk-output hidden></div>
+    </div>
+  </section>
+    <section id="hoe-links-checken-werkt">
+  <h2 id="hoe-links-checken-werkt-heading">Hoe werkt contactloos links checken op MyRecon?</h2>
+  <p>Ontvang je een onverwachte link via WhatsApp, sms of e-mail over een pakketje van PostNL, een aanmaning of een bankupdate van ING of Rabobank? Klik er niet direct op om te kijken waar het heen gaat. Alleen al het openen van de pagina kan bevestigen dat jouw nummer actief is of een overtuigende nep-inlogpagina laden. Met MyRecon controleer je elke link volledig contactloos: je browser maakt geen enkele verbinding met het verdachte webadres.</p>
+  <p>De controle verloopt in twee directe stappen. Eerst onderzoekt de lokale browseranalyse de volledige opbouw van de URL: protocol (HTTP versus HTTPS of gevaarlijke schema's), verborgen gebruikersnamen met het @-teken, directe IP-adressen, Punycode-tekens (xn--) en gemengde alfabetten, bekende merknamen buiten hun officiële hoofddomein, linkverkorters zoals bit.ly en open doorverwijsparameters.</p>
+  <p>Tegelijkertijd haalt MyRecon live openbare infrastructuurgegevens op via RDAP en DNS: registrar, aanmaakdatum, exacte domeinleeftijd, vervaldatum, A/AAAA-records, MX-mailservers en de aanwezigheid van SPF- en DMARC-records. Domeinen die jonger zijn dan 90 dagen krijgen direct een duidelijke risicowaarschuwing, omdat phishingsites vaak vlak voor een campagne worden geregistreerd.</p>
+  </section>
+  <section id="inkomende-links-checken-gsc">
+  <h2 id="inkomende-links-checken-gsc-heading">Inkomende links checken: zo screen je backlinks op spam</h2>
+  <p>Veel website-eigenaren zoeken naar een snelle manier om inkomende links te checken op spamnetwerken of verdachte verwijzende domeinen. Omdat een publieke tool zonder toegang tot jouw server geen volledige crawl van het hele internet vervangt, werkt de combinatie met Google Search Console in de praktijk het nauwkeurigst:</p>
+  <ol><li>Open Google Search Console, ga naar het rapport Links en exporteer je lijst met belangrijkste verwijzende sites of recente inkomende links.</li><li>Kopieer tot 25 verdachte of onbekende URL's en plak ze hierboven in het tabblad <strong>Bulk &amp; inkomende links</strong>.</li><li>Klik op <strong>Alle links checken</strong> om direct per URL te zien welke domeinen gebruikmaken van veel misbruikte extensies, onversleuteld HTTP, punycode, linkverkorters of open doorverwijzingen.</li><li>Kopieer de resultatentabel als TSV voor je eigen administratie en controleer twijfelgevallen verder via onze <a href="/whois-lookup.html">WHOIS-lookup</a> en <a href="/dns-lookup.html">DNS-checker</a>.</li></ol>
+  </section>
+  <section id="phishing-signalen-herkennen-nl">
+  <h2 id="phishing-signalen-herkennen-nl-heading">Belangrijke signalen van phishing- en spamlinks</h2>
+  <p>Leer jezelf aan om iedere webadres-host van rechts naar links te lezen, net vóór de eerste enkele schuine streep. Alleen dat geregistreerde hoofddomein bepaalt bij welke organisatie je echt uitkomt.</p>
+  <div class="discovery-table-wrap" tabindex="0" role="region" aria-label="Overzicht van structuursignalen die MyRecon direct controleert">
+      <table>
+        <caption>Overzicht van structuursignalen die MyRecon direct controleert</caption>
+        <thead><tr><th scope="col">Signaal</th><th scope="col">Voorbeeld</th><th scope="col">Betekenis voor je veiligheid</th></tr></thead>
+        <tbody><tr><th scope="row">Merknaam in subdomein</th><td>postnl.nl.pakket-status.top</td><td>Het echte domein is pakket-status.top, niet postnl.nl.</td></tr><tr><th scope="row">Punycode / IDN-homograaf</th><td>xn--pple-43d.com</td><td>Vreemde tekens bootsen visueel een betrouwbare merknaam na.</td></tr><tr><th scope="row">Jong domein (&lt; 90 dagen)</th><td>Geregistreerd 6 dagen geleden</td><td>Vers geregistreerde domeinen komen disproportioneel vaak voor bij fraude.</td></tr><tr><th scope="row">Linkverkorter</th><td>bit.ly/3voorbeeld</td><td>Verbergt de werkelijke bestemming totdat je klikt.</td></tr><tr><th scope="row">Doorverwijsparameter</th><td>site.nl/out?redirect=https://...</td><td>Stuurt bezoekers via een bekend domein door naar een externe pagina.</td></tr><tr><th scope="row">Trackingparameters</th><td>?utm_source=mail&amp;fbclid=...</td><td>Geen directe dreiging; met één klik kopieer je een opgeschoonde URL.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="grenzen-van-linkcontrole-nl">
+  <h2 id="grenzen-van-linkcontrole-nl-heading">Eerlijke reikwijdte en vervolgstappen</h2>
+  <p>Geen enkele gratis linkchecker kan 100 procent garanderen dat een vreemde website vrij is van malware, omdat ook een legitiem, oud domein tijdelijk gehackt kan zijn. Een melding zonder rode vlaggen betekent dat de URL-structuur, de RDAP-registratie en de DNS-records geen voor de hand liggende verdachte kenmerken tonen.</p>
+  <p>Combineer dit hulpmiddel bij gevoelige inlog- of betaalverzoeken altijd met gezond wantrouwen: open je bank of DigiD nooit via een ontvangen link, maar typ zelf het officiële adres in. Onder elk rapport vind je directe knoppen naar <a href="/whois-lookup.html">WHOIS</a>, <a href="/dns-lookup.html">DNS</a>, Google Safe Browsing en VirusTotal.</p>
+  </section>
+    <section id="faq">
+    <h2 id="faq-heading">Veelgestelde vragen over links checken</h2>
+    <div class="faq"><details><summary>Opent MyRecon de verdachte website wanneer ik een link check?</summary><p>Nee. De controle is volledig contactloos. Alleen de tekst van de URL en openbare RDAP- en DNS-records worden onderzocht; de doelpagina wordt nooit geladen.</p></details><details><summary>Hoe kan ik inkomende links naar mijn eigen site controleren?</summary><p>Exporteer je verwijzende URL's uit Google Search Console en plak er tot 25 tegelijk in het tabblad Bulk. Je krijgt direct een overzicht van risiconiveau en opvallende structuursignalen.</p></details><details><summary>Werkt de linkchecker ook met verkorte links zoals bit.ly?</summary><p>Ja. Bekende linkverkorters worden direct herkend en gemarkeerd zodat je weet dat de eindbestemming verborgen is. Klik nooit zomaar op een onverwachte korte link.</p></details><details><summary>Betekent een groene uitslag dat een website gegarandeerd veilig is?</summary><p>Nee. Het betekent alleen dat er geen duidelijke structurele waarschuwingen zijn gevonden in de URL, RDAP-leeftijd en DNS. Gebruik voor een inhoudelijke reputatiecheck ook Google Safe Browsing of VirusTotal.</p></details><details><summary>Is links checken op MyRecon gratis en zonder registratie?</summary><p>Ja. Zowel het checken van losse URL's als de bulkcontrole tot 25 links is volledig gratis en zonder account te gebruiken.</p></details></div>
+  </section>
+    <section id="international-hubs">
+    <h2 id="international-hubs-heading">MyRecon in andere talen</h2>
+    <p>Bekijk alle internationale hubs en gratis OSINT-tools van MyRecon:</p>
+    <ul>
+      <li><a href="/" hreflang="en">English</a></li><li><a href="/de/" hreflang="de">Deutsch</a></li><li><a href="/fr/" hreflang="fr">Français</a></li><li><a href="/ru/" hreflang="ru">Русский</a></li><li><a href="/nl/" hreflang="nl">Nederlands</a></li><li><a href="/ar/" hreflang="ar">العربية</a></li><li><a href="/es/" hreflang="es">Español</a></li>
+    </ul>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__panel">
+      <div class="site-footer__top">
+        <div class="site-footer__identity">
+          <a class="site-footer__brand" href="/nl/" aria-label="MyRecon"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+          <p>Gratis OSINT-tools op basis van openbare bronnen voor zelfaudits en geautoriseerd onderzoek.</p>
+          <a class="site-footer__email" href="/contact.html">Contact</a>
+        </div>
+        <nav class="site-footer__group" aria-label="Tools (Nederlands)">
+          <p class="site-footer__heading">Tools (Nederlands)</p>
+          <ul><li><a href="/nl/">MyRecon Nederlands overzicht</a></li><li><a href="/nl/links-checken.html">Links checken &amp; inkomende links</a></li><li><a href="/username-checker.html">Gebruikersnaam zoeken</a></li><li><a href="/reverse-email-lookup.html">E-mail datalekken checken</a></li></ul>
+        </nav>
+        <nav class="site-footer__group" aria-label="Overige tools">
+          <p class="site-footer__heading">Overige tools</p>
+          <ul><li><a href="/username-checker.html">Username checker</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/whois-lookup.html">WHOIS lookup</a></li><li><a href="/dns-lookup.html">DNS lookup</a></li><li><a href="/exif-viewer.html">EXIF viewer</a></li></ul>
+        </nav>
+        <nav class="site-footer__group" aria-label="Talen">
+          <p class="site-footer__heading">Talen</p>
+          <ul><li><a href="/">English</a></li><li><a href="/de/">Deutsch</a></li><li><a href="/fr/">Français</a></li><li><a href="/ru/">Русский</a></li><li><a href="/nl/">Nederlands</a></li><li><a href="/ar/">العربية</a></li><li><a href="/es/">Español</a></li></ul>
+        </nav>
+        <nav class="site-footer__group" aria-label="Informatie">
+          <p class="site-footer__heading">Informatie</p>
+          <ul><li><a href="/about.html">Over MyRecon</a></li><li><a href="/privacy.html">Privacybeleid</a></li><li><a href="/terms.html">Gebruiksvoorwaarden</a></li><li><a href="/pricing">Tarieven</a></li><li><a href="/cookies.html#manage" data-cookie-settings>Cookie-instellingen</a></li></ul>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 MyRecon. Gebouwd door Aryan Walia.</span>
+        <span class="site-footer__note">Openbare bronnen. Zorgvuldige controle.</span>
+        <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html">Contact</a></div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/env.js"></script>
+  <script src="/assets/js/config.js?v=78156bad7a"></script>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/i18n-link-checker.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

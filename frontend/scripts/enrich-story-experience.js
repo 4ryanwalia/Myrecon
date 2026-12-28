@@ -84,7 +84,7 @@ function archive(html){
   html=html.replace(/<a class="bx-card" href="\/breaches\/([^"/]+)\.html">/g,(all,slug)=>{const b=rows.find(b=>b.slug===slug);return b?`<a class="bx-card" href="/breaches/${slug}.html" data-archive-card data-search="${esc(b.title+' '+b.domain)}" data-year="${b.breach_date.slice(0,4)}" data-industry="${esc(b.industry)}" data-incident="${esc(b.incident)}" data-exposed="${esc(JSON.stringify(b.data_classes))}">`:all;});
   html=html.replace('</body>','<script src="/assets/js/archive-filters.js" defer></script></body>');return html;
 }
-function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){if(entry.name.startsWith('.')||['assets','content','data','scripts','tests','node_modules','worker-console'].includes(entry.name))continue;const file=path.join(dir,entry.name);if(entry.isDirectory()){walk(file);continue;}if(!file.endsWith('.html'))continue;let html=fs.readFileSync(file,'utf8');const route=path.relative(root,file).replace(/\\/g,'/');const before=html;
+function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){if(entry.name.startsWith('.')||['assets','content','data','scripts','tests','node_modules','worker-console','de','fr','ru','nl','ar','es'].includes(entry.name))continue;const file=path.join(dir,entry.name);if(entry.isDirectory()){walk(file);continue;}if(!file.endsWith('.html'))continue;let html=fs.readFileSync(file,'utf8');const route=path.relative(root,file).replace(/\\/g,'/');const before=html;
   html=html.replace(/<figure class="story-photo">[\s\S]*?<\/figure>/g,()=>figure(route));
   if(route.startsWith('breaches/'))html=timeline(html,route);
   if(html.includes('cf-article')) {

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <script src="/assets/js/recommendation-analytics.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L8YYC6NKF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var analyticsPage = new URL(window.location.href);
+    var analyticsReferrer = document.referrer ? new URL(document.referrer).origin : '';
+    gtag('config', 'G-3L8YYC6NKF', {
+      page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })({"utm_source":["android_app","chatgpt.com","chatgpt","gemini","claude","perplexity","github","alternativeto","producthunt","indiehackers","youtube","linkedin","reddit","x"],"utm_medium":["app","referral","social","organic","directory","video"],"utm_campaign":["breach_story","myosint_launch","research","privacy_checklist"]}),
+      page_referrer: analyticsReferrer,
+      send_page_view: !(
+        analyticsPage.searchParams.get('mr_benchmark') === '1' ||
+        (() => {
+          try {
+            return Number(sessionStorage.getItem('mr_benchmark_until')) > Date.now();
+          } catch {
+            return false;
+          }
+        })()
+      )
+    });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyRecon: أدوات OSINT وفحص الإيميل والروابط مجاناً</title>
+  <meta name="description" content="أدوات OSINT مجانية من MyRecon بالعربية: فحص الروابط والتأكد من أمانها، معرفة الحسابات المرتبطة بالإيميل، والبحث عن أسماء المستخدمين بدون تسجيل.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="canonical" href="https://www.myrecon.xyz/ar/">
+  <link rel="alternate" hreflang="en" href="https://www.myrecon.xyz/">
+  <link rel="alternate" hreflang="de" href="https://www.myrecon.xyz/de/">
+  <link rel="alternate" hreflang="fr" href="https://www.myrecon.xyz/fr/">
+  <link rel="alternate" hreflang="ru" href="https://www.myrecon.xyz/ru/">
+  <link rel="alternate" hreflang="nl" href="https://www.myrecon.xyz/nl/">
+  <link rel="alternate" hreflang="ar" href="https://www.myrecon.xyz/ar/">
+  <link rel="alternate" hreflang="es" href="https://www.myrecon.xyz/es/">
+  <link rel="alternate" hreflang="x-default" href="https://www.myrecon.xyz/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyRecon">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="MyRecon: أدوات OSINT وفحص الإيميل والروابط مجاناً">
+  <meta property="og:description" content="أدوات OSINT مجانية من MyRecon بالعربية: فحص الروابط والتأكد من أمانها، معرفة الحسابات المرتبطة بالإيميل، والبحث عن أسماء المستخدمين بدون تسجيل.">
+  <meta property="og:url" content="https://www.myrecon.xyz/ar/">
+  <meta property="og:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MyRecon: أدوات OSINT وفحص الإيميل والروابط مجاناً">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MyRecon: أدوات OSINT وفحص الإيميل والروابط مجاناً">
+  <meta name="twitter:description" content="أدوات OSINT مجانية من MyRecon بالعربية: فحص الروابط والتأكد من أمانها، معرفة الحسابات المرتبطة بالإيميل، والبحث عن أسماء المستخدمين بدون تسجيل.">
+  <meta name="twitter:image" content="https://www.myrecon.xyz/assets/img/og-image-2026-12.png">
+  <meta name="twitter:image:alt" content="MyRecon: أدوات OSINT وفحص الإيميل والروابط مجاناً">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.svg?v=ca5a312ec9">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>*{box-sizing:border-box;margin:0;padding:0}</style>
+  <link rel="preload" href="/assets/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=0514eeee5a">
+  <link rel="stylesheet" href="/assets/css/fx.css?v=88a694edd5">
+  <link rel="stylesheet" href="/assets/css/discovery.css?v=8797d159bb">
+  <link rel="stylesheet" href="/assets/css/site-footer.css?v=f0659f90de">
+  <style>
+.lang-switcher{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 22px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:.88rem}
+.lang-switcher__label{font-weight:700;color:var(--text-dim);margin-inline-end:4px}
+.lang-switcher a{padding:4px 10px;border-radius:999px;border:1px solid var(--border);text-decoration:none;color:var(--text);transition:border-color .15s ease}
+.lang-switcher a:hover,.lang-switcher a[aria-current="page"]{border-color:var(--accent-2);background:var(--accent-2);color:var(--on-accent);font-weight:600}
+.i18n-tool-panel{margin:24px 0 28px;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.i18n-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:12px}
+.i18n-tab{padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);font-weight:600;cursor:pointer}
+.i18n-tab.is-active,.i18n-tab[aria-selected="true"]{background:var(--accent-2);border-color:var(--accent-2);color:var(--on-accent)}
+.i18n-form{display:grid;gap:12px}
+.i18n-form label{font-weight:600}
+.i18n-form-row{display:flex;gap:10px;flex-wrap:wrap}
+.i18n-form input[type="text"],.i18n-form input[type="url"],.i18n-form input[type="email"],.i18n-form textarea{flex:1 1 260px;min-width:0;width:100%;padding:12px 14px;border:1px solid var(--border-control,var(--border));border-radius:8px;background:var(--bg-soft,var(--surface-2));color:var(--text);font:inherit}
+.i18n-form textarea{min-height:130px;font-family:var(--mono);font-size:.88rem;resize:vertical}
+.i18n-form button[type="submit"]{padding:12px 18px;border:0;border-radius:8px;background:var(--accent-2);color:var(--on-accent);font-weight:700;cursor:pointer}
+.i18n-form button[type="submit"]:hover{background:var(--burgundy-hover,#850022)}
+.i18n-samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.i18n-sample-btn{padding:6px 11px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--text-dim);font-size:.84rem;cursor:pointer}
+.i18n-sample-btn:hover{border-color:var(--text);color:var(--text)}
+.i18n-opt{display:flex;gap:8px;align-items:flex-start;font-weight:400 !important;font-size:.92rem;line-height:1.5;color:var(--text-dim)}
+.i18n-opt input{margin-top:4px;flex:none}
+.i18n-status{min-height:1.4em;margin-top:10px;font-size:.92rem;color:var(--text-dim)}
+.i18n-status[data-state="error"]{color:var(--danger);font-weight:600}
+.i18n-verdict{margin:16px 0;padding:14px 16px;border-radius:10px;border:1px solid var(--border);border-inline-start:4px solid var(--border)}
+.i18n-verdict--ok{border-inline-start-color:var(--ok)}
+.i18n-verdict--warn{border-inline-start-color:var(--warn)}
+.i18n-verdict--danger{border-inline-start-color:var(--danger)}
+.i18n-verdict p{margin:6px 0 0;font-size:.9rem;color:var(--text-dim)}
+.i18n-card{margin:14px 0;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--bg-soft,var(--surface-2))}
+.i18n-card h3{margin:0 0 10px;font-size:1.02rem}
+.i18n-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;margin:0}
+.i18n-kv dt{font-size:.82rem;color:var(--text-dim);font-weight:600}
+.i18n-kv dd{margin:2px 0 0;font-size:.92rem;color:var(--text);overflow-wrap:anywhere}
+.i18n-signal-list{list-style:none;padding:0 !important;margin:0;display:grid;gap:8px}
+.i18n-sig{padding:9px 12px;border-radius:8px;border:1px solid var(--border);border-inline-start:3px solid var(--border);font-size:.92rem}
+.i18n-sig--ok{border-inline-start-color:var(--ok)}
+.i18n-sig--warn{border-inline-start-color:var(--warn)}
+.i18n-sig--danger{border-inline-start-color:var(--danger)}
+.i18n-sig--info{border-inline-start-color:var(--info)}
+.i18n-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.i18n-copy-note{font-size:.86rem;color:var(--text-dim)}
+.i18n-muted{color:var(--text-dim);font-size:.92rem}
+.i18n-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.82rem;font-weight:700;border:1px solid var(--border)}
+.i18n-badge--ok{border-color:var(--ok);color:var(--ok)}
+.i18n-badge--warn{border-color:var(--warn);color:var(--warn)}
+.i18n-badge--danger{border-color:var(--danger);color:var(--danger)}
+.i18n-next-links{margin:0;padding-inline-start:20px}
+.i18n-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0 28px}
+.i18n-hub-card{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.i18n-hub-card h3{margin:0;font-size:1.08rem}
+.i18n-hub-card p{margin:0;font-size:.92rem;color:var(--text-dim);flex:1}
+.i18n-hub-card a.i18n-card-cta{align-self:flex-start;margin-top:6px;padding:8px 14px;border-radius:8px;background:var(--accent-2);color:var(--on-accent);font-weight:600;font-size:.9rem;text-decoration:none}
+.i18n-hub-card a.i18n-card-cta:hover{background:var(--burgundy-hover,#850022)}
+[dir="rtl"] body{text-align:right}
+[dir="rtl"] .discovery-page ul,[dir="rtl"] .discovery-page ol{padding-left:0;padding-right:24px}
+[dir="rtl"] .discovery-table-wrap th,[dir="rtl"] .discovery-table-wrap td,[dir="rtl"] .discovery-table-wrap caption{text-align:right}
+[dir="rtl"] .nav-inner,[dir="rtl"] .site-footer__top,[dir="rtl"] .site-footer__bottom{direction:rtl}
+[dir="rtl"] .i18n-form input[type="url"],[dir="rtl"] .i18n-form input[type="email"],[dir="rtl"] .i18n-form textarea,[dir="rtl"] code{direction:ltr;unicode-bidi:embed;text-align:left}
+@media(max-width:540px){.i18n-form-row{display:grid}.i18n-form button[type="submit"]{width:100%}}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://www.myrecon.xyz/ar/#page","url":"https://www.myrecon.xyz/ar/","name":"MyRecon: أدوات OSINT وفحص الإيميل والروابط مجاناً","description":"أدوات OSINT مجانية من MyRecon بالعربية: فحص الروابط والتأكد من أمانها، معرفة الحسابات المرتبطة بالإيميل، والبحث عن أسماء المستخدمين بدون تسجيل.","inLanguage":"ar","dateModified":"2026-12-27","isPartOf":{"@id":"https://www.myrecon.xyz/#website"},"author":{"@type":"Person","@id":"https://www.myrecon.xyz/founder.html#person","name":"Aryan Walia","url":"https://www.myrecon.xyz/founder.html"},"publisher":{"@id":"https://www.myrecon.xyz/#organization"}},{"@type":"Organization","@id":"https://www.myrecon.xyz/#organization","name":"MyRecon","alternateName":["My Recon","MyRecon OSINT"],"url":"https://www.myrecon.xyz/","logo":{"@type":"ImageObject","url":"https://www.myrecon.xyz/assets/img/brand-logo-192.png","width":192,"height":192}},{"@type":"WebApplication","@id":"https://www.myrecon.xyz/ar/#app","name":"منصة MyRecon لأدوات OSINT بالعربية","url":"https://www.myrecon.xyz/ar/","inLanguage":"ar","applicationCategory":"SecurityApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://www.myrecon.xyz/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyRecon","item":"https://www.myrecon.xyz/"},{"@type":"ListItem","position":2,"name":"العربية","item":"https://www.myrecon.xyz/ar/"}]},{"@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"هل أدوات MyRecon مجانية بالكامل؟","acceptedAnswer":{"@type":"Answer","text":"نعم. فحص الروابط، ومعرفة الحسابات المرتبطة بالإيميل، وفحص التسريبات، وWHOIS، وDNS، وEXIF كلها مجانية بدون إنشاء حساب. كما يحصل الزائر على 5 عمليات بحث سريعة يومياً لأسماء المستخدمين عبر 100 موقع أو 5 عمليات قياسية يومياً عبر أكثر من 560 موقعاً بحساب مجاني."}},{"@type":"Question","name":"هل تدعم صفحة MyRecon العربية القراءة من اليمين إلى اليسار؟","acceptedAnswer":{"@type":"Answer","text":"نعم، تم تصميم جميع الصفحات العربية بواجهة أصلية متوافقة مع اتجاه اللغة العربية من اليمين إلى اليسار مع الحفاظ على وضوح الروابط وعناوين البريد الإلكتروني."}},{"@type":"Question","name":"هل يحفظ الموقع بريدي الإلكتروني أو الروابط التي أفحصها؟","acceptedAnswer":{"@type":"Answer","text":"لا. تتم معالجة عمليات البحث بشكل مؤقت ولا يتم تخزين عناوين البريد أو الروابط المفحوصة في سجل دائم لحسابك على الخادم."}},{"@type":"Question","name":"هل يمكن استخدام MyRecon لاختراق حساب شخص آخر؟","acceptedAnswer":{"@type":"Answer","text":"لا إطلاقاً. تعتمد المنصة على المصادر العامة فقط ولا تتجاوز إعدادات الخصوصية، ويُحظر استخدامها في المضايقة أو أي نشاط مخالف للقانون."}}]}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">الانتقال إلى المحتوى الرئيسي</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/ar/" aria-label="MyRecon العربية"><img class="logo" src="/assets/img/logo.svg?v=a46571ed6b" alt="" width="32" height="32"> MyRecon <small>OSINT</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="القائمة الرئيسية"><a href="/ar/">الرئيسية</a><a href="/ar/reverse-email-lookup.html">فحص الإيميل</a><a href="/ar/link-checker.html">فحص الروابط</a><a href="/username-checker.html">بحث اسم المستخدم</a><a href="/guides/">الأدلة</a><a href="/pricing">الخطط</a><a href="/about.html">عن المنصة</a></nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل المظهر"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="فتح القائمة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main" class="container prose discovery-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">MyRecon</a> / <span aria-current="page">العربية</span></nav>
+    <nav class="lang-switcher" aria-label="اللغة"><span class="lang-switcher__label">اللغة:</span><a href="/" hreflang="en">English</a><a href="/de/" hreflang="de">Deutsch</a><a href="/fr/" hreflang="fr">Français</a><a href="/ru/" hreflang="ru">Русский</a><a href="/nl/" hreflang="nl">Nederlands</a><a href="/ar/" hreflang="ar" aria-current="page">العربية</a><a href="/es/" hreflang="es">Español</a></nav>
+    <h1>MyRecon بالعربية: أدوات OSINT مجانية لمعرفة الحسابات المرتبطة بالإيميل وفحص الروابط</h1>
+    <p class="sub">تحقق من أمان أي رابط قبل فتحه، واكتشف التسريبات والحسابات المرتبطة ببريدك الإلكتروني عبر أكثر من 60 خدمة، وراجع بصمتك الرقمية وأسماء المستخدمين باستخدام مصادر عامة موثوقة وشفافة.</p>
+    <section id="tools-overview">
+    <h2 id="tools-overview-heading">ابدأ الفحص المجاني مباشرة من المتصفح</h2>
+    <div class="i18n-hub-grid">
+      <article class="i18n-hub-card">
+        <h3>معرفة الحسابات المرتبطة بالإيميل</h3>
+        <p>افحص بريدك الإلكتروني مجاناً بدون تسجيل لمعرفة التسريبات المسجلة والحسابات المرتبطة عبر أكثر من 60 خدمة مع عرض حالة كل مصدر.</p>
+        <a class="i18n-card-cta" href="/ar/reverse-email-lookup.html">افحص الإيميل الآن</a>
+      </article>
+      <article class="i18n-hub-card">
+        <h3>فحص الروابط والتأكد من أمانها</h3>
+        <p>حلّل أي رابط أو قائمة تصل إلى 25 رابطاً دون فتحها لكشف التصيد وانتحال العلامات التجارية وترميز Punycode وعمر النطاق وDNS.</p>
+        <a class="i18n-card-cta" href="/ar/link-checker.html">افحص رابطاً الآن</a>
+      </article>
+      <article class="i18n-hub-card">
+        <h3>البحث عن اسم المستخدم (560+ موقع)</h3>
+        <p>ابحث عن حساباتك العامة عبر 100 منصة كزائر بدون تسجيل أو أكثر من 560 منصة مجاناً عند تسجيل الدخول مع التحقق المباشر من المصدر.</p>
+        <a class="i18n-card-cta" href="/username-checker.html">ابحث عن اسم مستخدم</a>
+      </article>
+      <article class="i18n-hub-card">
+        <h3>فحص WHOIS وDNS وبيانات الصور EXIF</h3>
+        <p>تحقق من تاريخ تسجيل النطاق وسجلات A وMX وSPF وDMARC ومعلومات الموقع داخل الصور محلياً داخل المتصفح.</p>
+        <a class="i18n-card-cta" href="/free-osint-tool.html">استعراض جميع الأدوات</a>
+      </article>
+    </div>
+  </section>
+    <section id="why-myrecon-arabic">
+  <h2 id="why-myrecon-arabic-heading">ماذا تقدم منصة MyRecon للمستخدم العربي؟</h2>
+  <p>تزايدت في العالم العربي رسائل التصيد الاحتيالي التي تنتحل صفة شركات الشحن مثل أرامكس أو البنوك المحلية أو الخدمات الحكومية، كما يواجه الكثير من المستخدمين صعوبة في تذكر المواقع القديمة التي سجلوا فيها ببريدهم الإلكتروني أو اسم المستخدم الخاص بهم. توفر منصة MyRecon مجموعة متكاملة من أدوات الاستخبارات مفتوحة المصدر (OSINT) المجانية التي تساعدك على حماية حساباتك وفحص الروابط المشبوهة بخطوات واضحة.</p>
+  <p>تعتمد MyRecon على الشفافية التقنية الكاملة بدلاً من الأرقام المبالغ فيها. عند فحص رابط، نعرض لك الإشارات البنيوية الدقيقة وعمر النطاق الحقيقي من سجلات RDAP وحالة سجلات DNS والبريد الإلكتروني. وعند فحص بريد إلكتروني أو اسم مستخدم، نفرق بوضوح بين النتيجة المؤكدة، وعدم العثور على نتيجة، والمصدر غير المتاح أو المحجوب حتى لا تعتمد على افتراضات خاطئة.</p>
+  <p>تعمل جميع الأدوات الأساسية مباشرة داخل متصفح الهاتف أو الحاسوب دون الحاجة لتحميل برامج إضافية. فحص الإيميل، وفحص الروابط، وWHOIS، وDNS، وقارئ بيانات الصور EXIF متاحة مجاناً بدون إنشاء حساب، ولا يتم الاحتفاظ بمدخلات البحث في سجل دائم على الخادم.</p>
+  </section>
+  <section id="choose-right-tool-ar">
+  <h2 id="choose-right-tool-ar-heading">كيف تختار الأداة المناسبة لهدفك؟</h2>
+  <p>يبدأ التحقق الرقمي السليم باختيار الأداة المطابقة للمعلومة المتوفرة لديك. يوضح الجدول التالي أبرز الأدوات المجانية في MyRecon والبيانات العامة التي تعتمد عليها كل أداة.</p>
+  <div class="discovery-table-wrap" tabindex="0" role="region" aria-label="دليل اختيار أداة الفحص المناسبة على منصة MyRecon">
+      <table>
+        <caption>دليل اختيار أداة الفحص المناسبة على منصة MyRecon</caption>
+        <thead><tr><th scope="col">المعلومة المتوفرة</th><th scope="col">الأداة المناسبة</th><th scope="col">الإشارات العامة المفحوصة</th><th scope="col">يتطلب حساباً</th></tr></thead>
+        <tbody><tr><th scope="row">عنوان بريد إلكتروني</th><td>معرفة الحسابات المرتبطة بالإيميل (/ar/reverse-email-lookup.html)</td><td>تسريبات البيانات، فئات البيانات المكشوفة، وإشارات التسجيل عبر 60+ خدمة</td><td>لا</td></tr><tr><th scope="row">رابط مشبوه أو رمز QR</th><td>فحص الروابط (/ar/link-checker.html)</td><td>بنية الرابط، Punycode، انتحال العلامات، عمر النطاق RDAP، وسجلات DNS</td><td>لا</td></tr><tr><th scope="row">اسم مستخدم أو رابط حساب</th><td>البحث عن اسم المستخدم (/username-checker.html)</td><td>الحسابات العامة عبر 100 موقع للزائر أو 560+ موقع مجاناً بعد الدخول</td><td>اختياري</td></tr><tr><th scope="row">اسم نطاق أو موقع إلكتروني</th><td>أدوات WHOIS وDNS (/dns-lookup.html)</td><td>المسجّل، تاريخ الإنشاء والانتهاء، خوادم الأسماء، A وMX وSPF وDMARC</td><td>لا</td></tr><tr><th scope="row">صورة قبل مشاركتها</th><td>عارض EXIF (/exif-viewer.html)</td><td>إحداثيات الموقع الجغرافي ونوع الكاميرا والتاريخ محلياً على جهازك</td><td>لا</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="ethics-and-limits-ar">
+  <h2 id="ethics-and-limits-ar-heading">حدود الفحص العام والاستخدام المسؤول للأدوات</h2>
+  <p>تقتصر أدوات الاستخبارات مفتوحة المصدر على قراءة البيانات المتاحة للعموم ولا تخترق الحسابات الخاصة أو كلمات المرور أو الرسائل المغلقة. يجب دائماً التعامل مع نتائج الفحص الآلي كنقطة بداية تتطلب التحقق اليدوي من المصدر الرسمي.</p>
+  <p>في فحص الروابط، غياب العلامات البنيوية الخطيرة لا يعني ضماناً مطلقاً بنسبة مئة بالمئة خلو الموقع من البرمجيات الخبيثة، لأن المواقع الموثوقة قد تتعرض للاختراق المؤقت. وفي فحص البريد أو أسماء المستخدمين، لا تثبت النتيجة وحدها هوية مالك الحساب دون قرائن مستقلة. استخدم هذه الأدوات لتأمين حساباتك الشخصية ومراجعة نطاقاتك أو في مهام الأمن السيبراني المصرح بها فقط.</p>
+  <ul><li><strong>راجع حساباتك الدورية:</strong> ابدأ بفحص بريدك الرئيسي عبر <a href="/ar/reverse-email-lookup.html">أداة فحص الإيميل</a> لتغيير أي كلمة مرور ظهرت في تسريب قديم.</li><li><strong>لا تفتح الروابط العاجلة مباشرة:</strong> انسخ أي رابط يصلك عبر الرسائل النصية أو واتساب وافحصه أولاً في <a href="/ar/link-checker.html">أداة فحص الروابط</a>.</li><li><strong>قلّل بصمتك الرقمية:</strong> احذف الحسابات القديمة غير المستخدمة وفعّل المصادقة الثنائية، واطلع على <a href="/digital-footprint-checker.html">أداة فحص البصمة الرقمية</a>.</li><li><strong>تحقق من أكثر من مصدر:</strong> عند الشك في موقع حساس، استعن أيضاً بخدمات مثل Google Safe Browsing وVirusTotal.</li></ul>
+  </section>
+    <section id="faq">
+    <h2 id="faq-heading">الأسئلة الشائعة حول MyRecon بالعربية</h2>
+    <div class="faq"><details><summary>هل أدوات MyRecon مجانية بالكامل؟</summary><p>نعم. فحص الروابط، ومعرفة الحسابات المرتبطة بالإيميل، وفحص التسريبات، وWHOIS، وDNS، وEXIF كلها مجانية بدون إنشاء حساب. كما يحصل الزائر على 5 عمليات بحث سريعة يومياً لأسماء المستخدمين عبر 100 موقع أو 5 عمليات قياسية يومياً عبر أكثر من 560 موقعاً بحساب مجاني.</p></details><details><summary>هل تدعم صفحة MyRecon العربية القراءة من اليمين إلى اليسار؟</summary><p>نعم، تم تصميم جميع الصفحات العربية بواجهة أصلية متوافقة مع اتجاه اللغة العربية من اليمين إلى اليسار مع الحفاظ على وضوح الروابط وعناوين البريد الإلكتروني.</p></details><details><summary>هل يحفظ الموقع بريدي الإلكتروني أو الروابط التي أفحصها؟</summary><p>لا. تتم معالجة عمليات البحث بشكل مؤقت ولا يتم تخزين عناوين البريد أو الروابط المفحوصة في سجل دائم لحسابك على الخادم.</p></details><details><summary>هل يمكن استخدام MyRecon لاختراق حساب شخص آخر؟</summary><p>لا إطلاقاً. تعتمد المنصة على المصادر العامة فقط ولا تتجاوز إعدادات الخصوصية، ويُحظر استخدامها في المضايقة أو أي نشاط مخالف للقانون.</p></details></div>
+  </section>
+    <section id="international-hubs">
+    <h2 id="international-hubs-heading">MyRecon بلغات أخرى</h2>
+    <p>تصفح الصفحات الدولية وأدوات الفحص المجانية من MyRecon:</p>
+    <ul>
+      <li><a href="/" hreflang="en">English</a></li><li><a href="/de/" hreflang="de">Deutsch</a></li><li><a href="/fr/" hreflang="fr">Français</a></li><li><a href="/ru/" hreflang="ru">Русский</a></li><li><a href="/nl/" hreflang="nl">Nederlands</a></li><li><a href="/ar/" hreflang="ar">العربية</a></li><li><a href="/es/" hreflang="es">Español</a></li>
+    </ul>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__panel">
+      <div class="site-footer__top">
+        <div class="site-footer__identity">
+          <a class="site-footer__brand" href="/ar/" aria-label="MyRecon"><img src="/assets/img/logo.svg?v=a46571ed6b" width="36" height="36" alt=""> <span>MyRecon</span></a>
+          <p>أدوات OSINT مجانية تعتمد على المصادر العامة لفحص الخصوصية والتدقيق الأمني المشروع.</p>
+          <a class="site-footer__email" href="/contact.html">اتصل بنا</a>
+        </div>
+        <nav class="site-footer__group" aria-label="الأدوات بالعربية">
+          <p class="site-footer__heading">الأدوات بالعربية</p>
+          <ul><li><a href="/ar/">الرئيسية MyRecon العربية</a></li><li><a href="/ar/reverse-email-lookup.html">معرفة الحسابات المرتبطة بالإيميل</a></li><li><a href="/ar/link-checker.html">فحص الروابط والتأكد من أمانها</a></li><li><a href="/username-checker.html">البحث عن اسم المستخدم</a></li></ul>
+        </nav>
+        <nav class="site-footer__group" aria-label="أدوات إضافية">
+          <p class="site-footer__heading">أدوات إضافية</p>
+          <ul><li><a href="/username-checker.html">Username checker</a></li><li><a href="/reverse-email-lookup.html">Reverse email lookup</a></li><li><a href="/digital-footprint-checker.html">Digital footprint checker</a></li><li><a href="/whois-lookup.html">WHOIS lookup</a></li><li><a href="/dns-lookup.html">DNS lookup</a></li><li><a href="/exif-viewer.html">EXIF viewer</a></li></ul>
+        </nav>
+        <nav class="site-footer__group" aria-label="اللغات">
+          <p class="site-footer__heading">اللغات</p>
+          <ul><li><a href="/">English</a></li><li><a href="/de/">Deutsch</a></li><li><a href="/fr/">Français</a></li><li><a href="/ru/">Русский</a></li><li><a href="/nl/">Nederlands</a></li><li><a href="/ar/">العربية</a></li><li><a href="/es/">Español</a></li></ul>
+        </nav>
+        <nav class="site-footer__group" aria-label="معلومات قانونية">
+          <p class="site-footer__heading">معلومات قانونية</p>
+          <ul><li><a href="/about.html">عن MyRecon</a></li><li><a href="/privacy.html">سياسة الخصوصية</a></li><li><a href="/terms.html">شروط الاستخدام</a></li><li><a href="/pricing">الخطط والأسعار</a></li><li><a href="/cookies.html#manage" data-cookie-settings>إعدادات ملفات الارتباط</a></li></ul>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 MyRecon. تطوير Aryan Walia.</span>
+        <span class="site-footer__note">مصادر عامة. تحقق دقيق.</span>
+        <div class="site-footer__social"><a href="https://github.com/4ryanwalia/Myrecon" target="_blank" rel="noopener noreferrer" aria-label="MyRecon on GitHub">GitHub <span aria-hidden="true">↗</span></a><a href="/contact.html">اتصل بنا</a></div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/editorial-shell.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

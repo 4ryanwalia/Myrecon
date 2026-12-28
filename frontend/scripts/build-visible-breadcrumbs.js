@@ -27,7 +27,7 @@ function find(value) {
   for (const child of Object.values(value)) { const match = find(child); if (match) return match; }
   return null;
 }
-function walk(dir) { return fs.readdirSync(dir, {withFileTypes:true}).flatMap(e => e.name.startsWith('.') || ['node_modules','content','scripts','tests','data','worker-console'].includes(e.name) ? [] : e.isDirectory() ? walk(path.join(dir,e.name)) : e.name.endsWith('.html') ? [path.join(dir,e.name)] : []); }
+function walk(dir) { return fs.readdirSync(dir, {withFileTypes:true}).flatMap(e => e.name.startsWith('.') || ['node_modules','content','scripts','tests','data','worker-console','de','fr','ru','nl','ar','es'].includes(e.name) ? [] : e.isDirectory() ? walk(path.join(dir,e.name)) : e.name.endsWith('.html') ? [path.join(dir,e.name)] : []); }
 let count = 0;
 for (const file of walk(root)) {
   let html = fs.readFileSync(file, 'utf8');
