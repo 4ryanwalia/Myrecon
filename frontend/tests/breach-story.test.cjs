@@ -101,6 +101,35 @@ test('timeline enrichment preserves collection-specific email counts', t => {
   assert.match(post, /mailing lists/);
   assert.doesNotMatch(post, /56,973,345 accounts were exposed/);
 });
+
+test('case-file enrichment keeps dollar amounts and replacement tokens literal', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'myrecon-story-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  for (const dir of ['scripts', 'content', 'assets/data', 'breaches/case-files']) fs.mkdirSync(path.join(root, dir), { recursive: true });
+  for (const file of ['scripts/enrich-story-experience.js', 'content/editorial-photography.json']) fs.copyFileSync(path.join(__dirname, '..', file), path.join(root, file));
+  const tokens = "$1 $15 $& $$ $` $' end";
+  const escaped = "$1 $15 $&amp; $$ $` $&#39; end";
+  const cost = 'A $15 million penalty and a $177 million settlement';
+  const slugs = ['fresh', 'featured'];
+  fs.writeFileSync(path.join(root, 'assets/data/case-files.json'), JSON.stringify({ cases: slugs.map(slug => ({ slug, subject: 'Subject ' + tokens, description: 'Description ' + tokens, cost })) }));
+  fs.writeFileSync(path.join(root, 'assets/data/breaches.json'), JSON.stringify({ breaches: [{ name: 'Example', slug: 'example', title: 'Example', domain: 'example.com', breach_date: '2025-01-01', data_classes: [tokens] }] }));
+  const page = feature => `<html><head></head><body><article class="cf-article"><header class="bx-head"><h1>Case</h1></header>${feature}<nav class="bx-story-nav"><a href="#story">The story</a></nav><h2>Sources</h2></article></body></html>`;
+  fs.writeFileSync(path.join(root, 'breaches/case-files/fresh.html'), page(''));
+  fs.writeFileSync(path.join(root, 'breaches/case-files/featured.html'), page('<section class="story-feature"><div class="story-opening">Old</div></section>'));
+  fs.writeFileSync(path.join(root, 'breaches/index.html'), '<html><head></head><body><div class="bx-grid"></div></body></html>');
+  execFileSync(process.execPath, [path.join(root, 'scripts/enrich-story-experience.js')]);
+  const count = (html, text) => html.split(text).length - 1;
+  for (const slug of slugs) {
+    const html = fs.readFileSync(path.join(root, 'breaches/case-files', slug + '.html'), 'utf8');
+    assert.ok(html.includes(`<p>${cost}</p>`), slug + ' cost');
+    assert.ok(html.includes(`<h2>Subject ${escaped}</h2><p>Description ${escaped}</p>`), slug + ' opening');
+    for (const once of ['<nav class="bx-story-nav"', '<header class="bx-head"', 'class="story-opening"', '<section class="story-timeline"']) assert.equal(count(html, once), 1, slug + ' ' + once);
+  }
+  const archive = fs.readFileSync(path.join(root, 'breaches/index.html'), 'utf8');
+  assert.ok(archive.includes(`<option value="${escaped}">${escaped}</option>`));
+  assert.equal(count(archive, '<div class="bx-grid"'), 1);
+});
+
 test('full breach story retains the ending and admits an unknown motive', () => {
   const text = 'In June the company discovered unauthorised access to its cloud service. ' + 'People had their contact information exposed. '.repeat(25) + 'The company notified its customers.';
   const story = breachStory({ Description: text, PwnCount: 10, DataClasses: ['Names'] });

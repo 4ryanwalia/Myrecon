@@ -74,13 +74,14 @@ function timeline(html,route){
     source=`<a href="https://haveibeenpwned.com/Breach/${encodeURIComponent(b.name)}" target="_blank" rel="noopener">Read the HIBP source record</a>`;
   }
   const block=`<section class="story-timeline" data-story-timeline aria-labelledby="timelineHeading"><div class="story-section-heading"><span class="story-eyebrow">FOLLOW THE RECORD</span><h2 id="timelineHeading">How the story unfolded</h2><p>Open a step to read the detail. Missing dates stay unknown.</p></div><ol>${steps.map(([title,text],i)=>`<li><details${i===0?' open':''}><summary><span class="timeline-number">${String(i+1).padStart(2,'0')}</span>${esc(title)}</summary><p>${esc(text)}</p><p class="timeline-source">${source}</p></details></li>`).join('')}</ol></section>`;
-  return html.replace(/(<nav class="bx-story-nav"[\s\S]*?<\/nav>)/,`$1${block}`);
+  // Replacements here are functions: in a string, "$15 million" would read as a $1 reference.
+  return html.replace(/<nav class="bx-story-nav"[\s\S]*?<\/nav>/,nav=>nav+block);
 }
 function archive(html){
   if(html.includes('data-archive-filters'))return html;
   const rows=breaches.map(b=>({...b,industry:industry(b.slug),incident:type(b)}));
   const options=(values)=>[...new Set(values)].sort().map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
-  html=html.replace('<div class="bx-grid">',`<form class="archive-filters" data-archive-filters aria-label="Filter breach archive"><label>Find a service<input type="search" name="search" placeholder="Name or domain" autocomplete="off"></label><label>Year<select name="year"><option value="">All years</option>${options(rows.map(b=>b.breach_date.slice(0,4)))}</select></label><label>Industry<select name="industry"><option value="">All industries</option>${options(rows.map(b=>b.industry))}</select></label><label>Exposed data<select name="data"><option value="">All data types</option>${options(rows.flatMap(b=>b.data_classes))}</select></label><label>Incident type<select name="incident"><option value="">All incident types</option>${options(rows.map(b=>b.incident))}</select></label><button type="reset" class="btn btn-ghost btn-sm">Reset filters</button><p data-archive-count role="status" aria-live="polite">${rows.length} records</p><small>Filters cover the current feed below. Industry and incident categories are editorial groupings; unclassified records remain available.</small></form><div class="bx-grid" data-filtered-archive>`);
+  html=html.replace('<div class="bx-grid">',()=>`<form class="archive-filters" data-archive-filters aria-label="Filter breach archive"><label>Find a service<input type="search" name="search" placeholder="Name or domain" autocomplete="off"></label><label>Year<select name="year"><option value="">All years</option>${options(rows.map(b=>b.breach_date.slice(0,4)))}</select></label><label>Industry<select name="industry"><option value="">All industries</option>${options(rows.map(b=>b.industry))}</select></label><label>Exposed data<select name="data"><option value="">All data types</option>${options(rows.flatMap(b=>b.data_classes))}</select></label><label>Incident type<select name="incident"><option value="">All incident types</option>${options(rows.map(b=>b.incident))}</select></label><button type="reset" class="btn btn-ghost btn-sm">Reset filters</button><p data-archive-count role="status" aria-live="polite">${rows.length} records</p><small>Filters cover the current feed below. Industry and incident categories are editorial groupings; unclassified records remain available.</small></form><div class="bx-grid" data-filtered-archive>`);
   html=html.replace(/<a class="bx-card" href="\/breaches\/([^"/]+)\.html">/g,(all,slug)=>{const b=rows.find(b=>b.slug===slug);return b?`<a class="bx-card" href="/breaches/${slug}.html" data-archive-card data-search="${esc(b.title+' '+b.domain)}" data-year="${b.breach_date.slice(0,4)}" data-industry="${esc(b.industry)}" data-incident="${esc(b.incident)}" data-exposed="${esc(JSON.stringify(b.data_classes))}">`:all;});
   html=html.replace('</body>','<script src="/assets/js/archive-filters.js" defer></script></body>');return html;
 }
@@ -89,12 +90,12 @@ function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
   if(route.startsWith('breaches/'))html=timeline(html,route);
   if(html.includes('cf-article')) {
     const c=cases.find(c=>route.endsWith('/'+c.slug+'.html'));
-    if(c) html=html.replace(/<div class="story-opening">[\s\S]*?<\/div>/, `<div class="story-opening"><span class="story-eyebrow">CASE FILE</span><h2>${esc(c.subject)}</h2><p>${esc(c.description)}</p><a class="story-jump" href="#timelineHeading">Follow the timeline ↓</a></div>`);
+    if(c) html=html.replace(/<div class="story-opening">[\s\S]*?<\/div>/, () => `<div class="story-opening"><span class="story-eyebrow">CASE FILE</span><h2>${esc(c.subject)}</h2><p>${esc(c.description)}</p><a class="story-jump" href="#timelineHeading">Follow the timeline ↓</a></div>`);
   }
   if(route==='breaches/index.html')html=archive(html);
   // The first implementation only recognized news articles; give case files a proper opening too.
   if(html.includes('cf-article')&&!html.includes('class="story-feature"')){
-    const c=cases.find(c=>route.endsWith('/'+c.slug+'.html'));if(c)html=html.replace(/(<header class="bx-head">[\s\S]*?<\/header>)/,`$1<section class="story-feature"><div class="story-opening"><span class="story-eyebrow">CASE FILE</span><h2>${esc(c.subject)}</h2><p>${esc(c.description)}</p><a class="story-jump" href="#timelineHeading">Follow the timeline ↓</a></div>${figure(route)}</section>`);
+    const c=cases.find(c=>route.endsWith('/'+c.slug+'.html'));if(c)html=html.replace(/<header class="bx-head">[\s\S]*?<\/header>/,header=>`${header}<section class="story-feature"><div class="story-opening"><span class="story-eyebrow">CASE FILE</span><h2>${esc(c.subject)}</h2><p>${esc(c.description)}</p><a class="story-jump" href="#timelineHeading">Follow the timeline ↓</a></div>${figure(route)}</section>`);
   }
   if((html.includes('story-timeline')||route==='breaches/index.html')&&!/\/assets\/(?:optimized\/)?css\/story-experience[.]/.test(html))html=html.replace('</head>','<link rel="stylesheet" href="/assets/css/story-experience.css"></head>');
   if(html!==before)writeIfChangedSafe(file,html);
