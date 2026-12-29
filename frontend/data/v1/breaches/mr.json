@@ -1,0 +1,102 @@
+{
+  "api_version": 1,
+  "generated": "2026-12-29",
+  "documentation": "https://www.myrecon.xyz/developers.html",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": {
+    "required": true,
+    "source": "Have I Been Pwned",
+    "source_url": "https://haveibeenpwned.com/",
+    "distributor": "MyRecon",
+    "distributor_url": "https://www.myrecon.xyz",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. Records whose source is MyRecon carry their own attribution block instead. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+  },
+  "breach": {
+    "name": "MR",
+    "title": "Mouvement Réformateur",
+    "source": "Have I Been Pwned",
+    "slug": "mr",
+    "url": "https://www.myrecon.xyz/breaches/mr.html",
+    "domain": "mr.be",
+    "breach_date": "2026-12-25",
+    "added_date": "2026-12-28T12:28:49Z",
+    "accounts": 57678,
+    "data_classes": [
+      "Bank account numbers",
+      "Dates of birth",
+      "Email addresses",
+      "Names",
+      "Phone numbers",
+      "Physical addresses",
+      "Political views"
+    ],
+    "verified": true,
+    "sensitive": true,
+    "stealer_log": false,
+    "logo": "https://logos.haveibeenpwned.com/MR.png",
+    "severity": 57,
+    "band": "Serious",
+    "data_provider": null,
+    "summary": "On Christmas Day 2026, Belgian political party Mouvement Réformateur (MR) suffered a data breach. A group calling itself GoonSec subsequently set up a dedicated website to widely disseminate the data. The breach impacted over 100k current and former party members, elected officials, supporters, event attendees and online shop customers and exposed 58k unique email addresses along with names…",
+    "story": {
+      "background": [
+        "On Christmas Day 2026, Belgian political party Mouvement Réformateur (MR) suffered a data breach . A group calling itself GoonSec subsequently set up a dedicated website to widely disseminate the data.",
+        "The breach impacted over 100k current and former party members, elected officials, supporters, event attendees and online shop customers and exposed 58k unique email addresses along with names, phone numbers, physical addresses and dates of birth. Bank account numbers were also exposed for some members and elected officials.",
+        "MR president Georges-Louis Bouchez confirmed the attack, stating that \"the protection of our members' data is obviously a priority for the Mouvement Réformateur\" ."
+      ],
+      "how": [
+        "The published account does not explain the exact way the data was obtained."
+      ],
+      "motive": [],
+      "outcome": [
+        "Have I Been Pwned lists 57,678 email addresses in this breach record. An address total measures the source record's coverage.",
+        "The reported exposed data includes Bank account numbers, Dates of birth, Email addresses, Names, Phone numbers, Physical addresses, Political views."
+      ],
+      "editorial": []
+    },
+    "check_targets": [
+      {
+        "name": "MR",
+        "breach_date": "2026-12-25"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Bank account numbers",
+        "why": "Enables direct-debit fraud and gives a caller the detail needed to sound like the bank."
+      },
+      {
+        "name": "Physical addresses",
+        "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
+      },
+      {
+        "name": "Phone numbers",
+        "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+      },
+      {
+        "name": "Dates of birth",
+        "why": "One of the three things call centres ask to verify identity, and it never changes."
+      },
+      {
+        "name": "Names",
+        "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+      },
+      {
+        "name": "Email addresses",
+        "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+      },
+      {
+        "name": "Political views",
+        "why": "Adds detail to a profile that can be assembled from several breaches at once."
+      }
+    ],
+    "actions": [
+      "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+      "Check statements for the months after the breach date and ask your bank for a replacement card if the number was full.",
+      "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
+      "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+    ],
+    "scale_line": null
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "api_version": 1,
+  "generated": "2026-12-29",
+  "documentation": "https://www.myrecon.xyz/developers.html",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": {
+    "required": true,
+    "source": "Have I Been Pwned",
+    "source_url": "https://haveibeenpwned.com/",
+    "distributor": "MyRecon",
+    "distributor_url": "https://www.myrecon.xyz",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. Records whose source is MyRecon carry their own attribution block instead. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+  },
+  "breach": {
+    "name": "LeakedCx",
+    "title": "Leaked.cx",
+    "source": "Have I Been Pwned",
+    "slug": "leakedcx",
+    "url": "https://www.myrecon.xyz/breaches/leakedcx.html",
+    "domain": "leaked.cx",
+    "breach_date": "2026-12-27",
+    "added_date": "2026-12-28T14:36:58Z",
+    "accounts": 327296,
+    "data_classes": [
+      "Email addresses",
+      "Geographic locations",
+      "Passwords",
+      "Private messages",
+      "Usernames"
+    ],
+    "verified": true,
+    "sensitive": false,
+    "stealer_log": false,
+    "logo": "https://logos.haveibeenpwned.com/LeakedCx.png",
+    "severity": 59,
+    "band": "Serious",
+    "data_provider": null,
+    "summary": "In December 2026, the unreleased music forum Leaked.cx suffered a data breach when an attacker copied its entire database. The data was subsequently published online and included 327k unique email addresses along with usernames, geographic locations, bcrypt password hashes and private messages between members. In a statement announcing the permanent closure of the forum, the site's owner…",
+    "story": {
+      "background": [
+        "In December 2026, the unreleased music forum Leaked.cx suffered a data breach when an attacker copied its entire database. The data was subsequently published online and included 327k unique email addresses along with usernames, geographic locations, bcrypt password hashes and private messages between members.",
+        "In a statement announcing the permanent closure of the forum , the site's owner acknowledged that \"updates were left undone for too long, weaknesses stayed open that should have been closed\"."
+      ],
+      "how": [
+        "The published account does not explain the exact way the data was obtained."
+      ],
+      "motive": [],
+      "outcome": [
+        "Have I Been Pwned lists 327,296 email addresses in this breach record. An address total measures the source record's coverage.",
+        "The reported exposed data includes Email addresses, Geographic locations, Passwords, Private messages, Usernames."
+      ],
+      "editorial": []
+    },
+    "check_targets": [
+      {
+        "name": "LeakedCx",
+        "breach_date": "2026-12-27"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Passwords",
+        "why": "Anyone reusing this password elsewhere has those accounts exposed too, credential stuffing is automated and tries them all within days."
+      },
+      {
+        "name": "Private messages",
+        "why": "Content nobody wrote expecting an audience. The damage here is not fraud, it is exposure."
+      },
+      {
+        "name": "Geographic locations",
+        "why": "Where the account was used, which narrows a person down further than most people expect."
+      },
+      {
+        "name": "Email addresses",
+        "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+      },
+      {
+        "name": "Usernames",
+        "why": "A matching handle can be a lead to other profiles, but does not prove shared ownership."
+      }
+    ],
+    "actions": [
+      "Change this password anywhere you reused it, starting with your email account, that is the one that can reset all the others.",
+      "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+    ],
+    "scale_line": null
+  }
+}

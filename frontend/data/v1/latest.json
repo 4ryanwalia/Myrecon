@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -14,6 +14,167 @@
   },
   "count": 10,
   "breaches": [
+    {
+      "name": "LeakedCx",
+      "title": "Leaked.cx",
+      "source": "Have I Been Pwned",
+      "slug": "leakedcx",
+      "url": "https://www.myrecon.xyz/breaches/leakedcx.html",
+      "domain": "leaked.cx",
+      "breach_date": "2026-12-27",
+      "added_date": "2026-12-28T14:36:58Z",
+      "accounts": 327296,
+      "data_classes": [
+        "Email addresses",
+        "Geographic locations",
+        "Passwords",
+        "Private messages",
+        "Usernames"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/LeakedCx.png",
+      "severity": 59,
+      "band": "Serious",
+      "data_provider": null,
+      "summary": "In December 2026, the unreleased music forum Leaked.cx suffered a data breach when an attacker copied its entire database. The data was subsequently published online and included 327k unique email addresses along with usernames, geographic locations, bcrypt password hashes and private messages between members. In a statement announcing the permanent closure of the forum, the site's owner…",
+      "story": {
+        "background": [
+          "In December 2026, the unreleased music forum Leaked.cx suffered a data breach when an attacker copied its entire database. The data was subsequently published online and included 327k unique email addresses along with usernames, geographic locations, bcrypt password hashes and private messages between members.",
+          "In a statement announcing the permanent closure of the forum , the site's owner acknowledged that \"updates were left undone for too long, weaknesses stayed open that should have been closed\"."
+        ],
+        "how": [
+          "The published account does not explain the exact way the data was obtained."
+        ],
+        "motive": [],
+        "outcome": [
+          "Have I Been Pwned lists 327,296 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Email addresses, Geographic locations, Passwords, Private messages, Usernames."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "LeakedCx",
+          "breach_date": "2026-12-27"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Passwords",
+          "why": "Anyone reusing this password elsewhere has those accounts exposed too, credential stuffing is automated and tries them all within days."
+        },
+        {
+          "name": "Private messages",
+          "why": "Content nobody wrote expecting an audience. The damage here is not fraud, it is exposure."
+        },
+        {
+          "name": "Geographic locations",
+          "why": "Where the account was used, which narrows a person down further than most people expect."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        },
+        {
+          "name": "Usernames",
+          "why": "A matching handle can be a lead to other profiles, but does not prove shared ownership."
+        }
+      ],
+      "actions": [
+        "Change this password anywhere you reused it, starting with your email account, that is the one that can reset all the others.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": null
+    },
+    {
+      "name": "MR",
+      "title": "Mouvement Réformateur",
+      "source": "Have I Been Pwned",
+      "slug": "mr",
+      "url": "https://www.myrecon.xyz/breaches/mr.html",
+      "domain": "mr.be",
+      "breach_date": "2026-12-25",
+      "added_date": "2026-12-28T12:28:49Z",
+      "accounts": 57678,
+      "data_classes": [
+        "Bank account numbers",
+        "Dates of birth",
+        "Email addresses",
+        "Names",
+        "Phone numbers",
+        "Physical addresses",
+        "Political views"
+      ],
+      "verified": true,
+      "sensitive": true,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/MR.png",
+      "severity": 57,
+      "band": "Serious",
+      "data_provider": null,
+      "summary": "On Christmas Day 2026, Belgian political party Mouvement Réformateur (MR) suffered a data breach. A group calling itself GoonSec subsequently set up a dedicated website to widely disseminate the data. The breach impacted over 100k current and former party members, elected officials, supporters, event attendees and online shop customers and exposed 58k unique email addresses along with names…",
+      "story": {
+        "background": [
+          "On Christmas Day 2026, Belgian political party Mouvement Réformateur (MR) suffered a data breach . A group calling itself GoonSec subsequently set up a dedicated website to widely disseminate the data.",
+          "The breach impacted over 100k current and former party members, elected officials, supporters, event attendees and online shop customers and exposed 58k unique email addresses along with names, phone numbers, physical addresses and dates of birth. Bank account numbers were also exposed for some members and elected officials.",
+          "MR president Georges-Louis Bouchez confirmed the attack, stating that \"the protection of our members' data is obviously a priority for the Mouvement Réformateur\" ."
+        ],
+        "how": [
+          "The published account does not explain the exact way the data was obtained."
+        ],
+        "motive": [],
+        "outcome": [
+          "Have I Been Pwned lists 57,678 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Bank account numbers, Dates of birth, Email addresses, Names, Phone numbers, Physical addresses, Political views."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "MR",
+          "breach_date": "2026-12-25"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Bank account numbers",
+          "why": "Enables direct-debit fraud and gives a caller the detail needed to sound like the bank."
+        },
+        {
+          "name": "Physical addresses",
+          "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
+        },
+        {
+          "name": "Phone numbers",
+          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+        },
+        {
+          "name": "Dates of birth",
+          "why": "One of the three things call centres ask to verify identity, and it never changes."
+        },
+        {
+          "name": "Names",
+          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        },
+        {
+          "name": "Political views",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        }
+      ],
+      "actions": [
+        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+        "Check statements for the months after the breach date and ask your bank for a replacement card if the number was full.",
+        "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": null
+    },
     {
       "name": "CCIJP",
       "title": "CCIJP",
@@ -696,157 +857,6 @@
       ],
       "actions": [
         "Change this password anywhere you reused it, starting with your email account, that is the one that can reset all the others.",
-        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
-      ],
-      "scale_line": null
-    },
-    {
-      "name": "ARTE",
-      "title": "ARTE",
-      "source": "Have I Been Pwned",
-      "slug": "arte",
-      "url": "https://www.myrecon.xyz/breaches/arte.html",
-      "domain": "arte.tv",
-      "breach_date": "2026-11-11",
-      "added_date": "2026-12-02T05:03:09Z",
-      "accounts": 576724,
-      "data_classes": [
-        "Email addresses",
-        "Names"
-      ],
-      "verified": true,
-      "sensitive": false,
-      "stealer_log": false,
-      "logo": "https://logos.haveibeenpwned.com/ARTE.png",
-      "severity": 35,
-      "band": "Moderate",
-      "data_provider": null,
-      "summary": "In November 2026, data from several services operated by the French-German broadcaster ARTE was published to a public hacking forum. The data included 577k unique email addresses, with approximately 20% of the addresses appearing alongside the owner's name. ARTE confirmed the attack and advised it affected users of services including ARTE VOD, Médiathèque Numérique and the Educ'ARTE education…",
-      "story": {
-        "background": [
-          "In November 2026, data from several services operated by the French-German broadcaster ARTE was published to a public hacking forum . The data included 577k unique email addresses, with approximately 20% of the addresses appearing alongside the owner's name.",
-          "ARTE confirmed the attack and advised it affected users of services including ARTE VOD, Médiathèque Numérique and the Educ'ARTE education platform, but that its main ARTE.tv platform was unaffected."
-        ],
-        "how": [
-          "The published account does not explain the exact way the data was obtained."
-        ],
-        "motive": [],
-        "outcome": [
-          "Have I Been Pwned lists 576,724 email addresses in this breach record. An address total measures the source record's coverage.",
-          "The reported exposed data includes Email addresses, Names."
-        ],
-        "editorial": [
-          "What happened: In November 2026, French-German public cultural broadcaster ARTE (arte.tv) suffered a cyberattack targeting several subsidiary digital platforms operated by ARTE France Developpement and ARTE Education. On 11 November 2026 (the breach date recorded by Have I Been Pwned), user data appeared on a public hacking forum.",
-          "When HIBP indexed the leaked dataset on 2 December 2026, it verified 576,724 unique email addresses, with approximately 20% of entries paired with the account holder's name. In its official 17 November 2026 advisory, ARTE confirmed that its flagship streaming site arte.tv was not affected; instead, the breach hit specialized services including ARTE VOD, Educ'ARTE, ARTE CAMPUS, Mediatheque Numerique, Ma petite mediatheque, and ARTE Distribution.",
-          "Because library and school portals enroll users automatically or via institutional licenses, teachers, students, and public library patrons appeared in the dataset without necessarily holding an ARTE.tv login. ARTE confirmed that neither passwords nor payment or banking details were compromised.",
-          "How it happened (technical root cause): ARTE disclosed that unauthorized access hit systems supporting its subsidiary VOD, educational, and library platforms and engaged external cybersecurity specialists to secure the affected environment. However, neither ARTE nor public reporting disclosed the specific technical entry vector, such as whether an external vendor integration, unpatched web application, or compromised staff account enabled the extraction.",
-          "Why it happened (motive and threat actor context): No named threat actor or ransomware group publicly claimed responsibility for the November 2026 dump, and HIBP lists no confirmed motive for the initial forum publication.",
-          "However, ARTE's follow-up warnings documented rapid monetization via targeted phishing: scammers immediately spun up lookalike domains such as annulation-arteplus.com and annulationplusarte.com to send fraudulent emails urging recipients to cancel a fictitious 29.99 EUR annual ARTE+ subscription and harvest payment card credentials.",
-          "What happened next (timeline and remediation): On 17 November 2026, ARTE published an English and French incident advisory, began individually notifying impacted account holders by email, secured the compromised subsidiary systems, and reported the incident to France's data protection regulator, the CNIL. HIBP added the 576,724 addresses on 2 December 2026 so library and school users could verify exposure independently.",
-          "Because institutional library or school subscriptions such as Educ'ARTE and Mediatheque Numerique can enroll users without requiring an ARTE.tv login, ARTE advised users receiving notifications to verify which subsidiary service they used and to sign in only through official bookmarks or school and library portals rather than clicking email links.",
-          "Although no passwords were exposed in the ARTE dataset, any password reused across unrelated websites should be rotated as a general precaution."
-        ]
-      },
-      "check_targets": [
-        {
-          "name": "ARTE",
-          "breach_date": "2026-11-11"
-        }
-      ],
-      "fields": [
-        {
-          "name": "Names",
-          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
-        },
-        {
-          "name": "Email addresses",
-          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
-        }
-      ],
-      "actions": [
-        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
-      ],
-      "scale_line": null
-    },
-    {
-      "name": "Decathlon",
-      "title": "Decathlon",
-      "source": "Have I Been Pwned",
-      "slug": "decathlon",
-      "url": "https://www.myrecon.xyz/breaches/decathlon.html",
-      "domain": "decathlon.fr",
-      "breach_date": "2026-11-22",
-      "added_date": "2026-11-29T23:50:14Z",
-      "accounts": 137535,
-      "data_classes": [
-        "Email addresses",
-        "Names",
-        "Phone numbers",
-        "Physical addresses",
-        "Purchases"
-      ],
-      "verified": true,
-      "sensitive": false,
-      "stealer_log": false,
-      "logo": "https://logos.haveibeenpwned.com/Decathlon.png",
-      "severity": 51,
-      "band": "Serious",
-      "data_provider": null,
-      "summary": "In November 2026, French sporting goods retailer Decathlon suffered a data breach at one of its external service providers. The data was subsequently published to a popular hacking forum and contained 138k unique email addresses alongside names, phone numbers, physical addresses, order information and delivery details dating back to 2021. Decathlon confirmed the incident and stated that no…",
-      "story": {
-        "background": [
-          "In November 2026, French sporting goods retailer Decathlon suffered a data breach at one of its external service providers . The data was subsequently published to a popular hacking forum and contained 138k unique email addresses alongside names, phone numbers, physical addresses, order information and delivery details dating back to 2021.",
-          "Decathlon confirmed the incident and stated that no passwords or banking information had been compromised."
-        ],
-        "how": [
-          "The published account does not explain the exact way the data was obtained."
-        ],
-        "motive": [],
-        "outcome": [
-          "Have I Been Pwned lists 137,535 email addresses in this breach record. An address total measures the source record's coverage.",
-          "The reported exposed data includes Email addresses, Names, Phone numbers, Physical addresses, Purchases."
-        ],
-        "editorial": [
-          "What happened: On 22 November 2026, French sporting goods retailer Decathlon (decathlon.fr) suffered a third-party supply-chain data breach affecting customers' online orders and home deliveries stretching back to 2021. Early on 23 November 2026, a threat actor using the handle 4me1 listed the files on a popular hacking forum, encompassing roughly 163,000 delivery contact entries and over 250,000 order items.",
-          "When Have I Been Pwned (HIBP) indexed the breach on 29 November 2026, it verified 137,535 unique email addresses across five data classes: email addresses, names, phone numbers, physical addresses, and purchases (order and delivery tracking details). Reporting by Anadolu Agency noted that roughly 4,100 records also included customer delivery notes containing building entry or intercom codes.",
-          "Decathlon confirmed that passwords, full payment card numbers, and banking details were untouched. How it happened (technical root cause): Decathlon stated that its internal storefront systems were not compromised; instead, the breach occurred at an unnamed external service provider managing home-delivery data for decathlon.fr.",
-          "Because five years of historical order and delivery instructions (dating back to 2021) remained stored with that vendor, a single external breach exposed a multi-year delivery archive. Neither Decathlon nor the vendor published the specific vulnerability exploited.",
-          "Why it happened (motive and threat actor context): Threat actor 4me1 monetized the stolen retail order tables on a cybercrime forum during the late-November Black Friday shopping period, maximizing urgency for criminal buyers. Real names, home addresses, order items, and phone numbers give scammers high-conversion pretexts for fake redelivery-fee SMS messages, customs payment traps, and courier phishing scams.",
-          "What happened next (timeline and remediation): Decathlon immediately cut off the unauthorized access path upon discovery, confirmed the incident publicly, notified France's data protection regulator (CNIL), and began emailing affected customers directly. HIBP added the 137,535 unique emails on 29 November 2026.",
-          "French cybersecurity advisories warned shoppers who ordered from decathlon.fr between 2021 and November 2026 to ignore SMS or email notices demanding small redelivery fees, verify order statuses exclusively inside their Decathlon account, treat phone callers quoting past purchases or home addresses as unverified, and ask building managers to change gate or intercom codes if static entry instructions had been entered into checkout delivery-note fields (affecting roughly 4,100 leaked records)."
-        ]
-      },
-      "check_targets": [
-        {
-          "name": "Decathlon",
-          "breach_date": "2026-11-22"
-        }
-      ],
-      "fields": [
-        {
-          "name": "Physical addresses",
-          "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
-        },
-        {
-          "name": "Phone numbers",
-          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
-        },
-        {
-          "name": "Names",
-          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
-        },
-        {
-          "name": "Purchases",
-          "why": "What was bought and when, detail that makes an impersonation convincing."
-        },
-        {
-          "name": "Email addresses",
-          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
-        }
-      ],
-      "actions": [
-        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
-        "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
         "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
       ],
       "scale_line": null
