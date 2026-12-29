@@ -1,27 +1,28 @@
 <!--
 {
+  "longform": true,
   "headline": "AT&T, 2024: who called whom, for nearly every customer",
   "seoTitle": "AT&T Breach 2024: Call Records of 109 Million | MyRecon",
   "subject": "AT&T call records breach",
   "kicker": "2024 · Telecommunications",
-  "description": "AT&T lost six months of call and text metadata for nearly all its mobile customers. Not what was said, who spoke to whom, how often, and from roughly where.",
-  "cardBlurb": "Metadata is not \"less than\" content. A complete record of who contacted whom identifies relationships that no message body would reveal.",
-  "records": "call and text metadata for nearly all mobile customers, about 109 million accounts",
+  "description": "Hackers took six months of AT&T call and text records. The password problem, the ransom, the soldier, the fines and what it means for your number.",
+  "cardBlurb": "No names and no messages were taken, only a list of which numbers contacted each other. That alone can show who is in your life.",
+  "records": "call and text records of nearly all mobile customers, about 109 million accounts",
   "peopleCount": 109000000,
-  "occurred": "April 2024 (covering records from 2022)",
+  "occurred": "14 to 25 April 2024. The records were from May to October 2022, plus 2 January 2023",
   "disclosed": "12 July 2024",
-  "vector": "A third-party cloud data warehouse account without multi-factor authentication",
-  "actor": "Part of the campaign tracked as UNC5537; charges followed in late 2024",
-  "cost": "A proposed $177 million settlement covering both 2024 incidents",
+  "vector": "Stolen login details for an AT&T workspace on Snowflake, a cloud data service. It had no second sign-in check, and a rule limiting where people could connect from was not switched on properly.",
+  "actor": "Three men were charged in the US. A Canadian and a former US soldier pleaded guilty",
+  "cost": "15 million dollars to the US government over this breach, plus shares of a $59 million states deal and a $177 million customer settlement that also cover an older leak",
   "exposed": [
-    "Phone numbers contacted",
-    "Counts of calls and texts",
-    "Call durations",
-    "Cell site identifiers for some records"
+    "Phone numbers that contacted each other",
+    "How many calls and texts there were",
+    "Total call time for a day or month",
+    "Cell site numbers, which can hint at location, in about a quarter of entries"
   ],
   "sortDate": "2024-07-12",
   "published": "2026-09-14",
-  "updated": "2026-12-16",
+  "updated": "2026-12-29",
   "related": [
     "snowflake-2024",
     "t-mobile-2021",
@@ -30,125 +31,302 @@
   "faq": [
     {
       "q": "Were the contents of my calls or messages stolen?",
-      "a": "No. The data was metadata: which numbers interacted, how many times, and for how long, plus cell site identifiers for a subset of records. The words spoken and the text of messages were not included."
+      "a": "No. AT&T's filing and the US phone regulator both say the words of calls and texts were not in the files. Names, Social Security numbers and dates of birth were not there either."
     },
     {
-      "q": "If it is only metadata, why does it matter?",
-      "a": "Because a complete record of who you contact reveals relationships that content often does not. A sequence of calls to an oncology practice, a divorce lawyer, a rehabilitation clinic or a domestic violence helpline tells the story without a single word being read. Metadata at scale is also easy to analyse automatically, which content is not."
+      "q": "I was never an AT&T customer. Could my number be in it?",
+      "a": "Yes. The files list the numbers that AT&T mobile customers called or texted, and that includes landlines and people with other phone companies. Customers of smaller brands that rent AT&T's network are covered too."
     },
     {
-      "q": "I was not an AT&T customer. Am I in it?",
-      "a": "Possibly. The records cover numbers that AT&T customers interacted with, and that includes people on other networks. You can be in a telephone metadata set without ever having had a relationship with the carrier that lost it."
+      "q": "Has the stolen data been published?",
+      "a": "The regulator's order of December 2026 records that the hackers claimed to have matched names to some calls in order to pressure AT&T, and that AT&T knew of no other evidence of the records being published. Prosecutors have said some call records of government officials and their families were posted by one of the hackers."
     },
     {
-      "q": "Was this the same as the other AT&T leak in 2024?",
-      "a": "No, they are separate. In March 2024, a dataset of about 73 million current and former customer records from 2019 or earlier surfaced publicly, including Social Security numbers and account passcodes, prompting a mass passcode reset. The July disclosure concerned call and text metadata taken from a cloud data warehouse in April 2024."
+      "q": "Can I still claim money from the AT&T settlement?",
+      "a": "No. Claims closed on 18 December 2025. A judge approved the $177 million deal on 2 October 2026, and the official settlement site said on 17 November 2026 that payments were not expected that year. Treat any message asking you to file now, or to pay a fee, as a scam."
+    },
+    {
+      "q": "Is this the same as the AT&T leak with Social Security numbers?",
+      "a": "No. In March 2024 AT&T confirmed that an older set of customer data was on the dark web, covering about 73 million current and former account holders. That one included Social Security numbers. The two share a court settlement, which is why people mix them up."
+    },
+    {
+      "q": "Did anyone go to prison?",
+      "a": "Cameron Wagenius, a former US soldier, was sentenced to 70 months in September 2026. Connor Moucka, a Canadian, pleaded guilty in August 2026 and is due to be sentenced on 16 June 2027. A third charged man, John Binns, is listed by the US Justice Department as not in US custody."
     }
   ],
   "sources": [
     {
-      "label": "AT&T Inc., SEC Form 8-K (Item 1.05 Material Cybersecurity Incident, July 2024)",
+      "label": "AT&T: Form 8-K filed with the US Securities and Exchange Commission, 12 July 2024",
       "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271724000046/t-20240506.htm",
-      "note": "SEC disclosure detailing unlawful download of wireless call and text metadata from third-party cloud workspace"
+      "note": "supports the April 2024 dates, what was and was not taken, and the two approved delays. Read 29 December 2026."
     },
     {
-      "label": "Mandiant (Google Cloud), UNC5537 Targets Snowflake Customer Instances for Data Theft and Extortion (June 2024)",
+      "label": "Federal Communications Commission: AT&T order and consent decree, DA 26-1312, 18 December 2026 (PDF)",
+      "url": "https://docs.fcc.gov/public/attachments/DA-26-1312A1.pdf",
+      "note": "supports the missing protections, the data kept too long, the $15 million payment, the required changes and the status of the three men. Read 29 December 2026."
+    },
+    {
+      "label": "Colorado Attorney General: $59M nationwide settlement with AT&T, 17 December 2026",
+      "url": "https://coag.gov/press-releases/weiser-joins-nationwide-settlement-with-att-over-two-major-data-breaches/",
+      "note": "supports the states' findings, the older leak and what AT&T must change. Read 29 December 2026."
+    },
+    {
+      "label": "AT&T settlement website, run for the court",
+      "url": "https://www.telecomdatasettlement.com/",
+      "note": "supports the classes, the final approval, the closed claims and the payment update of 17 November 2026. Read 29 December 2026."
+    },
+    {
+      "label": "US Department of Justice: Canadian pleads guilty to hacking US cloud storage provider, 5 August 2026",
+      "url": "https://www.justice.gov/usao-wdwa/pr/canadian-pleads-guilty-hacking-us-cloud-storage-provider-and-extorting-its-customers",
+      "note": "supports the guilty plea, the 165 organizations, the ransom totals and the re-extortion. Read 29 December 2026."
+    },
+    {
+      "label": "US Department of Justice: Former US soldier sentenced for hacking and extortion scheme, 25 September 2026",
+      "url": "https://www.justice.gov/usao-wdwa/pr/former-us-soldier-sentenced-hacking-and-extortion-scheme-exposed-sensitive-data-us",
+      "note": "supports the sentence, the repayment, the posted records and the judge's words. Read 29 December 2026."
+    },
+    {
+      "label": "US Department of Justice: United States vs. Connor Riley Moucka and John Erin Binns",
+      "url": "https://www.justice.gov/usao-wdwa/united-states-vs-connor-riley-moucka-and-john-erin-binns",
+      "note": "supports the charges, the nicknames and that Binns was not in US custody. Read 29 December 2026."
+    },
+    {
+      "label": "CourtListener: docket for United States v. Moucka, 2:24-cr-00180",
+      "url": "https://www.courtlistener.com/docket/69362701/united-states-v-moucka/",
+      "note": "supports the new sentencing date of 16 June 2027, entered on 17 November 2026. Read 29 December 2026."
+    },
+    {
+      "label": "WIRED: AT&T paid a hacker $370,000 to delete stolen phone records, July 2024",
+      "url": "https://www.wired.com/story/atandt-paid-hacker-300000-to-delete-stolen-call-records/",
+      "note": "supports the reported payment, the video, the go-between and how AT&T was warned. Read 29 December 2026."
+    },
+    {
+      "label": "Mandiant: UNC5537 targets Snowflake customer instances, June 2024",
       "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion",
-      "note": "Threat intelligence investigation tracing Snowflake breaches to infostealer logs and missing MFA"
+      "note": "supports how passwords were stolen and used across the wider run of attacks. Read 29 December 2026."
     },
     {
-      "label": "Federal Communications Commission (FCC), $13 Million AT&T Vendor Breach Consent Decree (September 2024)",
-      "url": "https://docs.fcc.gov/public/attachments/DOC-405545A1.pdf",
-      "note": "FCC enforcement order requiring supply-chain governance and cloud retention controls"
+      "label": "TechCrunch: AT&T says criminals stole phone records of nearly all customers, 12 July 2024",
+      "url": "https://techcrunch.com/2024/07/12/att-phone-records-stolen-data-breach/",
+      "note": "supports the figure of around 110 million customers, the missing timestamps and the FBI's reason for the delays. Read 29 December 2026."
     },
     {
-      "label": "Cybersecurity Dive, AT&T Discloses Massive Call and Text Log Theft via Snowflake (July 2024)",
-      "url": "https://www.cybersecuritydive.com/news/att-cyberattack-snowflake-environment/721235/",
-      "note": "Investigative reporting on the 109 million customer records, DOJ national-security delay, and 2024 timeline"
+      "label": "CBC News and The Associated Press: AT&T data breach affected nearly all customers, July 2024",
+      "url": "https://www.cbc.ca/1.7262154",
+      "note": "supports the figure of about 109 million accounts. Read 29 December 2026."
+    },
+    {
+      "label": "CyberScoop: Army soldier sentenced for spree of attacks on AT&T, Snowflake and other companies",
+      "url": "https://cyberscoop.com/cameron-wagenius-att-snowflake-attacks-sentenced/",
+      "note": "supports the link to AT&T and the details of the soldier's arrest. Read 29 December 2026."
+    },
+    {
+      "label": "KrebsOnSecurity: Canadian man pleads guilty in Snowflake extortions, August 2026",
+      "url": "https://krebsonsecurity.com/2026/08/canadian-man-pleads-guilty-in-snowflake-extortions/",
+      "note": "supports the timing of the posted call logs and whose they were claimed to be. Read 29 December 2026."
+    },
+    {
+      "label": "FOX 4: AT&T customers to receive payouts following approval of the $177 million settlement",
+      "url": "https://www.fox4news.com/news/att-2024-data-breach-settlement-payout-details",
+      "note": "supports the $149 million and $28 million split and the estimated payments. Read 29 December 2026."
+    },
+    {
+      "label": "AT&T: statement on the data set released on the dark web, 30 March 2024",
+      "url": "https://about.att.com/story/2024/addressing-data-set-released-on-dark-web.html",
+      "note": "supports the size and date of the older leak and what AT&T said at the time. Read 29 December 2026."
+    },
+    {
+      "label": "TechCrunch: AT&T resets account passcodes after millions of customer records leak online, 30 March 2024",
+      "url": "https://techcrunch.com/2024/03/30/att-reset-account-passcodes-customer-data/",
+      "note": "supports the passcode reset and the researcher's finding. Read 29 December 2026."
+    },
+    {
+      "label": "CyberScoop: AT&T agrees to $13 million fine over 2023 cloud vendor breach, September 2024",
+      "url": "https://cyberscoop.com/att-agrees-to-13-million-dollar-fcc-fine/",
+      "note": "supports the earlier vendor breach and its settlement. Read 29 December 2026."
+    },
+    {
+      "label": "CISA: Mobile Communications Best Practice Guidance, December 2024 (PDF)",
+      "url": "https://www.cisa.gov/sites/default/files/2024-12/guidance-mobile-communications-best-practices.pdf",
+      "note": "supports the advice on a phone company PIN, passkeys and text message codes. Read 29 December 2026."
     }
   ],
-  "motive": "Financial extortion by UNC5537 exploiting unauthenticated Snowflake cloud accounts lacking MFA, plus underground resale of an older 2019-vintage 73M customer dataset.",
+  "motive": "Money. US prosecutors say the hackers threatened to publish stolen data unless companies paid, and offered data for sale. A judge said the soldier was driven by greed and a wish to be noticed.",
   "keywords": [
     "AT&T data breach 2024",
-    "AT&T Snowflake breach 109 million",
-    "AT&T 73 million SSN breach March 2024",
-    "AT&T call and text logs breach",
+    "AT&T call records breach",
+    "AT&T Snowflake breach",
     "AT&T $177 million settlement",
-    "was my number in AT&T breach"
+    "was my number in the AT&T breach"
   ]
 }
 -->
-<p>In 2024, AT&amp;T suffered two separate, sweeping exposures of customer data that together touched nearly every corner of its subscriber base. The first, confirmed on March 30, 2024, involved a leaked dataset from 2019 or earlier containing Social Security numbers, birth dates, account numbers, and passcodes for roughly 73 million current and former account holders—an incident now widely known as the <strong>AT&amp;T 73 million SSN breach March 2024</strong>. Less than four months later, on July 12, 2024, the telecom giant disclosed in a Securities and Exchange Commission (SEC) Form 8-K that attackers had raided a third-party cloud workspace and stolen call and text metadata for nearly all of its wireless customers—roughly 109 million accounts, alongside Cricket Wireless and mobile virtual network operator (MVNO) partners.</p>
-<p>Neither <strong>AT&amp;T data breach 2024</strong> disclosure resulted from a newly discovered zero-day exploit. While the origin of the legacy March dataset remained unconfirmed, the <strong>AT&amp;T Snowflake breach 109 million</strong> intrusion succeeded through a far more mundane failure: attackers logged directly into AT&amp;T’s cloud data warehouse using corporate and contractor passwords stolen years earlier by infostealer malware, bypassing no platform-level flaw because the accounts lacked multi-factor authentication (MFA) and network allowlisting. For subscribers wondering <strong>was my number in AT&amp;T breach</strong>, the <strong>AT&amp;T call and text logs breach</strong> did not expose message content or customer names, yet it mapped who contacted whom, how often, and for how long. Facing consolidated class-action lawsuits in the Northern District of Texas over both disclosures, AT&amp;T agreed in 2025 to a combined <strong>AT&amp;T $177 million settlement</strong>.</p>
-<h2>Timeline of intrusion, discovery, and disclosure</h2>
-<h3>The 2022–2023 metadata window and the March 2024 SSN leak</h3>
-<p>The call detail records (CDRs) stolen in 2024 captured customer communications from two distinct periods: a six-month window running from approximately May 1 through October 31, 2022, and a single day on January 2, 2023. Before that cloud theft became public, AT&amp;T was already managing fallout from the March 30, 2024 confirmation that a dataset posted on a cybercrime forum held personal records for 7.6 million current and 65.4 million former customers. In response to that March disclosure, AT&amp;T initiated account passcode resets for affected subscribers.</p>
-<h3>The 11-day April 2024 Snowflake intrusion</h3>
-<p>Between April 14 and April 25, 2024, threat actors accessed AT&amp;T’s workspace on the cloud data platform Snowflake and exfiltrated files containing the 2022 and 2023 call and text logs. AT&amp;T learned on April 19, 2024, that an attacker claimed to have unlawfully accessed and copied its call logs, immediately activating its incident response process and bringing in external cybersecurity experts.</p>
-<p>AT&amp;T’s compromise was part of a broader wave of intrusions hitting Snowflake customer environments. Also in April 2024, threat intelligence firm Mandiant received intelligence on database records traced to a victim’s Snowflake instance. By May 22, 2024, after uncovering evidence of a wider campaign, Mandiant contacted Snowflake and began alerting potential victims, eventually notifying roughly 165 potentially exposed organizations—with Cybersecurity Dive reporting that AT&amp;T was one of at least 100 companies impacted. Snowflake followed on May 30, 2024, with public detection and hardening guidance for its customers.</p>
-<h3>National-security delays, July disclosure, and legal aftermath</h3>
-<p>Although AT&amp;T detected the Snowflake theft on April 19, 2024, the company did not file its public SEC Form 8-K until July 12, 2024. Under Item 1.05(c) of Form 8-K, the FBI and the Department of Justice granted AT&amp;T two public disclosure delays—on May 9 and June 5, 2024—due to potential risks to national security and public safety. When AT&amp;T finally filed its report on July 12, it stated that it had closed off the point of unlawful access, understood that at least one person had been apprehended, and did not believe the stolen data was publicly available.</p>
-<p>Regulatory and legal penalties soon followed. In September 2024, the Federal Communications Commission (FCC) separately fined AT&amp;T $13 million in a Consent Decree over an earlier third-party vendor cloud breach, imposing stricter vendor-retention and governance requirements. In 2025, AT&amp;T agreed to the $177 million consolidated class-action settlement, allocating $149 million to the March 73 million SSN breach and $28 million to the July Snowflake call-log breach.</p>
-<h2>How the breach happened</h2>
-<h3>The technical vector: infostealer logs, not a Snowflake zero-day</h3>
-<p>Mandiant tracked the campaign behind the AT&amp;T cloud intrusion as <strong>UNC5537</strong>, a financially motivated threat cluster active since May 2024 that targeted Snowflake customer instances for data theft and extortion. Both Mandiant and Snowflake found no evidence that unauthorized access resulted from a vulnerability, misconfiguration, or breach of Snowflake’s own enterprise systems.</p>
-<p>Instead, UNC5537 relied on credentials previously harvested from non-Snowflake systems by consumer infostealer malware—including VIDAR, RISEPRO, REDLINE, RACOON STEALER, LUMMA, and METASTEALER. According to Mandiant and Snowflake’s joint analysis, at least 79.7% of the accounts leveraged by UNC5537 had prior credential exposure, with the earliest observed infostealer infection dating back to November 2020. In several investigations, Mandiant found that initial infostealer infections occurred on contractor laptops also used for personal activities such as gaming and downloading pirated software, giving attackers a bridge into multiple client environments.</p>
-<h3>Architectural and operational weaknesses</h3>
-<p>Mandiant identified three primary operational gaps that allowed UNC5537 to turn old infostealer logs into mass data exfiltration:</p>
+<h2 id="story">Half a year of who called whom</h2>
+<p>In May 2024, one of the biggest phone companies in the world appears to have paid a hacker to film himself pressing delete. According to WIRED, the price was about $370,000 in bitcoin. The hacker had first asked for a million dollars, and settled for a third of it.</p>
+<p>At that moment, almost nobody outside a small circle knew that anything had happened. The customers whose records were in the file certainly did not. They would find out on a Friday in July, and the file they heard about was not a list of passwords or card numbers. It was something stranger: a record of who had been calling and texting whom.</p>
+<p>This is the story of how that record got out, what it could and could not reveal, who was caught, who paid, and what is still unsettled at the end of 2026. We built it from AT&amp;T's own filing, the US phone regulator's order, prosecutors' announcements, court records and reporters who followed the money.</p>
+
+<h3>A company that keeps a diary without meaning to</h3>
+<p>AT&amp;T is enormous. The Federal Communications Commission (FCC), which regulates phone companies in the US, counts it at 117.9 million wireless subscribers, with $122.3 billion in operating revenue reported for 2024.</p>
+<p>A company that carries your calls cannot help knowing things about you. It has to know which number you dialled so the call arrives. It has to know how long you talked so it can account for it. Stack enough of those notes together and you get a diary that nobody sat down to write. It never says what you talked about. It does say that you rang one number every evening, another only on Sunday nights, and a third exactly once, for forty minutes.</p>
+<p>US law has a clunky name for this kind of information: customer proprietary network information, or CPNI. It covers things such as how much you use the service, who you reach with it and where it happens. Phone companies are required to take reasonable steps to stop other people getting at it. Keep that rule in mind, because it comes back with a bill attached.</p>
+<figure class="story-inline-photo"><img src="https://images.unsplash.com/photo-1579869847557-1f67382cc158?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A phone displaying social media apps on a wooden table" width="1200" height="800" loading="lazy"><figcaption><a href="https://unsplash.com/photos/black-iphone-4-on-brown-wooden-table-EQSPI11rf68">Photo: dole777 / Unsplash</a>. Illustration only: your phone company records who you contact, even when it never sees what you say.</figcaption></figure>
+
+<h3>19 April: somebody says they have the call logs</h3>
+<p>AT&amp;T's filing with the US Securities and Exchange Commission gives the official starting point. On 19 April 2024, the company learned that someone claimed to have accessed and copied AT&amp;T call logs.</p>
+<p>The company's investigation later concluded that the copying happened between 14 and 25 April. Read those two dates again. The warning arrived inside that window, not after it. The filing does not say what could still be reached after the 19th, or on which day the way in was shut.</p>
+<p>The files lived in a workspace, meaning one rented corner of a cloud service, where large amounts of data can be stored and searched. The records inside were not fresh. They covered calls and texts from roughly 1 May to 31 October 2022, plus a single day, 2 January 2023.</p>
+
+<h3>How the warning travelled</h3>
+<p>WIRED's reporting adds a chain that no official document spells out. In mid April, it said, an American hacker living in Turkey, believed to be John Erin Binns, contacted a security researcher who uses the name Reddington and told Reddington that he had Reddington's own AT&amp;T call logs.</p>
+<p>That is one way to get a person's attention. Reddington checked that the logs were real. Binns then allegedly said he had the logs of millions of other customers as well, pulled from a badly protected Snowflake account. Reddington told the security firm Mandiant, and Mandiant told AT&amp;T.</p>
+<p>So the alarm did not come from a flashing light in a server room. By this account it came from the alleged thief telling somebody, who passed it on.</p>
+
+<h3>A ransom, a video and a promise</h3>
+<p>Here the story turns into something a film script would be told to tone down. WIRED reported that AT&amp;T paid a member of the hacking group to delete the data and to prove it with a video. The man who was paid told the magazine he belonged to a group called ShinyHunters.</p>
+<p>WIRED did not simply take his word. It found a payment of about 5.7 bitcoin on 17 May using a public tracking tool, and a specialist firm, TRM Labs, saw a matching transfer worth roughly $373,646 at the time, while noting that nothing showed who controlled the wallets. Reddington, who acted as go-between and was paid a fee by AT&amp;T for doing so, also confirmed that a payment took place. AT&amp;T did not answer WIRED's request for comment, and we found no public statement from the company confirming the payment.</p>
+<p>The same report explains why the man who got the money was apparently not the man who took the files. Binns had been arrested in Turkey in May over a different matter, a 2021 theft from T-Mobile. Someone else who had access to the stored files collected instead.</p>
+<blockquote><p>A video of a file being deleted proves that one copy, on one screen, went away. It says nothing about the copy you were not shown. That is the awkward part of buying a promise from someone whose job is stealing.</p></blockquote>
+<p>Reddington told WIRED that the deleted set was the only complete one and that the data had probably not been posted. Reddington also said it was unclear how many people had been handed samples. As you will see, that caveat mattered.</p>
+
+<h3>Two quiet delays and one Friday</h3>
+<p>Public companies in the US are supposed to report a serious cyber incident quickly. AT&amp;T's report did not appear in April, May or June. The reason is written in the filing: on 9 May and again on 5 June, the Justice Department decided that a delay was warranted.</p>
+<p>The FBI told TechCrunch that AT&amp;T, the FBI and the Justice Department had agreed to hold back notification twice because of potential risks to national security or public safety. That is a serious phrase, and nobody in the material we read spells out what the risk was. A list of who calls whom can point towards people whose jobs depend on nobody knowing that.</p>
+<p>On 12 July 2024 the news came out. AT&amp;T's filing said the records covered nearly all of its wireless customers. It gave the Associated Press a figure of about 109 million customer accounts, and told TechCrunch it would notify around 110 million customers. The filing also said at least one person had been apprehended, and that the company did not believe the incident was likely to materially affect its finances.</p>
+
+<h3>The other AT&amp;T leak, the one with the Social Security numbers</h3>
+<p>If this story already sounds familiar, you may be remembering a different one. Less than four months earlier, on 30 March 2024, AT&amp;T had announced that a set of customer data had turned up on the dark web. It appeared to date from 2019 or earlier and touched about 7.6 million current account holders and 65.4 million former ones.</p>
+<p>That older set was personal in the ordinary sense: names, home addresses, phone numbers, dates of birth and Social Security numbers. It also held something that made security people wince. Each record carried the customer's account passcode, the short number you give to prove you are you, in scrambled form.</p>
+<p>A researcher, Sam Croley, showed TechCrunch that the scrambling gave the game away. Across 73 million records there were only about 10,000 different scrambled values, which happens to be the number of four digit codes that exist. The same code always looked the same, so by comparing records with known birthdays, house numbers and the like, the codes could be worked backwards. AT&amp;T reset millions of passcodes.</p>
+<p>AT&amp;T said it did not yet know whether that older data had come from its own systems or from a supplier, and that it had no evidence of anyone breaking into its systems to take it. A hacker had claimed to have it back in 2021, and the company had denied a breach then. Hold that thought too. State investigators had something to say about it later.</p>
+<p>So 2024 handed AT&amp;T customers two separate problems. One was who you are. The other, the subject of this page, was who you talk to.</p>
+
+<h3>What was in the files, and what was not</h3>
+<p>According to AT&amp;T's filing, for the periods covered the records identified:</p>
 <ul>
-<li><strong>No multi-factor authentication:</strong> Impacted Snowflake accounts were not configured with MFA, meaning a valid username and password alone granted entry.</li>
-<li><strong>Unrotated credentials:</strong> Passwords captured by infostealers years earlier—in some cases up to four years old—remained valid and had never been rotated.</li>
-<li><strong>Absent network allowlisting:</strong> Affected customer instances lacked IP allow lists to restrict connections to trusted corporate locations.</li>
+<li>the phone numbers that each AT&amp;T mobile number had been in contact with, including AT&amp;T landlines and numbers belonging to other companies;</li>
+<li>how many of those calls and texts there were;</li>
+<li>the total call time, added up for a day or for a month;</li>
+<li>for some records, one or more cell site identification numbers, which point to the mast a phone was using.</li>
 </ul>
-<p>Once inside a target environment, UNC5537 connected through Snowflake’s native web interface (SnowSight), the SnowSQL command-line tool on Windows Server 2022, DBeaver Ultimate, or an attacker utility named “rapeflake”—tracked by Mandiant as FROSTBITE, observed in both.NET and Java variants—to enumerate users, roles, session IDs, and organization names. The attackers then ran standard Snowflake SQL commands (<code>SHOW TABLES</code>, <code>SELECT * FROM</code>, <code>LIST</code>, <code>CREATE TEMPORARY STAGE</code>, <code>COPY INTO</code> with GZIP compression, and <code>GET</code>) to stage and download tables. To mask their origins and store stolen datasets, UNC5537 routed access through Mullvad and Private Internet Access VPNs, exfiltrated data via Moldovan VPS provider ALEXHOST SRL (AS200019), and staged files on international VPS hosts and MEGA.</p>
-<h3>Verifiable evidence, exposed metadata, and unconfirmed details</h3>
-<p>AT&amp;T’s SEC Form 8-K confirms the scope of the stolen metadata: the records excluded call or text content, customer names, SSNs, and dates of birth, but exposed every phone number an AT&amp;T or MVNO wireless line interacted with—including AT&amp;T wireline numbers and customers on rival carriers—along with interaction counts, aggregate daily or monthly call durations, and, for a subset of records, cell-site identification numbers. As AT&amp;T acknowledged in its filing, publicly available online tools can often tie a phone number back to a name, and call graphs at population scale reveal personal, medical, legal, and corporate relationships.</p>
-<p>Several details remain unconfirmed or reliant on external reporting rather than primary filings:</p>
+<p>The FCC's order puts that last group at roughly a quarter of all entries. A spokesperson told WIRED that the mast data did not record every tower for every call and was kept apart from individual calls, which made it hard to interpret.</p>
+<p>The missing things matter just as much. There was no content of calls or texts, no customer names, no Social Security numbers and no dates of birth. TechCrunch reported AT&amp;T as saying the data also lacked the time and date of each call or text.</p>
+<p>Before you relax, there is a catch, and AT&amp;T wrote it down itself: there are often ways, using public online tools, to find the name attached to a phone number. A file with no names is only nameless until somebody looks them up.</p>
+
+<h2 id="how">How it happened: a password, and nothing behind it</h2>
+<p>There was no dazzling trick here. No film hacker typed furiously while green text scrolled. Somebody signed in. To see why that was possible, you need to meet the service in the middle.</p>
+
+<h3>The warehouse called Snowflake</h3>
+<p>Snowflake is a company that rents out space where businesses keep very large tables of data and ask questions of them. Think of a warehouse where each customer has a locked bay, chooses their own locks and decides who holds the keys. AT&amp;T had a bay there, and so did many other large firms.</p>
+<p>In the spring of 2024, bay after bay was emptied. Mandiant, the security firm that investigated, said it and Snowflake had notified about 165 organisations that might be exposed. Ticketmaster, Santander, LendingTree and Advance Auto Parts were among the names that surfaced publicly. Mandiant also said it found no evidence that Snowflake's own company network had been broken into. Every case it handled traced back to a customer's stolen login.</p>
+<figure class="story-inline-photo"><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Server racks in a server room" width="1200" height="800" loading="lazy"><figcaption><a href="https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0">Photo: Kevin Ache / Unsplash</a>. Illustration only: cloud services rent out the space, and each customer still has to lock its own door.</figcaption></figure>
+
+<h3>The pickpockets of passwords</h3>
+<p>Where do stolen logins come from? Very often from a type of malicious program called an infostealer. It lands on a computer, usually disguised as something the owner wanted, and quietly copies the usernames and passwords saved in the browser. Those bundles are then traded online, sometimes for very little, and can sit around for years.</p>
+<p>Across this campaign, Mandiant found that most of the passwords the attackers used had been sitting in old infostealer hauls, some from as far back as 2020. At least 79.7% of the accounts used had been exposed before. In several investigations, the infected computer belonged to a contractor who used the same laptop for work and for games and pirated software.</p>
+<p>One honest warning: those findings describe the campaign as a whole. Neither AT&amp;T nor the FCC has said where the particular password for AT&amp;T's workspace came from, or whose computer it was taken from. State attorneys general say only that the hackers used stolen credentials.</p>
+
+<h3>Three protections that were not there</h3>
+<p>This is the part that turns a clever theft into an avoidable one. The FCC's order, whose facts AT&amp;T has admitted for the purpose of that settlement, describes three gaps.</p>
+<p><strong>First, no second check.</strong> Multi-factor authentication means that a password alone is not enough: you also need something you hold or something you are, such as a code, a key or your fingerprint. It had not been switched on for this workspace. Snowflake did not force customers to use it at the time.</p>
+<p><strong>Second, the list of allowed places was not applied.</strong> AT&amp;T's own policy required access to be limited to approved internet addresses, so that a login from a stranger's connection would be refused even with the right password. Because of what the order calls an accidental setup error, that limit was not properly enabled on the workspace the intruders reached.</p>
+<p><strong>Third, the data should not have been there.</strong> At the time of the breach, the records taken were older than AT&amp;T's own rules allowed it to keep.</p>
+<p>Any one of the three would have changed the story. A second check would have stopped the sign in. The address list would have turned it away. Deleting on schedule would have left far less to take.</p>
+<blockquote><p>The company had a rule for who could knock and a rule for when to throw things out. The lesson is not that rules are useless. It is that a rule written in a policy document does not lock anything until somebody checks that the switch is actually on.</p></blockquote>
+
+<h3>From one login to millions of records</h3>
+<p>Mandiant's account of the campaign shows how unhurried the rest was. Inside an account, the group it tracks as UNC5537 listed the tables to see what was there, picked the interesting ones, copied them into temporary holding areas, squashed the files to make them smaller and downloaded them. These are ordinary database commands. A temporary holding area disappears when the session ends, which is tidy housekeeping for a burglar.</p>
+<p>The attackers also used a custom tool that Mandiant calls FROSTBITE to look around, and connected through commercial privacy networks to hide where they were. Mandiant's conclusion was blunt: the campaign did not succeed because of anything especially new or sophisticated. It succeeded because of a busy market in stolen passwords and chances that victims had missed to make those passwords useless.</p>
+<p>A researcher quoted by WIRED added a detail about targeting. The group seems to have worked out that it could search collections of stolen logins for web addresses belonging to Snowflake accounts, build a list and script the whole run. If that reading is right, nobody had to choose AT&amp;T in particular. A matching password would have been enough to put it on the list.</p>
+
+<h3>What we still do not know about the way in</h3>
+<p>Several things that would complete the picture have not been made public: whose password it was, how long it had been available to criminals, whether anyone had signed in with it earlier, and how long the address limit had been set up wrongly. AT&amp;T has not published a technical report answering them, and the FCC's order does not.</p>
+
+<h2 id="motive">Why they did it: money, and wanting to be noticed</h2>
+<p>The motive is the least mysterious part. Prosecutors describe a business: get in, copy, then charge the victim to stay quiet, and sell what you can to anyone else who will buy. But the three men named in US charges are not identical characters.</p>
+
+<h3>The Canadian</h3>
+<p>Connor Riley Moucka, from Kitchener, Ontario, was 26 when he pleaded guilty on 5 August 2026. The Justice Department says that between February and October 2024, he and others used stolen logins to get at cloud data belonging to at least 165 customers of a US software company. The haul it describes is a grim shopping list: call and text history, banking and payroll information, driver's licence numbers, passport numbers and Social Security numbers.</p>
+<p>The group received more than $2.5 million in ransom payments, and Moucka personally took at least $495,000, according to the department. Victim companies suffered more than $9.5 million in actual losses, and that figure leaves out what happened to their customers, at least 100 million of them.</p>
+<p>Paying did not necessarily end it. In at least one case, prosecutors say, Moucka came back to extort the same victim again, using data about a government officer and the family of a former one. The department's case page lists the names he went by online, including judische and waifu.</p>
+
+<h3>The soldier</h3>
+<p>Cameron John Wagenius was a serving US soldier while doing much of this, last stationed in Texas. Online he was kiberphant0m. The Justice Department says that from April 2023 to December 2024 he and others obtained logins to at least 10 organisations, partly with a hacking tool he helped build, then tried to extort at least $1 million from them. He also tried to sell stolen data, and some of it was used for SIM swapping, which means persuading a phone company to move someone's number to a criminal's phone.</p>
+<p>In November 2024, he posted stolen call records of a government official and of relatives of another former official and demanded payment to hold back more. Prosecutors said one post suggested he wanted to retaliate for that arrest. KrebsOnSecurity reported that this came right after Moucka's arrest, and that the posts offered what Wagenius claimed were AT&amp;T call logs of Donald Trump, then president elect, and Kamala Harris, then vice president.</p>
+<p>CyberScoop reported two more details from officials. He had tried to sell stolen data to a foreign intelligence service and had looked up how to defect to Russia. And after investigators seized his devices in December 2024, he bought a new laptop against his commanding officer's order and kept using it in the barracks. As strategies for staying out of trouble go, it did not score well.</p>
+<p>At sentencing, the judge said he had been motivated by greed and a desire for notoriety.</p>
+
+<h3>The third man</h3>
+<p>John Erin Binns is charged alongside Moucka with wire fraud, computer fraud, identity theft and conspiracy. The Justice Department's case page lists him as not in US custody, and he had already been indicted over the 2021 T-Mobile theft. The charges against him have not been tested in a US court, so treat them as allegations.</p>
+<p>The FCC's order adds that of the three men apprehended and charged over attacks on Snowflake customers, one, who lives in Turkey, has been convicted and sentenced. It does not say by which court or for what, and we could not establish it from other official material.</p>
+
+<h2 id="outcome">What happened next: handcuffs, three bills and one long wait</h2>
+<p>The criminal cases and the money moved on separate tracks, and neither moved quickly.</p>
+
+<h3>The sentences so far</h3>
+<p>Wagenius pleaded guilty in two Washington state federal cases in 2025. On 25 September 2026 he was sentenced to 70 months in prison and ordered to repay $294,978.</p>
+<p>Moucka was extradited from Canada in July 2025. He faces a minimum of two years for the identity theft count and up to 30 years on the other counts. His sentencing was first set for 27 October 2026. It has since moved twice, and the latest entry on the court docket, dated 17 November 2026, puts it at 16 June 2027. Coverage written over the summer still shows the old date.</p>
+
+<h3>Bill one: the phone regulator, $15 million</h3>
+<p>On 18 December 2026 the FCC announced a settlement. AT&amp;T pays $15 million to the US Treasury and agrees that at least $75 million will be spent on privacy and data protection during the three year term. The order calls this the largest known exposure of this kind of phone information in US history.</p>
+<p>AT&amp;T says it has already spent: more than $45 million in 2025 on safeguards, including nearly $20 million on network scanning and second check tools and more than $20 million on watching for stolen credentials on the dark web.</p>
+<p>The settlement also reads like a list of lessons turned into homework. AT&amp;T must use sign in checks that resist phishing, or reasonable substitutes, for everyone reaching the platforms that hold this data, suppliers included. It must watch for stolen passwords, guard against malicious software, keep and study activity logs, assess its risks regularly and report any serious failure to comply within 30 days. Its security programme has to take account of well known frameworks, including the US standards body's Zero Trust model, which in plain words means: do not trust a connection just because it has a password.</p>
+
+<h3>Bill two: the states, $59 million</h3>
+<p>One day earlier, on 17 December 2026, 43 state attorneys general announced a $59 million settlement covering both 2024 incidents. Their investigation concluded that AT&amp;T had failed to put in place commonly used security improvements, including some available on the cloud platform itself, and had not told customers about one of the breaches in time.</p>
+<p>Which one? The older one. The states found that data with more than 70 million records, mostly of former customers and including about 39 million Social Security numbers, was taken between June 2019 and May 2020, appeared on the dark web at several points afterwards, and that until 2024 AT&amp;T maintained it had not come from its network. That is the conclusion of the states' investigation, ended by settlement and not tested at trial. It is noticeably firmer than what the company said in March 2024.</p>
+<p>The states also require encryption, access controls, activity tracking, a system to stop data leaving, yearly staff training that covers phishing and social engineering, a written plan for handling incidents and tighter control of suppliers.</p>
+
+<h3>Bill three: the customers, $177 million</h3>
+<p>Lawsuits piled up over both leaks. The cases about the older data were gathered in Texas, the ones about Snowflake in Montana, and in March 2025 the parties agreed to settle them together in Texas. A judge gave final approval on 2 October 2026. AT&amp;T settled without admitting liability.</p>
+<p>The split is lopsided, for a reason. About $149 million goes to the older leak, with its Social Security numbers, and about $28 million to the call records, according to FOX 4's summary of the court order. It reported estimates of roughly $6.50 to $7.10 for an ordinary claimant in the call records group, with more for people who could document real losses. Half a year of your calling history, valued at about the price of a sandwich.</p>
+<p>The claim window closed on 18 December 2025. On 17 November 2026 the official site said no money had been sent, because payments wait until appeals are finished, and that none was expected in 2026.</p>
+
+<h3>This was not the first time a supplier's cupboard was opened</h3>
+<p>There is an earlier chapter that rarely gets mentioned. In January 2023 intruders took data about more than 8.9 million AT&amp;T mobile customers from a supplier that AT&amp;T used for marketing, billing and personalised videos. The FCC concluded that the information should have been deleted in 2017 or 2018. AT&amp;T paid $13 million in September 2024 and agreed to watch its suppliers and their deletion habits more closely.</p>
+<p>Different company holding the data, different route in, and the same stubborn theme: information that had outlived its purpose was still sitting somewhere a thief could find it.</p>
+
+<h3>What would have stopped it</h3>
+<p>This section is our analysis, built on the facts above. It is not a new finding.</p>
+<p>Start with deletion, because it is the only defence that works even after every other one has failed. A record that no longer exists cannot be stolen, sold or ransomed. The data here was past its keeping date.</p>
+<p>Next, make the password insufficient. Phishing resistant sign in, such as a physical security key or a passkey, would have left a copied password useless on its own.</p>
+<p>Then check the settings by machine, not by memory. A policy that limits access by internet address only helps if something regularly confirms that every workspace has the limit switched on.</p>
+<p>Finally, assume some passwords are already out there. Watching stolen password collections for your own domain and changing anything that appears closes a door that, in this campaign, had sometimes stood open for years.</p>
+
+<h2 id="for-you">If your number is in those files</h2>
+<p>First, the calm part. No message content, names or Social Security numbers were in this data. In December 2026 the regulator recorded that, according to AT&amp;T, there was no other sign of the files being published, beyond the hackers' own claim to have matched names to some of them. The posts about officials described above are the known exception. For most people the direct danger appears limited.</p>
+<p>Now the careful part. Data that has been copied cannot be recalled, a payment for deletion is a promise, and samples may have been passed around.</p>
+
+<h3>What a list of calls can give away</h3>
+<p>Think about your own past six months. Which numbers do you ring most? If someone could match those numbers to names, they could sketch your family, your closest friends and where you work. A single call to a clinic, a lawyer or a helpline can say something you have told nobody. Where mast numbers are attached, they can hint at the area you were in.</p>
+<p>For a criminal, that is raw material for a believable story. A caller who says they are ringing from your bank is easier to believe if they know which bank you ring. A message that pretends to be from your sister works better if the sender knows you have a sister you text daily.</p>
+
+<h3>The scams to expect</h3>
 <ul>
-<li><strong>Reported extortion payment:</strong> Threat-intelligence and <em>Wired</em> reporting indicate UNC5537 extracted roughly $370,000 in cryptocurrency from AT&amp;T through a middleman in exchange for proof of deletion, a payment not mentioned in AT&amp;T’s SEC Form 8-K.</li>
-<li><strong>Origin of the March 2024 leak:</strong> While AT&amp;T confirmed the 73 million legacy records from 2019 or earlier were authentic, how that dataset originally escaped remained unconfirmed.</li>
-<li><strong>Attribution and tooling:</strong> Mandiant assesses with only moderate confidence that UNC5537 consists of members in North America collaborating with an associate in Turkey, and has not yet recovered a complete sample of FROSTBITE.</li>
+<li><strong>The settlement text.</strong> "Your AT&amp;T payment is ready, confirm your details." Claims are closed, and the official site says valid claimants do not need to do anything. A message asking you to file now, pay a release fee or type in bank details is not from the court.</li>
+<li><strong>The familiar name.</strong> A text claiming to be from someone you know, from a new number, with an urgent money problem. Ring the old number before you send anything.</li>
+<li><strong>The helpful caller.</strong> Someone who mentions a business you really do call and asks for a code that has just arrived on your phone. No honest caller needs that code.</li>
 </ul>
 
-<h2>Why it happened and attacker motive</h2>
-<h3>Financial extortion and the value of call metadata</h3>
-<p>The <strong>AT&amp;T Snowflake breach 109 million</strong> intrusion was driven by direct financial gain rather than nation-state espionage. Mandiant tracks the threat cluster behind the campaign as UNC5537, a financially motivated group active since May 2024 that systematically raided Snowflake customer environments to steal corporate datasets, advertise them on cybercriminal forums, and extort victim organizations. According to <em>Wired</em> and threat-intelligence reporting, UNC5537 allegedly extracted roughly $370,000 in cryptocurrency from AT&amp;T through a middleman in exchange for proof that the stolen call-log dataset had been deleted. AT&amp;T did not mention or confirm any extortion payment in its July 2024 SEC Form 8-K.</p>
-<p>At first glance, the <strong>AT&amp;T call and text logs breach</strong> might appear less damaging than a leak of Social Security numbers because it excluded message content, audio, customer names, and dates of birth. Yet call detail records remain highly prized by extortionists and data brokers because population-scale call graphs expose personal, medical, legal, and corporate relationships. As AT&amp;T acknowledged in its regulatory filing, publicly available online lookup tools can often link a raw telephone number back to an individual's name. For subscribers asking <strong>was my number in AT&amp;T breach</strong>, that relational map also creates secondary risks: attackers or downstream buyers can use known contact patterns to craft convincing pretexting and spear-phishing lures that impersonate trusted callers.</p>
-<h3>Systemic incentives: the infostealer economy and contractor sprawl</h3>
-<p>UNC5537 did not need zero-day exploits or custom zero-click malware to pull off the <strong>AT&amp;T data breach 2024</strong> cloud theft. Instead, the group capitalized on an active underground infostealer economy in which massive lists of stolen credentials circulate both for free and for sale inside and outside the dark web. Stolen credentials ranked as the fourth most common initial intrusion vector in 2023, accounting for 10% of observed breaches. When corporate or contractor passwords captured by consumer infostealers remain unrotated for years—up to four years in some Snowflake cases—attackers can simply buy or download old logs and walk through the front door.</p>
-<p>Third-party access patterns compounded that exposure. In several Snowflake investigations, Mandiant traced the initial infostealer infection to contractor laptops that were also used for personal activities such as gaming and downloading pirated software. Because contractors frequently use unmonitored personal devices to administer systems across multiple client organizations—often holding IT or administrator-level privileges—a single compromised laptop can hand attackers keys to several enterprises at once. Combined with the absence of multi-factor authentication (MFA) and network allowlists on affected Snowflake instances, the economic incentives heavily favored low-effort, high-volume credential-stuffing campaigns.</p>
-<h2>What happened next: investigation, regulatory response, and aftermath</h2>
-<h3>Law enforcement coordination and the disclosure standoff</h3>
-<p>When AT&amp;T learned on April 19, 2024, that an attacker claimed to have copied its call logs, the company immediately triggered its incident response process and brought in external cybersecurity investigators. Behind the scenes, the FBI and the Department of Justice (DOJ) stepped in. Under Item 1.05(c) of SEC Form 8-K, companies may delay public reporting if the U.S. Attorney General determines that disclosure poses a substantial risk to national security or public safety. The DOJ granted AT&amp;T two such delays—on May 9 and June 5, 2024—while AT&amp;T, the FBI, and the DOJ shared threat intelligence to support federal investigative equities and AT&amp;T's containment work.</p>
-<p>By the time AT&amp;T filed its Form 8-K on July 12, 2024, the company reported that it was cooperating with law enforcement to arrest the perpetrators, understood that at least one person had been apprehended, and did not believe the stolen call records were publicly available. In parallel, Mandiant and Snowflake conducted a joint investigation, coordinating with law enforcement and notifying approximately 165 potentially exposed organizations through Mandiant's Victim Notification Program starting on May 22, 2024.</p>
-<h3>Regulatory rulings and the $177 million settlement</h3>
-<p>The fallout from 2024 stretched well beyond immediate incident response. In September 2024, the Federal Communications Commission (FCC) separately fined AT&amp;T $13 million in a Consent Decree stemming from an earlier third-party vendor cloud breach, imposing strict vendor-retention and data-governance mandates on the carrier.</p>
-<p>Civil litigation quickly consolidated around both major disclosures of the year. Dozens of class-action lawsuits filed in the Northern District of Texas targeted AT&amp;T over both the <strong>AT&amp;T 73 million SSN breach March 2024</strong> and the July Snowflake call-log compromise. In 2025, AT&amp;T agreed to a combined <strong>AT&amp;T $177 million settlement</strong> to resolve the consolidated claims, allocating $149 million to the March leak of 73 million legacy SSNs and passcodes and $28 million to the July Snowflake call-and-text metadata theft.</p>
-<h3>Architectural changes, customer remediation, and verified record revisions</h3>
-<p>On the technical front, AT&amp;T stated in its SEC filing that it had closed off the point of unlawful access, implemented additional cybersecurity measures, and would notify current and former affected customers. For the March 2024 SSN and passcode leak, AT&amp;T also reset customer account passcodes, while security guidance for affected subscribers from 2019 or earlier emphasized placing credit freezes, rotating wireless PINs, and enabling port-out or SIM-swap locks. Across the broader cloud ecosystem, Snowflake published detection and hardening guidance on May 30, 2024, Mandiant followed with a Snowflake threat-hunting guide on June 17, 2024, and Snowflake moved to enforce mandatory MFA policies for enterprise customer accounts.</p>
-<p>Several official figures and corporate assessments help clarify the verified record. First, while AT&amp;T's Form 8-K described the call-log theft only as affecting "nearly all" wireless and MVNO customers without printing a headcount, AT&amp;T's annual report for the compromised period placed the total at nearly 110 million customers—roughly 109 million accounts alongside Cricket Wireless and MVNO partners. Second, in its July 12, 2024 Form 8-K—signed by Senior Vice President, Secretary, and Chief Privacy Officer Stacey Maris—AT&amp;T formally assessed that the incident had not had a material impact on its operations and was not reasonably likely to materially affect its financial condition or results of operations. Whether that assessment holds over the long term alongside the $177 million civil payout and $13 million FCC Consent Decree remains a defining question of AT&amp;T's 2024 security reckoning.</p>
+<h3>What is worth doing</h3>
+<ol>
+<li><strong>Put a PIN on your mobile account.</strong> The US cybersecurity agency CISA advises it, because it makes it harder for someone to move your number to their own phone.</li>
+<li><strong>Move important accounts off text message codes.</strong> CISA recommends passkeys or security keys where you can, and an authenticator app as the next best choice, then switching the text message option off.</li>
+<li><strong>Use a password manager and unique passwords,</strong> so that one stolen login does not open the rest.</li>
+<li><strong>Agree a family check.</strong> A word only your household knows ends most "it is me, send money" calls in seconds.</li>
+<li><strong>Slow down anything urgent.</strong> Hang up, then call back on a number you already had.</li>
+</ol>
+<p>Changing your phone number is not worth it for most people. The old records describe 2022, and a new number does not erase them. If you have a specific safety worry, for example a person who must never learn whom you contact, speak to a local support service or the police, since that situation needs more than a checklist.</p>
 
-<h2>Practical lessons from the 2024 AT&amp;T breaches</h2>
-<h3>For security teams: closing the credential and contractor gap</h3>
-<p>The <strong>AT&amp;T Snowflake breach 109 million</strong> intrusion demonstrated that an enterprise does not need to suffer a zero-day software flaw to lose nearly its entire customer call history. Mandiant’s investigation found no evidence of a vulnerability or breach inside Snowflake’s own systems; instead, attackers walked in using corporate and contractor passwords harvested years earlier by infostealer malware. At least 79.7% of the accounts leveraged by UNC5537 had prior credential exposure, with the earliest observed infection dating back to November 2020.</p>
-<p>For defenders, the <strong>AT&amp;T data breach 2024</strong> campaign points to four concrete operational fixes:</p>
+<h3>Why there is no lookup by number</h3>
+<p>Breach checkers usually search by email address. This theft was about phone numbers and calls, and we know of no public tool that lets you search these files, which is a good thing. Anyone offering to tell you whether your number is inside, in exchange for your details or a fee, is asking for exactly what you should not hand over. AT&amp;T said it would notify affected current and former customers. People with other carriers who merely exchanged calls with an AT&amp;T number may never have been told.</p>
+
+<h3>Still open at the end of 2026</h3>
 <ul>
-<li><strong>Enforce multi-factor authentication (MFA) and network allow lists universally:</strong> Impacted Snowflake accounts lacked MFA and IP restrictions, allowing attackers to log in from commercial VPNs with only a username and password. Snowflake subsequently moved to enforce mandatory MFA policies for enterprise customer accounts.</li>
-<li><strong>Monitor infostealer logs and expire stale credentials:</strong> Passwords stolen by infostealers remained valid for up to four years without rotation. Continuous credential monitoring and strict rotation policies can cut off old logs before brokers aggregate them.</li>
-<li><strong>Lock down contractor and vendor access:</strong> Mandiant traced multiple initial infections to unmonitored contractor laptops used for personal gaming and pirated software downloads—devices that often hold administrator privileges across several client organizations at once. In parallel, the FCC’s $13 million Consent Decree over an earlier AT&amp;T vendor breach underscored the need for strict third-party data-retention and governance rules.</li>
-<li><strong>Audit cloud query logs for staging activity:</strong> Default 365-day retention in Snowflake’s monitoring views allows security teams to hunt backward for abnormal client applications and bulk export commands such as <code>SHOW TABLES</code> and <code>COPY INTO</code>.</li>
+<li>Whose password opened the workspace, and how it was stolen.</li>
+<li>Whether every copy and sample of the data is gone.</li>
+<li>What the national security concern behind the two delays was.</li>
+<li>What sentence Moucka will receive, and what, if anything, happens to the case against Binns in the US.</li>
+<li>When settlement money will actually reach people.</li>
 </ul>
-<h3>For affected individuals: why metadata and legacy leaks linger</h3>
-<p>For consumers, the two disclosures carry different shelf lives. The <strong>AT&amp;T 73 million SSN breach March 2024</strong> exposed permanent identifiers—Social Security numbers and dates of birth—from 2019 or earlier, which cannot be reset like a password. By contrast, the <strong>AT&amp;T call and text logs breach</strong> excluded names, SSNs, and message content, yet exposed call graphs, interaction counts, aggregate durations, and certain cell-site identifiers for May through October 2022 and January 2, 2023.</p>
-<p>Because publicly available lookup tools can often tie a raw phone number back to a name, metadata alone maps personal, medical, legal, and corporate relationships at scale. Anyone wondering <strong>was my number in AT&amp;T breach</strong> should also keep in mind that the July 2024 dataset captured not only AT&amp;T wireless subscribers, Cricket Wireless users, and MVNO partners, but also AT&amp;T wireline numbers and rival-carrier customers who called or texted an AT&amp;T line during those windows.</p>
-<h2>Concrete remediation steps for exposed customers</h2>
-<h3>Securing credit and wireless accounts after the March 2024 leak</h3>
-<p>If you held an AT&amp;T account in 2019 or earlier, treat your Social Security number and birth date as compromised and take three immediate steps:</p>
-<ul>
-<li><strong>Place credit freezes:</strong> Freeze your credit files so new lines of credit cannot be opened using exposed SSNs and dates of birth.</li>
-<li><strong>Rotate wireless PINs and passcodes:</strong> Although AT&amp;T initiated account passcode resets after confirming the March 30, 2024 leak, verify that your current wireless PIN and account passcode are unique and not reused elsewhere.</li>
-<li><strong>Enable port-out and SIM-swap locks:</strong> Turn on carrier-level number locks to stop attackers from transferring your phone number to another SIM card or carrier using leaked account details.</li>
-</ul>
-<h3>Defending against metadata abuse and tracking the settlement</h3>
-<p>Because call-detail records reveal who you speak with and how often, exposed metadata raises the risk of pretexting and spear-phishing schemes that impersonate familiar contacts. Treat unexpected calls, texts, or urgent requests from supposedly known parties with skepticism, and verify sensitive financial or account requests through an independent channel.</p>
-<p>Finally, watch for official breach notices and claim deadlines. AT&amp;T committed in its SEC Form 8-K to notifying current and former affected customers, and claims from both the March 73 million SSN leak ($149 million allocation) and the July Snowflake call-log theft ($28 million allocation) were consolidated into the 2025 <strong>AT&amp;T $177 million settlement</strong> in the Northern District of Texas.</p>
+<p>The short version of the whole affair fits in a sentence: a stolen password met an account with no second check, holding records that should already have been deleted. The long version took two and a half years, three men, one regulator, 43 states and a federal court, and it is not quite finished.</p>
