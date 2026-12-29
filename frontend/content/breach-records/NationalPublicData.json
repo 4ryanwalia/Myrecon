@@ -1,0 +1,36 @@
+{
+  "name": "NationalPublicData",
+  "title": "National Public Data",
+  "domain": "nationalpublicdata.com",
+  "checked": "2026-12-29",
+  "sensitive": false,
+  "lead": "A background check company lost a huge file of names, addresses and Social Security numbers. Researchers counted 272 million unique numbers.",
+  "summary": [
+    "National Public Data, run by Jerico Pictures in Florida, said a hacker was trying to get into its data in late December 2023. Copies were offered for sale in April 2024 and posted for free that summer.",
+    "The company filed for bankruptcy in October 2024. The case was dismissed the same month."
+  ],
+  "how": "The company has not published how the intruder got in. A sister website was later found to be hosting a file with passwords in plain text, but nothing shows that was the way in.",
+  "motive": ["The data was offered for sale at 3.5 million dollars before copies were posted for free."],
+  "incident": { "date": "2024-04-07", "label": "Data offered for sale", "source": "krebs" },
+  "public": { "date": "2024-08-12", "label": "Company confirmed an incident", "source": "krebs" },
+  "status": { "confirmed": true, "text": "Confirmed by the company in August 2024", "source": "krebs" },
+  "count": { "value": 272000000, "approximate": true, "unit": "Social Security numbers", "by": "Atlas Data Privacy Corp., as reported by KrebsOnSecurity", "source": "krebs" },
+  "exposed": [
+    { "data": "Social security numbers", "source": "krebs" },
+    { "data": "Names", "source": "krebs" },
+    { "data": "Physical addresses", "source": "krebs" },
+    { "data": "Phone numbers", "source": "krebs" },
+    { "data": "Email addresses", "note": "In separate files, not beside the Social Security numbers", "source": "troyhunt" },
+    { "data": "Dates of birth", "source": "therecord" }
+  ],
+  "disputed": [
+    { "text": "Headlines spoke of nearly 3 billion people. The figure counts rows, and one person often fills many rows.", "source": "troyhunt" },
+    { "text": "The company first gave notice to about 1.35 million people, then told a bankruptcy court it might have to notify hundreds of millions.", "source": "trustee" }
+  ],
+  "sources": {
+    "krebs": { "publisher": "KrebsOnSecurity", "title": "NationalPublicData.com hack exposes a nation's data", "url": "https://krebsonsecurity.com/2024/08/nationalpublicdata-com-hack-exposes-a-nations-data/" },
+    "troyhunt": { "publisher": "Troy Hunt", "title": "Inside the 3 billion people National Public Data breach", "url": "https://www.troyhunt.com/inside-the-3-billion-people-national-public-data-breach/" },
+    "therecord": { "publisher": "The Record", "title": "National Public Data files for bankruptcy, citing fallout from cyberattack", "url": "https://therecord.media/national-public-data-bankruptcy-cyberattack" },
+    "trustee": { "publisher": "US Bankruptcy Court filing on CourtListener", "title": "Emergency motion of the United States Trustee to dismiss, case 24-20281", "url": "https://storage.courtlistener.com/recap/gov.uscourts.flsb.821318/gov.uscourts.flsb.821318.24.0.pdf" }
+  }
+}
