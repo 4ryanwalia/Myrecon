@@ -176,7 +176,8 @@ const HEAD = (opts) => `<!DOCTYPE html>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css?v=16">
   <link rel="stylesheet" href="/assets/css/fx.css?v=10">
-  <link rel="stylesheet" href="/assets/css/breaches.css?v=4">
+  <link rel="stylesheet" href="/assets/css/breaches.css?v=4">${opts.extraCss ? `
+  <link rel="stylesheet" href="${opts.extraCss}">` : ""}
 ${opts.jsonLd ? `  <script type="application/ld+json">${opts.jsonLd}</script>\n` : ""}${opts.extraLd ? `  <script type="application/ld+json">${opts.extraLd}</script>\n` : ""}${opts.faqLd ? `  <script type="application/ld+json">${opts.faqLd}</script>\n` : ""}  <link rel="alternate" type="application/rss+xml" title="MyRecon: The Breach Files" href="${SITE}/breaches/feed.xml">
 </head>
 <body>
@@ -308,6 +309,7 @@ function article(c, all) {
       jsonLd,
       extraLd: crumbs,
       faqLd,
+      extraCss: c.longform ? "/assets/css/breach-story.css" : "",
     }) +
       `  <main id="main" class="container">
     <article class="article breach-article cf-article">
@@ -325,11 +327,15 @@ function article(c, all) {
 
 ${facts ? `      <dl class="cf-facts">\n${facts}\n      </dl>\n` : ""}${c.exposed && c.exposed.length ? `      <p class="cf-exposed"><b>What was exposed:</b> ${esc(c.exposed.join(" · "))}</p>\n` : ""}
       <nav class="bx-story-nav" aria-label="In this story"><a href="#story">The story</a><a href="#how">How it happened</a><a href="#motive">The motive</a><a href="#outcome">The outcome</a><a href="#cfEmail">Were you part of it?</a></nav>
-      <section class="bx-story-section"><h2 id="story">The story behind the breach</h2>${storyParagraphs(story.background)}</section>
+${c.longform ? `      <section class="bx-tale" aria-label="The full story">
+        <span class="bx-byline">MyRecon research · the story in plain words</span>
+        <p class="bx-check-note">Researched and written by MyRecon from the public sources listed at the end of this page. Last checked <time datetime="${esc(c.updated || c.published)}">${esc(prettyDate(c.updated || c.published))}</time>. ${mins} minute read.</p>
+${c.body}
+      </section>` : `      <section class="bx-story-section"><h2 id="story">The story behind the breach</h2>${storyParagraphs(story.background)}</section>
       <section class="bx-story-section"><h2 id="how">How did it happen?</h2>${storyParagraphs(story.how)}</section>
       <section class="bx-story-section"><h2 id="motive">What was the motive?</h2>${storyParagraphs(story.motive.length ? story.motive : [unknownMotive])}<p class="bx-check-note">Claims and demands are reported as such; they do not establish every attacker's intention.</p></section>
       <section class="bx-story-section"><h2 id="outcome">What was the outcome?</h2>${storyParagraphs(story.outcome.length ? story.outcome : ['The public record does not establish a final outcome.'])}</section>
-      <details class="bx-full-story"><summary>Read the full account and timeline · ${mins} min</summary>${c.body}</details>
+      <details class="bx-full-story"><summary>Read the full account and timeline · ${mins} min</summary>${c.body}</details>`}
 
       <!-- After the reporting, not before it. Somebody who has just read how a
            breach unfolded is far likelier to want the check than someone who

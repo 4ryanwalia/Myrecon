@@ -562,9 +562,12 @@ function readStory(name, dir = STORY_DIR) {
   if (!fs.existsSync(file)) return null;
   const raw = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "").trim();
   const head = raw.match(/^<!--\s*(\{[\s\S]*?\})\s*-->/);
-  let timeline = [];
+  let timeline = [], longform = false, checked = null;
   if (head) {
     const meta = JSON.parse(head[1]);
+    // Long researched stories carry their own byline and check date.
+    longform = meta.longform === true;
+    checked = validDate(String(meta.checked || "")) === String(meta.checked) ? String(meta.checked) : null;
     timeline = (meta.timeline || [])
       .filter((t) => Array.isArray(t) && validDate(String(t[0])) === String(t[0]) && t[1])
       .map(([date, label]) => [String(date), String(label).slice(0, 48)])
@@ -575,7 +578,7 @@ function readStory(name, dir = STORY_DIR) {
     throw new Error(`${name}: a breach story needs an h2#story and an h2#story-sources`);
   }
   if (/[\u2013\u2014]/.test(html)) throw new Error(`${name}: breach story contains an en or em dash`);
-  return { html, timeline };
+  return { html, timeline, longform, checked };
 }
 
 /** Like sanitise(), plus h2/h3, blockquote, and trusted figures/images. Only known section ids survive on h2. */
@@ -746,7 +749,7 @@ function article(b, editorial, siblings, tale = readStory(b.Name)) {
     headline: own ? `${phrase}: ${countText(b)}` : `${phrase}: ${num(b.PwnCount)} email addresses listed`,
     description: lead,
     // Use the dated MyRecon revision. HIBP dates belong to the source record.
-    dateModified: own ? own.checked : archiveUpdate?.date,
+    dateModified: tale?.checked || (own ? own.checked : archiveUpdate?.date),
     citation: own ? Object.values(own.sources).map(s => ({ "@type": "CreativeWork", name: `${s.publisher}: ${s.title}`, url: s.url })) : { "@type": "CreativeWork", name: `${b.Title} entry in Have I Been Pwned`, url: recordUrl },
     author: { "@type": "Organization", name: "MyRecon", url: `${SITE}/about.html` },
     editor: { "@type": "Person", "@id": `${SITE}/founder.html#person`, name: "Aryan Walia", url: `${SITE}/founder.html` },
@@ -844,8 +847,8 @@ ${b.IsSensitive ? `      <aside class="bx-check" id="bxSensitive">
       </form>
 `}
 ${tale ? `      <section class="bx-tale" data-story-timeline aria-label="The story of the ${esc(b.Title)} breach">
-        <span class="bx-byline">The story, in plain words</span>
-${tale.html.replace(/<h2 id="how">/, heading => storyTimeline(tale.timeline) + heading)}
+        <span class="bx-byline">${tale.longform ? "MyRecon research · the story in plain words" : "The story, in plain words"}</span>
+${tale.longform && tale.checked ? `        <p class="bx-check-note">Researched and written by MyRecon from the public sources listed at the end of this story. Last checked <time datetime="${tale.checked}">${prettyDate(tale.checked)}</time>.</p>\n` : ""}${tale.html.replace(/<h2 id="how">/, heading => storyTimeline(tale.timeline) + heading)}
       </section>
 ` : ""}${editorial ? `      <section class="bx-editorial">
         <span class="bx-byline">MyRecon's take</span>
