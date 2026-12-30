@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-29T08:24:45.651Z",
+  "generated": "2026-12-30T07:59:24.183Z",
   "source": "Have I Been Pwned and MyRecon",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
-  "total_accounts": 6352250372,
+  "total_accounts": 6599825022,
   "breaches": [
     {
       "name": "LeakedCx",
@@ -263,12 +263,12 @@
     {
       "name": "StanleyBlackAndDecker",
       "title": "Stanley Black & Decker",
-      "source": "Have I Been Pwned",
+      "source": "MyRecon",
       "slug": "stanleyblackanddecker",
       "url": "https://www.myrecon.xyz/breaches/stanleyblackanddecker.html",
       "domain": "stanleyblackanddecker.com",
       "breach_date": "2026-12-17",
-      "added_date": "2026-12-23T18:38:13Z",
+      "added_date": "2026-12-17T00:00:00Z",
       "accounts": 4571203,
       "data_classes": [
         "Email addresses",
@@ -278,35 +278,70 @@
         "Support tickets",
         "Warranty claims"
       ],
-      "verified": true,
+      "verified": false,
       "sensitive": false,
       "stealer_log": false,
-      "logo": "https://logos.haveibeenpwned.com/StanleyBlackAndDecker.png",
-      "severity": 64,
-      "band": "Severe",
+      "count_unit": "email_addresses",
+      "count_approximate": false,
+      "counted_by": "Have I Been Pwned, as reported by Ransomnews",
+      "attribution": {
+        "required": true,
+        "source": "MyRecon",
+        "source_url": "https://www.myrecon.xyz/breaches/",
+        "distributor": "MyRecon",
+        "distributor_url": "https://www.myrecon.xyz",
+        "licence": "https://creativecommons.org/licenses/by/4.0/",
+        "notice": "This record was compiled by MyRecon from the sources it lists. If you publish it you must credit MyRecon with a link to https://www.myrecon.xyz/breaches/. The number affected was counted by Have I Been Pwned, as reported by Ransomnews."
+      },
+      "sources": [
+        {
+          "publisher": "Ransomnews",
+          "title": "Stanley Black and Decker named in Redwire data claim",
+          "url": "https://ransomnews.com/stanley-black-decker-redwire-claim-2026/"
+        },
+        {
+          "publisher": "Ransomnews",
+          "title": "Redwire lists Navient, Freedom Mortgage and 17 others",
+          "url": "https://ransomnews.com/redwire-navient-freedom-mortgage-christmas-claims-2026/"
+        },
+        {
+          "publisher": "GovInfoSecurity",
+          "title": "Breach roundup, 24 December 2026",
+          "url": "https://www.govinfosecurity.com/breach-roundup-digicert-falls-to-digital-skimming-attack-a-33819"
+        }
+      ],
+      "checked": "2026-12-30",
+      "logo": null,
+      "severity": 59,
+      "band": "Serious",
       "data_provider": null,
-      "summary": "In December 2026, the Redwire extortion group claimed to have breached tool manufacturer Stanley Black & Decker, the parent company of brands including DeWalt, Craftsman and Black+Decker. Redwire subsequently published over 7M support tickets and 9M customer records allegedly sourced from the company's global Zendesk support platform. The data contained 4.6M unique email addresses along with…",
+      "summary": "A new extortion group calling itself Redwire listed Stanley Black & Decker on 17 December 2026 and released files after a deadline the next day. The files hold customer contact details and support tickets with product, purchase and warranty information. We found no public statement from the company.",
       "story": {
         "background": [
-          "In December 2026, the Redwire extortion group claimed to have breached tool manufacturer Stanley Black & Decker , the parent company of brands including DeWalt, Craftsman and Black+Decker. Redwire subsequently published over 7M support tickets and 9M customer records allegedly sourced from the company's global Zendesk support platform. The data contained 4.6M unique email addresses along with names, phone numbers and physical addresses.",
-          "The support tickets also contained product, purchase and warranty information. Victims later reported receiving emails purporting to be from Redwire containing an \"SBD Data Breach Notice\" and a link to the leaked data which which were allegedly sent with \"United Healthcare Group\" email headers."
+          "A new extortion group calling itself Redwire listed Stanley Black & Decker on 17 December 2026 and released files after a deadline the next day.",
+          "The files hold customer contact details and support tickets with product, purchase and warranty information. We found no public statement from the company."
         ],
         "how": [
-          "The published account does not explain the exact way the data was obtained."
+          "Nothing public explains how the data was taken. The group says it came from the company's Zendesk customer support system, which has not been confirmed."
         ],
         "motive": [
-          "In December 2026, the Redwire extortion group claimed to have breached tool manufacturer Stanley Black & Decker , the parent company of brands including DeWalt, Craftsman and Black+Decker."
+          "Extortion. The group's reported method is to take copies of data and demand payment to keep them private."
         ],
         "outcome": [
-          "Have I Been Pwned lists 4,571,203 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported number is 4,571,203 email addresses, counted by Have I Been Pwned, as reported by Ransomnews.",
+          "Claimed by an extortion group and not confirmed by the company.",
           "The reported exposed data includes Email addresses, Names, Phone numbers, Physical addresses, Support tickets, Warranty claims."
         ],
-        "editorial": []
+        "editorial": [
+          "What bothers us here is how ordinary the records are. Nobody signed up for a dating site or a trading platform. They bought a tool and filled in the form that came with it, because that is what a careful person does. The careful people are now the ones who have to be careful again.",
+          "A warranty form should not be a long-term risk, and the simplest way to make it less of one is to keep less of it, for less time."
+        ]
       },
       "check_targets": [
         {
           "name": "StanleyBlackAndDecker",
-          "breach_date": "2026-12-17"
+          "breach_date": "2026-12-17",
+          "match_year": true
         }
       ],
       "fields": [
@@ -3568,6 +3603,66 @@
       "scale_line": "The address count is about 65% of the population of Australia."
     },
     {
+      "name": "DataTrollStealerLogs",
+      "title": "Data Troll Stealer Logs",
+      "source": "Have I Been Pwned",
+      "slug": "datatrollstealerlogs",
+      "url": "https://www.myrecon.xyz/breaches/datatrollstealerlogs.html",
+      "domain": null,
+      "breach_date": "2025-06-20",
+      "added_date": "2025-08-13T19:45:22Z",
+      "accounts": 109532219,
+      "data_classes": [
+        "Email addresses",
+        "Passwords"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": true,
+      "count_unit": "unique_email_addresses",
+      "logo": null,
+      "severity": 81,
+      "band": "Critical",
+      "data_provider": null,
+      "summary": "In June 2025, headlines erupted over a \"16 billion password\" breach. In reality, the dataset was a compilation of publicly accessible stealer logs, mostly repurposed from older leaks, with only a small portion of genuinely new material. HIBP received 2.7B rows containing 109M unique email addresses, which was subsequently added to the service under the name \"Data Troll\". The websites the stealer…",
+      "story": {
+        "background": [
+          "In June 2025, headlines erupted over a \"16 billion password\" breach . In reality, the dataset was a compilation of publicly accessible stealer logs, mostly repurposed from older leaks, with only a small portion of genuinely new material. HIBP received 2.7B rows containing 109M unique email addresses, which was subsequently added to the service under the name \"Data Troll\".",
+          "The websites the stealer logs were captured against are searchable via the HIBP dashboard ."
+        ],
+        "how": [
+          "The records came from information-stealing malware on people's devices, rather than a single company database."
+        ],
+        "motive": [],
+        "outcome": [
+          "109,532,219 email addresses are listed in the collection. This does not establish the number of people or service accounts affected.",
+          "The reported exposed data includes Email addresses, Passwords."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "DataTrollStealerLogs",
+          "breach_date": "2025-06-20"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Passwords",
+          "why": "Anyone reusing this password elsewhere has those accounts exposed too, credential stuffing is automated and tries them all within days."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        }
+      ],
+      "actions": [
+        "Change this password anywhere you reused it, starting with your email account, that is the one that can reset all the others.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": ""
+    },
+    {
       "name": "SynthientCredentialStuffingThreatData",
       "title": "Synthient Credential Stuffing Threat Data",
       "source": "Have I Been Pwned",
@@ -4745,62 +4840,96 @@
     {
       "name": "NationalPublicData",
       "title": "National Public Data",
-      "source": "Have I Been Pwned",
+      "source": "MyRecon",
       "slug": "nationalpublicdata",
       "url": "https://www.myrecon.xyz/breaches/nationalpublicdata.html",
-      "domain": null,
-      "breach_date": "2024-04-09",
-      "added_date": "2024-08-13T18:09:46Z",
-      "accounts": 133957569,
+      "domain": "nationalpublicdata.com",
+      "breach_date": "2024-04-07",
+      "added_date": "2024-08-12T00:00:00Z",
+      "accounts": 272000000,
       "data_classes": [
-        "Dates of birth",
-        "Email addresses",
-        "Genders",
-        "Government issued IDs",
+        "Social security numbers",
         "Names",
+        "Physical addresses",
         "Phone numbers",
-        "Physical addresses"
+        "Email addresses",
+        "Dates of birth"
       ],
-      "verified": false,
+      "verified": true,
       "sensitive": false,
       "stealer_log": false,
+      "count_unit": "Social_Security_numbers",
+      "count_approximate": true,
+      "counted_by": "Atlas Data Privacy Corp., as reported by KrebsOnSecurity",
+      "attribution": {
+        "required": true,
+        "source": "MyRecon",
+        "source_url": "https://www.myrecon.xyz/breaches/",
+        "distributor": "MyRecon",
+        "distributor_url": "https://www.myrecon.xyz",
+        "licence": "https://creativecommons.org/licenses/by/4.0/",
+        "notice": "This record was compiled by MyRecon from the sources it lists. If you publish it you must credit MyRecon with a link to https://www.myrecon.xyz/breaches/. The number affected was counted by Atlas Data Privacy Corp., as reported by KrebsOnSecurity."
+      },
+      "sources": [
+        {
+          "publisher": "KrebsOnSecurity",
+          "title": "NationalPublicData.com hack exposes a nation's data",
+          "url": "https://krebsonsecurity.com/2024/08/nationalpublicdata-com-hack-exposes-a-nations-data/"
+        },
+        {
+          "publisher": "Troy Hunt",
+          "title": "Inside the 3 billion people National Public Data breach",
+          "url": "https://www.troyhunt.com/inside-the-3-billion-people-national-public-data-breach/"
+        },
+        {
+          "publisher": "The Record",
+          "title": "National Public Data files for bankruptcy, citing fallout from cyberattack",
+          "url": "https://therecord.media/national-public-data-bankruptcy-cyberattack"
+        },
+        {
+          "publisher": "US Bankruptcy Court filing on CourtListener",
+          "title": "Emergency motion of the United States Trustee to dismiss, case 24-20281",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.flsb.821318/gov.uscourts.flsb.821318.24.0.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
       "logo": null,
-      "severity": 77,
-      "band": "Severe",
+      "severity": 85,
+      "band": "Critical",
       "data_provider": null,
-      "summary": "In April 2024, a large trove of data made headlines as having exposed \"3 billion people\" due to a breach of the National Public Data background check service. The initial corpus of data released in the breach contained billions of rows of personal information, including US social security numbers. Further partial data sets were later released including extensive personal information and 134M…",
+      "summary": "National Public Data, run by Jerico Pictures in Florida, said a hacker was trying to get into its data in late December 2023. Copies were offered for sale in April 2024 and posted for free that summer. The company filed for bankruptcy in October 2024. The case was dismissed the same month.",
       "story": {
         "background": [
-          "In April 2024, a large trove of data made headlines as having exposed \"3 billion people\" due to a breach of the National Public Data background check service . The initial corpus of data released in the breach contained billions of rows of personal information, including US social security numbers.",
-          "Further partial data sets were later released including extensive personal information and 134M unique email addresses, although the origin and accuracy of the data remains in question. This breach has been flagged as \"unverified\" and a full description of the incident is in the link above."
+          "National Public Data, run by Jerico Pictures in Florida, said a hacker was trying to get into its data in late December 2023. Copies were offered for sale in April 2024 and posted for free that summer.",
+          "The company filed for bankruptcy in October 2024. The case was dismissed the same month."
         ],
         "how": [
-          "The published account does not explain the exact way the data was obtained."
+          "The company has not published how the intruder got in. A sister website was later found to be hosting a file with passwords in plain text, but nothing shows that was the way in."
         ],
-        "motive": [],
+        "motive": [
+          "The data was offered for sale at 3.5 million dollars before copies were posted for free."
+        ],
         "outcome": [
-          "Have I Been Pwned lists 133,957,569 email addresses in this breach record. An address total measures the source record's coverage.",
-          "The reported exposed data includes Dates of birth, Email addresses, Genders, Government issued IDs, Names, Phone numbers, Physical addresses."
+          "The reported number is about 272,000,000 Social Security numbers, counted by Atlas Data Privacy Corp., as reported by KrebsOnSecurity.",
+          "Confirmed by the company in August 2024.",
+          "The reported exposed data includes Social security numbers, Names, Physical addresses, Phone numbers, Email addresses, Dates of birth."
         ],
         "editorial": [
-          "In 2024, Florida-based background-check broker National Public Data (NPD), operated by Jerico Pictures, Inc., suffered one of the most consequential personal identity exposures in U.S. history. Viral headlines initially claimed \"3 billion people\" were affected, reflecting raw database row counts of 2.7 to 2.9 billion historical address and identity records across the United States, Canada, and the UK, where single individuals appeared dozens of times.",
-          "When Have I Been Pwned (HIBP) indexed partial datasets containing email fields on August 13, 2024, it found 133,957,569 unique email addresses with an incident date of April 9, 2024. Exposed data classes included names, dates of birth, genders, physical address histories, phone numbers, email addresses, and U.S. Social Security numbers (estimated at roughly 272 million unique SSNs across the broader dump).",
-          "Because of inconsistent origins, historical duplicates, and unconfirmed data quality, HIBP flagged the entry as unverified. According to NPD's subsequent legal disclosures and reporting by KrebsOnSecurity and BleepingComputer, unauthorized actors initially breached NPD's systems as early as December 2023 and exfiltrated data over subsequent months.",
-          "While NPD did not publish a comprehensive forensic breakdown of the initial intrusion, independent researchers examining NPD's infrastructure discovered poor operational security on affiliated properties, including plaintext administrative credentials briefly exposed in a public web archive on a sister site. Because NPD was a data broker compiling public and commercial records without direct user sign-ups, most affected people had no customer relationship with the company.",
-          "The motive was commercial data brokerage on cybercrime forums followed by rival dumping. In April 2024, the prolific data broker USDoD offered 2.9 billion rows for $3.5 million. After private copies circulated, a rival actor named Fenice leaked a 2.7-billion-row archive free of charge in early August 2024, triggering massive downloads and public scrutiny. The fallout proved fatal for the company.",
-          "NPD issued a brief August 2024 notice confirming theft by a third-party actor, after which dozens of federal class-action lawsuits flooded the courts. Facing insurmountable liability for statutory damages and credit monitoring across hundreds of millions of individuals, Jerico Pictures, Inc. filed for Chapter 11 bankruptcy in the Southern District of Florida on October 2, 2024, effectively ceasing operations."
+          "The part of this story that stays with us is not the hacker. It is the mismatch. A business with one operator and a few old servers was holding identity numbers for a very large part of a country, and nothing in the record suggests anyone outside it had to agree that this was a sensible arrangement.",
+          "When it failed, the bankruptcy lasted a month and left the people in the file with nothing but their own to-do list. If you take one action, make it the freeze. If you take two, ask why a company you never chose may keep your number at all."
         ]
       },
       "check_targets": [
         {
           "name": "NationalPublicData",
-          "breach_date": "2024-04-09"
+          "breach_date": "2024-04-07",
+          "match_year": true
         }
       ],
       "fields": [
         {
-          "name": "Government issued IDs",
-          "why": "Passport and licence numbers are used to prove identity to banks and telecoms, and they are effectively permanent."
+          "name": "Social security numbers",
+          "why": "A government identifier cannot be reissued on request. This is the raw material for opening credit in someone else's name."
         },
         {
           "name": "Physical addresses",
@@ -4821,10 +4950,6 @@
         {
           "name": "Email addresses",
           "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
-        },
-        {
-          "name": "Genders",
-          "why": "Small on its own; useful to anyone assembling a fuller profile."
         }
       ],
       "actions": [
@@ -4833,7 +4958,7 @@
         "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
         "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
       ],
-      "scale_line": "The address count is roughly the size of the population of Japan."
+      "scale_line": "The address count is roughly the size of the population of Brazil."
     },
     {
       "name": "DemandScience",
