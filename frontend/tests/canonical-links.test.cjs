@@ -4,13 +4,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { canonicalHref } = require('../scripts/canonicalize-links');
 const config = require('../vercel.json');
-test('the public Vercel alias forwards pages to www and preserves service routes', () => {
+test('the public Vercel alias forwards pages to myosintapp.com and preserves service routes', () => {
   const rules = config.redirects.filter(rule => rule.has?.some(condition =>
     condition.type === 'host' && condition.value === 'myrecon-jet.vercel.app'));
   assert.ok(rules.every(rule => rule.permanent));
-  assert.equal(rules.find(rule => rule.source === '/').destination, 'https://www.myrecon.xyz/');
+  assert.equal(rules.find(rule => rule.source === '/').destination, 'https://www.myosintapp.com/');
   const pages = rules.find(rule => rule.source.startsWith('/:path('));
-  assert.equal(pages.destination, 'https://www.myrecon.xyz/:path');
+  assert.equal(pages.destination, 'https://www.myosintapp.com/:path');
   const pattern = new RegExp('^/' + pages.source.slice('/:path'.length) + '$');
   for (const route of ['/terms.html', '/blog/instagram-osint-public-profile-guide.html', '/find/github-profile', '/breaches/']) {
     assert.equal(pattern.exec(route)?.[1], route.slice(1));
@@ -34,27 +34,46 @@ test('canonical sitemap URLs never redirect; alternate routes have one final des
   for (const [source, dest] of redirects) assert.ok(!redirects.has(dest), `chain: ${source} -> ${dest}`);
 });
 
-test('public directory and lookup aliases lead to their published paths', () => {
+test('myrecon.xyz and www.myrecon.xyz 301 directly to www.myosintapp.com without noindex while preserving app/API routes', () => {
   const sitemap = fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8');
   const directories = [...sitemap.matchAll(/<loc>https:\/\/www\.myrecon\.xyz(\/[^<]+\/)\s*<\/loc>/g)]
     .map(match => match[1]);
   assert.ok(directories.includes('/breaches/case-files/'));
-  const apexDirectory = config.redirects.find(rule => rule.source.startsWith('/:hub(') &&
-    rule.has?.some(condition => condition.type === 'host' && condition.value === 'myrecon.xyz'));
-  assert.deepEqual(apexDirectory.has, [{ type: 'host', value: 'myrecon.xyz' }]);
-  assert.equal(apexDirectory.destination, 'https://www.myrecon.xyz/:hub/');
-  assert.equal(apexDirectory.permanent, true);
-  const pattern = new RegExp('^/' + apexDirectory.source.slice('/:hub'.length) + '$');
+  const hostValue = '(?:www\\.)?myrecon\\.xyz';
+  const myreconRules = config.redirects.filter(rule => rule.has?.some(condition =>
+    condition.type === 'host' && condition.value === hostValue));
+  const rootRule = myreconRules.find(rule => rule.source === '/');
+  const catchAll = myreconRules.find(rule => rule.source.startsWith('/:path('));
+  assert.equal(rootRule?.statusCode, 301);
+  assert.equal(rootRule?.destination, 'https://www.myosintapp.com/');
+  assert.equal(catchAll?.statusCode, 301);
+  assert.equal(catchAll?.destination, 'https://www.myosintapp.com/:path');
+  const hostPattern = new RegExp('^(?:' + hostValue + ')$');
+  for (const h of ['myrecon.xyz', 'www.myrecon.xyz']) assert.match(h, hostPattern);
+  for (const h of ['myosintapp.com', 'www.myosintapp.com']) assert.doesNotMatch(h, hostPattern);
+  const pattern = new RegExp('^/' + catchAll.source.slice('/:path'.length) + '$');
+  for (const route of ['/pricing', '/breaches/1win.html', '/breaches/', '/api-guide.html', '/terms.html', ...directories]) {
+    assert.equal(pattern.exec(route)?.[1], route.slice(1), route);
+  }
+  for (const servicePath of ['/api', '/api/handle-tryout/status', '/app-ads.txt', '/.well-known/assetlinks.json', '/.well-known/security.txt']) {
+    assert.equal(pattern.test(servicePath), false, servicePath);
+  }
+  const noindexHeaders = config.headers.filter(rule =>
+    rule.headers?.some(h => h.key.toLowerCase() === 'x-robots-tag' && /noindex/i.test(h.value)));
+  for (const rule of noindexHeaders) {
+    if (!rule.has) continue;
+    for (const condition of rule.has.filter(c => c.type === 'host')) {
+      const re = new RegExp('^(?:' + condition.value + ')$');
+      assert.doesNotMatch('myrecon.xyz', re);
+      assert.doesNotMatch('www.myrecon.xyz', re);
+    }
+  }
   const localRules = new Map(config.redirects.filter(rule => !rule.has).map(rule => [rule.source, rule]));
   for (const directory of [...directories, '/videos/']) {
-    assert.equal(pattern.exec(directory)?.[1], directory.slice(1, -1), directory);
     const source = directory.slice(0, -1);
     assert.equal(localRules.get(source)?.destination, directory === '/privacy/' ? '/privacy.html' : directory, source);
     assert.equal(localRules.get(source)?.permanent, true, source);
     assert.equal(localRules.get(directory + 'index.html')?.destination, directory);
-  }
-  for (const servicePath of ['/api/', '/assets/', '/.well-known/', '/worker-console/']) {
-    assert.equal(pattern.test(servicePath), false, servicePath);
   }
   for (const lookup of ['/digital-footprint-checker', '/reverse-username-lookup', '/free-osint-tool']) {
     assert.equal(localRules.get(lookup)?.destination, lookup + '.html');

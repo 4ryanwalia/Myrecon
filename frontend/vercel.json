@@ -302,13 +302,13 @@
     {
       "source": "/vs/instantusername.html",
       "has": [{ "type": "host", "value": "myrecon-jet.vercel.app" }],
-      "destination": "https://www.myrecon.xyz/vs/instantusername",
+      "destination": "https://www.myosintapp.com/vs/",
       "permanent": true
     },
     {
       "source": "/blog/reverse-username-lookup-guide.html",
       "has": [{ "type": "host", "value": "myrecon-jet.vercel.app" }],
-      "destination": "https://www.myrecon.xyz/reverse-username-lookup.html",
+      "destination": "https://www.myosintapp.com/reverse-username-lookup.html",
       "permanent": true
     },
     {
@@ -525,25 +525,26 @@
     {
       "source": "/",
       "has": [{ "type": "host", "value": "myrecon-jet.vercel.app" }],
-      "destination": "https://www.myrecon.xyz/",
+      "destination": "https://www.myosintapp.com/",
       "permanent": true
     },
     {
       "source": "/:path((?!(?:api|assets|data|\\.well-known|worker-console|_vercel)(?:/|$)).+)",
       "has": [{ "type": "host", "value": "myrecon-jet.vercel.app" }],
-      "destination": "https://www.myrecon.xyz/:path",
+      "destination": "https://www.myosintapp.com/:path",
       "permanent": true
     },
     {
       "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "myrecon.xyz"
-        }
-      ],
-      "destination": "https://www.myrecon.xyz/",
-      "permanent": true
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz" }],
+      "destination": "https://www.myosintapp.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!(?:api|\\.well-known)(?:/|$)|app-ads\\.txt$).+)",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz" }],
+      "destination": "https://www.myosintapp.com/:path",
+      "statusCode": 301
     },
     {
       "source": "/footprint.html",
@@ -893,23 +894,6 @@
     {
       "source": "/vs/predictasearch",
       "destination": "/blog/social-media-osint-tools.html",
-      "permanent": true
-    },
-    {
-      "source": "/:hub(ar|blog|breaches(?:/case-files)?|de|es|field-guide|find|fr|guides|nl|privacy|research|ru|templates|videos|vs)/",
-      "has": [{ "type": "host", "value": "myrecon.xyz" }],
-      "destination": "https://www.myrecon.xyz/:hub/",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "myrecon.xyz"
-        }
-      ],
-      "destination": "https://www.myrecon.xyz/:path*",
       "permanent": true
     },
     {
@@ -3605,7 +3589,7 @@
     },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|myrecon-jet\\.vercel\\.app" }],
+      "has": [{ "type": "host", "value": "myrecon-jet\\.vercel\\.app" }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ],

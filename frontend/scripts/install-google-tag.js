@@ -20,12 +20,24 @@ const PAGE_VIEW = `send_page_view: !(
 // "safe characters" pattern. Only registered campaign labels are public.
 const OLD_PAGE_LOCATION = /page_location: analyticsPage\.origin \+ analyticsPage\.pathname(?: \+ \(function \((?:kept|allowed)\)[^\r\n]+)?,(?=\s*page_referrer:)/;
 const CAMPAIGNS = {
-  utm_source: ['android_app', 'chatgpt.com', 'chatgpt', 'gemini', 'claude', 'perplexity', 'github',
-    'alternativeto', 'producthunt', 'indiehackers', 'youtube', 'linkedin', 'reddit', 'x'],
-  utm_medium: ['app', 'referral', 'social', 'organic', 'directory', 'video'],
-  utm_campaign: ['breach_story', 'myosint_launch', 'research', 'privacy_checklist'],
+  utm_source: [
+    'android_app', 'play_store', 'chatgpt.com', 'chatgpt', 'gemini', 'claude', 'perplexity',
+    'github', 'alternativeto', 'producthunt', 'indiehackers', 'youtube', 'linkedin', 'reddit',
+    'x', 'instagram', 'tiktok', 'chrome_extension', 'bugsnaps', 'pypi', 'hackernews', 'discord',
+    'newsletter', 'myosintapp.com', 'myrecon',
+  ],
+  utm_medium: [
+    'app', 'referral', 'social', 'organic', 'directory', 'video', 'bio', 'listing',
+    'store_profile', 'share', 'push', 'email', 'extension', 'pinned', 'description', 'readme', 'cpc',
+  ],
+  utm_campaign: [
+    'breach_story', 'myosint_launch', 'research', 'privacy_checklist', 'breaches_tab',
+    'email_breach_deck', 'x_brand', 'ny2027', 'profile_readme', 'play_listing', 'youtube_desc',
+    'ig_bio', 'x_bio', 'bugsnaps_myrecon', 'website_home', 'website_footer', 'website_app_page',
+    'website_blog', 'website_general',
+  ],
 };
-const PAGE_LOCATION = 'page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } return kept.size ? "?" + kept : ""; })(' + JSON.stringify(CAMPAIGNS) + '),';
+const PAGE_LOCATION = 'page_location: analyticsPage.origin + analyticsPage.pathname + (function (allowed) { const kept = new URLSearchParams(); for (const key of Object.keys(allowed)) { const value = analyticsPage.searchParams.get(key); if (allowed[key].includes(value)) kept.set(key, value); } const gclid = analyticsPage.searchParams.get("gclid"); if (gclid && /^[A-Za-z0-9._-]{8,120}$/.test(gclid)) kept.set("gclid", gclid); return kept.size ? "?" + kept : ""; })(' + JSON.stringify(CAMPAIGNS) + '),';
 const TAG = `${ATTRIBUTION}
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=${TAG_ID}"></script>

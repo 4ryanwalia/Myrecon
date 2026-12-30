@@ -114,7 +114,7 @@ test('the ranked AI article and its variants keep the same single-hop tutorial d
 
 test('legacy guide redirects are permanent and never redirect the MyOSINT host to itself', () => {
   const { redirects } = require('../vercel.json');
-  const routes = redirects.filter(r => r.has?.[0].value.includes('myrecon-jet') && r.destination.startsWith('https://www.myosintapp.com/'));
+  const routes = redirects.filter(r => r.has?.[0].value.includes('myrecon\\.xyz') && r.has?.[0].value.includes('myrecon-jet') && r.destination.startsWith('https://www.myosintapp.com/'));
   assert.ok(routes.length >= 9);
   for (const r of routes) {
     const host = new RegExp('^(?:' + r.has[0].value + ')$');

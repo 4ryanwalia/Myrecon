@@ -167,10 +167,20 @@ test('the inline pageview guard works before deferred attribution is available',
   // GA4 attributes campaigns from page_location, so tags must survive; inputs must not.
   const tagged = pageView('/?q=private@example.com&utm_source=android_app&utm_medium=app&utm_campaign=breach_story&gclid=Cj0K_abc-1.2', () => null);
   assert.equal(tagged.page_location,
-    'https://www.myrecon.xyz/?utm_source=android_app&utm_medium=app&utm_campaign=breach_story');
+    'https://www.myrecon.xyz/?utm_source=android_app&utm_medium=app&utm_campaign=breach_story&gclid=Cj0K_abc-1.2');
+  const owned = pageView('/?utm_source=play_store&utm_medium=listing&utm_campaign=play_listing', () => null);
+  assert.equal(owned.page_location, 'https://www.myrecon.xyz/?utm_source=play_store&utm_medium=listing&utm_campaign=play_listing');
+  const social = pageView('/?utm_source=instagram&utm_medium=bio&utm_campaign=ny2027', () => null);
+  assert.equal(social.page_location, 'https://www.myrecon.xyz/?utm_source=instagram&utm_medium=bio&utm_campaign=ny2027');
+  const bugsnaps = pageView('/?utm_source=bugsnaps&utm_medium=share&utm_campaign=breaches_tab', () => null);
+  assert.equal(bugsnaps.page_location, 'https://www.myrecon.xyz/?utm_source=bugsnaps&utm_medium=share&utm_campaign=breaches_tab');
+  const ext = pageView('/?utm_source=chrome_extension&utm_medium=extension&utm_campaign=email_breach_deck', () => null);
+  assert.equal(ext.page_location, 'https://www.myrecon.xyz/?utm_source=chrome_extension&utm_medium=extension&utm_campaign=email_breach_deck');
+  const xbrand = pageView('/?utm_source=x&utm_medium=social&utm_campaign=x_brand', () => null);
+  assert.equal(xbrand.page_location, 'https://www.myrecon.xyz/?utm_source=x&utm_medium=social&utm_campaign=x_brand');
   const ai = pageView('/blog/x.html?utm_source=chatgpt.com', () => null);
   assert.equal(ai.page_location, 'https://www.myrecon.xyz/blog/x.html?utm_source=chatgpt.com');
-  const hostile = pageView('/?utm_source=private@example.com&utm_term=a%20b&utm_content=' + 'x'.repeat(101) + '&UTM_SOURCE=x&utm_id=1', () => null);
+  const hostile = pageView('/?utm_source=private@example.com&utm_term=a%20b&utm_content=' + 'x'.repeat(101) + '&UTM_SOURCE=x&utm_id=1&gclid=bad/val', () => null);
   assert.equal(hostile.page_location, 'https://www.myrecon.xyz/');
   const plain = pageView('/?utm_source=private&utm_term=secret&utm_content=query&utm_campaign=person&utm_medium=private&gclid=private', () => null);
   assert.equal(plain.page_location, 'https://www.myrecon.xyz/');
