@@ -325,7 +325,7 @@ def checkout(uid, key, email=""):
     provider = provider_for(key)
     if not enabled(provider, key):
         raise ValueError("This subscription checkout is temporarily unavailable.")
-    existing = store.store.get(_user(uid)) or {}
+    existing = _release_stuck(uid, store.store.get(_user(uid)) or {})
     pending = existing.get("subscription") or {}
     if pending.get("id") and pending.get("plan") == key and pending.get("provider") == provider:
         refreshed = sync(provider, pending["id"], uid)
@@ -389,8 +389,10 @@ def checkout(uid, key, email=""):
     record = store.store.transaction(_user(uid), reserve)
     user_email = email or existing.get("email") or ""
     intent = {**record["subscription"], "uid": uid, "email": user_email}
-    # On an ambiguous provider timeout retain the reservation: automatically
+    # On an ambiguous Razorpay timeout retain the reservation: automatically
     # retrying a non-idempotent create could leave two billable subscriptions.
+    # PayPal bills nothing until the buyer approves through the link in its
+    # answer, so a checkout that failed to arrive can never be paid.
     intent["provider_plan"] = plan_id
     if intent["trial"]:
         intent["trial_days"] = TRIAL_DAYS
@@ -398,8 +400,8 @@ def checkout(uid, key, email=""):
     try:
         result = _create(provider, key, plan_id, binding, intent)
     except (paypal.PayPalError, razorpay.RazorpayError):
-        if leaving:
-            # The buyer never saw the new checkout, so give the old one back.
+        if leaving or provider == "paypal":
+            # The buyer never saw the new checkout, so put back what was there.
             _restore(uid, binding, pending)
         raise
     sid = result["id"]
@@ -418,15 +420,31 @@ def checkout(uid, key, email=""):
 
 
 def _restore(uid, binding, previous):
+    """Undo a reservation whose checkout the buyer never received."""
     def restore(cur):
         cur = cur or {}
         if (cur.get("subscription") or {}).get("binding") != binding:
             return cur
-        left = {key: at for key, at in (cur.get("superseded_checkouts") or {}).items() if key != previous["id"]}
+        left = {key: at for key, at in (cur.get("superseded_checkouts") or {}).items()
+                if key != (previous or {}).get("id")}
         cur["superseded_checkouts"] = left or None
-        cur["subscription"] = previous
+        cur["subscription"] = previous or None
         return cur
     store.store.transaction(_user(uid), restore)
+
+
+def _release_stuck(uid, record):
+    """Free an account whose PayPal checkout never got an ID, such as after a restart.
+
+    The buyer was never given an approval link, so nothing can be paid through
+    it later. Without this, every new attempt is refused for good.
+    """
+    sub = (record or {}).get("subscription") or {}
+    if (sub.get("provider") != "paypal" or sub.get("status") != "creating" or sub.get("id")
+            or sub.get("created", 0) > time.time() * 1000 - STUCK_MS):
+        return record
+    _restore(uid, sub.get("binding"), None)
+    return store.store.get(_user(uid)) or {}
 
 
 def _create(provider, key, plan_id, binding, intent):
@@ -460,6 +478,7 @@ def _handoff(sid, provider, intent):
 
 
 UNAPPROVED = ("pending", "approval_pending")
+STUCK_MS = 10 * 60 * 1000  # far longer than any PayPal request can take
 
 
 def _close_abandoned_paypal(sid, intent, observed):
@@ -668,6 +687,8 @@ def public(record):
 
 def current(uid, refresh=True):
     record = store.store.get(_user(uid)) or {}
+    if refresh:
+        record = _release_stuck(uid, record)
     if refresh and record.get("superseded_checkouts"):
         _check_superseded(uid, record)
         record = store.store.get(_user(uid)) or {}

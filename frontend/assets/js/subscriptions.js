@@ -374,6 +374,8 @@
     else if (outcome === "return") say("PayPal has not confirmed your approval yet. Wait a minute, then choose Check subscription status below. Please do not subscribe again.");
     else say(unapproved() || !subscription ? "You left PayPal before approving. Nothing was charged." : "Check your subscription status below.");
     history.replaceState(history.state, "", location.pathname + location.hash);
+    const unfinished = $("#unfinishedCheckout");
+    if (outcome === "cancel" && unfinished && !unfinished.hidden) unfinished.scrollIntoView({ block: "center" });
   }
 
   // ---- One-time passes ------------------------------------------------
@@ -608,6 +610,16 @@
     return sdkPromise;
   }
 
+  // Without a popup (blocked, or an app's built-in browser) PayPal shows its card
+  // form inside this page. A modal review covers it and makes it unclickable, so
+  // the review stays open but stops being modal while PayPal has the attempt.
+  function holdReview(modal) {
+    const review = $("#subscriptionDialog");
+    if (!review?.open || review.matches(":modal") === modal) return;
+    review.close();
+    if (modal) review.showModal(); else review.show();
+  }
+
   function removeCard() {
     const old = card;
     card = null;
@@ -693,6 +705,7 @@
           const trial = subscription?.trial_eligible !== false;
           busy = true;
           render();
+          holdReview(false);
           try {
             const result = await prepareCheckout(session.uid, session.key, trial, { session });
             if (attempt !== session.attempt || attempt.finishing || !result || !$("#subscriptionDialog").open) {
@@ -709,6 +722,7 @@
               session.rejected = true;
               session.attempt = null;
               busy = false;
+              holdReview(true);
               if (session.uid === A.state().user?.uid && $("#basicConsent").checked && !checkoutConflict()) say(A.friendly(error));
               render();
             }
@@ -766,6 +780,7 @@
     } finally {
       session.attempt = null;
       busy = false;
+      holdReview(true);
       if (outcome === "error") fallback(session);
       render();
     }
@@ -948,6 +963,7 @@
     $("#closePass")?.addEventListener("click", () => $("#passDialog").close());
     $("#closeSubscription")?.addEventListener("click", () => $("#subscriptionDialog").close());
     $("#subscriptionDialog")?.addEventListener("close", () => {
+      if ($("#subscriptionDialog").open) return; // holdReview reopened it
       // A closed popup may never call onCancel. Recover through server status.
       if (card?.attempt?.id) finishCard(card, "dismissed");
       else if (!busy) renderCard();

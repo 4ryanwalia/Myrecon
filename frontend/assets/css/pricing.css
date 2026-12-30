@@ -705,3 +705,8 @@ body.pricing-monochrome {
 @media (prefers-reduced-motion: reduce) {
   .pricing-monochrome .plans-v2 .plan-cta, .pricing-monochrome .plans-v2 .plan .provider-btn { transition: none; }
 }
+/* While PayPal's own card window is open the review is not modal (see holdReview). */
+.subscription-dialog[open]:not(:modal) {
+  position: fixed; inset: 0; z-index: 2000; margin: auto; overflow: auto;
+  max-height: calc(100% - 38px); box-shadow: 0 0 0 100vmax rgb(0 0 0 / .72);
+}

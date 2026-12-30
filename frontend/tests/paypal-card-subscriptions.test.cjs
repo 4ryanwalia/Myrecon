@@ -376,3 +376,30 @@ test('A report that cannot be delivered never reaches the buyer', async t => {
   await get('#checkoutStatus').filter({ hasText: 'Card checkout closed' }).waitFor();
   assert.deepEqual(state.outcomes, []);
 });
+
+for (const site of ['MyRecon', 'MyOSINT']) {
+  test(site + ' keeps the PayPal card form reachable when no popup can open', async t => {
+    const { page, consent, card, start } = await checkout(t, site);
+    // PayPal's stand-in for a blocked popup: a full-page layer on the body.
+    await page.evaluate(() => {
+      const layer = document.createElement('button');
+      layer.id = 'paypalLayer';
+      layer.style.cssText = 'position:fixed;inset:0;z-index:2147483647';
+      layer.onclick = () => { layer.remove(); options.onCancel(); };
+      window.openLayer = () => document.body.append(layer);
+    });
+    const modal = () => page.locator('#subscriptionDialog').evaluate(d => d.open && d.matches(':modal'));
+    await consent.check();
+    assert.equal(await modal(), true);
+    await card.click();
+    await page.waitForFunction(() => window.createdID);
+    await page.evaluate(() => openLayer());
+    assert.equal(await page.evaluate(() => document.elementFromPoint(innerWidth / 2, innerHeight / 2).id), 'paypalLayer');
+    await page.locator('#paypalLayer').click();
+    await page.waitForFunction(() => document.querySelector('#subscriptionDialog').matches(':modal'));
+    await start.filter({ hasText: 'Continue to PayPal' }).waitFor();
+    assert.equal(await modal(), true);
+    assert.ok(await start.isEnabled());
+    assert.ok(await card.isVisible());
+  });
+}

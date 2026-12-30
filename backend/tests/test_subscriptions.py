@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import datetime, timezone
 
+import time
 import pytest
 import config
 import app as app_module
@@ -962,3 +963,40 @@ def test_left_checkout_does_not_renew_beside_a_paid_pass(monkeypatch):
     state["old"] = "ACTIVE"
     _webhook(SID)
     assert state["cancelled"] == [SID]
+
+
+def test_a_paypal_failure_does_not_lock_the_customer_out(monkeypatch):
+    _switching(monkeypatch, create_fails=True)
+    with pytest.raises(paypal.PayPalError):
+        sub.checkout(UID, "monthly")
+    assert not (_record() or {}).get("subscription") and sub.current(UID) is None
+    state = _switching(monkeypatch)
+    started = sub.checkout(UID, "monthly")
+    assert started["id"] == NEW and started["trial"] and state["created"] == 1
+
+
+def test_a_razorpay_failure_still_keeps_its_reservation(monkeypatch):
+    monkeypatch.setattr(sub, "enabled", lambda *a: True)
+    monkeypatch.setattr(sub, "_plan", lambda *a: "server-plan")
+
+    def down(*args, **kwargs):
+        raise razorpay.RazorpayError("down")
+    monkeypatch.setattr(razorpay, "_call", down)
+    with pytest.raises(razorpay.RazorpayError):
+        sub.checkout(UID, "inr_monthly")
+    assert _record()["subscription"]["status"] == "creating"
+
+
+@pytest.mark.parametrize("minutes,released", [(1, False), (11, True)])
+def test_a_checkout_lost_in_a_restart_is_released_after_ten_minutes(monkeypatch, minutes, released):
+    _switching(monkeypatch)
+    store.store.set(sub._user(UID), {"email": "a@b.test", "subscription": {
+        "binding": "lost", "provider": "paypal", "plan": "monthly", "status": "creating",
+        "created": int(time.time() * 1000) - minutes * 60000, "until": 0, "trial": True}})
+    if not released:
+        assert sub.current(UID)["status"] == "creating"
+        with pytest.raises(ValueError):
+            sub.checkout(UID, "monthly")
+        return
+    assert sub.current(UID) is None and _record()["email"] == "a@b.test"
+    assert sub.checkout(UID, "monthly")["id"] == NEW
