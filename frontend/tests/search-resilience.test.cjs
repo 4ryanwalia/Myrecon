@@ -173,14 +173,14 @@ test("Standard ends with one Pro card reflecting coverage and actual eligibility
   assert.ok(free.indexOf("extended-offer-card") < free.indexOf('data-view-pane="map"'));
   assert.match(free, /356 sites not enough\?/);
   assert.match(free, /3,000\+ platforms/);
-  assert.match(free, /href="\/pricing#plans" data-trial-offer="extended_nudge">Try Pro free for 3 days/);
+  assert.match(free, /href="\/pricing#plans" data-trial-offer="extended_nudge">Unlock 3,175 sites \+ Deep Search free for 3 days/);
   assert.match(free, /Payment authorization required. Renews automatically until cancelled/);
   assert.doesNotMatch(free, /extended-nudge|guest-standard-card|verified identities/i);
-  assert.doesNotMatch(api.buildTextSummary({ tool: "username", query: "fixture", data: report }), /Try Pro|3,000\+/);
+  assert.doesNotMatch(api.buildTextSummary({ tool: "username", query: "fixture", data: report }), /Unlock 3,175|3,000\+/);
   const empty = render({ trial_eligible: false }, { results: {}, instagram_check: null, summary: { total: 0 } });
   assert.match(empty, /No public profiles were found/);
   assert.match(empty, /See Pro plans/);
-  assert.doesNotMatch(empty, /Try Pro free|data-gate="extended"/);
+  assert.doesNotMatch(empty, /free for 3 days|data-gate="extended"/);
   assert.match(render({}, { partial: true }), /Still looking\?/);
   assert.doesNotMatch(render(null), /extended-offer-card/);
   assert.doesNotMatch(render({}, { query: { username: "fixture", scope: "extended" } }), /extended-offer-card/);
@@ -291,13 +291,18 @@ test("locked teasers promise only what was not checked, and only to a free accou
     api.renderUsername(data);
     return results.innerHTML;
   };
-  const free = render({ standard_scans_left: 2, trial_eligible: true });
+  const free = render({ standard_scans_left: 2, trial_eligible: true, extended_preview_available: true });
   const teaser = free.slice(free.indexOf('class="pro-teasers"'), free.indexOf("</section>", free.indexOf('class="pro-teasers"')));
   for (const title of ["Extended scan", "Email links", "Deep Search"]) assert.match(teaser, new RegExp(`<strong>${title}</strong>`));
   assert.equal((teaser.match(/Not checked yet/g) || []).length, 3);
   assert.match(teaser, /Payment authorization required\. Auto-renews until cancelled/);
   assert.doesNotMatch(teaser, /found|match|locked result|fixture/i);
   assert.ok(free.indexOf("first.example") < free.indexOf("pro-teasers"), "real results come first");
+  // With the Extended card already in the grid, Extended is not offered a second time.
+  const beside = render({ standard_scans_left: 2, trial_eligible: true });
+  assert.match(beside, /extended-offer-card/);
+  assert.doesNotMatch(beside, /<strong>Extended scan<\/strong>/);
+  assert.equal((beside.match(/Not checked yet/g) || []).length, 2);
   assert.doesNotMatch(render({ standard_scans_left: 2, trial_eligible: false }), /Free for 3 days/);
   assert.doesNotMatch(render({ standard_scans_unlimited: true, extended_scans_unlimited: true }), /pro-teasers/);
   assert.doesNotMatch(render({ payment_overdue: true, trial_eligible: false }), /pro-teasers/);

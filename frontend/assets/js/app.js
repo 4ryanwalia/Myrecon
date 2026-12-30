@@ -787,7 +787,7 @@
       }
     }
 
-    if (!guest && !preview && !extendedPreview) html += proTeasers("username", data.query.scope);
+    if (!guest && !preview && !extendedPreview) html += proTeasers("username", !!extendedCard);
 
     if (!preview && !proOffer && (guest || quick)) {
       html += goFurtherPanel(guest, hiddenCards, guestCards.length, offerStandard);
@@ -1103,14 +1103,15 @@
   // are the same for every search and each tile says "Not checked yet".
   // Only for a signed-in account without Pro, and never for a locked finding
   // (those come from the server as a number, see extendedPreviewPanel).
-  function proTeasers(tool, scope) {
+  function proTeasers(tool, extendedOffered) {
     const A = window.MyReconAccount;
     const st = A?.enabled ? A.state?.() : null;
     const acct = st?.user ? st.account : null;
-    if (!acct || acct.standard_scans_unlimited || acct.extended_scans_unlimited || acct.payment_overdue) return "";
+    if (!acct || acct.standard_scans_unlimited || acct.extended_scans_unlimited || acct.payment_overdue
+      || Number(acct.extended_scans_left) > 0) return "";
     const tiles = tool === "email"
       ? [["Deep Search", "Public Google profile and Maps reviews for this email, where available"]]
-      : [...(Number(acct.extended_scans_left) > 0 || scope === "extended" ? []
+      : [...(extendedOffered ? []
           : [["Extended scan", `${EXTENDED_LABEL} sites, including small forums and communities`]]),
         ["Deep Search", "Public mentions of this name and the pages they come from"],
         ["Email links", "The public Google profile behind an email you enter in Deep Search"]];
