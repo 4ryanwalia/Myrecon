@@ -210,3 +210,23 @@ test('shared compare cards have one public route outside the sitemap', () => {
     assert.deepEqual(config.redirects[index], { source, destination: canonical, permanent: true });
   }
 });
+
+test('MyRecon pages that MyOSINT never published go to a related MyOSINT page, not a 404', () => {
+  const rules = config.redirects.filter(rule => /:slug\(.+\):ext\(\\\.html\)\?$/.test(rule.source)
+    && rule.has?.[0]?.value === '(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com');
+  const slugs = rules.flatMap(rule => {
+    const [, dir, list] = rule.source.match(/^(\/[a-z]+\/):slug\((.+)\):ext/);
+    return list.split('|').map(slug => dir + slug);
+  });
+  assert.equal(slugs.length, 31);
+  assert.equal(new Set(slugs).size, 31);
+  const catchAll = config.redirects.findIndex(rule => rule.source.startsWith('/:path(')
+    && rule.has?.[0]?.value === '(?:www\\.)?myrecon\\.xyz');
+  assert.ok(catchAll > 0);
+  for (const rule of rules) {
+    assert.ok(config.redirects.indexOf(rule) < catchAll, rule.source);
+    assert.ok(rule.destination.startsWith('https://www.myosintapp.com/'), rule.destination);
+    const target = rule.destination.slice('https://www.myosintapp.com'.length);
+    assert.ok(!slugs.includes(target.replace(/\.html$/, '')), `${target} would loop`);
+  }
+});

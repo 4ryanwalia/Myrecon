@@ -258,6 +258,102 @@
       "destination": "/vs/spiderfoot",
       "permanent": true
     },
+    {
+      "source": "/breaches/:slug(ccijp|datatrollstealerlogs|leakedcx|mr|nestle):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/breaches/",
+      "permanent": true
+    },
+    {
+      "source": "/find/:slug(devto-author|github-profile|hacker-news-profile|stack-overflow-profile):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/find/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug(account-enumeration-false-positives|why-username-checkers-report-fake-accounts):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/guides/verify-osint-account-matches",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug(can-someone-find-your-instagram-by-phone-number|does-a-username-search-notify-them|subscription-trap-apps|what-can-someone-do-with-your-ip-address|when-was-an-account-created):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/guides/questions-answered.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug(bluesky-at-protocol-osint):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/guides/username-osint-search.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug(reddit-username-lookup):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/username-checker.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug(delete-github-account):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/blog/delete-old-online-accounts.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug(digital-footprint-audit-checklist):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/templates/digital-footprint-audit-template.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug(document-metadata-forensics-osint):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/guides/photo-metadata-exif.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug(india-data-breaches):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/breaches/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug(mcp-osint-agentic-recon):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/developers.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug(password-reset-email-you-didnt-request):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/field/unexpected-password-reset-email.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug(search-operators-osint):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/blog/google-dorking-for-username-and-social-media-osint.html",
+      "permanent": true
+    },
+    {
+      "source": "/templates/:slug(osint-evidence-log-template):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/guides/public-profile-evidence-logging",
+      "permanent": true
+    },
+    {
+      "source": "/videos/:slug(best-username-search-tools|digital-footprint-checker|instagram-username-search):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/blog/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/vs/:slug(instantusername|namechk):ext(\\.html)?",
+      "has": [{ "type": "host", "value": "(?:www\\.)?myrecon\\.xyz|www\\.myosintapp\\.com" }],
+      "destination": "https://www.myosintapp.com/vs/",
+      "permanent": true
+    },
     {"source": "/blog/breach-check-no-results-meaning.html", "has": [{"type": "host", "value": "(?:www\\.)?myrecon\\.xyz|myrecon-jet\\.vercel\\.app"}], "destination": "https://www.myosintapp.com/blog/breach-check-no-results-meaning.html", "permanent": true},
     {"source": "/guides/check-email-data-breach.html", "has": [{"type": "host", "value": "(?:www\\.)?myrecon\\.xyz|myrecon-jet\\.vercel\\.app"}], "destination": "https://www.myosintapp.com/guides/check-email-data-breach.html", "permanent": true},
     {"source": "/blog/find-forgotten-accounts-you-own.html", "has": [{"type": "host", "value": "(?:www\\.)?myrecon\\.xyz|myrecon-jet\\.vercel\\.app"}], "destination": "https://www.myosintapp.com/blog/find-forgotten-accounts-you-own.html", "permanent": true},
