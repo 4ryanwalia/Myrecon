@@ -235,6 +235,90 @@ def _close_unauthorized_razorpay(uid, pending):
     return True
 
 
+def _switchable_paypal(pending, record):
+    """Whether an unapproved PayPal checkout may be left for another plan.
+
+    PayPal cannot cancel an APPROVAL_PENDING subscription, so its link keeps
+    working for a few hours. Only a free trial qualifies: approving that late
+    charges nothing, which leaves time to settle it (_settle_superseded).
+    Approving a checkout without a trial charges at once, so it stays blocked.
+    `pending` must come from a refresh made for this request.
+    """
+    if (pending.get("provider") != "paypal" or pending.get("status") != "approval_pending"
+            or pending.get("period") or record.get("basic_trial_used")):
+        return False
+    intent = store.store.get(_path("paypal", pending["id"])) or {}
+    return intent.get("trial") is True
+
+
+def _settle_superseded(uid, sid, intent, status):
+    """A PayPal checkout the buyer had left for another plan has moved on.
+
+    Returns True when it is now the account's subscription, so the caller goes
+    on as usual. Otherwise it is cancelled at PayPal, so nobody pays for two.
+    A failed cancel raises: the webhook then answers 502 and PayPal retries.
+    """
+    now = int(time.time() * 1000)
+    outcome = {}
+
+    def settle(cur):
+        cur = cur or {}
+        outcome["adopted"] = False
+        left = dict(cur.get("superseded_checkouts") or {})
+        sub = cur.get("subscription") or {}
+        if status in TERMINAL:
+            left.pop(sid, None)
+        else:
+            idle = (sub.get("status") in (*TERMINAL, None, "creating")
+                    or (sub.get("provider") == "paypal" and sub.get("status") in UNAPPROVED))
+            free = (idle and not sub.get("period") and sub.get("until", 0) <= now
+                    and (cur.get("pass") or {}).get("until", 0) <= now
+                    and cur.get("basic_trial_used") in (None, sid))
+            if not free:
+                return cur
+            # The buyer approved this one while the newer checkout is still
+            # unapproved. Keep what they approved; the newer one trades places.
+            outcome["adopted"] = True
+            left.pop(sid, None)
+            if sub.get("id") and sub.get("status") in UNAPPROVED:
+                left[sub["id"]] = now
+            cur["subscription"] = {key: intent[key] for key in
+                                   ("id", "binding", "provider", "plan", "amount", "created", "site", "trial")
+                                   if key in intent}
+            cur["subscription"].update(status="pending", until=0)
+        cur["superseded_checkouts"] = left or None
+        return cur
+    store.store.transaction(_user(uid), settle)
+    if outcome["adopted"]:
+        return True
+    if status not in TERMINAL:
+        paypal._call("POST", "/v1/billing/subscriptions/" + sid + "/cancel",
+                     json={"reason": "Replaced by another checkout on the same account"})
+        _forget_superseded(uid, sid)
+    store.store.transaction(_path("paypal", sid), lambda cur: {**(cur or {}), "status": "cancelled"})
+    return False
+
+
+def _forget_superseded(uid, sid):
+    def forget(cur):
+        cur = cur or {}
+        left = {key: at for key, at in (cur.get("superseded_checkouts") or {}).items() if key != sid}
+        cur["superseded_checkouts"] = left or None
+        return cur
+    store.store.transaction(_user(uid), forget)
+
+
+def _check_superseded(uid, record):
+    """Settle left checkouts when the buyer comes back, without waiting for a webhook."""
+    for sid in list(record.get("superseded_checkouts") or {}):
+        try:
+            sync("paypal", sid, uid)
+        except paypal.PayPalNotFound:
+            _forget_superseded(uid, sid)  # PayPal deleted it, so it can no longer be approved
+        except paypal.PayPalError:
+            pass  # still listed: the webhook or the next visit tries again
+
+
 def checkout(uid, key, email=""):
     if key not in CATALOG:
         raise ValueError("Unknown subscription plan.")
@@ -253,17 +337,22 @@ def checkout(uid, key, email=""):
                 return {**_handoff(pending["id"], provider, intent), "resumed": True}
     existing = store.store.get(_user(uid)) or {}
     pending = existing.get("subscription") or {}
+    leaving = None  # an unapproved PayPal trial the buyer is swapping for this plan
     # A PayPal checkout for another plan may have been abandoned and deleted at
     # PayPal; refreshing it closes it (see _close_abandoned_paypal). If PayPal
-    # still holds it, or it was approved meanwhile, the guard below refuses.
+    # still holds it unapproved, a free trial can be swapped. If it was approved
+    # meanwhile, the guard below refuses.
     if (pending.get("provider") == "paypal" and pending.get("id") and pending.get("status") in UNAPPROVED
             and pending.get("until", 0) <= time.time() * 1000):
+        refreshed = None
         try:
-            sync("paypal", pending["id"], uid)
+            refreshed = sync("paypal", pending["id"], uid)
         except paypal.PayPalError:
             pass
         existing = store.store.get(_user(uid)) or {}
         pending = existing.get("subscription") or {}
+        if refreshed and refreshed["id"] == pending.get("id") and _switchable_paypal(pending, existing):
+            leaving = pending["id"]
     # An unauthorized Razorpay checkout for another plan or provider is closed
     # first; this is what lets a customer switch after abandoning Razorpay.
     if pending and pending.get("until", 0) <= time.time() * 1000 and _close_unauthorized_razorpay(uid, pending):
@@ -271,7 +360,7 @@ def checkout(uid, key, email=""):
         pending = existing.get("subscription") or {}
     # Reject an existing contract before making unrelated provider API calls.
     # The transaction below remains the final concurrency guard.
-    if pending and (pending.get("status") not in TERMINAL or pending.get("until", 0) > time.time() * 1000):
+    if pending and not leaving and (pending.get("status") not in TERMINAL or pending.get("until", 0) > time.time() * 1000):
         raise ValueError("You already have a subscription or pending checkout. Manage it below before starting another.")
     if (existing.get("pass") or {}).get("until", 0) > time.time() * 1000:
         raise ValueError("Your one-time Pro pass is still active. Start a subscription after it ends, so you do not pay twice.")
@@ -283,10 +372,15 @@ def checkout(uid, key, email=""):
     def reserve(cur):
         cur = cur or {}
         sub = cur.get("subscription") or {}
-        if sub and (sub.get("status") not in TERMINAL or sub.get("until", 0) > now):
+        # Checked again here: an approval may have arrived since the refresh.
+        swap = (leaving and sub.get("id") == leaving and sub.get("status") in UNAPPROVED
+                and not sub.get("period") and sub.get("until", 0) <= now)
+        if sub and not swap and (sub.get("status") not in TERMINAL or sub.get("until", 0) > now):
             raise ValueError("You already have a subscription or pending checkout. Manage it below before starting another.")
         if bool(cur.get("basic_trial_used")) == trial:
             raise ValueError("Your trial eligibility changed. Refresh before subscribing.")
+        if swap:
+            cur["superseded_checkouts"] = {**(cur.get("superseded_checkouts") or {}), leaving: now}
         cur["subscription"] = {"binding": binding, "provider": provider, "plan": key,
                                "amount": CATALOG[key]["amount"],
                                "status": "creating", "created": now, "until": 0, "site": site,
@@ -301,23 +395,13 @@ def checkout(uid, key, email=""):
     if intent["trial"]:
         intent["trial_days"] = TRIAL_DAYS
     store.store.set("web/subscription_attempts/" + binding, intent)
-    if provider == "paypal":
-        site_base, brand = paypal.site()
-        pricing = site_base + "/pricing"
-        result = paypal._call("POST", "/v1/billing/subscriptions", request_id=binding, json={
-            # Send the plan as it is. From 23 to 26 December 2026 each checkout also
-            # overrode the plan's failure threshold, and no buyer approved one.
-            "plan_id": plan_id, "custom_id": binding,
-            "application_context": {"brand_name": brand, "shipping_preference": "NO_SHIPPING",
-                                    "user_action": "SUBSCRIBE_NOW", "return_url": pricing + "?subscription=return",
-                                    "cancel_url": pricing + "?subscription=cancel"}})
-    else:
-        payload = {"plan_id": plan_id, "total_count": RAZORPAY_TOTAL_COUNT[CATALOG[key]["interval"]], "quantity": 1,
-                   "customer_notify": True, "notes": {"binding": binding}}
-        if intent["trial"]:
-            payload["start_at"] = int(time.time()) + TRIAL_DAYS * 86400
-            intent["trial_until"] = payload["start_at"] * 1000
-        result = razorpay._call("POST", "/subscriptions", json=payload)
+    try:
+        result = _create(provider, key, plan_id, binding, intent)
+    except (paypal.PayPalError, razorpay.RazorpayError):
+        if leaving:
+            # The buyer never saw the new checkout, so give the old one back.
+            _restore(uid, binding, pending)
+        raise
     sid = result["id"]
     intent.update(id=sid, status="pending")
     store.store.set(_path(provider, sid), intent)
@@ -331,6 +415,38 @@ def checkout(uid, key, email=""):
     if url:
         store.store.transaction(_path(provider, sid), lambda cur: {**cur, "url": url})
     return _handoff(sid, provider, {**intent, "url": url})
+
+
+def _restore(uid, binding, previous):
+    def restore(cur):
+        cur = cur or {}
+        if (cur.get("subscription") or {}).get("binding") != binding:
+            return cur
+        left = {key: at for key, at in (cur.get("superseded_checkouts") or {}).items() if key != previous["id"]}
+        cur["superseded_checkouts"] = left or None
+        cur["subscription"] = previous
+        return cur
+    store.store.transaction(_user(uid), restore)
+
+
+def _create(provider, key, plan_id, binding, intent):
+    """Create the subscription at the provider. Adds a Razorpay trial's end to the intent."""
+    if provider == "paypal":
+        site_base, brand = paypal.site()
+        pricing = site_base + "/pricing"
+        return paypal._call("POST", "/v1/billing/subscriptions", request_id=binding, json={
+            # Send the plan as it is. From 23 to 26 December 2026 each checkout also
+            # overrode the plan's failure threshold, and no buyer approved one.
+            "plan_id": plan_id, "custom_id": binding,
+            "application_context": {"brand_name": brand, "shipping_preference": "NO_SHIPPING",
+                                    "user_action": "SUBSCRIBE_NOW", "return_url": pricing + "?subscription=return",
+                                    "cancel_url": pricing + "?subscription=cancel"}})
+    payload = {"plan_id": plan_id, "total_count": RAZORPAY_TOTAL_COUNT[CATALOG[key]["interval"]], "quantity": 1,
+               "customer_notify": True, "notes": {"binding": binding}}
+    if intent["trial"]:
+        payload["start_at"] = int(time.time()) + TRIAL_DAYS * 86400
+        intent["trial_until"] = payload["start_at"] * 1000
+    return razorpay._call("POST", "/subscriptions", json=payload)
 
 
 def _handoff(sid, provider, intent):
@@ -398,6 +514,11 @@ def sync(provider, sid, uid=None):
     if remote.get("id") != sid or remote.get("plan_id") != intent["provider_plan"] or binding != intent["binding"]:
         raise ValueError("Subscription details do not match this checkout.")
     status = str(remote.get("status", "unknown")).lower()
+    if provider == "paypal":
+        account = store.store.get(_user(intent["uid"])) or {}
+        if sid in (account.get("superseded_checkouts") or {}) and (
+                status in UNAPPROVED or not _settle_superseded(intent["uid"], sid, intent, status)):
+            return public(store.store.get(_user(intent["uid"])))
     offer = CATALOG[intent["plan"]]
     now = int(time.time() * 1000)
     until, period, count, trial_until = 0, None, 0, 0
@@ -547,6 +668,9 @@ def public(record):
 
 def current(uid, refresh=True):
     record = store.store.get(_user(uid)) or {}
+    if refresh and record.get("superseded_checkouts"):
+        _check_superseded(uid, record)
+        record = store.store.get(_user(uid)) or {}
     sub = record.get("subscription") or {}
     if refresh and sub.get("id") and sub.get("status") not in TERMINAL:
         return sync(sub["provider"], sub["id"], uid)

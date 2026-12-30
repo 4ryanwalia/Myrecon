@@ -69,7 +69,7 @@ for (const width of [1280, 360]) {
     assert.match(text0, /covers 560\+ of 3,000\+ sites[\s\S]*Trial: payment authorization required\. Auto-renews until cancelled/);
     assert.match(text0, /Free check: no payment details needed, one per account/);
     const trial = get('.free-check .btn-primary');
-    assert.equal(await trial.innerText(), 'Try Pro free for 3 days');
+    assert.equal(await trial.innerText(), 'Unlock 3,175 sites + Deep Search free for 3 days');
     assert.equal(await trial.getAttribute('href'), '/pricing#plans');
     assert.equal(await trial.getAttribute('data-trial-offer'), 'extended_nudge');
     const [first, second] = [await trial.boundingBox(), await offer.boundingBox()];
@@ -101,7 +101,7 @@ for (const width of [1280, 360]) {
 test('the trial is the one main button after a Quick scan too', async t => {
   const { state, offer, get } = await open(t, { preview: { shown: 3, hidden: 5, unconfirmed: 0 }, scope: 'standard' });
   assert.match(await get('.free-check').innerText(), /covers 100 of 3,000\+ sites/);
-  assert.equal(await get('#results .btn-primary:visible').innerText(), 'Try Pro free for 3 days');
+  assert.equal(await get('#results .btn-primary:visible').innerText(), 'Unlock 3,175 sites + Deep Search free for 3 days');
   assert.equal(await get('#results .btn-primary:visible').count(), 1);
   assert.equal(await get('#results [data-gate="extended"]').count(), 1, 'offered once');
   assert.equal(await get('#results [data-gate="full"]').count(), 1, 'Standard stays available');

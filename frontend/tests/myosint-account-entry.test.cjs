@@ -39,7 +39,7 @@ test('the free account destination and username search preview agree on access',
   const doc = createDocument(addEditorialLinks(readFileSync(require.resolve('..' + route), 'utf8'), route));
   assert.equal(home.querySelectorAll('#free-account').length, 1);
   assert.equal(home.querySelector('#free-account button').type, 'button');
-  assert.match(home.querySelector('#ms-free-benefit').textContent, /5 free Standard scans a day.*560\+ sites/);
+  assert.match(home.querySelector('#ms-free-benefit').textContent, /3 free Standard scans a day.*560\+ sites/);
   assert.match(doc.title, /100 Sites/);
   assert.equal(doc.querySelector('meta[property="og:title"]').content, doc.title);
   assert.match(doc.querySelector('meta[name="description"]').content, /100 sites.*without signing in/);

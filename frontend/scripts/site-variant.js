@@ -361,7 +361,7 @@ function applyMyosintIdentity(html, page) {
       .replace('id="runBtn" type="button">Investigate', 'id="runBtn" type="button" data-quick-label="Search free">Search free')
       .replace('id="panelSub"></div>', 'id="panelSub">Check public profiles. A matching username alone cannot confirm identity.</div>')
       .replace('id="scopeNote"></span>',
-        'id="scopeNote">As a guest, get 5 Quick scans a day with up to 5 full result cards each.</span>')
+        'id="scopeNote">As a guest, get 3 Quick scans a day with up to 5 full result cards each.</span>')
       .replace('Explore a sample investigation', 'See a sample search');
   }
   const htmlTitle = identity.title.replaceAll('&', '&amp;');

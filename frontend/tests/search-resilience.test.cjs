@@ -98,7 +98,7 @@ test("the guest grid ends with one Standard offer, leaving Deep Search and Exten
   assert.ok(html.indexOf("first.example") < offer && offer < html.indexOf("guest-preview-panel"));
   assert.equal((html.match(/data-gate="signin-full"/g) || []).length, 1);
   assert.match(html, /Find more accounts\?/);
-  assert.match(html, /5 free Standard scans a day/);
+  assert.match(html, /3 free Standard scans a day/);
   assert.match(html, /data-gate="signin-full">Sign in &amp; scan 500\+ platforms/);
   assert.doesNotMatch(html, /560\+|more Quick results are locked|card-locked/);
   assert.match(html, /data-gate="deepsearch">Try Deep Search/);
@@ -142,8 +142,8 @@ test("after a signed-in Quick scan each deeper scan matches the plan; a Standard
     api.renderUsername(data);
     return results.innerHTML;
   };
-  const free = render({ standard_scans_left: 4, trial_eligible: true });
-  assert.match(free, /560\+ platforms\. Uses one of your 5 free scans a day/);
+  const free = render({ standard_scans_left: 2, trial_eligible: true });
+  assert.match(free, /560\+ platforms\. Uses one of your 3 free scans a day/);
   assert.match(free, /data-gate="full">Run Standard scan/);
   assert.equal((free.match(/data-trial-offer="quick_results">See Pro and free trial/g) || []).length, 2);
   assert.doesNotMatch(free, /data-gate="(deepsearch|extended)"|Guest preview|guest-standard-card/);
@@ -280,4 +280,27 @@ test("Instagram profileCard renders clean display_name and profile_pic_url and i
   const indexHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   assert.match(indexHtml, /id="linkedAccountsToggle"[^>]*checked/);
   assert.match(indexHtml, /src="\/assets\/js\/breaches-cue\.js"/);
+});
+
+test("locked teasers promise only what was not checked, and only to a free account", () => {
+  const report = (extra = {}) => ({ query: { username: "fixture", scope: "full" }, summary: { total: 1, profiles: 1 },
+    results: { profiles: [{ platform: "First", url: "https://first.example/fixture", confidence: "high" }] }, ...extra });
+  const render = (account, data = report(), user = { uid: "u" }) => {
+    const { api, results, window } = appRenderer();
+    window.MyReconAccount = { enabled: true, state: () => ({ user, account }), canTryPro: () => account?.trial_eligible === true };
+    api.renderUsername(data);
+    return results.innerHTML;
+  };
+  const free = render({ standard_scans_left: 2, trial_eligible: true });
+  const teaser = free.slice(free.indexOf('class="pro-teasers"'), free.indexOf("</section>", free.indexOf('class="pro-teasers"')));
+  for (const title of ["Extended scan", "Email links", "Deep Search"]) assert.match(teaser, new RegExp(`<strong>${title}</strong>`));
+  assert.equal((teaser.match(/Not checked yet/g) || []).length, 3);
+  assert.match(teaser, /Payment authorization required\. Auto-renews until cancelled/);
+  assert.doesNotMatch(teaser, /found|match|locked result|fixture/i);
+  assert.ok(free.indexOf("first.example") < free.indexOf("pro-teasers"), "real results come first");
+  assert.doesNotMatch(render({ standard_scans_left: 2, trial_eligible: false }), /Free for 3 days/);
+  assert.doesNotMatch(render({ standard_scans_unlimited: true, extended_scans_unlimited: true }), /pro-teasers/);
+  assert.doesNotMatch(render({ payment_overdue: true, trial_eligible: false }), /pro-teasers/);
+  assert.doesNotMatch(render(null, report(), null), /pro-teasers/);
+  assert.doesNotMatch(render({ trial_eligible: true }, report({ extended_preview: { shown: 1, hidden: 2, unconfirmed: 0 } })), /pro-teasers/);
 });

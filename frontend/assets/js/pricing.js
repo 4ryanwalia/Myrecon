@@ -103,7 +103,7 @@
     $("#acctUsage").textContent = (acct.standard_scans_unlimited
       ? (acct.extended_scans_unlimited ? "Unlimited Standard scans, Extended scans and Deep Search. " : "Unlimited standard 560+ platform scans and Deep Search included with your paid plan. ")
         + (acct.plan === "pass" ? `Pass ends ${new Date(acct.pass_until).toLocaleString()} and does not renew. ` : "")
-      : `${acct.standard_scans_left} of 5 free standard scans left today. Resets at midnight UTC (${new Date(acct.standard_resets_at).toLocaleString()}). `)
+      : `${acct.standard_scans_left} of ${acct.standard_scans_per_day || 3} free standard scans left today. Resets at midnight UTC (${new Date(acct.standard_resets_at).toLocaleString()}). `)
       + (pack ? `${pack} Extended pack scans left, no expiry. ` : "")
       + (legacy ? `${legacy} scans from a previous pass, until ${new Date(acct.extended_legacy_until).toLocaleDateString()}.` : "");
   }
@@ -116,7 +116,7 @@
     document.querySelectorAll("[data-signin]").forEach((b) => {
       b.disabled = signedIn;
       b.classList.toggle("is-current", signedIn);
-      b.textContent = !signedIn ? "Sign in with Google" : pro ? "Unlimited scans included" : "Standard: 5 scans a day";
+      b.textContent = !signedIn ? "Sign in with Google" : pro ? "Unlimited scans included" : `Standard: ${st.account?.standard_scans_per_day || 3} scans a day`;
     });
     document.querySelectorAll("[data-plan-card]").forEach((card) => {
       const current = card.dataset.planCard === (["basic", "pass"].includes(st?.account?.plan) ? "basic" : pro ? null : signedIn ? "free" : "guest");

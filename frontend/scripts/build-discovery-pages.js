@@ -148,7 +148,7 @@ function buildDiscoveryPage({ title, description, keywords, url, outFileName, cr
 const usernameQuestions = [
   ['What is a username checker?', 'A username checker searches supported services for public profiles using a handle. MyRecon returns profile leads for source review. A matching handle does not prove who owns an account.'],
   ['Can I check username availability with MyRecon?', 'MyRecon checks public profile presence. A not-found result does not guarantee that a username is available to register. A platform may reserve a name, suspend an account or restrict its visibility. Confirm availability in the official signup or account settings flow.'],
-  ['Is the username checker free?', 'MyRecon offers free guest Quick scans across 100 platforms with no sign-up required. Guests get 5 Quick scans daily with up to five full result cards, plus Instagram when available. Signed-in free accounts get 5 Standard scans daily across 560+ platforms; Quick and Standard share that account allowance. Paid plans add features such as Deep Search and Extended scans; check the current pricing page for limits.'],
+  ['Is the username checker free?', 'MyRecon offers free guest Quick scans across 100 platforms with no sign-up required. Guests get 3 Quick scans daily with up to five full result cards, plus Instagram when available. Signed-in free accounts get 3 Standard scans daily across 560+ platforms; Quick and Standard share that account allowance. Paid plans add features such as Deep Search and Extended scans; check the current pricing page for limits.'],
   ['Can I search every social media platform?', 'No. MyRecon checks a supported catalogue of more than 500 platforms, not every website. Login walls, anti-bot controls, timeouts and platform changes can leave a check unknown.'],
   ['How do I find my old accounts by username?', 'Search handles you remember using, then open each candidate profile and compare it with your own records. Use saved passwords, signup emails and the official account recovery process to confirm ownership.'],
 ];
@@ -199,7 +199,7 @@ buildDiscoveryPage({
 // 2. Free OSINT tool discovery page
 const osintQuestions = [
   ['What is a free OSINT tool?', 'An open-source intelligence tool helps you collect and review publicly accessible information. MyRecon combines browser tools for checking your own public usernames, email breach exposure and domain records.'],
-  ['Can I use MyRecon without signing in?', 'Yes. Run a guest Quick username check across 100 supported platforms with up to five full result cards plus Instagram when available. Email breach results are available to guests. Sign in for five free Standard username searches per day across 560+ supported platforms, with complete result cards.'],
+  ['Can I use MyRecon without signing in?', 'Yes. Run a guest Quick username check across 100 supported platforms with up to five full result cards plus Instagram when available. Email breach results are available to guests. Sign in for three free Standard username searches per day across 560+ supported platforms, with complete result cards.'],
   ['How does MyRecon compare to Sherlock and Maigret?', 'MyRecon offers username checks and other tools in a browser. Sherlock and Maigret run from your terminal and let you review their source and settings. Results from any tool should be checked against the original profile before you rely on a match.'],
   ['Can a free OSINT tool find private or hidden social accounts?', 'MyRecon searches supported public sources. A blocked request or a sign-in screen leaves the public profile check unresolved.'],
   ['What can I check for free?', 'MyRecon includes free public username checks, email breach lookup, password exposure checks and tools for reviewing domain registration, DNS and IP information. Read the plans page for account and usage limits.'],
@@ -218,7 +218,7 @@ const osintBody = `<main id="main" class="container prose discovery-page">
     <a class="btn btn-sm btn-ghost" href="/#tool=ip">IP address</a>
   </nav>
   <username-search-input id="username-check" sample="octocat"></username-search-input>
-  <p class="discovery-note">Guest username checks cover 100 supported platforms and show up to five full result cards plus Instagram when available. A free account includes five Standard username searches a day across 560+ supported platforms. <a href="/pricing">See current plans and limits.</a></p>
+  <p class="discovery-note">Guest username checks cover 100 supported platforms and show up to five full result cards plus Instagram when available. A free account includes three Standard username searches a day across 560+ supported platforms. <a href="/pricing">See current plans and limits.</a></p>
   <section class="page-summary" id="summary" aria-label="Summary">
     <p><strong>In short:</strong> an OSINT tool helps you find and check information that is already public. MyRecon runs in your browser with nothing to install. You can search a username on 100 sites, check an email for known breaches, test a password privately and read domain, DNS or IP records for free. Treat every result as a lead and confirm it at the source.</p>
   </section>
@@ -318,7 +318,7 @@ buildDiscoveryPage({
 // 4. Reverse username lookup discovery page
 const lookupQuestions = [
   ['What is a reverse username lookup?', 'A reverse username lookup checks supported public sources for a handle you already know. It can return candidate links to public profiles for you to review.'],
-  ['Is reverse username lookup free on MyRecon?', 'Guest Quick checks cover 100 supported platforms and show up to five full result cards plus Instagram when available, without a login. A free account includes five Standard username searches per day across 560+ supported platforms, with complete result cards.'],
+  ['Is reverse username lookup free on MyRecon?', 'Guest Quick checks cover 100 supported platforms and show up to five full result cards plus Instagram when available, without a login. A free account includes three Standard username searches per day across 560+ supported platforms, with complete result cards.'],
   ['How does reverse username search differ from searching Google?', 'Google returns pages it has indexed. A reverse username lookup checks supported public sources directly, and some sources may block requests or give an unclear response.'],
   ['Why can reverse username search produce false positives?', 'A source can return HTTP 200 for a generic page or an error message. Open a source and check that it actually identifies the exact handle. If a source is blocked or ambiguous, keep the result unresolved.'],
   ['Can a reverse username search prove who owns an account?', 'A shared handle can belong to different people. For your own accounts, confirm access through the platform. For other authorized work, look for owner-published links or another independent source before connecting profiles.'],
@@ -353,7 +353,7 @@ const lookupBody = `<main id="main" class="container prose discovery-page">
   <p class="sub">Start with a handle you know or paste an Instagram, TikTok or GitHub profile link. MyRecon reads the handle and looks for public profiles using it. Open the original pages to check each match.</p>
   <p>For example, paste <code>github.com/octocat</code> to search for <code>octocat</code>. <a href="#can-you-paste-a-profile-link-instead-of">See accepted profile link formats</a>.</p>
   <username-search-input sample="octocat"></username-search-input>
-  <p class="discovery-note">Guest Quick covers 100 supported platforms and shows up to five full result cards plus Instagram when available. A free account includes five Standard searches a day across 560+ supported platforms. <a href="/pricing">See current plans.</a></p>
+  <p class="discovery-note">Guest Quick covers 100 supported platforms and shows up to five full result cards plus Instagram when available. A free account includes three Standard searches a day across 560+ supported platforms. <a href="/pricing">See current plans.</a></p>
   <p><a href="/videos/reverse-username-search.html">Watch the 32-second walkthrough</a>.</p>
   <section class="page-summary" id="summary" aria-label="Summary">
     <p><strong>In short:</strong> a reverse username search starts with a handle or profile link and finds other public profiles that use the same name. MyRecon checks 100 sites as a guest and 560+ with a free account. It is useful for finding your own old accounts. The same name can belong to different people, so confirm each match before acting on it.</p>

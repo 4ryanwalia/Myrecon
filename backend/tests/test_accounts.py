@@ -113,7 +113,7 @@ def test_bad_token_is_401_not_a_silent_guest_scan(client):
 
 # ── guests ──────────────────────────────────────────────────────
 
-def test_guest_gets_five_quick_scans_a_day(client):
+def test_guest_gets_three_quick_scans_a_day(client):
     codes = [_scan(client).status_code for _ in range(plans.GUEST_SCANS_PER_DAY + 1)]
     assert codes[:-1] == [200] * plans.GUEST_SCANS_PER_DAY
     assert codes[-1] == 429
@@ -168,11 +168,11 @@ def test_signed_in_daily_limit_requires_persistent_storage(client, monkeypatch):
 
 # ── free and pro allowances ─────────────────────────────────────
 
-def test_free_account_gets_five_complete_standard_reports_daily(client):
+def test_free_account_gets_three_complete_standard_reports_daily(client):
     t = _token()
     # Old exhausted trial records must not restrict the newly free scans.
     store.store.transaction("web/users/user-1", lambda _: {"free": {"used_total": 999}})
-    for _ in range(5):
+    for _ in range(plans.FREE_STANDARD_SCANS_PER_DAY):
         r = _scan(client, t, "full")
         assert r.status_code == 200 and "preview" not in r.get_json()
     r = _scan(client, t, "full")
@@ -268,7 +268,7 @@ def test_expired_pass_falls_back_to_free():
     store.store.transaction("web/users/u", lambda _: rec)
     acct = plans.get_account("u")
     assert acct["tier"] == "free" and acct["full_scans_unlimited"] is False
-    assert acct["standard_scans_left"] == 5
+    assert acct["standard_scans_left"] == plans.FREE_STANDARD_SCANS_PER_DAY
     assert acct["extended_scans_left"] == 0
 
 
@@ -276,7 +276,7 @@ def test_quick_and_full_cached_requests_share_one_daily_allowance(client, monkey
     monkeypatch.setattr(config, "CACHE_ENABLED", True)
     app_module._cache.set(app_module._cache_key("username_full", "octocat"), _full_result())
     t = _token()
-    for scope in ("full", "standard", "full", "standard", "full"):
+    for scope in ("full", "standard", "full"):
         assert _scan(client, t, scope).status_code == 200
     assert _scan(client, t, "standard").get_json()["code"] == "standard_daily_limit"
     r = client.post("/api/username/stream", json={"username": "octocat", "scope": "full"},
@@ -288,7 +288,7 @@ def test_quick_and_full_cached_requests_share_one_daily_allowance(client, monkey
 
 
 def test_standard_daily_allowance_is_per_uid_not_address(client):
-    for _ in range(5):
+    for _ in range(plans.FREE_STANDARD_SCANS_PER_DAY):
         assert _scan(client, _token(uid="alice"), "full").status_code == 200
     assert _scan(client, _token(uid="alice"), "full", ip="1.1.1.1").status_code == 429
     assert _scan(client, _token(uid="bob"), "full").status_code == 200
@@ -299,7 +299,7 @@ def test_standard_daily_allowance_resets_at_midnight_utc(monkeypatch):
     now = {"ms": 1790812740000}
     monkeypatch.setattr(plans, "_now_ms", lambda: now["ms"])
     first_day = plans._standard_day(now["ms"])
-    for _ in range(5):
+    for _ in range(plans.FREE_STANDARD_SCANS_PER_DAY):
         plans.consume_standard_scan("u")
     acct = plans.get_account("u")
     assert acct["standard_scans_left"] == 0
@@ -308,10 +308,10 @@ def test_standard_daily_allowance_resets_at_midnight_utc(monkeypatch):
     with pytest.raises(plans.StandardLimit):
         plans.consume_standard_scan("u")
     now["ms"] = reset
-    assert plans.get_account("u")["standard_scans_left"] == 5
+    assert plans.get_account("u")["standard_scans_left"] == plans.FREE_STANDARD_SCANS_PER_DAY
     plans.consume_standard_scan("u")
     assert plans._standard_day(now["ms"]) != first_day
-    assert plans.get_account("u")["standard_scans_left"] == 4
+    assert plans.get_account("u")["standard_scans_left"] == plans.FREE_STANDARD_SCANS_PER_DAY - 1
 
 
 def test_daily_allowance_is_atomic_under_concurrent_requests():
@@ -326,7 +326,7 @@ def test_daily_allowance_is_atomic_under_concurrent_requests():
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         accepted = list(pool.map(reserve, range(16)))
-    assert sum(accepted) == 5
+    assert sum(accepted) == plans.FREE_STANDARD_SCANS_PER_DAY
     assert plans.get_account("u")["standard_scans_left"] == 0
 
 
@@ -344,7 +344,7 @@ def test_paid_standard_access_survives_spending_all_extended_credits(client):
 
 def test_buying_pack_removes_an_exhausted_daily_limit(client):
     t = _token()
-    for _ in range(5):
+    for _ in range(plans.FREE_STANDARD_SCANS_PER_DAY):
         _scan(client, t, "full")
     assert _scan(client, t, "full").status_code == 429
     plans.grant_pass("user-1", "extended", "order_pack")
@@ -362,7 +362,7 @@ def test_failed_free_username_scan_refunds_daily_allowance(client, monkeypatch, 
 
     monkeypatch.setattr(search, "_run_full" if scope == "full" else "_run_username", boom)
     assert _scan(client, _token(), scope).status_code == 500
-    assert plans.get_account("user-1")["standard_scans_left"] == 5
+    assert plans.get_account("user-1")["standard_scans_left"] == plans.FREE_STANDARD_SCANS_PER_DAY
 
 
 def test_refund_for_yesterday_cannot_increase_todays_allowance(monkeypatch):
@@ -372,7 +372,7 @@ def test_refund_for_yesterday_cannot_increase_todays_allowance(monkeypatch):
     now["ms"] = plans.get_account("u")["standard_resets_at"]
     plans.consume_standard_scan("u")
     plans.refund_full_scan("u", old_source)
-    assert plans.get_account("u")["standard_scans_left"] == 4
+    assert plans.get_account("u")["standard_scans_left"] == plans.FREE_STANDARD_SCANS_PER_DAY - 1
 
 
 # ── extended allowance ──────────────────────────────────────────
@@ -719,7 +719,7 @@ def test_history_needs_sign_in(client):
 
 def test_multiple_scans_never_create_history(client):
     t = _token()
-    for _ in range(5): assert _scan(client, t).get_json()["history_id"] is None
+    for _ in range(plans.FREE_STANDARD_SCANS_PER_DAY): assert _scan(client, t).get_json()["history_id"] is None
     assert client.get("/api/history", headers=_auth(t)).get_json()["scans"] == []
     assert store.store.get("web/scans/user-1") is None
 
@@ -792,7 +792,7 @@ def test_guest_quick_exposes_five_cards_without_mutating_shared_cache(client, mo
     assert "HiddenSixth" in signed_wire and "HiddenSeventh" in signed_wire
     assert "guest_preview" not in signed_wire
 
-def test_guest_gets_five_quick_scans_a_day(client):
+def test_guest_gets_three_quick_scans_a_day(client):
     codes = [_scan(client).status_code for _ in range(plans.GUEST_SCANS_PER_DAY + 1)]
     assert codes[:-1] == [200] * plans.GUEST_SCANS_PER_DAY
     assert codes[-1] == 429
@@ -970,3 +970,13 @@ def test_discovery_history_never_writes_evidence_or_check_time():
               "results": {"profiles": [{"evidence": "public API", "verdict": "found"}]}}
     assert history.save("u", report) is None
     assert store.store.get("web/scans/u") is None
+
+
+def test_public_limits_and_trial_button_match_the_server():
+    """The page states these numbers in plain text, so they must not drift."""
+    from pathlib import Path
+    script = (Path(__file__).parents[2] / "frontend/assets/js/app.js").read_text(encoding="utf-8")
+    assert f"const FREE_SCANS = {plans.FREE_STANDARD_SCANS_PER_DAY};" in script
+    # Signing in must never leave someone with fewer scans than a guest.
+    assert plans.FREE_STANDARD_SCANS_PER_DAY >= plans.GUEST_SCANS_PER_DAY
+    assert f'"Unlock {plans.EXTENDED_PLATFORMS:,} sites + Deep Search free for 3 days"' in script

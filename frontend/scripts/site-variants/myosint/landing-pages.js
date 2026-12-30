@@ -84,7 +84,7 @@ const pages = {
       .replace('<section id="browser-walkthrough">', `<section id="find-my-username"><h2>How do I find a username I forgot?</h2>
         <p>Check an old welcome email or a saved profile URL. If the address ends in <code>/sam_lens</code>, search for <code>sam_lens</code>, not the display name. If you have only an email, use the <a href="/blog/find-forgotten-accounts-you-own.html">old account finder checklist</a>. If you still have a public profile link, try a <a href="/reverse-username-lookup.html">reverse username search</a>. To decide which results belong to you, see the <a href="/blog/social-media-username-search.html">social media handle audit</a>.</p>
       </section><section id="browser-walkthrough">`)
-      .replace('A free account unlocks Standard searches across 560+ platforms.', '<a href="/#free-account">Sign in with Google</a> for 5 free Standard scans a day across 560+ sites. No payment card required.')
+      .replace('A free account unlocks Standard searches across 560+ platforms.', '<a href="/#free-account">Sign in with Google</a> for 3 free Standard scans a day across 560+ sites. No payment card required.')
       .replace(' or read <a href="/vs/namechk">MyRecon vs Namechk</a>', '')
       .replace('As a guest, select Quick and press Investigate.', 'The form above starts a guest Quick scan when you select Search public platforms.')
       .replace(/<p>For a single known service,[\s\S]*?<\/p>/, '<p>Choosing a new handle? Read <a href="/blog/username-looks-free-but-says-taken.html">why a name can look free but still be taken</a>. If you use a handle on several sites, <a href="/blog/username-reuse-privacy.html">review what connects your accounts</a>.</p>')

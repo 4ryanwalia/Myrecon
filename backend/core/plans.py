@@ -1,7 +1,7 @@
 """Website scan access and paid credits.
 
 Guests retain their daily free allowance for Quick scans across 100 platforms.
-Free accounts get five standard/full username scans per UTC day, shared
+Free accounts get three standard/full username scans per UTC day, shared
 with quick scans. Pro is sold as a recurring subscription (core.subscriptions)
 or as a one-time pass that never renews (PASSES). Both include unlimited
 Standard scans, Extended scans and Deep Search while they are active.
@@ -30,7 +30,7 @@ from modules.username_checker import STANDARD_LIMIT as STANDARD_PLATFORMS  # noq
 from modules.sweep import TOTAL as FULL_PLATFORMS  # noqa: E402
 from modules.sweep import EXTENDED_TOTAL as EXTENDED_PLATFORMS  # noqa: E402
 GUEST_SCANS_PER_DAY = config.GUEST_SCANS_PER_DAY
-FREE_STANDARD_SCANS_PER_DAY = 5
+FREE_STANDARD_SCANS_PER_DAY = 3
 # One look at Extended for a free account that has never had Pro: a real scan
 # of its own search, with most Extended-only finds locked (app._extended_preview).
 PREVIEW_SOURCE = "extended_preview"

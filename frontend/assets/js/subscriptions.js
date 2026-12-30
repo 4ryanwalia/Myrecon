@@ -100,7 +100,7 @@
   }
 
   // A Razorpay checkout the customer never authorized can be closed by the
-  // server and replaced; anything authorized, paid or PayPal-pending cannot.
+  // server and replaced; anything authorized or paid cannot.
   const replaceable = () => subscription?.provider === "razorpay" && subscription?.status === "created" && !subscription?.active;
 
   function checkoutConflict() {
@@ -110,7 +110,7 @@
     if (subscription.active) return true;
     if (terminal) return false;
     if (resumable && subscription.id && subscription.plan === selected()) return false;
-    return !replaceable();
+    return !replaceable() && !switchable();
   }
 
   // Approved earlier, but the payment due was never collected. Pro is off and
@@ -120,6 +120,10 @@
   // PayPal reports approval_pending only while nothing is authorized, so this
   // is the one state where "nothing was charged" is certain.
   const unapproved = () => subscription?.provider === "paypal" && subscription?.status === "approval_pending" && !subscription?.active;
+
+  // An unapproved PayPal free trial can be left for another plan. Without a
+  // trial, approving the old link later would charge at once, so it cannot.
+  const switchable = () => unapproved() && subscription?.trial_eligible !== false;
 
   function approvalLink() {
     if (!unapproved() || !subscription.approval_url) return "";
@@ -135,6 +139,9 @@
   }
 
   function replacementNotice() {
+    if (switchable() && subscription.plan !== selected()) {
+      return `Your PayPal ${labelOf(subscription)} checkout was never approved and nothing was charged. Continuing starts this plan instead.`;
+    }
     if (!replaceable() || subscription.plan === selected()) return "";
     return `Your unfinished Razorpay ${labelOf(subscription)} checkout was never authorized and nothing was charged. Continuing closes it and starts this plan instead.`;
   }
@@ -318,7 +325,7 @@
         : replaceable() ? "Unfinished Razorpay checkout: never authorized, nothing charged. Resume it, or choose another plan above and it will be closed for you."
         : unapproved() ? (awaitingApproval ? "PayPal has not confirmed your approval yet. Check the status again in a minute."
           : passUntil() ? "This PayPal checkout was not finished. Nothing was charged for it."
-          : "This PayPal checkout was not finished and nothing was charged. Finish it, or choose a one-time pass above.")
+          : `This PayPal checkout was not finished and nothing was charged. Finish it, or choose ${switchable() ? "another plan or " : ""}a one-time pass above.`)
         : "Your checkout is still being confirmed. Check the status again in a minute.");
     renderUnfinished();
   }

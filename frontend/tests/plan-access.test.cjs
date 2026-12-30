@@ -25,7 +25,7 @@ test("guest Standard requires sign-in while Quick requires no sign-up", async ()
   await guest.api.refreshScopeNote(false);
   assert.match(guest.note.textContent, /Standard scans require sign-in/);
   assert.match(guest.note.textContent, /Sign in with Google/);
-  assert.match(guest.note.textContent, /5 free scans a day/);
+  assert.match(guest.note.textContent, /3 free scans a day/);
   assert.doesNotMatch(guest.note.textContent, /Guests see|preview/);
   guest.api.setGate({ code: "sign_in_required", scope: "full" });
   assert.match(guest.results.innerHTML, /Standard scans require sign-in/);
@@ -39,7 +39,7 @@ test("guest Standard requires sign-in while Quick requires no sign-up", async ()
   await signed.api.refreshScopeNote(false);
   assert.match(signed.note.textContent, /unlimited with your paid plan/);
   assert.doesNotMatch(signed.note.textContent, /trial|pass|used/);
-  assert.match(guest.api.previewUnlock({ checked: 561, visible: 100, hidden: 461 }), /5 free standard scans a day/);
+  assert.match(guest.api.previewUnlock({ checked: 561, visible: 100, hidden: 461 }), /3 free standard scans a day/);
 });
 
 test("extended balances show permanent pack credits and legacy expiry separately", async () => {
@@ -77,9 +77,9 @@ test("account summary shows free standard scans alongside extended pack balance"
   assert.equal(elements["#acctPlan"].textContent, "Previously purchased access");
   assert.match(elements["#acctUsage"].textContent, /Unlimited standard/);
   context.renderAccount({ user: { uid: "u" }, account: { standard_scans_unlimited: false,
-    standard_scans_left: 3, standard_resets_at: Date.now() + 86400000, extended_scans_left: 0 } });
+    standard_scans_left: 2, standard_resets_at: Date.now() + 86400000, extended_scans_left: 0 } });
   assert.equal(elements["#acctPlan"].textContent, "Free standard account");
-  assert.match(elements["#acctUsage"].textContent, /3 of 5 free standard scans left today/);
+  assert.match(elements["#acctUsage"].textContent, /2 of 3 free standard scans left today/);
   assert.doesNotMatch(elements["#acctUsage"].textContent, /Unlimited/);
 });
 
@@ -87,14 +87,14 @@ test("free daily limit is visible in scope notes and gives a paid upgrade action
   const free = app({ user: { uid: "u" }, account: { standard_scans_unlimited: false,
     standard_scans_left: 0 } }, "full");
   await free.api.refreshScopeNote(false);
-  assert.match(free.note.textContent, /0 of 5 free scans left today/);
+  assert.match(free.note.textContent, /0 of 3 free scans left today/);
   assert.match(free.note.textContent, /midnight UTC/);
   free.api.setGate({ code: "standard_daily_limit", account: {} });
-  assert.match(free.results.innerHTML, /used today&#39;s 5 standard scans/);
-  assert.match(free.results.innerHTML, /Pro has no daily limit.*renews automatically.*Try Pro free for 3 days/);
+  assert.match(free.results.innerHTML, /used today&#39;s 3 standard scans/);
+  assert.match(free.results.innerHTML, /Pro has no daily limit.*renews automatically.*Unlock 3,175 sites \+ Deep Search free for 3 days/);
   assert.match(free.results.innerHTML, /cancel before the trial ends/);
   assert.doesNotMatch(free.results.innerHTML, /data-gate="signin"/);
   const quick = app({ user: { uid: "u" }, account: { standard_scans_left: 2 } }, "standard");
   await quick.api.refreshScopeNote(false);
-  assert.match(quick.note.textContent, /2 of 5 free scans left today/);
+  assert.match(quick.note.textContent, /2 of 3 free scans left today/);
 });

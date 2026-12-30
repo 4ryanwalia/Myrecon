@@ -71,7 +71,7 @@ def test_admission_write_failure_preserves_committed_allowance(setup, monkeypatc
     monkeypatch.setattr(jobs, "admit", original)
     scan_job_runner.maintenance()
     assert jobs.get(job["id"])["status"] == "queued"
-    assert plans.entitlements(memory.get("web/users/u"))["free_scans_left"] == 4
+    assert plans.entitlements(memory.get("web/users/u"))["free_scans_left"] == plans.FREE_STANDARD_SCANS_PER_DAY - 1
 
 
 def test_pruned_request_cannot_reuse_old_charge(setup, monkeypatch):
@@ -289,13 +289,13 @@ def test_standard_and_guest_admission_retry_do_not_charge_twice(setup):
     jobs.reserve("a" * 32, "fixture", "standard", False, "owner", "u")
     source = plans.consume_standard_scan("u", "a" * 32)
     assert plans.consume_standard_scan("u", "a" * 32) == source
-    assert plans.get_account("u")["standard_scans_left"] == 4
+    assert plans.get_account("u")["standard_scans_left"] == plans.FREE_STANDARD_SCANS_PER_DAY - 1
     plans.refund_full_scan("u", source, "a" * 32)
     plans.refund_full_scan("u", source, "a" * 32)
-    assert plans.get_account("u")["standard_scans_left"] == 5
-    assert plans.consume_guest_scan("192.0.2.1", "b" * 32) == 4
-    assert plans.consume_guest_scan("192.0.2.1", "b" * 32) == 4
-    assert plans.consume_guest_scan("192.0.2.1") == 3
+    assert plans.get_account("u")["standard_scans_left"] == plans.FREE_STANDARD_SCANS_PER_DAY
+    assert plans.consume_guest_scan("192.0.2.1", "b" * 32) == plans.GUEST_SCANS_PER_DAY - 1
+    assert plans.consume_guest_scan("192.0.2.1", "b" * 32) == plans.GUEST_SCANS_PER_DAY - 1
+    assert plans.consume_guest_scan("192.0.2.1") == plans.GUEST_SCANS_PER_DAY - 2
 
 
 def test_worker_endpoint_auth_and_no_customer_secrets_in_claim(setup):
@@ -347,7 +347,7 @@ def test_api_replay_resumes_same_job_and_ownership_is_enforced(setup, monkeypatc
     again = client.post("/api/username/stream", json=body, buffered=False)
     assert json.loads(next(again.response))["job_id"] == job_id
     again.close()
-    assert plans.get_account("u")["standard_scans_left"] == 4
+    assert plans.get_account("u")["standard_scans_left"] == plans.FREE_STANDARD_SCANS_PER_DAY - 1
     assert client.get(f"/api/username/jobs/{job_id}").status_code == 200
     monkeypatch.setattr(api, "_signed_in_user", lambda: {"sub": "different-user"})
     assert client.get(f"/api/username/jobs/{job_id}").status_code == 404
@@ -542,7 +542,7 @@ def test_colab_client_to_api_to_final_report_round_trip(setup, monkeypatch):
     assert result["data"]["coverage"]["unchecked"] == 0
     assert result["data"]["results"]["profiles"][0]["platform"] == "GitHub"
     assert history.list_scans("u") == []
-    assert plans.get_account("u")["standard_scans_left"] == 4
+    assert plans.get_account("u")["standard_scans_left"] == plans.FREE_STANDARD_SCANS_PER_DAY - 1
 
 
 def test_legacy_history_delete_erases_stored_payload(setup):
@@ -563,7 +563,7 @@ def test_stream_limit_refuses_before_admission_and_releases_on_disconnect(setup,
     next(first.response)
     refusal = client.post("/api/username/stream", json={**body, "request_id": "other-connections-request"})
     assert refusal.status_code == 429
-    assert plans.get_account("u")["standard_scans_left"] == 4
+    assert plans.get_account("u")["standard_scans_left"] == plans.FREE_STANDARD_SCANS_PER_DAY - 1
     first.close()
     second = client.post("/api/username/stream", json=body, buffered=False)
     assert second.status_code == 200

@@ -208,9 +208,9 @@ def test_checkout_server_owns_plan_and_prevents_duplicate(monkeypatch):
     monkeypatch.setattr(sub, "_plan", lambda *a: "server-plan")
     calls = []
     def provider(method, path, **kwargs):
-        if method == "GET":  # the second checkout re-reads the first: still awaiting approval
+        if method == "GET":  # the second checkout re-reads the first: approved meanwhile
             intent = store.store.get(sub._path("paypal", SID))
-            return {"id": SID, "plan_id": "server-plan", "custom_id": intent["binding"], "status": "APPROVAL_PENDING"}
+            return {"id": SID, "plan_id": "server-plan", "custom_id": intent["binding"], "status": "ACTIVE"}
         calls.append(kwargs["json"])
         return {"id": SID, "links": [{"rel": "approve", "href": "https://www.sandbox.paypal.com/webapps/billing/subscriptions?ba_token=x"}]}
     monkeypatch.setattr(paypal, "_call", provider)
@@ -403,8 +403,10 @@ def test_failed_close_of_unauthorized_checkout_blocks_new_subscription(monkeypat
     assert store.store.get(sub._user(UID))["subscription"]["id"] == "sub_TEST123456"
 
 
-def test_pending_paypal_approval_is_not_replaced_by_razorpay(monkeypatch):
-    seed()
+def test_pending_paypal_approval_without_a_trial_is_never_replaced(monkeypatch):
+    # Approving a checkout without a trial charges at once, so it must stay the only one.
+    seed(trial=False)
+    store.store.transaction(sub._user(UID), lambda cur: {**cur, "basic_trial_used": "I-PRIOR123456"})
     store.store.transaction(sub._user(UID), lambda cur: {**cur, "subscription": {**cur["subscription"], "status": "approval_pending"}})
     # PayPal is only read (is it still awaiting approval?), never written to.
     reads = []
@@ -787,3 +789,176 @@ def test_a_balance_collected_while_paypal_still_shows_it_paused_gives_its_month(
         "last_payment": {"time": iso(now), "amount": {"currency_code": "USD", "value": "3.99"}}}})
     sub.webhook("paypal", {"event_type": "PAYMENT.SALE.REFUNDED", "resource": {"billing_agreement_id": SID}})
     assert not sub.sync("paypal", SID, UID)["active"]
+
+
+# ---- Leaving an unapproved PayPal trial for another plan -----------------
+
+NEW = "I-NEWSUB123456"
+
+
+def _switching(monkeypatch, old="APPROVAL_PENDING", new="APPROVAL_PENDING", cancel_fails=False, create_fails=False):
+    """Fake PayPal holding the old monthly and the new checkout. Returns its state."""
+    state = {"old": old, "new": new, "cancelled": [], "created": 0, "cancel_fails": cancel_fails}
+
+    def call(method, path, request_id=None, **kwargs):
+        if method == "POST" and path == "/v1/billing/subscriptions":
+            if create_fails:
+                raise paypal.PayPalError("down")
+            state["created"] += 1
+            state["binding"] = kwargs["json"]["custom_id"]
+            return {"id": NEW, "links": [{"rel": "approve", "href": "https://www.sandbox.paypal.com/approve-new"}]}
+        sid = path.split("/")[4]
+        which = "old" if sid == SID else "new"
+        if path.endswith("/cancel"):
+            if state["cancel_fails"]:
+                raise paypal.PayPalError("down")
+            state["cancelled"].append(sid)
+            state[which] = "CANCELLED"
+            return {}
+        assert method == "GET", path
+        if state[which] == "DELETED":
+            raise paypal.PayPalNotFound("gone")
+        if which == "old":
+            return remote(state["old"])
+        return {**remote(state["new"]), "id": NEW, "plan_id": "server-plan", "custom_id": state["binding"]}
+    monkeypatch.setattr(paypal, "_call", call)
+    monkeypatch.setattr(sub, "_plan", lambda *a: "server-plan")
+    return state
+
+
+def _record():
+    return store.store.get(sub._user(UID))
+
+
+def _webhook(sid):
+    return sub.webhook("paypal", {"event_type": "BILLING.SUBSCRIPTION.ACTIVATED", "resource": {"id": sid}})
+
+
+def test_unapproved_paypal_trial_can_be_swapped_for_another_plan(monkeypatch):
+    seed()
+    state = _switching(monkeypatch)
+    started = sub.checkout(UID, "yearly")
+    assert started["id"] == NEW and started["trial"] and "approve-new" in started["url"]
+    record = _record()
+    assert record["subscription"]["id"] == NEW and list(record["superseded_checkouts"]) == [SID]
+    assert state["cancelled"] == []  # PayPal refuses to cancel an unapproved one
+    # The status shown is the new checkout, with its own link.
+    shown = sub.current(UID)
+    assert shown["id"] == NEW and "approve-new" in shown["approval_url"]
+
+
+def test_unapproved_paypal_trial_can_be_swapped_for_razorpay(monkeypatch):
+    seed()
+    state = _switching(monkeypatch)
+    monkeypatch.setattr(razorpay, "_call", lambda method, path, **k: {"id": "sub_NEW1234567"})
+    assert sub.checkout(UID, "inr_monthly")["provider"] == "razorpay"
+    # Approved late anyway: nothing was charged, and it must not renew beside Razorpay.
+    state["old"] = "ACTIVE"
+    _webhook(SID)
+    assert state["cancelled"] == [SID]
+    record = _record()
+    assert record["subscription"]["id"] == "sub_NEW1234567" and not record.get("superseded_checkouts")
+    assert not record.get("basic_trial_used")
+
+
+def test_left_checkout_approved_first_becomes_the_subscription(monkeypatch):
+    seed()
+    state = _switching(monkeypatch)
+    sub.checkout(UID, "yearly")
+    state["old"] = "ACTIVE"
+    _webhook(SID)
+    record = _record()
+    assert record["subscription"]["id"] == SID and record["subscription"]["plan"] == "monthly"
+    assert plans.get_account(UID)["standard_scans_unlimited"] and state["cancelled"] == []
+    assert list(record["superseded_checkouts"]) == [NEW]
+    # Approving the other one as well must not leave two subscriptions.
+    state["new"] = "ACTIVE"
+    _webhook(NEW)
+    assert state["cancelled"] == [NEW]
+    assert _record()["subscription"]["id"] == SID and not _record().get("superseded_checkouts")
+    assert plans.get_account(UID)["standard_scans_unlimited"]
+
+
+def test_left_checkout_approved_after_the_new_one_is_cancelled(monkeypatch):
+    seed()
+    state = _switching(monkeypatch)
+    started = []
+    monkeypatch.setattr(sub.trial_tracking, "record_trial_started",
+                        lambda **k: started.append(k["sid"]) or ({}, False))
+    sub.checkout(UID, "yearly")
+    state["new"] = "ACTIVE"
+    _webhook(NEW)
+    state["old"] = "ACTIVE"
+    _webhook(SID)
+    assert state["cancelled"] == [SID]
+    assert _record()["subscription"]["id"] == NEW and _record()["subscription"]["status"] == "active"
+    assert started == [NEW]
+    _webhook(SID)  # PayPal's own "cancelled" event changes nothing
+    assert _record()["subscription"]["status"] == "active" and state["cancelled"] == [SID]
+
+
+def test_failed_cancel_of_a_left_checkout_is_retried(monkeypatch):
+    seed()
+    state = _switching(monkeypatch, cancel_fails=True)
+    sub.checkout(UID, "yearly")
+    state.update(new="ACTIVE", old="ACTIVE")
+    _webhook(NEW)
+    with pytest.raises(paypal.PayPalError):  # the route answers 502, so PayPal sends it again
+        _webhook(SID)
+    assert list(_record()["superseded_checkouts"]) == [SID]
+    state["cancel_fails"] = False
+    assert sub.current(UID)["id"] == NEW  # so does the buyer's next visit
+    assert state["cancelled"] == [SID] and not _record().get("superseded_checkouts")
+
+
+def test_returning_buyer_settles_a_late_approval_without_a_webhook(monkeypatch):
+    seed()
+    state = _switching(monkeypatch)
+    sub.checkout(UID, "yearly")
+    state["old"] = "ACTIVE"
+    shown = sub.current(UID)
+    assert shown["id"] == SID and shown["active"]
+
+
+def test_left_checkout_deleted_at_paypal_is_forgotten(monkeypatch):
+    seed()
+    state = _switching(monkeypatch)
+    sub.checkout(UID, "yearly")
+    state["old"] = "DELETED"
+    assert sub.current(UID)["id"] == NEW
+    assert not _record().get("superseded_checkouts")
+
+
+def test_approval_between_refresh_and_reservation_blocks_the_swap(monkeypatch):
+    seed()
+    state = _switching(monkeypatch)
+
+    def approved_meanwhile(*args):
+        state["old"] = "ACTIVE"
+        _webhook(SID)
+        return "server-plan"
+    monkeypatch.setattr(sub, "_plan", approved_meanwhile)
+    with pytest.raises(ValueError):
+        sub.checkout(UID, "yearly")
+    assert state["created"] == 0 and _record()["subscription"]["id"] == SID
+    assert plans.get_account(UID)["standard_scans_unlimited"]
+
+
+def test_failed_new_checkout_gives_the_old_one_back(monkeypatch):
+    seed()
+    _switching(monkeypatch, create_fails=True)
+    with pytest.raises(paypal.PayPalError):
+        sub.checkout(UID, "yearly")
+    record = _record()
+    assert record["subscription"]["id"] == SID and record["subscription"]["status"] == "approval_pending"
+    assert not record.get("superseded_checkouts")
+
+
+def test_left_checkout_does_not_renew_beside_a_paid_pass(monkeypatch):
+    seed()
+    state = _switching(monkeypatch)
+    sub.checkout(UID, "yearly")
+    store.store.transaction(sub._user(UID), lambda cur: {**cur, "pass": {"plan": "pass_year", "until": (NOW + 9 * 86400) * 1000}})
+    state["old"] = "ACTIVE"
+    _webhook(SID)
+    assert state["cancelled"] == [SID]

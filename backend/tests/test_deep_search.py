@@ -49,7 +49,7 @@ def test_unpaid_calls_never_start_sources(client, monkeypatch, token, status):
     if status == 402:
         assert response.get_json()["scope"] == "deep_search"
         assert response.get_json()["account"]["deep_search_enabled"] is False
-    assert plans.entitlements(plans.store.get("web/users/paid-user"))["standard_scans_left"] == 5
+    assert plans.entitlements(plans.store.get("web/users/paid-user"))["standard_scans_left"] == plans.FREE_STANDARD_SCANS_PER_DAY
 
 
 def test_paid_streams_partial_and_complete_without_spending_credits(client, monkeypatch):

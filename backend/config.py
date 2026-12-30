@@ -154,8 +154,8 @@ FIREBASE_WEB_API_KEY = os.environ.get("FIREBASE_WEB_API_KEY", "")
 FIREBASE_WEB_APP_ID = os.environ.get(
     "FIREBASE_WEB_APP_ID", "1:549280929178:web:cadd9e52ec56f410945623"
 )
-GUEST_SCANS_PER_DAY = _get_int("GUEST_SCANS_PER_DAY", 5)
-# Free accounts get five username scans per day; Pro and prior packs include unlimited standard scans.
+GUEST_SCANS_PER_DAY = _get_int("GUEST_SCANS_PER_DAY", 3)
+# Free accounts get three username scans per day; Pro and prior packs include unlimited standard scans.
 # Concurrent 560-platform sweeps per worker. Each one holds 24 sockets; more
 # than this on a 512 MB instance starves every other lookup.
 FULL_SCAN_SLOTS = _get_int("FULL_SCAN_SLOTS", 1)

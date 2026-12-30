@@ -1563,9 +1563,10 @@ def _register_errors(app: Flask) -> None:
 
     @app.errorhandler(StandardLimit)
     def on_standard_limit(err):
+        from core import plans
         return jsonify({
             "status": "error", "code": "standard_daily_limit", "scope": "full",
-            "error": "You have used today's 5 free standard scans. They reset at midnight UTC. Pro includes unlimited standard scans.",
+            "error": f"You have used today's {plans.FREE_STANDARD_SCANS_PER_DAY} free standard scans. They reset at midnight UTC. Pro includes unlimited standard scans.",
             "account": err.entitlements,
         }), 429
 

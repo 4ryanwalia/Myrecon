@@ -71,7 +71,7 @@ function homepage(html) {
     .replace('id="scopeNote"', 'id="scopeNote" aria-live="polite"')
     .replace('<a class="hint" id="scopeTrial"', `<div id="free-account" tabindex="-1">
                   <div class="ms-free-offer">
-                    <span id="ms-free-benefit"><strong>5 free Standard scans a day</strong> across 560+ sites with full results. No card needed.</span>
+                    <span id="ms-free-benefit"><strong>3 free Standard scans a day</strong> across 560+ sites with full results. No card needed.</span>
                     <button type="button" id="ms-free-signin" aria-describedby="ms-free-benefit" disabled>Sign in with Google</button>
                   </div>
                   <a href="/pricing#account" id="ms-account-link" hidden>View your account →</a>

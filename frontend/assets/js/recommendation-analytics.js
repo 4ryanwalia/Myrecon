@@ -35,7 +35,7 @@
   });
   // Every place the web offers the Pro trial. One view per surface per page
   // load answers "did this visitor ever see the offer", not how often.
-  const TRIAL_SURFACES = new Set(['gate_standard_limit', 'gate_extended', 'extended_nudge', 'guest_results', 'quick_results', 'scope_link', 'extended_preview', 'pricing_page']);
+  const TRIAL_SURFACES = new Set(['gate_standard_limit', 'gate_extended', 'extended_nudge', 'guest_results', 'quick_results', 'scope_link', 'extended_preview', 'locked_teaser', 'pricing_page']);
   const trialViews = new Set();
   // Where the link to the BugSnaps website check was shown.
   const SITE_CHECK_PLACES = new Set(['domain_lookup_result', 'footer']);

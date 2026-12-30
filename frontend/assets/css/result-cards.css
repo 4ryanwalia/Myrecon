@@ -144,3 +144,30 @@ a.card-open:focus-visible { border-radius: 12px; }
   .results .profile-card { display: block; }
   .results .scan-offer { display: none !important; }
 }
+
+/* What a free report did not check (app.js proTeasers). The shapes are the same
+   for every search: they stand for a search that has not run, not for a match. */
+.results .pro-teasers { margin: 22px 0; }
+.results .pro-teasers > h3 { margin: 0 0 12px; font-size: 1rem; }
+.results .pro-teasers > .hint { margin: 10px 0 0; }
+.results .pro-teaser-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.results .pro-teaser {
+  position: relative; display: grid; min-height: 156px; overflow: hidden; border: 1px solid var(--border);
+  border-radius: 16px; background: var(--surface); color: var(--text); text-decoration: none;
+}
+.results .pro-teaser:hover { border-color: var(--border-strong, var(--text-mute)); }
+.results .pro-teaser:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.results .pro-teaser > * { grid-area: 1 / 1; }
+.results .pro-teaser-shape { padding: 18px 16px; filter: blur(6px); opacity: .38; pointer-events: none; }
+.results .pro-teaser-shape i { display: block; width: 78%; height: 11px; margin: 0 0 14px; border-radius: 6px; background: var(--text-mute); }
+.results .pro-teaser-shape i:first-child { width: 44px; height: 44px; border-radius: 12px; }
+.results .pro-teaser-shape i:nth-child(3) { width: 54%; }
+.results .pro-teaser-copy {
+  z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  padding: 16px; text-align: center; font-size: .86rem; line-height: 1.4;
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+}
+.results .pro-teaser-copy strong { font-size: .98rem; }
+.results .pro-teaser-copy em { font-style: normal; font-size: .78rem; color: var(--text-dim, var(--text)); }
+@media (max-width: 560px) { .results .pro-teaser { min-height: 128px; } }
+@media print { .results .pro-teasers { display: none; } }

@@ -290,3 +290,22 @@ test('the browser Back button from PayPal shows the unfinished checkout instead 
   assert.ok(!await get('#subscriptionDialog').evaluate(n => n.open));
   assert.deepEqual(state.errors, []);
 });
+
+test('an unapproved PayPal trial can be left for another plan, but not once the trial is used', async t => {
+  const { get } = await open(t, { subscription: unapproved() });
+  await get('#unfinishedCheckout').waitFor();
+  assert.match(await get('#subscriptionDetails').innerText(), /Finish it, or choose another plan or a one-time pass above/);
+  await get('[data-billing="yearly"]').click();
+  await get('[data-subscribe="paypal"]:enabled').click();
+  assert.match(await get('#checkoutNotice').innerText(), /US\$3\.99\/month checkout was never approved and nothing was charged\. Continuing starts this plan instead/);
+  assert.ok(await get('#checkoutManage').isHidden());
+  await get('#basicConsent').check();
+  assert.ok(await get('#startBasic').isEnabled());
+
+  const used = await open(t, { subscription: unapproved({ trial_eligible: false }) });
+  await used.get('#unfinishedCheckout').waitFor();
+  assert.doesNotMatch(await used.get('#subscriptionDetails').innerText(), /another plan/);
+  await used.get('[data-billing="yearly"]').click();
+  await used.get('[data-subscribe="paypal"]:enabled').click();
+  assert.ok(await used.get('#startBasic').isDisabled(), 'a second approval would charge at once');
+});

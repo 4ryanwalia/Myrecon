@@ -6,7 +6,7 @@
 
 | Visitor or plan | Before | Candidate |
 | --- | --- | --- |
-| Guest and signed-in free | Quick preview and five daily signed-in scans | Same access rules and Google sign-in |
+| Guest and signed-in free | Quick preview and three daily signed-in scans | Same access rules and Google sign-in |
 | Pro billed in USD | US$3.99/month or US$19.99/year, competing US$3.99 one-time option | Only recurring plans. The monthly view also shows the annual amount and monthly equivalent. The annual view shows the full renewal amount. |
 | Pro billed in INR | ₹299/month or ₹1,999/year | Same Razorpay choice, regional detection and manual switch. Annual equivalent is about ₹167/month. |
 | Existing subscriber | Review dialog could display a new charge despite blocking checkout | Existing provider and plan, management action and no new payment consent |

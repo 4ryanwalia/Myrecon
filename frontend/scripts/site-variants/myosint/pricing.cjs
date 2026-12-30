@@ -47,7 +47,7 @@ function pricingPage(html) {
       free.querySelector('.plan-includes').textContent = 'With a free account';
       pro.querySelector('.plan-includes').textContent = 'Everything in Free, plus';
       free.querySelector('.plan-features').innerHTML = `
-        <li><strong>5 Standard scans a day</strong> · 560+ platforms</li>
+        <li><strong>3 Standard scans a day</strong> · 560+ platforms</li>
         <li>Complete results with in-browser export</li>
         <li>Email exposure and breach checks</li>`;
       free.querySelector('.plan-actions').insertAdjacentHTML('beforeend',
