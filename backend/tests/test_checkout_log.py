@@ -235,9 +235,9 @@ def test_paypal_failure_keeps_its_code_and_none_of_its_text(client, monkeypatch,
         assert "payer@example.com" not in text and "Payer said no" not in text
     assert "SUBSCRIPTION_CANNOT_BE_CREATED" in caplog.text and UID not in caplog.text
 
-    # The reservation it leaves behind explains the refusal of the next attempt.
+    # Nothing is left behind, so the next attempt reaches PayPal again.
     client.post(SUBSCRIBE, json={"plan": "monthly", "consent": True, "method": "paypal"}, headers=MYOSINT)
-    assert sorted(event["outcome"] for event in saved()) == ["provider_error", "rejected"]
+    assert sorted(event["outcome"] for event in saved()) == ["provider_error", "provider_error"]
 
 
 @pytest.mark.parametrize("body", [ValueError("not json"), ["list"], {}, {"details": ["text"]}, {"details": "text"},
