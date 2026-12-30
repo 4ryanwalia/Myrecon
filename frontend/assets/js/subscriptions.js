@@ -52,6 +52,9 @@
   let detectedRegion = timeZoneRegion();
   const region = () => explicitRegion || detectedRegion;
   const provider = () => region() === "in" ? "razorpay" : "paypal";
+  // PayPal refuses a payment from India to a business in India, and only says
+  // so on its own page ("The merchant isn't able to accept PayPal payments").
+  const paypalFromIndia = () => detectedRegion === "in" && region() === "intl";
   const pricingReview = $("[data-pricing-review]");
   let regionReady = !pricingReview || Boolean(explicitRegion);
   let checkedUserId = null;
@@ -138,6 +141,10 @@
     return `You already have ${subscription?.provider === "razorpay" ? "a Razorpay" : "a PayPal"} ${labelOf(subscription)} checkout or subscription. Manage it first, or resume that same plan. A second subscription has not been created.`;
   }
 
+  // Said before PayPal opens, because PayPal's own page gives no way forward.
+  const indiaNotice = () => paypalFromIndia()
+    ? "You seem to be in India. PayPal cannot take this payment from an Indian account or card. Close this and switch to INR to pay with Razorpay. A PayPal account from another country still works." : "";
+
   function replacementNotice() {
     if (switchable() && subscription.plan !== selected()) {
       return `Your PayPal ${labelOf(subscription)} checkout was never approved and nothing was charged. Continuing starts this plan instead.`;
@@ -213,7 +220,7 @@
       $("#checkoutManage").textContent = active ? "Manage Pro" : "Manage existing checkout";
     }
     if ($("#checkoutNotice")) {
-      const notice = replacementNotice();
+      const notice = [isRazorpay(selected()) ? "" : indiaNotice(), replacementNotice()].filter(Boolean).join(" ");
       $("#checkoutNotice").textContent = notice;
       $("#checkoutNotice").hidden = !notice;
     }
@@ -429,7 +436,7 @@
         : until ? `${passLength()} will be added to your current pass.`
         : subscription?.active ? `${passLength()} will be added after your current access ends on ${date(subscription.until)}.`
         : `Pro ends ${passLength()} after payment.`);
-    $("#passCardNote").textContent = inIndia ? "Secure checkout with Razorpay."
+    $("#passCardNote").textContent = inIndia ? "Secure checkout with Razorpay." : indiaNotice() ? indiaNotice()
       : "PayPal opens next. Choose the debit or credit card option to pay without an account. PayPal decides when that option is available.";
     $("#payPass").disabled = busy;
     $("#payPass").textContent = busy ? "Please wait…" : A?.state().user ? `Pay ${passPrice()}` : "Sign in with Google";
@@ -636,7 +643,7 @@
     const uid = A?.state().user?.uid;
     const international = !isRazorpay(selected());
     if (!busy) {
-      const canOffer = international && uid && paypalClientId && $("#subscriptionDialog").open
+      const canOffer = international && !paypalFromIndia() && uid && paypalClientId && $("#subscriptionDialog").open
         && !checkoutConflict() && offers.some(o => o.id === selected() && o.enabled);
       if (card && (!canOffer || card.uid !== uid || card.key !== selected() || card.clientId !== paypalClientId)) {
         removeCard();
@@ -771,7 +778,7 @@
       } else if (outcome === "approved") {
         say("Authorization is being confirmed. Check Manage Pro before trying again.");
       } else if (outcome === "dismissed") {
-        say("Card checkout closed. Check Manage Pro before trying again.");
+        say("Card checkout closed. Nothing was charged. If PayPal could not take your card, choose Continue to PayPal, or close this and pay once for a pass.");
       } else {
         say("Card checkout is unavailable. Check Manage Pro or continue with PayPal.");
       }

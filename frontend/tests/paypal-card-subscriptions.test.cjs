@@ -403,3 +403,20 @@ for (const site of ['MyRecon', 'MyOSINT']) {
     assert.ok(await card.isVisible());
   });
 }
+
+for (const site of ['MyRecon', 'MyOSINT']) {
+  test(site + ' warns a visitor in India before PayPal refuses the payment', async t => {
+    const { page, state, consent, card, start, get } = await checkout(t, site, { country: 'IN' });
+    assert.ok(!(await get('#checkoutNotice').textContent()).includes('PayPal'));
+    await get('#closeSubscription').click();
+    await get('#regionSwitch').click();
+    await get('[data-subscribe="paypal"]:enabled').click();
+    await get('#checkoutNotice').filter({ hasText: 'switch to INR' }).waitFor();
+    await consent.check();
+    assert.equal(state.scripts.length, 0, 'the card button can only fail from India');
+    assert.equal(await card.count(), 0);
+    // Someone with a PayPal account from another country can still use it.
+    await start.click();
+    await page.waitForURL(approval);
+  });
+}
