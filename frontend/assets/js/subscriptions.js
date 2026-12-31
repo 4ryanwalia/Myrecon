@@ -228,7 +228,7 @@
       // PayPal's "account optional" setting covers one-time payments, not subscriptions.
       $("#cardInstead").hidden = region() === "in" || paypalFromIndia() || Boolean(active) || checkoutConflict()
         || !passes.some((p) => p.id === "pass_week" && p.provider === "paypal" && p.enabled);
-      $("#cardInsteadPass").textContent = `Pay ${passPrice(true)} once for 7 days`;
+      $("#cardInsteadPass").textContent = `7 days for ${passPrice(true)} with a card`;
       $("#cardInsteadPass").disabled = busy;
     }
     if ($("#resumeRazorpay")) {
@@ -601,7 +601,7 @@
   }
 
   // PayPal's own card button, offered below the PayPal button and never instead
-  // of it: hiding "Continue to PayPal" on 14 Dec 2026 left buyers who have a
+  // of it: hiding the PayPal button on 14 Dec 2026 left buyers who have a
   // PayPal account with no way to use it. Eligibility is specific to this buyer and
   // subscription flow. No order, card data or subscription is created on render.
   function loadCardSDK(clientId) {
@@ -656,7 +656,8 @@
         removeCard();
       }
       if (international && !subscription?.active) {
-        startButton.textContent = uid ? "Continue to PayPal" : "Sign in with Google";
+        const trial = !overdue() && !passUntil() && subscription?.trial_eligible !== false;
+        startButton.textContent = !uid ? "Sign in with Google" : trial ? "Start free trial with PayPal" : "Continue to PayPal";
       }
       if (canOffer && !card) {
         const mount = document.createElement("div");
@@ -785,7 +786,7 @@
       } else if (outcome === "approved") {
         say("Authorization is being confirmed. Check Manage Pro before trying again.");
       } else if (outcome === "dismissed") {
-        say("Card checkout closed. Nothing was charged. If PayPal could not take your card, choose Continue to PayPal, or close this and pay once for a pass.");
+        say("Card checkout closed. Nothing was charged. If PayPal could not take your card, choose the PayPal button, or close this and pay once for a pass.");
       } else {
         say("Card checkout is unavailable. Check Manage Pro or continue with PayPal.");
       }

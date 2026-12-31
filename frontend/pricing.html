@@ -176,7 +176,11 @@
         </svg>
         <span>Secure checkout with <strong>PayPal</strong></span>
       </p>
-      <p class="card-instead" id="cardInstead" hidden>No PayPal account? This plan usually needs one. <button type="button" id="cardInsteadPass">Pay US$1.99 once for 7 days</button> by card, where PayPal offers it. No renewal.</p>
+      <div class="card-instead" id="cardInstead" hidden>
+        <p class="card-instead-or"><span>or pay once, no renewal</span></p>
+        <button type="button" class="btn btn-ghost" id="cardInsteadPass" aria-describedby="cardInsteadNote">7 days for US$1.99 with a card</button>
+        <p class="hint" id="cardInsteadNote">No PayPal account needed where PayPal offers card payment. Paid today, no free trial.</p>
+      </div>
       <button type="button" class="btn btn-ghost" id="checkoutManage" hidden>Manage existing checkout</button>
       <p class="hint" id="checkoutStatus" role="status" aria-live="polite"></p>
     </dialog>

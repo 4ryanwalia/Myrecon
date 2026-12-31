@@ -315,7 +315,8 @@ for (const variant of [false, true]) {
     const { page, state, get } = await open(t, { variant, timezoneId: 'America/New_York' });
     await get('[data-subscribe="paypal"]:enabled').click();
     await get('#cardInstead').waitFor();
-    assert.match(await get('#cardInstead').innerText(), /No PayPal account\?.*Pay US\$1\.99 once for 7 days by card, where PayPal offers it\. No renewal\./);
+    assert.equal(await get('#startBasic').innerText(), 'Start free trial with PayPal');
+    assert.match(await get('#cardInstead').innerText(), /or pay once, no renewal\s+7 days for US\$1\.99 with a card\s+No PayPal account needed where PayPal offers card payment/);
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       assert.ok(await get('#subscriptionDialog').evaluate(n => n.scrollWidth <= n.clientWidth), `fits ${width}`);

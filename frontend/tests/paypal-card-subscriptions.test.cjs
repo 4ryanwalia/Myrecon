@@ -159,7 +159,7 @@ for (const [site, plan] of [['MyRecon', 'monthly'], ['MyOSINT', 'yearly']]) {
     assert.equal(await get('#consentHint').innerText(), 'Tick the box above to continue.');
     await consent.check();
     assert.ok(await get('#consentHint').isHidden());
-    assert.equal(await start.innerText(), 'Continue to PayPal');
+    assert.equal(await start.innerText(), 'Start free trial with PayPal');
     assert.ok(await start.isEnabled(), 'The card button must never replace PayPal');
     assert.ok(await start.evaluate((el, id) => el.getBoundingClientRect().bottom <= document.querySelector(id).getBoundingClientRect().top, '#paypalCardButton'));
     assert.equal(state.scripts.length, 1);
@@ -206,7 +206,7 @@ for (const [site, mode] of [['MyRecon', 'card'], ['MyOSINT', 'card'], ['MyRecon'
     const { page, state, consent, card, start } = await checkout(t, site, { mode });
     if (mode === 'card') await card.waitFor();
     await consent.check();
-    await start.filter({ hasText: 'Continue to PayPal' }).click();
+    await start.filter({ hasText: 'Start free trial with PayPal' }).click();
     await page.waitForURL(approval);
     assert.deepEqual(state.creates, [{ plan: 'monthly', consent: true, method: 'paypal' }]);
   });
@@ -217,7 +217,7 @@ for (const mode of ['ineligible', 'blocked', 'render-error', 'popup-blocked']) {
     const { page, state, consent, card, start } = await checkout(t, 'MyOSINT', { mode });
     await consent.check();
     if (mode === 'popup-blocked') await card.click();
-    await start.filter({ hasText: 'Continue to PayPal' }).waitFor();
+    await start.filter({ hasText: 'Start free trial with PayPal' }).waitFor();
     assert.ok(await card.isHidden());
     assert.ok(await page.locator('#cardProcessor').isHidden());
     assert.equal(state.scripts.length, 1);
@@ -270,7 +270,7 @@ test('A new Google sign-in waits for the buyer to choose how to pay', async t =>
   await consent.check();
   await start.click();
   await card.waitFor();
-  await start.filter({ hasText: 'Continue to PayPal' }).waitFor();
+  await start.filter({ hasText: 'Start free trial with PayPal' }).waitFor();
   assert.ok(await start.isEnabled());
   assert.equal(state.creates.length, 0);
   await card.click();
@@ -330,9 +330,9 @@ for (const callback of ['onCancel', 'onError']) {
     if (!await consent.isChecked()) await consent.check();
     if (callback === 'onCancel') {
       await card.click({ trial: true });
-      await start.filter({ hasText: 'Continue to PayPal' }).click({ trial: true });
+      await start.filter({ hasText: 'Start free trial with PayPal' }).click({ trial: true });
     } else {
-      await start.filter({ hasText: 'Continue to PayPal' }).click({ trial: true });
+      await start.filter({ hasText: 'Start free trial with PayPal' }).click({ trial: true });
       assert.ok(await card.isHidden());
     }
     assert.equal(page.url(), 'https://billing.test/pricing');
@@ -397,7 +397,7 @@ for (const site of ['MyRecon', 'MyOSINT']) {
     assert.equal(await page.evaluate(() => document.elementFromPoint(innerWidth / 2, innerHeight / 2).id), 'paypalLayer');
     await page.locator('#paypalLayer').click();
     await page.waitForFunction(() => document.querySelector('#subscriptionDialog').matches(':modal'));
-    await start.filter({ hasText: 'Continue to PayPal' }).waitFor();
+    await start.filter({ hasText: 'Start free trial with PayPal' }).waitFor();
     assert.equal(await modal(), true);
     assert.ok(await start.isEnabled());
     assert.ok(await card.isVisible());
