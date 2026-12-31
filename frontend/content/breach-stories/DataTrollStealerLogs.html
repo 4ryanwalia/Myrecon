@@ -1,0 +1,207 @@
+<!-- {"longform": true, "checked": "2026-12-30", "timeline": [["2025-06-18","Cybernews reports 16 billion exposed logins"],["2025-06-19","BleepingComputer: not a new breach"],["2025-08-13","Part of it is counted and named Data Troll"],["2025-10-21","A second big log collection is added"],["2026-06-24","StealC and Amadey takedown announced"]]} -->
+<h2 id="story">Sixteen billion passwords walk into a headline</h2>
+<p>In June 2025 the news said that 16 billion passwords had leaked. That is about two for every person alive, including the babies.</p>
+<p>Eight weeks later somebody sat down with a large slice of the pile and counted it properly. The slice held 2.7 billion rows. Underneath the repeats were 109 million email addresses. Of those, 4.4 million were not already in Have I Been Pwned, the free service that tracks leaked addresses.</p>
+<p>That counted slice is what your breach alert calls the Data Troll stealer logs. Data Troll is not a hacker, a gang or a company you forgot you signed up to. It is a nickname. The man who did the counting pictured a troll sitting on heaps of stolen data, and the name stuck.</p>
+<p>So this is a story about a leak with no hacked company, a number that shrank every time anyone touched it, and one part of it that does deserve your attention: the possibility that a computer you used was infected.</p>
+
+<h3>The short answers</h3>
+<ul>
+<li><strong>Who:</strong> people whose devices caught password-stealing malware, plus people whose old leaked logins were mixed in. Nobody has publicly shown who gathered the collections.</li>
+<li><strong>What:</strong> email addresses and passwords, many with the website they were typed into. Have I Been Pwned counted 109,532,219 unique addresses in the part it received.</li>
+<li><strong>When:</strong> the story broke on 18 June 2025 and the counted part was added to Have I Been Pwned on 13 August 2025. The thefts themselves happened earlier, on dates nobody can give you.</li>
+<li><strong>Where:</strong> on infected personal and work devices. The collections later sat on badly secured internet storage.</li>
+<li><strong>Why:</strong> stolen logins are sold and used to break into accounts. Why these particular piles were built is unknown.</li>
+<li><strong>How:</strong> malware copied logins from devices, the copies were traded and bundled, and the bundles were left open to anyone who found them.</li>
+</ul>
+
+<h3>18 June 2025: the biggest number wins</h3>
+<p>The news site Cybernews, working with the security researcher Bob Diachenko, <a href="https://cybernews.com/security/billions-credentials-exposed-infostealers-data-leak/">published the find</a>. Since the start of the year, it said, its team had come across 30 separate collections of logins left exposed online. The biggest held more than 3.5 billion records. Added together they came to 16 billion.</p>
+<p>The article called it possibly the greatest breach of all time. It also said, further down, that the collections overlapped, that nobody could tell how many people were affected, and that recycled old leaks were part of the mix.</p>
+<p>You can guess which part travelled.</p>
+<p>Within days the story had gone from technology sites to general news. The <a href="https://abc7.com/post/google-facebook-apple-password-leak-news-16-billion-login-credentials-leaked-online-cybernews-researchers-say/16810210/">Associated Press report</a> carried the 16 billion figure along with a caution about duplicates. Many readers were sent to Have I Been Pwned to check themselves, and its founder, Troy Hunt, <a href="https://ia.acs.org.au/article/2025/researchers-find-16b-new-stolen-passwords-online.html">reported more than a million visitors in half a day</a>. There was one small difficulty. The site did not have the data.</p>
+
+<h3>Were Google, Apple and Facebook hacked?</h3>
+<p>No. This is the most useful fact on the page, and it comes from the person credited with the discovery. "There was no centralized data breach at any of these companies," Diachenko told Cybernews.</p>
+<p>What the collections did contain was login page addresses for those services, sitting beside somebody's email and password. If a thief watches you type your password into a real Google page, the thief ends up with a Google login. Nothing here shows that Google's own systems were breached.</p>
+<p>It is the difference between a burglar robbing the bank and a pickpocket taking your bank card. You have a problem in both cases, but only one of them is the bank's.</p>
+
+<h3>The pushback arrives in about a day</h3>
+<p>On 19 June <a href="https://www.bleepingcomputer.com/news/security/no-the-16-billion-credentials-leak-is-not-a-new-data-breach/">BleepingComputer</a> answered with a headline that began with the word "No". It described the find as a repackaged pile of logins that had probably been going around for some time, and said there was no evidence that it held anything new.</p>
+<p>The next day the German technology site <a href="https://www.heise.de/en/news/16-billion-credentials-No-new-leak-lots-of-old-data-10453869.html">heise</a> tried an experiment. Its reporters went to one well-known exchange site and downloaded almost 70 files of stolen logins, about 7 gigabytes, with some 122 million entries. No secret forum, no payment. The site had more than 10,200 such files on offer, and heise estimated that this single source held more entries than the whole 16 billion scare.</p>
+<p>In heise's sample, half of the Facebook account names turned up at least twice.</p>
+
+<h3>So was it old or new?</h3>
+<p>Cybernews did not back down. It insisted that the data was recent and not merely recycled, and it added screenshots. A reader pointed out that entries in those pictures carried 2025 dates.</p>
+<p>BleepingComputer's editor replied in the comments under his own article that such a date might show when a row was loaded into a database, not when the password was stolen. A stamp on a letter tells you when it was posted. It does not tell you when it was written.</p>
+<p>At that point the argument was stuck. One side had seen the data and could not say how much was new. The other side was fairly sure it was old and had not been given a sample. What it needed was somebody with the files and a lot of patience.</p>
+
+<h3>Ten files and a great deal of subtraction</h3>
+<p>Hunt went to the source, a researcher he introduces as Bob. Many of the exposed sets had already vanished, and Bob did not have all of them, but he handed over what he could. Hunt <a href="https://www.troyhunt.com/that-16-billion-password-story-aka-data-troll/">published the results on 13 August 2025</a>.</p>
+<p>Here is the number, getting smaller as it goes:</p>
+<ul>
+<li><strong>16 billion</strong> records in the headline.</li>
+<li><strong>2.7 billion</strong> rows in the ten files Hunt received. That is about 17% of the headline, and 775 gigabytes of it.</li>
+<li><strong>325 million</strong> unique entries with a website, an email address and a password that could actually be read.</li>
+<li><strong>109 million</strong> unique email addresses.</li>
+<li><strong>4.4 million</strong> addresses that Have I Been Pwned had never met before.</li>
+</ul>
+<p>We did the division. The files held about 25 rows for each email address in them, and one address new to Have I Been Pwned for roughly every 610 rows. If this were a gold mine, the shareholders would be asking questions.</p>
+<blockquote><p>A row is not a person. One person with twenty saved logins, copied into five bundles, is a hundred rows and still only one worried human being.</p></blockquote>
+<figure class="story-inline-photo"><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Server racks in a server room" width="1200" height="800" loading="lazy"><figcaption><a href="https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0">Photo: Kevin Ache / Unsplash</a>. Illustration only: Cybernews said most of the collections were briefly reachable on unsecured storage.</figcaption></figure>
+
+<h3>Two different facts, both called 96%</h3>
+<p>If you read about Data Troll elsewhere you will meet the figure 96% again and again, attached to different things. It is worth pulling them apart.</p>
+<p>Of the 109 million addresses, 96% were already in Have I Been Pwned from earlier incidents. Separately, there were 231 million unique passwords in the readable entries, and 96% of those had been seen before too. Hunt himself remarked on the coincidence. By the same rounding, that leaves something like 9 million passwords that were new to him.</p>
+<p>To make life harder, the fall from 2.7 billion rows to 109 million addresses is also a drop of 96%. Same number, third meaning.</p>
+
+<h3>Who was right?</h3>
+<p>Mostly the sceptics, but not completely. Hunt concluded that the material was largely old logs that had been circulating for some time and that it brought no new kind of risk. Still, the count did find 4.4 million addresses the service had not met before, a crowd bigger than many cities. New to a list is not the same as newly stolen, though. Those logins may have been sitting in somebody's files for years.</p>
+<p>Nobody can finish the sum for the other 13 billion or so records. Hunt expected the shrinkage there to be even steeper, and he was open that this was a bet and not a measurement.</p>
+
+<h2 id="how">How your login ends up in a stealer log</h2>
+<p>There was no break-in at a company to describe, so the usual question, how the hackers got in, has an uncomfortable answer. They got in through ordinary people's computers, one at a time.</p>
+
+<h3>What a stealer log is</h3>
+<p>An infostealer is a small malicious program with a simple job: grab whatever is worth taking and send it away. The takings from one computer are saved as text and other files, known as a log. A typical line has three parts: the address of a login page, the username or email, and the password, in plain readable text.</p>
+<p>Encryption at the website does not help here. Your password was never cracked, because it was picked up on your side of the screen, before the website had a chance to protect it.</p>
+
+<h3>The trap is usually something you wanted</h3>
+<p>US prosecutors describing one well-known infostealer, RedLine, <a href="https://www.justice.gov/usao-wdtx/pr/us-joins-international-action-against-redline-and-meta-infostealers">list the routes it took</a>: poisoned adverts, phishing emails, fake software downloads and pretend Windows updates.</p>
+<p>Another, LummaC2, used a trick worth knowing by sight. The FBI and the US cyber agency CISA <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141b">describe a fake "prove you are human" box</a> that tells you to open the Windows Run window, paste something and press Enter. What you paste is the attack. You have been talked into installing the burglar yourself, and asked to confirm that you are not a robot while doing it.</p>
+<p>No real human check will ever need your Run window.</p>
+
+<h3>From one laptop to a billion rows</h3>
+<p>Logs then get sold, shared and bundled. BleepingComputer explains that criminals give away huge bundles free, to build a reputation or to advertise something they are selling. The next person merges three free bundles into a bigger one. Someone merges that. The same stolen login can travel through a dozen collections without anybody stealing anything new.</p>
+<p>That is how a number gets to 16 billion without 16 billion thefts. The security firm Hudson Rock <a href="https://www.infostealers.com/article/16-billion-credentials-leak-a-closer-look-at-the-hype-and-reality-behind-the-massive-data-dump/">ran a sanity check</a>: it sees about 50 stolen logins per infected computer, so 16 billion would need 320 million infected computers. The company was tracking over 30 million. Bear in mind that it sells infostealer monitoring, though in this case it was arguing for less alarm, not more.</p>
+
+<h3>What is confirmed and what is not</h3>
+<ul>
+<li><strong>Confirmed by Hunt's count:</strong> the rows, entries, addresses and passwords in the part he received.</li>
+<li><strong>Reported by Cybernews alone:</strong> the total of 30 collections and 16 billion records. Its own article says they overlap.</li>
+<li><strong>Suspected:</strong> that some rows are invented or altered. Hudson Rock thinks it likely, based on an earlier collection. It did not publish proof for this one.</li>
+<li><strong>Unknown:</strong> which malware took which login, and when. None of the sources we read ties this data to a named malware family.</li>
+</ul>
+
+<h2 id="motive">Why would anyone hoard this?</h2>
+<p>For stolen logins in general the motive is plain. The US Justice Department says logs like these are <a href="https://www.justice.gov/usao-wdtx/pr/us-joins-international-action-against-redline-and-meta-infostealers">sold on cybercrime forums</a> and used for fraud and further hacking.</p>
+<p>For these 30 piles, the honest answer is that we do not know. Cybernews could not identify who controlled them. It thought some might belong to security researchers who collect leaks in order to study them, and was almost certain that some of the data came from criminals.</p>
+
+<h3>The other motive in this story</h3>
+<p>There is a second set of incentives here, and it has nothing to do with malware. A bigger number gets more readers. Hunt compared these headlines to a sport, with every story trying to beat the last one, and that was part of why he pictured a troll in the first place.</p>
+<p>We are a website that writes about breaches, so we are not going to pretend we stand outside this. The best we can do is put the small number next to the large one and show how you get from one to the other.</p>
+
+<h2 id="outcome">What happened afterwards</h2>
+<p>There was no company to fine and nobody to send you a letter. When we searched on 30 December 2026 we found no lawsuit, regulator's decision or arrest tied to these particular collections. What we did find is that both the logs and the police kept coming.</p>
+
+<h3>The next piles</h3>
+<p>Ten weeks after Data Troll, on 21 October 2025, Have I Been Pwned added <a href="https://www.troyhunt.com/inside-the-synthient-threat-data/">another collection, from a firm called Synthient</a>: 183 million addresses, of which 91% were already known. In that post Hunt wrote that stealer logs behave less like a single breach and more like a firehose that never switches off. In <a href="https://haveibeenpwned.com/Breach/June2026StealerLogs">June 2026</a> another collection followed, with 56 million addresses.</p>
+
+<h3>The police go after the tools</h3>
+<p>No source we read links the cases below to Data Troll. They matter because they target the kind of tool that makes logs like these.</p>
+<ul>
+<li><strong>May 2025:</strong> the US <a href="https://www.justice.gov/opa/pr/justice-department-seizes-domains-behind-major-information-stealing-malware-operation">seized five web addresses</a> used to run LummaC2. The FBI had counted at least 1.7 million uses of it to steal information. When two addresses were taken, the operators set up three more, and lost those the following day. <a href="https://blogs.microsoft.com/on-the-issues/2025/05/21/microsoft-leads-global-action-against-favored-cybercrime-tool/">Microsoft</a> took action against about 2,300 others and said it had found over 394,000 infected Windows computers in two months.</li>
+<li><strong>November 2025:</strong> an international operation <a href="https://www.eurojust.europa.eu/news/authorities-continue-protect-citizens-cybercriminals-during-major-malware-operation">took down 1,025 servers</a>, hitting an infostealer named Rhadamanthys along with two other criminal tools.</li>
+<li><strong>March 2026:</strong> a man accused of helping to run RedLine <a href="https://www.justice.gov/usao-wdtx/pr/armenian-man-extradited-us-faces-charges-role-infostealing-malware-scheme">was extradited to Texas</a>. He is charged, not convicted, and we found no report of a verdict.</li>
+<li><strong>June 2026:</strong> authorities <a href="https://www.eurojust.europa.eu/news/operation-endgame-continues-international-coalition-takes-malware-offline">disrupted 326 servers and 142 domains</a> behind several services, including the password thief StealC, and recovered 27 million sets of stolen data.</li>
+</ul>
+<p>Notice the dates on the first item. The Lumma seizures came in May 2025. The 16 billion story broke in June. Switching off a thief's tools does nothing about the copies already made.</p>
+
+<h2 id="prevention">What would have prevented this</h2>
+<p>This section is our analysis. With no single company at fault, the fixes are shared between websites, employers and the rest of us.</p>
+
+<h3>Websites can refuse passwords that are already out</h3>
+<p>The US standards body NIST tells services to <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">compare every new password with a list of known compromised ones</a>, and to force a change when there is evidence that a password has been exposed. The same rules say services should not make people change passwords on a timer. With 96% of the Data Troll passwords already on a public list, a site that made this check would have turned nearly all of them away the next time somebody tried to choose one.</p>
+
+<h3>Passwords that can be copied will be copied</h3>
+<p>NIST also says plainly that passwords do not resist phishing. A passkey, which signs you in with your device and never shows you a secret to type, leaves nothing to write in the third column of a log. It is not magic: malware that steals an open session can still do damage. But it takes away the item these collections are made of.</p>
+
+<h3>Employers should look beyond the office</h3>
+<p>Hunt has <a href="https://www.troyhunt.com/processing-23-billion-rows-of-alien-txtbase-stealer-logs/">passed on a case study from Australia's cyber agency</a> in which a worker using a personal laptop downloaded a fake copy of the text editor Notepad++. Her saved work login went with everything else. The employer's own systems had done nothing wrong at that point. Company accounts need a second sign-in step that a copied password cannot satisfy, and a rule about which devices may connect.</p>
+
+<h2 id="for-you">Is your email in the Data Troll stealer logs?</h2>
+<p>You can check an address on this page. If it comes back as found, take a breath first. It is a reason to spend an hour on your accounts, not a sign that somebody is inside them now.</p>
+
+<h3>What a match means, and what it does not</h3>
+<ul>
+<li>It means your address was somewhere in the 2.7 billion rows. Hunt calls that often a sign of an infected device, and adds that nothing shows when the infection happened. It may be a computer you threw away years ago.</li>
+<li>It does not mean Google, Apple, Facebook or any site listed beside your address was breached.</li>
+<li>It does not always come with a website. Some addresses were found in the files without a complete entry, so an empty list of sites is normal.</li>
+<li>It could be junk. The files were assembled by strangers who promise nobody accuracy.</li>
+</ul>
+<p>And a clean result is good news with a limit. Only about a sixth of the famous 16 billion went into this entry, so "not found" covers that part and no more.</p>
+
+<h3>See which websites were logged</h3>
+<p>This is the step that turns a vague warning into a to-do list. Have I Been Pwned can show the sites recorded next to your address. You prove that you own the address by email, then open <a href="https://haveibeenpwned.com/Dashboard">its dashboard</a>. Our checker cannot show you that list, and it should not: Hunt's service <a href="https://www.troyhunt.com/experimenting-with-stealer-logs-in-have-i-been-pwned/">keeps it private</a> because the sites in stealer logs can reveal somebody's health, religion or private life.</p>
+<p>One warning about work addresses. The organisation that runs your email domain can also look up the sites logged against addresses on it, and a website can look up which of its own customers appear.</p>
+<p>The list is not sorted by collection, so an entry there may come from a different set of logs.</p>
+
+<h3>What a crook can do with each piece</h3>
+<ul>
+<li><strong>Email and password together:</strong> try the pair on the site it came from, then on dozens of others, by machine. Reused passwords are what make this pay.</li>
+<li><strong>The website name:</strong> tells them where you are a customer, which is handy for a fake "problem with your account" message that names the right shop.</li>
+<li><strong>An old password on its own:</strong> frighten you with it. An email that quotes a real password of yours and claims to have filmed you is a known scam. The US Federal Trade Commission <a href="https://consumer.ftc.gov/consumer-alerts/2020/04/scam-emails-demand-bitcoin-threaten-blackmail">says to pay nothing and delete it</a>, then change that password anywhere you still use it.</li>
+</ul>
+<p>Have I Been Pwned lists only email addresses and passwords for Data Troll. Cybernews said some of the wider collections also held cookies, the small files that keep you signed in. We cannot tell whether any were in the part that was counted, so the steps below assume that they might have been.</p>
+
+<h3>What to do, in this order</h3>
+<p>The order matters. Change your passwords on an infected computer and you simply hand over the new ones.</p>
+<ol>
+<li><strong>Scan first.</strong> Update your device and run a full scan with security software you trust. Remove cracked programs, game cheats and browser extensions you do not recognise.</li>
+<li><strong>Do not treat a clean scan as proof.</strong> CISA warns that antivirus can miss this type of malware. If you remember running something suspicious, back up your files and reinstall the system, or ask someone you trust to do it.</li>
+<li><strong>Use a clean device to change passwords.</strong> Begin with your email account, because it can reset all the others. Then do banking, then anything that shared a password, then the sites on your dashboard list.</li>
+<li><strong>Sign out everywhere.</strong> Cybernews's researcher warned that not every service cancels old cookies when you change a password. Look for "sign out of all devices" in each important account. Google explains <a href="https://support.google.com/accounts/answer/3067630">where to find its device list</a>.</li>
+<li><strong>Add a second lock.</strong> Choose a passkey where it is offered, or codes from an authenticator app. BleepingComputer advises against codes by text message where you have a choice, since phone numbers can be hijacked.</li>
+<li><strong>Give every account its own password.</strong> A password manager will remember them, which is more than most of us can say.</li>
+</ol>
+<figure class="story-inline-photo"><img src="https://images.unsplash.com/photo-1564697259644-03cd5e7363fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person using a laptop beside a desktop monitor" width="1200" height="800" loading="lazy"><figcaption><a href="https://unsplash.com/photos/person-using-laptop-mJ6E0ZQDMQ8">Photo: Logan Jeffrey / Unsplash</a>. Context photograph, not an affected user. Change passwords from the device you trust most.</figcaption></figure>
+
+<h3>What you can skip</h3>
+<p>You do not need to close your Google, Apple or Facebook account, replace a bank card or freeze your credit because of this entry on its own: no card or identity numbers are listed in it. If the infected computer also had saved cards on it, that is a different matter, and a call to your bank is sensible. And please do not pay anyone who offers to delete you from the dark web. There is no counter to hand the form in at.</p>
+
+<h3>How Data Troll compares with other breaches</h3>
+<p>MyRecon research set this entry beside the other breaches in our archive on 30 December 2026, 82 in total. The counts and data types belong to Have I Been Pwned, under its CC BY 4.0 licence. The comparisons are ours.</p>
+<ul>
+<li>It is the 15th largest of the 82, about eight times the median of 13.7 million accounts. Even after losing 96% of its bulk, it is a big one.</li>
+<li>Passwords appear in just 25 of the other 81 entries. Most breaches tell a crook about you. This one hands over a key.</li>
+<li>It took 54 days to be listed, counting from the date Have I Been Pwned gives, 20 June 2025. The archive's median is 42. Count from the first Cybernews article instead and it is 56 days.</li>
+<li>That June date is close to the headlines, not to the thefts. For a stealer log collection, please do not read the "breach date" as the day your password was taken.</li>
+</ul>
+<p>We also lined up three big log collections by how much was already known on arrival, using Hunt's figures: 69% of addresses for ALIEN TXTBASE in February 2025, 96% for Data Troll in August and 91% for Synthient in October. The rate depends partly on what had been loaded before, so this does not show that one set was more honest than another. It does show why a record-sized pile can contain so little that is new.</p>
+
+<h3>What nobody knows yet</h3>
+<ul>
+<li>Who built the 30 collections, and who else copied them before they went offline.</li>
+<li>How many people are in the 16 billion. Hunt's early guess was that fewer than 1% of the headline number were meaningfully affected, and he said it was a guess.</li>
+<li>When any particular login was stolen, or from which device.</li>
+</ul>
+<p>If you remember one thing, make it this. The headline asked how many passwords had leaked. The better question is whether the computer you are using right now is clean, and that one you can do something about tonight.</p>
+
+<h3>How to cite this page</h3>
+<p>MyRecon research, "Data Troll stealer logs", checked 30 December 2026, https://www.myosintapp.com/breaches/datatrollstealerlogs.html. The row and address counts describe the files Troy Hunt received, not the full 16 billion, and the rankings cover our archive as it stood that day.</p>
+
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://www.troyhunt.com/that-16-billion-password-story-aka-data-troll/">Troy Hunt: That 16 Billion Password Story (AKA "Data Troll")</a>. Supports: the files received, every count from 2.7 billion rows to 4.4 million new addresses, the password figures, the name and the caveats. Read 30 December 2026.</li>
+<li><a href="https://haveibeenpwned.com/Breach/DataTrollStealerLogs">Have I Been Pwned: Data Troll Stealer Logs entry</a>. Supports: the exact address count, the two data types and the dates, used under CC BY 4.0. Read 30 December 2026.</li>
+<li><a href="https://cybernews.com/security/billions-credentials-exposed-infostealers-data-leak/">Cybernews: 16 billion passwords exposed</a>. Supports: the 30 collections, the 16 billion total, the overlap, the storage, the cookies and the statement about Google, Apple and Facebook. Read 30 December 2026.</li>
+<li><a href="https://www.bleepingcomputer.com/news/security/no-the-16-billion-credentials-leak-is-not-a-new-data-breach/">BleepingComputer: No, the 16 billion credentials leak is not a new data breach</a>. Supports: the pushback, the format of a log, the free bundles, the reply about dates and the advice on scanning and codes. Read 30 December 2026.</li>
+<li><a href="https://www.heise.de/en/news/16-billion-credentials-No-new-leak-lots-of-old-data-10453869.html">heise online: 16 billion credentials, no new leak, lots of old data</a>. Supports: the download experiment and the repeated Facebook names. Read 30 December 2026.</li>
+<li><a href="https://www.infostealers.com/article/16-billion-credentials-leak-a-closer-look-at-the-hype-and-reality-behind-the-massive-data-dump/">Hudson Rock: a closer look at the hype</a>. Supports: the 50 logins per computer estimate, the 320 million sum and the suspicion of invented rows. Read 30 December 2026.</li>
+<li><a href="https://ia.acs.org.au/article/2025/researchers-find-16b-new-stolen-passwords-online.html">Information Age, Australian Computer Society: Researchers find 16b new stolen passwords online</a>. Supports: Hunt's early guess and the rush of visitors. Read 30 December 2026.</li>
+<li><a href="https://abc7.com/post/google-facebook-apple-password-leak-news-16-billion-login-credentials-leaked-online-cybernews-researchers-say/16810210/">Associated Press on ABC7: billions of login credentials have been leaked online</a>. Supports: the mainstream coverage and its caution about duplicates. Read 30 December 2026.</li>
+<li><a href="https://www.troyhunt.com/processing-23-billion-rows-of-alien-txtbase-stealer-logs/">Troy Hunt: Processing 23 billion rows of ALIEN TXTBASE stealer logs</a>. Supports: the 69% figure and the Australian laptop case. Read 30 December 2026.</li>
+<li><a href="https://www.troyhunt.com/inside-the-synthient-threat-data/">Troy Hunt: Inside the Synthient threat data</a>. Supports: the 183 million addresses, the 91% figure and the firehose comparison. Read 30 December 2026.</li>
+<li><a href="https://www.troyhunt.com/experimenting-with-stealer-logs-in-have-i-been-pwned/">Troy Hunt: Experimenting with stealer logs in Have I Been Pwned</a>. Supports: how the list of websites works, why it is private and why accuracy is not guaranteed. Read 30 December 2026.</li>
+<li><a href="https://haveibeenpwned.com/Breach/June2026StealerLogs">Have I Been Pwned: June 2026 Stealer Logs entry</a>. Supports: the later collection of 56 million addresses. Read 30 December 2026.</li>
+<li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141b">CISA and FBI: LummaC2 advisory AA25-141B</a>. Supports: the fake human check and the limits of antivirus. Read 30 December 2026.</li>
+<li><a href="https://www.justice.gov/opa/pr/justice-department-seizes-domains-behind-major-information-stealing-malware-operation">US Justice Department: domains behind LummaC2 seized</a>. Supports: the five domains and the 1.7 million figure. Read 30 December 2026.</li>
+<li><a href="https://blogs.microsoft.com/on-the-issues/2025/05/21/microsoft-leads-global-action-against-favored-cybercrime-tool/">Microsoft: Disrupting Lumma Stealer</a>. Supports: the 2,300 domains and 394,000 infected computers. Read 30 December 2026.</li>
+<li><a href="https://www.justice.gov/usao-wdtx/pr/us-joins-international-action-against-redline-and-meta-infostealers">US Attorney, Western District of Texas: action against RedLine and META</a>. Supports: how the malware spread and what logs are used for. Read 30 December 2026.</li>
+<li><a href="https://www.justice.gov/usao-wdtx/pr/armenian-man-extradited-us-faces-charges-role-infostealing-malware-scheme">US Attorney, Western District of Texas: extradition in the RedLine case</a>. Supports: the March 2026 charges. Read 30 December 2026.</li>
+<li><a href="https://www.eurojust.europa.eu/news/authorities-continue-protect-citizens-cybercriminals-during-major-malware-operation">Eurojust: action of November 2025</a>. Supports: the 1,025 servers and Rhadamanthys. Read 30 December 2026.</li>
+<li><a href="https://www.eurojust.europa.eu/news/operation-endgame-continues-international-coalition-takes-malware-offline">Eurojust: action of June 2026</a>. Supports: the 326 servers, 142 domains and 27 million data sets. Read 30 December 2026.</li>
+<li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST: Digital Identity Guidelines, SP 800-63B-4</a>. Supports: the compromised password check, the rule on forced changes and the phishing point. Read 30 December 2026.</li>
+<li><a href="https://consumer.ftc.gov/consumer-alerts/2020/04/scam-emails-demand-bitcoin-threaten-blackmail">Federal Trade Commission: scam emails demand Bitcoin, threaten blackmail</a>. Supports: the advice on blackmail emails that quote an old password. Read 30 December 2026.</li>
+<li><a href="https://support.google.com/accounts/answer/3067630">Google Account Help: see devices with account access</a>. Supports: where to review devices and sign out. Read 30 December 2026.</li>
+</ul>
