@@ -218,8 +218,8 @@ test('MyRecon pages that MyOSINT never published go to a related MyOSINT page, n
     const [, dir, list] = rule.source.match(/^(\/[a-z]+\/):slug\((.+)\):ext/);
     return list.split('|').map(slug => dir + slug);
   });
-  assert.equal(slugs.length, 31);
-  assert.equal(new Set(slugs).size, 31);
+  assert.equal(slugs.length, 30);
+  assert.equal(new Set(slugs).size, 30);
   const catchAll = config.redirects.findIndex(rule => rule.source.startsWith('/:path(')
     && rule.has?.[0]?.value === '(?:www\\.)?myrecon\\.xyz');
   assert.ok(catchAll > 0);
