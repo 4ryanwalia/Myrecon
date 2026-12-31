@@ -224,6 +224,13 @@
       $("#checkoutNotice").textContent = notice;
       $("#checkoutNotice").hidden = !notice;
     }
+    if ($("#cardInstead")) {
+      // PayPal's "account optional" setting covers one-time payments, not subscriptions.
+      $("#cardInstead").hidden = region() === "in" || paypalFromIndia() || Boolean(active) || checkoutConflict()
+        || !passes.some((p) => p.id === "pass_week" && p.provider === "paypal" && p.enabled);
+      $("#cardInsteadPass").textContent = `Pay ${passPrice(true)} once for 7 days`;
+      $("#cardInsteadPass").disabled = busy;
+    }
     if ($("#resumeRazorpay")) {
       $("#resumeRazorpay").hidden = !(subscription?.provider === "razorpay" && subscription?.id && ["pending", "created"].includes(subscription.status));
       $("#resumeRazorpay").disabled = busy;
@@ -961,6 +968,10 @@
     }));
     $("#payPass")?.addEventListener("click", buyPass);
     $("#unfinishedPass")?.addEventListener("click", () => $("#buyWeek").click());
+    $("#cardInsteadPass")?.addEventListener("click", () => {
+      $("#subscriptionDialog").close();
+      $("#buyWeek").click();
+    });
     // The browser's Back button restores this page as it was before PayPal.
     window.addEventListener("pageshow", (event) => {
       if (!event.persisted || !userId) return;

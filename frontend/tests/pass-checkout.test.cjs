@@ -10,10 +10,10 @@ const { workspacePage } = require('../scripts/site-variants/myosint/workspace.cj
 const root = path.resolve(__dirname, '..');
 const DAY = 86400000;
 
-async function open(t, { variant = false, query = '?region=intl', signedIn = true, subscription = null, captures = [true] } = {}) {
+async function open(t, { variant = false, query = '?region=intl', signedIn = true, subscription = null, captures = [true], timezoneId } = {}) {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   t.after(() => browser.close());
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const page = await browser.newPage({ reducedMotion: 'reduce', timezoneId });
   page.setDefaultTimeout(15000);
   const state = { orders: [], confirms: [], errors: [], outcomes: [], subscription, passUntil: null };
   page.on('pageerror', error => state.errors.push(error.message));
@@ -308,4 +308,33 @@ test('an unapproved PayPal trial can be left for another plan, but not once the 
   await used.get('[data-billing="yearly"]').click();
   await used.get('[data-subscribe="paypal"]:enabled').click();
   assert.ok(await used.get('#startBasic').isDisabled(), 'a second approval would charge at once');
+});
+
+for (const variant of [false, true]) {
+  test(`${variant ? 'MyOSINT' : 'MyRecon'} offers a one-time card payment to people without PayPal`, async t => {
+    const { page, state, get } = await open(t, { variant, timezoneId: 'America/New_York' });
+    await get('[data-subscribe="paypal"]:enabled').click();
+    await get('#cardInstead').waitFor();
+    assert.match(await get('#cardInstead').innerText(), /No PayPal account\?.*Pay US\$1\.99 once for 7 days by card, where PayPal offers it\. No renewal\./);
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      assert.ok(await get('#subscriptionDialog').evaluate(n => n.scrollWidth <= n.clientWidth), `fits ${width}`);
+    }
+    if (process.env.SHOT) await get('#subscriptionDialog').screenshot({ path: process.env.SHOT + (variant ? '-mo.png' : '-mr.png') });
+    await get('#cardInsteadPass').click();
+    await get('#passDialog[open]').waitFor();
+    assert.equal(await get('#subscriptionDialog').evaluate(n => n.open), false);
+    assert.match(await get('#passHeading').innerText(), /7 days/);
+    assert.deepEqual(state.orders, []);
+    await get('#payPass').click();
+    await page.waitForURL(/www\.paypal\.com\/checkoutnow/);
+    assert.deepEqual(state.orders, [{ plan: 'pass_week', provider: 'paypal' }]);
+    assert.deepEqual(state.errors, []);
+  });
+}
+
+test('India is not sent to PayPal for a card payment', async t => {
+  const { get } = await open(t, { query: '?region=in' });
+  await get('[data-subscribe="razorpay"]:enabled').click();
+  assert.ok(await get('#cardInstead').isHidden());
 });
