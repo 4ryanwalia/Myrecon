@@ -1,0 +1,37 @@
+{
+  "name": "Nestle",
+  "title": "Nestlé",
+  "domain": "nestle.com",
+  "checked": "2026-12-30",
+  "sensitive": false,
+  "lead": "A copy of what looks like Nestlé's staff and guest directory was published online. The company has confirmed that data was accessed.",
+  "summary": [
+    "Two extortion groups claimed to have breached Nestlé in early December 2026, and one published a large directory of employee and external guest accounts.",
+    "On 10 December the company confirmed unauthorised access to some data on employees, consumers and partners. It has not said how many people or how it happened."
+  ],
+  "how": "Nestlé has not said how the attackers got in. Samples checked by BleepingComputer look like records from its Microsoft Entra ID directory.",
+  "motive": ["Extortion. One group demanded 80 million dollars and set a countdown."],
+  "incident": { "date": "2026-12-06", "label": "First extortion claim", "source": "bleeping" },
+  "public": { "date": "2026-12-07", "label": "Company said it was investigating", "source": "helpnet" },
+  "status": { "confirmed": true, "text": "Confirmed by the company on 10 December 2026", "source": "nestle" },
+  "count": { "value": 1000000, "approximate": true, "unit": "email addresses", "by": "Have I Been Pwned, as reported by SecurityWeek", "source": "securityweek" },
+  "exposed": [
+    { "data": "Email addresses", "source": "securityweek" },
+    { "data": "Names", "source": "securityweek" },
+    { "data": "Job titles", "source": "securityweek" },
+    { "data": "Phone numbers", "source": "securityweek" },
+    { "data": "Employers", "source": "securityweek" },
+    { "data": "Geographic locations", "source": "securityweek" },
+    { "data": "Consumer and partner data", "note": "The company has not said which details", "source": "nestle" }
+  ],
+  "disputed": [
+    { "text": "One group claims 51 GB including ID photos, payment logs and SAP data. Reviewers of the samples found no card numbers and a single ID photo.", "source": "helpnet" },
+    { "text": "Whether the two groups broke in separately or share one source has not been established.", "source": "bleeping" }
+  ],
+  "sources": {
+    "nestle": { "publisher": "Nestlé", "title": "Cybersecurity incident", "url": "https://www.nestle.com/media/news/cyber-security-incident-december-2026" },
+    "bleeping": { "publisher": "BleepingComputer", "title": "Nestlé investigates cyberattack claimed by two hacking groups", "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/" },
+    "helpnet": { "publisher": "Help Net Security", "title": "Two hacking groups claim to have breached Nestlé", "url": "https://www.helpnetsecurity.com/2026/12/09/nestle-cyberattack-breach-claims/" },
+    "securityweek": { "publisher": "SecurityWeek", "title": "1 million email addresses exposed in Nestle data breach", "url": "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/" }
+  }
+}

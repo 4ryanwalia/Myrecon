@@ -1,0 +1,191 @@
+<!-- {"longform": true, "checked": "2026-12-30", "timeline": [["2026-10-08","Date on logs one gang later published"],["2026-12-06","Emperador claims a breach, asks $80 million"],["2026-12-07","Nestlé says it is investigating"],["2026-12-10","Nestlé confirms data was accessed"],["2026-12-20","Have I Been Pwned adds the directory"],["2026-12-26","Emperador's threatened publication date"]]} -->
+<h2 id="story">The address book that walked out</h2>
+<p>Every large company has one list that nobody thinks of as secret. It is the staff directory: who works here, what their job is, how to email them. You search it to find the person in accounts who can fix your expense claim. In December 2026, a copy of what looks like Nestlé's was published online, with close to a million entries.</p>
+<p>Some of the people in it do not work for Nestlé at all. They are outsiders who were once invited into its systems, the way a visitor is handed a badge at reception. A published sample suggests there are a great many of them, and most of them will not have been watching the news for a chocolate company's computer trouble.</p>
+
+<h3>The short answers</h3>
+<ul>
+<li><strong>Who:</strong> two extortion groups, Emperador and The CABAL, each claimed to have breached Nestlé. Nestlé has not named either one.</li>
+<li><strong>What:</strong> the published directory holds email addresses, names, job titles, phone numbers, employers and locations. Nestlé says employee, consumer and partner data was accessed.</li>
+<li><strong>When:</strong> the claims appeared on 6 and 7 December 2026. Nestlé confirmed unauthorised access on 10 December. When the data was first copied is not public.</li>
+<li><strong>Where:</strong> the records appear to come from Microsoft Entra ID, the system a company uses to manage who can sign in to what.</li>
+<li><strong>Why:</strong> money. One group demanded 80 million dollars.</li>
+<li><strong>How:</strong> not disclosed. There are sensible theories and no confirmed answer.</li>
+</ul>
+
+<h3>A very big company with a very big guest list</h3>
+<p>Nestlé is the Swiss group behind Nescafé, Nespresso, KitKat, Maggi and Purina, among many other names. <a href="https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/">BleepingComputer</a> describes it as the world's largest publicly traded food and drink company, with 271,000 employees, 335 factories in 75 countries, sales in 185 countries and more than 107 billion dollars in sales in 2025.</p>
+<p>A business of that shape does not work alone. Advertising agencies, software suppliers, logistics firms, consultants and contractors all need to share files and join meetings. The usual way to manage that in Microsoft's system is to invite each outsider as a "guest". The invitation takes a minute. Removing it when the project ends takes a person who remembers to do it.</p>
+
+<h3>6 December: the first note arrives</h3>
+<p>On Sunday 6 December, a group calling itself Emperador put Nestlé on its extortion website. According to <a href="https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/">BleepingComputer</a>, it published a 218.4 KB taster and demanded 80 million dollars. It claimed to hold 51 GB in about 360,000 files: directory records, employee ID photos, payment logs, financial information, customer information and data from the company's SAP job systems.</p>
+<p><a href="https://www.helpnetsecurity.com/2026/12/09/nestle-cyberattack-breach-claims/">Help Net Security</a>, drawing on the French site Cyberattaque.org, reports that the demand was for Bitcoin or Monero and came with a 20-day countdown, which pointed to about 26 December. Eighty million dollars is a great many KitKats. It is also an opening position, written by people with every reason to aim high.</p>
+
+<h3>7 December: a short statement and a second gang</h3>
+<p>The next day Nestlé put a short statement on its website, <a href="https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/">BleepingComputer reports</a>. It said it was "currently investigating indications of a cybersecurity incident", had brought in outside experts, and had seen no effect on operations. It did not mention any group or any stolen data.</p>
+<p>The same day, a second group calling itself The CABAL claimed it had breached Nestlé too. It did not send a polite sample. It published a 62 MB compressed archive, which it said held 987,400 records from the company's Entra ID directory.</p>
+<p>BleepingComputer compared what the two groups had posted and found matching records, with the same account identifiers, names, email addresses, job titles and departments. The data covered both Nestlé's own staff and external guest accounts.</p>
+
+<h3>10 December: Nestlé confirms</h3>
+<p>Three days after the first statement came a second. "Nestlé has identified unauthorized third-party access of some company data including information on employees as well as certain consumer and partner data," the <a href="https://www.nestle.com/media/news/cyber-security-incident-december-2026">company's notice</a> says. It says the incident has been contained, that outside specialists are helping, that business carries on, and that Nestlé is informing authorities and, where appropriate, individuals.</p>
+<p>That is a real confirmation, and it is a narrow one. It does not say how many people, which details, how the intruders got in or whether anyone was paid. It promises updates on the same page as more is known. When we looked on 30 December, the notice of 10 December was still the only entry.</p>
+
+<h3>20 December: somebody counts the addresses</h3>
+<p>Ten days later, <a href="https://haveibeenpwned.com/Breach/Nestle">Have I Been Pwned</a>, a free service that checks email addresses against known leaks, added the directory that The CABAL had published. It found 1,048,287 unique email addresses, along with names, job titles, phone numbers, employers and geographic locations, and marked the set as verified. <a href="https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/">SecurityWeek</a> and the German technology site <a href="https://www.heise.de/en/news/Data-breaches-at-Yazio-calorie-counting-app-and-Nestle-11570354.html">heise</a> reported the addition.</p>
+<p>If you are doing the sum, more addresses than accounts is not a mistake. A directory entry can carry more than one address, and the two figures count different things.</p>
+
+<h3>Two gangs, one address book</h3>
+<p>Here is the strangest detail in the whole affair. Emperador spoke of 987,909 directory records. The CABAL spoke of 987,400. Two supposedly separate crews turned up with shopping lists that differ by about five hundred.</p>
+<p>Help Net Security sets out the possibilities. Both may have bought their way in from the same seller of stolen access. The groups may be working together. One may simply be reposting what the other took. BleepingComputer adds another: both may have got the data from a shared third party. Nobody has confirmed a link. It must be awkward to arrive at the same robbery with a different logo.</p>
+<blockquote><p>When two gangs claim one victim, the tempting story is two break-ins. The records suggest the safer question: how many people now hold a copy of the same file?</p></blockquote>
+<figure class="story-inline-photo"><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Rows of servers in a data room" width="1200" height="800" loading="lazy"><figcaption><a href="https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0">Photo: Kevin Ache / Unsplash</a>. Illustration only: a company directory lives on servers, but it opens with an ordinary sign-in.</figcaption></figure>
+
+<h2 id="how">How does a whole directory leave a company?</h2>
+<p>Nestlé has not said how this one did. What we can do is explain the system the records appear to come from, using Microsoft's own documentation, and then mark clearly where the facts stop.</p>
+
+<h3>The list behind the sign-in box</h3>
+<p>Microsoft Entra ID, which many people still know as Azure Active Directory, is the register behind the sign-in box at work. For every person it keeps an entry: a sign-in name, an email address, and often a job title, department, office and phone number. When your calendar suggests a colleague after two letters, it is reading that register.</p>
+<p>A directory has to be readable to be useful. The question is by whom, and how much of it at once.</p>
+
+<h3>By default, members can read a lot</h3>
+<p>Microsoft's page on <a href="https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions">default user permissions</a> is plain about it. Member users, meaning the organisation's own people, "can also read all directory information", with a few exceptions. Guests are treated more strictly by default and cannot list all the users, groups and other objects. An organisation can tighten the member rules or loosen the guest ones.</p>
+<p>Programs can ask for the list too. Microsoft's reference for its <a href="https://learn.microsoft.com/en-us/graph/api/user-list?view=graph-rest-1.0">list users interface</a>, which needs a suitable permission, gives a maximum page size of 999 people. At that rate a million entries is roughly a thousand pages, which is not much work for a script. To be clear, we do not know that anyone used this route. It shows why a single working account can matter so much.</p>
+<p>Researcher Alexander Heid, speaking to <a href="https://foodinstitute.com/focus/nestle-cyberattack-close-call-food-manufacturing">The Food Institute</a>, offered two possibilities: an everyday user account was taken over in a setup that lets staff accounts download the directory, or an administrator account without a second sign-in step was caught, perhaps by phishing. Heid also thought the two claims pointed to a broker who sells access to criminals. These are an outside expert's readings, not findings.</p>
+
+<h3>Hiding the button does not lock the list</h3>
+<p>There is a switch in Microsoft's admin portal that sounds like the answer. It stops ordinary users from browsing pages such as the list of users. Microsoft's own documentation then adds, with admirable honesty, that it "does not block programmatic access" through PowerShell, the Graph interface or other tools, and says not to rely on it as a security control. It takes the menu off the table and leaves the kitchen open.</p>
+<p>There is a stronger setting that stops all non-administrators from reading other users' information. Microsoft says it is meant for special circumstances and does not recommend it, because it can break the reading of user details in other services such as Teams. So a company is choosing between a directory its staff can use and a directory a stolen account cannot empty, and the useful answers sit somewhere in between.</p>
+<h3>The guests in the list</h3>
+<p>Cyberattaque.org examined about 500 accounts in Emperador's sample. Help Net Security reports that about 61 percent of them appeared to belong to external guests. A sample that small, chosen by the criminals, cannot tell us the share across the whole file. It does tell us guests are not a footnote.</p>
+<p>A guest entry can show where the person really works. That is what the "employers" field is about. So the file is not only a map of Nestlé. It is a partial map of who does business with Nestlé, down to named people, which is a thing many of those firms would never publish themselves.</p>
+
+<h3>What else Emperador says it has</h3>
+<p>The second half of Emperador's claim is bigger and much less settled. It published internal logs dated 8 October 2026 that appear to come from NestPay, Nestlé's payment processing system. BleepingComputer reviewed them and found no customer personal information or card details. Cyberattaque.org found no complete card numbers or usable card security codes in the sample it saw, and a single ID photo, against a claim of 138,421.</p>
+<p>Even the size is unsteady. Cyberattaque.org saw 17 GB shown on the listing against 51 GB in the description. None of that shows the rest is invented. It means the rest is unproven. Note the date on the logs, though. If they are what they appear to be, somebody had access to something two months before the public heard a word.</p>
+
+<h3>What has not been explained</h3>
+<ul>
+<li>The way in, and whose account or system was used.</li>
+<li>When the directory was copied.</li>
+<li>Which consumer and partner data was accessed, and about whom.</li>
+<li>Whether the ID photos, benefits records and SAP data claimed by Emperador were really taken.</li>
+<li>Whether the two groups share a source.</li>
+</ul>
+
+<h2 id="motive">Why take an address book?</h2>
+
+<h3>Emperador: a new name with a heavy toolbox</h3>
+<p>Emperador is young. Symantec's researchers, who track the people behind it as a group they call Imperialis, say it has been active since at least August 2026 and had claimed more than 60 victims by the end of November. <a href="https://cyberscoop.com/systemkiller-byovd-tool-emperador-ransomware-symantec/">CyberScoop</a> describes their custom tool, SystemKiller, which abuses a Microsoft-signed driver to shut down security software from more than 30 vendors.</p>
+<p>That research describes the gang's methods in other attacks, including one where it moved from a financial services firm into a related manufacturer. It does not say any of those tools were used on Nestlé, and Nestlé reports no disruption to operations. The motive, at least, needs no research. An extortion site with a price and a countdown is about money.</p>
+
+<h3>The CABAL: publish first</h3>
+<p>The other group is newer still. BleepingComputer noted that The CABAL had claimed a DoorDash breach the week before. With Nestlé it put the directory archive online. We found no report of a price it asked from Nestlé. Publishing a large file free of charge can work as an advertisement: it shows the next target that the group is not bluffing.</p>
+
+<h3>What a directory is worth to a fraudster</h3>
+<p>No passwords are listed among the leaked details, so it can look harmless. Think about what an invoice fraudster needs. They need to know who pays bills, what their job title is, who their boss might be, which outside firm sends invoices and the name of the person at that firm. A directory with guests in it answers several of those in one file.</p>
+<p>The FBI's Internet Crime Complaint Center calls this family of fraud <a href="https://www.ic3.gov/CrimeInfo/BEC">business email compromise</a>: scams aimed at businesses and people who move money, often by taking over or imitating a genuine business email account. Its first defence is dull and effective. Confirm any request to change payment details through a second channel with the real person.</p>
+
+<h2 id="outcome">What has happened since</h2>
+
+<h3>Nestlé's side</h3>
+<p>The company has confirmed the access, says it has contained the incident and is informing authorities and some individuals. BleepingComputer reports that it promised to tell directly the people it confirms were affected, and urged others to be wary of messages asking for sign-in details or payment information. A company representative told the site that more detail could not be shared at that stage.</p>
+<p>The British consumer group Which? asked Nestlé to communicate promptly and openly with those affected, as <a href="https://www.rivieraradio.mc/article/nestle-confirms-employee-and-customer-data-accessed-in-cyber-attack-5HjdpKM_2/">Riviera Radio reported</a>. That is a fair request. "Where appropriate" is doing a lot of work in the statement, and the person reading it cannot tell whether they are appropriate.</p>
+
+<h3>The deadline nobody has reported on</h3>
+<p>Emperador's countdown pointed to about 26 December. We searched for news of what happened and found no report of the rest of its files being published, of a payment or of a new deadline. That absence is not good news or bad news. It is a gap, and leak-site files can appear without headlines.</p>
+
+<h3>What the law asks of a Swiss company</h3>
+<p>Nestlé is based in Switzerland. <a href="https://prighter.com/resources/laws/swiss-fadp/fadp/articles/article-24">Article 24 of the Swiss data protection act</a> says the company in charge must notify the Federal Data Protection and Information Commissioner as quickly as possible of a breach likely to lead to a high risk for the people concerned. It must inform those people if that is needed to protect them, or if the Commissioner asks. The Commissioner has published <a href="https://www.edoeb.admin.ch/en/guidelines-data-breach">guidelines on what counts as likely high risk</a>.</p>
+<p>For people in the European Union, the GDPR sets its own tests, with <a href="https://gdpr-info.eu/art-33-gdpr/">a 72-hour target for telling the authority</a> where that is feasible and a risk exists. A directory covering staff in many countries could involve several sets of rules at once. We have not seen any regulator announce a finding or a fine, and it would be very early for one.</p>
+<blockquote><p>A confirmation is the start of the answers, not the end of them. Three sentences told us something was taken. They did not tell any one person whether it was theirs.</p></blockquote>
+
+<h2 id="prevention">What could have shrunk this</h2>
+<p>This section is our analysis. Until the way in is known, nobody can say what would have stopped it. These steps fit a case where a whole directory ends up outside.</p>
+
+<h3>Do not let every account read everything</h3>
+<p>Most employees need to find a colleague. Very few need to export a million of them. Organisations can restrict what ordinary members may read, limit which programs can ask for the full list and require approval before a new one is allowed to. It takes work, because plenty of harmless tools expect an open directory. That is a reason to plan the change, not to skip it.</p>
+
+<h3>Clean the guest list</h3>
+<p>A guest who finished a project three years ago is a name, an email address and an employer that the company is still holding and can still lose. Give every invitation an owner and an end date. Review the list on a schedule and remove accounts that nobody uses. Keep guest access on Microsoft's <a href="https://learn.microsoft.com/en-us/entra/identity/users/users-restrict-guest-permissions">restricted settings</a> unless there is a written reason not to.</p>
+
+<h3>Use sign-ins that cannot be handed over</h3>
+<p>The US cyber agency CISA calls <a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf">phishing-resistant multi-factor authentication</a> the most secure form and strongly urges organisations to adopt it. In practice that means security keys or passkeys rather than codes a person can be talked into reading out. Guests need it as much as staff.</p>
+
+<h3>A short list for anyone who runs one of these directories</h3>
+<ul>
+<li>Check who can read the directory, using the permission settings and not only what the portal hides.</li>
+<li>Use conditional access rules to limit which people and tools can reach management interfaces, which is the stronger route Microsoft points to.</li>
+<li>Review which applications have been granted permission to read all users, and remove the ones nobody can explain.</li>
+<li>Count your guests. If the number surprises you, that is the finding.</li>
+<li>Decide in advance what a normal amount of directory reading looks like, so that an abnormal amount stands out.</li>
+</ul>
+<h3>Watch for the reading, not just the breaking in</h3>
+<p>Copying a directory looks like a lot of perfectly ordinary requests. The clue is the amount. An account that usually looks up a few colleagues and suddenly pages through everyone deserves a human being's attention, preferably the same afternoon.</p>
+
+<h2 id="for-you">What this means for you</h2>
+
+<h3>If you work or worked at Nestlé</h3>
+<p>Assume your name, work email, title and possibly phone number are circulating. The risk is less to your Nestlé account alone than to the people who trust a message with your name on it. Expect fake notes from "IT" about securing your account after the breach, fake multi-factor prompts and fake requests from senior colleagues. An approval request you did not start is a reason to say no and tell someone.</p>
+
+<h3>If you were a guest or a supplier</h3>
+<p>This is the group least likely to hear anything. If your firm has shared files or meetings with Nestlé, you could be listed with your own employer beside your name. Warn whoever handles invoices at your company. A message that knows about the Nestlé relationship is no longer evidence that it came from Nestlé.</p>
+
+<h3>If you are a customer</h3>
+<p>Nestlé's notice mentions "certain consumer" data and gives no detail. The published directory is about staff and guests, not Nespresso orders or pet food subscriptions. Do not assume you are in it, and do not assume you are safe. Watch for a letter from the company, and treat unexpected offers, refunds and "account problem" messages from any Nestlé brand with care.</p>
+
+<h3>The fakes to expect</h3>
+<p>These examples are ours, written to show the pattern.</p>
+<ul>
+<li>"IT security: following the recent incident, confirm your sign-in within 24 hours."</li>
+<li>"We have changed our bank. Please send this month's payment to the new account."</li>
+<li>"Are you free? I need a favour handled quietly before the board meets."</li>
+<li>"Your Nestlé brand account was affected. Click to claim your compensation."</li>
+</ul>
+<p>The <a href="https://www.ncsc.gov.uk/guidance/phishing">UK's National Cyber Security Centre</a> publishes guidance for organisations on phishing, and the central point is worth borrowing at home too: do not rely on people spotting every fake. Put a second check where the money or the password is.</p>
+
+<h3>Do these today</h3>
+<ol>
+<li>Check your email address on Have I Been Pwned or with our free breach check.</li>
+<li>Turn on a passkey or security key for your work and personal email if you can.</li>
+<li>Confirm any change of bank details by calling a number you already had.</li>
+<li>Never approve a sign-in prompt or read out a code for someone who contacted you.</li>
+<li>Report a suspicious message to your own IT team, even if you did not click.</li>
+<li>If money has moved, call the bank immediately and then report the fraud.</li>
+</ol>
+<p>Changing your password is sensible if it is weak or reused, but no passwords are listed in this leak. You do not need to cancel cards on the strength of what has been confirmed so far.</p>
+
+<h3>Still open</h3>
+<p>How many consumers, if any, are affected. What happened after 26 December. Whether there was one break-in or two. When the company will say how it happened. We have left each of those open because nothing we read closes it.</p>
+
+<h3>How the Nestlé leak compares</h3>
+<p>MyRecon research lined this one up against the 81 breaches in our archive on 30 December 2026. The counts and data types are those listed by Have I Been Pwned; the comparison is ours.</p>
+<ul>
+<li>By size it ranks 60th of 81. A million addresses sounds enormous until you meet the median in our archive, which is 13.5 million.</li>
+<li>It reached Have I Been Pwned 13 days after the date given for the breach. The median gap across the archive is 41 days.</li>
+<li>Employers appear in only 10 of the other 80 breaches, and job titles in 12. Those two fields are what make a work directory more useful to an impostor than a plain list of customers.</li>
+<li>Just one other breach in the archive exposed all six of the same data types: a data enrichment file of work contacts. That says nothing about where the Nestlé file came from, only what kind of thing it resembles.</li>
+</ul>
+<h3>How to cite this page</h3>
+<p>MyRecon research, "Nestlé data breach", checked 30 December 2026, https://www.myosintapp.com/breaches/nestle.html. Our comparison figures describe the breaches in our own archive on that date, not every breach in the world.</p>
+<h2 id="story-sources">Sources</h2>
+<ul>
+<li><a href="https://www.nestle.com/media/news/cyber-security-incident-december-2026">Nestlé: cybersecurity incident notice</a>. Supports: the company's confirmation and what it says it is doing. Read 30 December 2026.</li>
+<li><a href="https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/">BleepingComputer: Nestlé investigates cyberattack claimed by two hacking groups</a>. Supports: both claims, the matching records and the NestPay logs. Read 30 December 2026.</li>
+<li><a href="https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/">BleepingComputer: Nestlé confirms cyberattack</a>. Supports: the company's size, its advice and its promise to notify. Read 30 December 2026.</li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/09/nestle-cyberattack-breach-claims/">Help Net Security: two hacking groups claim to have breached Nestlé</a>. Supports: the countdown, the sample findings and the possible explanations. Read 30 December 2026.</li>
+<li><a href="https://haveibeenpwned.com/Breach/Nestle">Have I Been Pwned: Nestlé entry</a>. Supports: the address count, the data types and the verified flag, used under CC BY 4.0. Read 30 December 2026.</li>
+<li><a href="https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/">SecurityWeek: 1 million email addresses exposed</a>. Supports: the reported count and timeline. Read 30 December 2026.</li>
+<li><a href="https://www.heise.de/en/news/Data-breaches-at-Yazio-calorie-counting-app-and-Nestle-11570354.html">heise: data breaches at Yazio and Nestlé</a>. Supports: the addition of the directory to Have I Been Pwned. Read 30 December 2026.</li>
+<li><a href="https://cyberscoop.com/systemkiller-byovd-tool-emperador-ransomware-symantec/">CyberScoop: Symantec on Emperador's SystemKiller tool</a>. Supports: the group's age, victim claims and tool. Read 30 December 2026.</li>
+<li><a href="https://foodinstitute.com/focus/nestle-cyberattack-close-call-food-manufacturing">The Food Institute: Nestlé cyberattack a close call</a>. Supports: the outside researcher's possible explanations. Read 30 December 2026.</li>
+<li><a href="https://www.rivieraradio.mc/article/nestle-confirms-employee-and-customer-data-accessed-in-cyber-attack-5HjdpKM_2/">Riviera Radio: Nestlé confirms data accessed</a>. Supports: the call from Which? Read 30 December 2026.</li>
+<li><a href="https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions">Microsoft Learn: default user permissions in Entra ID</a>. Supports: what members and guests can read. Read 30 December 2026.</li>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/user-list?view=graph-rest-1.0">Microsoft Learn: list users</a>. Supports: the page size of the interface. Read 30 December 2026.</li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/users/users-restrict-guest-permissions">Microsoft Learn: restrict guest access</a>. Supports: the guest access settings. Read 30 December 2026.</li>
+<li><a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf">CISA: implementing phishing-resistant MFA</a>. Supports: the sign-in advice. Read 30 December 2026.</li>
+<li><a href="https://prighter.com/resources/laws/swiss-fadp/fadp/articles/article-24">Swiss data protection act, Article 24</a>. Supports: the notification duty. Read 30 December 2026.</li>
+<li><a href="https://www.edoeb.admin.ch/en/guidelines-data-breach">Swiss Federal Data Protection and Information Commissioner: breach guidelines</a>. Supports: the existence of guidance on likely high risk. Read 30 December 2026.</li>
+<li><a href="https://gdpr-info.eu/art-33-gdpr/">GDPR, Article 33</a>. Supports: the 72-hour rule. Read 30 December 2026.</li>
+<li><a href="https://www.ic3.gov/CrimeInfo/BEC">FBI Internet Crime Complaint Center: business email compromise</a>. Supports: the fraud description and the second channel check. Read 30 December 2026.</li>
+<li><a href="https://www.ncsc.gov.uk/guidance/phishing">UK National Cyber Security Centre: phishing guidance</a>. Supports: the advice not to rely on spotting fakes. Read 30 December 2026.</li>
+</ul>
