@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-30T07:59:24.183Z",
+  "generated": "2026-12-31T07:59:33.727Z",
   "source": "Have I Been Pwned and MyRecon",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
-  "total_accounts": 6599825022,
+  "total_accounts": 6608770428,
   "breaches": [
     {
       "name": "LeakedCx",
@@ -807,6 +807,118 @@
         "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
       ],
       "scale_line": "The address count is about 6% of the population of Australia."
+    },
+    {
+      "name": "Vail",
+      "title": "Vail Resorts",
+      "source": "Have I Been Pwned",
+      "slug": "vail",
+      "url": "https://www.myrecon.xyz/breaches/vail.html",
+      "domain": "vail.com",
+      "breach_date": "2026-12-01",
+      "added_date": "2026-12-30T14:30:42Z",
+      "accounts": 8945406,
+      "data_classes": [
+        "Dates of birth",
+        "Email addresses",
+        "Family members' names",
+        "Genders",
+        "Income levels",
+        "Job titles",
+        "Names",
+        "Partial credit card data",
+        "Phone numbers",
+        "Physical addresses",
+        "Purchases",
+        "Survey results"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/Vail.png",
+      "severity": 70,
+      "band": "Severe",
+      "data_provider": null,
+      "summary": "In December 2026, ski resort operator Vail Resorts confirmed a data breach. The company had been named by the Inception extortion group, which subsequently published the data on its leak site. The breach exposed 8.9M unique email addresses. Other data varied by individual and included names, contact details, dates of birth, survey responses, Epic Pass purchases and partial credit card data. Some…",
+      "story": {
+        "background": [
+          "In December 2026, ski resort operator Vail Resorts confirmed a data breach . The company had been named by the Inception extortion group, which subsequently published the data on its leak site. The breach exposed 8.9M unique email addresses. Other data varied by individual and included names, contact details, dates of birth, survey responses, Epic Pass purchases and partial credit card data.",
+          "Some guest records included estimated income bands, whilst employee records included job titles and pay rates. Vail Resorts told staff that \"an unauthorized party accessed a limited portion of our computer systems\"."
+        ],
+        "how": [
+          "The published account does not explain the exact way the data was obtained."
+        ],
+        "motive": [
+          "The company had been named by the Inception extortion group, which subsequently published the data on its leak site."
+        ],
+        "outcome": [
+          "Have I Been Pwned lists 8,945,406 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Dates of birth, Email addresses, Family members' names, Genders, Income levels, Job titles, Names, Partial credit card data, Phone numbers, Physical addresses, Purchases, Survey results."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "Vail",
+          "breach_date": "2026-12-01"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Physical addresses",
+          "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
+        },
+        {
+          "name": "Phone numbers",
+          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+        },
+        {
+          "name": "Dates of birth",
+          "why": "One of the three things call centres ask to verify identity, and it never changes."
+        },
+        {
+          "name": "Partial credit card data",
+          "why": "Not enough to spend, but enough to convince a victim that a caller is genuinely from their bank."
+        },
+        {
+          "name": "Names",
+          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Purchases",
+          "why": "What was bought and when, detail that makes an impersonation convincing."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        },
+        {
+          "name": "Job titles",
+          "why": "Identifies who has access to what, which is how targets for business email compromise are picked."
+        },
+        {
+          "name": "Family members' names",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Income levels",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Survey results",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Genders",
+          "why": "Small on its own; useful to anyone assembling a fuller profile."
+        }
+      ],
+      "actions": [
+        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+        "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": "The address count is about 33% of the population of Australia."
     },
     {
       "name": "Decathlon",
@@ -3638,7 +3750,11 @@
           "109,532,219 email addresses are listed in the collection. This does not establish the number of people or service accounts affected.",
           "The reported exposed data includes Email addresses, Passwords."
         ],
-        "editorial": []
+        "editorial": [
+          "What stays with us is how badly the word \"breach\" fits here. It makes you look for a guilty company, wait for an apology and then move on when none arrives. Stealer logs work the other way round. The weak spot was a device, quite possibly one in your own house, and the only person who can go and look at it is you.",
+          "The giant number made that harder to see. Sixteen billion is so large that it feels like weather, something that happens to everyone and that nobody can do much about.",
+          "A hundred and nine million addresses, most of them already known, is less exciting and far more useful, because it leaves room for a plain question: is one of them mine, and which computer was I using? We would trade every record-breaking headline for one more person asking that and running a scan before changing a password."
+        ]
       },
       "check_targets": [
         {

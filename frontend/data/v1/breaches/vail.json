@@ -1,0 +1,127 @@
+{
+  "api_version": 1,
+  "generated": "2026-12-31",
+  "documentation": "https://www.myrecon.xyz/developers.html",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": {
+    "required": true,
+    "source": "Have I Been Pwned",
+    "source_url": "https://haveibeenpwned.com/",
+    "distributor": "MyRecon",
+    "distributor_url": "https://www.myrecon.xyz",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. Records whose source is MyRecon carry their own attribution block instead. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+  },
+  "breach": {
+    "name": "Vail",
+    "title": "Vail Resorts",
+    "source": "Have I Been Pwned",
+    "slug": "vail",
+    "url": "https://www.myrecon.xyz/breaches/vail.html",
+    "domain": "vail.com",
+    "breach_date": "2026-12-01",
+    "added_date": "2026-12-30T14:30:42Z",
+    "accounts": 8945406,
+    "data_classes": [
+      "Dates of birth",
+      "Email addresses",
+      "Family members' names",
+      "Genders",
+      "Income levels",
+      "Job titles",
+      "Names",
+      "Partial credit card data",
+      "Phone numbers",
+      "Physical addresses",
+      "Purchases",
+      "Survey results"
+    ],
+    "verified": true,
+    "sensitive": false,
+    "stealer_log": false,
+    "logo": "https://logos.haveibeenpwned.com/Vail.png",
+    "severity": 70,
+    "band": "Severe",
+    "data_provider": null,
+    "summary": "In December 2026, ski resort operator Vail Resorts confirmed a data breach. The company had been named by the Inception extortion group, which subsequently published the data on its leak site. The breach exposed 8.9M unique email addresses. Other data varied by individual and included names, contact details, dates of birth, survey responses, Epic Pass purchases and partial credit card data. Some…",
+    "story": {
+      "background": [
+        "In December 2026, ski resort operator Vail Resorts confirmed a data breach . The company had been named by the Inception extortion group, which subsequently published the data on its leak site. The breach exposed 8.9M unique email addresses. Other data varied by individual and included names, contact details, dates of birth, survey responses, Epic Pass purchases and partial credit card data.",
+        "Some guest records included estimated income bands, whilst employee records included job titles and pay rates. Vail Resorts told staff that \"an unauthorized party accessed a limited portion of our computer systems\"."
+      ],
+      "how": [
+        "The published account does not explain the exact way the data was obtained."
+      ],
+      "motive": [
+        "The company had been named by the Inception extortion group, which subsequently published the data on its leak site."
+      ],
+      "outcome": [
+        "Have I Been Pwned lists 8,945,406 email addresses in this breach record. An address total measures the source record's coverage.",
+        "The reported exposed data includes Dates of birth, Email addresses, Family members' names, Genders, Income levels, Job titles, Names, Partial credit card data, Phone numbers, Physical addresses, Purchases, Survey results."
+      ],
+      "editorial": []
+    },
+    "check_targets": [
+      {
+        "name": "Vail",
+        "breach_date": "2026-12-01"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Physical addresses",
+        "why": "Where someone actually lives. Combined with a name this moves the risk off the internet."
+      },
+      {
+        "name": "Phone numbers",
+        "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+      },
+      {
+        "name": "Dates of birth",
+        "why": "One of the three things call centres ask to verify identity, and it never changes."
+      },
+      {
+        "name": "Partial credit card data",
+        "why": "Not enough to spend, but enough to convince a victim that a caller is genuinely from their bank."
+      },
+      {
+        "name": "Names",
+        "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+      },
+      {
+        "name": "Purchases",
+        "why": "What was bought and when, detail that makes an impersonation convincing."
+      },
+      {
+        "name": "Email addresses",
+        "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+      },
+      {
+        "name": "Job titles",
+        "why": "Identifies who has access to what, which is how targets for business email compromise are picked."
+      },
+      {
+        "name": "Family members' names",
+        "why": "Adds detail to a profile that can be assembled from several breaches at once."
+      },
+      {
+        "name": "Income levels",
+        "why": "Adds detail to a profile that can be assembled from several breaches at once."
+      },
+      {
+        "name": "Survey results",
+        "why": "Adds detail to a profile that can be assembled from several breaches at once."
+      },
+      {
+        "name": "Genders",
+        "why": "Small on its own; useful to anyone assembling a fuller profile."
+      }
+    ],
+    "actions": [
+      "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+      "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
+      "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+    ],
+    "scale_line": "The address count is about 33% of the population of Australia."
+  }
+}
