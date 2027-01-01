@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-31T07:59:33.727Z",
+  "generated": "2027-01-01T08:29:43.604Z",
   "source": "Have I Been Pwned and MyRecon",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
-  "total_accounts": 6608770428,
+  "total_accounts": 6608722141,
   "breaches": [
     {
       "name": "LeakedCx",
@@ -471,50 +471,91 @@
     {
       "name": "Nestle",
       "title": "Nestlé",
-      "source": "Have I Been Pwned",
+      "source": "MyRecon",
       "slug": "nestle",
       "url": "https://www.myrecon.xyz/breaches/nestle.html",
       "domain": "nestle.com",
-      "breach_date": "2026-12-07",
-      "added_date": "2026-12-20T07:18:08Z",
-      "accounts": 1048287,
+      "breach_date": "2026-12-06",
+      "added_date": "2026-12-07T00:00:00Z",
+      "accounts": 1000000,
       "data_classes": [
         "Email addresses",
+        "Names",
+        "Job titles",
+        "Phone numbers",
         "Employers",
         "Geographic locations",
-        "Job titles",
-        "Names",
-        "Phone numbers"
+        "Consumer and partner data"
       ],
       "verified": true,
       "sensitive": false,
       "stealer_log": false,
-      "logo": "https://logos.haveibeenpwned.com/Nestle.png",
+      "count_unit": "email_addresses",
+      "count_approximate": true,
+      "counted_by": "Have I Been Pwned, as reported by SecurityWeek",
+      "attribution": {
+        "required": true,
+        "source": "MyRecon",
+        "source_url": "https://www.myrecon.xyz/breaches/",
+        "distributor": "MyRecon",
+        "distributor_url": "https://www.myrecon.xyz",
+        "licence": "https://creativecommons.org/licenses/by/4.0/",
+        "notice": "This record was compiled by MyRecon from the sources it lists. If you publish it you must credit MyRecon with a link to https://www.myrecon.xyz/breaches/. The number affected was counted by Have I Been Pwned, as reported by SecurityWeek."
+      },
+      "sources": [
+        {
+          "publisher": "Nestlé",
+          "title": "Cybersecurity incident",
+          "url": "https://www.nestle.com/media/news/cyber-security-incident-december-2026"
+        },
+        {
+          "publisher": "BleepingComputer",
+          "title": "Nestlé investigates cyberattack claimed by two hacking groups",
+          "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/"
+        },
+        {
+          "publisher": "Help Net Security",
+          "title": "Two hacking groups claim to have breached Nestlé",
+          "url": "https://www.helpnetsecurity.com/2026/12/09/nestle-cyberattack-breach-claims/"
+        },
+        {
+          "publisher": "SecurityWeek",
+          "title": "1 million email addresses exposed in Nestle data breach",
+          "url": "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/"
+        }
+      ],
+      "checked": "2026-12-30",
+      "logo": null,
       "severity": 54,
       "band": "Serious",
       "data_provider": null,
-      "summary": "In December 2026, reports emerged of a data breach at Swiss food and beverage company Nestlé. The extortion group The Cabal subsequently published a copy of Nestlé's Microsoft Entra ID directory containing almost 1M employee and external guest accounts. The data included over 1M unique email addresses along with names, job titles, phone numbers, employers and geographic locations. In their…",
+      "summary": "Two extortion groups claimed to have breached Nestlé in early December 2026, and one published a large directory of employee and external guest accounts. On 10 December the company confirmed unauthorised access to some data on employees, consumers and partners. It has not said how many people or how it happened.",
       "story": {
         "background": [
-          "In December 2026, reports emerged of a data breach at Swiss food and beverage company Nestlé . The extortion group The Cabal subsequently published a copy of Nestlé's Microsoft Entra ID directory containing almost 1M employee and external guest accounts. The data included over 1M unique email addresses along with names, job titles, phone numbers, employers and geographic locations.",
-          "In their disclosure statement , Nestlé advised that the breach contained \"information on employees as well as certain consumer and partner data\"."
+          "Two extortion groups claimed to have breached Nestlé in early December 2026, and one published a large directory of employee and external guest accounts.",
+          "On 10 December the company confirmed unauthorised access to some data on employees, consumers and partners. It has not said how many people or how it happened."
         ],
         "how": [
-          "The published account does not explain the exact way the data was obtained."
+          "Nestlé has not said how the attackers got in. Samples checked by BleepingComputer look like records from its Microsoft Entra ID directory."
         ],
         "motive": [
-          "The extortion group The Cabal subsequently published a copy of Nestlé's Microsoft Entra ID directory containing almost 1M employee and external guest accounts."
+          "Extortion. One group demanded 80 million dollars and set a countdown."
         ],
         "outcome": [
-          "Have I Been Pwned lists 1,048,287 email addresses in this breach record. An address total measures the source record's coverage.",
-          "The reported exposed data includes Email addresses, Employers, Geographic locations, Job titles, Names, Phone numbers."
+          "The reported number is about 1,000,000 email addresses, counted by Have I Been Pwned, as reported by SecurityWeek.",
+          "Confirmed by the company on 10 December 2026.",
+          "The reported exposed data includes Email addresses, Names, Job titles, Phone numbers, Employers, Geographic locations, Consumer and partner data."
         ],
-        "editorial": []
+        "editorial": [
+          "We keep coming back to the guests. An employee will probably hear something from their employer. A freelancer who joined one project meeting years ago may never know their name was still on the list, or that the list is now public. Companies are fairly good at adding people and rather bad at taking them off.",
+          "The least glamorous security job there is, deleting old accounts, would have made this file smaller before anyone ever touched it."
+        ]
       },
       "check_targets": [
         {
           "name": "Nestle",
-          "breach_date": "2026-12-07"
+          "breach_date": "2026-12-06",
+          "match_year": true
         }
       ],
       "fields": [
@@ -527,12 +568,12 @@
           "why": "Where the account was used, which narrows a person down further than most people expect."
         },
         {
-          "name": "Employers",
-          "why": "Connects a personal account to a workplace, which is how attackers pivot from a person to a company."
-        },
-        {
           "name": "Names",
           "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Employers",
+          "why": "Connects a personal account to a workplace, which is how attackers pivot from a person to a company."
         },
         {
           "name": "Email addresses",
@@ -541,6 +582,10 @@
         {
           "name": "Job titles",
           "why": "Identifies who has access to what, which is how targets for business email compromise are picked."
+        },
+        {
+          "name": "Consumer and partner data",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
         }
       ],
       "actions": [
@@ -811,12 +856,12 @@
     {
       "name": "Vail",
       "title": "Vail Resorts",
-      "source": "Have I Been Pwned",
+      "source": "MyRecon",
       "slug": "vail",
       "url": "https://www.myrecon.xyz/breaches/vail.html",
       "domain": "vail.com",
       "breach_date": "2026-12-01",
-      "added_date": "2026-12-30T14:30:42Z",
+      "added_date": "2026-12-02T00:00:00Z",
       "accounts": 8945406,
       "data_classes": [
         "Dates of birth",
@@ -835,32 +880,73 @@
       "verified": true,
       "sensitive": false,
       "stealer_log": false,
-      "logo": "https://logos.haveibeenpwned.com/Vail.png",
+      "count_unit": "email_addresses",
+      "count_approximate": false,
+      "counted_by": "Have I Been Pwned, as reported by Gblock",
+      "attribution": {
+        "required": true,
+        "source": "MyRecon",
+        "source_url": "https://www.myrecon.xyz/breaches/",
+        "distributor": "MyRecon",
+        "distributor_url": "https://www.myrecon.xyz",
+        "licence": "https://creativecommons.org/licenses/by/4.0/",
+        "notice": "This record was compiled by MyRecon from the sources it lists. If you publish it you must credit MyRecon with a link to https://www.myrecon.xyz/breaches/. The number affected was counted by Have I Been Pwned, as reported by Gblock."
+      },
+      "sources": [
+        {
+          "publisher": "Vail Daily",
+          "title": "Current and former Vail Resorts employees should be on high alert following data breach",
+          "url": "https://www.vaildaily.com/news/current-and-former-vail-resorts-employees-should-be-on-high-alert-following-data-breach/"
+        },
+        {
+          "publisher": "DataBreach.com",
+          "title": "Vail Resorts, Inc.",
+          "url": "https://databreach.com/breach/vail-resorts-2026"
+        },
+        {
+          "publisher": "Gblock",
+          "title": "Vail Resorts Breach: 8.9M Emails and Epic Pass Data",
+          "url": "https://www.gblock.app/articles/vail-resorts-breach-epic-pass-emails-2026"
+        },
+        {
+          "publisher": "Vail Resorts, filed with the US Securities and Exchange Commission",
+          "title": "Annual report for the year ended 31 July 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/0000812011/000081201126000049/mtn-20260731.htm"
+        }
+      ],
+      "checked": "2026-12-31",
+      "logo": null,
       "severity": 70,
       "band": "Severe",
       "data_provider": null,
-      "summary": "In December 2026, ski resort operator Vail Resorts confirmed a data breach. The company had been named by the Inception extortion group, which subsequently published the data on its leak site. The breach exposed 8.9M unique email addresses. Other data varied by individual and included names, contact details, dates of birth, survey responses, Epic Pass purchases and partial credit card data. Some…",
+      "summary": "An extortion group called Inception listed the ski company Vail Resorts on 2 December 2026 and later marked its files as leaked. The company told staff that somebody had entered part of its computer systems. Outside services found guest and employee details in the published files. Vail Resorts had not said what was taken, or from how many people, when we checked on 31 December 2026.",
       "story": {
         "background": [
-          "In December 2026, ski resort operator Vail Resorts confirmed a data breach . The company had been named by the Inception extortion group, which subsequently published the data on its leak site. The breach exposed 8.9M unique email addresses. Other data varied by individual and included names, contact details, dates of birth, survey responses, Epic Pass purchases and partial credit card data.",
-          "Some guest records included estimated income bands, whilst employee records included job titles and pay rates. Vail Resorts told staff that \"an unauthorized party accessed a limited portion of our computer systems\"."
+          "An extortion group called Inception listed the ski company Vail Resorts on 2 December 2026 and later marked its files as leaked. The company told staff that somebody had entered part of its computer systems.",
+          "Outside services found guest and employee details in the published files. Vail Resorts had not said what was taken, or from how many people, when we checked on 31 December 2026."
         ],
         "how": [
-          "The published account does not explain the exact way the data was obtained."
+          "Vail Resorts has not said how the intruder got in. It called the incident part of a wider campaign against dozens of companies."
         ],
         "motive": [
-          "The company had been named by the Inception extortion group, which subsequently published the data on its leak site."
+          "The group set a deadline of 4 December for the company to make contact, then marked the files as leaked."
         ],
         "outcome": [
-          "Have I Been Pwned lists 8,945,406 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported number is 8,945,406 email addresses, counted by Have I Been Pwned, as reported by Gblock.",
+          "Break-in confirmed by the company; what was taken is not.",
           "The reported exposed data includes Dates of birth, Email addresses, Family members' names, Genders, Income levels, Job titles, Names, Partial credit card data, Phone numbers, Physical addresses, Purchases, Survey results."
         ],
-        "editorial": []
+        "editorial": [
+          "The staff got an email. The guests got a newspaper article about the staff email. We understand why a company in the middle of an investigation is careful with words. Saying too much too early can turn out to be wrong.",
+          "But there is a sentence that would have been safe from the start: \"We do not yet know whether guest records were taken, and we will tell you when we do.\" That sentence costs nothing and it changes how people behave. A skier who has been warned looks twice at a refund message.",
+          "A skier who has heard nothing sees a familiar logo and a correct detail, and relaxes. The gap between those two reactions is where the harm happens, and only the company can close it."
+        ]
       },
       "check_targets": [
         {
           "name": "Vail",
-          "breach_date": "2026-12-01"
+          "breach_date": "2026-12-01",
+          "match_year": true
         }
       ],
       "fields": [
