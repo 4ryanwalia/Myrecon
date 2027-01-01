@@ -18,17 +18,15 @@
     links.forEach(a => a.hash === `#${here}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
   const mark = key => tabs.forEach(t => t.dataset.k === key ? t.setAttribute('aria-current', 'location') : t.removeAttribute('aria-current'));
-  // A short part can end above the reading line, so the tab you press is marked at once.
-  nav.addEventListener('click', e => { const t = e.target.closest('a[data-k]'); if (t) setTimeout(() => mark(t.dataset.k), 400); });
   const line = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    const part = e.target.closest('.tf-part'), key = part && part.dataset.part;
+    const part = e.target.closest('.tf-part'), key = e.target.classList.contains('tf-offer') ? 'sources' : part && part.dataset.part;
     read(e.target._i);
     if (e.target.classList.contains('tf-slip')) mark(tabs.some(t => t.dataset.k === 'for-you') ? 'for-you' : 'check');
     else if (key) mark(key);
   }), { rootMargin: '-45% 0px -54% 0px' });
   let at = 0;
-  all('.tf-pile :is(.tf-s,.tf-div,.tf-cal,.tf-note,.tf-print,.tf-graph,.tf-string,.tf-slip)').forEach(n => {
+  all('.tf-pile :is(.tf-s,.tf-div,.tf-cal,.tf-note,.tf-print,.tf-graph,.tf-string,.tf-slip,.tf-offer)').forEach(n => {
     if (sheets.includes(n)) at = sheets.indexOf(n);
     n._i = at; line.observe(n);
   });
