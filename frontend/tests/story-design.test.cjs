@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { run, redraw } = require('../scripts/story-design');
+const { run, redraw, REDRAWN } = require('../scripts/story-design');
 const rollout = require('../scripts/story-design/rollout');
 const sensitive = require('../scripts/story-design/sensitive-cases');
 const { appView } = require('../scripts/story-design/verify');
@@ -16,7 +16,7 @@ const built = (dir, slug) => path.join(root, dir, `${slug}.html`);
 // The publish script tests a tree that still carries the MyRecon address; the reader checks the canonical link.
 const read = file => fs.readFileSync(file, 'utf8').replace(/(rel="canonical" href=")https:\/\/[^/"]+/, '$1https://www.myosintapp.com');
 const MYOSINT = process.env.SITE_VARIANT === 'myosint';
-const plain = html => !/\/story-(?:line|folder)\.css/.test(html);
+const plain = html => !REDRAWN.test(html);
 
 test('the rollout names pages that exist', () => {
   for (const [dir, slugs] of [['breaches', rollout.breaches], ['breaches/case-files', rollout.cases]]) {

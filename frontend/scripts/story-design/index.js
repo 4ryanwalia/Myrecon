@@ -21,6 +21,9 @@ const PIP = `.pip{display:block;overflow:visible}.pip-shady{display:none}:root[d
 @keyframes pip-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
 `;
 
+// The optimizer renames and merges the stylesheets, so the article's own class says that a page is done.
+const REDRAWN = /<article class="[^"]* (?:nl|tf)[ "]/;
+
 function redraw(html, { slug, caseFile }) {
   const kind = KINDS[caseFile ? 1 : 0], sensitive = caseFile && sensitiveCases.has(slug);
   const quiet = sensitive || html.includes('id="bxSensitive"');
@@ -48,7 +51,7 @@ function run(root, chosen = rollout) {
       const slug = file.replace(/\.html$/, '');
       if (slug === file || slug === 'index' || !(wanted === 'all' || wanted.has(slug))) continue;
       const full = path.join(folder, file), html = fs.readFileSync(full, 'utf8');
-      if (!html.includes('class="article breach-article') || /\/story-(?:line|folder)\.css/.test(html)) continue;
+      if (!html.includes('class="article breach-article') || REDRAWN.test(html)) continue;
       let result; try { result = redraw(html, { slug, caseFile }); } catch (error) { result = { problems: [error.stack || String(error)] }; }
       if (result.problems.length) { kept.push({ page: `/${dir}/${file}`, problems: result.problems }); continue; }
       fs.writeFileSync(full, result.page, 'utf8'); done.push(`/${dir}/${file}`);
@@ -60,4 +63,4 @@ function run(root, chosen = rollout) {
   return { done, kept };
 }
 
-module.exports = { run, redraw };
+module.exports = { run, redraw, REDRAWN };
