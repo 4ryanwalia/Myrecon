@@ -219,5 +219,10 @@ function publish(root) {
   for (const name of ['llms.txt','llm.txt']) write(name,discovery);
   console.log('[library] '+pages.length+' public articles, directories and research pages');
 }
-if (require.main === module && process.env.SITE_VARIANT?.trim().toLowerCase() === 'myosint') publish(path.resolve(__dirname,'../../../..'));
+if (require.main === module && process.env.SITE_VARIANT?.trim().toLowerCase() === 'myosint') {
+  const root = path.resolve(__dirname,'../../../..');
+  publish(root);
+  // Last page change of the MyOSINT build; the asset steps follow. Called here because every build chain runs this file.
+  require('../../../story-design').run(root);
+}
 module.exports = { publish, render, catalogMarkdown };
