@@ -13,7 +13,8 @@ const { appView } = require('../scripts/story-design/verify');
 
 const root = path.resolve(__dirname, '..');
 const built = (dir, slug) => path.join(root, dir, `${slug}.html`);
-const read = file => fs.readFileSync(file, 'utf8');
+// The publish script tests a tree that still carries the MyRecon address; the reader checks the canonical link.
+const read = file => fs.readFileSync(file, 'utf8').replace(/(rel="canonical" href=")https:\/\/[^/"]+/, '$1https://www.myosintapp.com');
 const MYOSINT = process.env.SITE_VARIANT === 'myosint';
 const plain = html => !/\/story-(?:line|folder)\.css/.test(html);
 
@@ -41,7 +42,7 @@ test('only the pages in the rollout change, and a second run changes nothing', (
   try {
     const pages = ['breaches/vail', 'breaches/hathway', 'breaches/case-files/att-2024', 'breaches/case-files/equifax-2017'].map(p => `${p}.html`).filter(p => plain(read(path.join(root, p))));
     fs.mkdirSync(path.join(tmp, 'breaches/case-files'), { recursive: true });
-    for (const page of pages) fs.copyFileSync(path.join(root, page), path.join(tmp, page));
+    for (const page of pages) fs.writeFileSync(path.join(tmp, page), read(path.join(root, page)));
     const chosen = { breaches: new Set(['vail']), cases: new Set(['att-2024']) };
     run(tmp, chosen);
     const once = pages.map(page => read(path.join(tmp, page)));
@@ -53,7 +54,6 @@ test('only the pages in the rollout change, and a second run changes nothing', (
 
 test('the Android app reads the whole long case file, and no labels of ours', () => {
   const file = built('breaches/case-files', 'att-2024'), html = read(file), url = 'https://www.myosintapp.com/breaches/case-files/att-2024.html';
-  if (!/rel="canonical" href="https:\/\/www\.myosintapp\.com/.test(html)) return; // the MyRecon build has other addresses
   const view = appView(plain(html) ? redraw(html, { slug: 'att-2024', caseFile: true }).page : html, url, true);
   assert.equal(view.failed, undefined);
   assert.equal(view.chapters.length, 6);

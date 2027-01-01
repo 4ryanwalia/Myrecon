@@ -18,6 +18,8 @@
     links.forEach(a => a.hash === `#${here}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
   const mark = key => tabs.forEach(t => t.dataset.k === key ? t.setAttribute('aria-current', 'location') : t.removeAttribute('aria-current'));
+  // A short part can end above the reading line, so the tab you press is marked at once.
+  nav.addEventListener('click', e => { const t = e.target.closest('a[data-k]'); if (t) setTimeout(() => mark(t.dataset.k), 400); });
   const line = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const part = e.target.closest('.tf-part'), key = part && part.dataset.part;
