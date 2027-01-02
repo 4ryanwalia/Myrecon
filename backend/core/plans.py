@@ -47,6 +47,14 @@ PASSES = {
     "pass_year": {"id": "pass_year", "label": "Pro 1-year pass", "days": 365,
                   "paypal": 2299, "razorpay": 229900},
 }
+
+
+def pass_amount(plan_id, provider, site):
+    if site == "myosintapp.com" and provider == "razorpay" and plan_id == "pass_week":
+        return 9900
+    return PASSES[plan_id][provider]
+
+
 # Historical settlement only. These are never public offers.
 LEGACY_PACKS = {
     "extended": {"id": "extended", "label": "Extended Scan Pack", "price_inr": 99,

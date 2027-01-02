@@ -37,6 +37,16 @@
     },
   };
 
+  // The one-time 30-day pass remains ₹399 even when monthly billing is ₹299.
+  if (document.body?.hasAttribute?.("data-ms-site") || /^(www\.)?myosintapp\.com$/.test(location.hostname)) {
+    labels.inr_monthly = "₹299/month";
+    COPY.in.week.pass = "₹99";
+    Object.assign(COPY.in.monthly, {
+      price: "₹299", summary: labels.inr_monthly, charge: "Pro continues at ₹299/mo."
+    });
+    Object.assign(COPY.in.yearly, { anchor: "₹3,588", discount: "36% OFF" });
+  }
+
   // One checkout per visitor. The country comes from /api/geo (Vercel's
   // x-vercel-ip-country); without it, India's time zone is the fallback.
   // The visitor's own switch wins and is remembered in this browser only.

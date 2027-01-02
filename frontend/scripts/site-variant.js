@@ -235,6 +235,10 @@ function main() {
     text = swapDomain(text, v);
     text = swapBrand(text, v);
     if (VARIANT === 'myosint') {
+      // Keep the Indian subscription and weekly pass copy in sync with checkout.
+      if (f === '/assets/js/app.js' || /^\/(pricing|terms|refunds|osint-tool-pricing)\.(html|md)$/.test(f)) {
+        text = text.replaceAll('₹149', '₹99').replace(/₹399(?=\/month| per month| monthly)/g, '₹299');
+      }
       if (ext === '.html') {
         text = workspacePage(applyMyosintIdentity(applyMyosintIcons(text), f), f);
         if (f === '/index.html') text = reportsPage(text);

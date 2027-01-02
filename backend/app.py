@@ -1161,7 +1161,7 @@ def _register_routes(app: Flask) -> None:
     @app.route("/api/plans")
     def api_plans():
         """Public: tiers, limits, and whether sign-in and payments are live."""
-        from core import plans, razorpay, store, subscriptions
+        from core import paypal, plans, razorpay, store, subscriptions
         return responses.ok({
             # Only ever true on a local development server; see config.py.
             "dev_test_account": config.DEV_TEST_ACCOUNT,
@@ -1177,7 +1177,7 @@ def _register_routes(app: Flask) -> None:
             "payments_enabled": False,  # Retired one-time scan packs.
             "subscriptions": subscriptions.offers(),
             "passes": [{"id": plan_id, "days": offer["days"], "provider": provider,
-                        "currency": currency, "amount": offer[provider],
+                        "currency": currency, "amount": plans.pass_amount(plan_id, provider, paypal.site_host()),
                         "enabled": subscriptions.enabled(provider)}
                        for provider, currency in (("paypal", "USD"), ("razorpay", "INR"))
                        for plan_id, offer in plans.PASSES.items()],
@@ -1326,12 +1326,12 @@ def _register_routes(app: Flask) -> None:
                 order = paypal.pass_checkout(user["sub"], plan_id)
                 record("created", reference=order["order_id"])
                 return responses.ok(order)
-            offer = plans.PASSES[plan_id]
-            order = razorpay.create_order(offer["razorpay"], "pass_" + uuid.uuid4().hex,
+            amount = plans.pass_amount(plan_id, provider, paypal.site_host())
+            order = razorpay.create_order(amount, "pass_" + uuid.uuid4().hex,
                                           {"uid": user["sub"], "plan": plan_id, "site": paypal.site_host()})
             record("created", reference=order["id"])
             return responses.ok({"order_id": order["id"], "key_id": config.RAZORPAY_KEY_ID,
-                                 "amount": offer["razorpay"], "currency": "INR"})
+                                 "amount": amount, "currency": "INR"})
         except ValueError as exc:
             record("rejected", error=exc)
             raise validation.ValidationError(str(exc)) from exc
@@ -1446,7 +1446,7 @@ def _register_routes(app: Flask) -> None:
         notes = order.get("notes") or {}
         uid, plan_id = notes.get("uid"), notes.get("plan")
         price = {**{key: plan["price_inr"] * 100 for key, plan in (plans.LEGACY_PACKS | plans.LEGACY_PLANS).items()},
-                 **{key: plan["razorpay"] for key, plan in plans.PASSES.items()}}
+                 **{key: plans.pass_amount(key, "razorpay", notes.get("site")) for key in plans.PASSES}}
         if order.get("status") != "paid" or plan_id not in price or not uid:
             return False
         if expect_uid is not None and uid != expect_uid:

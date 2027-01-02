@@ -494,7 +494,7 @@ const widths=[320,360,390,430,768,1024,1280,1440,1920];
     await q('#ms-deep-upgrade').click(); await checkReview('inr_monthly');
     await p.goto(base+'/');await p.goto(base+'/pricing#week-pass');
     await q('#passDialog[open]').waitFor();
-    assert.match(await q('#passTerms').innerText(),/₹149/);
+    assert.match(await q('#passTerms').innerText(),/₹99/);
     assert.equal(calls.length,beforeRegion);
     subscription={status:'created',provider:'razorpay',plan:'inr_monthly',id:'fixture',active:false};
     await p.goto(base+'/');await p.goto(base+'/pricing#trial');

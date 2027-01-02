@@ -98,6 +98,27 @@ def razorpay_order(plan_id, paid):
     return {"id": "order_PASS1", "status": "paid", "amount_paid": paid, "notes": {"uid": UID, "plan": plan_id}}
 
 
+def test_myosint_inr_offers_and_weekly_settlement(monkeypatch):
+    headers = {"Origin": "https://www.myosintapp.com"}
+    data = client().get("/api/plans", headers=headers).get_json()
+    assert [p["amount"] for p in data["subscriptions"]] == [399, 2299, 29900, 229900]
+    assert [p["amount"] for p in data["passes"]] == [199, 399, 2299, 9900, 39900, 229900]
+    made = {}
+    monkeypatch.setattr(razorpay, "create_order", lambda amount, receipt, notes: made.update(
+        amount=amount, notes=notes) or {"id": "order_PASS1"})
+    result = client().post("/api/billing/pass", headers=headers,
+                           json={"plan": "pass_week", "provider": "razorpay"}).get_json()
+    assert made["amount"] == result["amount"] == 9900
+    assert made["notes"]["site"] == "myosintapp.com"
+    order = {**razorpay_order("pass_week", 9900), "notes": made["notes"]}
+    monkeypatch.setattr(razorpay, "fetch_order", lambda order_id: order)
+    body = {"razorpay_order_id": "order_PASS1", "razorpay_payment_id": "pay_1",
+            "razorpay_signature": hmac.new(b"secret", b"order_PASS1|pay_1", hashlib.sha256).hexdigest()}
+    assert client().post("/api/billing/verify", json=body).get_json()["applied"]
+    assert plans.get_account(UID)["pass_until"] == NOW + 7 * DAY
+    assert plans.pass_amount("pass_week", "razorpay", "myrecon.xyz") == 14900
+
+
 def test_razorpay_pass_is_priced_by_the_server_and_applied_once(monkeypatch):
     made = {}
     monkeypatch.setattr(razorpay, "create_order", lambda amount, receipt, notes: made.update(

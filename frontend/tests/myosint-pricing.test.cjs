@@ -96,7 +96,7 @@ test('regional loading, yearly totals, eligibility changes and mock authorizatio
   assert.ok(await pro.isDisabled());
   releaseRegion();
   await get('[data-subscribe="razorpay"]:enabled').waitFor();
-  assert.equal(await get('#proPrice').innerText(), '₹399');
+  assert.equal(await get('#proPrice').innerText(), '₹299');
   assert.equal(await pro.count(), 1);
   await pro.click();
   assert.match(await get('#checkoutBenefits').innerText(), /Unlimited Standard and Extended scans/);

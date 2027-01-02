@@ -52,10 +52,18 @@ def amount_for(intent):
     return int(intent.get("amount") or LEGACY_AMOUNTS[intent["plan"]])
 
 
+def _offer(key):
+    """Resolve new checkout prices per request, without mutating the shared catalog."""
+    offer = CATALOG[key]
+    if key == "inr_monthly" and paypal.site_host() == "myosintapp.com":
+        return {**offer, "amount": 29900}
+    return offer
+
+
 def _plan_name(provider, key, trial):
     """Names a provider plan by price and trial length, so an ID stored for an
     older offer (environment, catalog or cache) is never used for a new one."""
-    name = key + "_" + str(CATALOG[key]["amount"])
+    name = key + "_" + str(_offer(key)["amount"])
     if provider == "razorpay":  # Razorpay trials are a delayed start, not a separate plan.
         return name
     return name + ("_trial_" + str(TRIAL_DAYS) + "d" if trial else "_paid")
@@ -83,7 +91,7 @@ def enabled(provider, key=None):
 
 
 def offers():
-    return [{"id": key, "amount": value["amount"], "currency": value["currency"],
+    return [{"id": key, "amount": _offer(key)["amount"], "currency": value["currency"],
              "interval": value["interval"], "extended_scans_unlimited": True,
              "trial_days": TRIAL_DAYS, "provider": provider_for(key),
              "enabled": enabled(provider_for(key), key)}
@@ -129,7 +137,7 @@ def _period_end(start, interval):
 
 def provision_plan(provider, key, trial):
     """Create immutable, server-priced provider plans, cached in persistent storage."""
-    offer = CATALOG[key]
+    offer = _offer(key)
     path = "web/subscription_plans/" + _namespace(provider) + "/v2_" + _plan_name(provider, key, trial)
     cached = store.store.get(path)
     if cached:
@@ -178,7 +186,7 @@ def _plan(provider, key, trial):
     if not plan_id:
         plan_id = provision_plan(provider, key, trial)
     # Validate configured plans against the advertised offer before asking for consent.
-    offer = CATALOG[key]
+    offer = _offer(key)
     if provider == "razorpay":
         plan = razorpay._call("GET", "/plans/" + plan_id)
         item = plan.get("item") or {}
@@ -333,7 +341,7 @@ def checkout(uid, key, email=""):
             intent = store.store.get(_path(provider, pending["id"]))
             # An unauthorized Razorpay checkout at an old price is closed below
             # and replaced. PayPal cannot close one, so it keeps its own terms.
-            if provider == "paypal" or refreshed["status"] != "created" or amount_for(intent) == CATALOG[key]["amount"]:
+            if provider == "paypal" or refreshed["status"] != "created" or amount_for(intent) == _offer(key)["amount"]:
                 return {**_handoff(pending["id"], provider, intent), "resumed": True}
     existing = store.store.get(_user(uid)) or {}
     pending = existing.get("subscription") or {}
@@ -382,7 +390,7 @@ def checkout(uid, key, email=""):
         if swap:
             cur["superseded_checkouts"] = {**(cur.get("superseded_checkouts") or {}), leaving: now}
         cur["subscription"] = {"binding": binding, "provider": provider, "plan": key,
-                               "amount": CATALOG[key]["amount"],
+                               "amount": _offer(key)["amount"],
                                "status": "creating", "created": now, "until": 0, "site": site,
                                "trial": not bool(cur.get("basic_trial_used"))}
         return cur
