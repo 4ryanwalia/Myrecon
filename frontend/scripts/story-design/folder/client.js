@@ -56,6 +56,44 @@
   /*YIELD*/
   yieldBar(v => { nav.classList.toggle('tf-aside', v); if (v) panel.open = false; });
 
+  /* quick summary drawer (inline in mobile cover, floating from sticky tabs or desktop cover) */
+  const tldr = $('#tf-tldr'), slot = $('.tf-tldr-slot'), sumBtns = all('[data-tldr]');
+  if (tldr && sumBtns.length) {
+    let lastTrigger = null;
+    const sync = expanded => sumBtns.forEach(b => b.setAttribute('aria-expanded', String(expanded)));
+    const closeTldr = restoreFocus => {
+      if (tldr.hidden) return;
+      tldr.hidden = true;
+      tldr.classList.remove('is-float');
+      if (slot && tldr.parentNode !== slot) slot.appendChild(tldr);
+      sync(false);
+      if (restoreFocus && lastTrigger) lastTrigger.focus();
+    };
+    sumBtns.forEach(btn => btn.addEventListener('click', () => {
+      const floating = btn.dataset.tldr === 'float' || wide.matches;
+      const alreadySame = !tldr.hidden && tldr.classList.contains('is-float') === floating;
+      if (alreadySame) { closeTldr(false); return; }
+      lastTrigger = btn;
+      if (floating) {
+        if (tldr.parentNode !== art) art.appendChild(tldr);
+        tldr.classList.add('is-float');
+        if (panel.open) panel.open = false;
+      } else {
+        if (slot && tldr.parentNode !== slot) slot.appendChild(tldr);
+        tldr.classList.remove('is-float');
+      }
+      tldr.hidden = false;
+      sync(true);
+      tldr.focus({ preventScroll: !floating });
+    }));
+    const xBtn = $('[data-tldr-close]', tldr);
+    if (xBtn) xBtn.addEventListener('click', () => closeTldr(true));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tldr.hidden) closeTldr(true); });
+    document.addEventListener('click', e => {
+      if (!tldr.hidden && tldr.classList.contains('is-float') && !tldr.contains(e.target) && !e.target.closest('[data-tldr]')) closeTldr(false);
+    });
+  }
+
   /* Pip looks at the line you are reading, and ducks when poked */
   if (art.classList.contains('tf-quiet')) return;
   const eyes = new IntersectionObserver(es => es.forEach(e => {

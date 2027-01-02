@@ -9,6 +9,7 @@
 const { all, kids, esc, text, words, count, num, detach, MONTHS, dayNumber, openArticle } = require('../dom');
 const { pipSvg } = require('../pip');
 const { svgIcon, bag, trains } = require('./art');
+const { extractSummary, renderSummaryPanel } = require('../summary');
 
 const WPM = 220;
 const H = node => (node ? node.outerHTML : '');
@@ -129,6 +130,8 @@ function transform(page, { slug, sensitive = false }) {
   const { article: art, close } = openArticle(page);
   const $ = selector => art.querySelector(selector), take = selector => detach($(selector));
   const quiet = sensitive || !!$('#bxSensitive'), tale = $('.bx-tale');
+  const summaryItems = extractSummary(art, { caseFile: false });
+  const summaryPanel = renderSummaryPanel(summaryItems, { prefix: 'nl', id: 'nl-tldr' });
 
   /* pull the loose pieces */
   const nav = take('.bx-story-nav'), label = Object.fromEntries((nav ? all(nav, 'a') : []).map(a => [a.getAttribute('href').slice(1), text(a)]));
@@ -327,9 +330,11 @@ function transform(page, { slug, sensitive = false }) {
   const special = openingH && !/^Behind the/.test(text(openingH));
   const leadHtml = H(lead) + (special ? H(openingH) : '') + (openingP && (!repeated || !lead) ? `<p class="lead">${openingP.innerHTML}</p>` : '');
   const keepId = openingH && openingH.id && !special ? ` id="${openingH.id}"` : '';
-  const hero = `<div class="nl-hero"><div class="nl-id"${keepId}>${H(crumb)}${H(head)}${leadHtml}</div><nav class="bx-story-nav nl-nav" aria-label="In this story">${routeMap(parts, you, ask, quiet)}</nav>${tickets}</div>`;
+  const sumBar = summaryPanel ? `<div class="nl-sum-bar"><button type="button" class="nl-sum-btn" data-tldr aria-expanded="false" aria-controls="nl-tldr">Summarize this breach</button></div><div class="nl-tldr-slot">${summaryPanel}</div>` : '';
+  const sumMini = summaryPanel ? `<button type="button" class="nl-sum-mini" data-tldr="float" aria-expanded="false" aria-controls="nl-tldr">Summary</button>` : '';
+  const hero = `<div class="nl-hero"><div class="nl-id"${keepId}>${H(crumb)}${H(head)}${leadHtml}</div><nav class="bx-story-nav nl-nav" aria-label="In this story">${routeMap(parts, you, ask, quiet)}</nav>${tickets}${sumBar}</div>`;
   const at = first || you;
-  const side = `<aside class="nl-side" aria-label="Your place in this story"><div class="nl-dock"><button type="button" class="nl-here" aria-expanded="false" aria-controls="nl-route"><i aria-hidden="true">1</i><span><b>${esc(at.short)}</b><small>${time(total)} left</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><a class="nl-next" href="#${at.id}"><small>Next stop</small><b>${esc(at.short)}</b></a></div><nav class="nl-route" id="nl-route" aria-label="All stops">${long ? `<div class="nl-mode" role="group" aria-label="Stops"><button type="button" data-set="all" aria-pressed="true">Every stop</button><button type="button" data-set="x" aria-pressed="false">${quiet ? 'Short version' : 'Express'}</button></div>` : ''}${route}</nav></aside>`;
+  const side = `<aside class="nl-side" aria-label="Your place in this story"><div class="nl-dock"><button type="button" class="nl-here" aria-expanded="false" aria-controls="nl-route"><i aria-hidden="true">1</i><span><b>${esc(at.short)}</b><small>${time(total)} left</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><a class="nl-next" href="#${at.id}"><small>Next stop</small><b>${esc(at.short)}</b></a>${sumMini}</div><nav class="nl-route" id="nl-route" aria-label="All stops">${long ? `<div class="nl-mode" role="group" aria-label="Stops"><button type="button" data-set="all" aria-pressed="true">Every stop</button><button type="button" data-set="x" aria-pressed="false">${quiet ? 'Short version' : 'Express'}</button></div>` : ''}${route}</nav></aside>`;
 
   const ride = `<div class="nl-ride">${out}${pipway}</div>${last}`;
   const shell = tale ? tale.cloneNode(false).outerHTML.replace(/<\/section>$/, '') : '<div class="nl-old">';

@@ -1,0 +1,36 @@
+{
+  "name": "BVD",
+  "title": "Public Business Data (Orbis)",
+  "domain": "bvdinfo.com",
+  "checked": "2027-01-02",
+  "sensitive": false,
+  "lead": "A 426 GB business-directory dump tied to Moody's Orbis database circulated on hacking forums in 2022, holding 484 million rows of company records.",
+  "summary": [
+    "A 426 GB file containing roughly 484 million lines drawn from Bureau van Dijk's Orbis business database was offered for sale in September 2021 and leaked free in January 2022.",
+    "Moody's compiles Orbis primarily from public company registers, filings and websites. No passwords were reported in the dump, and no breach of Moody's or BvD core systems was confirmed."
+  ],
+  "how": "The mechanism behind the leak has not been publicly established. Moody's later denied any confirmed compromise of its own or BvD's systems when responding to a separate 2024 forum claim.",
+  "motive": ["The archive was first listed for sale in September 2021 before free copies appeared in January 2022."],
+  "incident": { "date": "2021-09-01", "label": "Month database was offered for sale", "source": "kaduu" },
+  "public": { "date": "2022-02-04", "label": "Kaduu report on the free forum leak", "source": "kaduu" },
+  "status": { "confirmed": false, "text": "No confirmed breach of BvD or Moody's own systems", "source": "cyberexpress" },
+  "count": null,
+  "exposed": [
+    { "data": "Email addresses", "source": "kaduu" },
+    { "data": "Job titles", "source": "moodys" },
+    { "data": "Names", "source": "moodys" },
+    { "data": "Phone numbers", "source": "kaduu" },
+    { "data": "Physical addresses", "note": "Mostly corporate and registered office addresses", "source": "moodys" }
+  ],
+  "disputed": [
+    { "text": "Kaduu described Bureau van Dijk as hacked in February 2022, whereas later public reporting points to a customer-held copy rather than a breach of BvD core servers.", "source": "kaduu" },
+    { "text": "A separate 2024 forum post by USDoD claimed a 9-million-entry BvD database; Moody's told The Cyber Express there was no evidence its or BvD's systems were breached.", "source": "cyberexpress" },
+    { "text": "SOCRadar documented the 2024 post as part of USDoD's BreachForums retirement thread, separate from the 2021 Orbis copy.", "source": "socradar" }
+  ],
+  "sources": {
+    "kaduu": { "publisher": "Kaduu", "title": "US strategic company Bureau van Dijk hacked", "url": "https://news.kaduu.io/blog/2022/02/04/us-strategic-company-bureau-van-dijk-hacked/" },
+    "moodys": { "publisher": "Moody's", "title": "Orbis privacy notice", "url": "https://www.moodys.com/web/en/us/legal/orbis-privacy-notice.html" },
+    "cyberexpress": { "publisher": "The Cyber Express", "title": "Alleged cyberattack on Bureau van Dijk", "url": "https://thecyberexpress.com/usdod-attack-on-bureau-van-dijk/" },
+    "socradar": { "publisher": "SOCRadar", "title": "Unmasking USDoD", "url": "https://socradar.io/blog/unmasking-usdod-the-enigma-of-the-cyber-realm/" }
+  }
+}

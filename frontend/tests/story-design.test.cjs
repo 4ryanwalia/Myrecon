@@ -71,8 +71,33 @@ test('sensitive pages get no Pip, no email form and no invitation to check', () 
   assert.match(article, /There is no email check on this page/);
 });
 
+test('redrawn pages include the Summarize button and populated quick summary panel', () => {
+  const targets = [
+    ['breaches/vail.html', false, 'nl-tldr'],
+    ['breaches/hathway.html', false, 'nl-tldr'],
+    ['breaches/case-files/att-2024.html', true, 'tf-tldr'],
+    ['breaches/case-files/equifax-2017.html', true, 'tf-tldr'],
+    ['breaches/case-files/medibank-2022.html', true, 'tf-tldr'],
+  ];
+  for (const [rel, caseFile, id] of targets) {
+    const html = read(path.join(root, rel));
+    const page = plain(html) ? redraw(html, { slug: path.basename(rel, '.html'), caseFile }).page : html;
+    assert.ok(page.includes(`data-tldr`) && page.includes(`id="${id}"`), `${rel} missing summarize button or panel`);
+    const panel = page.slice(page.indexOf(`id="${id}"`), page.indexOf('</aside>', page.indexOf(`id="${id}"`)));
+    const rows = (panel.match(/<dt>/g) || []).length;
+    assert.ok(rows >= 4, `${rel} summary panel only had ${rows} rows`);
+  }
+});
+
 test('the MyOSINT build has the new pages with fingerprinted files', { skip: !MYOSINT }, () => {
   for (const [dir, slugs, marker] of [['breaches', rollout.breaches, 'class="nl-hero"'], ['breaches/case-files', rollout.cases, 'class="tf-book"']]) {
-    if (slugs !== 'all') for (const slug of slugs) assert.ok(read(built(dir, slug)).includes(marker), `${slug} kept its old design`);
+    const names = slugs === 'all'
+      ? fs.readdirSync(path.join(root, dir)).filter(name => name.endsWith('.html') && name !== 'index.html').map(name => name.slice(0, -5))
+      : [...slugs];
+    for (const slug of names) {
+      const html = read(built(dir, slug));
+      if (!html.includes('class="article breach-article')) continue;
+      assert.ok(html.includes(marker), `${dir}/${slug} kept its old design`);
+    }
   }
 });

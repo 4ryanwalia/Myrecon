@@ -8,6 +8,7 @@
 const { all, kids, esc, text, words, count, num, detach, empty, MONTHS, dayNumber, openArticle } = require('../dom');
 const { pipSvg } = require('../pip');
 const { draw } = require('./art');
+const { extractSummary, renderSummaryPanel } = require('../summary');
 
 const WPM = 220;
 const mins = w => Math.max(1, Math.round(w / WPM));
@@ -67,6 +68,8 @@ function transform(page, { sensitive = false }) {
   const quiet = sensitive || !!$('#bxSensitive');
   const pip = (place, face) => (quiet ? null : deco('div', `tf-pip ${place}`, pipSvg({ face, id: `pip-${place}` })));
   const tale = $('.bx-tale');
+  const summaryItems = extractSummary(art, { caseFile: true });
+  const summaryPanel = renderSummaryPanel(summaryItems, { prefix: 'tf', id: 'tf-tldr' });
 
   /* pick the pieces up */
   const crumb = take('nav.bx-crumb'), head = take('.bx-head'), feature = take('.story-feature'), lead = take('p.lead'), nav = take('.bx-story-nav');
@@ -97,6 +100,7 @@ function transform(page, { sensitive = false }) {
     if (!lead && opening) { opening.className = 'lead'; add(face, opening); }
   }
   add(face, lead);
+  if (summaryPanel) add(face, el('div', 'tf-sum-wrap', `<div class="tf-sum-bar"><button type="button" class="tf-sum-btn" data-tldr aria-expanded="false" aria-controls="tf-tldr">Summarize this case</button></div><div class="tf-tldr-slot">${summaryPanel}</div>`));
 
   const known = all(art, '.bx-tl-list b').map(text).filter(d => dayNumber(d) !== null).map(d => { const [day, m, y] = d.split(' '); return { d: +day, m, y }; });
 
@@ -278,6 +282,9 @@ function transform(page, { sensitive = false }) {
   if (sources) tabFor(go('#story-sources', 'The proof'), 'Proof', 'sources');
   const sheets = all(pileBox, '.tf-s').filter(s => !s.classList.contains('tf-faq') && !s.classList.contains('tf-src')); let left = 0;
   for (let i = sheets.length - 1; i >= 0; i--) { left += words(sheets[i]); sheets[i].setAttribute('data-l', mins(left)); }
+  if (summaryPanel) add(nav, el('button', 'tf-sum-mini', 'Summary'));
+  const miniBtn = nav.querySelector('.tf-sum-mini');
+  if (miniBtn) { miniBtn.setAttribute('type', 'button'); miniBtn.setAttribute('data-tldr', 'float'); miniBtn.setAttribute('aria-expanded', 'false'); miniBtn.setAttribute('aria-controls', 'tf-tldr'); }
   add(nav, el('details', 'tf-idx', `<summary><span class="tf-sr">All sheets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></summary><div class="tf-panel"><p>Everything in this file</p><ol>${toc.map(([id, title, tag]) => `<li${tag === 'H2' ? ' class="p"' : ''}><a href="#${id}">${esc(title)}</a></li>`).join('')}</ol></div>`));
   nav.insertBefore(el('p', 'tf-at', `<span class="tf-stack l"><i></i></span><span class="tf-now">${sheets.length} sheets · about ${mins(storyWords)} min</span><span class="tf-stack r"><i></i></span>`), nav.firstChild);
 

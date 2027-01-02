@@ -61,4 +61,42 @@
 
   /*YIELD*/
   yieldBar(v => { busy = v; paint(); });
+
+  /* quick summary drawer (inline in hero or floating from sticky bar) */
+  const tldr = $('#nl-tldr'), slot = $('.nl-tldr-slot'), sumBtns = all('[data-tldr]');
+  if (tldr && sumBtns.length) {
+    let lastTrigger = null;
+    const sync = expanded => sumBtns.forEach(b => b.setAttribute('aria-expanded', String(expanded)));
+    const closeTldr = restoreFocus => {
+      if (tldr.hidden) return;
+      tldr.hidden = true;
+      tldr.classList.remove('is-float');
+      if (slot && tldr.parentNode !== slot) slot.appendChild(tldr);
+      sync(false);
+      if (restoreFocus && lastTrigger) lastTrigger.focus();
+    };
+    sumBtns.forEach(btn => btn.addEventListener('click', () => {
+      const floating = btn.dataset.tldr === 'float';
+      const alreadySame = !tldr.hidden && tldr.classList.contains('is-float') === floating;
+      if (alreadySame) { closeTldr(false); return; }
+      lastTrigger = btn;
+      if (floating) {
+        if (tldr.parentNode !== art) art.appendChild(tldr);
+        tldr.classList.add('is-float');
+        if (isOpen()) open(false);
+      } else {
+        if (slot && tldr.parentNode !== slot) slot.appendChild(tldr);
+        tldr.classList.remove('is-float');
+      }
+      tldr.hidden = false;
+      sync(true);
+      tldr.focus({ preventScroll: !floating });
+    }));
+    const xBtn = $('[data-tldr-close]', tldr);
+    if (xBtn) xBtn.addEventListener('click', () => closeTldr(true));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tldr.hidden) closeTldr(true); });
+    document.addEventListener('click', e => {
+      if (!tldr.hidden && tldr.classList.contains('is-float') && !tldr.contains(e.target) && !e.target.closest('[data-tldr]')) closeTldr(false);
+    });
+  }
 })();
