@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
@@ -12,8 +12,8 @@
     "licence": "https://creativecommons.org/licenses/by/4.0/",
     "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. Records whose source is MyRecon carry their own attribution block instead. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
   },
-  "count": 83,
-  "total_accounts": 6608722141,
+  "count": 84,
+  "total_accounts": 6601868469,
   "breaches": [
     {
       "name": "LeakedCx",
@@ -92,50 +92,85 @@
     {
       "name": "MR",
       "title": "Mouvement Réformateur",
-      "source": "Have I Been Pwned",
+      "source": "MyRecon",
       "slug": "mr",
       "url": "https://www.myrecon.xyz/breaches/mr.html",
       "domain": "mr.be",
       "breach_date": "2026-12-25",
-      "added_date": "2026-12-28T12:28:49Z",
-      "accounts": 57678,
+      "added_date": "2026-12-25T00:00:00Z",
+      "accounts": 100000,
       "data_classes": [
-        "Bank account numbers",
-        "Dates of birth",
-        "Email addresses",
         "Names",
-        "Phone numbers",
         "Physical addresses",
+        "Email addresses",
+        "Phone numbers",
+        "Bank account numbers",
         "Political views"
       ],
       "verified": true,
       "sensitive": true,
       "stealer_log": false,
-      "logo": "https://logos.haveibeenpwned.com/MR.png",
-      "severity": 57,
+      "count_unit": "people",
+      "count_approximate": true,
+      "counted_by": "La Libre, from the published files",
+      "attribution": {
+        "required": true,
+        "source": "MyRecon",
+        "source_url": "https://www.myrecon.xyz/breaches/",
+        "distributor": "MyRecon",
+        "distributor_url": "https://www.myrecon.xyz",
+        "licence": "https://creativecommons.org/licenses/by/4.0/",
+        "notice": "This record was compiled by MyRecon from the sources it lists. If you publish it you must credit MyRecon with a link to https://www.myrecon.xyz/breaches/. The number affected was counted by La Libre, from the published files."
+      },
+      "sources": [
+        {
+          "publisher": "RTBF",
+          "title": "Hackers publish data of MR members, former members and customers",
+          "url": "https://www.rtbf.be/article/le-mr-victime-d-un-piratage-des-hackers-affirment-avoir-publie-les-donnees-d-adherents-d-elus-et-de-clients-11834722"
+        },
+        {
+          "publisher": "La Libre",
+          "title": "MR hit by a major cyberattack on Christmas Day",
+          "url": "https://www.lalibre.be/belgique/politique-belge/2026/12/25/le-mr-victime-dune-cyberattaque-des-donnees-personnelles-dadherents-et-delus-liberaux-divulguees-EBTYA4QMTBC65PWBGJGGGO5B2M/"
+        },
+        {
+          "publisher": "Mouvement Réformateur",
+          "title": "Data protection notice",
+          "url": "https://www.mr.be/politique-de-protection-des-donnees"
+        }
+      ],
+      "checked": "2026-12-30",
+      "logo": null,
+      "severity": 59,
       "band": "Serious",
       "data_provider": null,
-      "summary": "On Christmas Day 2026, Belgian political party Mouvement Réformateur (MR) suffered a data breach. A group calling itself GoonSec subsequently set up a dedicated website to widely disseminate the data. The breach impacted over 100k current and former party members, elected officials, supporters, event attendees and online shop customers and exposed 58k unique email addresses along with names…",
+      "summary": "On 25 December 2026, members and contacts of the Belgian liberal party received an email from attackers saying their data was online. Belgian newsrooms found names, addresses, phone numbers, email addresses and some bank account numbers. The party announced a criminal complaint.",
       "story": {
         "background": [
-          "On Christmas Day 2026, Belgian political party Mouvement Réformateur (MR) suffered a data breach . A group calling itself GoonSec subsequently set up a dedicated website to widely disseminate the data.",
-          "The breach impacted over 100k current and former party members, elected officials, supporters, event attendees and online shop customers and exposed 58k unique email addresses along with names, phone numbers, physical addresses and dates of birth. Bank account numbers were also exposed for some members and elected officials.",
-          "MR president Georges-Louis Bouchez confirmed the attack, stating that \"the protection of our members' data is obviously a priority for the Mouvement Réformateur\" ."
+          "On 25 December 2026, members and contacts of the Belgian liberal party received an email from attackers saying their data was online.",
+          "Belgian newsrooms found names, addresses, phone numbers, email addresses and some bank account numbers. The party announced a criminal complaint."
         ],
         "how": [
-          "The published account does not explain the exact way the data was obtained."
+          "The party has confirmed an attack on its website and email. How the attackers got in has not been published."
         ],
-        "motive": [],
+        "motive": [
+          "The attackers' message attacks the party and its supporters. Their identity is unknown."
+        ],
         "outcome": [
-          "Have I Been Pwned lists 57,678 email addresses in this breach record. An address total measures the source record's coverage.",
-          "The reported exposed data includes Bank account numbers, Dates of birth, Email addresses, Names, Phone numbers, Physical addresses, Political views."
+          "The reported number is about 100,000 people, counted by La Libre, from the published files.",
+          "Cyberattack confirmed by the party on 25 December 2026.",
+          "The reported exposed data includes Names, Physical addresses, Email addresses, Phone numbers, Bank account numbers, Political views."
         ],
-        "editorial": []
+        "editorial": [
+          "The part of this that stays with us is the person who is not an activist at all: someone who joined years ago, drifted away, or turned up once to a reception. They did nothing public, and a stranger chose to make it public for them. Organisations that hold lists of beliefs owe those people more than a good lock.",
+          "They owe them a habit of deleting what they no longer need, because every old record kept for a possible comeback is also kept for a possible thief."
+        ]
       },
       "check_targets": [
         {
           "name": "MR",
-          "breach_date": "2026-12-25"
+          "breach_date": "2026-12-25",
+          "match_year": true
         }
       ],
       "fields": [
@@ -150,10 +185,6 @@
         {
           "name": "Phone numbers",
           "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
-        },
-        {
-          "name": "Dates of birth",
-          "why": "One of the three things call centres ask to verify identity, and it never changes."
         },
         {
           "name": "Names",
@@ -179,51 +210,99 @@
     {
       "name": "CCIJP",
       "title": "CCIJP",
-      "source": "Have I Been Pwned",
+      "source": "MyRecon",
       "slug": "ccijp",
       "url": "https://www.myrecon.xyz/breaches/ccijp.html",
       "domain": "ccijp.fr",
       "breach_date": "2026-12-21",
-      "added_date": "2026-12-24T16:26:38Z",
-      "accounts": 84944,
+      "added_date": "2026-12-21T00:00:00Z",
+      "accounts": 156839,
       "data_classes": [
-        "Dates of birth",
-        "Email addresses",
-        "Genders",
         "Names",
-        "Nationalities",
+        "Physical addresses",
+        "Email addresses",
         "Phone numbers",
         "Photos",
-        "Physical addresses",
-        "Places of birth"
+        "Pseudonyms",
+        "Press card numbers",
+        "Dates and places of birth",
+        "Residence permit validity dates",
+        "Nationalities"
       ],
       "verified": true,
       "sensitive": false,
       "stealer_log": false,
-      "logo": "https://logos.haveibeenpwned.com/CCIJP.png",
+      "count_unit": "accounts",
+      "count_approximate": false,
+      "counted_by": "the commission, as reported by France 3",
+      "attribution": {
+        "required": true,
+        "source": "MyRecon",
+        "source_url": "https://www.myrecon.xyz/breaches/",
+        "distributor": "MyRecon",
+        "distributor_url": "https://www.myrecon.xyz",
+        "licence": "https://creativecommons.org/licenses/by/4.0/",
+        "notice": "This record was compiled by MyRecon from the sources it lists. If you publish it you must credit MyRecon with a link to https://www.myrecon.xyz/breaches/. The number affected was counted by the commission, as reported by France 3."
+      },
+      "sources": [
+        {
+          "publisher": "franceinfo",
+          "title": "Paris prosecutor opens an inquiry after the press card commission attack",
+          "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/la-section-cybercriminalite-du-parquet-de-paris-ouvre-une-enquete-apres-la-cyberattaque-contre-la-commission-de-la-carte-de-presse_8338799.html"
+        },
+        {
+          "publisher": "franceinfo",
+          "title": "Suspect to be tried in February 2027",
+          "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-suspect-de-la-cyberattaque-de-la-commission-de-la-carte-de-presse-sera-juge-en-fevrier-2027_8342738.html"
+        },
+        {
+          "publisher": "France 3 Centre-Val de Loire",
+          "title": "Young suspect arrested in Tours",
+          "url": "https://france3-regions.franceinfo.fr/centre-val-de-loire/indre-loire/tours/un-jeune-suspect-interpelle-a-tours-dans-la-cyberattaque-de-la-commission-de-la-carte-de-presse-3470996.html"
+        },
+        {
+          "publisher": "Reporters Without Borders",
+          "title": "RSF takes legal action over theft of journalists' personal data",
+          "url": "https://rsf.org/en/france-rsf-takes-legal-action-over-theft-journalists-personal-data-and-doxxing-following-suspected"
+        },
+        {
+          "publisher": "FrenchBreaches",
+          "title": "Press card data leak analysis",
+          "url": "https://frenchbreaches.com/en/alertes/ccijp-hack-press-card-data-leak-journalists-mxx3vbw8s4n1ardpstg"
+        }
+      ],
+      "checked": "2026-12-30",
+      "logo": null,
       "severity": 51,
       "band": "Serious",
       "data_provider": null,
-      "summary": "In December 2026, data from the Commission de la carte d'identité des journalistes professionnels (CCIJP) was published to a hacking forum. Responsible for issuing press cards to professional journalists in France, the CCIJP confirmed that a compromised account had been used to access other users' data. The breach exposed over 156k records of current, former and retired journalists, including 85k…",
+      "summary": "On 21 December 2026 a file taken from the commission that issues France's press cards was offered on a criminal forum. The commission confirmed the theft of data for 156,839 accounts, including current, former and retired journalists. Banking data is not affected.",
       "story": {
         "background": [
-          "In December 2026, data from the Commission de la carte d'identité des journalistes professionnels (CCIJP) was published to a hacking forum . Responsible for issuing press cards to professional journalists in France, the CCIJP confirmed that a compromised account had been used to access other users' data .",
-          "The breach exposed over 156k records of current, former and retired journalists, including 85k unique email addresses along with names, genders, dates and places of birth, nationalities, physical addresses, phone numbers, press card numbers and photos."
+          "On 21 December 2026 a file taken from the commission that issues France's press cards was offered on a criminal forum.",
+          "The commission confirmed the theft of data for 156,839 accounts, including current, former and retired journalists. Banking data is not affected."
         ],
         "how": [
-          "Responsible for issuing press cards to professional journalists in France, the CCIJP confirmed that a compromised account had been used to access other users' data ."
+          "The commission says a compromised profile and a security flaw gave access to information belonging to other accounts."
         ],
-        "motive": [],
+        "motive": [
+          "Not established. The account that posted the file spoke of opportunity and hostility to journalists."
+        ],
         "outcome": [
-          "Have I Been Pwned lists 84,944 email addresses in this breach record. An address total measures the source record's coverage.",
-          "The reported exposed data includes Dates of birth, Email addresses, Genders, Names, Nationalities, Phone numbers, Photos, Physical addresses, Places of birth."
+          "The reported number is 156,839 accounts, counted by the commission, as reported by France 3.",
+          "Confirmed by the commission on 22 December 2026.",
+          "The reported exposed data includes Names, Physical addresses, Email addresses, Phone numbers, Photos, Pseudonyms, Press card numbers, Dates and places of birth, Residence permit validity dates, Nationalities."
         ],
-        "editorial": []
+        "editorial": [
+          "Registers like this one are built to protect a profession: to say who is a journalist and to keep a record of it for decades. That same patience is what made the file so large. We think the lesson reaches well past France and past journalism.",
+          "Any body that certifies people, whether it licenses drivers, nurses or guides, holds addresses it collected for one dull purpose. It should ask which of them still need to be one login away."
+        ]
       },
       "check_targets": [
         {
           "name": "CCIJP",
-          "breach_date": "2026-12-21"
+          "breach_date": "2026-12-21",
+          "match_year": true
         }
       ],
       "fields": [
@@ -236,10 +315,6 @@
           "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
         },
         {
-          "name": "Dates of birth",
-          "why": "One of the three things call centres ask to verify identity, and it never changes."
-        },
-        {
           "name": "Names",
           "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
         },
@@ -248,20 +323,28 @@
           "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
         },
         {
-          "name": "Nationalities",
-          "why": "Adds detail to a profile that can be assembled from several breaches at once."
-        },
-        {
           "name": "Photos",
           "why": "Adds detail to a profile that can be assembled from several breaches at once."
         },
         {
-          "name": "Places of birth",
+          "name": "Pseudonyms",
           "why": "Adds detail to a profile that can be assembled from several breaches at once."
         },
         {
-          "name": "Genders",
-          "why": "Small on its own; useful to anyone assembling a fuller profile."
+          "name": "Press card numbers",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Dates and places of birth",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Residence permit validity dates",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        },
+        {
+          "name": "Nationalities",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
         }
       ],
       "actions": [
@@ -5391,7 +5474,7 @@
           "url": "https://thecyberexpress.com/alleged-hathway-data-leak/"
         }
       ],
-      "checked": "2026-12-26",
+      "checked": "2027-01-02",
       "logo": null,
       "severity": 63,
       "band": "Severe",
@@ -6210,7 +6293,7 @@
           "url": "https://doit.umbc.edu/post/126892/"
         }
       ],
-      "checked": "2026-12-26",
+      "checked": "2027-01-02",
       "logo": null,
       "severity": 51,
       "band": "Serious",
@@ -6234,12 +6317,7 @@
         ],
         "editorial": [
           "The label \"unverified\" did its job here. The company would neither confirm nor deny the breach, so HIBP said openly that it was not sure, and dropped the label only when people in the file recognised their own details. That is a better standard than believing a hacker, or believing a company's silence.",
-          "The people with the least say were the ones who answered the surveys. They rarely choose the survey company, and often never learn its name. Anyone who promises anonymous answers should think about what the software records next to them.",
-          "QuestionPro hack details, phishing defence, and reporting identity theft People searching for the QuestionPro hack often run into conflicting reports because QuestionPro confirmed an extortion attempt in August 2022 without publishing a technical incident report. Have I Been Pwned loaded the 22.2 million email record in August 2022 as unverified and later upgraded it to verified after affected individuals confirmed their own survey submissions.",
-          "Universities including Queen's University and UMBC subsequently notified campus users who appeared in the dataset. The HIBP record for QuestionPro lists email addresses, IP addresses, browser user agent details, and survey results; it does not list account passwords, payment card numbers, or government identifiers.",
-          "Even so, exposed survey responses paired with an email address give attackers credible context for targeted phishing, fake survey-reward gift cards, and workplace or university pretexting. Verify unexpected follow-ups independently: Ignore emails promising gift cards, honorariums, or account verification tied to a survey you completed. Contact the university, employer, or research team through its official directory instead.",
-          "Check whether your email appears in password or PII breaches too: Attackers routinely combine a survey leak with older credential dumps. Run a free check with MyRecon reverse email lookup to see what other exposures share your address.",
-          "Report identity theft if personal details were misused: If you entered sensitive personal information inside a free-text survey field and later spot fraudulent accounts or credit inquiries, place credit freezes with Equifax, Experian, and TransUnion, file a report with FTC IdentityTheft.gov (US), Action Fraud (UK), or your national cybercrime authority, and follow our identity theft and fraudulent credit card checklist ."
+          "The people with the least say were the ones who answered the surveys. They rarely choose the survey company, and often never learn its name. Anyone who promises anonymous answers should think about what the software records next to them."
         ]
       },
       "check_targets": [
@@ -6446,42 +6524,79 @@
     },
     {
       "name": "BVD",
-      "title": "Public Business Data",
-      "source": "Have I Been Pwned",
+      "title": "Public Business Data (Orbis)",
+      "source": "MyRecon",
       "slug": "bvd",
       "url": "https://www.myrecon.xyz/breaches/bvd.html",
       "domain": "bvdinfo.com",
-      "breach_date": "2021-08-19",
-      "added_date": "2023-10-09T07:05:10Z",
-      "accounts": 27917714,
+      "breach_date": "2021-09-01",
+      "added_date": "2022-02-04T00:00:00Z",
+      "accounts": 0,
       "data_classes": [
-        "Dates of birth",
         "Email addresses",
         "Job titles",
         "Names",
         "Phone numbers",
         "Physical addresses"
       ],
-      "verified": true,
+      "verified": false,
       "sensitive": false,
       "stealer_log": false,
+      "count_unit": "not_known",
+      "count_approximate": false,
+      "counted_by": null,
+      "attribution": {
+        "required": true,
+        "source": "MyRecon",
+        "source_url": "https://www.myrecon.xyz/breaches/",
+        "distributor": "MyRecon",
+        "distributor_url": "https://www.myrecon.xyz",
+        "licence": "https://creativecommons.org/licenses/by/4.0/",
+        "notice": "This record was compiled by MyRecon from the sources it lists. If you publish it you must credit MyRecon with a link to https://www.myrecon.xyz/breaches/."
+      },
+      "sources": [
+        {
+          "publisher": "Kaduu",
+          "title": "US strategic company Bureau van Dijk hacked",
+          "url": "https://news.kaduu.io/blog/2022/02/04/us-strategic-company-bureau-van-dijk-hacked/"
+        },
+        {
+          "publisher": "Moody's",
+          "title": "Orbis privacy notice",
+          "url": "https://www.moodys.com/web/en/us/legal/orbis-privacy-notice.html"
+        },
+        {
+          "publisher": "The Cyber Express",
+          "title": "Alleged cyberattack on Bureau van Dijk",
+          "url": "https://thecyberexpress.com/usdod-attack-on-bureau-van-dijk/"
+        },
+        {
+          "publisher": "SOCRadar",
+          "title": "Unmasking USDoD",
+          "url": "https://socradar.io/blog/unmasking-usdod-the-enigma-of-the-cyber-realm/"
+        }
+      ],
+      "checked": "2027-01-02",
       "logo": null,
-      "severity": 74,
-      "band": "Severe",
+      "severity": 35,
+      "band": "Moderate",
       "data_provider": null,
-      "summary": "In approximately August 2021, hundreds of gigabytes of business data collated from public sources was obtained and later published to a popular hacking forum. Sourced from a customer of Bureau van Dijk's (BvD) \"Orbis\" product, the corpus of data released contained hundreds of millions of lines about corporations and individuals, including personal information such as names and dates of birth. The…",
+      "summary": "A 426 GB file containing roughly 484 million lines drawn from Bureau van Dijk's Orbis business database was offered for sale in September 2021 and leaked free in January 2022. Moody's compiles Orbis primarily from public company registers, filings and websites. No passwords were reported in the dump, and no breach of Moody's or BvD core systems was confirmed.",
       "story": {
         "background": [
-          "In approximately August 2021, hundreds of gigabytes of business data collated from public sources was obtained and later published to a popular hacking forum . Sourced from a customer of Bureau van Dijk's (BvD) \"Orbis\" product, the corpus of data released contained hundreds of millions of lines about corporations and individuals, including personal information such as names and dates of birth.",
-          "The data also included 28M unique email addresses along with physical addresses (presumedly corporate locations), phone numbers and job titles. There was no unauthorised access to BvD's systems, nor did the incident expose any of their or parent company's Moody's clients."
+          "A 426 GB file containing roughly 484 million lines drawn from Bureau van Dijk's Orbis business database was offered for sale in September 2021 and leaked free in January 2022.",
+          "Moody's compiles Orbis primarily from public company registers, filings and websites. No passwords were reported in the dump, and no breach of Moody's or BvD core systems was confirmed."
         ],
         "how": [
-          "There was no unauthorised access to BvD's systems, nor did the incident expose any of their or parent company's Moody's clients."
+          "The mechanism behind the leak has not been publicly established. Moody's later denied any confirmed compromise of its own or BvD's systems when responding to a separate 2024 forum claim."
         ],
-        "motive": [],
+        "motive": [
+          "The archive was first listed for sale in September 2021 before free copies appeared in January 2022."
+        ],
         "outcome": [
-          "Have I Been Pwned lists 27,917,714 email addresses in this breach record. An address total measures the source record's coverage.",
-          "The reported exposed data includes Dates of birth, Email addresses, Job titles, Names, Phone numbers, Physical addresses."
+          "The number of people affected is not known.",
+          "No confirmed breach of BvD or Moody's own systems.",
+          "The reported exposed data includes Email addresses, Job titles, Names, Phone numbers, Physical addresses."
         ],
         "editorial": [
           "We would not panic about this one, but we would not ignore it either. \"It was public anyway\" is only half an answer. Looking up one director in a company register takes effort. Holding millions of them in one file takes none, and that is what makes a scam cheap to run. It also shows a limit of buying and selling data.",
@@ -6491,7 +6606,8 @@
       "check_targets": [
         {
           "name": "BVD",
-          "breach_date": "2021-08-19"
+          "breach_date": "2021-09-01",
+          "match_year": true
         }
       ],
       "fields": [
@@ -6502,10 +6618,6 @@
         {
           "name": "Phone numbers",
           "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
-        },
-        {
-          "name": "Dates of birth",
-          "why": "One of the three things call centres ask to verify identity, and it never changes."
         },
         {
           "name": "Names",
@@ -6525,7 +6637,7 @@
         "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
         "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
       ],
-      "scale_line": "The address count is roughly the size of the population of Australia."
+      "scale_line": null
     },
     {
       "name": "LinkedInScrape",
@@ -6707,6 +6819,80 @@
       "scale_line": "The address count is about 83% of the population of Australia."
     },
     {
+      "name": "ParkMobile",
+      "title": "ParkMobile",
+      "source": "Have I Been Pwned",
+      "slug": "parkmobile",
+      "url": "https://www.myrecon.xyz/breaches/parkmobile.html",
+      "domain": "parkmobile.io",
+      "breach_date": "2021-03-21",
+      "added_date": "2021-04-30T03:07:24Z",
+      "accounts": 20949825,
+      "data_classes": [
+        "Email addresses",
+        "Licence plates",
+        "Names",
+        "Passwords",
+        "Phone numbers"
+      ],
+      "verified": true,
+      "sensitive": false,
+      "stealer_log": false,
+      "logo": "https://logos.haveibeenpwned.com/ParkMobile.png",
+      "severity": 75,
+      "band": "Severe",
+      "data_provider": null,
+      "summary": "In March 2021, the mobile parking app service ParkMobile suffered a data breach which exposed 21 million customers' personal data. The impacted data included email addresses, names, phone numbers, vehicle licence plates and passwords stored as bcrypt hashes. The following month, the data appeared on a public hacking forum where it was extensively redistributed.",
+      "story": {
+        "background": [
+          "In March 2021, the mobile parking app service ParkMobile suffered a data breach which exposed 21 million customers' personal data . The impacted data included email addresses, names, phone numbers, vehicle licence plates and passwords stored as bcrypt hashes. The following month, the data appeared on a public hacking forum where it was extensively redistributed."
+        ],
+        "how": [
+          "The published account does not explain the exact way the data was obtained."
+        ],
+        "motive": [],
+        "outcome": [
+          "Have I Been Pwned lists 20,949,825 email addresses in this breach record. An address total measures the source record's coverage.",
+          "The reported exposed data includes Email addresses, Licence plates, Names, Passwords, Phone numbers."
+        ],
+        "editorial": []
+      },
+      "check_targets": [
+        {
+          "name": "ParkMobile",
+          "breach_date": "2021-03-21"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Passwords",
+          "why": "Anyone reusing this password elsewhere has those accounts exposed too, credential stuffing is automated and tries them all within days."
+        },
+        {
+          "name": "Phone numbers",
+          "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+        },
+        {
+          "name": "Names",
+          "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+        },
+        {
+          "name": "Email addresses",
+          "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+        },
+        {
+          "name": "Licence plates",
+          "why": "Adds detail to a profile that can be assembled from several breaches at once."
+        }
+      ],
+      "actions": [
+        "Change this password anywhere you reused it, starting with your email account, that is the one that can reset all the others.",
+        "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+        "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+      ],
+      "scale_line": "The address count is about 78% of the population of Australia."
+    },
+    {
       "name": "Luxottica",
       "title": "Luxottica",
       "source": "MyRecon",
@@ -6750,7 +6936,7 @@
           "url": "https://socradar.io/blog/luxottica-data-leak-exposes-over-70m-customers-data/"
         }
       ],
-      "checked": "2026-12-26",
+      "checked": "2027-01-02",
       "logo": null,
       "severity": 77,
       "band": "Severe",
@@ -6774,14 +6960,7 @@
         ],
         "editorial": [
           "Both sides can be right here. Luxottica's own systems may never have been touched, and its customers' details were still lost. A shopper hands an address to a shop, not to the shop's supplier, so \"it was a third party\" explains the leak without making it anyone else's problem. The six quiet months are harder to defend.",
-          "By its own account the company knew in November 2022, and it spoke publicly only after a journalist asked. People cannot watch out for a leak that nobody has told them about.",
-          "How to report identity theft after the Luxottica data breach Although Luxottica stated that passwords, payment cards, and Social Security numbers were not part of this incident, the combination of full name, date of birth, physical address, and phone number is regularly paired with other public leaks to open credit lines, hijack phone numbers, or file fraudulent insurance claims.",
-          "If you suspect your exposed Luxottica details have been misused, act in this order: File an official identity theft report in the United States: Submit a report at IdentityTheft.gov (run by the Federal Trade Commission). The FTC generates an official Identity Theft Report and a personal recovery plan that creditors and credit bureaus recognise when blocking fraudulent accounts.",
-          "Freeze your credit at all three US bureaus: Place free security freezes directly with Equifax, Experian, and TransUnion so lenders cannot pull your file to approve new credit cards or loans. You can also add a one-year initial fraud alert (contacting one bureau requires it to notify the other two) or a seven-year extended fraud alert once you have an FTC Identity Theft Report.",
-          "Use your national authority outside the United States: In the United Kingdom, report fraud to Action Fraud (or Police Scotland on 101) and consider CIFAS Protective Registration alongside checking Experian UK, Equifax UK, and TransUnion UK.",
-          "In the European Union, file a report with your national police cybercrime portal and exercise GDPR rectification rights through your national Data Protection Authority if a lender mishandles fraudulent records. In Canada, notify the Canadian Anti-Fraud Centre (CAFC) and place alerts with Equifax Canada and TransUnion Canada; in Australia, contact IDCARE; in India, report financial fraud at cybercrime.gov.in or helpline 1930.",
-          "Guard against optical-brand phishing and impersonation: Treat unexpected calls, texts, or emails citing Ray-Ban, Oakley, LensCrafters, Sunglass Hut, Pearle Vision, Target Optical, or vision-care rebates as unverified even if the sender repeats your birthday and home address. Call back using the number printed on your receipt or official brand website.",
-          "Audit broader exposure and dispute unauthorised accounts: If someone opened a credit card or loan in your name, follow our step-by-step identity theft and fraudulent credit card checklist . You can also check whether your email appears in other data breaches using MyRecon reverse email lookup ."
+          "By its own account the company knew in November 2022, and it spoke publicly only after a journalist asked. People cannot watch out for a leak that nobody has told them about."
         ]
       },
       "check_targets": [

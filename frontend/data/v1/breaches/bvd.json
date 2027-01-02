@@ -1,55 +1,92 @@
 {
   "api_version": 1,
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "documentation": "https://www.myrecon.xyz/developers.html",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": {
     "required": true,
-    "source": "Have I Been Pwned",
-    "source_url": "https://haveibeenpwned.com/",
+    "source": "MyRecon",
+    "source_url": "https://www.myrecon.xyz/breaches/",
     "distributor": "MyRecon",
     "distributor_url": "https://www.myrecon.xyz",
     "licence": "https://creativecommons.org/licenses/by/4.0/",
-    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. Records whose source is MyRecon carry their own attribution block instead. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+    "notice": "This record was compiled by MyRecon from the sources it lists. If you publish it you must credit MyRecon with a link to https://www.myrecon.xyz/breaches/."
   },
   "breach": {
     "name": "BVD",
-    "title": "Public Business Data",
-    "source": "Have I Been Pwned",
+    "title": "Public Business Data (Orbis)",
+    "source": "MyRecon",
     "slug": "bvd",
     "url": "https://www.myrecon.xyz/breaches/bvd.html",
     "domain": "bvdinfo.com",
-    "breach_date": "2021-08-19",
-    "added_date": "2023-10-09T07:05:10Z",
-    "accounts": 27917714,
+    "breach_date": "2021-09-01",
+    "added_date": "2022-02-04T00:00:00Z",
+    "accounts": 0,
     "data_classes": [
-      "Dates of birth",
       "Email addresses",
       "Job titles",
       "Names",
       "Phone numbers",
       "Physical addresses"
     ],
-    "verified": true,
+    "verified": false,
     "sensitive": false,
     "stealer_log": false,
+    "count_unit": "not_known",
+    "count_approximate": false,
+    "counted_by": null,
+    "attribution": {
+      "required": true,
+      "source": "MyRecon",
+      "source_url": "https://www.myrecon.xyz/breaches/",
+      "distributor": "MyRecon",
+      "distributor_url": "https://www.myrecon.xyz",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "notice": "This record was compiled by MyRecon from the sources it lists. If you publish it you must credit MyRecon with a link to https://www.myrecon.xyz/breaches/."
+    },
+    "sources": [
+      {
+        "publisher": "Kaduu",
+        "title": "US strategic company Bureau van Dijk hacked",
+        "url": "https://news.kaduu.io/blog/2022/02/04/us-strategic-company-bureau-van-dijk-hacked/"
+      },
+      {
+        "publisher": "Moody's",
+        "title": "Orbis privacy notice",
+        "url": "https://www.moodys.com/web/en/us/legal/orbis-privacy-notice.html"
+      },
+      {
+        "publisher": "The Cyber Express",
+        "title": "Alleged cyberattack on Bureau van Dijk",
+        "url": "https://thecyberexpress.com/usdod-attack-on-bureau-van-dijk/"
+      },
+      {
+        "publisher": "SOCRadar",
+        "title": "Unmasking USDoD",
+        "url": "https://socradar.io/blog/unmasking-usdod-the-enigma-of-the-cyber-realm/"
+      }
+    ],
+    "checked": "2027-01-02",
     "logo": null,
-    "severity": 74,
-    "band": "Severe",
+    "severity": 35,
+    "band": "Moderate",
     "data_provider": null,
-    "summary": "In approximately August 2021, hundreds of gigabytes of business data collated from public sources was obtained and later published to a popular hacking forum. Sourced from a customer of Bureau van Dijk's (BvD) \"Orbis\" product, the corpus of data released contained hundreds of millions of lines about corporations and individuals, including personal information such as names and dates of birth. The…",
+    "summary": "A 426 GB file containing roughly 484 million lines drawn from Bureau van Dijk's Orbis business database was offered for sale in September 2021 and leaked free in January 2022. Moody's compiles Orbis primarily from public company registers, filings and websites. No passwords were reported in the dump, and no breach of Moody's or BvD core systems was confirmed.",
     "story": {
       "background": [
-        "In approximately August 2021, hundreds of gigabytes of business data collated from public sources was obtained and later published to a popular hacking forum . Sourced from a customer of Bureau van Dijk's (BvD) \"Orbis\" product, the corpus of data released contained hundreds of millions of lines about corporations and individuals, including personal information such as names and dates of birth.",
-        "The data also included 28M unique email addresses along with physical addresses (presumedly corporate locations), phone numbers and job titles. There was no unauthorised access to BvD's systems, nor did the incident expose any of their or parent company's Moody's clients."
+        "A 426 GB file containing roughly 484 million lines drawn from Bureau van Dijk's Orbis business database was offered for sale in September 2021 and leaked free in January 2022.",
+        "Moody's compiles Orbis primarily from public company registers, filings and websites. No passwords were reported in the dump, and no breach of Moody's or BvD core systems was confirmed."
       ],
       "how": [
-        "There was no unauthorised access to BvD's systems, nor did the incident expose any of their or parent company's Moody's clients."
+        "The mechanism behind the leak has not been publicly established. Moody's later denied any confirmed compromise of its own or BvD's systems when responding to a separate 2024 forum claim."
       ],
-      "motive": [],
+      "motive": [
+        "The archive was first listed for sale in September 2021 before free copies appeared in January 2022."
+      ],
       "outcome": [
-        "Have I Been Pwned lists 27,917,714 email addresses in this breach record. An address total measures the source record's coverage.",
-        "The reported exposed data includes Dates of birth, Email addresses, Job titles, Names, Phone numbers, Physical addresses."
+        "The number of people affected is not known.",
+        "No confirmed breach of BvD or Moody's own systems.",
+        "The reported exposed data includes Email addresses, Job titles, Names, Phone numbers, Physical addresses."
       ],
       "editorial": [
         "We would not panic about this one, but we would not ignore it either. \"It was public anyway\" is only half an answer. Looking up one director in a company register takes effort. Holding millions of them in one file takes none, and that is what makes a scam cheap to run. It also shows a limit of buying and selling data.",
@@ -59,7 +96,8 @@
     "check_targets": [
       {
         "name": "BVD",
-        "breach_date": "2021-08-19"
+        "breach_date": "2021-09-01",
+        "match_year": true
       }
     ],
     "fields": [
@@ -70,10 +108,6 @@
       {
         "name": "Phone numbers",
         "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
-      },
-      {
-        "name": "Dates of birth",
-        "why": "One of the three things call centres ask to verify identity, and it never changes."
       },
       {
         "name": "Names",
@@ -93,6 +127,6 @@
       "Be sceptical of post and callers who already know your address, knowing it is no longer evidence of anything.",
       "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
     ],
-    "scale_line": "The address count is roughly the size of the population of Australia."
+    "scale_line": null
   }
 }

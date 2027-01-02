@@ -1,0 +1,89 @@
+{
+  "api_version": 1,
+  "generated": "2027-01-02",
+  "documentation": "https://www.myrecon.xyz/developers.html",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": {
+    "required": true,
+    "source": "Have I Been Pwned",
+    "source_url": "https://haveibeenpwned.com/",
+    "distributor": "MyRecon",
+    "distributor_url": "https://www.myrecon.xyz",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Breach data originates from Have I Been Pwned and is licensed CC BY 4.0. If you publish it you must credit Have I Been Pwned. Records whose source is MyRecon carry their own attribution block instead. A link to https://www.myrecon.xyz/breaches/ is appreciated but not required by the licence."
+  },
+  "breach": {
+    "name": "ParkMobile",
+    "title": "ParkMobile",
+    "source": "Have I Been Pwned",
+    "slug": "parkmobile",
+    "url": "https://www.myrecon.xyz/breaches/parkmobile.html",
+    "domain": "parkmobile.io",
+    "breach_date": "2021-03-21",
+    "added_date": "2021-04-30T03:07:24Z",
+    "accounts": 20949825,
+    "data_classes": [
+      "Email addresses",
+      "Licence plates",
+      "Names",
+      "Passwords",
+      "Phone numbers"
+    ],
+    "verified": true,
+    "sensitive": false,
+    "stealer_log": false,
+    "logo": "https://logos.haveibeenpwned.com/ParkMobile.png",
+    "severity": 75,
+    "band": "Severe",
+    "data_provider": null,
+    "summary": "In March 2021, the mobile parking app service ParkMobile suffered a data breach which exposed 21 million customers' personal data. The impacted data included email addresses, names, phone numbers, vehicle licence plates and passwords stored as bcrypt hashes. The following month, the data appeared on a public hacking forum where it was extensively redistributed.",
+    "story": {
+      "background": [
+        "In March 2021, the mobile parking app service ParkMobile suffered a data breach which exposed 21 million customers' personal data . The impacted data included email addresses, names, phone numbers, vehicle licence plates and passwords stored as bcrypt hashes. The following month, the data appeared on a public hacking forum where it was extensively redistributed."
+      ],
+      "how": [
+        "The published account does not explain the exact way the data was obtained."
+      ],
+      "motive": [],
+      "outcome": [
+        "Have I Been Pwned lists 20,949,825 email addresses in this breach record. An address total measures the source record's coverage.",
+        "The reported exposed data includes Email addresses, Licence plates, Names, Passwords, Phone numbers."
+      ],
+      "editorial": []
+    },
+    "check_targets": [
+      {
+        "name": "ParkMobile",
+        "breach_date": "2021-03-21"
+      }
+    ],
+    "fields": [
+      {
+        "name": "Passwords",
+        "why": "Anyone reusing this password elsewhere has those accounts exposed too, credential stuffing is automated and tries them all within days."
+      },
+      {
+        "name": "Phone numbers",
+        "why": "Enables SIM-swap attacks against SMS two-factor codes, and puts the number on scam-call lists indefinitely."
+      },
+      {
+        "name": "Names",
+        "why": "Turns an anonymous address into an identified person, which is what makes targeted phishing possible."
+      },
+      {
+        "name": "Email addresses",
+        "why": "An exposed address may be used in phishing attempts. Treat unexpected messages with caution."
+      },
+      {
+        "name": "Licence plates",
+        "why": "Adds detail to a profile that can be assembled from several breaches at once."
+      }
+    ],
+    "actions": [
+      "Change this password anywhere you reused it, starting with your email account, that is the one that can reset all the others.",
+      "Move two-factor authentication off SMS and onto an authenticator app, which a SIM swap cannot intercept.",
+      "Be alert to phishing. A message may use details from exposed or collected records to appear familiar; verify requests through the service directly."
+    ],
+    "scale_line": "The address count is about 78% of the population of Australia."
+  }
+}
